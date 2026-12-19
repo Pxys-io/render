@@ -39,6 +39,7 @@ function updateCaptions(t){
 // ---- coverage: lens package and the framing helper used by the split shot list
 const LENS={18:67.4,24:53.1,35:37.8,50:27.0,85:16.1};
 const ACT={boy:()=>qh15, mother:()=>mother, father:()=>father, grandad:()=>grandad,
+           crowd:()=>crowd.find(c=>c.group.visible)||crowd[0],
            ringer:()=>ringer, walker:()=>walker, dog:()=>dog};
 function subjPoint(s){
   if(s && s.isVector3) return {p:s.clone(), s:1};
