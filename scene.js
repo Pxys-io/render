@@ -1751,7 +1751,7 @@ SH.qh_shoulder=(t,D)=>{
   hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
   pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
   pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
-  mother.armR.rotation.x=-1.05; mother.armR.rotation.z=-0.35;
+  mother.armR.rotation.x=-0.55; mother.armR.rotation.z=-0.55;  // lowered and turned in front of her: the raised arm read as a beam across the frame
   qh15.head.rotation.y=-0.25;
   setFace(qh15,'flat',t); setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
@@ -1784,7 +1784,7 @@ SH.qh_dog=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   hideCrowd(); showOnlyQH([qh15,dog]); dayRig();
   pose(qh15,-6.6,17.6,Math.PI*1.35,2.4);
-  qh15.armR.rotation.x=-0.95;
+  qh15.armR.rotation.x=-0.45; qh15.armR.rotation.z=-0.22;  // relaxed at his side, reaching down to the dog
   setFace(qh15,'worried',t);
   dog.position.set(-5.5,2.4,16.6);
   dog.rotation.y=Math.PI*1.15;
@@ -1864,7 +1864,7 @@ SH.qh_fountain=(t,D)=>{
   pose(qh15,4.15,22.9,Math.PI*0.35);
   qh15.group.position.y=2.4-0.28*smooth(k);
   qh15.legL.rotation.x=-1.3*smooth(k); qh15.legR.rotation.x=-1.1*smooth(k);
-  qh15.armL.rotation.x=-1.0*smooth(k); qh15.armR.rotation.x=-1.2*smooth(k);
+  qh15.armL.rotation.x=-0.50*smooth(k); qh15.armR.rotation.x=-0.62*smooth(k);  // arms down as he crouches, not out
   qh15.head.rotation.x=0.25;
   setFace(qh15,'worried',t);
   dog.position.set(3.35,2.4,22.2); dog.rotation.y=Math.PI*1.1;
@@ -1957,8 +1957,9 @@ SH.qh_yard=(t,D)=>{
   placeCrowd(false); showOnlyQH([mother,qh15]); goldenRig();
   pose(qh15,0.9,26.0,Math.PI*0.9,2.4);
   pose(mother,1.55,26.6,Math.PI*1.1,2.4);
-  mother.armL.rotation.x=-1.35; mother.armR.rotation.x=-1.35;
-  qh15.armL.rotation.x=-0.9; qh15.armR.rotation.x=-0.9;
+  mother.armL.rotation.x=-0.58; mother.armL.rotation.z=0.30;
+  mother.armR.rotation.x=-0.58; mother.armR.rotation.z=-0.30;  // both arms down and turned toward the boy
+  qh15.armL.rotation.x=-0.42; qh15.armR.rotation.x=-0.42;
   qh15.head.rotation.x=0.25;
   setFace(qh15,'sad',t); setFace(mother,'sad',t);
   const k=smooth(clamp(t/D,0,1));

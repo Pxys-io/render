@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { loadCast, makeActor, CAST_SCALE } from '/src_shared/cast.js';
+await loadCast('/assets/cast/');
+const a = makeActor('ginger_woman');
+a.group.updateMatrixWorld(true);
+const out = [];
+const seen = new Set();
+a.model.traverse(o => {
+  if (!o.isMesh && !o.isGroup) return;
+  const bb = new THREE.Box3().setFromObject(o);
+  const s = bb.getSize(new THREE.Vector3());
+  if (s.x < 0.01 && s.y < 0.01 && s.z < 0.01) return;
+  out.push({ name: o.name || '(unnamed)', type: o.type, w: +s.x.toFixed(3), h: +s.y.toFixed(3), d: +s.z.toFixed(3) });
+});
+window.M = { scale: CAST_SCALE, parts: out.slice(0, 40) };
+window.DONE = true;
+</script></body></html>

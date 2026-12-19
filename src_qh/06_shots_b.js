@@ -75,8 +75,9 @@ SH.qh_yard=(t,D)=>{
   placeCrowd(false); showOnlyQH([mother,qh15]); goldenRig();
   pose(qh15,0.9,26.0,Math.PI*0.9,2.4);
   pose(mother,1.55,26.6,Math.PI*1.1,2.4);
-  mother.armL.rotation.x=-1.35; mother.armR.rotation.x=-1.35;
-  qh15.armL.rotation.x=-0.9; qh15.armR.rotation.x=-0.9;
+  mother.armL.rotation.x=-0.58; mother.armL.rotation.z=0.30;
+  mother.armR.rotation.x=-0.58; mother.armR.rotation.z=-0.30;  // both arms down and turned toward the boy
+  qh15.armL.rotation.x=-0.42; qh15.armR.rotation.x=-0.42;
   qh15.head.rotation.x=0.25;
   setFace(qh15,'sad',t); setFace(mother,'sad',t);
   const k=smooth(clamp(t/D,0,1));
