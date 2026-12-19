@@ -136,7 +136,7 @@ SH.qh_city_pass=(t,D)=>{
   pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(CITY_POS,V(3.0-0.4*k,1.72,5.6-0.6*k), V(0.0,1.25,2.0), 44); shake(t,0.003);
+  camIn(CITY_POS,V(1.45-0.15*k,1.80,7.2-0.4*k), V(-0.30,1.26,3.0), 40); shake(t,0.003);
 };
 // 24. he waits and listens
 SH.qh_city_wait=(t,D)=>{

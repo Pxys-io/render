@@ -414,7 +414,10 @@ function addHair(head, style, base, headS){
   const hm = hairMat(base);
   const hmDark = hairMat(new THREE.Color(base).multiplyScalar(0.72).getHex());
   const S = headS;
-  const cap=(w,h,d,x,y,z)=>{ const m=rbox(w,h,d,Math.min(0.06,Math.min(w,h,d)*0.3),hm,x,y,z,head); m.userData.facePart=true; return m; };
+  // Every piece used to be built at or above 1.0 head widths, so the hair stood off the skull at
+  // the temples and read as a hat. Inside the silhouette now: 0.94 across, and the front pieces
+  // narrower still, so the hair sits on the head instead of over it.
+  const cap=(w,h,d,x,y,z)=>{ const m=rbox(w*0.94,h,d*0.94,Math.min(0.06,Math.min(w,h,d)*0.3),hm,x*0.94,y,z*0.94,head); m.userData.facePart=true; return m; };
   switch(style){
     case 'bowl':
       cap(S*1.06,0.20,S*1.06,0,S*0.40,0);
@@ -2203,7 +2206,7 @@ SH.qh_city_pass=(t,D)=>{
   pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(CITY_POS,V(3.0-0.4*k,1.72,5.6-0.6*k), V(0.0,1.25,2.0), 44); shake(t,0.003);
+  camIn(CITY_POS,V(1.45-0.15*k,1.80,7.2-0.4*k), V(-0.30,1.26,3.0), 40); shake(t,0.003);
 };
 // 24. he waits and listens
 SH.qh_city_wait=(t,D)=>{

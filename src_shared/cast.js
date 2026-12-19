@@ -159,11 +159,11 @@ export function makeActor(key, opts = {}){
       // skull, a fringe that meets the brow, temples, and a nape that stops at the jaw line.
       for (const h of hairMeshes) h.visible = false;
       const X = hs.x, Y = hs.y, Z = hs.z;
-      facet(X * 0.96, Y * 0.44, Z * 0.96, hc.x, hb.max.y - Y * 0.20, hc.z - Z * 0.02, 0, 'HairCrown');
-      facet(X * 0.92, Y * 0.26, Z * 0.30, hc.x, hb.max.y - Y * 0.30, hc.z + Z * 0.33, -0.08, 'HairFringe');
-      facet(X * 0.16, Y * 0.42, Z * 0.80, hc.x - X * 0.40, hc.y + Y * 0.10, hc.z - Z * 0.04, 0, 'HairTempleL');
-      facet(X * 0.16, Y * 0.42, Z * 0.80, hc.x + X * 0.40, hc.y + Y * 0.10, hc.z - Z * 0.04, 0, 'HairTempleR');
-      facet(X * 0.94, Y * 0.40, Z * 0.30, hc.x, hc.y - Y * 0.04, hc.z - Z * 0.38, 0, 'HairNape');
+      facet(X * 0.94, Y * 0.46, Z * 0.94, hc.x, hb.max.y - Y * 0.24, hc.z - Z * 0.02, 0, 'HairCrown');
+      facet(X * 0.90, Y * 0.18, Z * 0.26, hc.x, hb.max.y - Y * 0.30, hc.z + Z * 0.34, -0.10, 'HairFringe');
+      facet(X * 0.16, Y * 0.44, Z * 0.80, hc.x - X * 0.40, hc.y + Y * 0.08, hc.z - Z * 0.04, 0, 'HairTempleL');
+      facet(X * 0.16, Y * 0.44, Z * 0.80, hc.x + X * 0.40, hc.y + Y * 0.08, hc.z - Z * 0.04, 0, 'HairTempleR');
+      facet(X * 0.92, Y * 0.42, Z * 0.28, hc.x, hc.y - Y * 0.06, hc.z - Z * 0.38, 0, 'HairNape');
     } else {
       // A cap is a cap, but its brim was modelled wider than the skull and stood proud of both
       // temples. Clamp the cap's own meshes into the head's footprint; y is left alone so the
@@ -172,8 +172,10 @@ export function makeActor(key, opts = {}){
       for (const h of hairMeshes) h.visible = false;
       const hw = new THREE.Box3().setFromObject(headMesh);
       const hww = hw.max.x - hw.min.x, hdd = hw.max.z - hw.min.z, hhh = hw.max.y - hw.min.y;
-      const lo = new THREE.Vector3(hw.min.x - hww * 0.02, -1e9, hw.min.z - hdd * 0.02);
-      const hi = new THREE.Vector3(hw.max.x + hww * 0.02, 1e9, hw.max.z + hdd * 0.08);
+      // y is clamped too: with it left free the crown rose above the skull and the cap hovered
+      // like a lid. It now comes down onto the head and the brim goes fully inside the footprint.
+      const lo = new THREE.Vector3(hw.min.x, hw.max.y - hhh * 0.42, hw.min.z);
+      const hi = new THREE.Vector3(hw.max.x, hw.max.y + hhh * 0.03, hw.max.z);
       const hat = [];
       model.traverse(o => {
         if (!o.isMesh || o === headMesh || hairMeshes.includes(o)) return;
@@ -188,6 +190,7 @@ export function makeActor(key, opts = {}){
         for (let i = 0; i < pos.count; i++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
           v.x = Math.min(hi.x, Math.max(lo.x, v.x));
+          v.y = Math.min(hi.y, Math.max(lo.y, v.y));
           v.z = Math.min(hi.z, Math.max(lo.z, v.z));
           v.applyMatrix4(inv);
           pos.setXYZ(i, v.x, v.y, v.z);
