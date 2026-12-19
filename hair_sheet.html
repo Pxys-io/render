@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#1b1d22;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, HAIR_STYLES } from './hair.js';
+
+const QS = new URLSearchParams(location.search);
+const W = Number(QS.get('w') || 520), H = Number(QS.get('h') || 520);
+const HEAD = 0.354;             // head height, world units: 0.195 of our 1.81-tall character
+const HEADW = HEAD / 1.35;      // head width: a head is ~1.35x taller than wide, which is what hair meshes expect
+const HEADD = HEADW * 1.15;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+canvas.width = W; canvas.height = H;
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2b2f36);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
+
+// lights: warm key from front-left, cool rim behind
+const key = new THREE.DirectionalLight(0xffe3c0, 2.6); key.position.set(-0.7, 0.9, 1.1);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.4); rim.position.set(0.8, 0.5, -1.0);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(1.0, -0.2, 0.6);
+scene.add(key, rim, fill, new THREE.HemisphereLight(0xbfd4ff, 0x2a2118, 0.6));
+
+// --- our standard head, same construction as scene.js avatar()
+const bust = new THREE.Group(); scene.add(bust);
+const skin = new THREE.MeshStandardMaterial({ color: 0xe6b892, roughness: 0.62 });
+const cloth = new THREE.MeshStandardMaterial({ color: 0x3a4450, roughness: 0.8 });
+const head = new THREE.Group(); head.userData.headSize = HEAD; head.userData.headWidth = HEADW; head.userData.headDepth = HEADD; head.userData.hairColor = 0x2a1a12; bust.add(head);
+const skull = new THREE.Mesh(new RoundedBoxGeometry(HEADW, HEAD, HEADD, 8, HEADW * 0.30), skin); head.add(skull);
+const neck = new THREE.Mesh(new RoundedBoxGeometry(HEADW * 0.46, HEAD * 0.26, HEADW * 0.46, 2, HEAD * 0.05), skin);
+neck.position.set(0, -HEAD * 0.60, 0); bust.add(neck);
+const shoulders = new THREE.Mesh(new RoundedBoxGeometry(HEADW * 2.3, HEAD * 0.42, HEADW * 0.9, 3, HEAD * 0.07), cloth);
+shoulders.position.set(0, -HEAD * 0.92, 0); bust.add(shoulders);
+
+// flat decal face, same idea as the film's avatar
+function cvTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const eyeTex = cvTex(64, 64, g => { g.clearRect(0,0,64,64); g.fillStyle='#f4f1ea'; g.beginPath(); g.ellipse(32,32,26,30,0,0,7); g.fill(); g.fillStyle='#241a18'; g.beginPath(); g.ellipse(32,34,15,18,0,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.ellipse(27,27,4,5,0,0,7); g.fill(); });
+const mouthTex = cvTex(128, 80, g => { g.clearRect(0,0,128,80); g.strokeStyle='#7d4a4a'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); g.moveTo(34,34); g.quadraticCurveTo(64,52,94,34); g.stroke(); });
+const fz = HEADD / 2 + 0.002;
+function decal(w, h, mat, x, y){ const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, fz); head.add(m); return m; }
+const eyeMat = new THREE.MeshBasicMaterial({ map: eyeTex, transparent: true, depthWrite: false });
+const mouthMat = new THREE.MeshBasicMaterial({ map: mouthTex, transparent: true, depthWrite: false });
+decal(HEADW * 0.26, HEAD * 0.17, eyeMat, -HEADW * 0.185, HEAD * 0.03);
+decal(HEADW * 0.26, HEAD * 0.17, eyeMat,  HEADW * 0.185, HEAD * 0.03);
+decal(HEADW * 0.44, HEAD * 0.17, mouthMat, 0, -HEAD * 0.19);
+
+let current = null;
+window.setView = (v) => {
+  const a = v === 'q34' ? -0.62 : 0.0;      // three-quarter turns the camera, not the head
+  camera.position.set(Math.sin(a) * 1.62, 0.02, Math.cos(a) * 1.62);
+  camera.lookAt(0, -HEAD * 0.18, 0);
+};
+window.setStyle = (id, seed = 7, brow = 'regular', beard = false) => {
+  current = id;
+  head.userData.hairColor = 0x2a1a12;
+  applyHair(head, id, seed);
+  applyBrows(head, brow, seed);
+  if (head.userData.beardGroup) { head.remove(head.userData.beardGroup); head.userData.beardGroup = null; }
+  if (beard) head.userData.beardGroup = applyFacePiece(head, 'beard', seed);
+};
+window.debugStyle = (id) => { const g = applyHair(head, id, 7); if(!g) return null; const b=new THREE.Box3().setFromObject(g); return { pos:[g.position.x,g.position.y,g.position.z], size:[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z], min:[b.min.x,b.min.y,b.min.z], max:[b.max.x,b.max.y,b.max.z], headW:HEADW, headH:HEAD, headD:HEADD }; };
+window.styles = () => Object.entries(HAIR_STYLES).map(([id, s]) => ({ id, label: s.label, licence: s.licence, file: s.file }));
+window.renderOnce = () => { renderer.render(scene, camera); return true; };
+
+await loadHairLibrary();
+window.setView('front');
+window.setStyle(Object.keys(HAIR_STYLES)[0]);
+renderer.render(scene, camera);
+window.READY = true;
+</script>
+</body></html>

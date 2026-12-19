@@ -15,3 +15,8 @@ attribution above.
 ## Narration
 
 Synthesised voice, generated for this project.
+
+## Character hair
+
+All hairstyle, brow and hood meshes in `assets/hair/` are CC0 1.0. Per-file authors,
+licences and source URLs: [assets/hair/CREDITS.md](assets/hair/CREDITS.md).

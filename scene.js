@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
+import { loadHairLibrary, applyHair } from './hair.js';
+
+try { await loadHairLibrary(); } catch (e) { console.warn('hair library unavailable, using slab hair', e); }
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
@@ -194,8 +197,12 @@ function avatar(cfg){
   rb(0.20,0.09,0.20,0.03,skin,0,hipY+torsoH+0.05,0,g);
   const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headS/2+0.10,0); g.add(head);
   rb(headS,headS,headS,0.05,skin,0,0,0,head);
-  const hair=rb(headS*1.03,0.16,headS*1.03,0.05,hairM,0,headS*0.44,0,head); hair.userData.facePart=true;
-  const backHair=rb(headS*1.03,0.22,0.10,0.04,hairM,0,headS*0.22,-headS*0.47,head); backHair.userData.facePart=true;
+  // real low-poly hair from assets/hair (see assets/hair/CREDITS.md); slab fallback if the library is missing
+  head.userData.headSize=headS; head.userData.hairColor=cfg.hair??0x2a1a12;
+  if(!applyHair(head, cfg.hairStyle || 'simple_parted', cfg.hairSeed ?? 0)){
+    const hair=rb(headS*1.03,0.16,headS*1.03,0.05,hairM,0,headS*0.44,0,head); hair.userData.facePart=true;
+    const backHair=rb(headS*1.03,0.22,0.10,0.04,hairM,0,headS*0.22,-headS*0.47,head); backHair.userData.facePart=true;
+  }
   // ---- flat decal face
   const fz=headS/2+0.008;
   const mkQuad=(w,h,mat,x,y)=>{
