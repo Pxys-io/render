@@ -82,7 +82,8 @@ function cottage(x,z,w,d,h,opts={}){
   box(w,h,d,wallM,0,h/2,0,g2);
   box(w+0.2,0.5,d+0.2,MAT.stoneDark,0,0.25,0,g2);
   const rH=opts.roofH??(w*0.42), over=0.55;
-  const roofM=new THREE.MeshStandardMaterial({map:SLATE,color:opts.roof??0xc05a38,roughness:0.9});
+  const roofBase=new THREE.Color(opts.roof??0xc05a38).lerp(new THREE.Color(0xffffff),0.34);
+  const roofM=new THREE.MeshStandardMaterial({map:SLATE,color:roofBase,roughness:0.72,metalness:0.05});
   roofM.map=SLATE.clone(); roofM.map.repeat.set(3,2); roofM.map.needsUpdate=true;
   const slope=Math.atan2(rH,(w/2+over));
   const slopeLen=Math.hypot(w/2+over,rH);
@@ -96,7 +97,9 @@ function cottage(x,z,w,d,h,opts={}){
     for(let c=0;c<courses;c++){
       const off=(c+0.5)*(slopeLen/courses);
       const tile=box(segLen,0.10,d+over*2,roofM,sgn*off,0.03,0,grp);
-      tile.rotation.z=0;
+      // shadow lip under each course so the tiles read as courses, not one mass
+      box(segLen*0.98,0.05,d+over*2+0.01,new THREE.MeshStandardMaterial({color:0x2a2320,roughness:0.95}),
+          sgn*off, -0.035, 0, grp);
     }
   }
   // ridge cap
@@ -165,9 +168,24 @@ function cottage(x,z,w,d,h,opts={}){
     addWin(w*0.24,fy,dz);
     if(d>5) addWin(-w*0.22,fy+0.1,dz);
   }
-  for(const sx of [-1,1]) for(let k=0;k<Math.max(1,Math.round(d/4));k++){
-    const wz=(k+0.5)*(d/Math.max(1,Math.round(d/4)))-d/2;
-    box(0.1,1.05,0.9,winM,sx*(w/2+0.03),h*0.6,wz,g2);
+  const addSideWin=(sx,wy,wz,ww=0.85,wh=1.0)=>{
+    const x0=sx*(w/2);
+    box(0.16,wh+0.10,ww+0.10,MAT.stoneDark,x0-sx*0.08,wy,wz,g2);        // reveal
+    box(0.06,wh,ww,winM,x0-sx*0.14,wy,wz,g2);                            // pane, recessed
+    box(0.10,0.10,ww+0.22,MAT.woodDark,x0+sx*0.01,wy+wh/2+0.07,wz,g2);   // head
+    box(0.10,0.10,ww+0.22,MAT.woodDark,x0+sx*0.01,wy-wh/2-0.07,wz,g2);   // sill rail
+    box(0.10,wh+0.24,0.10,MAT.woodDark,x0+sx*0.01,wy,wz-ww/2-0.06,g2);   // jamb
+    box(0.10,wh+0.24,0.10,MAT.woodDark,x0+sx*0.01,wy,wz+ww/2+0.06,g2);   // jamb
+    box(0.10,wh,0.07,MAT.woodDark,x0-sx*0.02,wy,wz,g2);                  // mullion
+    box(0.26,0.12,ww+0.30,MAT.stone,x0+sx*0.03,wy+wh/2+0.15,wz,g2);      // lintel
+    box(0.30,0.10,ww+0.34,MAT.stone,x0+sx*0.05,wy-wh/2-0.16,wz,g2);      // sill
+  };
+  for(const sx of [-1,1]){
+    const n=Math.max(1,Math.round(d/4));
+    for(let k=0;k<n;k++){
+      const wz=(k+0.5)*(d/n)-d/2;
+      addSideWin(sx,h*0.6,wz);
+    }
   }
   if(opts.lamp){
     const lg=new THREE.Group(); lg.position.set(doorX,2.7,dz+0.2); g2.add(lg);

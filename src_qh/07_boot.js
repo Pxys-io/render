@@ -57,7 +57,8 @@ window.renderAt=(t)=>{
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
-  renderer.render(scene,cam);
+  updateFocus();
+  if(composer){ composer.render(); } else { renderer.render(scene,cam); }
   return s.name;
 };
 function fadeOpacity(t){
@@ -69,8 +70,9 @@ function fadeOpacity(t){
 
 fetch('/timeline.json').then(r=>r.json()).then(j=>{
   TL=j; buildCaptions();
+  try{ addContactShadows(world,2.4); }catch(e){}
   window.SHOTNAMES=()=>TL.shots.map(s=>[s.name,s.start,s.end]);
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 
-window.SCENE={scene,cam,world,towerIn,cottageIn,bedroom,hall,city,SH,THREE,renderer,crowd,qhCast,dog,walker};
+window.SCENE={scene,cam,composer,world,towerIn,cottageIn,bedroom,hall,city,SH,THREE,renderer,crowd,qhCast,dog,walker};

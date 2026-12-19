@@ -23,7 +23,10 @@ const crowd=[];
       pants:isDress?0x000000:coats[i%coats.length],
       hair:[0x2a1c14,0x4a2a18,0x1a1410,0x6a4a2a][i%4],
       shoe:0x1a1a1e, scale:0.9+((i*7)%5)*0.035,
-      expr:'neutral'
+      expr:'neutral',
+      hairStyle:['bowl','sidepart','bun','ponytail','crop','curls','braids','hatover','bald','bowl'][i%10],
+      faceVar:{eyeGap:0.92+((i*13)%7)*0.028, eyeScale:0.92+((i*5)%5)*0.045,
+               browW:0.9+((i*11)%6)*0.06, mouthW:0.9+((i*3)%5)*0.055, browY:((i*7)%3-1)*0.006}
     };
     if(isDress){ cfg.skirt=dresses[i%dresses.length]; }
     else if(i%4===0){ cfg.topHat=hats[i%hats.length]; cfg.moustache=0x2a1c14; }
@@ -113,7 +116,7 @@ function shake(t,amp=0.004){
   cam.position.y+=Math.cos(t*19.3)*amp*0.8;
 }
 
-function setSky(kind){ skyMat.map=SKY[kind]; skyMat.needsUpdate=true; }
+function setSky(kind){ skyMat.map=SKY[kind]; skyMat.needsUpdate=true; try{ applyHdri(kind); }catch(e){} }
 function setFog(color,dens){ scene.fog.color.setHex(color); scene.fog.density=dens; }
 function lightsOff(){
   keyL.intensity=0; rimL.intensity=0; fillL.intensity=0; faceL.intensity=0; faceKeyL.intensity=0;
@@ -136,8 +139,8 @@ function placeCrowd(visible,opts={}){
 
 function dayRig(){
   setSky('day'); setFog(0xa8c8e0,0.0038);
-  hemi.color.setHex(0x9fc8f0); hemi.groundColor.setHex(0xa08a68); hemi.intensity=0.62;
-  keyL.color.setHex(0xfff0d0); keyL.intensity=3.6; keyL.position.set(30,46,-36); keyL.target.position.set(-2,4,20);
+  hemi.color.setHex(0x9fc8f0); hemi.groundColor.setHex(0xa08a68); hemi.intensity=0.66;
+  keyL.color.setHex(0xfff0d0); keyL.intensity=4.4; keyL.position.set(30,46,-36); keyL.target.position.set(-2,4,20);
   rimL.color.setHex(0xffc89a); rimL.intensity=0.55; rimL.position.set(28,22,40);
   fillL.color.setHex(0xb0cce8); fillL.intensity=0.35; fillL.position.set(20,12,30);
 }
