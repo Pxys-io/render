@@ -18,6 +18,10 @@ export const CAST_FILES = {
   lily:              'cast10_lily_girl.glb',
 };
 export const METRES_PER_UNIT = 0.6086;   // cast01 is 2.826 units = the 1.72 m adult
+// The sets have no metres in them, only proportions that already worked around a 2.0-unit
+// adult. So the cast is put back where the old cast stood: one uniform factor, no per-character
+// tuning, and the measured framings hold without being touched.
+export const CAST_SCALE = 2.0 / 2.826;   // 0.7077 -> cast01 lands at exactly 2.0 units
 
 const loader = new GLTFLoader();
 const cache = new Map();
@@ -39,7 +43,7 @@ export function makeActor(key, opts = {}){
   model.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(model);
   const heightUnits = bb.max.y - bb.min.y;
-  const s = opts.scale ?? 1;                       // never derived from the bounding box
+  const s = opts.scale ?? CAST_SCALE;              // one uniform factor; never derived per character
   model.scale.setScalar(s);
   model.position.y = -bb.min.y * s;                // feet on the group origin
   model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
