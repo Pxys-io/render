@@ -20,3 +20,7 @@ Synthesised voice, generated for this project.
 
 All hairstyle, brow and hood meshes in `assets/hair/` are CC0 1.0. Per-file authors,
 licences and source URLs: [assets/hair/CREDITS.md](assets/hair/CREDITS.md).
+
+## Characters
+
+`assets/characters/` - assembled low-poly people from the **Low Poly - Character Customization** pack by **edu**, CC BY 4.0. Full per-file list: `assets/characters/CREDITS.md`.

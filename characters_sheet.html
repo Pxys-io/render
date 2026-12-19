@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#20232a;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { loadCharacterLibrary, assembleCharacter, applyFace } from './characters.js';
+
+const W = 360, H = 640;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+canvas.width = W; canvas.height = H;
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new THREE.Scene(); window.__scene = scene;
+scene.background = new THREE.Color(0x272b33);
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.01, 100);
+scene.add(new THREE.HemisphereLight(0xe8eeff, 0x40382e, 1.5));
+const key = new THREE.DirectionalLight(0xffe9cc, 2.2); key.position.set(-1.2, 2.0, 2.4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.2); rim.position.set(1.6, 1.4, -2.2); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(1.2, 1.2, 2.0); scene.add(fill);
+const face = new THREE.DirectionalLight(0xfff2e0, 0.7); face.position.set(0, 1.2, 3.0); scene.add(face);
+
+let current = null; window.__state = () => current;
+window.setCharacter = (seed) => {
+  if (current) { scene.remove(current); }
+  const g = assembleCharacter(seed);
+  const box = new THREE.Box3().setFromObject(g);
+  const h = box.max.y - box.min.y;
+  const hb = g.userData.head;
+  if (hb) applyFace(g, g.userData.face, hb);
+  // centre on the ground and frame full body
+  g.position.x = -(box.min.x + box.max.x) / 2;
+  g.position.y = -box.min.y;
+  g.position.z = -(box.min.z + box.max.z) / 2;
+  scene.add(g);
+  current = g;
+  const dist = h * 2.34; window.__h = h;
+  camera.position.set(0, h * 0.52, dist);
+  camera.lookAt(0, h * 0.5, 0);
+  return { seed, height: h, hair: g.userData.hairName, face: g.userData.face };
+};
+window.setView = (v) => {
+  const h = window.__h || 4.2;
+  const d = h * 2.34;
+  const a = v === 'side' ? Math.PI / 2 : 0;
+  camera.position.set(Math.sin(a) * d, h * 0.52, Math.cos(a) * d);
+  camera.lookAt(0, h * 0.5, 0);
+  renderer.render(scene, camera);
+  return v;
+};
+window.renderOnce = () => { renderer.render(scene, camera); return true; };
+await loadCharacterLibrary();
+window.setCharacter(1);
+renderer.render(scene, camera);
+window.READY = true;
+</script></body></html>
