@@ -121,7 +121,7 @@ export function makeActor(key, opts = {}){
         h.visible = true;
         const b0 = new THREE.Box3().setFromObject(h);
         const w0 = b0.max.x - b0.min.x, d0 = b0.max.z - b0.min.z;
-        if (w0 > 0 && d0 > 0) h.scale.set((headW * 1.0) / w0, 1, (headD * 1.12) / d0);
+        if (w0 > 0 && d0 > 0) h.scale.set((headW * 1.06) / w0, 0.85, (headD * 1.16) / d0);
         h.updateMatrixWorld(true);
         const b = new THREE.Box3().setFromObject(h);
         const c = b.getCenter(new THREE.Vector3());
@@ -129,6 +129,27 @@ export function makeActor(key, opts = {}){
         h.position.z += (anchor.z - c.z) / ws.z;
         h.position.y += (anchor.y - b.max.y) / ws.y;
         if (h.material && h.material.color) h.material.color.multiplyScalar(0.72);
+        // Cut the mesh to the skull. The style is modelled with sheets that hang past the nape and
+        // stand off the temple, which is what makes it read as a mop from behind. Clamp every
+        // vertex into the head's own box, grown slightly: the hair keeps its shape and its
+        // hairline, and it cannot leave the head's silhouette.
+        const g = h.geometry, pos = g.attributes.position;
+        if (!pos) continue;
+        const inv = h.matrixWorld.clone().invert();
+        const v = new THREE.Vector3();
+        const lo = new THREE.Vector3(headWorld.min.x - headW * 0.05, headWorld.min.y + headH * 0.44, headWorld.min.z - headD * 0.07);
+        const hi = new THREE.Vector3(headWorld.max.x + headW * 0.04, headWorld.max.y + headH * 0.12, headWorld.max.z + headD * 0.06);
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(h.matrixWorld);
+          v.x = Math.min(hi.x, Math.max(lo.x, v.x));
+          v.y = Math.min(hi.y, Math.max(lo.y, v.y));
+          v.z = Math.min(hi.z, Math.max(lo.z, v.z));
+          v.applyMatrix4(inv);
+          pos.setXYZ(i, v.x, v.y, v.z);
+        }
+        pos.needsUpdate = true;
+        g.computeVertexNormals();
+        g.computeBoundingBox(); g.computeBoundingSphere();
       }
     }
     const hairParts = [];

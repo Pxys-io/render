@@ -414,7 +414,10 @@ function addHair(head, style, base, headS){
   const hm = hairMat(base);
   const hmDark = hairMat(new THREE.Color(base).multiplyScalar(0.72).getHex());
   const S = headS;
-  const cap=(w,h,d,x,y,z)=>{ const m=rbox(w,h,d,Math.min(0.06,Math.min(w,h,d)*0.3),hm,x,y,z,head); m.userData.facePart=true; return m; };
+  // Every piece used to be built at or above 1.0 head widths, so the hair stood off the skull at
+  // the temples and read as a hat. Inside the silhouette now: 0.94 across, and the front pieces
+  // narrower still, so the hair sits on the head instead of over it.
+  const cap=(w,h,d,x,y,z)=>{ const m=rbox(w*0.94,h,d*0.94,Math.min(0.06,Math.min(w,h,d)*0.3),hm,x*0.94,y,z*0.94,head); m.userData.facePart=true; return m; };
   switch(style){
     case 'bowl':
       cap(S*1.06,0.20,S*1.06,0,S*0.40,0);
