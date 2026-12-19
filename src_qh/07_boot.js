@@ -455,6 +455,9 @@ function updatePeopleContact(){
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
       blob=new THREE.Mesh(new THREE.PlaneGeometry(1.16,1.16),PEOPLEMAT.clone());
+      // a contact patch that measures as no step at the shoe is not a contact patch: the texture
+      // alone was too soft to darken the paving, so the colour is pulled down under it
+      blob.material.color.setScalar(0.42);
       blob.rotation.x=-Math.PI/2; blob.renderOrder=2; scene.add(blob);
       blob.userData.contactOnly=true;
       peopleContact.set(g,blob);

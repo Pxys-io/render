@@ -125,7 +125,7 @@ export function makeActor(key, opts = {}){
         h.visible = true;
         const b0 = new THREE.Box3().setFromObject(h);
         const w0 = b0.max.x - b0.min.x, d0 = b0.max.z - b0.min.z;
-        if (w0 > 0 && d0 > 0) h.scale.set((headW * 1.06) / w0, 0.85, (headD * 1.16) / d0);
+        if (w0 > 0 && d0 > 0) h.scale.set((headW * 0.99) / w0, 0.85, (headD * 1.04) / d0);
         h.updateMatrixWorld(true);
         const b = new THREE.Box3().setFromObject(h);
         const c = b.getCenter(new THREE.Vector3());
@@ -144,6 +144,16 @@ export function makeActor(key, opts = {}){
           v.x = Math.min(hi.x, Math.max(lo.x, v.x));
           v.y = Math.min(hi.y, Math.max(lo.y, v.y));
           v.z = Math.min(hi.z, Math.max(lo.z, v.z));
+          // the clamp leaves a flat horizontal cut at the jaw; from behind that reads as a brim.
+          // the lower band is tapered toward the skull so the mass ends in a shape, not a ledge
+          const cutY = headWorld.min.y + headH * 0.40;
+          const bandTop = headWorld.min.y + headH * 0.62;
+          if (v.y < bandTop) {
+            const u = Math.max(0, Math.min(1, (v.y - cutY) / (bandTop - cutY)));
+            const s2 = 0.80 + 0.20 * u;
+            v.x = (headWorld.max.x + headWorld.min.x) / 2 + (v.x - (headWorld.max.x + headWorld.min.x) / 2) * s2;
+            v.z = (headWorld.max.z + headWorld.min.z) / 2 + (v.z - (headWorld.max.z + headWorld.min.z) / 2) * s2;
+          }
           v.applyMatrix4(inv);
           pos.setXYZ(i, v.x, v.y, v.z);
         }
@@ -153,7 +163,7 @@ export function makeActor(key, opts = {}){
       }
       // The mesh has a hole at the crown - the skull showed through it from behind. A filler
       // facet in the hair colour sits just under the mesh's surface, so a gap reads as hair.
-      facet(hs.x * 0.88, hs.y * 0.30, hs.z * 0.88, hc.x, hb.max.y - hs.y * 0.14, hc.z - hs.z * 0.02, 0, 'HairFill');
+      facet(hs.x * 0.80, hs.y * 0.30, hs.z * 0.86, hc.x, hb.max.y - hs.y * 0.26, hc.z - hs.z * 0.02, 0, 'HairFill');
     } else if (builtHair) {
       // A built cap of hair for the actor the grey mesh leaves bald on top: one mass over the
       // skull, a fringe that meets the brow, temples, and a nape that stops at the jaw line.

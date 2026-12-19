@@ -2216,11 +2216,11 @@ SH.qh_city_pass=(t,D)=>{
   // he walks out of frame left: body turned away from the lens and into profile, so the frame
   // has a direction and the empty street is where he is going
   pose(qh40,CITY_POS.x+0.0,CITY_POS.z+1.0,-2.12,0);
-  walk(qh40,t,1.15,0.5);
+  walk(qh40,t,1.15,0.30);
   qh40.group.position.y=0;
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(CITY_POS,V(1.9,1.96,6.1), V(-1.10,1.12,1.0), 50); shake(t,0.002);
+  camIn(CITY_POS,V(1.60,1.96,6.1), V(-1.10,1.12,1.0), 50); shake(t,0.002);
 };
 // 24. he waits and listens
 SH.qh_city_wait=(t,D)=>{
@@ -2902,6 +2902,9 @@ function updatePeopleContact(){
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
       blob=new THREE.Mesh(new THREE.PlaneGeometry(1.16,1.16),PEOPLEMAT.clone());
+      // a contact patch that measures as no step at the shoe is not a contact patch: the texture
+      // alone was too soft to darken the paving, so the colour is pulled down under it
+      blob.material.color.setScalar(0.42);
       blob.rotation.x=-Math.PI/2; blob.renderOrder=2; scene.add(blob);
       blob.userData.contactOnly=true;
       peopleContact.set(g,blob);
