@@ -14,7 +14,7 @@ permissions:
 
 env:
   FPS: 24
-  TOTAL_FRAMES: 3161
+  TOTAL_FRAMES: 4085
   SOURCE_RUN: '50524587994'
 
 jobs:
