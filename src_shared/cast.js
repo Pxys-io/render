@@ -4,6 +4,7 @@
 // adapter lifts each character by that amount and the group's origin becomes the ground.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const CAST_FILES = {
   ginger_woman:      'cast01_ginger_woman.glb',
@@ -48,10 +49,7 @@ export function makeActor(key, opts = {}){
   model.position.y = -bb.min.y * s;                // feet on the group origin
   model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
 
-  // The exported hair is a shell of overlapping shards that reads as a shredded mass at any
-  // distance and in every shot. Replace it with a solid cap fitted to the head: one surface, the
-  // hair's own colour, and a rim that catches the key light. The original meshes are hidden rather
-  // than removed so nothing else that looks them up by name breaks.
+  // Retain distinct cast colours, but replace the painted face and fragmented hair with geometry.
   let headMesh = null;
   const hairMeshes = [];
   model.traverse(o => {
@@ -61,32 +59,33 @@ export function makeActor(key, opts = {}){
     if (n.includes('hair')) hairMeshes.push(o);
   });
   if (headMesh) {
-    const hb = new THREE.Box3().setFromObject(headMesh);
+    // Fit in model space, including the inverse translation from the foot lift. Dividing
+    // world coordinates by scale alone put the added geometry an entire head above the actor.
+    model.updateMatrixWorld(true);
+    headMesh.geometry.computeBoundingBox();
+    const headToModel = model.matrixWorld.clone().invert().multiply(headMesh.matrixWorld);
+    const hb = headMesh.geometry.boundingBox.clone().applyMatrix4(headToModel);
     const hc = hb.getCenter(new THREE.Vector3());
     const hs = hb.getSize(new THREE.Vector3());
     let colour = new THREE.Color(0x3a2a20);
     if (hairMeshes.length && hairMeshes[0].material && hairMeshes[0].material.color) colour = hairMeshes[0].material.color.clone().multiplyScalar(0.62);
     for (const h of hairMeshes) h.visible = false;
     const capMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.62, metalness: 0.03 });
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(Math.max(hs.x, hs.z) * 0.60, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), capMat);
-    cap.scale.set(1.00, 0.80, 0.98);
-    cap.position.set(hc.x, hb.max.y - hs.y * 0.20, hc.z - hs.z * 0.06);
-    cap.rotation.x = -0.10;
-    cap.castShadow = true; cap.receiveShadow = true;
-    cap.name = 'HairCap';
-    model.add(cap);
-    // a hairline is not a straight edge: one shaped plane across the brow, lower on one side
-    // hairline: two planes at different angles, the lower one coming down past the brow on one side
-    const fringeA = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.66, hs.y * 0.15, hs.z * 0.26), capMat);
-    fringeA.position.set(hc.x - hs.x * 0.16, hb.max.y - hs.y * 0.22, hc.z + hs.z * 0.16);
-    fringeA.rotation.set(-0.22, 0.10, 0.20); fringeA.castShadow = true; fringeA.name = 'HairFringeA';
-    const fringeB = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.40, hs.y * 0.26, hs.z * 0.22), capMat);
-    fringeB.position.set(hc.x + hs.x * 0.22, hb.max.y - hs.y * 0.34, hc.z + hs.z * 0.12);
-    fringeB.rotation.set(-0.10, -0.16, -0.26); fringeB.castShadow = true; fringeB.name = 'HairFringeB';
-    model.add(fringeA); model.add(fringeB);
+    // Five fitted masses: crowned top, raked fringe, two temples, and nape.
+    const slab = (w, h, d, x, y, z, rx = 0, ry = 0, rz = 0, name = 'HairSlab') => {
+      const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 1, Math.min(w,h,d)*0.24), capMat);
+      m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
+      m.castShadow = true; m.receiveShadow = true; m.name = name; model.add(m); return m;
+    };
+    const cap = slab(hs.x * 1.015, hs.y * 0.34, hs.z * 1.025, hc.x, hb.max.y - hs.y * 0.11, hc.z - hs.z * 0.04, 0.04, 0, 0, 'HairCrown');
+    const fringeA = slab(hs.x * 0.83, hs.y * 0.23, hs.z * 0.36, hc.x - hs.x * 0.12, hb.max.y - hs.y * 0.30, hc.z + hs.z * 0.36, -0.24, 0.10, 0.18, 'HairFringeA');
+    const templeL = slab(hs.x * 0.14, hs.y * 0.40, hs.z * 0.34, hc.x - hs.x * 0.46, hc.y + hs.y * 0.02, hc.z + hs.z * 0.12, 0, 0, 0.06, 'HairTempleL');
+    const templeR = slab(hs.x * 0.14, hs.y * 0.40, hs.z * 0.34, hc.x + hs.x * 0.46, hc.y + hs.y * 0.02, hc.z + hs.z * 0.12, 0, 0, -0.06, 'HairTempleR');
+    const nape = slab(hs.x * 0.90, hs.y * 0.34, hs.z * 0.22, hc.x, hc.y - hs.y * 0.10, hc.z - hs.z * 0.44, 0.10, 0, 0, 'HairNape');
 
     // face geometry: a face is a shape, not a decal. Everything is sized from the head's own box.
-    const skin = new THREE.MeshStandardMaterial({ color: colour.clone().lerp(new THREE.Color(0xd8a882), 0.86), roughness: 0.72 });
+    const skin = new THREE.MeshStandardMaterial({ color: key === 'ginger_woman' ? 0xa77c6b : 0xefcfb4, roughness: 0.76 });
+    headMesh.material = skin;
     const dark = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.55 });
     const white = new THREE.MeshStandardMaterial({ color: 0xf2f0e8, roughness: 0.28 });
     const front = hb.max.z;
@@ -97,30 +96,54 @@ export function makeActor(key, opts = {}){
       m.castShadow = true; m.name = name; model.add(m); parts.push(m); return m;
     };
     // brow: narrower than the head and inset, so it never runs proud of the silhouette
-    add(new THREE.BoxGeometry(hs.x * 0.62, hs.y * 0.075, hs.z * 0.10), skin, hc.x, hc.y + hs.y * 0.19, front - hs.z * 0.01, 0, 0, 'Brow');
+    add(new RoundedBoxGeometry(hs.x * 0.59, hs.y * 0.083, hs.z * 0.10, 1, hs.y*0.025), skin, hc.x, hc.y + hs.y * 0.19, front - hs.z * 0.01, 0, 0, 'Brow');
     // bridge: joins the brow to the nose so they read as one form
     add(new THREE.BoxGeometry(hs.x * 0.14, hs.y * 0.16, hs.z * 0.16), skin, hc.x, hc.y + hs.y * 0.09, front + hs.z * 0.03, 0, 0, 'NoseBridge');
     // nose: more depth, and it sits proud of the face plane
-    add(new THREE.BoxGeometry(hs.x * 0.15, hs.y * 0.20, hs.z * 0.30), skin, hc.x, hc.y - hs.y * 0.03, front + hs.z * 0.13, 0, 0, 'Nose');
-    add(new THREE.BoxGeometry(hs.x * 0.30, hs.y * 0.05, hs.z * 0.10), dark, hc.x, hc.y - hs.y * 0.21, front + hs.z * 0.03, 0, 0, 'Mouth');
+    add(new RoundedBoxGeometry(hs.x * 0.14, hs.y * 0.16, hs.z * 0.16, 1, hs.y*0.034), skin, hc.x, hc.y - hs.y * 0.03, front + hs.z * 0.055, 0, 0, 'Nose');
+    add(new RoundedBoxGeometry(hs.x * 0.23, hs.y * 0.075, hs.z * 0.06, 1, hs.y * 0.022), new THREE.MeshStandardMaterial({color:skin.color.clone().multiplyScalar(0.50),roughness:0.64}), hc.x, hc.y - hs.y * 0.23, front - hs.z * 0.026, 0, 0, 'Mouth');
     for (const sx of [-1, 1]) {
       // socket: a shallow dark disc, not a hole; the eye sits proud of it and catches the key
-      const sock = add(new THREE.SphereGeometry(hs.x * 0.115, 14, 10), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.005, 0, 0, 'EyeSocket');
+      const sock = add(new THREE.SphereGeometry(hs.x * 0.077, 14, 10), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.005, 0, 0, 'EyeSocket');
       sock.scale.z = 0.38;
-      add(new THREE.SphereGeometry(hs.x * 0.062, 12, 10), white, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.055, 0, 0, 'Eye');
-      add(new THREE.SphereGeometry(hs.x * 0.026, 10, 8), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.105, 0, 0, 'Pupil');
+      add(new THREE.SphereGeometry(hs.x * 0.056, 12, 10), white, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.021, 0, 0, 'Eye');
+      add(new THREE.SphereGeometry(hs.x * 0.026, 10, 8), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.055, 0, 0, 'Pupil');
     }
 
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
     // down by the same factor about the head's own centre, so proportions inside the face hold.
     const k = 0.84;
-    const shrink = (obj) => {
-      obj.position.set(hc.x + (obj.position.x - hc.x) * k, hc.y + (obj.position.y - hc.y) * k, hc.z + (obj.position.z - hc.z) * k);
-      obj.scale.multiplyScalar(k);
-    };
-    headMesh.scale.multiplyScalar(k); shrink(headMesh);
-    shrink(cap); shrink(fringeA); shrink(fringeB);
-    for (const p2 of parts) shrink(p2);
+    // Shrink about the centre of the lower rim so the head keeps its seat on the torso.
+    const seat = new THREE.Vector3(hc.x, hb.min.y, hc.z);
+    const seatInParent = headMesh.parent.worldToLocal(model.localToWorld(seat.clone()));
+    headMesh.position.sub(seatInParent).multiplyScalar(k).add(seatInParent);
+    headMesh.scale.multiplyScalar(k);
+    const movingHead = model.getObjectByName('Head') || headMesh;
+    // The cap exports are separate sibling meshes. Seat them against the smaller crown and
+    // attach them to the head pivot, or the brim hangs above a head that turns underneath it.
+    if (['ethan','dark_cap_man','flat_cap_man'].includes(key)) {
+      const toModel = model.matrixWorld.clone().invert();
+      const hats = [];
+      model.traverse(o => {
+        if (!o.isMesh || !o.visible || o === headMesh || !o.geometry) return;
+        o.geometry.computeBoundingBox();
+        const b = o.geometry.boundingBox.clone().applyMatrix4(toModel.clone().multiply(o.matrixWorld));
+        if (b.min.y > hb.max.y - hs.y*0.25 && b.max.y < hb.max.y + hs.y*1.1) hats.push(o);
+      });
+      for (const hat of hats) {
+        model.attach(hat);
+        hat.position.sub(seat).multiplyScalar(k).add(seat);
+        hat.position.y -= hs.y*0.078;
+        hat.scale.multiplyScalar(k);
+        movingHead.attach(hat);
+      }
+    }
+    for (const part of [cap, fringeA, templeL, templeR, nape, ...parts]) {
+      part.position.sub(seat).multiplyScalar(k).add(seat);
+      part.scale.multiplyScalar(k);
+      movingHead.attach(part); // preserve fit, then follow the same pivot when the actor turns
+    }
+
   }
 
   // hands: an arm that ends in a cut plane reads as a white box, so each forearm gets a block
@@ -132,13 +155,15 @@ export function makeActor(key, opts = {}){
     if (!limb.length) continue;
     const lb = new THREE.Box3();
     for (const m of limb) lb.union(new THREE.Box3().setFromObject(m));
+    lb.applyMatrix4(model.matrixWorld.clone().invert());
     const lc = lb.getCenter(new THREE.Vector3());
     const ls = lb.getSize(new THREE.Vector3());
     const handMat = new THREE.MeshStandardMaterial({ color: 0xc89a78, roughness: 0.75 });
-    const hand = new THREE.Mesh(new THREE.BoxGeometry(ls.x * 0.95, ls.y * 0.26, ls.z * 0.95), handMat);
+    const hand = new THREE.Mesh(new RoundedBoxGeometry(ls.x * 0.81, ls.y * 0.18, ls.z * 0.85, 1, ls.y * 0.025), handMat);
     hand.position.set(lc.x, lb.min.y + ls.y * 0.10, lc.z);
     hand.castShadow = true; hand.receiveShadow = true; hand.name = 'HandMesh' + side;
     model.add(hand);
+    armGroup.attach(hand);
   }
 
   const group = new THREE.Group();

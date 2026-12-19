@@ -29,7 +29,11 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
   // doors
   for(const side of [-1,1]) for(const z of [-4.6,-2.0,1.4,4.6]){
     const d=new THREE.Group(); d.position.set(side*1.28,0,z); d.rotation.y=side>0?-Math.PI/2:Math.PI/2; hall.add(d);
-    box(1.0,2.2,0.12,M(0x5a3a24,{roughness:0.8}),0,1.1,0,d);
+    const doorWood=new THREE.MeshStandardMaterial({map:WOOD,color:0x824a36,roughness:0.80,bumpMap:GRAIN,bumpScale:0.018});
+    rbox(1.0,2.2,0.12,0.018,MAT.woodDark,0,1.1,0,d);
+    for (const k of [-1,1]) rbox(0.105,2.17,0.055,0.012,doorWood,k*0.445,1.1,0.085,d);
+    for (const y of [0.09,1.12,2.12]) rbox(0.84,0.13,0.064,0.014,doorWood,0,y,0.09,d);
+    for (const y of [0.60,1.62]) rbox(0.74,0.88,0.052,0.018,doorWood,0,y,0.061,d);
     box(1.16,0.16,0.2,M(0xd8ccb4,{roughness:0.9}),0,2.28,0,d);
     box(0.08,0.08,0.16,MAT.bronze,0.34,1.05,0.06,d);
     box(0.9,0.06,0.14,MAT.woodDark,0,0.03,0.02,d);

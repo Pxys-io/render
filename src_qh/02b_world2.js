@@ -115,7 +115,10 @@ const gull1=gull(), gull2=gull(), gull3=gull();
 const lamps=[];
 function streetLamp(x,z){
   const g2=new THREE.Group(); g2.position.set(x,2.4,z); ground.add(g2);
-  cyl(0.09,0.13,4.6,8,MAT.iron,0,2.3,0,g2);
+  const enamel=M(0x303d40,{metalness:0.45,roughness:0.52});
+  cyl(0.091,0.13,4.6,10,enamel,0,2.3,0,g2);
+  cyl(0.16,0.22,0.46,10,enamel,0,0.23,0,g2);
+  for (const y of [0.52,1.02,4.26]) cyl(0.127,0.127,0.048,10,MAT.bronzeDark,0,y,0,g2);
   box(0.5,0.1,0.5,MAT.iron,0,4.6,0,g2);
   const bulb=box(0.36,0.5,0.36,lampMat(0xffd9a0,0.6),0,4.9,0,g2);
   const gl=sprite(glowTex(255,190,120),0xffc080,4.4,g2,0.22); gl.position.y=4.9;

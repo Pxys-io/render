@@ -35,6 +35,8 @@ const world=new THREE.Group(); scene.add(world);
 const ground=new THREE.Group(); world.add(ground);
 const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughness:0.95});
 deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(34,17); deckMat.map.needsUpdate=true;
+deckMat.bumpMap=GRAIN.clone(); deckMat.bumpMap.repeat.set(119,61); deckMat.bumpMap.needsUpdate=true;
+deckMat.bumpScale=0.026;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
 wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;
@@ -124,7 +126,10 @@ function cottage(x,z,w,d,h,opts={}){
   const dz=d/2+0.04;
   const doorX=opts.doorX??-w*0.24;
   const doorCol=opts.door??0x7a3a28;
-  box(1.0,2.0,0.14,M(doorCol,{roughness:0.7}),doorX,1.0,dz,g2);
+  const paintedWood = new THREE.MeshStandardMaterial({map:WOOD,color:new THREE.Color(doorCol).lerp(new THREE.Color(0xffffff),0.22),roughness:0.74,bumpMap:GRAIN,bumpScale:0.018});
+  rbox(1.0,2.0,0.14,0.025,MAT.woodDark,doorX,1.0,dz,g2);
+  for(let i=0;i<5;i++) rbox(0.189,1.94,0.06,0.012,paintedWood,doorX+(i-2)*0.193,1.0,dz+0.068,g2);
+  for(const y of [0.28,1.64]) rbox(0.91,0.090,0.06,0.014,paintedWood,doorX,y,dz+0.10,g2);
   box(1.24,0.16,0.22,MAT.stone,doorX,2.08,dz,g2);
   // awning over the door
   if(opts.awning){

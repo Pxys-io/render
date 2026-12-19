@@ -56,12 +56,11 @@ SH.qh_flour=(t,D)=>{
   world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
   lamplitRig(HALL_POS);
-  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.35;
-  keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
+  faceKeyL.intensity=0.65; faceKeyL.position.copy(HALL_POS).add(V(-0.38,1.90,5.55));
   // somebody has to be in this shot: the mother standing over the flour, looking down at it
   mother.group.visible=true;
-  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,0);
+  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,floorAt(HALL_POS.x+0.10,HALL_POS.z+4.3));
   mother.head.rotation.x=0.38; mother.armR.rotation.x=-0.55;
   setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));

@@ -96,10 +96,10 @@ const bedroom=new THREE.Group(); bedroom.position.copy(BED_POS); scene.add(bedro
 const hemi=new THREE.HemisphereLight(0x4a6a90,0x1a1c20,0.55); scene.add(hemi);
 const keyL=new THREE.DirectionalLight(0xbcd2ff,1.2); keyL.castShadow=true;
 keyL.shadow.mapSize.set(2048,2048);
-keyL.shadow.camera.left=-42; keyL.shadow.camera.right=42;
-keyL.shadow.camera.top=42; keyL.shadow.camera.bottom=-42;
-keyL.shadow.camera.near=1; keyL.shadow.camera.far=140;
-keyL.shadow.bias=-0.0009; keyL.shadow.normalBias=0.03;
+keyL.shadow.camera.left=-20; keyL.shadow.camera.right=20;   // tighter frustum: 2048 over 40 units is about 2.1 times the linear shadow resolution the film had
+keyL.shadow.camera.top=20; keyL.shadow.camera.bottom=-20;
+keyL.shadow.camera.near=1; keyL.shadow.camera.far=120;
+keyL.shadow.bias=-0.0003; keyL.shadow.normalBias=0.012;
 scene.add(keyL); scene.add(keyL.target);
 const rimL=new THREE.DirectionalLight(0xff9a55,1.0); scene.add(rimL);
 const fillL=new THREE.DirectionalLight(0x4a7a9a,0.4); scene.add(fillL);

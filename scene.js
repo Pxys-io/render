@@ -703,6 +703,8 @@ const world=new THREE.Group(); scene.add(world);
 const ground=new THREE.Group(); world.add(ground);
 const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughness:0.95});
 deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(34,17); deckMat.map.needsUpdate=true;
+deckMat.bumpMap=GRAIN.clone(); deckMat.bumpMap.repeat.set(119,61); deckMat.bumpMap.needsUpdate=true;
+deckMat.bumpScale=0.026;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
 wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;
@@ -792,7 +794,10 @@ function cottage(x,z,w,d,h,opts={}){
   const dz=d/2+0.04;
   const doorX=opts.doorX??-w*0.24;
   const doorCol=opts.door??0x7a3a28;
-  box(1.0,2.0,0.14,M(doorCol,{roughness:0.7}),doorX,1.0,dz,g2);
+  const paintedWood = new THREE.MeshStandardMaterial({map:WOOD,color:new THREE.Color(doorCol).lerp(new THREE.Color(0xffffff),0.22),roughness:0.74,bumpMap:GRAIN,bumpScale:0.018});
+  rbox(1.0,2.0,0.14,0.025,MAT.woodDark,doorX,1.0,dz,g2);
+  for(let i=0;i<5;i++) rbox(0.189,1.94,0.06,0.012,paintedWood,doorX+(i-2)*0.193,1.0,dz+0.068,g2);
+  for(const y of [0.28,1.64]) rbox(0.91,0.090,0.06,0.014,paintedWood,doorX,y,dz+0.10,g2);
   box(1.24,0.16,0.22,MAT.stone,doorX,2.08,dz,g2);
   // awning over the door
   if(opts.awning){
@@ -1065,7 +1070,10 @@ const gull1=gull(), gull2=gull(), gull3=gull();
 const lamps=[];
 function streetLamp(x,z){
   const g2=new THREE.Group(); g2.position.set(x,2.4,z); ground.add(g2);
-  cyl(0.09,0.13,4.6,8,MAT.iron,0,2.3,0,g2);
+  const enamel=M(0x303d40,{metalness:0.45,roughness:0.52});
+  cyl(0.091,0.13,4.6,10,enamel,0,2.3,0,g2);
+  cyl(0.16,0.22,0.46,10,enamel,0,0.23,0,g2);
+  for (const y of [0.52,1.02,4.26]) cyl(0.127,0.127,0.048,10,MAT.bronzeDark,0,y,0,g2);
   box(0.5,0.1,0.5,MAT.iron,0,4.6,0,g2);
   const bulb=box(0.36,0.5,0.36,lampMat(0xffd9a0,0.6),0,4.9,0,g2);
   const gl=sprite(glowTex(255,190,120),0xffc080,4.4,g2,0.22); gl.position.y=4.9;
@@ -1305,7 +1313,11 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
   // doors
   for(const side of [-1,1]) for(const z of [-4.6,-2.0,1.4,4.6]){
     const d=new THREE.Group(); d.position.set(side*1.28,0,z); d.rotation.y=side>0?-Math.PI/2:Math.PI/2; hall.add(d);
-    box(1.0,2.2,0.12,M(0x5a3a24,{roughness:0.8}),0,1.1,0,d);
+    const doorWood=new THREE.MeshStandardMaterial({map:WOOD,color:0x824a36,roughness:0.80,bumpMap:GRAIN,bumpScale:0.018});
+    rbox(1.0,2.2,0.12,0.018,MAT.woodDark,0,1.1,0,d);
+    for (const k of [-1,1]) rbox(0.105,2.17,0.055,0.012,doorWood,k*0.445,1.1,0.085,d);
+    for (const y of [0.09,1.12,2.12]) rbox(0.84,0.13,0.064,0.014,doorWood,0,y,0.09,d);
+    for (const y of [0.60,1.62]) rbox(0.74,0.88,0.052,0.018,doorWood,0,y,0.061,d);
     box(1.16,0.16,0.2,M(0xd8ccb4,{roughness:0.9}),0,2.28,0,d);
     box(0.08,0.08,0.16,MAT.bronze,0.34,1.05,0.06,d);
     box(0.9,0.06,0.14,MAT.woodDark,0,0.03,0.02,d);
@@ -1506,10 +1518,10 @@ const bedroom=new THREE.Group(); bedroom.position.copy(BED_POS); scene.add(bedro
 const hemi=new THREE.HemisphereLight(0x4a6a90,0x1a1c20,0.55); scene.add(hemi);
 const keyL=new THREE.DirectionalLight(0xbcd2ff,1.2); keyL.castShadow=true;
 keyL.shadow.mapSize.set(2048,2048);
-keyL.shadow.camera.left=-42; keyL.shadow.camera.right=42;
-keyL.shadow.camera.top=42; keyL.shadow.camera.bottom=-42;
-keyL.shadow.camera.near=1; keyL.shadow.camera.far=140;
-keyL.shadow.bias=-0.0009; keyL.shadow.normalBias=0.03;
+keyL.shadow.camera.left=-20; keyL.shadow.camera.right=20;   // tighter frustum: 2048 over 40 units is about 2.1 times the linear shadow resolution the film had
+keyL.shadow.camera.top=20; keyL.shadow.camera.bottom=-20;
+keyL.shadow.camera.near=1; keyL.shadow.camera.far=120;
+keyL.shadow.bias=-0.0003; keyL.shadow.normalBias=0.012;
 scene.add(keyL); scene.add(keyL.target);
 const rimL=new THREE.DirectionalLight(0xff9a55,1.0); scene.add(rimL);
 const fillL=new THREE.DirectionalLight(0x4a7a9a,0.4); scene.add(fillL);
@@ -2008,12 +2020,11 @@ SH.qh_flour=(t,D)=>{
   world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
   lamplitRig(HALL_POS);
-  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.35;
-  keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
+  faceKeyL.intensity=0.65; faceKeyL.position.copy(HALL_POS).add(V(-0.38,1.90,5.55));
   // somebody has to be in this shot: the mother standing over the flour, looking down at it
   mother.group.visible=true;
-  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,0);
+  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,floorAt(HALL_POS.x+0.10,HALL_POS.z+4.3));
   mother.head.rotation.x=0.38; mother.armR.rotation.x=-0.55;
   setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
@@ -2634,6 +2645,7 @@ window.IDPASS=(t,opts)=>{
   const IDM=window.__idMats;
   const saved=[];
   scene.traverse(obj=>{
+    if(obj.userData.contactOnly){ saved.push([obj,obj.material,obj.visible]); obj.visible=false; return; }
     if(!obj.isMesh && !obj.isPoints && !obj.isSprite) return;
     const owner=idOwner(obj);
     const col=IDPALETTE.find(p=>p[0]===owner);
@@ -2655,7 +2667,7 @@ window.IDPASS=(t,opts)=>{
   rt.dispose();
   // restore
   scene.background=bg; r.setClearColor(clear,clearA);
-  for(const [obj,mat] of saved){ obj.material=mat; }
+  for(const [obj,mat,vis] of saved){ obj.material=mat; if(vis!==undefined) obj.visible=vis; }
   for(const g of tagged){ delete g.userData.__idTag; }
   // count
   const counts={}; const border={};
@@ -2698,6 +2710,26 @@ window.IDPASS=(t,opts)=>{
   return {t, shot:(shotAt(t)||{}).name, w, h, subs:out, clearance:clr};
 };
 
+const peopleContact = new Map();
+function updatePeopleContact(){
+  for(const a of [...qhCast,...crowd,walker]){
+    const g = a.group;
+    let blob = peopleContact.get(g);
+    const on = g.visible && (hall.visible || world.visible);
+    if(!on){ if(blob) blob.visible=false; continue; }
+    if(!blob){
+      blob=contactShadow(scene,0,0,0,0.43,0.72);
+      blob.userData.contactOnly=true;
+      peopleContact.set(g,blob);
+    }
+    const {x,z}=g.position;
+    const inRoom=roomAt(x,z);
+    const floor = inRoom ? 0.044 : floorAt(x,z);
+    blob.visible = g.position.y-floor<0.16;
+    blob.position.set(x,floor+0.012,z);
+    blob.scale.set(0.88,0.66,1);
+  }
+}
 window.renderAt=(t)=>{
   const s=shotAt(t);
   const D=Math.max(s.end-s.start,0.001);
@@ -2740,12 +2772,22 @@ window.renderAt=(t)=>{
         const p0=new THREE.Vector3(); g.getWorldPosition(p0);
         const fwd=new THREE.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())).normalize();
         const toCam=cam.position.clone().sub(p0).normalize();
-        if(fwd.dot(toCam) < 0.30){
+        if(base==='qh_mother_close' || fwd.dot(toCam) < 0.56){
           g.rotation.y=Math.atan2(toCam.x,toCam.z);   // turn to the lens, measured not typed
           g.updateWorldMatrix(true,true);
         }
       }
     }catch(e){}
+  }
+  // Keep the sun direction from the shot rig. Translate its shadow coverage, not the angle,
+  // so the actor does not drop out of the shadow atlas as the camera moves to another set.
+  if(world.visible && keyL.intensity>0){
+    const g = ACT[s.subject]?.()?.group;
+    const anchor = g?.visible ? g.getWorldPosition(new THREE.Vector3()) : crowd.some(c=>c.group.visible) ? crowdCentre() : null;
+    if(anchor){
+      const d=anchor.clone().sub(keyL.target.position);
+      keyL.position.add(d); keyL.target.position.add(d);
+    }
   }
   const subjFail=checkSubject(s);
   if(subjFail){
@@ -2754,6 +2796,7 @@ window.renderAt=(t)=>{
     if(STRICT) throw new Error(msg);
   }
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
+  updatePeopleContact();
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
   updateFocus();

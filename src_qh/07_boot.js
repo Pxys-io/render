@@ -378,6 +378,7 @@ window.IDPASS=(t,opts)=>{
   const IDM=window.__idMats;
   const saved=[];
   scene.traverse(obj=>{
+    if(obj.userData.contactOnly){ saved.push([obj,obj.material,obj.visible]); obj.visible=false; return; }
     if(!obj.isMesh && !obj.isPoints && !obj.isSprite) return;
     const owner=idOwner(obj);
     const col=IDPALETTE.find(p=>p[0]===owner);
@@ -399,7 +400,7 @@ window.IDPASS=(t,opts)=>{
   rt.dispose();
   // restore
   scene.background=bg; r.setClearColor(clear,clearA);
-  for(const [obj,mat] of saved){ obj.material=mat; }
+  for(const [obj,mat,vis] of saved){ obj.material=mat; if(vis!==undefined) obj.visible=vis; }
   for(const g of tagged){ delete g.userData.__idTag; }
   // count
   const counts={}; const border={};
@@ -442,6 +443,26 @@ window.IDPASS=(t,opts)=>{
   return {t, shot:(shotAt(t)||{}).name, w, h, subs:out, clearance:clr};
 };
 
+const peopleContact = new Map();
+function updatePeopleContact(){
+  for(const a of [...qhCast,...crowd,walker]){
+    const g = a.group;
+    let blob = peopleContact.get(g);
+    const on = g.visible && (hall.visible || world.visible);
+    if(!on){ if(blob) blob.visible=false; continue; }
+    if(!blob){
+      blob=contactShadow(scene,0,0,0,0.43,0.72);
+      blob.userData.contactOnly=true;
+      peopleContact.set(g,blob);
+    }
+    const {x,z}=g.position;
+    const inRoom=roomAt(x,z);
+    const floor = inRoom ? 0.044 : floorAt(x,z);
+    blob.visible = g.position.y-floor<0.16;
+    blob.position.set(x,floor+0.012,z);
+    blob.scale.set(0.88,0.66,1);
+  }
+}
 window.renderAt=(t)=>{
   const s=shotAt(t);
   const D=Math.max(s.end-s.start,0.001);
@@ -484,12 +505,22 @@ window.renderAt=(t)=>{
         const p0=new THREE.Vector3(); g.getWorldPosition(p0);
         const fwd=new THREE.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())).normalize();
         const toCam=cam.position.clone().sub(p0).normalize();
-        if(fwd.dot(toCam) < 0.30){
+        if(base==='qh_mother_close' || fwd.dot(toCam) < 0.56){
           g.rotation.y=Math.atan2(toCam.x,toCam.z);   // turn to the lens, measured not typed
           g.updateWorldMatrix(true,true);
         }
       }
     }catch(e){}
+  }
+  // Keep the sun direction from the shot rig. Translate its shadow coverage, not the angle,
+  // so the actor does not drop out of the shadow atlas as the camera moves to another set.
+  if(world.visible && keyL.intensity>0){
+    const g = ACT[s.subject]?.()?.group;
+    const anchor = g?.visible ? g.getWorldPosition(new THREE.Vector3()) : crowd.some(c=>c.group.visible) ? crowdCentre() : null;
+    if(anchor){
+      const d=anchor.clone().sub(keyL.target.position);
+      keyL.position.add(d); keyL.target.position.add(d);
+    }
   }
   const subjFail=checkSubject(s);
   if(subjFail){
@@ -498,6 +529,7 @@ window.renderAt=(t)=>{
     if(STRICT) throw new Error(msg);
   }
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
+  updatePeopleContact();
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
   updateFocus();
