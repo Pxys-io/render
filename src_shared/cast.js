@@ -144,9 +144,9 @@ export function makeActor(key, opts = {}){
     ];
     // the vendored head box is nearly twice as wide as it is tall, which is why every fix on it
     // read as a bowl. The skull is narrowed and lifted here: a head has to be taller than wide.
-    const HEAD_X = 0.80, HEAD_Y = 1.60;
+    const HEAD_X = 0.56, HEAD_Y = 1.00, SKULL_X = 0.44, SKULL_Y = 1.00;
     const skullRings = prof.map(([f, wf, df]) =>
-      ringPts(hc.x, hb.min.y + hs.y * f * HEAD_Y, hc.z, hs.x * wf * HEAD_X, hs.z * df, 0.16));
+      ringPts(hc.x, hb.min.y + hs.y * f * SKULL_Y, hc.z, hs.x * wf * SKULL_X, hs.z * df, 0.16));
     const skullGeo = loft(skullRings, true, true);
     headMesh.geometry = skullGeo;
     headMesh.updateMatrixWorld(true);
@@ -163,10 +163,27 @@ export function makeActor(key, opts = {}){
     // the first hood was a dome twice as wide as it was deep and read as a bowl. Each row is
     // height (in head heights, negative runs down the neck), radial growth, and an x narrowing.
     const hoodSpec = [
-      [-0.26, 0.52, 0.50], [-0.17, 0.66, 0.62], [-0.09, 0.84, 0.80],
-      [-0.02, 1.02, 0.96], [0.06, 1.05, 0.99], [0.16, 1.07, 1.00],
-      [0.28, 1.08, 1.00], [0.42, 1.08, 1.00], [0.56, 1.07, 0.99],
-      [0.70, 1.06, 0.97], [0.83, 1.04, 0.94], [0.94, 1.00, 0.88], [1.04, 0.94, 0.80],
+      [-1.35,0.42,0.4],
+      [-1.15,0.46,0.44],
+      [-0.95,0.5,0.48],
+      [-0.75,0.56,0.53],
+      [-0.55,0.64,0.6],
+      [-0.38,0.74,0.7],
+      [-0.24,0.86,0.82],
+      [-0.12,0.96,0.92],
+      [-0.02,1.03,0.97],
+      [0.06,1.06,1.0],
+      [0.16,1.08,1.0],
+      [0.28,1.09,1.0],
+      [0.42,1.09,1.0],
+      [0.56,1.08,0.99],
+      [0.7,1.07,0.97],
+      [0.82,1.05,0.94],
+      [0.91,1.02,0.91],
+      [0.99,0.95,0.86],
+      [1.04,0.84,0.76],
+      [1.07,0.62,0.56],
+      [1.08,0.3,0.28],
     ];
     const hoodProf = hoodSpec.map(r => r[0]);
     const hoodRings = hoodSpec.map(([f, g, xs]) => hoodRing(f, g, xs));
