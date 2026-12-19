@@ -2192,10 +2192,20 @@ function updateCaptions(t){
 // ---- coverage: lens package and the framing helper used by the split shot list
 const LENS={18:67.4,24:53.1,35:37.8,50:27.0,85:16.1};
 const ACT={boy:()=>qh15, mother:()=>mother, father:()=>father, grandad:()=>grandad,
-           crowd:()=>crowd.find(c=>c.group.visible)||crowd[0],
            ringer:()=>ringer, walker:()=>walker, dog:()=>dog};
 function subjPoint(s){
   if(s && s.isVector3) return {p:s.clone(), s:1};
+  if(s==='crowd'){                      // frame the crowd as a group, not its first member
+    const vis=crowd.filter(c=>c.group.visible);
+    if(!vis.length) return null;
+    const c0=new THREE.Vector3(); let n=0, hh=0;
+    for(const c of vis){ c.group.updateWorldMatrix(true,true);
+      const v=new THREE.Vector3(); c.group.getWorldPosition(v); c0.add(v); n++;
+      try{ const b=new THREE.Box3().setFromObject(c.group); const d=b.max.y-b.min.y; if(d>0.2&&d<6) hh+=d; }catch(e){ hh+=1.8; }
+    }
+    c0.multiplyScalar(1/n);
+    return {p:c0, h:(hh/n)||1.8, s:1};
+  }
   const a=(typeof s==='string')?(ACT[s]?ACT[s]():null):s;
   if(!a) return null;
   const g=a.group||a;
