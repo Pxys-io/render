@@ -33,14 +33,14 @@ const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
 const key = new THREE.DirectionalLight(0xffe3c0, 2.4); key.position.set(-0.7, 0.9, 1.1);
 const rim = new THREE.DirectionalLight(0xbcd6ff, 2.1); rim.position.set(0.8, 0.75, -1.05);
 const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(1.0, -0.2, 0.6);
-const top = new THREE.DirectionalLight(0xfff0d8, 0.75); top.position.set(-0.2, 1.2, -0.4);
+const top = new THREE.DirectionalLight(0xfff0d8, 0.6); top.position.set(-0.2, 1.2, -0.4);
 scene.add(key, rim, fill, top, new THREE.HemisphereLight(0xbfd4ff, 0x2a2118, 0.55));
 
 // --- our standard head, same construction as scene.js avatar()
 const bust = new THREE.Group(); scene.add(bust);
 const skin = new THREE.MeshStandardMaterial({ color: 0xe6b892, roughness: 0.62 });
 const cloth = new THREE.MeshStandardMaterial({ color: 0x3a4450, roughness: 0.8 });
-const head = new THREE.Group(); head.userData.headSize = HEAD; head.userData.headWidth = HEADW; head.userData.headDepth = HEADD; head.userData.hairColor = 0x2a1a12; bust.add(head);
+const head = new THREE.Group(); head.userData.headSize = HEAD; head.userData.headWidth = HEADW; head.userData.headDepth = HEADD; bust.add(head);
 const skullGeo = new RoundedBoxGeometry(HEADW, HEAD, HEADD, 8, HEADW * 0.15);
 { // jaw taper and a softly rounded crown, so the front stays a flat face plane
   const pos = skullGeo.attributes.position;
@@ -128,7 +128,6 @@ window.setView = (v) => {
 };
 window.setStyle = (id, seed = 7, brow = 'regular', beard = false) => {
   current = id;
-  head.userData.hairColor = 0x2a1a12;
   applyHair(head, id, seed);
   buildFace(seed);
   if (head.userData.beardGroup) { head.remove(head.userData.beardGroup); head.userData.beardGroup = null; }
@@ -136,6 +135,7 @@ window.setStyle = (id, seed = 7, brow = 'regular', beard = false) => {
 };
 window.debugStyle = (id) => { const g = applyHair(head, id, 7); if(!g) return null; const b=new THREE.Box3().setFromObject(g); return { pos:[g.position.x,g.position.y,g.position.z], size:[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z], min:[b.min.x,b.min.y,b.min.z], max:[b.max.x,b.max.y,b.max.z], headW:HEADW, headH:HEAD, headD:HEADD }; };
 window.styles = () => Object.entries(HAIR_STYLES).map(([id, s]) => ({ id, label: s.label, licence: s.licence, file: s.file }));
+window.__setYTop = (v) => { const g = head.userData.hairGroup; if (!g) return; const st = HAIR_STYLES[head.userData.hairStyle]; const headS = head.userData.headSize; const box = new THREE.Box3().setFromObject(g.children[0]); g.position.y = headS * 0.5 + v * headS - box.max.y; };
 window.renderOnce = () => { renderer.render(scene, camera); return true; };
 
 await loadHairLibrary();

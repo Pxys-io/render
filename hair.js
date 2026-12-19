@@ -9,18 +9,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // yTop = gap between the top of the head and the top of the mesh, in head heights
 // zOff = forward/back shift in head widths, rotY = turn so the style faces +z
 export const HAIR_STYLES = {
-  buzzed:         { file:'quaternius_buzzed.glb',        label:'Buzzed crop',           licence:'CC0 1.0', fit:1.35, yTop:0.08, zOff:0.02, rotY:0 },
-  buzzed_female:  { file:'quaternius_buzzed_female.glb', label:'Buzzed, long nape',     licence:'CC0 1.0', fit:1.25, yTop:0.08, zOff:0.05, rotY:0 },
-  buns:           { file:'quaternius_buns.glb',          label:'Space buns, sides',           licence:'CC0 1.0', fit:1.38, yTop:0.08, zOff:0.05, rotY:0 },
-  long:           { file:'quaternius_long.glb',          label:'Long, over shoulders',  licence:'CC0 1.0', fit:1.32, yTop:0.08, zOff:0.05, rotY:0 },
-  simple_parted:  { file:'quaternius_simple_parted.glb', label:'Simple side part',      licence:'CC0 1.0', fit:1.25, yTop:0.08, zOff:0.05, rotY:0 },
-  ranger_hood:    { file:'quaternius_ranger_hood.glb',    label:'Ranger hood',           licence:'CC0 1.0', fit:1.95, yTop:0.10, zOff:-0.02, rotY:0 },
-  ponytail:       { file:'micket_ponytail.glb',          label:'Ponytail',              licence:'CC0 1.0', fit:1.22, yTop:0.08, zOff:0.05, rotY:0 },
-  short_punk:     { file:'micket_short_punk.glb',        label:'Short punk',            licence:'CC0 1.0', fit:1.25, yTop:0.08, zOff:0.05, rotY:0 },
-  upcomb:         { file:'micket_upcomb.glb',            label:'Upcomb',                licence:'CC0 1.0', fit:1.25, yTop:0.08, zOff:0.05, rotY:0 },
-  side_parting:   { file:'micket_side_parting.glb',      label:'Side parting',          licence:'CC0 1.0', fit:1.25, yTop:0.08, zOff:0.05, rotY:0 },
-  long_flat:      { file:'micket_long_flat.glb',         label:'Long flat',             licence:'CC0 1.0', fit:1.32, yTop:0.08, zOff:0.05, rotY:0 },
-  dread_ponytail: { file:'tiko_dread_ponytail.glb',      label:'Dread buns, sides',        licence:'CC0 1.0', fit:1.55, yTop:0.08, zOff:0.05, rotY:0 },
+  buzzed:         { file:'quaternius_buzzed.glb',        label:'Buzzed crop',           licence:'CC0 1.0', fit:1.36, yTop:-0.01, zOff:0.02, rotY:0 },
+  buzzed_female:  { file:'quaternius_buzzed_female.glb', label:'Buzzed, long nape',     licence:'CC0 1.0', fit:1.36, yTop:-0.01, zOff:0.05, rotY:0 },
+  buns:           { file:'quaternius_buns.glb',          label:'Space buns, sides',           licence:'CC0 1.0', fit:1.38, yTop:-0.01, zOff:0.05, rotY:0 },
+  long:           { file:'quaternius_long.glb',          label:'Long, over shoulders',  licence:'CC0 1.0', fit:1.32, yTop:-0.01, zOff:0.05, rotY:0 },
+  simple_parted:  { file:'quaternius_simple_parted.glb', label:'Simple side part',      licence:'CC0 1.0', fit:1.36, yTop:-0.01, zOff:0.05, rotY:0 },
+  ranger_hood:    { file:'quaternius_ranger_hood.glb',    label:'Ranger hood',           licence:'CC0 1.0', fit:1.95, yTop:0.02, zOff:-0.02, rotY:0 },
+  ponytail:       { file:'micket_ponytail.glb',          label:'Ponytail',              licence:'CC0 1.0', fit:1.3, yTop:-0.01, zOff:0.05, rotY:0 },
+  short_punk:     { file:'micket_short_punk.glb',        label:'Short punk',            licence:'CC0 1.0', fit:1.34, yTop:-0.01, zOff:0.05, rotY:0 },
+  upcomb:         { file:'micket_upcomb.glb',            label:'Upcomb',                licence:'CC0 1.0', fit:1.36, yTop:-0.01, zOff:0.05, rotY:0 },
+  side_parting:   { file:'micket_side_parting.glb',      label:'Side parting',          licence:'CC0 1.0', fit:1.36, yTop:-0.01, zOff:0.05, rotY:0 },
+  long_flat:      { file:'micket_long_flat.glb',         label:'Long flat',             licence:'CC0 1.0', fit:1.32, yTop:-0.01, zOff:0.05, rotY:0 },
+  dread_ponytail: { file:'tiko_dread_ponytail.glb',      label:'Dread buns, sides',        licence:'CC0 1.0', fit:1.55, yTop:-0.01, zOff:0.05, rotY:0 },
   beard:          { file:'quaternius_beard.glb',         label:'Beard',                 licence:'CC0 1.0', fit:0.86, anchor:[0,-0.20,0.10] },
 };
 
@@ -28,6 +28,9 @@ export const BROWS = {
   regular: { file:'quaternius_eyebrows_regular.glb', label:'Eyebrows, regular', licence:'CC0 1.0' },
   female:  { file:'quaternius_eyebrows_female.glb',  label:'Eyebrows, fine',    licence:'CC0 1.0' },
 };
+
+// hair tones, picked by seed when a character has no explicit colour
+export const HAIR_TINTS = [0x140f0c, 0x241812, 0x3a2418, 0x4d3120, 0x6b4a2c, 0x8f8478];
 
 const loader = new GLTFLoader();
 const meshes = new Map();
@@ -50,8 +53,10 @@ function rnd(seed){
   return () => (x = Math.sin(x * 127.1 + 31.7) * 43758.5453, x - Math.floor(x));
 }
 
+export function hairTint(seed = 0){ const r = rnd(seed * 13 + 5); return HAIR_TINTS[Math.floor(r() * HAIR_TINTS.length)]; }
+
 function hairMaterial(color){
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.46, metalness: 0.0, side: THREE.DoubleSide, flatShading: false });
+  return new THREE.MeshStandardMaterial({ color, roughness: 0.56, metalness: 0.0, side: THREE.DoubleSide, flatShading: false });
 }
 
 // Fits one vendored mesh to the head box and parents it to `head`.
@@ -68,7 +73,7 @@ export function applyHair(head, styleId, seed = 0){
   const g = new THREE.Group();
   const inner = src.clone(true);
   inner.rotation.y = style.rotY;
-  const mat = hairMaterial(head.userData.hairColor ?? 0x2a1a12);
+  const mat = hairMaterial(head.userData.hairColor ?? hairTint(seed));
   inner.traverse(o => { if (o.isMesh){ if (!style.keepMaterial) o.material = mat; o.castShadow = true; o.receiveShadow = false; } });
   g.add(inner);
 
@@ -134,7 +139,7 @@ export function applyFacePiece(head, styleId, seed = 0){
   if (!src || !style || !style.anchor) return null;
   const g = new THREE.Group();
   const inner = src.clone(true);
-  const mat = hairMaterial(head.userData.hairColor ?? 0x2a1a12);
+  const mat = hairMaterial(head.userData.hairColor ?? hairTint(seed));
   inner.traverse(o => { if (o.isMesh){ o.material = mat; o.castShadow = false; } });
   g.add(inner);
   inner.updateMatrixWorld(true);
