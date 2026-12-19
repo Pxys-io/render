@@ -1,0 +1,132 @@
+{
+ "source": "glb",
+ "dir": "cast/glb/",
+ "facing": "+Z",
+ "hideOldCast": true,
+ "rotate": 3.1416,
+ "units": "glTF units; metres = height_units * 0.6086 (cast01 2.826u = 1.72 m), except ethan and lily pinned",
+ "placement": {
+  "ethan": [
+   0.55,
+   8.4,
+   3.1416
+  ],
+  "lily": [
+   -1.3,
+   8.9,
+   3.1416
+  ],
+  "c03": [
+   -3.1,
+   10.2,
+   3.2616
+  ],
+  "c06": [
+   2.3,
+   9.9,
+   2.9916
+  ],
+  "c01": [
+   -4.2,
+   12.4,
+   3.3416
+  ],
+  "c04": [
+   3.6,
+   12.6,
+   2.9416
+  ],
+  "c05": [
+   1.9,
+   11.6,
+   3.2416
+  ],
+  "c02": [
+   -1.9,
+   13.0,
+   3.0416
+  ],
+  "c07": [
+   3.9,
+   14.6,
+   3.2916
+  ],
+  "c08": [
+   -4.0,
+   15.2,
+   2.9616
+  ]
+ },
+ "characters": [
+  {
+   "id": "c01",
+   "name": "ginger woman",
+   "file": "cast01_ginger_woman.glb",
+   "heightMetres": 1.72,
+   "height_units": 2.826
+  },
+  {
+   "id": "c02",
+   "name": "black-haired woman",
+   "file": "cast02_black_haired_woman.glb",
+   "heightMetres": 1.72,
+   "height_units": 2.826
+  },
+  {
+   "id": "c03",
+   "name": "dark-cap man",
+   "file": "cast03_dark_cap_man.glb",
+   "heightMetres": 1.8,
+   "height_units": 2.958
+  },
+  {
+   "id": "c04",
+   "name": "flat-cap man",
+   "file": "cast04_flat_cap_man.glb",
+   "heightMetres": 1.791,
+   "height_units": 2.943
+  },
+  {
+   "id": "c05",
+   "name": "child in yellow",
+   "file": "cast05_child_in_yellow.glb",
+   "heightMetres": 1.239,
+   "height_units": 2.035
+  },
+  {
+   "id": "c06",
+   "name": "blonde in green",
+   "file": "cast06_blonde_in_green.glb",
+   "heightMetres": 1.761,
+   "height_units": 2.894
+  },
+  {
+   "id": "c07",
+   "name": "grey-haired",
+   "file": "cast07_grey_haired.glb",
+   "heightMetres": 1.761,
+   "height_units": 2.894
+  },
+  {
+   "id": "c08",
+   "name": "dark-haired pale jacket",
+   "file": "cast08_dark_haired_pale_jacket.glb",
+   "heightMetres": 1.761,
+   "height_units": 2.894
+  },
+  {
+   "id": "ethan",
+   "name": "Ethan (boy)",
+   "file": "cast09_ethan_boy.glb",
+   "heightMetres": 1.24,
+   "height_units": 2.194
+  },
+  {
+   "id": "lily",
+   "name": "Lily (girl)",
+   "file": "cast10_lily_girl.glb",
+   "heightMetres": 1.2,
+   "height_units": 2.053
+  }
+ ]
+}
