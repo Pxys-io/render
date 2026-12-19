@@ -99,15 +99,19 @@ export function makeActor(key, opts = {}){
       const grey = hsl.s < 0.14 && hsl.l > 0.34;
       colour = grey ? new THREE.Color().setHSL(0.09, 0.04, 0.40) : new THREE.Color(0x241812);
     }
-    // The hair is a real mesh in the glb, a sibling of the head with no transform of its own,
-    // and it is 1.31 head widths across - a lid sitting on the skull. Fit that mesh instead of
-    // hiding it: one uniform scalar about its own origin, then set it down onto the crown.
+    // Two ways to meet one standard: hair is a faceted mass that follows the head, never a
+    // drape, never a bare skull, never anything proud of the silhouette. The vendored meshes
+    // pass it on most of the cast once they are fitted and clamped; the grey one leaves the
+    // crown bare, so that actor gets a built shell instead.
     const capped = ['ethan','dark_cap_man','flat_cap_man'].includes(key);
-    if (hairMeshes.length && !capped) {
-      // The vendored hair was modelled for a rounder skull: at its own scale it is 1.31 head
-      // widths across and reads as a mop from behind; scaled uniformly to fit it loses its height
-      // and perches like a toupee. Fit it in two axes only: width and depth to the head, height
-      // kept, then set down so the hairline meets the brow and the crown is covered.
+    const builtHair = ['grey_haired'].includes(key);   // the grey mesh leaves the crown bare
+    const hairMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.80, metalness: 0.02 });
+    const facet = (w, h, d, x, y, z, rx = 0, name = 'Hair') => {
+      const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 1, Math.min(w, h, d) * 0.30), hairMat);
+      m.position.set(x, y, z); m.rotation.x = rx;
+      m.castShadow = true; m.receiveShadow = true; m.name = name; model.add(m); return m;
+    };
+    if (hairMeshes.length && !capped && !builtHair) {
       const headWorld = new THREE.Box3().setFromObject(headMesh);
       const headW = headWorld.max.x - headWorld.min.x;
       const headD = headWorld.max.z - headWorld.min.z;
@@ -129,16 +133,12 @@ export function makeActor(key, opts = {}){
         h.position.z += (anchor.z - c.z) / ws.z;
         h.position.y += (anchor.y - b.max.y) / ws.y;
         if (h.material && h.material.color) h.material.color.multiplyScalar(0.72);
-        // Cut the mesh to the skull. The style is modelled with sheets that hang past the nape and
-        // stand off the temple, which is what makes it read as a mop from behind. Clamp every
-        // vertex into the head's own box, grown slightly: the hair keeps its shape and its
-        // hairline, and it cannot leave the head's silhouette.
         const g = h.geometry, pos = g.attributes.position;
         if (!pos) continue;
         const inv = h.matrixWorld.clone().invert();
         const v = new THREE.Vector3();
-        const lo = new THREE.Vector3(headWorld.min.x - headW * 0.05, headWorld.min.y + headH * 0.44, headWorld.min.z - headD * 0.07);
-        const hi = new THREE.Vector3(headWorld.max.x + headW * 0.04, headWorld.max.y + headH * 0.12, headWorld.max.z + headD * 0.06);
+        const lo = new THREE.Vector3(headWorld.min.x - headW * 0.02, headWorld.min.y + headH * 0.40, headWorld.min.z - headD * 0.04);
+        const hi = new THREE.Vector3(headWorld.max.x + headW * 0.02, headWorld.max.y + headH * 0.08, headWorld.max.z + headD * 0.04);
         for (let i = 0; i < pos.count; i++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(h.matrixWorld);
           v.x = Math.min(hi.x, Math.max(lo.x, v.x));
@@ -150,6 +150,51 @@ export function makeActor(key, opts = {}){
         pos.needsUpdate = true;
         g.computeVertexNormals();
         g.computeBoundingBox(); g.computeBoundingSphere();
+      }
+      // The mesh has a hole at the crown - the skull showed through it from behind. A filler
+      // facet in the hair colour sits just under the mesh's surface, so a gap reads as hair.
+      facet(hs.x * 0.88, hs.y * 0.30, hs.z * 0.88, hc.x, hb.max.y - hs.y * 0.14, hc.z - hs.z * 0.02, 0, 'HairFill');
+    } else if (builtHair) {
+      // A built cap of hair for the actor the grey mesh leaves bald on top: one mass over the
+      // skull, a fringe that meets the brow, temples, and a nape that stops at the jaw line.
+      for (const h of hairMeshes) h.visible = false;
+      const X = hs.x, Y = hs.y, Z = hs.z;
+      facet(X * 0.96, Y * 0.44, Z * 0.96, hc.x, hb.max.y - Y * 0.20, hc.z - Z * 0.02, 0, 'HairCrown');
+      facet(X * 0.92, Y * 0.26, Z * 0.30, hc.x, hb.max.y - Y * 0.30, hc.z + Z * 0.33, -0.08, 'HairFringe');
+      facet(X * 0.16, Y * 0.42, Z * 0.80, hc.x - X * 0.40, hc.y + Y * 0.10, hc.z - Z * 0.04, 0, 'HairTempleL');
+      facet(X * 0.16, Y * 0.42, Z * 0.80, hc.x + X * 0.40, hc.y + Y * 0.10, hc.z - Z * 0.04, 0, 'HairTempleR');
+      facet(X * 0.94, Y * 0.40, Z * 0.30, hc.x, hc.y - Y * 0.04, hc.z - Z * 0.38, 0, 'HairNape');
+    } else {
+      // A cap is a cap, but its brim was modelled wider than the skull and stood proud of both
+      // temples. Clamp the cap's own meshes into the head's footprint; y is left alone so the
+      // crown keeps its shape. The hair mesh underneath comes out first: a cap wearer was still
+      // wearing the full hair mesh too, and that is what draped out from under the brim.
+      for (const h of hairMeshes) h.visible = false;
+      const hw = new THREE.Box3().setFromObject(headMesh);
+      const hww = hw.max.x - hw.min.x, hdd = hw.max.z - hw.min.z, hhh = hw.max.y - hw.min.y;
+      const lo = new THREE.Vector3(hw.min.x - hww * 0.02, -1e9, hw.min.z - hdd * 0.02);
+      const hi = new THREE.Vector3(hw.max.x + hww * 0.02, 1e9, hw.max.z + hdd * 0.08);
+      const hat = [];
+      model.traverse(o => {
+        if (!o.isMesh || o === headMesh || hairMeshes.includes(o)) return;
+        const b = new THREE.Box3().setFromObject(o);
+        if (b.min.y > hw.max.y - hhh * 0.35) hat.push(o);
+      });
+      for (const o of hat) {
+        const pos = o.geometry.attributes.position;
+        if (!pos) continue;
+        const inv = o.matrixWorld.clone().invert();
+        const v = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+          v.x = Math.min(hi.x, Math.max(lo.x, v.x));
+          v.z = Math.min(hi.z, Math.max(lo.z, v.z));
+          v.applyMatrix4(inv);
+          pos.setXYZ(i, v.x, v.y, v.z);
+        }
+        pos.needsUpdate = true;
+        o.geometry.computeVertexNormals();
+        o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
       }
     }
     const hairParts = [];
