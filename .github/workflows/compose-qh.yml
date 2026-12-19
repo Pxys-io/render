@@ -13,8 +13,6 @@ permissions:
   actions: read
 
 env:
-  FPS: 24
-  TOTAL_FRAMES: 4085
   SOURCE_RUN: '50524587994'
 
 jobs:
@@ -37,10 +35,13 @@ jobs:
           run-id: ${{ env.SOURCE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check frame count
+      # the expected length lives in timeline.json and nowhere else; a second copy of the frame
+      # count is a number that drifts the next time the narration changes
+      - name: Check frame count against the timeline
         run: |
+          eval "$(node tools/expected.mjs)"
           N=$(ls frames/f_*.png | wc -l)
-          echo "collected $N frames, expected $TOTAL_FRAMES"
+          echo "collected $N frames, expected $TOTAL_FRAMES (${SECONDS}s at ${FPS} fps)"
           test "$N" -eq "$TOTAL_FRAMES"
 
       - name: Install ffmpeg
@@ -53,7 +54,7 @@ jobs:
 
       - name: Encode with the captions burned in
         run: |
-          ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i films/the-quiet-hour/voice_synth.wav \
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_lines.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
             -c:a aac -b:a 160k -movflags +faststart -shortest the-quiet-hour.mp4
@@ -77,6 +78,12 @@ jobs:
             console.log("caption band: white",white,"yellow",yellow);
             if(white+yellow<800){ console.error("no caption in the band - refusing to call this encoded"); process.exit(1); }
           '
+
+      # the cut has to describe itself: duration, frame count, audio against picture, and speech
+      # at every narration line start. The frame-count gate agreed with a stale budget once and
+      # passed a film that was five lines short; this is the check that would have caught it.
+      - name: Verify the cut against the timeline
+        run: node tools/verify_mp4.mjs the-quiet-hour.mp4
 
       - name: Set release tag
         id: rel

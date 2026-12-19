@@ -10,20 +10,37 @@ permissions:
   contents: write
 
 env:
-  TOTAL_FRAMES: 4085
   SHARD_FRAMES: 48
-  SHARDS: 86
-  FPS: 24
 
 jobs:
+  # the expected length lives in timeline.json and nowhere else
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      frames: ${{ steps.t.outputs.frames }}
+      seconds: ${{ steps.t.outputs.seconds }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read the length from the timeline
+        id: t
+        run: |
+          eval "$(node tools/expected.mjs)"
+          echo "frames=$TOTAL_FRAMES" >> "$GITHUB_OUTPUT"
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+          echo "the film is ${SECONDS}s = $TOTAL_FRAMES frames at ${FPS} fps"
+
   frames:
+    needs: setup
     name: frames ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95]
     steps:
       - uses: actions/checkout@v4
 
@@ -40,15 +57,20 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
 
+      # the matrix is sized generously; a shard past the end of the film does nothing, so the
+      # film can grow without anyone editing a shard list
       - name: Render shard
         run: |
+          TOTAL=${{ needs.setup.outputs.frames }}
           START=$(( ${{ matrix.shard }} * $SHARD_FRAMES ))
           END=$(( START + SHARD_FRAMES ))
-          if [ "$END" -gt "$TOTAL_FRAMES" ]; then END=$TOTAL_FRAMES; fi
-          echo "shard ${{ matrix.shard }}: frames $START..$((END-1))"
-          START=$START END=$END FPS=$FPS AA=0 POST=0 STRICT=0 node render.mjs
+          if [ "$START" -ge "$TOTAL" ]; then echo "shard ${{ matrix.shard }}: past the end of the film, nothing to render"; exit 0; fi
+          if [ "$END" -gt "$TOTAL" ]; then END=$TOTAL; fi
+          echo "shard ${{ matrix.shard }}: frames $START..$((END-1)) of $TOTAL"
+          START=$START END=$END FPS=24 AA=0 POST=0 STRICT=0 node render.mjs
 
       - name: Upload frames
+        if: hashFiles('frames/f_*.png') != ''
         uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.shard }}
@@ -57,7 +79,7 @@ jobs:
 
   compose:
     name: compose and release
-    needs: frames
+    needs: [setup, frames]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -70,11 +92,11 @@ jobs:
           merge-multiple: true
           path: frames
 
-      - name: Check frame count
+      - name: Check frame count against the timeline
         run: |
           N=$(ls frames/f_*.png | wc -l)
-          echo "collected $N frames, expected $TOTAL_FRAMES"
-          if [ "$N" -ne "$TOTAL_FRAMES" ]; then echo "frame count mismatch"; exit 1; fi
+          echo "collected $N frames, expected ${{ needs.setup.outputs.frames }} (for ${{ needs.setup.outputs.seconds }}s)"
+          if [ "$N" -ne "${{ needs.setup.outputs.frames }}" ]; then echo "frame count mismatch"; exit 1; fi
 
       - name: Install ffmpeg
         run: |
@@ -89,7 +111,7 @@ jobs:
 
       - name: Encode with the captions burned in
         run: |
-          ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i films/the-quiet-hour/voice_synth.wav \
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_lines.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
             -c:a aac -b:a 160k -movflags +faststart -shortest the-quiet-hour.mp4
@@ -115,6 +137,10 @@ jobs:
             console.log("caption band: white",white,"yellow",yellow);
             if(white<800) { console.error("no caption in the band - refusing to call this encoded"); process.exit(1); }
           '
+
+      # the cut has to describe itself before it can be called encoded
+      - name: Verify the cut against the timeline
+        run: node tools/verify_mp4.mjs the-quiet-hour.mp4
 
       - name: Set release tag
         id: rel
