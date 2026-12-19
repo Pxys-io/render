@@ -21,7 +21,9 @@ for(let i=A;i<Math.min(B,shots.length);i++){
   const parts=r.subs.filter(x=>x.px>0).map(x=>`${x.who}:${x.pct}%${x.edgePct>12?'/EDGE'+x.edgePct:''}`);
   // judge against the shot's own declared subject, not whichever actor happens to be visible
   const decl=(subjects[i]||'').toString();
-  const named=r.subs.filter(x=>x.who===decl || (decl.startsWith('crowd')&&x.who==='crowd'));
+  const alias={grown:'father',boy_grown:'father'};
+  const want=alias[decl]||decl;
+  const named=r.subs.filter(x=>x.who===want || (decl.startsWith('crowd')&&x.who==='crowd'));
   const bad = decl && !decl.startsWith('pt:')
     ? (named.length? named.filter(x=>x.pct<floor[x.who]||x.edgePct>25) : [{who:decl,px:0,pct:0,edgePct:0}])
     : [];
