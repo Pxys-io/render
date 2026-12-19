@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { buildWoman, buildMan } from './cast.js';
+const W = 420, H = 760;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setPixelRatio(2); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb9bec6);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 200);
+
+// soft daylight like the reference: warm key from the left, cool sky fill, gentle ground bounce
+scene.add(new THREE.HemisphereLight(0xdce8ff, 0x8a7f70, 1.15));
+const key = new THREE.DirectionalLight(0xfff0d8, 2.0); key.position.set(-3, 6, 5); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0005;
+key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 8; key.shadow.camera.bottom = -2;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xcfe0ff, 0.55); fill.position.set(5, 3, 4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(0, 4, -6); scene.add(rim);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xa8a49c, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+let current = null;
+window.show = (kind, view, flat) => {
+  if (current) scene.remove(current);
+  const g = kind === 'woman' ? buildWoman() : buildMan();
+  scene.add(g); current = g;
+  ground.visible = !flat;
+  document.body.style.background = flat ? 'transparent' : '#b9bec6';
+  renderer.setClearAlpha(flat ? 0 : 1);
+  scene.background = flat ? null : new THREE.Color(0xb9bec6);
+  const h = g.userData.totalHeight;
+  const ang = view === 'side' ? Math.PI / 2 : view === 'q34' ? Math.PI / 5 : 0;
+  const d = h * 2.05;
+  camera.position.set(Math.sin(ang) * d, h * 0.62, Math.cos(ang) * d);
+  camera.lookAt(0, h * 0.5, 0);
+  renderer.render(scene, camera);
+  return { kind, heads: g.userData.heads, total: h };
+};
+window.renderOnce = () => renderer.render(scene, camera);
+window.show('woman', 'front');
+window.READY = true;
+</script></body></html>
