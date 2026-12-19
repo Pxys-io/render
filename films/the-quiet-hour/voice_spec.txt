@@ -1,0 +1,4 @@
+Voice: Zubenelgenubi - adult male, low and unhurried, dark storybook delivery.
+Pace: 200 words per minute, with a beat at every full stop.
+Synthesised per line (one clip per sentence), 36 lines, so the caption times are built from the
+clip durations rather than recovered from the audio afterwards.

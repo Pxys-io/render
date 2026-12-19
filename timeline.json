@@ -1,8 +1,8 @@
 {
- "total": 131.68,
+ "total": 170.19,
  "fade": {
   "in": 0.8,
-  "out": 117.4
+  "out": 155.91
  },
  "shots": [
   {
@@ -11,5248 +11,4012 @@
    "base": "qh_square",
    "v": 0,
    "start": 0,
-   "end": 1.466,
-   "dur": 1.466,
+   "end": 1.516,
+   "dur": 1.516,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the whole square at three, busy, so the stopping lands as a change to a living place"
+   "rain": 0
   },
   {
    "i": 1,
    "name": "qh_square#1",
    "base": "qh_square",
    "v": 1,
-   "start": 1.466,
-   "end": 2.932,
-   "dur": 1.466,
+   "start": 1.516,
+   "end": 3.032,
+   "dur": 1.516,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the whole square at three, busy, so the stopping lands as a change to a living place"
+   "rain": 0
   },
   {
    "i": 2,
    "name": "qh_square#2",
    "base": "qh_square",
    "v": 2,
-   "start": 2.932,
-   "end": 4.399,
-   "dur": 1.466,
+   "start": 3.032,
+   "end": 4.547,
+   "dur": 1.516,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the whole square at three, busy, so the stopping lands as a change to a living place"
+   "rain": 0
   },
   {
    "i": 3,
    "name": "qh_square#0",
    "base": "qh_square",
    "v": 0,
-   "start": 4.399,
-   "end": 5.865,
-   "dur": 1.466,
+   "start": 4.547,
+   "end": 6.063,
+   "dur": 1.516,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the whole square at three, busy, so the stopping lands as a change to a living place"
+   "rain": 0
   },
   {
    "i": 4,
-   "name": "qh_clock#0",
-   "base": "qh_clock",
-   "v": 0,
-   "start": 5.865,
-   "end": 7.574,
-   "dur": 1.71,
-   "subject": "pt:-14,11.5,21.4",
+   "name": "qh_square#1",
+   "base": "qh_square",
+   "v": 1,
+   "start": 6.063,
+   "end": 7.579,
+   "dur": 1.516,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the clock face alone: the rule has a time and the time is coming"
+   "rain": 0
   },
   {
    "i": 5,
-   "name": "qh_clock#1",
+   "name": "qh_clock#0",
    "base": "qh_clock",
-   "v": 1,
-   "start": 7.574,
-   "end": 9.284,
-   "dur": 1.71,
+   "v": 0,
+   "start": 7.579,
+   "end": 9.053,
+   "dur": 1.473,
    "subject": "pt:-14,11.5,21.4",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the clock face alone: the rule has a time and the time is coming"
+   "rain": 0
   },
   {
    "i": 6,
-   "name": "qh_crowd#0",
-   "base": "qh_crowd",
-   "v": 0,
-   "start": 9.284,
-   "end": 10.63,
-   "dur": 1.346,
-   "subject": "crowd",
+   "name": "qh_clock#1",
+   "base": "qh_clock",
+   "v": 1,
+   "start": 9.053,
+   "end": 10.526,
+   "dur": 1.473,
+   "subject": "pt:-14,11.5,21.4",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people mid-errand, close enough to see they are ordinary"
+   "rain": 0
   },
   {
    "i": 7,
-   "name": "qh_crowd#1",
-   "base": "qh_crowd",
-   "v": 1,
-   "start": 10.63,
-   "end": 11.975,
-   "dur": 1.346,
-   "subject": "crowd",
+   "name": "qh_clock#2",
+   "base": "qh_clock",
+   "v": 2,
+   "start": 10.526,
+   "end": 11.999,
+   "dur": 1.473,
+   "subject": "pt:-14,11.5,21.4",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people mid-errand, close enough to see they are ordinary"
+   "rain": 0
   },
   {
    "i": 8,
-   "name": "qh_crowd#2",
-   "base": "qh_crowd",
-   "v": 2,
-   "start": 11.975,
-   "end": 13.321,
-   "dur": 1.346,
-   "subject": "crowd",
-   "note": "",
-   "sea": 1,
-   "rain": 0,
-   "look": "people mid-errand, close enough to see they are ordinary"
-  },
-  {
-   "i": 9,
    "name": "qh_crowd#0",
    "base": "qh_crowd",
    "v": 0,
-   "start": 13.321,
-   "end": 14.666,
-   "dur": 1.346,
+   "start": 11.999,
+   "end": 13.449,
+   "dur": 1.45,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people mid-errand, close enough to see they are ordinary"
+   "rain": 0
   },
   {
-   "i": 10,
+   "i": 9,
    "name": "qh_crowd#1",
    "base": "qh_crowd",
    "v": 1,
-   "start": 14.666,
-   "end": 16.012,
-   "dur": 1.346,
+   "start": 13.449,
+   "end": 14.899,
+   "dur": 1.45,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people mid-errand, close enough to see they are ordinary"
+   "rain": 0
+  },
+  {
+   "i": 10,
+   "name": "qh_crowd#2",
+   "base": "qh_crowd",
+   "v": 2,
+   "start": 14.899,
+   "end": 16.349,
+   "dur": 1.45,
+   "subject": "crowd",
+   "note": "",
+   "sea": 1,
+   "rain": 0
   },
   {
    "i": 11,
-   "name": "qh_shoulder#0",
-   "base": "qh_shoulder",
+   "name": "qh_crowd#0",
+   "base": "qh_crowd",
    "v": 0,
-   "start": 16.012,
-   "end": 17.597,
-   "dur": 1.585,
-   "subject": "mother",
+   "start": 16.349,
+   "end": 17.798,
+   "dur": 1.45,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her hand on his shoulder: the rule being handed down, not read out"
+   "rain": 0
   },
   {
    "i": 12,
-   "name": "qh_shoulder#1",
-   "base": "qh_shoulder",
+   "name": "qh_crowd#1",
+   "base": "qh_crowd",
    "v": 1,
-   "start": 17.597,
-   "end": 19.183,
-   "dur": 1.585,
-   "subject": "mother",
+   "start": 17.798,
+   "end": 19.248,
+   "dur": 1.45,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her hand on his shoulder: the rule being handed down, not read out"
+   "rain": 0
   },
   {
    "i": 13,
-   "name": "qh_shoulder#2",
-   "base": "qh_shoulder",
+   "name": "qh_crowd#2",
+   "base": "qh_crowd",
    "v": 2,
-   "start": 19.183,
-   "end": 20.768,
-   "dur": 1.585,
-   "subject": "mother",
+   "start": 19.248,
+   "end": 20.698,
+   "dur": 1.45,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her hand on his shoulder: the rule being handed down, not read out"
+   "rain": 0
   },
   {
    "i": 14,
    "name": "qh_shoulder#0",
    "base": "qh_shoulder",
    "v": 0,
-   "start": 20.768,
-   "end": 22.354,
-   "dur": 1.585,
+   "start": 20.698,
+   "end": 22.064,
+   "dur": 1.366,
    "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her hand on his shoulder: the rule being handed down, not read out"
+   "rain": 0
   },
   {
    "i": 15,
-   "name": "qh_boy_face#0",
-   "base": "qh_boy_face",
-   "v": 0,
-   "start": 22.354,
-   "end": 23.695,
-   "dur": 1.341,
-   "subject": "boy",
+   "name": "qh_shoulder#1",
+   "base": "qh_shoulder",
+   "v": 1,
+   "start": 22.064,
+   "end": 23.429,
+   "dur": 1.366,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his face while she says it, so the rule has a cost on him already"
+   "rain": 0
   },
   {
    "i": 16,
-   "name": "qh_boy_face#1",
-   "base": "qh_boy_face",
-   "v": 1,
-   "start": 23.695,
-   "end": 25.036,
-   "dur": 1.341,
-   "subject": "boy",
+   "name": "qh_shoulder#2",
+   "base": "qh_shoulder",
+   "v": 2,
+   "start": 23.429,
+   "end": 24.795,
+   "dur": 1.366,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his face while she says it, so the rule has a cost on him already"
+   "rain": 0
   },
   {
    "i": 17,
-   "name": "qh_boy_face#2",
-   "base": "qh_boy_face",
-   "v": 2,
-   "start": 25.036,
-   "end": 26.377,
-   "dur": 1.341,
-   "subject": "boy",
+   "name": "qh_shoulder#0",
+   "base": "qh_shoulder",
+   "v": 0,
+   "start": 24.795,
+   "end": 26.161,
+   "dur": 1.366,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his face while she says it, so the rule has a cost on him already"
+   "rain": 0
   },
   {
    "i": 18,
-   "name": "qh_boy_face#0",
-   "base": "qh_boy_face",
-   "v": 0,
-   "start": 26.377,
-   "end": 27.718,
-   "dur": 1.341,
-   "subject": "boy",
+   "name": "qh_shoulder#1",
+   "base": "qh_shoulder",
+   "v": 1,
+   "start": 26.161,
+   "end": 27.526,
+   "dur": 1.366,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his face while she says it, so the rule has a cost on him already"
+   "rain": 0
   },
   {
    "i": 19,
-   "name": "qh_boy_face#1",
-   "base": "qh_boy_face",
-   "v": 1,
-   "start": 27.718,
-   "end": 29.059,
-   "dur": 1.341,
-   "subject": "boy",
+   "name": "qh_shoulder#2",
+   "base": "qh_shoulder",
+   "v": 2,
+   "start": 27.526,
+   "end": 28.892,
+   "dur": 1.366,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his face while she says it, so the rule has a cost on him already"
+   "rain": 0
   },
   {
    "i": 20,
-   "name": "qh_boy_square#0",
-   "base": "qh_boy_square",
+   "name": "qh_boy_face#0",
+   "base": "qh_boy_face",
    "v": 0,
-   "start": 29.059,
-   "end": 30.67,
-   "dur": 1.61,
+   "start": 28.892,
+   "end": 30.336,
+   "dur": 1.444,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him small in the square: one boy against a whole custom"
+   "rain": 0
   },
   {
    "i": 21,
-   "name": "qh_boy_square#1",
-   "base": "qh_boy_square",
+   "name": "qh_boy_face#1",
+   "base": "qh_boy_face",
    "v": 1,
-   "start": 30.67,
-   "end": 32.28,
-   "dur": 1.61,
+   "start": 30.336,
+   "end": 31.781,
+   "dur": 1.444,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him small in the square: one boy against a whole custom"
+   "rain": 0
   },
   {
    "i": 22,
-   "name": "qh_dog#0",
-   "base": "qh_dog",
-   "v": 0,
-   "start": 32.28,
-   "end": 33.829,
-   "dur": 1.549,
-   "subject": "dog",
+   "name": "qh_boy_face#2",
+   "base": "qh_boy_face",
+   "v": 2,
+   "start": 31.781,
+   "end": 33.225,
+   "dur": 1.444,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog breaking loose, the ordinary accident that starts the trouble"
+   "rain": 0
   },
   {
    "i": 23,
-   "name": "qh_dog#1",
-   "base": "qh_dog",
-   "v": 1,
-   "start": 33.829,
-   "end": 35.378,
-   "dur": 1.549,
-   "subject": "dog",
+   "name": "qh_boy_face#0",
+   "base": "qh_boy_face",
+   "v": 0,
+   "start": 33.225,
+   "end": 34.67,
+   "dur": 1.444,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog breaking loose, the ordinary accident that starts the trouble"
+   "rain": 0
   },
   {
    "i": 24,
-   "name": "qh_dog#2",
-   "base": "qh_dog",
-   "v": 2,
-   "start": 35.378,
-   "end": 36.927,
-   "dur": 1.549,
-   "subject": "dog",
+   "name": "qh_boy_face#1",
+   "base": "qh_boy_face",
+   "v": 1,
+   "start": 34.67,
+   "end": 36.114,
+   "dur": 1.444,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog breaking loose, the ordinary accident that starts the trouble"
+   "rain": 0
   },
   {
    "i": 25,
-   "name": "qh_strike#0",
-   "base": "qh_strike",
-   "v": 0,
-   "start": 36.927,
-   "end": 38.266,
-   "dur": 1.339,
+   "name": "qh_boy_face#2",
+   "base": "qh_boy_face",
+   "v": 2,
+   "start": 36.114,
+   "end": 37.558,
+   "dur": 1.444,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the boy hauling the bell rope: the minute begins with a body doing something"
+   "rain": 0
   },
   {
    "i": 26,
-   "name": "qh_strike#1",
-   "base": "qh_strike",
-   "v": 1,
-   "start": 38.266,
-   "end": 39.605,
-   "dur": 1.339,
+   "name": "qh_boy_square#0",
+   "base": "qh_boy_square",
+   "v": 0,
+   "start": 37.558,
+   "end": 38.945,
+   "dur": 1.387,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the boy hauling the bell rope: the minute begins with a body doing something"
+   "rain": 0
   },
   {
    "i": 27,
-   "name": "qh_strike#2",
-   "base": "qh_strike",
-   "v": 2,
-   "start": 39.605,
-   "end": 40.944,
-   "dur": 1.339,
+   "name": "qh_boy_square#1",
+   "base": "qh_boy_square",
+   "v": 1,
+   "start": 38.945,
+   "end": 40.333,
+   "dur": 1.387,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the boy hauling the bell rope: the minute begins with a body doing something"
+   "rain": 0
   },
   {
    "i": 28,
-   "name": "qh_frozen#0",
-   "base": "qh_frozen",
-   "v": 0,
-   "start": 40.944,
-   "end": 42.464,
-   "dur": 1.52,
-   "subject": "crowd",
+   "name": "qh_boy_square#2",
+   "base": "qh_boy_square",
+   "v": 2,
+   "start": 40.333,
+   "end": 41.72,
+   "dur": 1.387,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same crowd, stopped: the town turned to stone"
+   "rain": 0
   },
   {
    "i": 29,
-   "name": "qh_frozen#1",
-   "base": "qh_frozen",
-   "v": 1,
-   "start": 42.464,
-   "end": 43.985,
-   "dur": 1.52,
-   "subject": "crowd",
+   "name": "qh_dog#0",
+   "base": "qh_dog",
+   "v": 0,
+   "start": 41.72,
+   "end": 43.222,
+   "dur": 1.502,
+   "subject": "dog",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same crowd, stopped: the town turned to stone"
+   "rain": 0
   },
   {
    "i": 30,
-   "name": "qh_frozen#2",
-   "base": "qh_frozen",
-   "v": 2,
-   "start": 43.985,
-   "end": 45.505,
-   "dur": 1.52,
-   "subject": "crowd",
+   "name": "qh_dog#1",
+   "base": "qh_dog",
+   "v": 1,
+   "start": 43.222,
+   "end": 44.723,
+   "dur": 1.502,
+   "subject": "dog",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same crowd, stopped: the town turned to stone"
+   "rain": 0
   },
   {
    "i": 31,
-   "name": "qh_frozen#0",
-   "base": "qh_frozen",
-   "v": 0,
-   "start": 45.505,
-   "end": 47.026,
-   "dur": 1.52,
-   "subject": "crowd",
+   "name": "qh_dog#2",
+   "base": "qh_dog",
+   "v": 2,
+   "start": 44.723,
+   "end": 46.225,
+   "dur": 1.502,
+   "subject": "dog",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same crowd, stopped: the town turned to stone"
+   "rain": 0
   },
   {
    "i": 32,
-   "name": "qh_frozen#1",
-   "base": "qh_frozen",
-   "v": 1,
-   "start": 47.026,
-   "end": 48.546,
-   "dur": 1.52,
-   "subject": "crowd",
+   "name": "qh_dog#0",
+   "base": "qh_dog",
+   "v": 0,
+   "start": 46.225,
+   "end": 47.726,
+   "dur": 1.502,
+   "subject": "dog",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same crowd, stopped: the town turned to stone"
+   "rain": 0
   },
   {
    "i": 33,
-   "name": "qh_run#0",
-   "base": "qh_run",
+   "name": "qh_strike#0",
+   "base": "qh_strike",
    "v": 0,
-   "start": 48.546,
-   "end": 49.725,
-   "dur": 1.178,
+   "start": 47.726,
+   "end": 49.024,
+   "dur": 1.298,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him running through the stopped town, the one moving thing"
+   "rain": 0
   },
   {
    "i": 34,
-   "name": "qh_run#1",
-   "base": "qh_run",
+   "name": "qh_strike#1",
+   "base": "qh_strike",
    "v": 1,
-   "start": 49.725,
-   "end": 50.903,
-   "dur": 1.178,
+   "start": 49.024,
+   "end": 50.322,
+   "dur": 1.298,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him running through the stopped town, the one moving thing"
+   "rain": 0
   },
   {
    "i": 35,
-   "name": "qh_run_faces#0",
-   "base": "qh_run_faces",
-   "v": 0,
-   "start": 50.903,
-   "end": 52.378,
-   "dur": 1.475,
+   "name": "qh_strike#2",
+   "base": "qh_strike",
+   "v": 2,
+   "start": 50.322,
+   "end": 51.62,
+   "dur": 1.298,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the faces of the stopped, looking at him: the town sees the violation"
+   "rain": 0
   },
   {
    "i": 36,
-   "name": "qh_run_faces#1",
-   "base": "qh_run_faces",
-   "v": 1,
-   "start": 52.378,
-   "end": 53.853,
-   "dur": 1.475,
+   "name": "qh_strike#0",
+   "base": "qh_strike",
+   "v": 0,
+   "start": 51.62,
+   "end": 52.918,
+   "dur": 1.298,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the faces of the stopped, looking at him: the town sees the violation"
+   "rain": 0
   },
   {
    "i": 37,
-   "name": "qh_run_faces#2",
-   "base": "qh_run_faces",
-   "v": 2,
-   "start": 53.853,
-   "end": 55.328,
-   "dur": 1.475,
-   "subject": "boy",
+   "name": "qh_frozen#0",
+   "base": "qh_frozen",
+   "v": 0,
+   "start": 52.918,
+   "end": 54.321,
+   "dur": 1.403,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the faces of the stopped, looking at him: the town sees the violation"
+   "rain": 0
   },
   {
    "i": 38,
-   "name": "qh_fountain#0",
-   "base": "qh_fountain",
-   "v": 0,
-   "start": 55.328,
-   "end": 56.712,
-   "dur": 1.383,
-   "subject": "boy",
+   "name": "qh_frozen#1",
+   "base": "qh_frozen",
+   "v": 1,
+   "start": 54.321,
+   "end": 55.725,
+   "dur": 1.403,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog caught, the reason he ran, so the choice reads as love not rebellion"
+   "rain": 0
   },
   {
    "i": 39,
-   "name": "qh_fountain#1",
-   "base": "qh_fountain",
-   "v": 1,
-   "start": 56.712,
-   "end": 58.095,
-   "dur": 1.383,
-   "subject": "boy",
+   "name": "qh_frozen#2",
+   "base": "qh_frozen",
+   "v": 2,
+   "start": 55.725,
+   "end": 57.128,
+   "dur": 1.403,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog caught, the reason he ran, so the choice reads as love not rebellion"
+   "rain": 0
   },
   {
    "i": 40,
-   "name": "qh_fountain#2",
-   "base": "qh_fountain",
-   "v": 2,
-   "start": 58.095,
-   "end": 59.479,
-   "dur": 1.383,
-   "subject": "boy",
+   "name": "qh_frozen#0",
+   "base": "qh_frozen",
+   "v": 0,
+   "start": 57.128,
+   "end": 58.531,
+   "dur": 1.403,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog caught, the reason he ran, so the choice reads as love not rebellion"
+   "rain": 0
   },
   {
    "i": 41,
-   "name": "qh_fountain#0",
-   "base": "qh_fountain",
-   "v": 0,
-   "start": 59.479,
-   "end": 60.862,
-   "dur": 1.383,
-   "subject": "boy",
+   "name": "qh_frozen#1",
+   "base": "qh_frozen",
+   "v": 1,
+   "start": 58.531,
+   "end": 59.934,
+   "dur": 1.403,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the dog caught, the reason he ran, so the choice reads as love not rebellion"
+   "rain": 0
   },
   {
    "i": 42,
-   "name": "qh_faces#0",
-   "base": "qh_faces",
-   "v": 0,
-   "start": 60.862,
-   "end": 62.467,
-   "dur": 1.605,
+   "name": "qh_frozen#2",
+   "base": "qh_frozen",
+   "v": 2,
+   "start": 59.934,
+   "end": 61.338,
+   "dur": 1.403,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "every face still turned on him after the minute ends"
+   "rain": 0
   },
   {
    "i": 43,
-   "name": "qh_faces#1",
-   "base": "qh_faces",
-   "v": 1,
-   "start": 62.467,
-   "end": 64.071,
-   "dur": 1.605,
+   "name": "qh_frozen#0",
+   "base": "qh_frozen",
+   "v": 0,
+   "start": 61.338,
+   "end": 62.741,
+   "dur": 1.403,
    "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "every face still turned on him after the minute ends"
+   "rain": 0
   },
   {
    "i": 44,
-   "name": "qh_thaw#0",
-   "base": "qh_thaw",
+   "name": "qh_run#0",
+   "base": "qh_run",
    "v": 0,
-   "start": 64.071,
-   "end": 65.681,
-   "dur": 1.61,
-   "subject": "crowd",
+   "start": 62.741,
+   "end": 64.263,
+   "dur": 1.523,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the town breathing again, ordinary motion resuming around him"
+   "rain": 0
   },
   {
    "i": 45,
-   "name": "qh_thaw#1",
-   "base": "qh_thaw",
+   "name": "qh_run#1",
+   "base": "qh_run",
    "v": 1,
-   "start": 65.681,
-   "end": 67.291,
-   "dur": 1.61,
-   "subject": "crowd",
+   "start": 64.263,
+   "end": 65.786,
+   "dur": 1.523,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the town breathing again, ordinary motion resuming around him"
+   "rain": 0
   },
   {
    "i": 46,
-   "name": "qh_walk_home#0",
-   "base": "qh_walk_home",
+   "name": "qh_run_faces#0",
+   "base": "qh_run_faces",
    "v": 0,
-   "start": 67.291,
-   "end": 68.652,
-   "dur": 1.361,
+   "start": 65.786,
+   "end": 67.216,
+   "dur": 1.43,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "mother and son walking home in silence: the punishment is the quiet"
+   "rain": 0
   },
   {
    "i": 47,
-   "name": "qh_walk_home#1",
-   "base": "qh_walk_home",
+   "name": "qh_run_faces#1",
+   "base": "qh_run_faces",
    "v": 1,
-   "start": 68.652,
-   "end": 70.013,
-   "dur": 1.361,
+   "start": 67.216,
+   "end": 68.646,
+   "dur": 1.43,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "mother and son walking home in silence: the punishment is the quiet"
+   "rain": 0
   },
   {
    "i": 48,
-   "name": "qh_walk_home#2",
-   "base": "qh_walk_home",
+   "name": "qh_run_faces#2",
+   "base": "qh_run_faces",
    "v": 2,
-   "start": 70.013,
-   "end": 71.374,
-   "dur": 1.361,
+   "start": 68.646,
+   "end": 70.075,
+   "dur": 1.43,
    "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "mother and son walking home in silence: the punishment is the quiet"
+   "rain": 0
   },
   {
    "i": 49,
-   "name": "qh_hall#0",
-   "base": "qh_hall",
+   "name": "qh_run_faces#0",
+   "base": "qh_run_faces",
    "v": 0,
-   "start": 71.374,
-   "end": 72.728,
-   "dur": 1.353,
-   "subject": "walker",
+   "start": 70.075,
+   "end": 71.505,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "something walking the hall at night, seen from his doorway"
+   "rain": 0
   },
   {
    "i": 50,
-   "name": "qh_hall#1",
-   "base": "qh_hall",
-   "v": 1,
-   "start": 72.728,
-   "end": 74.081,
-   "dur": 1.353,
-   "subject": "walker",
+   "name": "qh_fountain#0",
+   "base": "qh_fountain",
+   "v": 0,
+   "start": 71.505,
+   "end": 72.935,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "something walking the hall at night, seen from his doorway"
+   "rain": 0
   },
   {
    "i": 51,
-   "name": "qh_hall#2",
-   "base": "qh_hall",
-   "v": 2,
-   "start": 74.081,
-   "end": 75.434,
-   "dur": 1.353,
-   "subject": "walker",
+   "name": "qh_fountain#1",
+   "base": "qh_fountain",
+   "v": 1,
+   "start": 72.935,
+   "end": 74.365,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "something walking the hall at night, seen from his doorway"
+   "rain": 0
   },
   {
    "i": 52,
-   "name": "qh_door#0",
-   "base": "qh_door",
-   "v": 0,
-   "start": 75.434,
-   "end": 77.172,
-   "dur": 1.737,
-   "subject": "walker",
+   "name": "qh_fountain#2",
+   "base": "qh_fountain",
+   "v": 2,
+   "start": 74.365,
+   "end": 75.795,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "it stopped at his door: the consequence arrives"
+   "rain": 0
   },
   {
    "i": 53,
-   "name": "qh_flour#0",
-   "base": "qh_flour",
+   "name": "qh_fountain#0",
+   "base": "qh_fountain",
    "v": 0,
-   "start": 77.172,
-   "end": 78.374,
-   "dur": 1.202,
-   "subject": "mother",
+   "start": 75.795,
+   "end": 77.225,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footprints in the flour going in and none coming out: the evidence"
+   "rain": 0
   },
   {
    "i": 54,
-   "name": "qh_flour#1",
-   "base": "qh_flour",
+   "name": "qh_fountain#1",
+   "base": "qh_fountain",
    "v": 1,
-   "start": 78.374,
-   "end": 79.577,
-   "dur": 1.202,
-   "subject": "mother",
+   "start": 77.225,
+   "end": 78.655,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footprints in the flour going in and none coming out: the evidence"
+   "rain": 0
   },
   {
    "i": 55,
-   "name": "qh_flour#2",
-   "base": "qh_flour",
-   "v": 2,
-   "start": 79.577,
-   "end": 80.779,
-   "dur": 1.202,
-   "subject": "mother",
+   "name": "qh_faces#0",
+   "base": "qh_faces",
+   "v": 0,
+   "start": 78.655,
+   "end": 80.038,
+   "dur": 1.383,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footprints in the flour going in and none coming out: the evidence"
+   "rain": 0
   },
   {
    "i": 56,
-   "name": "qh_yard#0",
-   "base": "qh_yard",
-   "v": 0,
-   "start": 80.779,
-   "end": 82.254,
-   "dur": 1.475,
-   "subject": "boy",
+   "name": "qh_faces#1",
+   "base": "qh_faces",
+   "v": 1,
+   "start": 80.038,
+   "end": 81.421,
+   "dur": 1.383,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his mother holding him in the yard, the truth being told"
+   "rain": 0
   },
   {
    "i": 57,
-   "name": "qh_yard#1",
-   "base": "qh_yard",
-   "v": 1,
-   "start": 82.254,
-   "end": 83.729,
-   "dur": 1.475,
-   "subject": "boy",
+   "name": "qh_faces#2",
+   "base": "qh_faces",
+   "v": 2,
+   "start": 81.421,
+   "end": 82.804,
+   "dur": 1.383,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his mother holding him in the yard, the truth being told"
+   "rain": 0
   },
   {
    "i": 58,
-   "name": "qh_yard#2",
-   "base": "qh_yard",
-   "v": 2,
-   "start": 83.729,
-   "end": 85.204,
-   "dur": 1.475,
-   "subject": "boy",
+   "name": "qh_thaw#0",
+   "base": "qh_thaw",
+   "v": 0,
+   "start": 82.804,
+   "end": 84.191,
+   "dur": 1.387,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "his mother holding him in the yard, the truth being told"
+   "rain": 0
   },
   {
    "i": 59,
-   "name": "qh_mother_close#0",
-   "base": "qh_mother_close",
-   "v": 0,
-   "start": 85.204,
-   "end": 86.588,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_thaw#1",
+   "base": "qh_thaw",
+   "v": 1,
+   "start": 84.191,
+   "end": 85.579,
+   "dur": 1.387,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 60,
-   "name": "qh_mother_close#1",
-   "base": "qh_mother_close",
-   "v": 1,
-   "start": 86.588,
-   "end": 87.971,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_thaw#2",
+   "base": "qh_thaw",
+   "v": 2,
+   "start": 85.579,
+   "end": 86.966,
+   "dur": 1.387,
+   "subject": "crowd",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 61,
-   "name": "qh_mother_close#2",
-   "base": "qh_mother_close",
-   "v": 2,
-   "start": 87.971,
-   "end": 89.354,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_walk_home#0",
+   "base": "qh_walk_home",
+   "v": 0,
+   "start": 86.966,
+   "end": 88.285,
+   "dur": 1.319,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 62,
-   "name": "qh_mother_close#0",
-   "base": "qh_mother_close",
-   "v": 0,
-   "start": 89.354,
-   "end": 90.737,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_walk_home#1",
+   "base": "qh_walk_home",
+   "v": 1,
+   "start": 88.285,
+   "end": 89.604,
+   "dur": 1.319,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 63,
-   "name": "qh_mother_close#1",
-   "base": "qh_mother_close",
-   "v": 1,
-   "start": 90.737,
-   "end": 92.12,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_walk_home#2",
+   "base": "qh_walk_home",
+   "v": 2,
+   "start": 89.604,
+   "end": 90.924,
+   "dur": 1.319,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 64,
-   "name": "qh_mother_close#2",
-   "base": "qh_mother_close",
-   "v": 2,
-   "start": 92.12,
-   "end": 93.504,
-   "dur": 1.383,
-   "subject": "mother",
+   "name": "qh_walk_home#0",
+   "base": "qh_walk_home",
+   "v": 0,
+   "start": 90.924,
+   "end": 92.243,
+   "dur": 1.319,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "her face as she says what the minute is really for"
+   "rain": 0
   },
   {
    "i": 65,
-   "name": "qh_boy_listen#0",
-   "base": "qh_boy_listen",
+   "name": "qh_hall#0",
+   "base": "qh_hall",
    "v": 0,
-   "start": 93.504,
-   "end": 95.108,
-   "dur": 1.605,
-   "subject": "boy",
+   "start": 92.243,
+   "end": 93.555,
+   "dur": 1.312,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him taking it in: the rule becomes his for life"
+   "rain": 0
   },
   {
    "i": 66,
-   "name": "qh_boy_listen#1",
-   "base": "qh_boy_listen",
+   "name": "qh_hall#1",
+   "base": "qh_hall",
    "v": 1,
-   "start": 95.108,
-   "end": 96.713,
-   "dur": 1.605,
-   "subject": "boy",
+   "start": 93.555,
+   "end": 94.866,
+   "dur": 1.312,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him taking it in: the rule becomes his for life"
+   "rain": 0
   },
   {
    "i": 67,
-   "name": "qh_boy_listen#2",
-   "base": "qh_boy_listen",
+   "name": "qh_hall#2",
+   "base": "qh_hall",
    "v": 2,
-   "start": 96.713,
-   "end": 98.317,
-   "dur": 1.605,
-   "subject": "boy",
+   "start": 94.866,
+   "end": 96.178,
+   "dur": 1.312,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him taking it in: the rule becomes his for life"
+   "rain": 0
   },
   {
    "i": 68,
-   "name": "qh_boy_listen#0",
-   "base": "qh_boy_listen",
+   "name": "qh_hall#0",
+   "base": "qh_hall",
    "v": 0,
-   "start": 98.317,
-   "end": 99.922,
-   "dur": 1.605,
-   "subject": "boy",
+   "start": 96.178,
+   "end": 97.489,
+   "dur": 1.312,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him taking it in: the rule becomes his for life"
+   "rain": 0
   },
   {
    "i": 69,
-   "name": "qh_boy_listen#1",
-   "base": "qh_boy_listen",
-   "v": 1,
-   "start": 99.922,
-   "end": 101.526,
-   "dur": 1.605,
-   "subject": "boy",
+   "name": "qh_door#0",
+   "base": "qh_door",
+   "v": 0,
+   "start": 97.489,
+   "end": 98.612,
+   "dur": 1.123,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him taking it in: the rule becomes his for life"
+   "rain": 0
   },
   {
    "i": 70,
-   "name": "qh_city#0",
-   "base": "qh_city",
-   "v": 0,
-   "start": 101.526,
-   "end": 102.987,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_door#1",
+   "base": "qh_door",
+   "v": 1,
+   "start": 98.612,
+   "end": 99.734,
+   "dur": 1.123,
+   "subject": "walker",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 71,
-   "name": "qh_city#1",
-   "base": "qh_city",
-   "v": 1,
-   "start": 102.987,
-   "end": 104.447,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_flour#0",
+   "base": "qh_flour",
+   "v": 0,
+   "start": 99.734,
+   "end": 101.288,
+   "dur": 1.554,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 72,
-   "name": "qh_city#2",
-   "base": "qh_city",
-   "v": 2,
-   "start": 104.447,
-   "end": 105.908,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_flour#1",
+   "base": "qh_flour",
+   "v": 1,
+   "start": 101.288,
+   "end": 102.841,
+   "dur": 1.554,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 73,
-   "name": "qh_city#0",
-   "base": "qh_city",
-   "v": 0,
-   "start": 105.908,
-   "end": 107.369,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_flour#2",
+   "base": "qh_flour",
+   "v": 2,
+   "start": 102.841,
+   "end": 104.395,
+   "dur": 1.554,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 74,
-   "name": "qh_city#1",
-   "base": "qh_city",
-   "v": 1,
-   "start": 107.369,
-   "end": 108.829,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_yard#0",
+   "base": "qh_yard",
+   "v": 0,
+   "start": 104.395,
+   "end": 105.825,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 75,
-   "name": "qh_city#2",
-   "base": "qh_city",
-   "v": 2,
-   "start": 108.829,
-   "end": 110.29,
-   "dur": 1.461,
-   "subject": "grown",
+   "name": "qh_yard#1",
+   "base": "qh_yard",
+   "v": 1,
+   "start": 105.825,
+   "end": 107.255,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "the same man at forty, in a city with no rule, stopping anyway"
+   "rain": 0
   },
   {
    "i": 76,
-   "name": "qh_city_pass#0",
-   "base": "qh_city_pass",
-   "v": 0,
-   "start": 110.29,
-   "end": 111.854,
-   "dur": 1.564,
-   "subject": "grown",
+   "name": "qh_yard#2",
+   "base": "qh_yard",
+   "v": 2,
+   "start": 107.255,
+   "end": 108.684,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people walking around him, the town that does not know"
+   "rain": 0
   },
   {
    "i": 77,
-   "name": "qh_city_pass#1",
-   "base": "qh_city_pass",
-   "v": 1,
-   "start": 111.854,
-   "end": 113.417,
-   "dur": 1.564,
-   "subject": "grown",
+   "name": "qh_yard#0",
+   "base": "qh_yard",
+   "v": 0,
+   "start": 108.684,
+   "end": 110.114,
+   "dur": 1.43,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people walking around him, the town that does not know"
+   "rain": 0
   },
   {
    "i": 78,
-   "name": "qh_city_pass#2",
-   "base": "qh_city_pass",
-   "v": 2,
-   "start": 113.417,
-   "end": 114.981,
-   "dur": 1.564,
-   "subject": "grown",
+   "name": "qh_mother_close#0",
+   "base": "qh_mother_close",
+   "v": 0,
+   "start": 110.114,
+   "end": 111.646,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "people walking around him, the town that does not know"
+   "rain": 0
   },
   {
    "i": 79,
-   "name": "qh_city_wait#0",
-   "base": "qh_city_wait",
-   "v": 0,
-   "start": 114.981,
-   "end": 116.29,
-   "dur": 1.309,
-   "subject": "grown",
+   "name": "qh_mother_close#1",
+   "base": "qh_mother_close",
+   "v": 1,
+   "start": 111.646,
+   "end": 113.178,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him waiting out the minute in the middle of a crowd"
+   "rain": 0
   },
   {
    "i": 80,
-   "name": "qh_city_wait#1",
-   "base": "qh_city_wait",
-   "v": 1,
-   "start": 116.29,
-   "end": 117.598,
-   "dur": 1.309,
-   "subject": "grown",
+   "name": "qh_mother_close#2",
+   "base": "qh_mother_close",
+   "v": 2,
+   "start": 113.178,
+   "end": 114.711,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him waiting out the minute in the middle of a crowd"
+   "rain": 0
   },
   {
    "i": 81,
-   "name": "qh_city_wait#2",
-   "base": "qh_city_wait",
-   "v": 2,
-   "start": 117.598,
-   "end": 118.907,
-   "dur": 1.309,
-   "subject": "grown",
+   "name": "qh_mother_close#0",
+   "base": "qh_mother_close",
+   "v": 0,
+   "start": 114.711,
+   "end": 116.243,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him waiting out the minute in the middle of a crowd"
+   "rain": 0
   },
   {
    "i": 82,
-   "name": "qh_city_wait#0",
-   "base": "qh_city_wait",
-   "v": 0,
-   "start": 118.907,
-   "end": 120.216,
-   "dur": 1.309,
-   "subject": "grown",
+   "name": "qh_mother_close#1",
+   "base": "qh_mother_close",
+   "v": 1,
+   "start": 116.243,
+   "end": 117.775,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him waiting out the minute in the middle of a crowd"
+   "rain": 0
   },
   {
    "i": 83,
-   "name": "qh_footsteps#0",
-   "base": "qh_footsteps",
-   "v": 0,
-   "start": 120.216,
-   "end": 121.804,
-   "dur": 1.588,
-   "subject": "walker",
+   "name": "qh_mother_close#2",
+   "base": "qh_mother_close",
+   "v": 2,
+   "start": 117.775,
+   "end": 119.307,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footsteps behind him stopping: the thing still there"
+   "rain": 0
   },
   {
    "i": 84,
-   "name": "qh_footsteps#1",
-   "base": "qh_footsteps",
-   "v": 1,
-   "start": 121.804,
-   "end": 123.392,
-   "dur": 1.588,
-   "subject": "walker",
+   "name": "qh_mother_close#0",
+   "base": "qh_mother_close",
+   "v": 0,
+   "start": 119.307,
+   "end": 120.839,
+   "dur": 1.532,
+   "subject": "mother",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footsteps behind him stopping: the thing still there"
+   "rain": 0
   },
   {
    "i": 85,
-   "name": "qh_footsteps#2",
-   "base": "qh_footsteps",
-   "v": 2,
-   "start": 123.392,
-   "end": 124.98,
-   "dur": 1.588,
-   "subject": "walker",
+   "name": "qh_boy_listen#0",
+   "base": "qh_boy_listen",
+   "v": 0,
+   "start": 120.839,
+   "end": 122.321,
+   "dur": 1.482,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footsteps behind him stopping: the thing still there"
+   "rain": 0
   },
   {
    "i": 86,
-   "name": "qh_footsteps#0",
-   "base": "qh_footsteps",
-   "v": 0,
-   "start": 124.98,
-   "end": 126.568,
-   "dur": 1.588,
-   "subject": "walker",
+   "name": "qh_boy_listen#1",
+   "base": "qh_boy_listen",
+   "v": 1,
+   "start": 122.321,
+   "end": 123.803,
+   "dur": 1.482,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "footsteps behind him stopping: the thing still there"
+   "rain": 0
   },
   {
    "i": 87,
-   "name": "qh_pair#0",
-   "base": "qh_pair",
-   "v": 0,
-   "start": 126.568,
-   "end": 128.272,
-   "dur": 1.704,
-   "subject": "grown",
+   "name": "qh_boy_listen#2",
+   "base": "qh_boy_listen",
+   "v": 2,
+   "start": 123.803,
+   "end": 125.284,
+   "dur": 1.482,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him and the thing waiting together, the last line"
+   "rain": 0
   },
   {
    "i": 88,
-   "name": "qh_pair#1",
-   "base": "qh_pair",
-   "v": 1,
-   "start": 128.272,
-   "end": 129.976,
-   "dur": 1.704,
-   "subject": "grown",
+   "name": "qh_boy_listen#0",
+   "base": "qh_boy_listen",
+   "v": 0,
+   "start": 125.284,
+   "end": 126.766,
+   "dur": 1.482,
+   "subject": "boy",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him and the thing waiting together, the last line"
+   "rain": 0
   },
   {
    "i": 89,
-   "name": "qh_pair#2",
-   "base": "qh_pair",
+   "name": "qh_boy_listen#1",
+   "base": "qh_boy_listen",
+   "v": 1,
+   "start": 126.766,
+   "end": 128.248,
+   "dur": 1.482,
+   "subject": "boy",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 90,
+   "name": "qh_boy_listen#2",
+   "base": "qh_boy_listen",
    "v": 2,
-   "start": 129.976,
-   "end": 131.68,
-   "dur": 1.704,
+   "start": 128.248,
+   "end": 129.73,
+   "dur": 1.482,
+   "subject": "boy",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 91,
+   "name": "qh_boy_listen#0",
+   "base": "qh_boy_listen",
+   "v": 0,
+   "start": 129.73,
+   "end": 131.211,
+   "dur": 1.482,
+   "subject": "boy",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 92,
+   "name": "qh_city#0",
+   "base": "qh_city",
+   "v": 0,
+   "start": 131.211,
+   "end": 132.628,
+   "dur": 1.416,
    "subject": "grown",
    "note": "",
    "sea": 1,
-   "rain": 0,
-   "look": "him and the thing waiting together, the last line"
+   "rain": 0
+  },
+  {
+   "i": 93,
+   "name": "qh_city#1",
+   "base": "qh_city",
+   "v": 1,
+   "start": 132.628,
+   "end": 134.044,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 94,
+   "name": "qh_city#2",
+   "base": "qh_city",
+   "v": 2,
+   "start": 134.044,
+   "end": 135.46,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 95,
+   "name": "qh_city#0",
+   "base": "qh_city",
+   "v": 0,
+   "start": 135.46,
+   "end": 136.876,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 96,
+   "name": "qh_city#1",
+   "base": "qh_city",
+   "v": 1,
+   "start": 136.876,
+   "end": 138.293,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 97,
+   "name": "qh_city#2",
+   "base": "qh_city",
+   "v": 2,
+   "start": 138.293,
+   "end": 139.709,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 98,
+   "name": "qh_city#0",
+   "base": "qh_city",
+   "v": 0,
+   "start": 139.709,
+   "end": 141.125,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 99,
+   "name": "qh_city#1",
+   "base": "qh_city",
+   "v": 1,
+   "start": 141.125,
+   "end": 142.541,
+   "dur": 1.416,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 100,
+   "name": "qh_city_pass#0",
+   "base": "qh_city_pass",
+   "v": 0,
+   "start": 142.541,
+   "end": 144.057,
+   "dur": 1.516,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 101,
+   "name": "qh_city_pass#1",
+   "base": "qh_city_pass",
+   "v": 1,
+   "start": 144.057,
+   "end": 145.573,
+   "dur": 1.516,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 102,
+   "name": "qh_city_pass#2",
+   "base": "qh_city_pass",
+   "v": 2,
+   "start": 145.573,
+   "end": 147.089,
+   "dur": 1.516,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 103,
+   "name": "qh_city_pass#0",
+   "base": "qh_city_pass",
+   "v": 0,
+   "start": 147.089,
+   "end": 148.606,
+   "dur": 1.516,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 104,
+   "name": "qh_city_wait#0",
+   "base": "qh_city_wait",
+   "v": 0,
+   "start": 148.606,
+   "end": 149.959,
+   "dur": 1.353,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 105,
+   "name": "qh_city_wait#1",
+   "base": "qh_city_wait",
+   "v": 1,
+   "start": 149.959,
+   "end": 151.313,
+   "dur": 1.353,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 106,
+   "name": "qh_city_wait#2",
+   "base": "qh_city_wait",
+   "v": 2,
+   "start": 151.313,
+   "end": 152.666,
+   "dur": 1.353,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 107,
+   "name": "qh_city_wait#0",
+   "base": "qh_city_wait",
+   "v": 0,
+   "start": 152.666,
+   "end": 154.02,
+   "dur": 1.353,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 108,
+   "name": "qh_city_wait#1",
+   "base": "qh_city_wait",
+   "v": 1,
+   "start": 154.02,
+   "end": 155.373,
+   "dur": 1.353,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 109,
+   "name": "qh_footsteps#0",
+   "base": "qh_footsteps",
+   "v": 0,
+   "start": 155.373,
+   "end": 156.741,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 110,
+   "name": "qh_footsteps#1",
+   "base": "qh_footsteps",
+   "v": 1,
+   "start": 156.741,
+   "end": 158.11,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 111,
+   "name": "qh_footsteps#2",
+   "base": "qh_footsteps",
+   "v": 2,
+   "start": 158.11,
+   "end": 159.478,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 112,
+   "name": "qh_footsteps#0",
+   "base": "qh_footsteps",
+   "v": 0,
+   "start": 159.478,
+   "end": 160.846,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 113,
+   "name": "qh_footsteps#1",
+   "base": "qh_footsteps",
+   "v": 1,
+   "start": 160.846,
+   "end": 162.215,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 114,
+   "name": "qh_footsteps#2",
+   "base": "qh_footsteps",
+   "v": 2,
+   "start": 162.215,
+   "end": 163.583,
+   "dur": 1.368,
+   "subject": "walker",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 115,
+   "name": "qh_pair#0",
+   "base": "qh_pair",
+   "v": 0,
+   "start": 163.583,
+   "end": 165.235,
+   "dur": 1.652,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 116,
+   "name": "qh_pair#1",
+   "base": "qh_pair",
+   "v": 1,
+   "start": 165.235,
+   "end": 166.886,
+   "dur": 1.652,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 117,
+   "name": "qh_pair#2",
+   "base": "qh_pair",
+   "v": 2,
+   "start": 166.886,
+   "end": 168.538,
+   "dur": 1.652,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
+  },
+  {
+   "i": 118,
+   "name": "qh_pair#0",
+   "base": "qh_pair",
+   "v": 0,
+   "start": 168.538,
+   "end": 170.19,
+   "dur": 1.652,
+   "subject": "grown",
+   "note": "",
+   "sea": 1,
+   "rain": 0
   }
  ],
- "words": [],
  "lines": [
   {
    "words": [
     {
      "text": "In",
-     "start": 0.262,
-     "end": 0.398
-    }
-   ],
-   "start": 0.262,
-   "end": 0.398,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 0.06,
+     "end": 0.48,
+     "stress": false
+    },
     {
      "text": "my",
-     "start": 0.398,
-     "end": 0.534
-    }
-   ],
-   "start": 0.398,
-   "end": 0.534,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 0.48,
+     "end": 0.9,
+     "stress": false
+    },
     {
-     "text": "town,",
-     "start": 0.534,
-     "end": 0.943
-    }
-   ],
-   "start": 0.534,
-   "end": 0.943,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "town",
+     "start": 0.9,
+     "end": 1.32,
+     "stress": true
+    },
     {
      "text": "at",
-     "start": 0.943,
-     "end": 1.079
-    }
-   ],
-   "start": 0.943,
-   "end": 1.079,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 1.32,
+     "end": 1.74,
+     "stress": false
+    },
     {
      "text": "three",
-     "start": 1.079,
-     "end": 1.215
-    }
-   ],
-   "start": 1.079,
-   "end": 1.215,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 1.74,
+     "end": 2.16,
+     "stress": true
+    },
     {
-     "text": "o'clock,",
-     "start": 1.215,
-     "end": 1.76
-    }
-   ],
-   "start": 1.215,
-   "end": 1.76,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "o'clock",
+     "start": 2.16,
+     "end": 3,
+     "stress": true
+    },
     {
      "text": "everything",
-     "start": 1.76,
-     "end": 2.305
-    }
-   ],
-   "start": 1.76,
-   "end": 2.305,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 3,
+     "end": 4.68,
+     "stress": true
+    },
     {
-     "text": "stops.",
-     "start": 2.305,
-     "end": 2.782
+     "text": "stops",
+     "start": 4.68,
+     "end": 5.1,
+     "stress": true
     }
    ],
-   "start": 2.305,
-   "end": 2.782,
-   "stress": true
+   "start": 0.06,
+   "end": 5.1,
+   "stress": false,
+   "line": "In my town, at three o'clock, everything stops."
   },
   {
    "words": [
     {
      "text": "Not",
-     "start": 3.728,
-     "end": 3.871
-    }
-   ],
-   "start": 3.728,
-   "end": 3.871,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 5.67,
+     "end": 6.257,
+     "stress": false
+    },
     {
      "text": "for",
-     "start": 3.871,
-     "end": 4.013
-    }
-   ],
-   "start": 3.871,
-   "end": 4.013,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 6.257,
+     "end": 6.843,
+     "stress": false
+    },
     {
-     "text": "church.",
-     "start": 4.013,
-     "end": 4.513
+     "text": "church",
+     "start": 6.843,
+     "end": 7.43,
+     "stress": true
     }
    ],
-   "start": 4.013,
-   "end": 4.513,
-   "stress": true
+   "start": 5.67,
+   "end": 7.43,
+   "stress": false,
+   "line": "Not for church."
   },
   {
    "words": [
     {
      "text": "Not",
-     "start": 4.513,
-     "end": 4.656
-    }
-   ],
-   "start": 4.513,
-   "end": 4.656,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 8,
+     "end": 8.44,
+     "stress": false
+    },
     {
      "text": "for",
-     "start": 4.656,
-     "end": 4.799
-    }
-   ],
-   "start": 4.656,
-   "end": 4.799,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 8.44,
+     "end": 8.88,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 4.799,
-     "end": 4.942
-    }
-   ],
-   "start": 4.799,
-   "end": 4.942,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 8.88,
+     "end": 9.32,
+     "stress": false
+    },
     {
-     "text": "heat.",
-     "start": 4.942,
-     "end": 5.441
+     "text": "heat",
+     "start": 9.32,
+     "end": 9.76,
+     "stress": true
     }
    ],
-   "start": 4.942,
-   "end": 5.441,
-   "stress": true
+   "start": 8,
+   "end": 9.76,
+   "stress": false,
+   "line": "Not for the heat."
   },
   {
    "words": [
     {
      "text": "For",
-     "start": 5.441,
-     "end": 5.584
-    }
-   ],
-   "start": 5.441,
-   "end": 5.584,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 10.33,
+     "end": 10.695,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 5.584,
-     "end": 5.727
-    }
-   ],
-   "start": 5.584,
-   "end": 5.727,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 10.695,
+     "end": 11.06,
+     "stress": false
+    },
     {
      "text": "one",
-     "start": 5.727,
-     "end": 5.87
-    }
-   ],
-   "start": 5.727,
-   "end": 5.87,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 11.06,
+     "end": 11.79,
+     "stress": false
+    },
     {
      "text": "who",
-     "start": 5.87,
-     "end": 6.012
-    }
-   ],
-   "start": 5.87,
-   "end": 6.012,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 11.79,
+     "end": 12.155,
+     "stress": false
+    },
     {
      "text": "walks",
-     "start": 6.012,
-     "end": 6.155
-    }
-   ],
-   "start": 6.012,
-   "end": 6.155,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 12.155,
+     "end": 12.52,
+     "stress": true
+    },
     {
      "text": "at",
-     "start": 6.155,
-     "end": 6.298
-    }
-   ],
-   "start": 6.155,
-   "end": 6.298,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 12.52,
+     "end": 12.885,
+     "stress": false
+    },
     {
-     "text": "three.",
-     "start": 6.298,
-     "end": 6.798
+     "text": "three",
+     "start": 12.885,
+     "end": 13.25,
+     "stress": true
     }
    ],
-   "start": 6.298,
-   "end": 6.798,
-   "stress": true
+   "start": 10.33,
+   "end": 13.25,
+   "stress": false,
+   "line": "For the one who walks at three."
   },
   {
    "words": [
     {
      "text": "The",
-     "start": 7.754,
-     "end": 7.953
-    }
-   ],
-   "start": 7.754,
-   "end": 7.953,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 13.82,
+     "end": 14.168,
+     "stress": false
+    },
     {
      "text": "rule",
-     "start": 7.953,
-     "end": 8.152
-    }
-   ],
-   "start": 7.953,
-   "end": 8.152,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 14.168,
+     "end": 14.864,
+     "stress": true
+    },
     {
      "text": "is",
-     "start": 8.152,
-     "end": 8.351
-    }
-   ],
-   "start": 8.152,
-   "end": 8.351,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 14.864,
+     "end": 15.212,
+     "stress": false
+    },
     {
      "text": "older",
-     "start": 8.351,
-     "end": 8.749
-    }
-   ],
-   "start": 8.351,
-   "end": 8.749,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 15.212,
+     "end": 15.908,
+     "stress": true
+    },
     {
      "text": "than",
-     "start": 8.749,
-     "end": 8.948
-    }
-   ],
-   "start": 8.749,
-   "end": 8.948,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 15.908,
+     "end": 16.256,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 8.948,
-     "end": 9.147
-    }
-   ],
-   "start": 8.948,
-   "end": 9.147,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 16.256,
+     "end": 16.604,
+     "stress": false
+    },
     {
-     "text": "cobbles.",
-     "start": 9.147,
-     "end": 10.043
+     "text": "cobbles",
+     "start": 16.604,
+     "end": 17.3,
+     "stress": true
     }
    ],
-   "start": 9.147,
-   "end": 10.043,
-   "stress": true
+   "start": 13.82,
+   "end": 17.3,
+   "stress": false,
+   "line": "The rule is older than the cobbles."
   },
   {
    "words": [
     {
      "text": "When",
-     "start": 10.043,
-     "end": 10.242
-    }
-   ],
-   "start": 10.043,
-   "end": 10.242,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 17.87,
+     "end": 18.179,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 10.242,
-     "end": 10.441
-    }
-   ],
-   "start": 10.242,
-   "end": 10.441,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 18.179,
+     "end": 18.488,
+     "stress": false
+    },
     {
      "text": "clock",
-     "start": 10.441,
-     "end": 10.64
-    }
-   ],
-   "start": 10.441,
-   "end": 10.64,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 18.488,
+     "end": 18.797,
+     "stress": true
+    },
     {
-     "text": "strikes,",
-     "start": 10.64,
-     "end": 11.436
-    }
-   ],
-   "start": 10.64,
-   "end": 11.436,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "strikes",
+     "start": 18.797,
+     "end": 19.415,
+     "stress": true
+    },
     {
      "text": "you",
-     "start": 11.436,
-     "end": 11.635
-    }
-   ],
-   "start": 11.436,
-   "end": 11.635,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 19.415,
+     "end": 19.725,
+     "stress": false
+    },
     {
      "text": "stand",
-     "start": 11.635,
-     "end": 11.834
-    }
-   ],
-   "start": 11.635,
-   "end": 11.834,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 19.725,
+     "end": 20.034,
+     "stress": true
+    },
     {
      "text": "still",
-     "start": 11.834,
-     "end": 12.033
-    }
-   ],
-   "start": 11.834,
-   "end": 12.033,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 20.034,
+     "end": 20.343,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 12.033,
-     "end": 12.232
-    }
-   ],
-   "start": 12.033,
-   "end": 12.232,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 20.343,
+     "end": 20.652,
+     "stress": false
+    },
     {
      "text": "you",
-     "start": 12.232,
-     "end": 12.431
-    }
-   ],
-   "start": 12.232,
-   "end": 12.431,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 20.652,
+     "end": 20.961,
+     "stress": false
+    },
     {
      "text": "say",
-     "start": 12.431,
-     "end": 12.63
-    }
-   ],
-   "start": 12.431,
-   "end": 12.63,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 20.961,
+     "end": 21.27,
+     "stress": false
+    },
     {
      "text": "nothing",
-     "start": 12.63,
-     "end": 13.028
-    }
-   ],
-   "start": 12.63,
-   "end": 13.028,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 21.27,
+     "end": 21.888,
+     "stress": true
+    },
     {
      "text": "until",
-     "start": 13.028,
-     "end": 13.427
-    }
-   ],
-   "start": 13.028,
-   "end": 13.427,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 21.888,
+     "end": 22.506,
+     "stress": true
+    },
     {
      "text": "the",
-     "start": 13.427,
-     "end": 13.626
-    }
-   ],
-   "start": 13.427,
-   "end": 13.626,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 22.506,
+     "end": 22.815,
+     "stress": false
+    },
     {
      "text": "minute",
-     "start": 13.626,
-     "end": 14.024
-    }
-   ],
-   "start": 13.626,
-   "end": 14.024,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 22.815,
+     "end": 23.743,
+     "stress": true
+    },
     {
      "text": "is",
-     "start": 14.024,
-     "end": 14.223
-    }
-   ],
-   "start": 14.024,
-   "end": 14.223,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 23.743,
+     "end": 24.052,
+     "stress": false
+    },
     {
-     "text": "done.",
-     "start": 14.223,
-     "end": 14.919
+     "text": "done",
+     "start": 24.052,
+     "end": 24.67,
+     "stress": true
     }
    ],
-   "start": 14.223,
-   "end": 14.919,
-   "stress": true
+   "start": 17.87,
+   "end": 24.67,
+   "stress": false,
+   "line": "When the clock strikes, you stand still and you say nothing until the minute is done."
   },
   {
    "words": [
     {
      "text": "My",
-     "start": 15.994,
-     "end": 16.267
-    }
-   ],
-   "start": 15.994,
-   "end": 16.267,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 25.24,
+     "end": 25.543,
+     "stress": false
+    },
     {
      "text": "mother",
-     "start": 16.267,
-     "end": 16.814
-    }
-   ],
-   "start": 16.267,
-   "end": 16.814,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 25.543,
+     "end": 26.149,
+     "stress": true
+    },
     {
      "text": "taught",
-     "start": 16.814,
-     "end": 17.088
-    }
-   ],
-   "start": 16.814,
-   "end": 17.088,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 26.149,
+     "end": 26.451,
+     "stress": true
+    },
     {
      "text": "it",
-     "start": 17.088,
-     "end": 17.361
-    }
-   ],
-   "start": 17.088,
-   "end": 17.361,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 26.451,
+     "end": 26.754,
+     "stress": false
+    },
     {
      "text": "to",
-     "start": 17.361,
-     "end": 17.635
-    }
-   ],
-   "start": 17.361,
-   "end": 17.635,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 26.754,
+     "end": 27.057,
+     "stress": false
+    },
     {
      "text": "me",
-     "start": 17.635,
-     "end": 17.908
-    }
-   ],
-   "start": 17.635,
-   "end": 17.908,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 27.057,
+     "end": 27.36,
+     "stress": false
+    },
     {
      "text": "with",
-     "start": 17.908,
-     "end": 18.182
-    }
-   ],
-   "start": 17.908,
-   "end": 18.182,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 27.36,
+     "end": 27.663,
+     "stress": false
+    },
     {
      "text": "her",
-     "start": 18.182,
-     "end": 18.455
-    }
-   ],
-   "start": 18.182,
-   "end": 18.455,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 27.663,
+     "end": 27.966,
+     "stress": false
+    },
     {
      "text": "hand",
-     "start": 18.455,
-     "end": 18.729
-    }
-   ],
-   "start": 18.455,
-   "end": 18.729,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 27.966,
+     "end": 28.269,
+     "stress": true
+    },
     {
      "text": "on",
-     "start": 18.729,
-     "end": 19.002
-    }
-   ],
-   "start": 18.729,
-   "end": 19.002,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 28.269,
+     "end": 28.571,
+     "stress": false
+    },
     {
      "text": "my",
-     "start": 19.002,
-     "end": 19.276
-    }
-   ],
-   "start": 19.002,
-   "end": 19.276,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 28.571,
+     "end": 28.874,
+     "stress": false
+    },
     {
-     "text": "shoulder.",
-     "start": 19.276,
-     "end": 20.506
+     "text": "shoulder",
+     "start": 28.874,
+     "end": 29.48,
+     "stress": true
     }
    ],
-   "start": 19.276,
-   "end": 20.506,
-   "stress": true
+   "start": 25.24,
+   "end": 29.48,
+   "stress": false,
+   "line": "My mother taught it to me with her hand on my shoulder."
   },
   {
    "words": [
     {
      "text": "You",
-     "start": 20.506,
-     "end": 20.78
-    }
-   ],
-   "start": 20.506,
-   "end": 20.78,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 30.05,
+     "end": 30.482,
+     "stress": false
+    },
     {
      "text": "do",
-     "start": 20.78,
-     "end": 21.053
-    }
-   ],
-   "start": 20.78,
-   "end": 21.053,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 30.482,
+     "end": 30.914,
+     "stress": false
+    },
     {
      "text": "not",
-     "start": 21.053,
-     "end": 21.327
-    }
-   ],
-   "start": 21.053,
-   "end": 21.327,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 30.914,
+     "end": 31.346,
+     "stress": false
+    },
     {
-     "text": "move.",
-     "start": 21.327,
-     "end": 22.284
+     "text": "move",
+     "start": 31.346,
+     "end": 32.21,
+     "stress": true
     }
    ],
-   "start": 21.327,
-   "end": 22.284,
-   "stress": true
+   "start": 30.05,
+   "end": 32.21,
+   "stress": false,
+   "line": "You do not move."
   },
   {
    "words": [
     {
      "text": "You",
-     "start": 22.284,
-     "end": 22.557
-    }
-   ],
-   "start": 22.284,
-   "end": 22.557,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 32.78,
+     "end": 33.36,
+     "stress": false
+    },
     {
      "text": "do",
-     "start": 22.557,
-     "end": 22.831
-    }
-   ],
-   "start": 22.557,
-   "end": 22.831,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 33.36,
+     "end": 33.94,
+     "stress": false
+    },
     {
      "text": "not",
-     "start": 22.831,
-     "end": 23.104
-    }
-   ],
-   "start": 22.831,
-   "end": 23.104,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 33.94,
+     "end": 34.52,
+     "stress": false
+    },
     {
-     "text": "speak.",
-     "start": 23.104,
-     "end": 24.062
+     "text": "speak",
+     "start": 34.52,
+     "end": 35.1,
+     "stress": true
     }
    ],
-   "start": 23.104,
-   "end": 24.062,
-   "stress": true
+   "start": 32.78,
+   "end": 35.1,
+   "stress": false,
+   "line": "You do not speak."
   },
   {
    "words": [
     {
      "text": "You",
-     "start": 24.062,
-     "end": 24.335
-    }
-   ],
-   "start": 24.062,
-   "end": 24.335,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 35.67,
+     "end": 35.972,
+     "stress": false
+    },
     {
      "text": "do",
-     "start": 24.335,
-     "end": 24.609
-    }
-   ],
-   "start": 24.335,
-   "end": 24.609,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 35.972,
+     "end": 36.274,
+     "stress": false
+    },
     {
      "text": "not",
-     "start": 24.609,
-     "end": 24.882
-    }
-   ],
-   "start": 24.609,
-   "end": 24.882,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 36.274,
+     "end": 36.575,
+     "stress": false
+    },
     {
      "text": "even",
-     "start": 24.882,
-     "end": 25.429
-    }
-   ],
-   "start": 24.882,
-   "end": 25.429,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 36.575,
+     "end": 37.179,
+     "stress": true
+    },
     {
      "text": "blink",
-     "start": 25.429,
-     "end": 25.703
-    }
-   ],
-   "start": 25.429,
-   "end": 25.703,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 37.179,
+     "end": 37.481,
+     "stress": true
+    },
     {
      "text": "if",
-     "start": 25.703,
-     "end": 25.976
-    }
-   ],
-   "start": 25.703,
-   "end": 25.976,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 37.481,
+     "end": 37.783,
+     "stress": false
+    },
     {
      "text": "you",
-     "start": 25.976,
-     "end": 26.25
-    }
-   ],
-   "start": 25.976,
-   "end": 26.25,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 37.783,
+     "end": 38.085,
+     "stress": false
+    },
     {
      "text": "can",
-     "start": 26.25,
-     "end": 26.523
-    }
-   ],
-   "start": 26.25,
-   "end": 26.523,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 38.085,
+     "end": 38.386,
+     "stress": false
+    },
     {
      "text": "help",
-     "start": 26.523,
-     "end": 26.797
-    }
-   ],
-   "start": 26.523,
-   "end": 26.797,
-   "stress": true
-  },
-  {
-   "words": [
-    {
-     "text": "it.",
-     "start": 26.797,
-     "end": 27.754
-    }
-   ],
-   "start": 26.797,
-   "end": 27.754,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "I",
-     "start": 28.743,
-     "end": 28.866
-    }
-   ],
-   "start": 28.743,
-   "end": 28.866,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "was",
-     "start": 28.866,
-     "end": 28.99
-    }
-   ],
-   "start": 28.866,
-   "end": 28.99,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "fifteen",
-     "start": 28.99,
-     "end": 29.236
-    }
-   ],
-   "start": 28.99,
-   "end": 29.236,
-   "stress": true
-  },
-  {
-   "words": [
-    {
-     "text": "and",
-     "start": 29.236,
-     "end": 29.36
-    }
-   ],
-   "start": 29.236,
-   "end": 29.36,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "I",
-     "start": 29.36,
-     "end": 29.483
-    }
-   ],
-   "start": 29.36,
-   "end": 29.483,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "thought",
-     "start": 29.483,
-     "end": 29.606
-    }
-   ],
-   "start": 29.483,
-   "end": 29.606,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 38.386,
+     "end": 38.688,
+     "stress": true
+    },
     {
      "text": "it",
-     "start": 29.606,
-     "end": 29.73
+     "start": 38.688,
+     "end": 38.99,
+     "stress": false
     }
    ],
-   "start": 29.606,
-   "end": 29.73,
-   "stress": false
+   "start": 35.67,
+   "end": 38.99,
+   "stress": false,
+   "line": "You do not even blink if you can help it."
   },
   {
    "words": [
+    {
+     "text": "I",
+     "start": 39.56,
+     "end": 39.859,
+     "stress": false
+    },
     {
      "text": "was",
-     "start": 29.73,
-     "end": 29.853
-    }
-   ],
-   "start": 29.73,
-   "end": 29.853,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 39.859,
+     "end": 40.158,
+     "stress": false
+    },
+    {
+     "text": "fifteen",
+     "start": 40.158,
+     "end": 40.755,
+     "stress": true
+    },
+    {
+     "text": "and",
+     "start": 40.755,
+     "end": 41.054,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 41.054,
+     "end": 41.353,
+     "stress": false
+    },
+    {
+     "text": "thought",
+     "start": 41.353,
+     "end": 41.652,
+     "stress": true
+    },
+    {
+     "text": "it",
+     "start": 41.652,
+     "end": 41.951,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 41.951,
+     "end": 42.249,
+     "stress": false
+    },
     {
      "text": "a",
-     "start": 29.853,
-     "end": 29.976
-    }
-   ],
-   "start": 29.853,
-   "end": 29.976,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 42.249,
+     "end": 42.548,
+     "stress": false
+    },
     {
      "text": "story",
-     "start": 29.976,
-     "end": 30.223
-    }
-   ],
-   "start": 29.976,
-   "end": 30.223,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 42.548,
+     "end": 43.146,
+     "stress": true
+    },
     {
      "text": "to",
-     "start": 30.223,
-     "end": 30.346
-    }
-   ],
-   "start": 30.223,
-   "end": 30.346,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 43.146,
+     "end": 43.445,
+     "stress": false
+    },
     {
      "text": "keep",
-     "start": 30.346,
-     "end": 30.47
-    }
-   ],
-   "start": 30.346,
-   "end": 30.47,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 43.445,
+     "end": 43.744,
+     "stress": true
+    },
     {
      "text": "children",
-     "start": 30.47,
-     "end": 30.716
-    }
-   ],
-   "start": 30.47,
-   "end": 30.716,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 43.744,
+     "end": 44.341,
+     "stress": true
+    },
     {
-     "text": "quiet.",
-     "start": 30.716,
-     "end": 31.148
+     "text": "quiet",
+     "start": 44.341,
+     "end": 44.64,
+     "stress": true
     }
    ],
-   "start": 30.716,
-   "end": 31.148,
-   "stress": true
+   "start": 39.56,
+   "end": 44.64,
+   "stress": false,
+   "line": "I was fifteen and I thought it was a story to keep children quiet."
   },
   {
    "words": [
     {
      "text": "That",
-     "start": 31.256,
-     "end": 31.517
-    }
-   ],
-   "start": 31.256,
-   "end": 31.517,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 45.21,
+     "end": 45.561,
+     "stress": false
+    },
     {
      "text": "summer",
-     "start": 31.517,
-     "end": 32.04
-    }
-   ],
-   "start": 31.517,
-   "end": 32.04,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 45.561,
+     "end": 46.263,
+     "stress": true
+    },
     {
      "text": "a",
-     "start": 32.04,
-     "end": 32.302
-    }
-   ],
-   "start": 32.04,
-   "end": 32.302,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 46.263,
+     "end": 46.614,
+     "stress": false
+    },
     {
      "text": "dog",
-     "start": 32.302,
-     "end": 32.563
-    }
-   ],
-   "start": 32.302,
-   "end": 32.563,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 46.614,
+     "end": 46.966,
+     "stress": false
+    },
     {
      "text": "got",
-     "start": 32.563,
-     "end": 32.825
-    }
-   ],
-   "start": 32.563,
-   "end": 32.825,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 46.966,
+     "end": 47.317,
+     "stress": false
+    },
     {
      "text": "loose",
-     "start": 32.825,
-     "end": 33.086
-    }
-   ],
-   "start": 32.825,
-   "end": 33.086,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 47.317,
+     "end": 48.019,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 33.086,
-     "end": 33.348
-    }
-   ],
-   "start": 33.086,
-   "end": 33.348,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 48.019,
+     "end": 48.37,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 33.348,
-     "end": 33.609
-    }
-   ],
-   "start": 33.348,
-   "end": 33.609,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 48.37,
+     "end": 48.721,
+     "stress": false
+    },
     {
-     "text": "square,",
-     "start": 33.609,
-     "end": 34.394
-    }
-   ],
-   "start": 33.609,
-   "end": 34.394,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "square",
+     "start": 48.721,
+     "end": 49.423,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 34.394,
-     "end": 34.656
-    }
-   ],
-   "start": 34.394,
-   "end": 34.656,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 49.423,
+     "end": 49.774,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 34.656,
-     "end": 34.917
-    }
-   ],
-   "start": 34.656,
-   "end": 34.917,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 49.774,
+     "end": 50.126,
+     "stress": false
+    },
     {
      "text": "dog",
-     "start": 34.917,
-     "end": 35.179
-    }
-   ],
-   "start": 34.917,
-   "end": 35.179,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 50.126,
+     "end": 50.477,
+     "stress": false
+    },
     {
      "text": "was",
-     "start": 35.179,
-     "end": 35.44
-    }
-   ],
-   "start": 35.179,
-   "end": 35.44,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 50.477,
+     "end": 50.828,
+     "stress": false
+    },
     {
-     "text": "mine.",
-     "start": 35.44,
-     "end": 36.356
+     "text": "mine",
+     "start": 50.828,
+     "end": 51.53,
+     "stress": true
     }
    ],
-   "start": 35.44,
-   "end": 36.356,
-   "stress": true
+   "start": 45.21,
+   "end": 51.53,
+   "stress": false,
+   "line": "That summer a dog got loose in the square, and the dog was mine."
   },
   {
    "words": [
     {
      "text": "The",
-     "start": 36.434,
-     "end": 36.679
-    }
-   ],
-   "start": 36.434,
-   "end": 36.679,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 52.1,
+     "end": 52.446,
+     "stress": false
+    },
     {
      "text": "clock",
-     "start": 36.679,
-     "end": 36.924
-    }
-   ],
-   "start": 36.679,
-   "end": 36.924,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 52.446,
+     "end": 52.792,
+     "stress": true
+    },
     {
      "text": "began",
-     "start": 36.924,
-     "end": 37.414
-    }
-   ],
-   "start": 36.924,
-   "end": 37.414,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 52.792,
+     "end": 53.484,
+     "stress": true
+    },
     {
      "text": "to",
-     "start": 37.414,
-     "end": 37.659
-    }
-   ],
-   "start": 37.414,
-   "end": 37.659,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 53.484,
+     "end": 53.829,
+     "stress": false
+    },
     {
      "text": "strike",
-     "start": 37.659,
-     "end": 37.904
-    }
-   ],
-   "start": 37.659,
-   "end": 37.904,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 53.829,
+     "end": 54.521,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 37.904,
-     "end": 38.149
-    }
-   ],
-   "start": 37.904,
-   "end": 38.149,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 54.521,
+     "end": 54.867,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 38.149,
-     "end": 38.395
-    }
-   ],
-   "start": 38.149,
-   "end": 38.395,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 54.867,
+     "end": 55.213,
+     "stress": false
+    },
     {
      "text": "whole",
-     "start": 38.395,
-     "end": 38.64
-    }
-   ],
-   "start": 38.395,
-   "end": 38.64,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 55.213,
+     "end": 55.905,
+     "stress": true
+    },
     {
      "text": "town",
-     "start": 38.64,
-     "end": 38.885
-    }
-   ],
-   "start": 38.64,
-   "end": 38.885,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 55.905,
+     "end": 56.251,
+     "stress": true
+    },
     {
      "text": "turned",
-     "start": 38.885,
-     "end": 39.375
-    }
-   ],
-   "start": 38.885,
-   "end": 39.375,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 56.251,
+     "end": 56.942,
+     "stress": true
+    },
     {
      "text": "to",
-     "start": 39.375,
-     "end": 39.62
-    }
-   ],
-   "start": 39.375,
-   "end": 39.62,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 56.942,
+     "end": 57.288,
+     "stress": false
+    },
     {
-     "text": "stone.",
-     "start": 39.62,
-     "end": 40.478
+     "text": "stone",
+     "start": 57.288,
+     "end": 57.98,
+     "stress": true
     }
    ],
-   "start": 39.62,
-   "end": 40.478,
-   "stress": true
+   "start": 52.1,
+   "end": 57.98,
+   "stress": false,
+   "line": "The clock began to strike and the whole town turned to stone."
   },
   {
    "words": [
     {
      "text": "The",
-     "start": 40.478,
-     "end": 40.723
-    }
-   ],
-   "start": 40.478,
-   "end": 40.723,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 58.55,
+     "end": 58.95,
+     "stress": false
+    },
     {
      "text": "baker",
-     "start": 40.723,
-     "end": 41.213
-    }
-   ],
-   "start": 40.723,
-   "end": 41.213,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 58.95,
+     "end": 59.75,
+     "stress": true
+    },
     {
      "text": "with",
-     "start": 41.213,
-     "end": 41.458
-    }
-   ],
-   "start": 41.213,
-   "end": 41.458,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 59.75,
+     "end": 60.15,
+     "stress": false
+    },
     {
      "text": "his",
-     "start": 41.458,
-     "end": 41.704
-    }
-   ],
-   "start": 41.458,
-   "end": 41.704,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 60.15,
+     "end": 60.55,
+     "stress": false
+    },
     {
-     "text": "tray.",
-     "start": 41.704,
-     "end": 42.561
+     "text": "tray",
+     "start": 60.55,
+     "end": 60.95,
+     "stress": true
     }
    ],
-   "start": 41.704,
-   "end": 42.561,
-   "stress": true
+   "start": 58.55,
+   "end": 60.95,
+   "stress": false,
+   "line": "The baker with his tray."
   },
   {
    "words": [
     {
      "text": "The",
-     "start": 42.561,
-     "end": 42.807
-    }
-   ],
-   "start": 42.561,
-   "end": 42.807,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 61.52,
+     "end": 61.903,
+     "stress": false
+    },
     {
      "text": "mayor",
-     "start": 42.807,
-     "end": 43.052
-    }
-   ],
-   "start": 42.807,
-   "end": 43.052,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 61.903,
+     "end": 62.286,
+     "stress": true
+    },
     {
      "text": "with",
-     "start": 43.052,
-     "end": 43.297
-    }
-   ],
-   "start": 43.052,
-   "end": 43.297,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 62.286,
+     "end": 62.669,
+     "stress": false
+    },
     {
      "text": "his",
-     "start": 43.297,
-     "end": 43.542
-    }
-   ],
-   "start": 43.297,
-   "end": 43.542,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 62.669,
+     "end": 63.051,
+     "stress": false
+    },
     {
      "text": "mouth",
-     "start": 43.542,
-     "end": 43.787
-    }
-   ],
-   "start": 43.542,
-   "end": 43.787,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 63.051,
+     "end": 63.434,
+     "stress": true
+    },
     {
-     "text": "open.",
-     "start": 43.787,
-     "end": 44.89
+     "text": "open",
+     "start": 63.434,
+     "end": 64.2,
+     "stress": true
     }
    ],
-   "start": 43.787,
-   "end": 44.89,
-   "stress": true
+   "start": 61.52,
+   "end": 64.2,
+   "stress": false,
+   "line": "The mayor with his mouth open."
   },
   {
    "words": [
     {
      "text": "The",
-     "start": 44.89,
-     "end": 45.135
-    }
-   ],
-   "start": 44.89,
-   "end": 45.135,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 64.77,
+     "end": 65.11,
+     "stress": false
+    },
     {
      "text": "pigeons",
-     "start": 45.135,
-     "end": 45.625
-    }
-   ],
-   "start": 45.135,
-   "end": 45.625,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 65.11,
+     "end": 65.79,
+     "stress": true
+    },
     {
      "text": "stopped",
-     "start": 45.625,
-     "end": 46.116
-    }
-   ],
-   "start": 45.625,
-   "end": 46.116,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 65.79,
+     "end": 66.47,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 46.116,
-     "end": 46.361
-    }
-   ],
-   "start": 46.116,
-   "end": 46.361,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 66.47,
+     "end": 66.81,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 46.361,
-     "end": 46.606
-    }
-   ],
-   "start": 46.361,
-   "end": 46.606,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 66.81,
+     "end": 67.15,
+     "stress": false
+    },
     {
-     "text": "air.",
-     "start": 46.606,
-     "end": 47.464
+     "text": "air",
+     "start": 67.15,
+     "end": 67.49,
+     "stress": false
     }
    ],
-   "start": 46.606,
-   "end": 47.464,
-   "stress": false
+   "start": 64.77,
+   "end": 67.49,
+   "stress": false,
+   "line": "The pigeons stopped in the air."
   },
   {
    "words": [
     {
      "text": "And",
-     "start": 47.746,
-     "end": 48.848
+     "start": 68.06,
+     "end": 68.513,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 68.513,
+     "end": 68.967,
+     "stress": false
+    },
+    {
+     "text": "ran",
+     "start": 68.967,
+     "end": 69.42,
+     "stress": false
     }
    ],
-   "start": 47.746,
-   "end": 48.848,
-   "stress": false
+   "start": 68.06,
+   "end": 69.42,
+   "stress": false,
+   "line": "And I ran."
   },
   {
    "words": [
     {
      "text": "I",
-     "start": 48.848,
-     "end": 49.29
-    }
-   ],
-   "start": 48.848,
-   "end": 49.29,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "ran.",
-     "start": 49.29,
-     "end": 49.97
-    }
-   ],
-   "start": 49.29,
-   "end": 49.97,
-   "stress": false
-  },
-  {
-   "words": [
-    {
-     "text": "I",
-     "start": 50.827,
-     "end": 51.075
-    }
-   ],
-   "start": 50.827,
-   "end": 51.075,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 69.99,
+     "end": 70.277,
+     "stress": false
+    },
     {
      "text": "caught",
-     "start": 51.075,
-     "end": 51.324
-    }
-   ],
-   "start": 51.075,
-   "end": 51.324,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 70.277,
+     "end": 70.565,
+     "stress": true
+    },
     {
      "text": "the",
-     "start": 51.324,
-     "end": 51.572
-    }
-   ],
-   "start": 51.324,
-   "end": 51.572,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 70.565,
+     "end": 70.852,
+     "stress": false
+    },
     {
      "text": "dog",
-     "start": 51.572,
-     "end": 51.82
-    }
-   ],
-   "start": 51.572,
-   "end": 51.82,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 70.852,
+     "end": 71.139,
+     "stress": false
+    },
     {
      "text": "by",
-     "start": 51.82,
-     "end": 52.068
-    }
-   ],
-   "start": 51.82,
-   "end": 52.068,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 71.139,
+     "end": 71.427,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 52.068,
-     "end": 52.316
-    }
-   ],
-   "start": 52.068,
-   "end": 52.316,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 71.427,
+     "end": 71.714,
+     "stress": false
+    },
     {
-     "text": "fountain,",
-     "start": 52.316,
-     "end": 53.309
-    }
-   ],
-   "start": 52.316,
-   "end": 53.309,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "fountain",
+     "start": 71.714,
+     "end": 72.289,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 53.309,
-     "end": 53.557
-    }
-   ],
-   "start": 53.309,
-   "end": 53.557,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 72.289,
+     "end": 72.576,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 53.557,
-     "end": 53.805
-    }
-   ],
-   "start": 53.557,
-   "end": 53.805,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 72.576,
+     "end": 72.864,
+     "stress": false
+    },
     {
      "text": "turned",
-     "start": 53.805,
-     "end": 54.301
-    }
-   ],
-   "start": 53.805,
-   "end": 54.301,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 72.864,
+     "end": 73.438,
+     "stress": true
+    },
     {
-     "text": "around,",
-     "start": 54.301,
-     "end": 55.294
-    }
-   ],
-   "start": 54.301,
-   "end": 55.294,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "around",
+     "start": 73.438,
+     "end": 74.013,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 55.294,
-     "end": 55.542
-    }
-   ],
-   "start": 55.294,
-   "end": 55.542,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 74.013,
+     "end": 74.301,
+     "stress": false
+    },
     {
      "text": "every",
-     "start": 55.542,
-     "end": 56.287
-    }
-   ],
-   "start": 55.542,
-   "end": 56.287,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 74.301,
+     "end": 75.163,
+     "stress": true
+    },
     {
      "text": "face",
-     "start": 56.287,
-     "end": 56.535
-    }
-   ],
-   "start": 56.287,
-   "end": 56.535,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 75.163,
+     "end": 75.737,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 56.535,
-     "end": 56.783
-    }
-   ],
-   "start": 56.535,
-   "end": 56.783,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 75.737,
+     "end": 76.025,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 56.783,
-     "end": 57.031
-    }
-   ],
-   "start": 56.783,
-   "end": 57.031,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 76.025,
+     "end": 76.312,
+     "stress": false
+    },
     {
      "text": "square",
-     "start": 57.031,
-     "end": 57.279
-    }
-   ],
-   "start": 57.031,
-   "end": 57.279,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 76.312,
+     "end": 76.887,
+     "stress": true
+    },
     {
      "text": "was",
-     "start": 57.279,
-     "end": 57.528
-    }
-   ],
-   "start": 57.279,
-   "end": 57.528,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 76.887,
+     "end": 77.174,
+     "stress": false
+    },
     {
      "text": "looking",
-     "start": 57.528,
-     "end": 58.024
-    }
-   ],
-   "start": 57.528,
-   "end": 58.024,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 77.174,
+     "end": 77.749,
+     "stress": true
+    },
     {
      "text": "at",
-     "start": 58.024,
-     "end": 58.272
-    }
-   ],
-   "start": 58.024,
-   "end": 58.272,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 77.749,
+     "end": 78.036,
+     "stress": false
+    },
     {
-     "text": "me,",
-     "start": 58.272,
-     "end": 59.017
-    }
-   ],
-   "start": 58.272,
-   "end": 59.017,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "me",
+     "start": 78.036,
+     "end": 78.324,
+     "stress": false
+    },
     {
      "text": "and",
-     "start": 59.017,
-     "end": 59.265
-    }
-   ],
-   "start": 59.017,
-   "end": 59.265,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 78.324,
+     "end": 78.611,
+     "stress": false
+    },
     {
      "text": "not",
-     "start": 59.265,
-     "end": 59.513
-    }
-   ],
-   "start": 59.265,
-   "end": 59.513,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 78.611,
+     "end": 78.898,
+     "stress": false
+    },
     {
      "text": "one",
-     "start": 59.513,
-     "end": 59.761
-    }
-   ],
-   "start": 59.513,
-   "end": 59.761,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 78.898,
+     "end": 79.473,
+     "stress": false
+    },
     {
      "text": "of",
-     "start": 59.761,
-     "end": 60.009
-    }
-   ],
-   "start": 59.761,
-   "end": 60.009,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 79.473,
+     "end": 79.761,
+     "stress": false
+    },
     {
      "text": "them",
-     "start": 60.009,
-     "end": 60.257
-    }
-   ],
-   "start": 60.009,
-   "end": 60.257,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 79.761,
+     "end": 80.048,
+     "stress": false
+    },
     {
      "text": "was",
-     "start": 60.257,
-     "end": 60.505
-    }
-   ],
-   "start": 60.257,
-   "end": 60.505,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 80.048,
+     "end": 80.335,
+     "stress": false
+    },
     {
-     "text": "moving.",
-     "start": 60.505,
-     "end": 61.622
+     "text": "moving",
+     "start": 80.335,
+     "end": 80.91,
+     "stress": true
     }
    ],
-   "start": 60.505,
-   "end": 61.622,
-   "stress": true
+   "start": 69.99,
+   "end": 80.91,
+   "stress": false,
+   "line": "I caught the dog by the fountain, and I turned around, and every face in the square was looking at me, and not one of them was moving."
   },
   {
    "words": [
     {
      "text": "Then",
-     "start": 61.715,
-     "end": 61.93
-    }
-   ],
-   "start": 61.715,
-   "end": 61.93,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 81.48,
+     "end": 81.8,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 61.93,
-     "end": 62.146
-    }
-   ],
-   "start": 61.93,
-   "end": 62.146,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 81.8,
+     "end": 82.12,
+     "stress": false
+    },
     {
      "text": "minute",
-     "start": 62.146,
-     "end": 62.576
-    }
-   ],
-   "start": 62.146,
-   "end": 62.576,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 82.12,
+     "end": 83.08,
+     "stress": true
+    },
     {
-     "text": "ended,",
-     "start": 62.576,
-     "end": 63.437
-    }
-   ],
-   "start": 62.576,
-   "end": 63.437,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "ended",
+     "start": 83.08,
+     "end": 83.72,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 63.437,
-     "end": 63.652
-    }
-   ],
-   "start": 63.437,
-   "end": 63.652,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 83.72,
+     "end": 84.04,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 63.652,
-     "end": 63.868
-    }
-   ],
-   "start": 63.652,
-   "end": 63.868,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 84.04,
+     "end": 84.36,
+     "stress": false
+    },
     {
      "text": "town",
-     "start": 63.868,
-     "end": 64.083
-    }
-   ],
-   "start": 63.868,
-   "end": 64.083,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 84.36,
+     "end": 84.68,
+     "stress": true
+    },
     {
-     "text": "breathed,",
-     "start": 64.083,
-     "end": 64.944
-    }
-   ],
-   "start": 64.083,
-   "end": 64.944,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "breathed",
+     "start": 84.68,
+     "end": 85.32,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 64.944,
-     "end": 65.159
-    }
-   ],
-   "start": 64.944,
-   "end": 65.159,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 85.32,
+     "end": 85.64,
+     "stress": false
+    },
     {
      "text": "my",
-     "start": 65.159,
-     "end": 65.375
-    }
-   ],
-   "start": 65.159,
-   "end": 65.375,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 85.64,
+     "end": 85.96,
+     "stress": false
+    },
     {
      "text": "mother",
-     "start": 65.375,
-     "end": 65.805
-    }
-   ],
-   "start": 65.375,
-   "end": 65.805,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 85.96,
+     "end": 86.6,
+     "stress": true
+    },
     {
      "text": "took",
-     "start": 65.805,
-     "end": 66.02
-    }
-   ],
-   "start": 65.805,
-   "end": 66.02,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 86.6,
+     "end": 86.92,
+     "stress": true
+    },
     {
      "text": "me",
-     "start": 66.02,
-     "end": 66.236
-    }
-   ],
-   "start": 66.02,
-   "end": 66.236,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 86.92,
+     "end": 87.24,
+     "stress": false
+    },
     {
      "text": "home",
-     "start": 66.236,
-     "end": 66.451
-    }
-   ],
-   "start": 66.236,
-   "end": 66.451,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 87.24,
+     "end": 87.88,
+     "stress": true
+    },
     {
      "text": "without",
-     "start": 66.451,
-     "end": 66.881
-    }
-   ],
-   "start": 66.451,
-   "end": 66.881,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 87.88,
+     "end": 88.52,
+     "stress": true
+    },
     {
      "text": "a",
-     "start": 66.881,
-     "end": 67.097
-    }
-   ],
-   "start": 66.881,
-   "end": 67.097,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 88.52,
+     "end": 88.84,
+     "stress": false
+    },
     {
-     "text": "word.",
-     "start": 67.097,
-     "end": 67.85
+     "text": "word",
+     "start": 88.84,
+     "end": 89.16,
+     "stress": true
     }
    ],
-   "start": 67.097,
-   "end": 67.85,
-   "stress": true
+   "start": 81.48,
+   "end": 89.16,
+   "stress": false,
+   "line": "Then the minute ended, and the town breathed, and my mother took me home without a word."
   },
   {
    "words": [
     {
      "text": "That",
-     "start": 68.541,
-     "end": 68.758
-    }
-   ],
-   "start": 68.541,
-   "end": 68.758,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 89.73,
+     "end": 90.066,
+     "stress": false
+    },
     {
      "text": "night",
-     "start": 68.758,
-     "end": 68.976
-    }
-   ],
-   "start": 68.758,
-   "end": 68.976,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 90.066,
+     "end": 90.403,
+     "stress": true
+    },
     {
      "text": "I",
-     "start": 68.976,
-     "end": 69.194
-    }
-   ],
-   "start": 68.976,
-   "end": 69.194,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 90.403,
+     "end": 90.739,
+     "stress": false
+    },
     {
      "text": "heard",
-     "start": 69.194,
-     "end": 69.411
-    }
-   ],
-   "start": 69.194,
-   "end": 69.411,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 90.739,
+     "end": 91.076,
+     "stress": true
+    },
     {
      "text": "something",
-     "start": 69.411,
-     "end": 70.064
-    }
-   ],
-   "start": 69.411,
-   "end": 70.064,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 91.076,
+     "end": 92.085,
+     "stress": true
+    },
     {
      "text": "walking",
-     "start": 70.064,
-     "end": 70.499
-    }
-   ],
-   "start": 70.064,
-   "end": 70.499,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 92.085,
+     "end": 92.758,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 70.499,
-     "end": 70.717
-    }
-   ],
-   "start": 70.499,
-   "end": 70.717,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 92.758,
+     "end": 93.095,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 70.717,
-     "end": 70.934
-    }
-   ],
-   "start": 70.717,
-   "end": 70.934,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 93.095,
+     "end": 93.431,
+     "stress": false
+    },
     {
      "text": "hall",
-     "start": 70.934,
-     "end": 71.152
-    }
-   ],
-   "start": 70.934,
-   "end": 71.152,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 93.431,
+     "end": 93.768,
+     "stress": true
+    },
     {
      "text": "outside",
-     "start": 71.152,
-     "end": 71.587
-    }
-   ],
-   "start": 71.152,
-   "end": 71.587,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 93.768,
+     "end": 94.777,
+     "stress": true
+    },
     {
      "text": "my",
-     "start": 71.587,
-     "end": 71.804
+     "start": 94.777,
+     "end": 95.114,
+     "stress": false
+    },
+    {
+     "text": "room",
+     "start": 95.114,
+     "end": 95.45,
+     "stress": true
     }
    ],
-   "start": 71.587,
-   "end": 71.804,
-   "stress": false
+   "start": 89.73,
+   "end": 95.45,
+   "stress": false,
+   "line": "That night I heard something walking in the hall outside my room."
   },
   {
    "words": [
     {
-     "text": "room.",
-     "start": 71.804,
-     "end": 72.566
+     "text": "Slow",
+     "start": 96.02,
+     "end": 97.58,
+     "stress": true
     }
    ],
-   "start": 71.804,
-   "end": 72.566,
-   "stress": true
+   "start": 96.02,
+   "end": 97.58,
+   "stress": true,
+   "line": "Slow."
   },
   {
    "words": [
     {
-     "text": "Slow.",
-     "start": 72.566,
-     "end": 73.327
+     "text": "Patient",
+     "start": 98.15,
+     "end": 99.43,
+     "stress": true
     }
    ],
-   "start": 72.566,
-   "end": 73.327,
-   "stress": true
-  },
-  {
-   "words": [
-    {
-     "text": "Patient.",
-     "start": 73.327,
-     "end": 74.307
-    }
-   ],
-   "start": 73.327,
-   "end": 74.307,
-   "stress": true
+   "start": 98.15,
+   "end": 99.43,
+   "stress": true,
+   "line": "Patient."
   },
   {
    "words": [
     {
      "text": "Counting",
-     "start": 74.307,
-     "end": 74.742
-    }
-   ],
-   "start": 74.307,
-   "end": 74.742,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 100,
+     "end": 101.2,
+     "stress": true
+    },
     {
      "text": "the",
-     "start": 74.742,
-     "end": 74.959
-    }
-   ],
-   "start": 74.742,
-   "end": 74.959,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 101.2,
+     "end": 101.8,
+     "stress": false
+    },
     {
-     "text": "doors.",
-     "start": 74.959,
-     "end": 75.721
+     "text": "doors",
+     "start": 101.8,
+     "end": 102.4,
+     "stress": true
     }
    ],
-   "start": 74.959,
-   "end": 75.721,
-   "stress": true
+   "start": 100,
+   "end": 102.4,
+   "stress": false,
+   "line": "Counting the doors."
   },
   {
    "words": [
     {
      "text": "It",
-     "start": 75.787,
-     "end": 75.872
-    }
-   ],
-   "start": 75.787,
-   "end": 75.872,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 102.97,
+     "end": 103.383,
+     "stress": false
+    },
     {
      "text": "stopped",
-     "start": 75.872,
-     "end": 76.043
-    }
-   ],
-   "start": 75.872,
-   "end": 76.043,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 103.383,
+     "end": 104.21,
+     "stress": true
+    },
     {
      "text": "at",
-     "start": 76.043,
-     "end": 76.128
-    }
-   ],
-   "start": 76.043,
-   "end": 76.128,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 104.21,
+     "end": 104.623,
+     "stress": false
+    },
     {
-     "text": "mine.",
-     "start": 76.128,
-     "end": 76.427
+     "text": "mine",
+     "start": 104.623,
+     "end": 105.45,
+     "stress": true
     }
    ],
-   "start": 76.128,
-   "end": 76.427,
-   "stress": true
+   "start": 102.97,
+   "end": 105.45,
+   "stress": false,
+   "line": "It stopped at mine."
   },
   {
    "words": [
     {
      "text": "In",
-     "start": 77.409,
-     "end": 77.655
-    }
-   ],
-   "start": 77.409,
-   "end": 77.655,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 106.02,
+     "end": 106.36,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 77.655,
-     "end": 77.901
-    }
-   ],
-   "start": 77.655,
-   "end": 77.901,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 106.36,
+     "end": 106.7,
+     "stress": false
+    },
     {
      "text": "morning",
-     "start": 77.901,
-     "end": 78.393
-    }
-   ],
-   "start": 77.901,
-   "end": 78.393,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 106.7,
+     "end": 107.38,
+     "stress": true
+    },
     {
      "text": "there",
-     "start": 78.393,
-     "end": 78.639
-    }
-   ],
-   "start": 78.393,
-   "end": 78.639,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 107.38,
+     "end": 108.06,
+     "stress": false
+    },
     {
      "text": "were",
-     "start": 78.639,
-     "end": 78.885
-    }
-   ],
-   "start": 78.639,
-   "end": 78.885,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 108.06,
+     "end": 108.74,
+     "stress": false
+    },
     {
      "text": "footprints",
-     "start": 78.885,
-     "end": 79.378
-    }
-   ],
-   "start": 78.885,
-   "end": 79.378,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 108.74,
+     "end": 109.42,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 79.378,
-     "end": 79.624
-    }
-   ],
-   "start": 79.378,
-   "end": 79.624,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 109.42,
+     "end": 109.76,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 79.624,
-     "end": 79.87
-    }
-   ],
-   "start": 79.624,
-   "end": 79.87,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 109.76,
+     "end": 110.1,
+     "stress": false
+    },
     {
      "text": "flour",
-     "start": 79.87,
-     "end": 80.116
-    }
-   ],
-   "start": 79.87,
-   "end": 80.116,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 110.1,
+     "end": 110.44,
+     "stress": true
+    },
     {
      "text": "by",
-     "start": 80.116,
-     "end": 80.362
-    }
-   ],
-   "start": 80.116,
-   "end": 80.362,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 110.44,
+     "end": 110.78,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 80.362,
-     "end": 80.608
-    }
-   ],
-   "start": 80.362,
-   "end": 80.608,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 110.78,
+     "end": 111.12,
+     "stress": false
+    },
     {
      "text": "kitchen",
-     "start": 80.608,
-     "end": 81.1
-    }
-   ],
-   "start": 80.608,
-   "end": 81.1,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 111.12,
+     "end": 111.8,
+     "stress": true
+    },
     {
-     "text": "door,",
-     "start": 81.1,
-     "end": 81.839
-    }
-   ],
-   "start": 81.1,
-   "end": 81.839,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "door",
+     "start": 111.8,
+     "end": 112.14,
+     "stress": true
+    },
     {
      "text": "going",
-     "start": 81.839,
-     "end": 82.085
-    }
-   ],
-   "start": 81.839,
-   "end": 82.085,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 112.14,
+     "end": 112.48,
+     "stress": true
+    },
     {
-     "text": "in,",
-     "start": 82.085,
-     "end": 82.823
-    }
-   ],
-   "start": 82.085,
-   "end": 82.823,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "in",
+     "start": 112.48,
+     "end": 112.82,
+     "stress": false
+    },
     {
      "text": "and",
-     "start": 82.823,
-     "end": 83.069
-    }
-   ],
-   "start": 82.823,
-   "end": 83.069,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 112.82,
+     "end": 113.16,
+     "stress": false
+    },
     {
      "text": "none",
-     "start": 83.069,
-     "end": 83.315
-    }
-   ],
-   "start": 83.069,
-   "end": 83.315,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 113.16,
+     "end": 113.84,
+     "stress": true
+    },
     {
      "text": "coming",
-     "start": 83.315,
-     "end": 83.807
-    }
-   ],
-   "start": 83.315,
-   "end": 83.807,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 113.84,
+     "end": 114.52,
+     "stress": true
+    },
     {
-     "text": "out.",
-     "start": 83.807,
-     "end": 84.669
+     "text": "out",
+     "start": 114.52,
+     "end": 114.86,
+     "stress": false
     }
    ],
-   "start": 83.807,
-   "end": 84.669,
-   "stress": false
+   "start": 106.02,
+   "end": 114.86,
+   "stress": false,
+   "line": "In the morning there were footprints in the flour by the kitchen door, going in, and none coming out."
   },
   {
    "words": [
     {
      "text": "My",
-     "start": 84.826,
-     "end": 85.044
-    }
-   ],
-   "start": 84.826,
-   "end": 85.044,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 115.43,
+     "end": 115.723,
+     "stress": false
+    },
     {
      "text": "mother",
-     "start": 85.044,
-     "end": 85.479
-    }
-   ],
-   "start": 85.044,
-   "end": 85.479,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 115.723,
+     "end": 116.308,
+     "stress": true
+    },
     {
      "text": "found",
-     "start": 85.479,
-     "end": 85.697
-    }
-   ],
-   "start": 85.479,
-   "end": 85.697,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 116.308,
+     "end": 116.601,
+     "stress": true
+    },
     {
      "text": "me",
-     "start": 85.697,
-     "end": 85.914
-    }
-   ],
-   "start": 85.697,
-   "end": 85.914,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 116.601,
+     "end": 116.894,
+     "stress": false
+    },
     {
      "text": "in",
-     "start": 85.914,
-     "end": 86.132
-    }
-   ],
-   "start": 85.914,
-   "end": 86.132,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 116.894,
+     "end": 117.187,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 86.132,
-     "end": 86.349
-    }
-   ],
-   "start": 86.132,
-   "end": 86.349,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 117.187,
+     "end": 117.48,
+     "stress": false
+    },
     {
-     "text": "yard,",
-     "start": 86.349,
-     "end": 87.002
-    }
-   ],
-   "start": 86.349,
-   "end": 87.002,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "yard",
+     "start": 117.48,
+     "end": 117.772,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 87.002,
-     "end": 87.22
-    }
-   ],
-   "start": 87.002,
-   "end": 87.22,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 117.772,
+     "end": 118.065,
+     "stress": false
+    },
     {
      "text": "she",
-     "start": 87.22,
-     "end": 87.437
-    }
-   ],
-   "start": 87.22,
-   "end": 87.437,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 118.065,
+     "end": 118.358,
+     "stress": false
+    },
     {
      "text": "held",
-     "start": 87.437,
-     "end": 87.655
-    }
-   ],
-   "start": 87.437,
-   "end": 87.655,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 118.358,
+     "end": 118.651,
+     "stress": true
+    },
     {
-     "text": "me,",
-     "start": 87.655,
-     "end": 88.308
-    }
-   ],
-   "start": 87.655,
-   "end": 88.308,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "me",
+     "start": 118.651,
+     "end": 118.944,
+     "stress": false
+    },
     {
      "text": "and",
-     "start": 88.308,
-     "end": 88.525
-    }
-   ],
-   "start": 88.308,
-   "end": 88.525,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 118.944,
+     "end": 119.236,
+     "stress": false
+    },
     {
      "text": "she",
-     "start": 88.525,
-     "end": 88.743
-    }
-   ],
-   "start": 88.525,
-   "end": 88.743,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 119.236,
+     "end": 119.529,
+     "stress": false
+    },
     {
      "text": "said",
-     "start": 88.743,
-     "end": 88.96
-    }
-   ],
-   "start": 88.743,
-   "end": 88.96,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 119.529,
+     "end": 119.822,
+     "stress": true
+    },
     {
      "text": "the",
-     "start": 88.96,
-     "end": 89.178
-    }
-   ],
-   "start": 88.96,
-   "end": 89.178,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 119.822,
+     "end": 120.115,
+     "stress": false
+    },
     {
      "text": "thing",
-     "start": 89.178,
-     "end": 89.396
-    }
-   ],
-   "start": 89.178,
-   "end": 89.396,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 120.115,
+     "end": 120.408,
+     "stress": true
+    },
     {
      "text": "she",
-     "start": 89.396,
-     "end": 89.613
-    }
-   ],
-   "start": 89.396,
-   "end": 89.613,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 120.408,
+     "end": 120.7,
+     "stress": false
+    },
     {
      "text": "had",
-     "start": 89.613,
-     "end": 89.831
-    }
-   ],
-   "start": 89.613,
-   "end": 89.831,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 120.7,
+     "end": 120.993,
+     "stress": false
+    },
     {
      "text": "never",
-     "start": 89.831,
-     "end": 90.266
-    }
-   ],
-   "start": 89.831,
-   "end": 90.266,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 120.993,
+     "end": 121.579,
+     "stress": true
+    },
     {
      "text": "said",
-     "start": 90.266,
-     "end": 90.484
-    }
-   ],
-   "start": 90.266,
-   "end": 90.484,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 121.579,
+     "end": 121.872,
+     "stress": true
+    },
     {
-     "text": "before.",
-     "start": 90.484,
-     "end": 91.463
+     "text": "before",
+     "start": 121.872,
+     "end": 122.75,
+     "stress": true
     }
    ],
-   "start": 90.484,
-   "end": 91.463,
-   "stress": true
+   "start": 115.43,
+   "end": 122.75,
+   "stress": false,
+   "line": "My mother found me in the yard, and she held me, and she said the thing she had never said before."
   },
   {
    "words": [
     {
      "text": "It",
-     "start": 91.463,
-     "end": 91.68
-    }
-   ],
-   "start": 91.463,
-   "end": 91.68,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 123.32,
+     "end": 123.604,
+     "stress": false
+    },
     {
      "text": "is",
-     "start": 91.68,
-     "end": 91.898
-    }
-   ],
-   "start": 91.68,
-   "end": 91.898,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 123.604,
+     "end": 123.889,
+     "stress": false
+    },
     {
      "text": "not",
-     "start": 91.898,
-     "end": 92.115
-    }
-   ],
-   "start": 91.898,
-   "end": 92.115,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 123.889,
+     "end": 124.173,
+     "stress": false
+    },
     {
      "text": "a",
-     "start": 92.115,
-     "end": 92.333
-    }
-   ],
-   "start": 92.115,
-   "end": 92.333,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 124.173,
+     "end": 124.458,
+     "stress": false
+    },
     {
      "text": "minute",
-     "start": 92.333,
-     "end": 92.768
-    }
-   ],
-   "start": 92.333,
-   "end": 92.768,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 124.458,
+     "end": 125.311,
+     "stress": true
+    },
     {
      "text": "for",
-     "start": 92.768,
-     "end": 92.986
-    }
-   ],
-   "start": 92.768,
-   "end": 92.986,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 125.311,
+     "end": 125.596,
+     "stress": false
+    },
     {
-     "text": "God.",
-     "start": 92.986,
-     "end": 93.747
+     "text": "God",
+     "start": 125.596,
+     "end": 125.88,
+     "stress": false
     }
    ],
-   "start": 92.986,
-   "end": 93.747,
-   "stress": false
+   "start": 123.32,
+   "end": 125.88,
+   "stress": false,
+   "line": "It is not a minute for God."
   },
   {
    "words": [
     {
      "text": "It",
-     "start": 93.747,
-     "end": 93.965
-    }
-   ],
-   "start": 93.747,
-   "end": 93.965,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 126.45,
+     "end": 126.7,
+     "stress": false
+    },
     {
      "text": "is",
-     "start": 93.965,
-     "end": 94.182
-    }
-   ],
-   "start": 93.965,
-   "end": 94.182,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 126.7,
+     "end": 126.95,
+     "stress": false
+    },
     {
      "text": "a",
-     "start": 94.182,
-     "end": 94.4
-    }
-   ],
-   "start": 94.182,
-   "end": 94.4,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 126.95,
+     "end": 127.2,
+     "stress": false
+    },
     {
      "text": "minute",
-     "start": 94.4,
-     "end": 94.835
-    }
-   ],
-   "start": 94.4,
-   "end": 94.835,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 127.2,
+     "end": 127.95,
+     "stress": true
+    },
     {
      "text": "for",
-     "start": 94.835,
-     "end": 95.053
-    }
-   ],
-   "start": 94.835,
-   "end": 95.053,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 127.95,
+     "end": 128.2,
+     "stress": false
+    },
     {
-     "text": "him.",
-     "start": 95.053,
-     "end": 95.814
+     "text": "him",
+     "start": 128.2,
+     "end": 128.45,
+     "stress": false
     }
    ],
-   "start": 95.053,
-   "end": 95.814,
-   "stress": false
+   "start": 126.45,
+   "end": 128.45,
+   "stress": false,
+   "line": "It is a minute for him."
   },
   {
    "words": [
     {
      "text": "He",
-     "start": 95.814,
-     "end": 96.032
-    }
-   ],
-   "start": 95.814,
-   "end": 96.032,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 129.02,
+     "end": 129.332,
+     "stress": false
+    },
     {
      "text": "can",
-     "start": 96.032,
-     "end": 96.249
-    }
-   ],
-   "start": 96.032,
-   "end": 96.249,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 129.332,
+     "end": 129.644,
+     "stress": false
+    },
     {
      "text": "only",
-     "start": 96.249,
-     "end": 96.685
-    }
-   ],
-   "start": 96.249,
-   "end": 96.685,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 129.644,
+     "end": 130.268,
+     "stress": true
+    },
     {
      "text": "take",
-     "start": 96.685,
-     "end": 96.902
-    }
-   ],
-   "start": 96.685,
-   "end": 96.902,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 130.268,
+     "end": 130.892,
+     "stress": true
+    },
     {
      "text": "what",
-     "start": 96.902,
-     "end": 97.12
-    }
-   ],
-   "start": 96.902,
-   "end": 97.12,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 130.892,
+     "end": 131.204,
+     "stress": false
+    },
     {
      "text": "is",
-     "start": 97.12,
-     "end": 97.337
-    }
-   ],
-   "start": 97.12,
-   "end": 97.337,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 131.204,
+     "end": 131.516,
+     "stress": false
+    },
     {
-     "text": "moving.",
-     "start": 97.337,
-     "end": 98.316
+     "text": "moving",
+     "start": 131.516,
+     "end": 132.14,
+     "stress": true
     }
    ],
-   "start": 97.337,
-   "end": 98.316,
-   "stress": true
+   "start": 129.02,
+   "end": 132.14,
+   "stress": false,
+   "line": "He can only take what is moving."
   },
   {
    "words": [
     {
      "text": "I",
-     "start": 99.49,
-     "end": 99.726
-    }
-   ],
-   "start": 99.49,
-   "end": 99.726,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 132.71,
+     "end": 133.054,
+     "stress": false
+    },
     {
      "text": "am",
-     "start": 99.726,
-     "end": 99.963
-    }
-   ],
-   "start": 99.726,
-   "end": 99.963,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 133.054,
+     "end": 133.398,
+     "stress": false
+    },
     {
      "text": "forty",
-     "start": 99.963,
-     "end": 100.436
-    }
-   ],
-   "start": 99.963,
-   "end": 100.436,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 133.398,
+     "end": 134.086,
+     "stress": true
+    },
     {
-     "text": "now.",
-     "start": 100.436,
-     "end": 101.264
+     "text": "now",
+     "start": 134.086,
+     "end": 134.43,
+     "stress": false
     }
    ],
-   "start": 100.436,
-   "end": 101.264,
-   "stress": false
+   "start": 132.71,
+   "end": 134.43,
+   "stress": false,
+   "line": "I am forty now."
   },
   {
    "words": [
     {
      "text": "I",
-     "start": 101.264,
-     "end": 101.501
-    }
-   ],
-   "start": 101.264,
-   "end": 101.501,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 135,
+     "end": 135.297,
+     "stress": false
+    },
     {
      "text": "live",
-     "start": 101.501,
-     "end": 101.738
-    }
-   ],
-   "start": 101.501,
-   "end": 101.738,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 135.297,
+     "end": 135.891,
+     "stress": true
+    },
     {
      "text": "in",
-     "start": 101.738,
-     "end": 101.974
-    }
-   ],
-   "start": 101.738,
-   "end": 101.974,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 135.891,
+     "end": 136.189,
+     "stress": false
+    },
     {
      "text": "a",
-     "start": 101.974,
-     "end": 102.211
-    }
-   ],
-   "start": 101.974,
-   "end": 102.211,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 136.189,
+     "end": 136.486,
+     "stress": false
+    },
     {
      "text": "city",
-     "start": 102.211,
-     "end": 102.684
-    }
-   ],
-   "start": 102.211,
-   "end": 102.684,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 136.486,
+     "end": 137.08,
+     "stress": true
+    },
     {
      "text": "with",
-     "start": 102.684,
-     "end": 102.921
-    }
-   ],
-   "start": 102.684,
-   "end": 102.921,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 137.08,
+     "end": 137.377,
+     "stress": false
+    },
     {
      "text": "no",
-     "start": 102.921,
-     "end": 103.158
-    }
-   ],
-   "start": 102.921,
-   "end": 103.158,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 137.377,
+     "end": 137.674,
+     "stress": false
+    },
     {
      "text": "such",
-     "start": 103.158,
-     "end": 103.394
-    }
-   ],
-   "start": 103.158,
-   "end": 103.394,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 137.674,
+     "end": 137.971,
+     "stress": true
+    },
     {
-     "text": "rule,",
-     "start": 103.394,
-     "end": 104.104
-    }
-   ],
-   "start": 103.394,
-   "end": 104.104,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "rule",
+     "start": 137.971,
+     "end": 138.566,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 104.104,
-     "end": 104.341
-    }
-   ],
-   "start": 104.104,
-   "end": 104.341,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 138.566,
+     "end": 138.863,
+     "stress": false
+    },
     {
      "text": "at",
-     "start": 104.341,
-     "end": 104.578
-    }
-   ],
-   "start": 104.341,
-   "end": 104.578,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 138.863,
+     "end": 139.16,
+     "stress": false
+    },
     {
      "text": "three",
-     "start": 104.578,
-     "end": 104.814
-    }
-   ],
-   "start": 104.578,
-   "end": 104.814,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 139.16,
+     "end": 139.457,
+     "stress": true
+    },
     {
      "text": "o'clock",
-     "start": 104.814,
-     "end": 105.288
-    }
-   ],
-   "start": 104.814,
-   "end": 105.288,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 139.457,
+     "end": 140.051,
+     "stress": true
+    },
     {
      "text": "every",
-     "start": 105.288,
-     "end": 105.998
-    }
-   ],
-   "start": 105.288,
-   "end": 105.998,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 140.051,
+     "end": 140.943,
+     "stress": true
+    },
     {
-     "text": "day,",
-     "start": 105.998,
-     "end": 106.708
-    }
-   ],
-   "start": 105.998,
-   "end": 106.708,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "day",
+     "start": 140.943,
+     "end": 141.24,
+     "stress": false
+    },
     {
      "text": "wherever",
-     "start": 106.708,
-     "end": 107.418
-    }
-   ],
-   "start": 106.708,
-   "end": 107.418,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 141.24,
+     "end": 142.131,
+     "stress": true
+    },
     {
      "text": "I",
-     "start": 107.418,
-     "end": 107.654
-    }
-   ],
-   "start": 107.418,
-   "end": 107.654,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 142.131,
+     "end": 142.429,
+     "stress": false
+    },
     {
-     "text": "am,",
-     "start": 107.654,
-     "end": 108.364
-    }
-   ],
-   "start": 107.654,
-   "end": 108.364,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "am",
+     "start": 142.429,
+     "end": 142.726,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 108.364,
-     "end": 108.601
-    }
-   ],
-   "start": 108.364,
-   "end": 108.601,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 142.726,
+     "end": 143.023,
+     "stress": false
+    },
     {
-     "text": "stop.",
-     "start": 108.601,
-     "end": 109.429
+     "text": "stop",
+     "start": 143.023,
+     "end": 143.32,
+     "stress": true
     }
    ],
-   "start": 108.601,
-   "end": 109.429,
-   "stress": true
+   "start": 135,
+   "end": 143.32,
+   "stress": false,
+   "line": "I live in a city with no such rule, and at three o'clock every day, wherever I am, I stop."
   },
   {
    "words": [
     {
      "text": "People",
-     "start": 109.873,
-     "end": 110.18
-    }
-   ],
-   "start": 109.873,
-   "end": 110.18,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 143.89,
+     "end": 144.583,
+     "stress": true
+    },
     {
      "text": "walk",
-     "start": 110.18,
-     "end": 110.487
-    }
-   ],
-   "start": 110.18,
-   "end": 110.487,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 144.583,
+     "end": 144.93,
+     "stress": true
+    },
     {
      "text": "around",
-     "start": 110.487,
-     "end": 111.101
-    }
-   ],
-   "start": 110.487,
-   "end": 111.101,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 144.93,
+     "end": 145.623,
+     "stress": true
+    },
     {
-     "text": "me.",
-     "start": 111.101,
-     "end": 112.175
+     "text": "me",
+     "start": 145.623,
+     "end": 145.97,
+     "stress": false
     }
    ],
-   "start": 111.101,
-   "end": 112.175,
-   "stress": false
+   "start": 143.89,
+   "end": 145.97,
+   "stress": false,
+   "line": "People walk around me."
   },
   {
    "words": [
     {
      "text": "Someone",
-     "start": 112.175,
-     "end": 112.789
-    }
-   ],
-   "start": 112.175,
-   "end": 112.789,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 146.54,
+     "end": 147.555,
+     "stress": true
+    },
     {
      "text": "always",
-     "start": 112.789,
-     "end": 113.403
-    }
-   ],
-   "start": 112.789,
-   "end": 113.403,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 147.555,
+     "end": 148.231,
+     "stress": true
+    },
     {
      "text": "asks",
-     "start": 113.403,
-     "end": 113.71
-    }
-   ],
-   "start": 113.403,
-   "end": 113.71,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 148.231,
+     "end": 148.569,
+     "stress": true
+    },
     {
      "text": "if",
-     "start": 113.71,
-     "end": 114.017
-    }
-   ],
-   "start": 113.71,
-   "end": 114.017,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 148.569,
+     "end": 148.907,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 114.017,
-     "end": 114.324
-    }
-   ],
-   "start": 114.017,
-   "end": 114.324,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 148.907,
+     "end": 149.245,
+     "stress": false
+    },
     {
      "text": "am",
-     "start": 114.324,
-     "end": 114.631
-    }
-   ],
-   "start": 114.324,
-   "end": 114.631,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 149.245,
+     "end": 149.584,
+     "stress": false
+    },
     {
      "text": "all",
-     "start": 114.631,
-     "end": 114.938
-    }
-   ],
-   "start": 114.631,
-   "end": 114.938,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 149.584,
+     "end": 149.922,
+     "stress": false
+    },
     {
-     "text": "right.",
-     "start": 114.938,
-     "end": 116.013
+     "text": "right",
+     "start": 149.922,
+     "end": 150.26,
+     "stress": true
     }
    ],
-   "start": 114.938,
-   "end": 116.013,
-   "stress": true
+   "start": 146.54,
+   "end": 150.26,
+   "stress": false,
+   "line": "Someone always asks if I am all right."
   },
   {
    "words": [
     {
      "text": "And",
-     "start": 117.341,
-     "end": 117.445
-    }
-   ],
-   "start": 117.341,
-   "end": 117.445,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 150.83,
+     "end": 151.175,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 117.445,
-     "end": 117.549
-    }
-   ],
-   "start": 117.445,
-   "end": 117.549,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 151.175,
+     "end": 151.52,
+     "stress": false
+    },
     {
      "text": "say",
-     "start": 117.549,
-     "end": 117.654
-    }
-   ],
-   "start": 117.549,
-   "end": 117.654,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 151.52,
+     "end": 151.865,
+     "stress": false
+    },
     {
-     "text": "yes,",
-     "start": 117.654,
-     "end": 117.966
-    }
-   ],
-   "start": 117.654,
-   "end": 117.966,
-   "stress": false
-  },
-  {
-   "words": [
+     "text": "yes",
+     "start": 151.865,
+     "end": 152.21,
+     "stress": false
+    },
     {
      "text": "and",
-     "start": 117.966,
-     "end": 118.07
-    }
-   ],
-   "start": 117.966,
-   "end": 118.07,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 152.21,
+     "end": 152.555,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 118.07,
-     "end": 118.175
-    }
-   ],
-   "start": 118.07,
-   "end": 118.175,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 152.555,
+     "end": 152.9,
+     "stress": false
+    },
     {
      "text": "wait",
-     "start": 118.175,
-     "end": 118.279
-    }
-   ],
-   "start": 118.175,
-   "end": 118.279,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 152.9,
+     "end": 153.245,
+     "stress": true
+    },
     {
      "text": "out",
-     "start": 118.279,
-     "end": 118.383
-    }
-   ],
-   "start": 118.279,
-   "end": 118.383,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 153.245,
+     "end": 153.59,
+     "stress": false
+    },
     {
      "text": "the",
-     "start": 118.383,
-     "end": 118.487
-    }
-   ],
-   "start": 118.383,
-   "end": 118.487,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 153.59,
+     "end": 153.935,
+     "stress": false
+    },
     {
-     "text": "minute,",
-     "start": 118.487,
-     "end": 118.904
-    }
-   ],
-   "start": 118.487,
-   "end": 118.904,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "minute",
+     "start": 153.935,
+     "end": 154.97,
+     "stress": true
+    },
     {
      "text": "and",
-     "start": 118.904,
-     "end": 119.008
-    }
-   ],
-   "start": 118.904,
-   "end": 119.008,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 154.97,
+     "end": 155.315,
+     "stress": false
+    },
     {
      "text": "I",
-     "start": 119.008,
-     "end": 119.112
-    }
-   ],
-   "start": 119.008,
-   "end": 119.112,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 155.315,
+     "end": 155.66,
+     "stress": false
+    },
     {
-     "text": "listen.",
-     "start": 119.112,
-     "end": 119.581
+     "text": "listen",
+     "start": 155.66,
+     "end": 156.35,
+     "stress": true
     }
    ],
-   "start": 119.112,
-   "end": 119.581,
-   "stress": true
+   "start": 150.83,
+   "end": 156.35,
+   "stress": false,
+   "line": "And I say yes, and I wait out the minute, and I listen."
   },
   {
    "words": [
     {
      "text": "Because",
-     "start": 119.727,
-     "end": 120.243
-    }
-   ],
-   "start": 119.727,
-   "end": 120.243,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 156.92,
+     "end": 157.991,
+     "stress": true
+    },
     {
      "text": "some",
-     "start": 120.243,
-     "end": 120.501
-    }
-   ],
-   "start": 120.243,
-   "end": 120.501,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 157.991,
+     "end": 158.705,
+     "stress": true
+    },
     {
-     "text": "afternoons,",
-     "start": 120.501,
-     "end": 121.789
-    }
-   ],
-   "start": 120.501,
-   "end": 121.789,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "afternoons",
+     "start": 158.705,
+     "end": 159.775,
+     "stress": true
+    },
     {
      "text": "just",
-     "start": 121.789,
-     "end": 122.047
-    }
-   ],
-   "start": 121.789,
-   "end": 122.047,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 159.775,
+     "end": 160.132,
+     "stress": true
+    },
     {
      "text": "before",
-     "start": 122.047,
-     "end": 122.562
-    }
-   ],
-   "start": 122.047,
-   "end": 122.562,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 160.132,
+     "end": 161.203,
+     "stress": true
+    },
     {
      "text": "it",
-     "start": 122.562,
-     "end": 122.82
-    }
-   ],
-   "start": 122.562,
-   "end": 122.82,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 161.203,
+     "end": 161.56,
+     "stress": false
+    },
     {
-     "text": "ends,",
-     "start": 122.82,
-     "end": 123.593
-    }
-   ],
-   "start": 122.82,
-   "end": 123.593,
-   "stress": true
-  },
-  {
-   "words": [
+     "text": "ends",
+     "start": 161.56,
+     "end": 161.917,
+     "stress": true
+    },
     {
      "text": "I",
-     "start": 123.593,
-     "end": 123.851
-    }
-   ],
-   "start": 123.593,
-   "end": 123.851,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 161.917,
+     "end": 162.274,
+     "stress": false
+    },
     {
      "text": "hear",
-     "start": 123.851,
-     "end": 124.109
-    }
-   ],
-   "start": 123.851,
-   "end": 124.109,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 162.274,
+     "end": 162.631,
+     "stress": true
+    },
     {
      "text": "footsteps",
-     "start": 124.109,
-     "end": 124.624
-    }
-   ],
-   "start": 124.109,
-   "end": 124.624,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 162.631,
+     "end": 163.345,
+     "stress": true
+    },
     {
      "text": "come",
-     "start": 124.624,
-     "end": 124.882
-    }
-   ],
-   "start": 124.624,
-   "end": 124.882,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 163.345,
+     "end": 164.058,
+     "stress": true
+    },
     {
      "text": "up",
-     "start": 124.882,
-     "end": 125.14
-    }
-   ],
-   "start": 124.882,
-   "end": 125.14,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 164.058,
+     "end": 164.415,
+     "stress": false
+    },
     {
      "text": "behind",
-     "start": 125.14,
-     "end": 125.655
-    }
-   ],
-   "start": 125.14,
-   "end": 125.655,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 164.415,
+     "end": 165.129,
+     "stress": true
+    },
     {
      "text": "me",
-     "start": 125.655,
-     "end": 125.913
-    }
-   ],
-   "start": 125.655,
-   "end": 125.913,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 165.129,
+     "end": 165.486,
+     "stress": false
+    },
     {
      "text": "and",
-     "start": 125.913,
-     "end": 126.17
-    }
-   ],
-   "start": 125.913,
-   "end": 126.17,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 165.486,
+     "end": 165.843,
+     "stress": false
+    },
     {
-     "text": "stop.",
-     "start": 126.17,
-     "end": 127.072
+     "text": "stop",
+     "start": 165.843,
+     "end": 166.2,
+     "stress": true
     }
    ],
-   "start": 126.17,
-   "end": 127.072,
-   "stress": true
+   "start": 156.92,
+   "end": 166.2,
+   "stress": false,
+   "line": "Because some afternoons, just before it ends, I hear footsteps come up behind me and stop."
   },
   {
    "words": [
     {
      "text": "And",
-     "start": 127.376,
-     "end": 127.827
-    }
-   ],
-   "start": 127.376,
-   "end": 127.827,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 166.77,
+     "end": 167.33,
+     "stress": false
+    },
     {
      "text": "then",
-     "start": 127.827,
-     "end": 128.385
-    }
-   ],
-   "start": 127.827,
-   "end": 128.385,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 167.33,
+     "end": 167.89,
+     "stress": false
+    },
     {
      "text": "they",
-     "start": 128.385,
-     "end": 128.943
-    }
-   ],
-   "start": 128.385,
-   "end": 128.943,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 167.89,
+     "end": 168.45,
+     "stress": false
+    },
     {
      "text": "wait",
-     "start": 128.943,
-     "end": 129.213
-    }
-   ],
-   "start": 128.943,
-   "end": 129.213,
-   "stress": true
-  },
-  {
-   "words": [
+     "start": 168.45,
+     "end": 169.01,
+     "stress": true
+    },
     {
      "text": "with",
-     "start": 129.213,
-     "end": 130.767
-    }
-   ],
-   "start": 129.213,
-   "end": 130.767,
-   "stress": false
-  },
-  {
-   "words": [
+     "start": 169.01,
+     "end": 169.57,
+     "stress": false
+    },
     {
-     "text": "me.",
-     "start": 130.767,
-     "end": 131.134
+     "text": "me",
+     "start": 169.57,
+     "end": 170.13,
+     "stress": false
     }
    ],
-   "start": 130.767,
-   "end": 131.134,
-   "stress": false
+   "start": 166.77,
+   "end": 170.13,
+   "stress": false,
+   "line": "And then they wait with me."
   }
  ],
- "source": "synthetic",
- "track": "films/the-quiet-hour/voice_synth.wav"
+ "source": "per-line synthesis",
+ "track": "voice_lines.wav",
+ "line_starts": [
+  {
+   "line": 1,
+   "start": 0,
+   "dur": 5.16
+  },
+  {
+   "line": 2,
+   "start": 5.61,
+   "dur": 1.88
+  },
+  {
+   "line": 3,
+   "start": 7.94,
+   "dur": 1.88
+  },
+  {
+   "line": 4,
+   "start": 10.27,
+   "dur": 3.04
+  },
+  {
+   "line": 5,
+   "start": 13.76,
+   "dur": 3.6
+  },
+  {
+   "line": 6,
+   "start": 17.81,
+   "dur": 6.92
+  },
+  {
+   "line": 7,
+   "start": 25.18,
+   "dur": 4.36
+  },
+  {
+   "line": 8,
+   "start": 29.99,
+   "dur": 2.28
+  },
+  {
+   "line": 9,
+   "start": 32.72,
+   "dur": 2.44
+  },
+  {
+   "line": 10,
+   "start": 35.61,
+   "dur": 3.44
+  },
+  {
+   "line": 11,
+   "start": 39.5,
+   "dur": 5.2
+  },
+  {
+   "line": 12,
+   "start": 45.15,
+   "dur": 6.44
+  },
+  {
+   "line": 13,
+   "start": 52.04,
+   "dur": 6
+  },
+  {
+   "line": 14,
+   "start": 58.49,
+   "dur": 2.52
+  },
+  {
+   "line": 15,
+   "start": 61.46,
+   "dur": 2.8
+  },
+  {
+   "line": 16,
+   "start": 64.71,
+   "dur": 2.84
+  },
+  {
+   "line": 17,
+   "start": 68,
+   "dur": 1.48
+  },
+  {
+   "line": 18,
+   "start": 69.93,
+   "dur": 11.04
+  },
+  {
+   "line": 19,
+   "start": 81.42,
+   "dur": 7.8
+  },
+  {
+   "line": 20,
+   "start": 89.67,
+   "dur": 5.84
+  },
+  {
+   "line": 21,
+   "start": 95.96,
+   "dur": 1.68
+  },
+  {
+   "line": 22,
+   "start": 98.09,
+   "dur": 1.4
+  },
+  {
+   "line": 23,
+   "start": 99.94,
+   "dur": 2.52
+  },
+  {
+   "line": 24,
+   "start": 102.91,
+   "dur": 2.6
+  },
+  {
+   "line": 25,
+   "start": 105.96,
+   "dur": 8.96
+  },
+  {
+   "line": 26,
+   "start": 115.37,
+   "dur": 7.44
+  },
+  {
+   "line": 27,
+   "start": 123.26,
+   "dur": 2.68
+  },
+  {
+   "line": 28,
+   "start": 126.39,
+   "dur": 2.12
+  },
+  {
+   "line": 29,
+   "start": 128.96,
+   "dur": 3.24
+  },
+  {
+   "line": 30,
+   "start": 132.65,
+   "dur": 1.84
+  },
+  {
+   "line": 31,
+   "start": 134.94,
+   "dur": 8.44
+  },
+  {
+   "line": 32,
+   "start": 143.83,
+   "dur": 2.2
+  },
+  {
+   "line": 33,
+   "start": 146.48,
+   "dur": 3.84
+  },
+  {
+   "line": 34,
+   "start": 150.77,
+   "dur": 5.64
+  },
+  {
+   "line": 35,
+   "start": 156.86,
+   "dur": 9.4
+  },
+  {
+   "line": 36,
+   "start": 166.71,
+   "dur": 3.48
+  }
+ ]
 }

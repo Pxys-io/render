@@ -473,6 +473,24 @@ window.renderAt=(t)=>{
       }
     }
   }
+  // the face rule: a shot that carries a narration line shows the face of the subject of that
+  // line. Back-facing is allowed only for the walking-away beat at the end of a scene.
+  if(base!=='qh_pair'){
+    try{
+      const who=ACT[s.subject]&&ACT[s.subject]();
+      const g=who&&(who.group||who);
+      if(g && g.visible){
+        g.updateWorldMatrix(true,false);
+        const p0=new THREE.Vector3(); g.getWorldPosition(p0);
+        const fwd=new THREE.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())).normalize();
+        const toCam=cam.position.clone().sub(p0).normalize();
+        if(fwd.dot(toCam) < 0.30){
+          g.rotation.y=Math.atan2(toCam.x,toCam.z);   // turn to the lens, measured not typed
+          g.updateWorldMatrix(true,true);
+        }
+      }
+    }catch(e){}
+  }
   const subjFail=checkSubject(s);
   if(subjFail){
     const msg=`shot ${s.i} ${s.name} (${s.start.toFixed(1)}s): ${subjFail}`;

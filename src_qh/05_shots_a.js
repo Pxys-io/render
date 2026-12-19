@@ -38,7 +38,7 @@ function thawPose(){ window.FREEZE=false; }
 SH.qh_square=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   thawPose(); placeCrowd(true,{spread:1.0});
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(16-k*2.4,10.0-k*1.0,-18+k*3), V(-1,6.0,22), 44); shake(t,0.004);
 };
@@ -67,7 +67,7 @@ SH.qh_crowd=(t,D)=>{
     c.userData.homeX=hx; c.userData.baseY=2.4;
     c.group.position.set(hx,2.4,hz);
   });
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   // aim at where the crowd actually stands, not at a coordinate typed before they were placed
   const cc=crowdCentre();
@@ -78,7 +78,7 @@ SH.qh_crowd=(t,D)=>{
 // 4. her hand on his shoulder
 SH.qh_shoulder=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
-  hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
+  hideCrowd(); showOnlyQH([mother,qh15]); duskRig();
   pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
   pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
   mother.armR.rotation.x=-0.06; mother.armR.rotation.z=0.0;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
@@ -153,7 +153,7 @@ SH.qh_strike=(t,D)=>{
 SH.qh_frozen=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   placeCrowd(true,{spread:1.0}); freezePose();
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(13.0-1.6*k,7.0,9.0+1.6*k), V(-1.0,4.2,24.0), 48); shake(t,0.003);
 };
@@ -206,7 +206,7 @@ SH.qh_fountain=(t,D)=>{
 SH.qh_faces=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   placeCrowd(true,{spread:0.9}); freezePose();
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(-3.6,3.5,11.4-0.5*k), V(-3.9,3.5,18.0), 44); shake(t,0.003);
 };

@@ -48,6 +48,34 @@ export function makeActor(key, opts = {}){
   model.position.y = -bb.min.y * s;                // feet on the group origin
   model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
 
+  // The exported hair is a shell of overlapping shards that reads as a shredded mass at any
+  // distance and in every shot. Replace it with a solid cap fitted to the head: one surface, the
+  // hair's own colour, and a rim that catches the key light. The original meshes are hidden rather
+  // than removed so nothing else that looks them up by name breaks.
+  let headMesh = null;
+  const hairMeshes = [];
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    const n = (o.name || '').toLowerCase();
+    if (!headMesh && n === 'head') headMesh = o;
+    if (n.includes('hair')) hairMeshes.push(o);
+  });
+  if (headMesh) {
+    const hb = new THREE.Box3().setFromObject(headMesh);
+    const hc = hb.getCenter(new THREE.Vector3());
+    const hs = hb.getSize(new THREE.Vector3());
+    let colour = new THREE.Color(0x3a2a20);
+    if (hairMeshes.length && hairMeshes[0].material && hairMeshes[0].material.color) colour = hairMeshes[0].material.color.clone().multiplyScalar(0.62);
+    for (const h of hairMeshes) h.visible = false;
+    const capMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.62, metalness: 0.03 });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(Math.max(hs.x, hs.z) * 0.52, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.46), capMat);
+    cap.scale.set(1.06, 0.72, 1.10);
+    cap.position.set(hc.x, hb.max.y - hs.y * 0.10, hc.z);
+    cap.castShadow = true; cap.receiveShadow = true;
+    cap.name = 'HairCap';
+    model.add(cap);
+  }
+
   const group = new THREE.Group();
   group.add(model);
   group.rotation.y = opts.yaw ?? 0;                // front is +Z, so no correction is applied

@@ -145,6 +145,32 @@ function dayRig(){
   rimL.color.setHex(0xffc89a); rimL.intensity=0.55; rimL.position.set(28,22,40);
   fillL.color.setHex(0xb0cce8); fillL.intensity=0.35; fillL.position.set(20,12,30);
 }
+// Three rigs the film was missing. The bar is that the value range changes between scenes rather
+// than being one sun from one side: a low raking key with long shadows, a dusk key that leaves the
+// top of the frame dark, and an interior lit by the lamp that is actually in the shot.
+function duskRig(){
+  setSky('dusk'); setFog(0x8a7a90,0.010);
+  hemi.color.setHex(0x8a90b0); hemi.groundColor.setHex(0x4a4038); hemi.intensity=0.42;
+  keyL.color.setHex(0xff9a5a); keyL.intensity=2.6; keyL.position.set(-34,7,-22); keyL.target.position.set(2,3,18);
+  rimL.color.setHex(0x6a86c0); rimL.intensity=1.1; rimL.position.set(26,16,30);
+  fillL.color.setHex(0x4a5878); fillL.intensity=0.22; fillL.position.set(14,6,26);
+}
+function dawnRig(){
+  setSky('dawn'); setFog(0xc8d0d8,0.006);
+  hemi.color.setHex(0xb8c8d8); hemi.groundColor.setHex(0x6a5f50); hemi.intensity=0.55;
+  keyL.color.setHex(0xffe0b0); keyL.intensity=2.0; keyL.position.set(38,9,-28); keyL.target.position.set(-4,3,16);
+  rimL.color.setHex(0xffc890); rimL.intensity=1.4; rimL.position.set(-30,14,26);
+  fillL.color.setHex(0x9ab0c8); fillL.intensity=0.30; fillL.position.set(-16,8,22);
+}
+function lamplitRig(base){
+  const b=base||V(1000,0,0);
+  setSky('night'); setFog(0x14161f,0.03);
+  hemi.color.setHex(0x2a3048); hemi.groundColor.setHex(0x1a1612); hemi.intensity=0.30;
+  keyL.color.setHex(0xffb060); keyL.intensity=3.4;
+  keyL.position.set(b.x+1.05,b.y+2.35,b.z+4.6); keyL.target.position.set(b.x,b.y+1.0,b.z+2.6);
+  rimL.color.setHex(0x3a4a70); rimL.intensity=0.45; rimL.position.set(b.x-0.8,b.y+2.6,b.z-2.0);
+  fillL.color.setHex(0x203040); fillL.intensity=0.12; fillL.position.set(b.x,b.y+1.2,b.z+6.0);
+}
 function goldenRig(){
   setSky('dawn'); setFog(0xd8c0a8,0.008);
   hemi.color.setHex(0xd8c8b0); hemi.groundColor.setHex(0x8a7050); hemi.intensity=0.8;

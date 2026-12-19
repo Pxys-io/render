@@ -38,7 +38,8 @@ export function generate(beats, total){
   return shots;
 }
 
-if (process.argv[2]) {
+// only run the CLI when this file is the entry point, so assemble.mjs can import generate()
+if (process.argv[2] && process.argv[1] && process.argv[1].endsWith('shotgen.mjs')) {
   const beats=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
   const total=process.argv[3]?Number(process.argv[3]):null;
   const shots=generate(beats,total);

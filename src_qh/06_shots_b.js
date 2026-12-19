@@ -55,8 +55,8 @@ SH.qh_door=(t,D)=>{
 SH.qh_flour=(t,D)=>{
   world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
-  setSky('day'); setFog(0xd8d0c0,0.01);
-  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
+  lamplitRig(HALL_POS);
+  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.35;
   keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
   // somebody has to be in this shot: the mother standing over the flour, looking down at it

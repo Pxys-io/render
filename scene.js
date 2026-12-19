@@ -1555,6 +1555,32 @@ function dayRig(){
   rimL.color.setHex(0xffc89a); rimL.intensity=0.55; rimL.position.set(28,22,40);
   fillL.color.setHex(0xb0cce8); fillL.intensity=0.35; fillL.position.set(20,12,30);
 }
+// Three rigs the film was missing. The bar is that the value range changes between scenes rather
+// than being one sun from one side: a low raking key with long shadows, a dusk key that leaves the
+// top of the frame dark, and an interior lit by the lamp that is actually in the shot.
+function duskRig(){
+  setSky('dusk'); setFog(0x8a7a90,0.010);
+  hemi.color.setHex(0x8a90b0); hemi.groundColor.setHex(0x4a4038); hemi.intensity=0.42;
+  keyL.color.setHex(0xff9a5a); keyL.intensity=2.6; keyL.position.set(-34,7,-22); keyL.target.position.set(2,3,18);
+  rimL.color.setHex(0x6a86c0); rimL.intensity=1.1; rimL.position.set(26,16,30);
+  fillL.color.setHex(0x4a5878); fillL.intensity=0.22; fillL.position.set(14,6,26);
+}
+function dawnRig(){
+  setSky('dawn'); setFog(0xc8d0d8,0.006);
+  hemi.color.setHex(0xb8c8d8); hemi.groundColor.setHex(0x6a5f50); hemi.intensity=0.55;
+  keyL.color.setHex(0xffe0b0); keyL.intensity=2.0; keyL.position.set(38,9,-28); keyL.target.position.set(-4,3,16);
+  rimL.color.setHex(0xffc890); rimL.intensity=1.4; rimL.position.set(-30,14,26);
+  fillL.color.setHex(0x9ab0c8); fillL.intensity=0.30; fillL.position.set(-16,8,22);
+}
+function lamplitRig(base){
+  const b=base||V(1000,0,0);
+  setSky('night'); setFog(0x14161f,0.03);
+  hemi.color.setHex(0x2a3048); hemi.groundColor.setHex(0x1a1612); hemi.intensity=0.30;
+  keyL.color.setHex(0xffb060); keyL.intensity=3.4;
+  keyL.position.set(b.x+1.05,b.y+2.35,b.z+4.6); keyL.target.position.set(b.x,b.y+1.0,b.z+2.6);
+  rimL.color.setHex(0x3a4a70); rimL.intensity=0.45; rimL.position.set(b.x-0.8,b.y+2.6,b.z-2.0);
+  fillL.color.setHex(0x203040); fillL.intensity=0.12; fillL.position.set(b.x,b.y+1.2,b.z+6.0);
+}
 function goldenRig(){
   setSky('dawn'); setFog(0xd8c0a8,0.008);
   hemi.color.setHex(0xd8c8b0); hemi.groundColor.setHex(0x8a7050); hemi.intensity=0.8;
@@ -1752,7 +1778,7 @@ function thawPose(){ window.FREEZE=false; }
 SH.qh_square=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   thawPose(); placeCrowd(true,{spread:1.0});
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(16-k*2.4,10.0-k*1.0,-18+k*3), V(-1,6.0,22), 44); shake(t,0.004);
 };
@@ -1781,7 +1807,7 @@ SH.qh_crowd=(t,D)=>{
     c.userData.homeX=hx; c.userData.baseY=2.4;
     c.group.position.set(hx,2.4,hz);
   });
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   // aim at where the crowd actually stands, not at a coordinate typed before they were placed
   const cc=crowdCentre();
@@ -1792,7 +1818,7 @@ SH.qh_crowd=(t,D)=>{
 // 4. her hand on his shoulder
 SH.qh_shoulder=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
-  hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
+  hideCrowd(); showOnlyQH([mother,qh15]); duskRig();
   pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
   pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
   mother.armR.rotation.x=-0.06; mother.armR.rotation.z=0.0;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
@@ -1867,7 +1893,7 @@ SH.qh_strike=(t,D)=>{
 SH.qh_frozen=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   placeCrowd(true,{spread:1.0}); freezePose();
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(13.0-1.6*k,7.0,9.0+1.6*k), V(-1.0,4.2,24.0), 48); shake(t,0.003);
 };
@@ -1920,7 +1946,7 @@ SH.qh_fountain=(t,D)=>{
 SH.qh_faces=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   placeCrowd(true,{spread:0.9}); freezePose();
-  showOnlyQH([]); dayRig();
+  showOnlyQH([]); dawnRig();
   const k=smooth(clamp(t/D,0,1));
   setCam(V(-3.6,3.5,11.4-0.5*k), V(-3.9,3.5,18.0), 44); shake(t,0.003);
 };
@@ -1981,8 +2007,8 @@ SH.qh_door=(t,D)=>{
 SH.qh_flour=(t,D)=>{
   world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
-  setSky('day'); setFog(0xd8d0c0,0.01);
-  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
+  lamplitRig(HALL_POS);
+  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.35;
   keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
   // somebody has to be in this shot: the mother standing over the flour, looking down at it
@@ -2702,6 +2728,24 @@ window.renderAt=(t)=>{
         cam.lookAt(tg); cam.fov=plan.fov; cam.updateProjectionMatrix();
       }
     }
+  }
+  // the face rule: a shot that carries a narration line shows the face of the subject of that
+  // line. Back-facing is allowed only for the walking-away beat at the end of a scene.
+  if(base!=='qh_pair'){
+    try{
+      const who=ACT[s.subject]&&ACT[s.subject]();
+      const g=who&&(who.group||who);
+      if(g && g.visible){
+        g.updateWorldMatrix(true,false);
+        const p0=new THREE.Vector3(); g.getWorldPosition(p0);
+        const fwd=new THREE.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())).normalize();
+        const toCam=cam.position.clone().sub(p0).normalize();
+        if(fwd.dot(toCam) < 0.30){
+          g.rotation.y=Math.atan2(toCam.x,toCam.z);   // turn to the lens, measured not typed
+          g.updateWorldMatrix(true,true);
+        }
+      }
+    }catch(e){}
   }
   const subjFail=checkSubject(s);
   if(subjFail){
