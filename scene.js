@@ -284,6 +284,17 @@ const CONTACTTEX=cvTex(128,128,(g)=>{
   g.fillStyle=rg; g.fillRect(0,0,128,128);
 });
 const CONTACTMAT=new THREE.MeshBasicMaterial({map:CONTACTTEX,transparent:true,depthWrite:false,opacity:0.85});
+// the ground under a person has to be unmistakably darker: the prop contact texture tops out at
+// 0.55 alpha, which vanishes on bright paving. this one is a real shadow at the centre.
+const PEOPLETEX=cvTex(128,128,(g)=>{
+  const rg=g.createRadialGradient(64,64,0,64,64,62);
+  rg.addColorStop(0,'rgba(0,0,0,0.92)');
+  rg.addColorStop(0.42,'rgba(0,0,0,0.62)');
+  rg.addColorStop(0.75,'rgba(0,0,0,0.24)');
+  rg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=rg; g.fillRect(0,0,128,128);
+});
+const PEOPLEMAT=new THREE.MeshBasicMaterial({map:PEOPLETEX,transparent:true,depthWrite:false,opacity:1,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});
 function contactShadow(parent,x,y,z,r,op=0.85){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),CONTACTMAT.clone());
   m.material.opacity=op;
@@ -2779,7 +2790,8 @@ function updatePeopleContact(){
     const on = g.visible && (hall.visible || world.visible);
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
-      blob=contactShadow(scene,0,0,0,0.58,0.94);
+      blob=new THREE.Mesh(new THREE.PlaneGeometry(1.16,1.16),PEOPLEMAT.clone());
+      blob.rotation.x=-Math.PI/2; blob.renderOrder=2; scene.add(blob);
       blob.userData.contactOnly=true;
       peopleContact.set(g,blob);
     }
@@ -2787,8 +2799,17 @@ function updatePeopleContact(){
     const inRoom=roomAt(x,z);
     const floor = inRoom ? 0.044 : floorAt(x,z);
     blob.visible = g.position.y-floor<0.16;
-    blob.position.set(x,floor+0.012,z);
-    blob.scale.set(1.0,0.74,1);
+    // the paving a figure stands on is not always the height floorAt reports - the square's deck
+    // sits above it - so the blob rides the higher of the two, or it is buried under the stones
+    const base=Math.max(floor,g.position.y);
+    blob.position.set(x,base+0.035,z);
+    // the blob is the figure's footprint, not a fixed disc: a body three metres from the lens
+    // needs a contact patch three times the radius of one at the back of the square
+    const sz=new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3());
+    const foot=Math.max(sz.x,sz.z)*0.78;
+    const k=clamp(foot/0.58,0.55,3.2);
+    blob.scale.set(k,0.74*k,1);
+    blob.material.opacity=0.96;
   }
 }
 // ================================================================ CAPTION BAND
