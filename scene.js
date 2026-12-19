@@ -193,12 +193,22 @@ const SKY={day:skyTex('day'),dusk:skyTex('dusk'),night:skyTex('night'),storm:sky
 
 // ---------------------------------------------------------------- materials
 function M(color,o={}){ return new THREE.MeshStandardMaterial(Object.assign({color, roughness:0.86, metalness:0.0, flatShading:true},o)); }
+const GRAIN = cvTex(256,256,(g,w,h)=>{
+  const R=seeded(91);
+  g.fillStyle='#808080'; g.fillRect(0,0,w,h);
+  for(let i=0;i<5200;i++){
+    const v=Math.round(96+R()*64);
+    g.fillStyle=`rgb(${v},${v},${v})`;
+    g.fillRect(R()*w,R()*h,1+R()*2.4,1+R()*2.4);
+  }
+});
+GRAIN.wrapS=GRAIN.wrapT=THREE.RepeatWrapping;
 const MAT={
-  stone: new THREE.MeshStandardMaterial({map:STONE, color:0x9aa6b2, roughness:0.92, metalness:0.02}),
+  stone: new THREE.MeshStandardMaterial({map:STONE, color:0x9aa6b2, roughness:0.92, metalness:0.02, bumpMap:GRAIN, bumpScale:0.055}),
   stoneDark: new THREE.MeshStandardMaterial({map:STONE, color:0x6b7784, roughness:0.95}),
   quay: new THREE.MeshStandardMaterial({map:STONE, color:0x8b96a2, roughness:0.9}),
-  cobble: new THREE.MeshStandardMaterial({map:COBBLE, color:0x8a9098, roughness:0.95}),
-  wood: new THREE.MeshStandardMaterial({map:WOOD, color:0xb08050, roughness:0.85}),
+  cobble: new THREE.MeshStandardMaterial({map:COBBLE, color:0x8a9098, roughness:0.95, bumpMap:GRAIN, bumpScale:0.07}),
+  wood: new THREE.MeshStandardMaterial({map:WOOD, color:0xb08050, roughness:0.82, bumpMap:GRAIN, bumpScale:0.03}),
   woodDark: new THREE.MeshStandardMaterial({map:WOOD, color:0x6a4a32, roughness:0.88}),
   slate: new THREE.MeshStandardMaterial({map:SLATE, color:0x8a94a4, roughness:0.8}),
   bronze: new THREE.MeshStandardMaterial({color:0xc08a42, roughness:0.42, metalness:0.45, emissive:0x2a1a08, emissiveIntensity:1.0, flatShading:false}),
@@ -211,7 +221,17 @@ function lampMat(color=0xffd79a, i=2.4){ return new THREE.MeshStandardMaterial({
 
 // ---------------------------------------------------------------- primitives
 function box(w,h,d,material,x=0,y=0,z=0,parent=null){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  // every hard edge is chamfered: nothing keeps a razor 90 that catches a
+  // specular line. radius scales with the smallest dimension so thin plates
+  // still bevel safely.
+  const mn=Math.min(Math.abs(w),Math.abs(h),Math.abs(d));
+  const r=Math.min(0.035, mn*0.22);
+  let m;
+  if(r>0.004){
+    m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,r),material);
+  } else {
+    m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  }
   m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true;
   if(parent) parent.add(m); return m;
 }
