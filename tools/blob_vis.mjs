@@ -17,7 +17,7 @@ const url=await page.evaluate((t)=>{
     o.renderOrder=999; }});
   S.renderer.render(S.scene,S.cam);
   return S.renderer.domElement.toDataURL('image/png');
-},2.27);
+},Number(process.argv[2]||2.27));
 fs.writeFileSync('/downloads/blob_red.png', Buffer.from(url.split(',')[1],'base64'));
 console.log('wrote /downloads/blob_red.png');
 await browser.close(); server.close();

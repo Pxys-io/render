@@ -234,9 +234,8 @@ SH.qh_endcard=(t,D)=>{
       let y=H2*0.46-(lines.length-1)*size*0.62;
       for(const ln of lines){ g.fillText(ln,W2/2,y); y+=size*1.24; }
       g.shadowBlur=0;
+      // no rule under the title: a line promises something that follows it, and nothing follows
       const ruleY=H2*0.46+(lines.length)*size*0.78;
-      g.fillStyle='rgba(244,241,234,0.55)';
-      g.fillRect(W2*0.36,ruleY,W2*0.28,3);
       const cta=(window.CARD_CTA||'').toUpperCase();
       if(cta){
         g.font='34px Anton, sans-serif';

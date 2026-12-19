@@ -449,7 +449,9 @@ function updatePeopleContact(){
   for(const a of [...qhCast,...crowd,walker]){
     const g = a.group;
     let blob = peopleContact.get(g);
-    const on = g.visible && (hall.visible || world.visible);
+    // the city street is a set like any other: leaving it out of this list is why the figure at
+    // 155.38 stood on pale concrete with nothing under it
+    const on = g.visible && (hall.visible || world.visible || city.visible || cottageIn.visible || towerIn.visible || bedroom.visible);
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
       blob=new THREE.Mesh(new THREE.PlaneGeometry(1.16,1.16),PEOPLEMAT.clone());
@@ -461,10 +463,13 @@ function updatePeopleContact(){
     const inRoom=roomAt(x,z);
     const floor = inRoom ? 0.044 : floorAt(x,z);
     blob.visible = g.position.y-floor<0.16;
-    // the paving a figure stands on is not always the height floorAt reports - the square's deck
-    // sits above it - so the blob rides the higher of the two, or it is buried under the stones
-    const base=Math.max(floor,g.position.y);
-    blob.position.set(x,base+0.035,z);
+    // the group origin is not the feet - the model's soles sit about 1.97 model units below it -
+    // and the paving a figure stands on is not always the height floorAt reports, so the patch is
+    // pinned to the lowest point of the body itself. That is the only height that is true for
+    // every actor on every set.
+    const bb2=new THREE.Box3().setFromObject(g);
+    const feet=bb2.min.y;
+    blob.position.set(x,feet+0.018,z);
     // the blob is the figure's footprint, not a fixed disc: a body three metres from the lens
     // needs a contact patch three times the radius of one at the back of the square
     const sz=new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3());
