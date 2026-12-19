@@ -84,6 +84,7 @@ function planCam(spec){
            :                 p0.clone().addScaledVector(dir, -d0*0.13);
   const t0=new THREE.Vector3(p.x, p.y+h*aim, p.z);
   const t1=t0.clone().add(new THREE.Vector3(0, move==='rise'?h*0.06:0, 0));
+  if(![p0,p1,t0,t1].every(v=>isFinite(v.x)&&isFinite(v.y)&&isFinite(v.z))) return null;
   return {p0,p1,t0,t1,fov:LENS[lens]};
 }
 // per beat: m = medium coverage, c = close coverage
@@ -163,6 +164,7 @@ function clearSight(plan, subjGroup){
       const yaw=Math.atan2(dir.x,dir.z)+((a%2)?-1:1)*(0.5+0.25*Math.floor(a/2));
       const np=tgt.clone().add(new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)).multiplyScalar(-dist));
       np.y=plan.p0.y;
+      if(!isFinite(np.x)||!isFinite(np.y)||!isFinite(np.z)||np.distanceTo(tgt)<0.5) break;   // never collapse onto the subject
       plan.p0.copy(np);
       plan.p1.copy(np).add(np.clone().sub(tgt).multiplyScalar(-0.13));
     }
@@ -185,13 +187,16 @@ function resolveSubject(id){
   return subjPoint(id);
 }
 function inFramePoint(p,h){
+  // a sliver of a shoulder at the edge is not a subject in frame: at least two of the five
+  // samples up the body have to land inside the frame
   cam.updateMatrixWorld(true);
+  let n=0;
   for(let i=0;i<5;i++){
     const w=p.clone(); w.y=p.y+h*(0.1+0.2*i);
     const q=w.project(cam);
-    if(q.z<1 && Math.abs(q.x)<=0.98 && Math.abs(q.y)<=0.98) return true;
+    if(q.z<1 && Math.abs(q.x)<=0.92 && Math.abs(q.y)<=0.95) n++;
   }
-  return false;
+  return n>=2;
 }
 function checkSubject(s){
   // a group subject is in frame when any of its members is

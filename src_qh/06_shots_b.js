@@ -59,8 +59,15 @@ SH.qh_flour=(t,D)=>{
   hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
   keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
+  // somebody has to be in this shot: the mother standing over the flour, looking down at it
+  mother.group.visible=true;
+  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,0);
+  mother.head.rotation.x=0.38; mother.armR.rotation.x=-0.55;
+  setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002);
+  const pl=(typeof planCam==='function')?planCam({subj:'mother',lens:35,fill:0.52,yaw:0.30,move:'push',aim:0.55}):null;
+  if(pl){ cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.002); }
+  else { camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002); }
 };
 // 19. she holds him in the yard
 SH.qh_yard=(t,D)=>{

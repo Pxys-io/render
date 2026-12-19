@@ -1796,8 +1796,19 @@ SH.qh_strike=(t,D)=>{
   hideCrowd(); showOnlyQH([]); dayRig();
   tower.userData.bell.rotation.z=Math.sin(t*7.0)*0.30;
   bellRings(t, V(-14,25.2,18), 0.9, 0.8);
+  // the shot needs a subject: a rope from the bell into the square and the boy hauling on it
+  if(!tower.userData.rope){
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,17,6),M(0x6a5a3a,{roughness:0.9}));
+    r.position.set(0, belY+0.2-8.5, 0); tower.add(r); tower.userData.rope=r;
+  }
+  hideCrowd(); showOnlyQH([qh15]);
+  pose(qh15,-14.0,22.6,Math.PI,2.4);
+  qh15.armL.rotation.x=-2.55; qh15.armR.rotation.x=-2.55; qh15.head.rotation.x=-0.42;
+  setFace(qh15,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-8.0+0.6*k,3.2,10.0-0.6*k), V(-14,17.0+1.5*k,18), 50); shake(t,0.006);
+  const pl=(typeof planCam==='function')?planCam({subj:'boy',lens:35,fill:0.60,yaw:0.22,move:'pull',aim:0.62}):null;
+  if(pl){ cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
+  else { setCam(V(-8.0,3.2,10.0), V(-14,17.0,18), 50); }
 };
 // 9. the town stops
 SH.qh_frozen=(t,D)=>{
@@ -1921,8 +1932,15 @@ SH.qh_flour=(t,D)=>{
   hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
   keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
   rimL.intensity=0.3; fillL.intensity=0.4;
+  // somebody has to be in this shot: the mother standing over the flour, looking down at it
+  mother.group.visible=true;
+  pose(mother,HALL_POS.x+0.10,HALL_POS.z+4.3,Math.PI,0);
+  mother.head.rotation.x=0.38; mother.armR.rotation.x=-0.55;
+  setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002);
+  const pl=(typeof planCam==='function')?planCam({subj:'mother',lens:35,fill:0.52,yaw:0.30,move:'push',aim:0.55}):null;
+  if(pl){ cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.002); }
+  else { camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002); }
 };
 // 19. she holds him in the yard
 SH.qh_yard=(t,D)=>{
@@ -2237,6 +2255,7 @@ function planCam(spec){
            :                 p0.clone().addScaledVector(dir, -d0*0.13);
   const t0=new THREE.Vector3(p.x, p.y+h*aim, p.z);
   const t1=t0.clone().add(new THREE.Vector3(0, move==='rise'?h*0.06:0, 0));
+  if(![p0,p1,t0,t1].every(v=>isFinite(v.x)&&isFinite(v.y)&&isFinite(v.z))) return null;
   return {p0,p1,t0,t1,fov:LENS[lens]};
 }
 // per beat: m = medium coverage, c = close coverage
@@ -2316,6 +2335,7 @@ function clearSight(plan, subjGroup){
       const yaw=Math.atan2(dir.x,dir.z)+((a%2)?-1:1)*(0.5+0.25*Math.floor(a/2));
       const np=tgt.clone().add(new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)).multiplyScalar(-dist));
       np.y=plan.p0.y;
+      if(!isFinite(np.x)||!isFinite(np.y)||!isFinite(np.z)||np.distanceTo(tgt)<0.5) break;   // never collapse onto the subject
       plan.p0.copy(np);
       plan.p1.copy(np).add(np.clone().sub(tgt).multiplyScalar(-0.13));
     }
@@ -2338,13 +2358,16 @@ function resolveSubject(id){
   return subjPoint(id);
 }
 function inFramePoint(p,h){
+  // a sliver of a shoulder at the edge is not a subject in frame: at least two of the five
+  // samples up the body have to land inside the frame
   cam.updateMatrixWorld(true);
+  let n=0;
   for(let i=0;i<5;i++){
     const w=p.clone(); w.y=p.y+h*(0.1+0.2*i);
     const q=w.project(cam);
-    if(q.z<1 && Math.abs(q.x)<=0.98 && Math.abs(q.y)<=0.98) return true;
+    if(q.z<1 && Math.abs(q.x)<=0.92 && Math.abs(q.y)<=0.95) n++;
   }
-  return false;
+  return n>=2;
 }
 function checkSubject(s){
   // a group subject is in frame when any of its members is
