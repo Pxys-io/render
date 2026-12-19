@@ -11,5 +11,5 @@ for i in $(seq 0 4084); do
   if [ ! -s "$f" ]; then FIRST=$i; break; fi
 done
 if [ -z "$FIRST" ]; then echo "all frames present"; exit 0; fi
-START=$FIRST END=4085 FPS=24 OUT=frames POST=0 AA=0 STRICT=0 BUDGET=$BUDGET node render.mjs 2>&1 | tail -1
+MAT=${MAT:-lambert} START=$FIRST END=4085 FPS=24 OUT=frames POST=0 AA=0 STRICT=0 BUDGET=$BUDGET node render.mjs 2>&1 | tail -1
 echo "started at $FIRST"

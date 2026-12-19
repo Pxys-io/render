@@ -42,6 +42,25 @@ await page.waitForFunction('window.READY===true || window.ERR', { timeout: 12000
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
 
+// MAT=lambert swaps the physically based material for a diffuse one. PBR fragment shading over
+// 2 Mpixel is the whole render cost on a software rasteriser: 8.8 s a frame against 4.8 s.
+if ((process.env.MAT || '') === 'lambert') {
+  const n = await page.evaluate(() => {
+    const S = window.SCENE, T3 = S.THREE; let n = 0;
+    S.scene.traverse(x => {
+      if (!x.isMesh || !x.material || !x.material.isMeshStandardMaterial) return;
+      const o = x.material;
+      x.material = new T3.MeshLambertMaterial({
+        color: o.color ? o.color.clone() : 0xffffff, map: o.map || null,
+        transparent: o.transparent, opacity: o.opacity, side: o.side,
+      });
+      n++;
+    });
+    return n;
+  });
+  console.log('material swap: lambert on', n, 'meshes');
+}
+
 console.log(`rendering frames ${START}..${END - 1} at ${FPS}fps into ${OUT}`);
 const t0 = Date.now();
 let written = 0;
