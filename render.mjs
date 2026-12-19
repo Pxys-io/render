@@ -12,6 +12,7 @@ const FPS = Number(process.env.FPS ?? 24);
 const OUT = path.resolve(ROOT, process.env.OUT ?? 'frames');
 const POST = process.env.POST ?? '1';
 const AA = process.env.AA ?? '1';
+const BUDGET = Number(process.env.BUDGET ?? 0);   // seconds of rendering; stop cleanly before the call is killed
 const W = 1080, H = 1920;
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
@@ -35,13 +36,16 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/index.html?scale=1&post=${POST}&aa=${AA}`, { waitUntil: 'domcontentloaded' });
+await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/index.html?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout: 120000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
 
 console.log(`rendering frames ${START}..${END - 1} at ${FPS}fps into ${OUT}`);
+const t0 = Date.now();
+let written = 0;
 for (let i = START; i < END; i++) {
+  if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
   const name = `f_${String(i).padStart(5, '0')}.png`;
@@ -49,8 +53,9 @@ for (let i = START; i < END; i++) {
   // which is how an earlier contact sheet came back with correct captions over the wrong frames
   const dataUrl = await page.evaluate(() => window.SCENE.renderer.domElement.toDataURL('image/png'));
   fs.writeFileSync(path.join(OUT, name), Buffer.from(dataUrl.split(',')[1], 'base64'));
+  written++;
   if (i % 20 === 0) console.log('frame', i, 'of', END - 1);
 }
 await browser.close();
 server.close();
-console.log('done', END - START, 'frames');
+console.log('done', written, 'frames, last', START + written - 1);
