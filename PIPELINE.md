@@ -50,3 +50,12 @@ Things that are decided. Do not re-litigate them per film; change them here if t
    beside any pass count. A pass count alone is not the state of the film.
 2. Three-point check per shot from the rendered MP4, one tag per verified cut, tags from the film's
    own branch.
+
+## Trap: walk() owns group.position.y
+
+`walk(actor, dist, speed, amp, baseY)` writes `group.position.y` every frame from its
+fifth argument, which defaults to 0. Set the ground height *before* calling it and pass
+it in - setting `group.position.y = 2.4` after or beside the call is silently undone and
+the actor sinks to y=0. This is what put the crowd 2.4 units under the paving.
+Verify placement by the number, not by eye: log each actor's world Box3 and check
+`min.y` equals the set's ground height (2.4 for the square).

@@ -8,7 +8,7 @@ const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--dis
 const page=await browser.newPage();
 await page.setViewport({width:540,height:960,deviceScaleFactor:1});
 page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
-await page.goto('http://127.0.0.1:8100/index.html?scale=0.5&post=1&strict=0',{waitUntil:'domcontentloaded'});
+await page.goto('http://127.0.0.1:8100/index.html?scale=1&post=1&strict=0',{waitUntil:'domcontentloaded'});
 await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
 const picks=[['01_square',1.5],['02_crowd',12.0],['03_shoulder',17.6],['04_boyface',23.7],
              ['05_dog',33.8],['06_frozen',44.0],['07_fountain',56.7],['08_yard',82.3]];
