@@ -174,7 +174,7 @@ const MAT={
   wood: new THREE.MeshStandardMaterial({map:WOOD, color:0xb08050, roughness:0.85}),
   woodDark: new THREE.MeshStandardMaterial({map:WOOD, color:0x6a4a32, roughness:0.88}),
   slate: new THREE.MeshStandardMaterial({map:SLATE, color:0x8a94a4, roughness:0.8}),
-  bronze: new THREE.MeshStandardMaterial({color:0xb0803a, roughness:0.34, metalness:0.92, flatShading:false}),
+  bronze: new THREE.MeshStandardMaterial({color:0xc08a42, roughness:0.42, metalness:0.45, emissive:0x2a1a08, emissiveIntensity:1.0, flatShading:false}),
   bronzeDark: new THREE.MeshStandardMaterial({color:0x6b4a20, roughness:0.5, metalness:0.85}),
   iron: new THREE.MeshStandardMaterial({color:0x1e242c, roughness:0.55, metalness:0.75}),
   rope: new THREE.MeshStandardMaterial({color:0x8a7050, roughness:1.0}),
@@ -1152,6 +1152,7 @@ function bellRings(t,origin,scale=1,strength=1){
 }
 // ================================================================ SHOTS A
 const SH={};
+function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
 function setVisible(w,tin,cot,bed){
   world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed;
   rings.forEach(r=>{ if(!w) r.visible=false; });
@@ -1192,7 +1193,7 @@ SH.grandad_rope=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([grandad]); dayRig();
   const a=grandad;
-  pose(a,0.10,0.35,Math.PI*1.0);
+  pose(a,0.10+TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,Math.PI*1.0);
   setFace(a,'flat',t);
   a.armL.rotation.x=-2.35; a.armR.rotation.x=-2.35;
   a.armL.rotation.z=0.18; a.armR.rotation.z=-0.18;
@@ -1201,22 +1202,22 @@ SH.grandad_rope=(t,D)=>{
   a.group.position.y=pull*0.6; a.armL.rotation.x=-2.35+pull; a.armR.rotation.x=-2.35+pull;
   keyL.intensity=0.9; rimL.intensity=0.5;
   towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.7)*0.10;
-  setCam(V(1.05-0.10*smooth(t/D),1.62,3.55), V(-0.05,1.62,0.30), 44); shake(t,0.003);
+  camIn(TOWER_IN_POS,V(3.30,1.45,2.70), V(0.0,2.10,0.0), 46); shake(t,0.003);
 };
 // 4. his face
 SH.grandad_face=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([grandad]); dayRig();
   const a=grandad;
-  pose(a,0,0.35,Math.PI*1.0);
+  pose(a,TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,0);
   setFace(a,'flat',t);
   a.head.rotation.set(0.10+0.03*Math.sin(t*1.3),0.06,0);
   a.armL.rotation.x=-2.30; a.armR.rotation.x=-2.30;
   keyL.intensity=0.5; rimL.intensity=0.4;
-  faceL.intensity=0.7; faceL.position.set(0.4,2.4,1.2);
-  faceKeyL.intensity=2.6; faceKeyL.position.set(0.18,1.86,0.95); faceKeyL.color.setHex(0xffe8c8);
+  faceL.intensity=0.55; faceL.position.set(0.4+TOWER_IN_POS.x,2.4,1.2+TOWER_IN_POS.z);
+  faceKeyL.intensity=0.75; faceKeyL.position.set(0.18+TOWER_IN_POS.x,1.86,0.95+TOWER_IN_POS.z); faceKeyL.color.setHex(0xffe8c8);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.30-0.06*k,1.86,1.55-0.10*k), V(0,1.74,0.35), 33); shake(t,0.002);
+  camIn(TOWER_IN_POS,V(0.30-0.05*k,1.86,2.35-0.15*k), V(0,1.74,0.35), 30); shake(t,0.002);
 };
 // 5. the bell swinging
 SH.bell_swing=(t,D)=>{
@@ -1224,7 +1225,8 @@ SH.bell_swing=(t,D)=>{
   showOnly([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
   tower.userData.bell.rotation.z=Math.sin(t*1.5)*0.34;
-  setCam(V(-9.6+0.4*k,26.0,23.0-0.5*k), V(-14,25.2,18), 44); shake(t,0.004);
+  rimL.intensity=2.2; rimL.position.set(-6,30,26); rimL.color.setHex(0xffd0a0);
+  setCam(V(-12.0+0.4*k,26.3,24.6-0.5*k), V(-14,25.0,18), 46); shake(t,0.004);
   bellRings(t, V(-14,25.2,18), 0.55, 0.5);
 };
 // 6. a lamp going out on the water
@@ -1243,7 +1245,7 @@ SH.lamp_out=(t,D)=>{
 // 7. the boy on the quay
 SH.boy_quay=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:1.0});
+  placeCrowd(true,{spread:0.8,z:8.0});
   showOnly([boy]); dayRig();
   const k=smooth(clamp(t/D,0,1));
   pose(boy,-3.4,9.0,Math.PI*0.78);
@@ -1251,7 +1253,7 @@ SH.boy_quay=(t,D)=>{
   boy.head.rotation.x=-0.26-0.10*k;
   boy.armL.rotation.x=0.05; boy.armR.rotation.x=-0.05;
   rimL.intensity=0.9;
-  setCam(V(2.2-0.4*k,3.25,14.0-0.6*k), V(-5.2,4.8,14.0), 46); shake(t,0.004);
+  setCam(V(1.6-0.4*k,3.55,12.6-0.5*k), V(-9.0,7.4,16.5), 48); shake(t,0.004);
 };
 // 8. the square, the fair
 SH.fair=(t,D)=>{
@@ -1286,21 +1288,21 @@ SH.climb=(t,D)=>{
   showOnly([boy]); dayRig();
   const k=smooth(clamp(t/D,0,1));
   boy.group.rotation.set(0,-0.5+Math.PI,0);
-  boy.group.position.set(2.75,0.6+k*1.9,-1.35);
+  boy.group.position.set(2.98+TOWER_IN_POS.x,0.5+k*1.7,-1.60+TOWER_IN_POS.z);
   const p=t*2.4;
   boy.legL.rotation.x=Math.sin(p)*0.5+0.3; boy.legR.rotation.x=-Math.sin(p)*0.5+0.3;
   boy.armL.rotation.x=-2.2+Math.sin(p)*0.4; boy.armR.rotation.x=-2.2-Math.sin(p)*0.4;
   boy.head.rotation.x=-0.35;
   setFace(boy,'worried',t);
-  keyL.intensity=0.7; rimL.intensity=0.4;
-  towerIn.userData.lamps.forEach(l=>l.intensity=14);
-  setCam(V(0.9,1.05,2.5), V(2.8,1.9+k*1.4,-1.4), 44); shake(t,0.004);
+  keyL.intensity=1.1; rimL.intensity=0.5;
+  towerIn.userData.lamps.forEach(l=>l.intensity=22);
+  camIn(TOWER_IN_POS,V(2.35,0.85,0.35), V(3.0,2.5+k*1.2,-1.6), 50); shake(t,0.004);
 };
 // 11. hands on the rope
 SH.hands_rope=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([boy]); dayRig();
-  pose(boy,0,0.30,Math.PI*1.0);
+  pose(boy,TOWER_IN_POS.x,0.30+TOWER_IN_POS.z,0);
   boy.group.position.y=0;
   const k=clamp(t/(D*0.7),0,1);
   const pull=smooth(k);
@@ -1309,7 +1311,7 @@ SH.hands_rope=(t,D)=>{
   setFace(boy,pull>0.6?'grim':'worried',t);
   towerIn.userData.rope.position.y=3.3-pull*0.22;
   keyL.intensity=0.8; rimL.intensity=0.5;
-  setCam(V(0.55,1.72,1.55), V(0.0,1.55,0.15), 34); shake(t,0.002);
+  camIn(TOWER_IN_POS,V(1.75,1.40,1.55), V(0.0,1.85,0.10), 42); shake(t,0.002);
 };
 // 12. the sound goes out
 SH.bell_sound=(t,D)=>{
@@ -1327,7 +1329,7 @@ SH.village_answer=(t,D)=>{
   showOnly([]); dayRig();
   tower.userData.bell.rotation.z=Math.sin(t*1.8)*0.30;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-14,30.0,18.4), V(0,2.4,25.0), 62-k*2); shake(t,0.004);
+  setCam(V(-14,35.0,11.0), V(-1,2.4,25.0), 62-k*2); shake(t,0.004);
 };
 // ================================================================ SHOTS B
 // 14. the harbour, flat calm
@@ -1358,29 +1360,29 @@ SH.father_look=(t,D)=>{
 SH.boy_guilt=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([boy]); duskRig();
-  pose(boy,0,0.55,Math.PI*1.05);
+  pose(boy,TOWER_IN_POS.x,0.55+TOWER_IN_POS.z,0.15);
   setFace(boy,'sad',t);
   boy.head.rotation.set(0.34+0.05*Math.sin(t*0.9),0.10,0);
   boy.armL.rotation.x=0.10; boy.armR.rotation.x=0.04;
   keyL.intensity=0.2; rimL.intensity=0.9; rimL.position.set(0,6,-6); rimL.color.setHex(0x9fc0ff);
-  faceKeyL.intensity=1.1; faceKeyL.position.set(-0.3,1.9,-0.4); faceKeyL.color.setHex(0xbcd2ff);
+  faceKeyL.intensity=0.7; faceKeyL.position.set(-0.3+TOWER_IN_POS.x,1.9,-0.4+TOWER_IN_POS.z); faceKeyL.color.setHex(0xbcd2ff);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.42-0.05*k,1.78,1.62), V(0,1.72,0.4), 36); shake(t,0.002);
+  camIn(TOWER_IN_POS,V(0.45-0.05*k,1.80,2.55), V(0,1.72,0.45), 32); shake(t,0.002);
 };
 // 17. lying awake, rain
 SH.bedroom_rain=(t,D)=>{
   setVisible(false,false,false,true); hideCrowd(); rain.visible=false;
   showOnly([boy]); nightRig();
   boy.group.rotation.set(-Math.PI/2,0,0);
-  boy.group.position.set(0.85,0.98,-0.15);
+  boy.group.position.set(0.80+BED_POS.x,1.06,0.15+BED_POS.z);
   boy.head.rotation.x=0.30; boy.head.rotation.y=0.55;
   boy.armL.rotation.x=0.4; boy.armR.rotation.x=-0.3;
   setFace(boy,'worried',t);
-  keyL.intensity=0.5; rimL.intensity=0.2; keyL.color.setHex(0x8fb0e0);
+  keyL.intensity=0.9; rimL.intensity=0.3; keyL.color.setHex(0x8fb0e0);
   keyL.position.set(-6,10,-4);
-  faceKeyL.intensity=0.5; faceKeyL.position.set(0.2,1.6,-0.6); faceKeyL.color.setHex(0xffb070);
+  faceKeyL.intensity=0.4; faceKeyL.position.set(0.2+BED_POS.x,1.6,-0.6+BED_POS.z); faceKeyL.color.setHex(0xffb070);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(2.35-0.15*k,1.55,1.55-0.2*k), V(0.55,0.95,-0.1), 44); shake(t,0.003);
+  camIn(BED_POS,V(2.35-0.15*k,1.55,1.55-0.2*k), V(0.55,0.95,-0.1), 44); shake(t,0.003);
   // lightning
   const fl=Math.max(0,Math.sin(t*1.1)-0.86)*7;
   hemi.intensity=0.32+fl*0.5; keyL.intensity=0.5+fl*1.6;
@@ -1404,7 +1406,7 @@ SH.tower_empty=(t,D)=>{
   towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.25)*0.13;
   towerIn.userData.lamps.forEach(l=>l.intensity=4);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(1.5-0.5*k,1.35+k*2.9,3.3-k*0.7), V(0,3.2+k*2.6,0), 50); shake(t,0.003);
+  camIn(TOWER_IN_POS,V(1.5-0.5*k,1.35+k*2.9,3.3-k*0.7), V(0,3.2+k*2.6,0), 50); shake(t,0.003);
 };
 // 20. the village counting the lights
 SH.crowd_count=(t,D)=>{
@@ -1443,30 +1445,30 @@ SH.grandad_chair=(t,D)=>{
   setVisible(false,false,true,false); hideCrowd(); rain.visible=false;
   showOnly([grandad]); nightRig();
   const a=grandad;
-  a.group.position.set(0.4,0.52,0.2); a.group.rotation.y=Math.PI;
+  a.group.position.set(0.4+COT_POS.x,0.52,0.35+COT_POS.z); a.group.rotation.y=0.18;
   a.legL.rotation.x=-1.45; a.legR.rotation.x=-1.45;
   a.armL.rotation.x=-0.75; a.armR.rotation.x=-0.75;
   a.head.rotation.x=0.06;
   setFace(a,'sad',t);
   keyL.intensity=0.25; rimL.intensity=0.3;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-2.15+0.3*k,1.85,2.55-0.2*k), V(0.4,1.35,0.2), 46); shake(t,0.003);
+  camIn(COT_POS,V(-2.35+0.3*k,1.95,2.75-0.2*k), V(0.4,1.85,0.2), 48); shake(t,0.003);
 };
 // 24. the rest of the rule
 SH.grandad_close=(t,D)=>{
   setVisible(false,false,true,false); hideCrowd(); rain.visible=false;
   showOnly([grandad]); nightRig();
   const a=grandad;
-  a.group.position.set(0.4,0.52,0.2); a.group.rotation.y=Math.PI;
+  a.group.position.set(0.4+COT_POS.x,0.52,0.35+COT_POS.z); a.group.rotation.y=0.18;
   a.legL.rotation.x=-1.45; a.legR.rotation.x=-1.45;
   a.armL.rotation.x=-0.75; a.armR.rotation.x=-0.70;
   a.head.rotation.set(0.04,0.10+0.04*Math.sin(t*0.7),0);
   setFace(a,'grim',t);
   keyL.intensity=0; rimL.intensity=0;
-  faceKeyL.intensity=1.5; faceKeyL.position.set(0.55,1.55,-0.35); faceKeyL.color.setHex(0xffc890);
-  faceL.intensity=0.35; faceL.position.set(0.4,1.8,-2.0);
+  faceKeyL.intensity=0.85; faceKeyL.position.set(0.95+COT_POS.x,2.25,-1.10+COT_POS.z); faceKeyL.color.setHex(0xffc890);
+  faceL.intensity=0.3; faceL.position.set(0.4+COT_POS.x,1.8,-2.0+COT_POS.z);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.46-0.04*k,1.44,1.30-0.10*k), V(0.42,1.36,0.2), 32); shake(t,0.002);
+  camIn(COT_POS,V(0.05,2.14,2.35), V(0.4,2.10,0.35), 34); shake(t,0.002);
 };
 // 25. the rule: the bell and the rope
 SH.rule_bell=(t,D)=>{
@@ -1475,14 +1477,14 @@ SH.rule_bell=(t,D)=>{
   towerIn.userData.lamps.forEach(l=>l.intensity=3);
   towerIn.userData.rope.rotation.z=Math.sin(t*0.9)*0.02;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.9,1.05,2.6-0.3*k), V(0,6.2,0), 48); shake(t,0.003);
+  camIn(TOWER_IN_POS,V(0.9,1.05,2.6-0.3*k), V(0,6.2,0), 48); shake(t,0.003);
 };
 // 26. the ringer, thirty years on
 SH.ringer_hands=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([ringer]); nightRig();
   const a=ringer;
-  pose(a,0.05,0.32,Math.PI);
+  pose(a,0.05+TOWER_IN_POS.x,0.32+TOWER_IN_POS.z,Math.PI);
   const k=clamp(t/(D*0.8),0,1);
   const pull=smooth(k);
   a.armL.rotation.x=-2.45+pull*0.85; a.armR.rotation.x=-2.45+pull*0.85;
@@ -1490,20 +1492,20 @@ SH.ringer_hands=(t,D)=>{
   setFace(a,'grim',t);
   towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.9)*0.16;
   keyL.intensity=0.4; rimL.intensity=0.5;
-  setCam(V(0.95,1.66,1.75), V(0.0,1.55,0.1), 36); shake(t,0.003);
+  camIn(TOWER_IN_POS,V(2.45,1.55,2.10), V(0.0,1.70,0.05), 44); shake(t,0.003);
 };
 // 27. he rings it true
 SH.ringer_bell=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([ringer]); nightRig();
   const a=ringer;
-  pose(a,0.0,0.35,Math.PI);
+  pose(a,TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,Math.PI);
   a.armL.rotation.x=-1.55; a.armR.rotation.x=-1.55;
   a.head.rotation.x=-0.35;
   setFace(a,'flat',t);
   towerIn.userData.bellMesh.rotation.z=Math.sin(t*2.2)*0.30;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(1.6-0.3*k,1.72,2.55-0.3*k), V(-0.1,3.2,0), 50); shake(t,0.005);
+  camIn(TOWER_IN_POS,V(2.9-0.3*k,1.75,2.3-0.3*k), V(-0.1,3.0,0), 52); shake(t,0.005);
   bellRings(t, V(0,7.0,0), 0.35, 0.5);
 };
 // 28. the storm
@@ -1528,7 +1530,7 @@ SH.belfry_empty=(t,D)=>{
   hemi.intensity=0.28; keyL.intensity=0.6; rimL.intensity=0.5;
   tower.userData.bell.rotation.z=Math.sin(t*1.6)*0.26;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-11.2+0.4*k,25.2,21.8-0.4*k), V(-14,25.9,18), 40); shake(t,0.005);
+  setCam(V(-9.8+0.3*k,25.7,25.0-0.4*k), V(-14,25.5,18), 46); shake(t,0.005);
 };
 // 30. the tower, alone
 SH.tower_final=(t,D)=>{

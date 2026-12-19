@@ -174,7 +174,7 @@ const MAT={
   wood: new THREE.MeshStandardMaterial({map:WOOD, color:0xb08050, roughness:0.85}),
   woodDark: new THREE.MeshStandardMaterial({map:WOOD, color:0x6a4a32, roughness:0.88}),
   slate: new THREE.MeshStandardMaterial({map:SLATE, color:0x8a94a4, roughness:0.8}),
-  bronze: new THREE.MeshStandardMaterial({color:0xb0803a, roughness:0.34, metalness:0.92, flatShading:false}),
+  bronze: new THREE.MeshStandardMaterial({color:0xc08a42, roughness:0.42, metalness:0.45, emissive:0x2a1a08, emissiveIntensity:1.0, flatShading:false}),
   bronzeDark: new THREE.MeshStandardMaterial({color:0x6b4a20, roughness:0.5, metalness:0.85}),
   iron: new THREE.MeshStandardMaterial({color:0x1e242c, roughness:0.55, metalness:0.75}),
   rope: new THREE.MeshStandardMaterial({color:0x8a7050, roughness:1.0}),
