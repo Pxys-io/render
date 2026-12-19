@@ -2387,6 +2387,19 @@ function inFramePoint(p,h,subjGroup){
   }
   return n>=2;
 }
+// the caption band, in NDC: #cap sits 250px off the bottom of a 1920 frame with 132px type
+const CAP_TEST=QS.get('capband')==='1';   // self-test: put the band mid-frame and prove the gate fires
+const CAP_LO=CAP_TEST?-0.20:-0.740, CAP_HI=CAP_TEST?0.20:-0.573;
+function headHitsCaption(p,h,subjGroup){
+  cam.updateMatrixWorld(true);
+  const chin=p.clone(); chin.y=p.y+h*0.84;
+  const top=p.clone();  top.y=p.y+h*1.00;
+  const a=chin.project(cam).y, b=top.project(cam).y;
+  const lo=Math.min(a,b), hi=Math.max(a,b);
+  if(hi<CAP_LO || lo>CAP_HI) return false;              // head clears the band
+  const mid=p.clone(); mid.y=p.y+h*0.92;
+  return unoccluded(mid, subjGroup);
+}
 function checkSubject(s){
   // a group subject is in frame when any of its members is
   if(s.subject==='crowd'){
@@ -2408,6 +2421,7 @@ function checkSubject(s){
   const h=q.h||1.8; let best=null;
   { const who=ACT[s.subject]; const g=who?(who()&&(who().group||who())):null; if(g) g.updateWorldMatrix(true,true); }
   const who0=ACT[s.subject]; const sg=who0?(who0()&&(who0().group||who0())):null;
+  if(headHitsCaption(q.p,h,sg)) return `subject "${s.subject}" head is under the caption band`;
   for(let i=0;i<5;i++){
     const w=q.p.clone(); w.y=q.p.y+h*(0.1+0.2*i);
     const p=w.project(cam);
