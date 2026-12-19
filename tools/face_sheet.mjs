@@ -8,8 +8,8 @@ const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--dis
 const page=await browser.newPage();
 await page.setViewport({width:1080,height:1920,deviceScaleFactor:0.5});
 page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
-await page.goto('http://127.0.0.1:8095/index.html?scale=0.6',{waitUntil:'domcontentloaded'});
-await page.waitForFunction('window.READY===true || window.ERR',{timeout:30000});
+await page.goto('http://127.0.0.1:8095/index.html?scale=0.35',{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true || window.ERR',{timeout:120000});
 const times=(process.argv[2]||'23.2').split(',').map(Number);
 fs.mkdirSync('/tmp/fs',{recursive:true});
 for(let i=0;i<times.length;i++){

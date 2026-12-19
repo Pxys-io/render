@@ -97,8 +97,10 @@ SH.qh_strike=(t,D)=>{
   bellRings(t, V(-14,25.2,18), 0.9, 0.8);
   // the shot needs a subject: a rope from the bell into the square and the boy hauling on it
   if(!tower.userData.rope){
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,21,6),M(0x6a5a3a,{roughness:0.9}));
-    r.position.set(-14, 15.5, 20.4); world.add(r); tower.userData.rope=r;   // hangs down the tower face, in the open
+    // the bell sits 23 units above the square, so no lens gets bell and boy in one frame from here:
+    // the rope enters from the top of frame and reads as coming from the bell
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,16,6),M(0x6a5a3a,{roughness:0.9}));
+    r.position.set(-14, 12.6, 21.7); world.add(r); tower.userData.rope=r;
   }
   hideCrowd(); showOnlyQH([qh15]);
   pose(qh15,-14.0,22.6,0,2.4);                 // front is -Z: rotation 0 faces the lens
