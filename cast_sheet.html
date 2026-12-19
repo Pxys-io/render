@@ -18,12 +18,12 @@ scene.background = new THREE.Color(0xb9bec6);
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 200);
 
 // soft daylight like the reference: warm key from the left, cool sky fill, gentle ground bounce
-scene.add(new THREE.HemisphereLight(0xdce8ff, 0x8a7f70, 1.15));
-const key = new THREE.DirectionalLight(0xfff0d8, 2.0); key.position.set(-3, 6, 5); key.castShadow = true;
+scene.add(new THREE.HemisphereLight(0xd6e4ff, 0x9a8a74, 1.15));
+const key = new THREE.DirectionalLight(0xffe9c6, 2.15); key.position.set(-4, 6.5, 4.2); key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0005;
 key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 8; key.shadow.camera.bottom = -2;
 scene.add(key);
-const fill = new THREE.DirectionalLight(0xcfe0ff, 0.55); fill.position.set(5, 3, 4); scene.add(fill);
+const fill = new THREE.DirectionalLight(0xc8dcff, 0.45); fill.position.set(5, 2.5, 4); scene.add(fill);
 const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(0, 4, -6); scene.add(rim);
 
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xa8a49c, roughness: 1 }));
@@ -39,8 +39,18 @@ window.show = (kind, view, flat) => {
   renderer.setClearAlpha(flat ? 0 : 1);
   scene.background = flat ? null : new THREE.Color(0xb9bec6);
   const h = g.userData.totalHeight;
+  const hy = g.userData.headY ?? h * 0.8;
+  if (view === 'close') {
+    camera.fov = 26; camera.updateProjectionMatrix();
+    const a = 0.30, dd = h * 0.52;
+    camera.position.set(Math.sin(a) * dd, hy + h * 0.10, Math.cos(a) * dd);
+    camera.lookAt(0, hy + h * 0.02, 0);
+    renderer.render(scene, camera);
+    return { kind, heads: g.userData.heads, total: h };
+  }
+  camera.fov = 30; camera.updateProjectionMatrix();
   const ang = view === 'side' ? Math.PI / 2 : view === 'q34' ? Math.PI / 5 : 0;
-  const d = h * 2.05;
+  const d = h * 2.28;
   camera.position.set(Math.sin(ang) * d, h * 0.62, Math.cos(ang) * d);
   camera.lookAt(0, h * 0.5, 0);
   renderer.render(scene, camera);

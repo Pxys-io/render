@@ -4,6 +4,7 @@ import http from 'http'; import fs from 'fs'; import path from 'path';
 const ROOT = process.cwd();
 const OUT = path.resolve(ROOT, process.argv[2] || '/tmp/chars');
 const COUNT = Number(process.argv[3] || 20);
+const EYES = process.env.EYES || 'pack';
 const MIME = { '.html':'text/html', '.js':'text/javascript', '.glb':'model/gltf-binary', '.png':'image/png' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
@@ -18,6 +19,7 @@ await page.setViewport({ width: 360, height: 640, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 await page.goto('http://127.0.0.1:8091/characters_sheet.html', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true', { timeout: 120000 });
+await page.evaluate(e => { window.EYE_STYLE = e; }, EYES);
 const meta = [];
 for (let i = 0; i < COUNT; i++) {
   const seed = 1000 + i * 37;

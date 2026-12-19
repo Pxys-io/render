@@ -39,6 +39,11 @@ export async function loadCharacterLibrary(){
     try { faces.set(n, await new THREE.TextureLoader().loadAsync(BASE + name)); } catch (e) {}
   }));
   cache.set('__faces', faces);
+  const alt = new Map();
+  await Promise.all(['eyes_small', 'brows_small', 'mouth_small'].map(async n => {
+    try { alt.set(n, await new THREE.TextureLoader().loadAsync(BASE + 'faces_alt/' + n + '.png')); } catch (e) {}
+  }));
+  cache.set('__alt', alt);
   return cache.size;
 }
 
@@ -103,7 +108,7 @@ function seat(mesh, hb, mode){
   }
 }
 
-export function assembleCharacter(seed = 0){
+export function assembleCharacter(seed = 0, opts = {}){
   const r = rnd(seed);
   const g = new THREE.Group();
   const skin = mat(pick(r, SKIN), 0.62);
@@ -128,14 +133,29 @@ export function assembleCharacter(seed = 0){
     if (m && grow !== 1) { const b = new THREE.Box3().setFromObject(m); const c = b.getCenter(new THREE.Vector3()); m.scale.multiplyScalar(grow); const b2 = new THREE.Box3().setFromObject(m); const c2 = b2.getCenter(new THREE.Vector3()); m.position.x += c.x - c2.x; m.position.z += c.z - c2.z; m.position.y += b.min.y - b2.min.y; }
   }
 
-  g.userData = { seed, head: hb, face: { eyes: 1 + Math.floor(r() * 8), brows: 9 + Math.floor(r() * 6), mouth: 15 + Math.floor(r() * 5) } };
+  g.userData = { seed, head: hb, eyes: opts.eyes || 'pack', face: { eyes: 1 + Math.floor(r() * 8), brows: 9 + Math.floor(r() * 6), mouth: 15 + Math.floor(r() * 5) } };
   return g;
 }
 
 // eyes, brows and mouth are separate flat PNGs in the pack, drawn on the face plane
-export function applyFace(group, face, hb){
-  const faces = cache.get('__faces');
+export function applyFace(group, face, hb, style = 'pack'){
+  const faces = style === 'small' ? cache.get('__alt') : cache.get('__faces');
   if (!faces || !hb) return;
+  if (style === 'small') {
+    const w = hb.width * 0.80;
+    const put = (name, yFrac, z, scale) => {
+      const t = faces.get(name);
+      if (!t) return;
+      t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w * scale, w * scale), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+      m.position.set(hb.cx, hb.top - hb.height * yFrac, z);
+      group.add(m);
+    };
+    put('eyes_small', 0.52, hb.frontEyes + 0.004, 0.62);
+    put('brows_small', 0.38, hb.front + 0.004, 0.62);
+    put('mouth_small', 0.74, hb.front + 0.016, 0.5);
+    return;
+  }
   const w = hb.width * 0.80;
   const place = (idx, yFrac, z) => {
     const t = faces.get(idx);

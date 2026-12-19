@@ -17,6 +17,11 @@ for (const kind of ['woman', 'man']) for (const view of ['front', 'q34', 'side']
   await p.screenshot({ path: path.join(OUT, `${kind}_${view}.png`) });
 }
 for (const kind of ['woman', 'man']) {
+  out.push(await p.evaluate(k => window.show(k, 'close', false), kind));
+  await new Promise(r => setTimeout(r, 60));
+  await p.screenshot({ path: path.join(OUT, `${kind}_close.png`) });
+}
+for (const kind of ['woman', 'man']) {
   await p.evaluate(k => window.show(k, 'front', true), kind);
   await new Promise(r => setTimeout(r, 60));
   await p.screenshot({ path: path.join(OUT, `${kind}_cut.png`), omitBackground: true });

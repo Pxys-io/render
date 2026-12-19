@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#20232a;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const W = 360, H = 640;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x272b33);
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.01, 100);
+scene.add(new THREE.HemisphereLight(0xe8eeff, 0x40382e, 1.5));
+const key = new THREE.DirectionalLight(0xffe9cc, 2.2); key.position.set(-1.2, 2.0, 2.4); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(1.2, 1.2, 2.0); scene.add(fill);
+const gltf = await new GLTFLoader().loadAsync('assets/characters/rigged.glb');
+const root = gltf.scene;
+const keep = ['Character','ClothesUp_T-Shirt','ClothesBottom_RegularPantsLong','Shoes_Regular'];
+const hair = ['MainHair_0','MainHair_1','MainHair_2','MainHair_3','MainHair_4','MainHair_5'];
+const skin = new THREE.MeshStandardMaterial({ color: 0xd7a179, roughness: 0.62 });
+const hairM = new THREE.MeshStandardMaterial({ color: 0x2a1a12, roughness: 0.6 });
+const cloth = new THREE.MeshStandardMaterial({ color: 0x3a4450, roughness: 0.82 });
+const cloth2 = new THREE.MeshStandardMaterial({ color: 0x5a3a3a, roughness: 0.86 });
+const shoe = new THREE.MeshStandardMaterial({ color: 0x2a2a30, roughness: 0.6 });
+root.traverse(o => {
+  if (!o.isMesh) return;
+  const n = o.name.replace(/\.\d+$/, '');
+  o.visible = keep.includes(n) || n === hair[2];
+  o.material = n === 'Character' ? skin : (n.startsWith('MainHair') ? hairM : n.startsWith('Shoes') ? shoe : n.startsWith('ClothesBottom') ? cloth2 : cloth);
+  o.frustumCulled = false;
+});
+scene.add(root);
+const box = new THREE.Box3().setFromObject(root); const h = box.max.y - box.min.y;
+camera.position.set(0, h * 0.52, h * 2.34); camera.lookAt(0, h * 0.5, 0);
+const mixer = new THREE.AnimationMixer(root);
+window.clips = gltf.animations.map(a => a.name);
+window.play = (name, t) => {
+  mixer.stopAllAction();
+  const clip = gltf.animations.find(a => a.name === name) || gltf.animations[0];
+  const act = mixer.clipAction(clip); act.reset(); act.play(); mixer.setTime(0); mixer.update(t);
+  renderer.render(scene, camera);
+  return { played: clip.name, dur: clip.duration, t };
+};
+renderer.render(scene, camera);
+window.READY = true;
+</script></body></html>

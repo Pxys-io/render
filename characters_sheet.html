@@ -27,11 +27,11 @@ const face = new THREE.DirectionalLight(0xfff2e0, 0.7); face.position.set(0, 1.2
 let current = null; window.__state = () => current;
 window.setCharacter = (seed) => {
   if (current) { scene.remove(current); }
-  const g = assembleCharacter(seed);
+  const g = assembleCharacter(seed, { eyes: window.EYE_STYLE || 'pack' });
   const box = new THREE.Box3().setFromObject(g);
   const h = box.max.y - box.min.y;
   const hb = g.userData.head;
-  if (hb) applyFace(g, g.userData.face, hb);
+  if (hb) applyFace(g, g.userData.face, hb, g.userData.eyes);
   // centre on the ground and frame full body
   g.position.x = -(box.min.x + box.max.x) / 2;
   g.position.y = -box.min.y;
