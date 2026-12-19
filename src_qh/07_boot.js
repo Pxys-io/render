@@ -256,6 +256,27 @@ function checkSubject(s){
   }
   return `subject "${s.subject}" is not in frame (nearest ndc ${best.x.toFixed(2)}, ${best.y.toFixed(2)})`;
 }
+
+window.DBG_SHOT=(t)=>{
+  const s=shotAt(t); const base=s.base||s.name; const D=Math.max(s.end-s.start,0.001); const local=clamp(t-s.start,0,D);
+  const cv=(String(s.subject||'').startsWith('pt:'))?null:CAMV[base];
+  const raw=cv?(s.v===1?cv.m:cv.c):null;
+  let spec=null, planRaw=null, planClear=null, onStage=null, subjPos=null, subjName=null;
+  if(raw){ spec=Object.assign({},raw);
+    if(raw.subj!==undefined){ spec.fill=(raw.fill||0.6)*(s.v===1?0.92:1.04); spec.off=(raw.off!==undefined?raw.off:(s.v===1?0.10:-0.12)); }
+    const who=(typeof spec.subj==='string')?ACT[spec.subj]&&ACT[spec.subj]():null;
+    subjName=(typeof spec.subj==='string')?spec.subj:'vec3';
+    onStage=!who || (who.group? who.group.visible : who.visible);
+    planRaw=planCam(spec);
+    if(planRaw) planClear=clearSight(planCam(spec), who&&(who.group||who));
+    if(who){ const v=new THREE.Vector3(); (who.group||who).getWorldPosition(v); subjPos=[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)]; }
+  }
+  return {i:s.i, name:s.name, base, v:(s.v===undefined?null:s.v), subj:subjName, onStage,
+    camUsed:[+cam.position.x.toFixed(2),+cam.position.y.toFixed(2),+cam.position.z.toFixed(2)],
+    planRaw:planRaw?[+planRaw.p0.x.toFixed(2),+planRaw.p0.y.toFixed(2),+planRaw.p0.z.toFixed(2)]:null,
+    planClear:planClear?[+planClear.p0.x.toFixed(2),+planClear.p0.y.toFixed(2),+planClear.p0.z.toFixed(2)]:null,
+    subjPos, fov:+cam.fov.toFixed(1)};
+};
 function shotAt(t){
   let i=0;
   for(let k=0;k<TL.shots.length;k++){ if(t>=TL.shots[k].start-0.001) i=k; }

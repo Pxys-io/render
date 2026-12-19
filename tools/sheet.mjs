@@ -8,15 +8,18 @@ const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--dis
 const page=await browser.newPage();
 await page.setViewport({width:540,height:960,deviceScaleFactor:1});
 page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
-await page.goto('http://127.0.0.1:8100/index.html?scale=1&post=1&strict=0',{waitUntil:'domcontentloaded'});
+await page.goto('http://127.0.0.1:8100/index.html?scale=1&post=0&strict=0',{waitUntil:'domcontentloaded'});
 await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
-const picks=[['01_square',1.5],['02_crowd',12.0],['03_shoulder',17.6],['04_boyface',23.7],
-             ['05_dog',33.8],['06_frozen',44.0],['07_fountain',56.7],['08_yard',82.3]];
+const picks=[['p0_square',1.5],['p0_crowd',12.0],['p0_shoulder',17.6],['p0_boyface',23.7],
+             ['p0_dog',33.8],['p0_frozen',44.0],['p0_fountain',56.7],['p0_yard',82.3]];
 for(const [label,t] of picks){
   await page.evaluate((tt)=>{window.FAILURES=[];window.renderAt(tt);}, t);
-  await new Promise(r=>setTimeout(r,250));
   const f=`/downloads/sheet_${label}.png`;
-  await page.screenshot({path:f});
+  // page.screenshot() captures a STALE canvas buffer: the drawing buffer is not preserved
+  // between frames, so the PNG shows an older moment while the DOM captions update. Read the
+  // canvas itself in the same task as the render instead.
+  const url=await page.evaluate(()=>window.SCENE.renderer.domElement.toDataURL('image/png'));
+  fs.writeFileSync(f, Buffer.from(url.split(',')[1],'base64'));
   const fl=await page.evaluate(()=>window.FAILURES.slice());
   console.log(f,t,fl.join(' | ')||'ok');
 }
