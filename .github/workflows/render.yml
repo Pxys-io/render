@@ -85,6 +85,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Read the length from the timeline
+        run: echo "TOTAL_FRAMES=${{ needs.setup.outputs.frames }}" >> "$GITHUB_ENV"
+
       - name: Collect frames
         uses: actions/download-artifact@v4
         with:
@@ -114,7 +117,7 @@ jobs:
           ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_lines.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -shortest the-quiet-hour.mp4
+            -c:a aac -b:a 160k -movflags +faststart -af apad -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
           ls -lh the-quiet-hour.mp4
 
       # a gate that never fires is not a gate: pull a frame where a word is on screen and prove

@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Read the length from the timeline
+        run: node tools/expected.mjs >> "$GITHUB_ENV"
+
       - name: Collect frames from the render run
         uses: actions/download-artifact@v4
         with:
@@ -39,7 +42,6 @@ jobs:
       # count is a number that drifts the next time the narration changes
       - name: Check frame count against the timeline
         run: |
-          eval "$(node tools/expected.mjs)"
           N=$(ls frames/f_*.png | wc -l)
           echo "collected $N frames, expected $TOTAL_FRAMES (${SECONDS}s at ${FPS} fps)"
           test "$N" -eq "$TOTAL_FRAMES"
@@ -57,7 +59,7 @@ jobs:
           ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_lines.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -shortest the-quiet-hour.mp4
+            -c:a aac -b:a 160k -movflags +faststart -af apad -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
           ls -lh the-quiet-hour.mp4
 
       # a gate that never fires is not a gate. Pull a frame where a word is on screen and prove the
