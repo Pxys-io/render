@@ -24,7 +24,7 @@ const hairId = (s) => (s && (HAIR_ALIAS[s] || s)) || 'buzzed';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
+const renderer = new THREE.WebGLRenderer({canvas, antialias:(new URLSearchParams(location.search)).get('aa')!=='0', preserveDrawingBuffer:true, powerPreference:'high-performance'});
 const QS = new URLSearchParams(location.search);
 const SS = Number(QS.get('scale')||1.5);
 canvas.width = W*SS; canvas.height = H*SS;

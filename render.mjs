@@ -10,6 +10,8 @@ const START = Number(process.env.START ?? 0);
 const END = Number(process.env.END ?? 3072);
 const FPS = Number(process.env.FPS ?? 24);
 const OUT = path.resolve(ROOT, process.env.OUT ?? 'frames');
+const POST = process.env.POST ?? '1';
+const AA = process.env.AA ?? '1';
 const W = 1080, H = 1920;
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
@@ -21,7 +23,7 @@ const server = http.createServer((req, res) => {
     res.end(b);
   });
 });
-await new Promise(r => server.listen(8099, r));
+await new Promise(r => server.listen(Number(process.env.PORT ?? 8099), r));
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -33,7 +35,7 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto('http://127.0.0.1:8099/index.html?scale=1', { waitUntil: 'domcontentloaded' });
+await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/index.html?scale=1&post=${POST}&aa=${AA}`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout: 120000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
@@ -43,7 +45,10 @@ for (let i = START; i < END; i++) {
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
   const name = `f_${String(i).padStart(5, '0')}.png`;
-  await page.screenshot({ path: path.join(OUT, name), type: 'png' });
+  // read the canvas in the same task as the render: page.screenshot() returns a stale buffer,
+  // which is how an earlier contact sheet came back with correct captions over the wrong frames
+  const dataUrl = await page.evaluate(() => window.SCENE.renderer.domElement.toDataURL('image/png'));
+  fs.writeFileSync(path.join(OUT, name), Buffer.from(dataUrl.split(',')[1], 'base64'));
   if (i % 20 === 0) console.log('frame', i, 'of', END - 1);
 }
 await browser.close();
