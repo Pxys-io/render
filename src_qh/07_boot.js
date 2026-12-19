@@ -164,7 +164,7 @@ const CAMV={
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:1.0}},
   qh_city_pass:   {m:{subj:'boy',   lens:35, fill:0.52, yaw:1.6, move:'pan'},
                    c:{subj:'walker',lens:50, fill:0.38, yaw:0.6}},
-  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.9, move:'pull'},
+  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.46, yaw:0.9, move:'pull'},
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:1.5}},
   qh_footsteps:   {m:{subj:'walker',lens:35, fill:0.55, yaw:1.1, move:'pan'},
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:0.7}},

@@ -142,8 +142,11 @@ export function makeActor(key, opts = {}){
       [0.00, 0.62, 0.74], [0.10, 0.80, 0.86], [0.26, 0.93, 0.96], [0.44, 1.00, 1.00],
       [0.60, 1.00, 0.99], [0.74, 0.97, 0.95], [0.86, 0.90, 0.88], [0.95, 0.74, 0.74], [1.00, 0.46, 0.46],
     ];
+    // the vendored head box is nearly twice as wide as it is tall, which is why every fix on it
+    // read as a bowl. The skull is narrowed and lifted here: a head has to be taller than wide.
+    const HEAD_X = 0.80, HEAD_Y = 1.60;
     const skullRings = prof.map(([f, wf, df]) =>
-      ringPts(hc.x, hb.min.y + hs.y * f, hc.z, hs.x * wf, hs.z * df, 0.16));
+      ringPts(hc.x, hb.min.y + hs.y * f * HEAD_Y, hc.z, hs.x * wf * HEAD_X, hs.z * df, 0.16));
     const skullGeo = loft(skullRings, true, true);
     headMesh.geometry = skullGeo;
     headMesh.updateMatrixWorld(true);
@@ -151,18 +154,26 @@ export function makeActor(key, opts = {}){
     // hair: one continuous mass from the crown over the occiput down to the nape, meeting the
     // collar. The vendored cap sat on top of the skull and left the whole back of the head bare,
     // which is the surface a shot from behind is made of.
-    const hoodRing = (f, grow) => {
-      const row = prof.find(r => Math.abs(r[0] - f) < 1e-6) || prof[prof.length - 1];
-      return ringPts(hc.x, hb.min.y + hs.y * f, hc.z, hs.x * row[1] * grow, hs.z * row[2] * grow, 0.16);
+    const hoodRing = (f, grow, xs) => {
+      const fq = Math.max(0, Math.min(1, f));
+      const row = prof.reduce((best, r) => Math.abs(r[0] - fq) < Math.abs(best[0] - fq) ? r : best, prof[0]);
+      return ringPts(hc.x, hb.min.y + hs.y * f * HEAD_Y, hc.z, hs.x * row[1] * grow * xs * HEAD_X, hs.z * row[2] * grow, 0.16);
     };
-    const hoodProf = [0.03, 0.10, 0.18, 0.26, 0.44, 0.60, 0.74, 0.86, 0.95, 1.00];
-    // the hood tapers in at the nape so it meets the collar instead of flaring into a ruff
-    const hoodGrow = f => (f <= 0.03 ? 0.86 : f <= 0.10 ? 0.94 : f <= 0.18 ? 0.99 : f <= 0.26 ? 1.03 : 1.075);
-    const hoodRings = hoodProf.map(f => hoodRing(f, hoodGrow(f)));
+    // A head is narrower than it is tall, and the hair mass has to lose width as it comes down:
+    // the first hood was a dome twice as wide as it was deep and read as a bowl. Each row is
+    // height (in head heights, negative runs down the neck), radial growth, and an x narrowing.
+    const hoodSpec = [
+      [-0.26, 0.52, 0.50], [-0.17, 0.66, 0.62], [-0.09, 0.84, 0.80],
+      [-0.02, 1.02, 0.96], [0.06, 1.05, 0.99], [0.16, 1.07, 1.00],
+      [0.28, 1.08, 1.00], [0.42, 1.08, 1.00], [0.56, 1.07, 0.99],
+      [0.70, 1.06, 0.97], [0.83, 1.04, 0.94], [0.94, 1.00, 0.88], [1.04, 0.94, 0.80],
+    ];
+    const hoodProf = hoodSpec.map(r => r[0]);
+    const hoodRings = hoodSpec.map(([f, g, xs]) => hoodRing(f, g, xs));
     const hoodGeo = (() => {
       const N = hoodRings[0].length, pos = [], idx = [];
       for (const r of hoodRings) for (const p of r) pos.push(p.x, p.y, p.z);
-      const frontHalf = (i, N2) => {          // true when the point faces the face, not the skull
+      const frontHalf = (i, N2) => {
         const a = (i / N2) * Math.PI * 2;
         return Math.sin(a) > 0.62;            // the sector the face occupies
       };
@@ -175,7 +186,6 @@ export function makeActor(key, opts = {}){
           idx.push(a, c, b, b, c, d);
         }
       }
-      // crown cap, so the top closes over the skull
       const base = pos.length / 3;
       const top = hoodRings[hoodRings.length - 1].reduce((s2, p) => s2.add(p), new THREE.Vector3()).multiplyScalar(1 / N);
       top.y += hs.y * 0.02;

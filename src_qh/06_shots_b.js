@@ -168,7 +168,7 @@ SH.qh_city_wait=(t,D)=>{
   const k=smooth(clamp(t/D,0,1));
   faceKeyL.intensity=0.9; faceKeyL.position.set(CITY_POS.x+0.9,2.7,CITY_POS.z+4.4);
   fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
-  camIn(CITY_POS,V(0.95-0.04*k,1.60,5.60), V(0.0,1.36,2.0), 40); shake(t,0.002);
+  camIn(CITY_POS,V(0.42-0.04*k,1.62,5.85), V(0.0,1.32,2.0), 42); shake(t,0.002);
 };
 // 25. footsteps behind him
 SH.qh_footsteps=(t,D)=>{

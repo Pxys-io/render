@@ -2238,7 +2238,7 @@ SH.qh_city_wait=(t,D)=>{
   const k=smooth(clamp(t/D,0,1));
   faceKeyL.intensity=0.9; faceKeyL.position.set(CITY_POS.x+0.9,2.7,CITY_POS.z+4.4);
   fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
-  camIn(CITY_POS,V(0.95-0.04*k,1.60,5.60), V(0.0,1.36,2.0), 40); shake(t,0.002);
+  camIn(CITY_POS,V(0.42-0.04*k,1.62,5.85), V(0.0,1.32,2.0), 42); shake(t,0.002);
 };
 // 25. footsteps behind him
 SH.qh_footsteps=(t,D)=>{
@@ -2611,7 +2611,7 @@ const CAMV={
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:1.0}},
   qh_city_pass:   {m:{subj:'boy',   lens:35, fill:0.52, yaw:1.6, move:'pan'},
                    c:{subj:'walker',lens:50, fill:0.38, yaw:0.6}},
-  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.9, move:'pull'},
+  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.46, yaw:0.9, move:'pull'},
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:1.5}},
   qh_footsteps:   {m:{subj:'walker',lens:35, fill:0.55, yaw:1.1, move:'pan'},
                    c:{subj:'boy',   lens:50, fill:0.36, yaw:0.7}},
