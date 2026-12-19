@@ -4,6 +4,7 @@ import puppeteer from 'puppeteer';
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { writePng } from './tools/pngwrite.mjs';
 
 const ROOT = process.cwd();
 const START = Number(process.env.START ?? 0);
@@ -49,10 +50,19 @@ for (let i = START; i < END; i++) {
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
   const name = `f_${String(i).padStart(5, '0')}.png`;
-  // read the canvas in the same task as the render: page.screenshot() returns a stale buffer,
-  // which is how an earlier contact sheet came back with correct captions over the wrong frames
-  const dataUrl = await page.evaluate(() => window.SCENE.renderer.domElement.toDataURL('image/png'));
-  fs.writeFileSync(path.join(OUT, name), Buffer.from(dataUrl.split(',')[1], 'base64'));
+  // read the framebuffer raw and encode the PNG here, not in the page: Chromium's in-page PNG
+  // encode costs 3-4 s a frame at 1080x1920 on this box, the same encode in Node costs half a
+  // second. page.screenshot() is not an option - it returns a stale buffer.
+  const shot = await page.evaluate(() => {
+    const g = window.SCENE.renderer.getContext();
+    const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+    const px = new Uint8Array(w * h * 4);
+    g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
+    let s = ''; const CH = 0x8000;
+    for (let k = 0; k < px.length; k += CH) s += String.fromCharCode.apply(null, px.subarray(k, k + CH));
+    return { s: btoa(s), w, h };
+  });
+  writePng(path.join(OUT, name), Buffer.from(shot.s, 'base64'), shot.w, shot.h, true);
   written++;
   if (i % 20 === 0) console.log('frame', i, 'of', END - 1);
 }

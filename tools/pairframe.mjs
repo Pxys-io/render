@@ -1,0 +1,36 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+import { writePng } from './pngwrite.mjs';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.glb':'model/gltf-binary'};
+const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURIComponent(req.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end('nf');return;}res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});res.end(b);});});
+await new Promise(r=>server.listen(8141,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+await page.goto('http://127.0.0.1:8141/index.html?scale=1&post=0&aa=0&strict=0',{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
+const T=Number(process.argv[2]||74.0);
+const grab=async (file)=>{
+  const t0=Date.now();
+  const b64=await page.evaluate(()=>{ const S=window.SCENE,g=S.renderer.getContext();
+    const w=g.drawingBufferWidth,h=g.drawingBufferHeight,px=new Uint8Array(w*h*4);
+    const a=performance.now(); g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px); const sync=performance.now()-a;
+    let s=''; const CH=0x8000; for(let i=0;i<px.length;i+=CH) s+=String.fromCharCode.apply(null,px.subarray(i,i+CH));
+    return {s:btoa(s), sync:+sync.toFixed(0), w, h};
+  });
+  const buf=Buffer.from(b64.s,'base64');
+  const bytes=writePng(file, buf, b64.w, b64.h, true);
+  console.log(file,'sync_ms',b64.sync,'png_kb',Math.round(bytes/1024),'total_ms',Date.now()-t0);
+};
+await page.evaluate(tt=>window.renderAt(tt), T);
+await grab(`/downloads/pair_${T}_standard.png`);
+await page.evaluate(()=>{ const S=window.SCENE, T3=S.THREE;
+  window.__saved=[];
+  S.scene.traverse(x=>{ if(x.isMesh && x.material && x.material.isMeshStandardMaterial){
+    window.__saved.push([x,x.material]);
+    const m=new T3.MeshLambertMaterial({color:x.material.color.clone(), map:x.material.map||null, transparent:x.material.transparent, opacity:x.material.opacity, side:x.material.side});
+    x.material=m; }});
+});
+await page.evaluate(tt=>window.renderAt(tt), T);
+await grab(`/downloads/pair_${T}_lambert.png`);
+await browser.close(); server.close();
