@@ -2,7 +2,8 @@
 """Build one-word-at-a-time ASS captions from timeline.json."""
 import json,os,sys,re
 ROOT=os.path.dirname(os.path.abspath(__file__))
-tl=json.load(open(os.path.join(ROOT,'timeline.json')))
+REPO=os.path.dirname(ROOT)
+tl=json.load(open(os.path.join(REPO,'timeline.json')))
 W,H=1080,1920
 SIZE=150; Y=1490
 WHITE='&H00FFFFFF&'; YELLOW='&H0000D4FF&'
@@ -36,5 +37,5 @@ for i,w in enumerate(words):
     col=YELLOW if i in yellow else WHITE
     txt=w['text'].replace('\n',' ')
     out.append(f'Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\an5\\pos({W//2},{Y})\\c{col}\\fscx108\\fscy108\\t(0,70,\\fscx100\\fscy100)}}{txt}')
-open(os.path.join(ROOT,'caps.ass'),'w').write('\n'.join(out)+'\n')
+open(os.path.join(REPO,'caps.ass'),'w').write('\n'.join(out)+'\n')
 print('caps.ass words',len(words),'phrases',len(phrases),'yellow',len(yellow))
