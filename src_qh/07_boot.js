@@ -283,6 +283,88 @@ function shotAt(t){
   return TL.shots[i];
 }
 
+
+// ---- ID pass: one flat colour per subject, count pixels in the final frame ----
+// catches occlusion, cropping, behind-camera and too-small in one number per subject per shot,
+// which a projected bounding box cannot.
+const IDPALETTE=[
+  ['boy',      [255,0,0]],
+  ['mother',   [0,255,0]],
+  ['father',   [0,0,255]],
+  ['grandad',  [255,255,0]],
+  ['walker',   [255,0,255]],
+  ['dog',      [0,255,255]],
+  ['crowd',    [255,128,0]],
+];
+function idOwner(obj){
+  let n=obj;
+  while(n){
+    if(n.userData && n.userData.__idTag) return n.userData.__idTag;
+    n=n.parent;
+  }
+  return null;
+}
+window.IDPASS=(t,opts)=>{
+  const o=opts||{};
+  const S=window.SCENE||{};
+  window.renderAt(t);                       // stages the beat and sets the camera for this shot
+  const r=renderer, gl=r.getContext();
+  const w=Math.round(r.domElement.width), h=Math.round(r.domElement.height);
+  // tag each principal's group so meshes can be attributed by walking up
+  const groups=[['boy',qhCast[0]],['mother',qhCast[1]],['father',qhCast[2]],['grandad',qhCast[3]],
+                ['walker',walker],['dog',dog]];
+  const tagged=[];
+  for(const [name,act] of groups){
+    const g=act&&(act.group||act); if(!g) continue;
+    if(g.visible){ g.userData.__idTag=name; tagged.push(g); }
+  }
+  for(const c of crowd){ const g=c.group||c; if(g&&g.visible){ g.userData.__idTag='crowd'; tagged.push(g); } }
+  // swap every mesh onto a flat palette material, remembering the original
+  const saved=[];
+  scene.traverse(obj=>{
+    if(!obj.isMesh && !obj.isPoints && !obj.isSprite) return;
+    const owner=idOwner(obj);
+    const col=IDPALETTE.find(p=>p[0]===owner);
+    saved.push([obj, obj.material]);
+    if(col){ obj.material=new THREE.MeshBasicMaterial({color:new THREE.Color(col[1][0]/255,col[1][1]/255,col[1][2]/255)}); }
+    else   { obj.material=new THREE.MeshBasicMaterial({color:0x000000}); }
+  });
+  const bg=scene.background; scene.background=new THREE.Color(0x000000);
+  const clear=r.getClearColor(new THREE.Color()); const clearA=r.getClearAlpha();
+  r.setClearColor(0x000000,1);
+  r.render(scene,cam);
+  const buf=new Uint8Array(w*h*4);
+  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+  // restore
+  scene.background=bg; r.setClearColor(clear,clearA);
+  for(const [obj,mat] of saved){ if(obj.material&&obj.material.dispose&&obj.material.isMeshBasicMaterial) obj.material.dispose(); obj.material=mat; }
+  for(const g of tagged){ delete g.userData.__idTag; }
+  // count
+  const counts={}; const border={};
+  for(const [name] of IDPALETTE){ counts[name]=0; border[name]=0; }
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      const R=buf[i],G=buf[i+1],B=buf[i+2];
+      if(R+G+B<24) continue;                                  // black = nothing
+      let best=null,bd=1e9;
+      for(const [name,c] of IDPALETTE){
+        const d=(R-c[0])**2+(G-c[1])**2+(B-c[2])**2;
+        if(d<bd){ bd=d; best=name; }
+      }
+      if(!best||bd>3000) continue;
+      counts[best]++;
+      if(x<2||y<2||x>=w-2||y>=h-2) border[best]++;
+    }
+  }
+  const total=w*h; const out=[];
+  for(const [name] of IDPALETTE){
+    const n=counts[name];
+    out.push({who:name, px:n, pct:+(100*n/total).toFixed(3), edgePct:+(100*border[name]/Math.max(n,1)).toFixed(1)});
+  }
+  return {t, shot:(shotAt(t)||{}).name, w, h, subs:out};
+};
+
 window.renderAt=(t)=>{
   const s=shotAt(t);
   const D=Math.max(s.end-s.start,0.001);

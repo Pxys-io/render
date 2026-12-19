@@ -50,7 +50,11 @@ for(let i=0;i<shots.length;i++){
   for(const a of r){
     const beam = a.screen>0.20 && a.angleDeg<25;
     const stub = a.endOn>0.88 && a.screen<0.18;
-    if(beam||stub) rows.push(`${i}\t${name}\t${s.toFixed(1)}s\t${a.who}.${a.limb}\t${beam?'BEAM':'STUB'}\tscreen=${a.screen} angle=${a.angleDeg}deg endOn=${a.endOn}`);
+    // foreshortened but unreadable: the arm points at the lens at an angle, so it is neither
+    // a beam across the frame nor a stub, and still reads as a slab with a block on the end
+    const slab = !beam && !stub && a.endOn>0.55 && a.screen>0.18 && a.angleDeg<40;
+    const tag = beam?'BEAM':stub?'STUB':slab?'SLAB':null;
+    if(tag) rows.push(`${i}\t${name}\t${s.toFixed(1)}s\t${a.who}.${a.limb}\t${tag}\tscreen=${a.screen} angle=${a.angleDeg}deg endOn=${a.endOn}`);
   }
 }
 console.log(rows.length? rows.join('\n') : 'clean');
