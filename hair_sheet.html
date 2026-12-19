@@ -46,21 +46,70 @@ neck.position.set(0, -HEAD * 0.60, 0); bust.add(neck);
 const shoulders = new THREE.Mesh(new RoundedBoxGeometry(HEADW * 2.3, HEAD * 0.42, HEADW * 0.9, 3, HEAD * 0.07), cloth);
 shoulders.position.set(0, -HEAD * 0.92, 0); bust.add(shoulders);
 
-// flat decal face, same idea as the film's avatar
+// flat decal face, same idea as the film's avatar, but each seed gets its own face
 function cvTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-const eyeTex = cvTex(64, 64, g => { g.clearRect(0,0,64,64); g.fillStyle='#f4f1ea'; g.beginPath(); g.ellipse(32,32,26,30,0,0,7); g.fill(); g.fillStyle='#241a18'; g.beginPath(); g.ellipse(32,34,15,18,0,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.ellipse(27,27,4,5,0,0,7); g.fill(); });
-const mouthTex = cvTex(128, 80, g => { g.clearRect(0,0,128,80); g.strokeStyle='#7d4a4a'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); g.moveTo(34,34); g.quadraticCurveTo(64,52,94,34); g.stroke(); });
+const FACE = {};
+function eyeTexture(open, wide){
+  const k = `e${open.toFixed(2)}_${wide.toFixed(2)}`;
+  if (FACE[k]) return FACE[k];
+  const t = cvTex(64, 64, g => {
+    g.clearRect(0, 0, 64, 64);
+    g.fillStyle = '#f4f1ea'; g.beginPath(); g.ellipse(32, 32, 24 * wide, 27, 0, 0, 7); g.fill();
+    g.fillStyle = '#2a1e1a'; g.beginPath(); g.ellipse(32, 34, 13 * wide, 16, 0, 0, 7); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(27, 27, 4, 5, 0, 0, 7); g.fill();
+  });
+  FACE[k] = t; return t;
+}
+function mouthTexture(curve, wide){
+  const k = `m${curve.toFixed(2)}_${wide.toFixed(2)}`;
+  if (FACE[k]) return FACE[k];
+  const t = cvTex(128, 80, g => {
+    g.clearRect(0, 0, 128, 80);
+    g.strokeStyle = '#8a5252'; g.lineWidth = 6; g.lineCap = 'round';
+    const x0 = 64 - 34 * wide, x1 = 64 + 34 * wide, mid = 34 + curve * 16;
+    g.beginPath(); g.moveTo(x0, 34); g.quadraticCurveTo(64, mid, x1, 34); g.stroke();
+  });
+  FACE[k] = t; return t;
+}
+function browTexture(angle, thick, arch){
+  const k = `b${angle.toFixed(2)}_${thick.toFixed(1)}_${arch.toFixed(2)}`;
+  if (FACE[k]) return FACE[k];
+  const t = cvTex(128, 48, g => {
+    g.clearRect(0, 0, 128, 48);
+    g.strokeStyle = '#2b1c18'; g.lineWidth = thick; g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(18, 30 + angle * 8);
+    g.quadraticCurveTo(64, 30 - arch * 12, 110, 30 - angle * 8);
+    g.stroke();
+  });
+  FACE[k] = t; return t;
+}
 const fz = HEADD / 2 + 0.002;
-function decal(w, h, mat, x, y){ const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, fz); head.add(m); return m; }
-const eyeMat = new THREE.MeshBasicMaterial({ map: eyeTex, transparent: true, depthWrite: false });
-const mouthMat = new THREE.MeshBasicMaterial({ map: mouthTex, transparent: true, depthWrite: false });
-decal(HEADW * 0.26, HEAD * 0.17, eyeMat, -HEADW * 0.185, HEAD * 0.03);
-decal(HEADW * 0.26, HEAD * 0.17, eyeMat,  HEADW * 0.185, HEAD * 0.03);
-decal(HEADW * 0.44, HEAD * 0.17, mouthMat, 0, -HEAD * 0.19);
-
+const faceGroup = new THREE.Group(); head.add(faceGroup);
+function clearFace(){ while (faceGroup.children.length) { const c = faceGroup.children.pop(); c.geometry.dispose(); faceGroup.remove(c); } }
+function decal(w, h, mat, x, y){ const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, fz); faceGroup.add(m); return m; }
+function rnd(seed){ let x = Math.sin((seed + 1) * 127.1) * 43758.5453; return () => (x = Math.sin(x * 127.1 + 31.7) * 43758.5453, x - Math.floor(x)); }
+function buildFace(seed){
+  clearFace();
+  const r = rnd(seed * 7 + 3);
+  const eyeOpen = 0.9 + r() * 0.35, eyeWide = 0.88 + r() * 0.3;
+  const gap = HEADW * (0.17 + r() * 0.05);
+  const eyeH = HEAD * (0.15 + r() * 0.05);
+  const eyeMat = new THREE.MeshBasicMaterial({ map: eyeTexture(eyeOpen, eyeWide), transparent: true, depthWrite: false });
+  decal(eyeH * 1.35, eyeH, eyeMat, -gap, HEAD * (0.02 + r() * 0.02));
+  decal(eyeH * 1.35, eyeH, eyeMat,  gap, HEAD * (0.02 + r() * 0.02));
+  const browAngle = -0.35 + r() * 0.7, browThick = 5 + r() * 3, browArch = 0.35 + r() * 0.4;
+  const browMat = new THREE.MeshBasicMaterial({ map: browTexture(browAngle, browThick, browArch), transparent: true, depthWrite: false });
+  const browY = HEAD * (0.105 + r() * 0.02);
+  decal(HEADW * (0.30 + r() * 0.06), HEAD * 0.075, browMat, -gap, browY);
+  decal(HEADW * (0.30 + r() * 0.06), HEAD * 0.075, browMat,  gap, browY);
+  const mouthCurve = -0.25 + r() * 0.9, mouthWide = 0.8 + r() * 0.45;
+  const mouthMat = new THREE.MeshBasicMaterial({ map: mouthTexture(mouthCurve, mouthWide), transparent: true, depthWrite: false });
+  decal(HEADW * (0.42 + r() * 0.1), HEAD * 0.16, mouthMat, (r() - 0.5) * HEADW * 0.04, -HEAD * (0.17 + r() * 0.03));
+}
 let current = null;
 window.setView = (v) => {
-  const a = v === 'q34' ? -0.62 : 0.0;      // three-quarter turns the camera, not the head
+  const a = v === 'q34' ? -0.62 : (v === 'back' ? Math.PI : 0.0);   // the camera moves, the head does not
   camera.position.set(Math.sin(a) * 1.62, 0.02, Math.cos(a) * 1.62);
   camera.lookAt(0, -HEAD * 0.18, 0);
 };
@@ -68,7 +117,7 @@ window.setStyle = (id, seed = 7, brow = 'regular', beard = false) => {
   current = id;
   head.userData.hairColor = 0x2a1a12;
   applyHair(head, id, seed);
-  applyBrows(head, brow, seed);
+  buildFace(seed);
   if (head.userData.beardGroup) { head.remove(head.userData.beardGroup); head.userData.beardGroup = null; }
   if (beard) head.userData.beardGroup = applyFacePiece(head, 'beard', seed);
 };

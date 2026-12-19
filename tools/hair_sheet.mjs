@@ -29,9 +29,11 @@ await page.waitForFunction('window.READY===true', { timeout: 90000 });
 const styles = await page.evaluate(() => window.styles());
 fs.writeFileSync(path.join(OUT, 'styles.json'), JSON.stringify(styles, null, 1));
 console.log('styles', styles.length);
-for (const s of styles) {
-  for (const view of ['front', 'q34']) {
-    await page.evaluate((id, v) => { window.setStyle(id, 7, 'regular', false); window.setView(v); window.renderOnce(); }, s.id, view);
+for (let i = 0; i < styles.length; i++) {
+  const s = styles[i];
+  const seed = 11 + i * 7;
+  for (const view of ['front', 'q34', 'back']) {
+    await page.evaluate((id, v, sd) => { window.setStyle(id, sd, 'regular', false); window.setView(v); window.renderOnce(); }, s.id, view, seed);
     await new Promise(r => setTimeout(r, 60));
     await page.screenshot({ path: path.join(OUT, `${s.id}__${view}.png`), type: 'png' });
   }
