@@ -46,7 +46,7 @@ SH.qh_shoulder=(t,D)=>{
   hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
   pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
   pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
-  mother.armR.rotation.x=-0.18; mother.armR.rotation.z=-0.15;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
+  mother.armR.rotation.x=-0.06; mother.armR.rotation.z=0.0;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
   qh15.head.rotation.y=-0.25;
   setFace(qh15,'flat',t); setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
