@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { loadCast, makeActor, CAST_FILES } from '/src_shared/cast.js';
+await loadCast('/assets/cast/');
+const out=[];
+for(const key of Object.keys(CAST_FILES)){
+  const a=makeActor(key); a.group.updateMatrixWorld(true);
+  let head=null, hair=null;
+  a.model.traverse(o=>{
+    if(!o.isMesh) return;
+    const n=(o.name||'').toLowerCase();
+    if(!head && n==='head') head=o;
+    if(!hair && n.includes('hair')) hair=o;
+  });
+  if(!head||!hair){ out.push({key, err:!head?'no head':'no hair'}); continue; }
+  const hb=new THREE.Box3().setFromObject(head), rb=new THREE.Box3().setFromObject(hair);
+  const hc=hb.getCenter(new THREE.Vector3()), rc=rb.getCenter(new THREE.Vector3());
+  const hw=hb.getSize(new THREE.Vector3()).x || 1e-6;
+  out.push({key, headW:+hw.toFixed(3),
+    dX:+((rc.x-hc.x)/hw).toFixed(3), dZ:+((rc.z-hc.z)/hw).toFixed(3), dY:+((rc.y-hc.y)/hw).toFixed(3),
+    topY:+((rb.max.y-hb.max.y)/hw).toFixed(3), hairW:+(rb.getSize(new THREE.Vector3()).x/hw).toFixed(2)});
+}
+window.M=out; window.DONE=true;
+</script></body></html>

@@ -2513,9 +2513,16 @@ window.IDPASS=(t,opts)=>{
   const bg=scene.background; scene.background=new THREE.Color(0x000000);
   const clear=r.getClearColor(new THREE.Color()); const clearA=r.getClearAlpha();
   r.setClearColor(0x000000,1);
+  // read from a render target, not the default framebuffer: reading the canvas back comes
+  // home empty, the same way a page screenshot does
+  const rt=new THREE.WebGLRenderTarget(w,h,{depthBuffer:true});
+  const prevTarget=r.getRenderTarget();
+  r.setRenderTarget(rt);
   r.render(scene,cam);
   const buf=new Uint8Array(w*h*4);
-  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+  r.readRenderTargetPixels(rt,0,0,w,h,buf);
+  r.setRenderTarget(prevTarget);
+  rt.dispose();
   // restore
   scene.background=bg; r.setClearColor(clear,clearA);
   for(const [obj,mat] of saved){ if(obj.material&&obj.material.dispose&&obj.material.isMeshBasicMaterial) obj.material.dispose(); obj.material=mat; }
