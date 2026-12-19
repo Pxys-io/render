@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 env:
-  TOTAL_FRAMES: 569
-  SHARD_FRAMES: 36
+  TOTAL_FRAMES: 3072
+  SHARD_FRAMES: 192
   SHARDS: 16
   FPS: 24
 
@@ -88,8 +88,8 @@ jobs:
         run: |
           ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i audio/mix.wav \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -shortest second-moon.mp4
-          ls -lh second-moon.mp4
+            -c:a aac -b:a 160k -movflags +faststart -shortest kellsport.mp4
+          ls -lh kellsport.mp4
 
       - name: Set release tag
         id: rel
@@ -104,13 +104,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
-          name: THE SECOND MOON ${{ steps.rel.outputs.tag }}
-          files: second-moon.mp4
+          name: THE BELL OF KELLSPORT ${{ steps.rel.outputs.tag }}
+          files: kellsport.mp4
           fail_on_unmatched_files: true
 
       - name: Upload mp4 as artifact too
         uses: actions/upload-artifact@v4
         with:
           name: second-moon-mp4
-          path: second-moon.mp4
+          path: kellsport.mp4
           retention-days: 14

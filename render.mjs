@@ -7,7 +7,7 @@ import path from 'path';
 
 const ROOT = process.cwd();
 const START = Number(process.env.START ?? 0);
-const END = Number(process.env.END ?? 569);
+const END = Number(process.env.END ?? 3072);
 const FPS = Number(process.env.FPS ?? 24);
 const OUT = path.resolve(ROOT, process.env.OUT ?? 'frames');
 const W = 1080, H = 1920;
