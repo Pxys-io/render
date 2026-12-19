@@ -1389,7 +1389,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   // slabs, joints and grain, so the emptiest shot in the film has something under the camera.
   const paveTex=cvTex(512,512,(g)=>{
     g.fillStyle='#9a9a96'; g.fillRect(0,0,512,512);
-    g.strokeStyle='rgba(64,64,68,0.5)'; g.lineWidth=3;
+    g.strokeStyle='rgba(58,58,62,0.62)'; g.lineWidth=4;
     for(let r=0;r<4;r++){
       const y=r*128;
       g.beginPath(); g.moveTo(0,y); g.lineTo(512,y); g.stroke();
@@ -1405,7 +1405,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
     dg.addColorStop(0,'rgba(52,54,58,0.20)'); dg.addColorStop(1,'rgba(52,54,58,0)');
     g.fillStyle=dg; g.fillRect(0,0,512,512);
   });
-  paveTex.wrapS=paveTex.wrapT=THREE.RepeatWrapping; paveTex.repeat.set(12.5,5.4); paveTex.anisotropy=8;
+  paveTex.wrapS=paveTex.wrapT=THREE.RepeatWrapping; paveTex.repeat.set(16,6.4); paveTex.anisotropy=16;
   const paveM=new THREE.MeshStandardMaterial({color:0x9a9a96,roughness:0.95,map:paveTex});
   const pave=new THREE.Mesh(new THREE.PlaneGeometry(60,26),paveM);
   pave.rotation.x=-Math.PI/2; pave.receiveShadow=true; city.add(pave);
@@ -2203,10 +2203,24 @@ SH.qh_city_pass=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
   keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(true,t);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
+  // one pedestrian, behind him and to the right; the left half stays open, because that is
+  // the space he is walking into and a second figure there would close the shot
+  peds.forEach(p=>{ p.group.visible=false; });
+  if(peds[0]){
+    const p=peds[0];
+    p.group.visible=true;
+    p.group.position.set(CITY_POS.x+4.8,0,CITY_POS.z-1.0+mod(t*1.05,3.0));
+    p.group.rotation.y=Math.PI;
+    walk(p,t*1.05,1.2,0.5);
+  }
+  // he walks out of frame left: body turned away from the lens and into profile, so the frame
+  // has a direction and the empty street is where he is going
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+1.0,-2.12,0);
+  walk(qh40,t,1.15,0.5);
+  qh40.group.position.y=0;
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(CITY_POS,V(1.45-0.15*k,1.80,7.2-0.4*k), V(-0.30,1.26,3.0), 40); shake(t,0.003);
+  camIn(CITY_POS,V(1.9,1.96,6.1), V(-1.10,1.12,1.0), 50); shake(t,0.002);
 };
 // 24. he waits and listens
 SH.qh_city_wait=(t,D)=>{
@@ -3017,7 +3031,9 @@ window.renderAt=(t)=>{
   }
   // the face rule: a shot that carries a narration line shows the face of the subject of that
   // line. Back-facing is allowed only for the walking-away beat at the end of a scene.
-  if(base!=='qh_pair'){
+  // qh_city_pass is exempt by main's direction: the shot is him leaving, and a figure turned to
+  // the lens with an empty street beside him has no direction. He walks away-left instead.
+  if(base!=='qh_pair' && base!=='qh_city_pass'){
     try{
       const who=ACT[s.subject]&&ACT[s.subject]();
       const g=who&&(who.group||who);

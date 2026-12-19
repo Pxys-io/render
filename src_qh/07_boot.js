@@ -584,7 +584,9 @@ window.renderAt=(t)=>{
   }
   // the face rule: a shot that carries a narration line shows the face of the subject of that
   // line. Back-facing is allowed only for the walking-away beat at the end of a scene.
-  if(base!=='qh_pair'){
+  // qh_city_pass is exempt by main's direction: the shot is him leaving, and a figure turned to
+  // the lens with an empty street beside him has no direction. He walks away-left instead.
+  if(base!=='qh_pair' && base!=='qh_city_pass'){
     try{
       const who=ACT[s.subject]&&ACT[s.subject]();
       const g=who&&(who.group||who);

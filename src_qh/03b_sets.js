@@ -75,7 +75,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   // slabs, joints and grain, so the emptiest shot in the film has something under the camera.
   const paveTex=cvTex(512,512,(g)=>{
     g.fillStyle='#9a9a96'; g.fillRect(0,0,512,512);
-    g.strokeStyle='rgba(64,64,68,0.5)'; g.lineWidth=3;
+    g.strokeStyle='rgba(58,58,62,0.62)'; g.lineWidth=4;
     for(let r=0;r<4;r++){
       const y=r*128;
       g.beginPath(); g.moveTo(0,y); g.lineTo(512,y); g.stroke();
@@ -91,7 +91,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
     dg.addColorStop(0,'rgba(52,54,58,0.20)'); dg.addColorStop(1,'rgba(52,54,58,0)');
     g.fillStyle=dg; g.fillRect(0,0,512,512);
   });
-  paveTex.wrapS=paveTex.wrapT=THREE.RepeatWrapping; paveTex.repeat.set(12.5,5.4); paveTex.anisotropy=8;
+  paveTex.wrapS=paveTex.wrapT=THREE.RepeatWrapping; paveTex.repeat.set(16,6.4); paveTex.anisotropy=16;
   const paveM=new THREE.MeshStandardMaterial({color:0x9a9a96,roughness:0.95,map:paveTex});
   const pave=new THREE.Mesh(new THREE.PlaneGeometry(60,26),paveM);
   pave.rotation.x=-Math.PI/2; pave.receiveShadow=true; city.add(pave);

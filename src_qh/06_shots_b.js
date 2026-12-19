@@ -133,10 +133,24 @@ SH.qh_city_pass=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
   keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(true,t);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
+  // one pedestrian, behind him and to the right; the left half stays open, because that is
+  // the space he is walking into and a second figure there would close the shot
+  peds.forEach(p=>{ p.group.visible=false; });
+  if(peds[0]){
+    const p=peds[0];
+    p.group.visible=true;
+    p.group.position.set(CITY_POS.x+4.8,0,CITY_POS.z-1.0+mod(t*1.05,3.0));
+    p.group.rotation.y=Math.PI;
+    walk(p,t*1.05,1.2,0.5);
+  }
+  // he walks out of frame left: body turned away from the lens and into profile, so the frame
+  // has a direction and the empty street is where he is going
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+1.0,-2.12,0);
+  walk(qh40,t,1.15,0.5);
+  qh40.group.position.y=0;
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(CITY_POS,V(1.45-0.15*k,1.80,7.2-0.4*k), V(-0.30,1.26,3.0), 40); shake(t,0.003);
+  camIn(CITY_POS,V(1.9,1.96,6.1), V(-1.10,1.12,1.0), 50); shake(t,0.002);
 };
 // 24. he waits and listens
 SH.qh_city_wait=(t,D)=>{
