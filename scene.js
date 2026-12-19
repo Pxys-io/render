@@ -2500,15 +2500,20 @@ window.IDPASS=(t,opts)=>{
     if(g.visible){ g.userData.__idTag=name; tagged.push(g); }
   }
   for(const c of crowd){ const g=c.group||c; if(g&&g.visible){ g.userData.__idTag='crowd'; tagged.push(g); } }
-  // swap every mesh onto a flat palette material, remembering the original
+  // swap every mesh onto a flat palette material, remembering the original.
+  // the materials are made once and reused: making one per mesh per shot was most of the cost
+  if(!window.__idMats){
+    window.__idMats={black:new THREE.MeshBasicMaterial({color:0x000000})};
+    for(const [name,c] of IDPALETTE) window.__idMats[name]=new THREE.MeshBasicMaterial({color:new THREE.Color(c[0]/255,c[1]/255,c[2]/255)});
+  }
+  const IDM=window.__idMats;
   const saved=[];
   scene.traverse(obj=>{
     if(!obj.isMesh && !obj.isPoints && !obj.isSprite) return;
     const owner=idOwner(obj);
     const col=IDPALETTE.find(p=>p[0]===owner);
     saved.push([obj, obj.material]);
-    if(col){ obj.material=new THREE.MeshBasicMaterial({color:new THREE.Color(col[1][0]/255,col[1][1]/255,col[1][2]/255)}); }
-    else   { obj.material=new THREE.MeshBasicMaterial({color:0x000000}); }
+    obj.material=col? IDM[col[0]] : IDM.black;
   });
   const bg=scene.background; scene.background=new THREE.Color(0x000000);
   const clear=r.getClearColor(new THREE.Color()); const clearA=r.getClearAlpha();
@@ -2525,7 +2530,7 @@ window.IDPASS=(t,opts)=>{
   rt.dispose();
   // restore
   scene.background=bg; r.setClearColor(clear,clearA);
-  for(const [obj,mat] of saved){ if(obj.material&&obj.material.dispose&&obj.material.isMeshBasicMaterial) obj.material.dispose(); obj.material=mat; }
+  for(const [obj,mat] of saved){ obj.material=mat; }
   for(const g of tagged){ delete g.userData.__idTag; }
   // count
   const counts={}; const border={};
