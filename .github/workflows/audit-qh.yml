@@ -1,0 +1,25 @@
+name: audit-qh
+
+# The staging gate: subject coverage, lens clearance and face direction, judged over the whole
+# shot list on a runner rather than on one slow CPU. Fails the run if any shot breaks the rules.
+on:
+  push:
+    tags:
+      - 'audit-qh*'
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Face audit
+        run: node tools/face_audit.mjs
+      - name: Preflight
+        run: node tools/preflight.mjs

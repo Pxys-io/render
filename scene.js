@@ -2516,6 +2516,27 @@ function checkSubject(s){
   return `subject "${s.subject}" is not in frame (nearest ndc ${best.x.toFixed(2)}, ${best.y.toFixed(2)})`;
 }
 
+window.SHOTAUDIT=(t)=>{
+  const s=shotAt(t); const base=s.base||s.name;
+  window.renderAt(t);
+  cam.updateMatrixWorld(true);
+  const people=[['boy',qhCast[0]],['mother',qhCast[1]],['father',qhCast[2]],['grandad',qhCast[3]],['walker',walker],['dog',dog]];
+  const out=[];
+  for(const [name,act] of people){
+    const g=act&&(act.group||act); if(!g||!g.visible) continue;
+    g.updateWorldMatrix(true,true);
+    const p=new THREE.Vector3(); g.getWorldPosition(p);
+    const bb=new THREE.Box3().setFromObject(g);
+    const c=bb.getCenter(new THREE.Vector3());
+    const fwd=new THREE.Vector3(0,0,1).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())).normalize();
+    const toCam=cam.position.clone().sub(c).normalize();
+    const face=fwd.dot(toCam);                       // 1 = looking at the lens, -1 = back to it
+    const lo=bb.min.clone().project(cam), hi=bb.max.clone().project(cam);
+    out.push({who:name, face:+face.toFixed(2), dist:+cam.position.distanceTo(c).toFixed(2),
+              share:+(Math.abs(hi.y-lo.y)/2).toFixed(2)});
+  }
+  return {shot:s.name, base, subj:s.subject??null, people:out};
+};
 window.DBG_SHOT=(t)=>{
   const s=shotAt(t); const base=s.base||s.name; const D=Math.max(s.end-s.start,0.001); const local=clamp(t-s.start,0,D);
   const cv=(String(s.subject||'').startsWith('pt:'))?null:CAMV[base];
@@ -2633,7 +2654,22 @@ window.IDPASS=(t,opts)=>{
     const n=counts[name];
     out.push({who:name, px:n, pct:+(100*n/total).toFixed(3), edgePct:+(100*border[name]/Math.max(n,1)).toFixed(1)});
   }
-  return {t, shot:(shotAt(t)||{}).name, w, h, subs:out};
+  // clearance: a body between the lens and the subject reads as an accident, not a shot.
+  // Distance from the camera and the share of frame height it takes, per visible actor.
+  const clr=[];
+  const all=groups.slice();
+  crowd.forEach((c,k)=>{ if(c.group&&c.group.visible) all.push(['crowd'+k,c]); });
+  for(const [name,act] of all){
+    const g=act&&(act.group||act); if(!g||!g.visible) continue;
+    g.updateWorldMatrix(true,true);
+    const bb=new THREE.Box3().setFromObject(g);
+    const c=bb.getCenter(new THREE.Vector3());
+    const dist=cam.position.distanceTo(c);
+    const lo=bb.min.clone().project(cam), hi=bb.max.clone().project(cam);
+    const share=Math.abs(hi.y-lo.y)/2;
+    clr.push({who:name, dist:+dist.toFixed(2), share:+share.toFixed(3)});
+  }
+  return {t, shot:(shotAt(t)||{}).name, w, h, subs:out, clearance:clr};
 };
 
 window.renderAt=(t)=>{
