@@ -1,836 +1,5995 @@
 {
- "total": 23.719,
+ "total": 128.0,
+ "fade": {
+  "in": 0.9,
+  "out": 126.0
+ },
  "shots": [
   {
    "i": 0,
-   "name": "street_wide",
-   "start": 0.45,
-   "end": 1.037,
-   "dur": 0.587
+   "name": "harbour_wide",
+   "start": 0.0,
+   "end": 5.3,
+   "dur": 5.3,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 1,
-   "name": "puddle_moon",
-   "start": 1.037,
-   "end": 2.323,
-   "dur": 1.286
+   "name": "tower_low",
+   "start": 5.3,
+   "end": 11.81,
+   "dur": 6.51,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 2,
-   "name": "clock",
-   "start": 2.323,
-   "end": 4.859,
-   "dur": 2.536
+   "name": "grandad_rope",
+   "start": 11.81,
+   "end": 16.31,
+   "dur": 4.5,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 3,
-   "name": "ethan_puddle",
-   "start": 4.859,
-   "end": 6.603,
-   "dur": 1.744
+   "name": "grandad_face",
+   "start": 16.31,
+   "end": 19.64,
+   "dur": 3.33,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 4,
-   "name": "underwater",
-   "start": 6.603,
-   "end": 8.826,
-   "dur": 2.223
+   "name": "bell_swing",
+   "start": 19.64,
+   "end": 23.67,
+   "dur": 4.03,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 5,
-   "name": "ethan_hall",
-   "start": 8.826,
-   "end": 10.561,
-   "dur": 1.735
+   "name": "lamp_out",
+   "start": 23.67,
+   "end": 27.03,
+   "dur": 3.36,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 6,
-   "name": "driveway_lily",
-   "start": 10.561,
-   "end": 11.806,
-   "dur": 1.245
+   "name": "boy_quay",
+   "start": 27.03,
+   "end": 29.98,
+   "dur": 2.95,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 7,
-   "name": "lily_reflection",
-   "start": 11.806,
-   "end": 13.413,
-   "dur": 1.607
+   "name": "fair",
+   "start": 29.98,
+   "end": 37.55,
+   "dur": 7.57,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 8,
-   "name": "house_sunset",
-   "start": 13.413,
-   "end": 15.333,
-   "dur": 1.92
+   "name": "tower_door",
+   "start": 37.55,
+   "end": 40.6,
+   "dur": 3.05,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 9,
-   "name": "empty_chair",
-   "start": 15.333,
-   "end": 16.885,
-   "dur": 1.552
+   "name": "climb",
+   "start": 40.6,
+   "end": 44.52,
+   "dur": 3.92,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 10,
-   "name": "living_room",
-   "start": 16.885,
-   "end": 18.505,
-   "dur": 1.62
+   "name": "hands_rope",
+   "start": 44.52,
+   "end": 47.64,
+   "dur": 3.12,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 11,
-   "name": "street_sign",
-   "start": 18.505,
-   "end": 19.765,
-   "dur": 1.26
+   "name": "bell_sound",
+   "start": 47.64,
+   "end": 51.91,
+   "dur": 4.27,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 12,
-   "name": "puddle_moon2",
-   "start": 19.765,
-   "end": 21.224,
-   "dur": 1.459
+   "name": "village_answer",
+   "start": 51.91,
+   "end": 55.5,
+   "dur": 3.59,
+   "sea": 1.0,
+   "rain": 0
   },
   {
    "i": 13,
-   "name": "church",
-   "start": 21.224,
-   "end": 23.719,
-   "dur": 2.495
+   "name": "boats_calm",
+   "start": 55.5,
+   "end": 58.9,
+   "dur": 3.4,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 14,
+   "name": "father_look",
+   "start": 58.9,
+   "end": 63.5,
+   "dur": 4.6,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 15,
+   "name": "boy_guilt",
+   "start": 63.5,
+   "end": 68.47,
+   "dur": 4.97,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 16,
+   "name": "bedroom_rain",
+   "start": 68.47,
+   "end": 71.87,
+   "dur": 3.4,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 17,
+   "name": "bell_alone",
+   "start": 71.87,
+   "end": 74.57,
+   "dur": 2.7,
+   "sea": 1.6,
+   "rain": 1
+  },
+  {
+   "i": 18,
+   "name": "tower_empty",
+   "start": 74.57,
+   "end": 79.5,
+   "dur": 4.93,
+   "sea": 1.2,
+   "rain": 0
+  },
+  {
+   "i": 19,
+   "name": "crowd_count",
+   "start": 79.5,
+   "end": 85.68,
+   "dur": 6.18,
+   "sea": 1.3,
+   "rain": 1
+  },
+  {
+   "i": 20,
+   "name": "missing_light",
+   "start": 85.68,
+   "end": 88.2,
+   "dur": 2.52,
+   "sea": 1.3,
+   "rain": 1
+  },
+  {
+   "i": 21,
+   "name": "empty_boat",
+   "start": 88.2,
+   "end": 91.28,
+   "dur": 3.08,
+   "sea": 0.5,
+   "rain": 0
+  },
+  {
+   "i": 22,
+   "name": "grandad_chair",
+   "start": 91.28,
+   "end": 97.11,
+   "dur": 5.83,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 23,
+   "name": "grandad_close",
+   "start": 97.11,
+   "end": 101.72,
+   "dur": 4.61,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 24,
+   "name": "rule_bell",
+   "start": 101.72,
+   "end": 105.42,
+   "dur": 3.7,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 25,
+   "name": "ringer_hands",
+   "start": 105.42,
+   "end": 110.23,
+   "dur": 4.81,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 26,
+   "name": "ringer_bell",
+   "start": 110.23,
+   "end": 113.01,
+   "dur": 2.78,
+   "sea": 1.0,
+   "rain": 0
+  },
+  {
+   "i": 27,
+   "name": "storm_tower",
+   "start": 113.01,
+   "end": 118.0,
+   "dur": 4.99,
+   "sea": 2.4,
+   "rain": 1
+  },
+  {
+   "i": 28,
+   "name": "belfry_empty",
+   "start": 118.0,
+   "end": 121.6,
+   "dur": 3.6,
+   "sea": 2.4,
+   "rain": 1
+  },
+  {
+   "i": 29,
+   "name": "tower_final",
+   "start": 121.6,
+   "end": 128.0,
+   "dur": 6.4,
+   "sea": 1.8,
+   "rain": 0
   }
  ],
  "words": [
   {
-   "text": "In",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 0.45,
-   "end": 0.602
+   "text": "My",
+   "start": 3.058,
+   "end": 3.315
   },
   {
-   "text": "this",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 0.602,
-   "end": 0.755
-  },
-  {
-   "text": "town",
-   "stress": true,
-   "punct": ",",
-   "line": 0,
-   "start": 0.755,
-   "end": 0.907
-  },
-  {
-   "text": "when",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 1.037,
-   "end": 1.19
-  },
-  {
-   "text": "the",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 1.19,
-   "end": 1.342
-  },
-  {
-   "text": "second",
-   "stress": true,
-   "punct": "",
-   "line": 0,
-   "start": 1.342,
-   "end": 1.604
-  },
-  {
-   "text": "moon",
-   "stress": true,
-   "punct": "",
-   "line": 0,
-   "start": 1.604,
-   "end": 1.756
-  },
-  {
-   "text": "appears",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 1.756,
-   "end": 2.018
-  },
-  {
-   "text": "in",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 2.018,
-   "end": 2.17
-  },
-  {
-   "text": "a",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 2.17,
-   "end": 2.323
-  },
-  {
-   "text": "puddle",
-   "stress": true,
-   "punct": ",",
-   "line": 0,
-   "start": 2.323,
-   "end": 2.584
-  },
-  {
-   "text": "you",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 2.714,
-   "end": 2.867
-  },
-  {
-   "text": "have",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 2.867,
-   "end": 3.019
-  },
-  {
-   "text": "exactly",
-   "stress": true,
-   "punct": "",
-   "line": 0,
-   "start": 3.019,
-   "end": 3.389
-  },
-  {
-   "text": "ten",
-   "stress": true,
-   "punct": "",
-   "line": 0,
-   "start": 3.389,
-   "end": 3.542
-  },
-  {
-   "text": "minutes",
-   "stress": true,
-   "punct": "",
-   "line": 0,
-   "start": 3.542,
-   "end": 3.912
-  },
-  {
-   "text": "to",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 3.912,
-   "end": 4.065
-  },
-  {
-   "text": "get",
-   "stress": false,
-   "punct": "",
-   "line": 0,
-   "start": 4.065,
-   "end": 4.217
-  },
-  {
-   "text": "indoors",
-   "stress": true,
-   "punct": ".",
-   "line": 0,
-   "start": 4.217,
-   "end": 4.479
-  },
-  {
-   "text": "Because",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 4.859,
-   "end": 5.131
-  },
-  {
-   "text": "if",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 5.131,
-   "end": 5.291
-  },
-  {
-   "text": "your",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 5.291,
-   "end": 5.45
-  },
-  {
-   "text": "reflection",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 5.45,
-   "end": 5.837
-  },
-  {
-   "text": "looks",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 5.837,
-   "end": 5.996
-  },
-  {
-   "text": "up",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 5.996,
-   "end": 6.155
-  },
-  {
-   "text": "at",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 6.155,
-   "end": 6.314
-  },
-  {
-   "text": "you",
-   "stress": false,
-   "punct": ",",
-   "line": 1,
-   "start": 6.314,
-   "end": 6.473
-  },
-  {
-   "text": "something",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 6.603,
-   "end": 6.99
-  },
-  {
-   "text": "underneath",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 6.99,
-   "end": 7.377
-  },
-  {
-   "text": "the",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 7.377,
-   "end": 7.536
-  },
-  {
-   "text": "water",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 7.536,
-   "end": 7.809
-  },
-  {
-   "text": "knows",
-   "stress": true,
-   "punct": "",
-   "line": 1,
-   "start": 7.809,
-   "end": 7.968
-  },
-  {
-   "text": "where",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 7.968,
-   "end": 8.127
-  },
-  {
-   "text": "you",
-   "stress": false,
-   "punct": "",
-   "line": 1,
-   "start": 8.127,
-   "end": 8.286
-  },
-  {
-   "text": "live",
-   "stress": true,
-   "punct": ".",
-   "line": 1,
-   "start": 8.286,
-   "end": 8.446
-  },
-  {
-   "text": "I'm",
-   "stress": false,
-   "punct": "",
-   "line": 2,
-   "start": 8.826,
-   "end": 9.071
-  },
-  {
-   "text": "Ethan",
-   "stress": true,
-   "punct": ".",
-   "line": 2,
-   "start": 9.071,
-   "end": 9.491
-  },
-  {
-   "text": "I'm",
-   "stress": false,
-   "punct": "",
-   "line": 2,
-   "start": 9.691,
-   "end": 9.936
-  },
-  {
-   "text": "17",
-   "stress": true,
-   "punct": ".",
-   "line": 2,
-   "start": 9.936,
-   "end": 10.181
-  },
-  {
-   "text": "And",
-   "stress": false,
-   "punct": "",
-   "line": 3,
-   "start": 10.561,
-   "end": 10.717
-  },
-  {
-   "text": "tonight",
-   "stress": true,
-   "punct": ",",
-   "line": 3,
-   "start": 10.717,
-   "end": 10.985
-  },
-  {
-   "text": "my",
-   "stress": false,
-   "punct": "",
-   "line": 3,
-   "start": 11.115,
-   "end": 11.271
-  },
-  {
-   "text": "little",
-   "stress": true,
-   "punct": "",
-   "line": 3,
-   "start": 11.271,
-   "end": 11.538
-  },
-  {
-   "text": "sister",
-   "stress": true,
-   "punct": "",
-   "line": 3,
-   "start": 11.538,
-   "end": 11.806
-  },
-  {
-   "text": "Lily",
-   "stress": true,
-   "punct": "",
-   "line": 3,
-   "start": 11.806,
-   "end": 12.074
-  },
-  {
-   "text": "saw",
-   "stress": false,
-   "punct": "",
-   "line": 3,
-   "start": 12.074,
-   "end": 12.23
-  },
-  {
-   "text": "her",
-   "stress": false,
-   "punct": "",
-   "line": 3,
-   "start": 12.23,
-   "end": 12.386
-  },
-  {
-   "text": "reflection",
-   "stress": true,
-   "punct": "",
-   "line": 3,
-   "start": 12.386,
-   "end": 12.765
-  },
-  {
-   "text": "smile",
-   "stress": true,
-   "punct": ".",
-   "line": 3,
-   "start": 12.765,
-   "end": 13.033
-  },
-  {
-   "text": "It",
-   "stress": false,
-   "punct": "",
-   "line": 4,
-   "start": 13.413,
-   "end": 13.587
-  },
-  {
-   "text": "started",
-   "stress": false,
-   "punct": "",
-   "line": 4,
-   "start": 13.587,
-   "end": 13.885
-  },
-  {
-   "text": "raining",
-   "stress": true,
-   "punct": "",
-   "line": 4,
-   "start": 13.885,
-   "end": 14.183
-  },
-  {
-   "text": "just",
-   "stress": false,
-   "punct": "",
-   "line": 4,
-   "start": 14.183,
-   "end": 14.357
-  },
-  {
-   "text": "after",
-   "stress": false,
-   "punct": "",
-   "line": 4,
-   "start": 14.357,
-   "end": 14.655
-  },
-  {
-   "text": "sunset",
-   "stress": true,
-   "punct": ".",
-   "line": 4,
-   "start": 14.655,
-   "end": 14.953
-  },
-  {
-   "text": "Mom",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 15.333,
-   "end": 15.46
-  },
-  {
-   "text": "was",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 15.46,
-   "end": 15.588
-  },
-  {
-   "text": "working",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 15.588,
-   "end": 15.807
-  },
-  {
-   "text": "the",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 15.807,
-   "end": 15.934
-  },
-  {
-   "text": "night",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 15.934,
-   "end": 16.062
-  },
-  {
-   "text": "shift",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 16.062,
-   "end": 16.19
-  },
-  {
-   "text": "at",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 16.19,
-   "end": 16.317
-  },
-  {
-   "text": "the",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 16.317,
-   "end": 16.445
-  },
-  {
-   "text": "hospital",
-   "stress": true,
-   "punct": ",",
-   "line": 5,
-   "start": 16.445,
-   "end": 16.755
-  },
-  {
-   "text": "so",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 16.885,
-   "end": 17.012
-  },
-  {
-   "text": "it",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 17.012,
-   "end": 17.14
-  },
-  {
-   "text": "was",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 17.14,
-   "end": 17.268
-  },
-  {
-   "text": "just",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 17.268,
-   "end": 17.395
-  },
-  {
-   "text": "me",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 17.395,
-   "end": 17.523
-  },
-  {
-   "text": "and",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 17.523,
-   "end": 17.651
-  },
-  {
-   "text": "Lily",
-   "stress": true,
-   "punct": "",
-   "line": 5,
-   "start": 17.651,
-   "end": 17.869
-  },
-  {
-   "text": "at",
-   "stress": false,
-   "punct": "",
-   "line": 5,
-   "start": 17.869,
-   "end": 17.997
-  },
-  {
-   "text": "home",
-   "stress": true,
-   "punct": ".",
-   "line": 5,
-   "start": 17.997,
-   "end": 18.125
-  },
-  {
-   "text": "Our",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 18.505,
-   "end": 18.69
-  },
-  {
-   "text": "street",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 18.69,
-   "end": 18.876
+   "text": "village",
+   "start": 3.315,
+   "end": 3.828
   },
   {
    "text": "had",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 18.876,
-   "end": 19.062
+   "start": 3.828,
+   "end": 4.084
   },
   {
    "text": "one",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 19.062,
-   "end": 19.247
-  },
-  {
-   "text": "rule",
-   "stress": true,
-   "punct": ".",
-   "line": 6,
-   "start": 19.247,
-   "end": 19.565
-  },
-  {
-   "text": "Never",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 19.765,
-   "end": 20.084
-  },
-  {
-   "text": "look",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 20.084,
-   "end": 20.269
-  },
-  {
-   "text": "into",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 20.269,
-   "end": 20.588
-  },
-  {
-   "text": "standing",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 20.588,
-   "end": 20.906
-  },
-  {
-   "text": "water",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 20.906,
-   "end": 21.224
-  },
-  {
-   "text": "after",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 21.224,
-   "end": 21.542
-  },
-  {
-   "text": "the",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 21.542,
-   "end": 21.728
-  },
-  {
-   "text": "church",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 21.728,
-   "end": 21.913
+   "start": 4.084,
+   "end": 4.341
   },
   {
    "text": "bell",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 21.913,
-   "end": 22.099
+   "start": 4.341,
+   "end": 5.162
   },
   {
-   "text": "rings",
-   "stress": false,
-   "punct": "",
-   "line": 6,
-   "start": 22.099,
-   "end": 22.285
+   "text": "It",
+   "start": 5.402,
+   "end": 5.625
   },
   {
-   "text": "nine",
-   "stress": true,
-   "punct": "",
-   "line": 6,
-   "start": 22.285,
-   "end": 22.47
+   "text": "hung",
+   "start": 5.625,
+   "end": 5.848
   },
   {
-   "text": "times",
-   "stress": true,
-   "punct": ".",
-   "line": 6,
-   "start": 22.47,
-   "end": 22.789
+   "text": "in",
+   "start": 5.848,
+   "end": 6.071
+  },
+  {
+   "text": "a",
+   "start": 6.071,
+   "end": 6.294
+  },
+  {
+   "text": "tower",
+   "start": 6.294,
+   "end": 6.74
+  },
+  {
+   "text": "above",
+   "start": 6.74,
+   "end": 7.186
+  },
+  {
+   "text": "the",
+   "start": 7.186,
+   "end": 7.409
+  },
+  {
+   "text": "harbour",
+   "start": 7.409,
+   "end": 8.056
+  },
+  {
+   "text": "and",
+   "start": 8.056,
+   "end": 8.279
+  },
+  {
+   "text": "it",
+   "start": 8.279,
+   "end": 8.502
+  },
+  {
+   "text": "rang",
+   "start": 8.502,
+   "end": 8.725
+  },
+  {
+   "text": "when",
+   "start": 8.725,
+   "end": 8.948
+  },
+  {
+   "text": "the",
+   "start": 8.948,
+   "end": 9.171
+  },
+  {
+   "text": "sea",
+   "start": 9.171,
+   "end": 9.394
+  },
+  {
+   "text": "was",
+   "start": 9.394,
+   "end": 9.616
+  },
+  {
+   "text": "going",
+   "start": 9.616,
+   "end": 9.839
+  },
+  {
+   "text": "to",
+   "start": 9.839,
+   "end": 10.062
+  },
+  {
+   "text": "take",
+   "start": 10.062,
+   "end": 10.285
+  },
+  {
+   "text": "somebody",
+   "start": 10.285,
+   "end": 11.668
+  },
+  {
+   "text": "My",
+   "start": 11.908,
+   "end": 12.085
+  },
+  {
+   "text": "grandfather",
+   "start": 12.085,
+   "end": 12.615
+  },
+  {
+   "text": "rang",
+   "start": 12.615,
+   "end": 12.792
+  },
+  {
+   "text": "it",
+   "start": 12.792,
+   "end": 12.969
+  },
+  {
+   "text": "for",
+   "start": 12.969,
+   "end": 13.145
+  },
+  {
+   "text": "forty",
+   "start": 13.145,
+   "end": 13.499
+  },
+  {
+   "text": "years",
+   "start": 13.499,
+   "end": 13.835
+  },
+  {
+   "text": "and",
+   "start": 13.835,
+   "end": 14.011
+  },
+  {
+   "text": "he",
+   "start": 14.011,
+   "end": 14.188
+  },
+  {
+   "text": "never",
+   "start": 14.188,
+   "end": 14.542
+  },
+  {
+   "text": "rang",
+   "start": 14.542,
+   "end": 14.719
+  },
+  {
+   "text": "it",
+   "start": 14.719,
+   "end": 14.895
+  },
+  {
+   "text": "once",
+   "start": 14.895,
+   "end": 15.072
+  },
+  {
+   "text": "by",
+   "start": 15.072,
+   "end": 15.249
+  },
+  {
+   "text": "accident",
+   "start": 15.249,
+   "end": 16.168
+  },
+  {
+   "text": "He",
+   "start": 16.408,
+   "end": 16.568
+  },
+  {
+   "text": "had",
+   "start": 16.568,
+   "end": 16.727
+  },
+  {
+   "text": "one",
+   "start": 16.727,
+   "end": 16.887
+  },
+  {
+   "text": "rule",
+   "start": 16.887,
+   "end": 17.397
+  },
+  {
+   "text": "He",
+   "start": 17.397,
+   "end": 17.557
+  },
+  {
+   "text": "said",
+   "start": 17.557,
+   "end": 17.717
+  },
+  {
+   "text": "it",
+   "start": 17.717,
+   "end": 17.876
+  },
+  {
+   "text": "the",
+   "start": 17.876,
+   "end": 18.036
+  },
+  {
+   "text": "way",
+   "start": 18.036,
+   "end": 18.195
+  },
+  {
+   "text": "other",
+   "start": 18.195,
+   "end": 18.515
+  },
+  {
+   "text": "men",
+   "start": 18.515,
+   "end": 18.674
+  },
+  {
+   "text": "say",
+   "start": 18.674,
+   "end": 18.834
+  },
+  {
+   "text": "their",
+   "start": 18.834,
+   "end": 18.993
+  },
+  {
+   "text": "prayers",
+   "start": 18.993,
+   "end": 19.504
+  },
+  {
+   "text": "The",
+   "start": 19.744,
+   "end": 19.99
+  },
+  {
+   "text": "bell",
+   "start": 19.99,
+   "end": 20.236
+  },
+  {
+   "text": "is",
+   "start": 20.236,
+   "end": 20.482
+  },
+  {
+   "text": "not",
+   "start": 20.482,
+   "end": 20.727
+  },
+  {
+   "text": "a",
+   "start": 20.727,
+   "end": 20.973
+  },
+  {
+   "text": "voice",
+   "start": 20.973,
+   "end": 21.76
+  },
+  {
+   "text": "It",
+   "start": 21.76,
+   "end": 22.006
+  },
+  {
+   "text": "is",
+   "start": 22.006,
+   "end": 22.252
+  },
+  {
+   "text": "a",
+   "start": 22.252,
+   "end": 22.497
+  },
+  {
+   "text": "warning",
+   "start": 22.497,
+   "end": 23.53
+  },
+  {
+   "text": "Ring",
+   "start": 23.77,
+   "end": 23.99
+  },
+  {
+   "text": "it",
+   "start": 23.99,
+   "end": 24.209
+  },
+  {
+   "text": "only",
+   "start": 24.209,
+   "end": 24.648
+  },
+  {
+   "text": "when",
+   "start": 24.648,
+   "end": 24.868
+  },
+  {
+   "text": "you",
+   "start": 24.868,
+   "end": 25.087
+  },
+  {
+   "text": "have",
+   "start": 25.087,
+   "end": 25.307
+  },
+  {
+   "text": "seen",
+   "start": 25.307,
+   "end": 25.526
+  },
+  {
+   "text": "a",
+   "start": 25.526,
+   "end": 25.746
+  },
+  {
+   "text": "light",
+   "start": 25.746,
+   "end": 25.965
+  },
+  {
+   "text": "go",
+   "start": 25.965,
+   "end": 26.185
+  },
+  {
+   "text": "out",
+   "start": 26.185,
+   "end": 26.887
+  },
+  {
+   "text": "I",
+   "start": 27.127,
+   "end": 27.369
+  },
+  {
+   "text": "was",
+   "start": 27.369,
+   "end": 27.611
+  },
+  {
+   "text": "twelve",
+   "start": 27.611,
+   "end": 27.853
+  },
+  {
+   "text": "the",
+   "start": 27.853,
+   "end": 28.095
+  },
+  {
+   "text": "summer",
+   "start": 28.095,
+   "end": 28.579
+  },
+  {
+   "text": "I",
+   "start": 28.579,
+   "end": 28.821
+  },
+  {
+   "text": "broke",
+   "start": 28.821,
+   "end": 29.063
+  },
+  {
+   "text": "it",
+   "start": 29.063,
+   "end": 29.838
+  },
+  {
+   "text": "The",
+   "start": 30.078,
+   "end": 30.35
+  },
+  {
+   "text": "fair",
+   "start": 30.35,
+   "end": 30.621
+  },
+  {
+   "text": "came",
+   "start": 30.621,
+   "end": 31.137
+  },
+  {
+   "text": "and",
+   "start": 31.137,
+   "end": 31.409
+  },
+  {
+   "text": "the",
+   "start": 31.409,
+   "end": 31.681
+  },
+  {
+   "text": "whole",
+   "start": 31.681,
+   "end": 31.952
+  },
+  {
+   "text": "village",
+   "start": 31.952,
+   "end": 32.496
+  },
+  {
+   "text": "stood",
+   "start": 32.496,
+   "end": 32.767
+  },
+  {
+   "text": "on",
+   "start": 32.767,
+   "end": 33.039
+  },
+  {
+   "text": "the",
+   "start": 33.039,
+   "end": 33.311
+  },
+  {
+   "text": "harbour",
+   "start": 33.311,
+   "end": 33.854
+  },
+  {
+   "text": "wall",
+   "start": 33.854,
+   "end": 34.37
+  },
+  {
+   "text": "and",
+   "start": 34.37,
+   "end": 34.642
+  },
+  {
+   "text": "I",
+   "start": 34.642,
+   "end": 34.914
+  },
+  {
+   "text": "wanted",
+   "start": 34.914,
+   "end": 35.457
+  },
+  {
+   "text": "them",
+   "start": 35.457,
+   "end": 35.729
+  },
+  {
+   "text": "to",
+   "start": 35.729,
+   "end": 36.0
+  },
+  {
+   "text": "look",
+   "start": 36.0,
+   "end": 36.272
+  },
+  {
+   "text": "at",
+   "start": 36.272,
+   "end": 36.544
+  },
+  {
+   "text": "me",
+   "start": 36.544,
+   "end": 37.413
+  },
+  {
+   "text": "So",
+   "start": 37.653,
+   "end": 37.926
+  },
+  {
+   "text": "I",
+   "start": 37.926,
+   "end": 38.2
+  },
+  {
+   "text": "climbed",
+   "start": 38.2,
+   "end": 38.746
+  },
+  {
+   "text": "the",
+   "start": 38.746,
+   "end": 39.019
+  },
+  {
+   "text": "tower",
+   "start": 39.019,
+   "end": 40.167
+  },
+  {
+   "text": "I",
+   "start": 40.167,
+   "end": 40.44
+  },
+  {
+   "text": "took",
+   "start": 40.44,
+   "end": 40.713
+  },
+  {
+   "text": "the",
+   "start": 40.713,
+   "end": 40.987
+  },
+  {
+   "text": "rope",
+   "start": 40.987,
+   "end": 41.26
+  },
+  {
+   "text": "in",
+   "start": 41.26,
+   "end": 41.533
+  },
+  {
+   "text": "both",
+   "start": 41.533,
+   "end": 41.806
+  },
+  {
+   "text": "hands",
+   "start": 41.806,
+   "end": 42.681
+  },
+  {
+   "text": "And",
+   "start": 42.681,
+   "end": 42.954
+  },
+  {
+   "text": "I",
+   "start": 42.954,
+   "end": 43.227
+  },
+  {
+   "text": "pulled",
+   "start": 43.227,
+   "end": 44.375
+  },
+  {
+   "text": "The",
+   "start": 44.615,
+   "end": 44.818
+  },
+  {
+   "text": "sound",
+   "start": 44.818,
+   "end": 45.021
+  },
+  {
+   "text": "went",
+   "start": 45.021,
+   "end": 45.224
+  },
+  {
+   "text": "out",
+   "start": 45.224,
+   "end": 45.427
+  },
+  {
+   "text": "over",
+   "start": 45.427,
+   "end": 45.833
+  },
+  {
+   "text": "the",
+   "start": 45.833,
+   "end": 46.036
+  },
+  {
+   "text": "water",
+   "start": 46.036,
+   "end": 46.442
+  },
+  {
+   "text": "like",
+   "start": 46.442,
+   "end": 46.645
+  },
+  {
+   "text": "a",
+   "start": 46.645,
+   "end": 46.848
+  },
+  {
+   "text": "knife",
+   "start": 46.848,
+   "end": 47.497
+  },
+  {
+   "text": "Every",
+   "start": 47.737,
+   "end": 48.192
+  },
+  {
+   "text": "door",
+   "start": 48.192,
+   "end": 48.343
+  },
+  {
+   "text": "opened",
+   "start": 48.343,
+   "end": 49.132
+  },
+  {
+   "text": "Every",
+   "start": 49.132,
+   "end": 49.587
+  },
+  {
+   "text": "lamp",
+   "start": 49.587,
+   "end": 49.738
+  },
+  {
+   "text": "came",
+   "start": 49.738,
+   "end": 49.89
+  },
+  {
+   "text": "on",
+   "start": 49.89,
+   "end": 50.375
+  },
+  {
+   "text": "The",
+   "start": 50.375,
+   "end": 50.527
+  },
+  {
+   "text": "whole",
+   "start": 50.527,
+   "end": 50.678
+  },
+  {
+   "text": "village",
+   "start": 50.678,
+   "end": 50.982
+  },
+  {
+   "text": "came",
+   "start": 50.982,
+   "end": 51.133
+  },
+  {
+   "text": "running",
+   "start": 51.133,
+   "end": 51.77
+  },
+  {
+   "text": "And",
+   "start": 52.01,
+   "end": 52.187
+  },
+  {
+   "text": "nothing",
+   "start": 52.187,
+   "end": 52.542
+  },
+  {
+   "text": "had",
+   "start": 52.542,
+   "end": 52.719
+  },
+  {
+   "text": "happened",
+   "start": 52.719,
+   "end": 53.641
+  },
+  {
+   "text": "The",
+   "start": 53.881,
+   "end": 54.126
+  },
+  {
+   "text": "boats",
+   "start": 54.126,
+   "end": 54.37
+  },
+  {
+   "text": "were",
+   "start": 54.37,
+   "end": 54.615
+  },
+  {
+   "text": "all",
+   "start": 54.615,
+   "end": 54.86
+  },
+  {
+   "text": "in",
+   "start": 54.86,
+   "end": 55.642
+  },
+  {
+   "text": "The",
+   "start": 55.642,
+   "end": 55.887
+  },
+  {
+   "text": "sea",
+   "start": 55.887,
+   "end": 56.132
+  },
+  {
+   "text": "was",
+   "start": 56.132,
+   "end": 56.376
+  },
+  {
+   "text": "flat",
+   "start": 56.376,
+   "end": 56.621
+  },
+  {
+   "text": "as",
+   "start": 56.621,
+   "end": 56.866
+  },
+  {
+   "text": "a",
+   "start": 56.866,
+   "end": 57.11
+  },
+  {
+   "text": "plate",
+   "start": 57.11,
+   "end": 57.893
+  },
+  {
+   "text": "My",
+   "start": 57.893,
+   "end": 58.138
+  },
+  {
+   "text": "father's",
+   "start": 58.138,
+   "end": 58.627
+  },
+  {
+   "text": "lamp",
+   "start": 58.627,
+   "end": 58.872
+  },
+  {
+   "text": "was",
+   "start": 58.872,
+   "end": 59.116
+  },
+  {
+   "text": "the",
+   "start": 59.116,
+   "end": 59.361
+  },
+  {
+   "text": "last",
+   "start": 59.361,
+   "end": 59.606
+  },
+  {
+   "text": "one",
+   "start": 59.606,
+   "end": 59.85
+  },
+  {
+   "text": "home",
+   "start": 59.85,
+   "end": 60.315
+  },
+  {
+   "text": "and",
+   "start": 60.315,
+   "end": 60.56
+  },
+  {
+   "text": "it",
+   "start": 60.56,
+   "end": 60.804
+  },
+  {
+   "text": "was",
+   "start": 60.804,
+   "end": 61.049
+  },
+  {
+   "text": "lit",
+   "start": 61.049,
+   "end": 61.832
+  },
+  {
+   "text": "He",
+   "start": 62.072,
+   "end": 62.362
+  },
+  {
+   "text": "looked",
+   "start": 62.362,
+   "end": 62.941
+  },
+  {
+   "text": "up",
+   "start": 62.941,
+   "end": 63.23
+  },
+  {
+   "text": "at",
+   "start": 63.23,
+   "end": 63.52
+  },
+  {
+   "text": "the",
+   "start": 63.52,
+   "end": 63.809
+  },
+  {
+   "text": "tower",
+   "start": 63.809,
+   "end": 65.025
+  },
+  {
+   "text": "He",
+   "start": 65.025,
+   "end": 65.315
+  },
+  {
+   "text": "did",
+   "start": 65.315,
+   "end": 65.604
+  },
+  {
+   "text": "not",
+   "start": 65.604,
+   "end": 65.894
+  },
+  {
+   "text": "shout",
+   "start": 65.894,
+   "end": 66.82
+  },
+  {
+   "text": "That",
+   "start": 66.82,
+   "end": 67.11
+  },
+  {
+   "text": "was",
+   "start": 67.11,
+   "end": 67.399
+  },
+  {
+   "text": "worse",
+   "start": 67.399,
+   "end": 68.326
+  },
+  {
+   "text": "That",
+   "start": 68.566,
+   "end": 68.774
+  },
+  {
+   "text": "night",
+   "start": 68.774,
+   "end": 68.982
+  },
+  {
+   "text": "I",
+   "start": 68.982,
+   "end": 69.19
+  },
+  {
+   "text": "lay",
+   "start": 69.19,
+   "end": 69.398
+  },
+  {
+   "text": "awake",
+   "start": 69.398,
+   "end": 69.814
+  },
+  {
+   "text": "and",
+   "start": 69.814,
+   "end": 70.022
+  },
+  {
+   "text": "listened",
+   "start": 70.022,
+   "end": 70.646
+  },
+  {
+   "text": "to",
+   "start": 70.646,
+   "end": 70.854
+  },
+  {
+   "text": "the",
+   "start": 70.854,
+   "end": 71.062
+  },
+  {
+   "text": "rain",
+   "start": 71.062,
+   "end": 71.727
+  },
+  {
+   "text": "And",
+   "start": 71.967,
+   "end": 72.155
+  },
+  {
+   "text": "at",
+   "start": 72.155,
+   "end": 72.343
+  },
+  {
+   "text": "three",
+   "start": 72.343,
+   "end": 72.532
+  },
+  {
+   "text": "in",
+   "start": 72.532,
+   "end": 72.72
+  },
+  {
+   "text": "the",
+   "start": 72.72,
+   "end": 72.908
+  },
+  {
+   "text": "morning",
+   "start": 72.908,
+   "end": 73.454
+  },
+  {
+   "text": "the",
+   "start": 73.454,
+   "end": 73.642
+  },
+  {
+   "text": "bell",
+   "start": 73.642,
+   "end": 73.83
+  },
+  {
+   "text": "rang",
+   "start": 73.83,
+   "end": 74.432
+  },
+  {
+   "text": "Nobody",
+   "start": 74.672,
+   "end": 75.588
+  },
+  {
+   "text": "was",
+   "start": 75.588,
+   "end": 75.893
+  },
+  {
+   "text": "in",
+   "start": 75.893,
+   "end": 76.199
+  },
+  {
+   "text": "the",
+   "start": 76.199,
+   "end": 76.504
+  },
+  {
+   "text": "tower",
+   "start": 76.504,
+   "end": 77.786
+  },
+  {
+   "text": "I",
+   "start": 77.786,
+   "end": 78.092
+  },
+  {
+   "text": "looked",
+   "start": 78.092,
+   "end": 79.374
+  },
+  {
+   "text": "The",
+   "start": 79.374,
+   "end": 79.679
+  },
+  {
+   "text": "rope",
+   "start": 79.679,
+   "end": 79.985
+  },
+  {
+   "text": "hung",
+   "start": 79.985,
+   "end": 80.29
+  },
+  {
+   "text": "still",
+   "start": 80.29,
+   "end": 81.267
+  },
+  {
+   "text": "We",
+   "start": 81.507,
+   "end": 81.674
+  },
+  {
+   "text": "counted",
+   "start": 81.674,
+   "end": 82.009
+  },
+  {
+   "text": "the",
+   "start": 82.009,
+   "end": 82.177
+  },
+  {
+   "text": "lights",
+   "start": 82.177,
+   "end": 82.344
+  },
+  {
+   "text": "in",
+   "start": 82.344,
+   "end": 82.511
+  },
+  {
+   "text": "the",
+   "start": 82.511,
+   "end": 82.679
+  },
+  {
+   "text": "harbour",
+   "start": 82.679,
+   "end": 83.164
+  },
+  {
+   "text": "the",
+   "start": 83.164,
+   "end": 83.332
+  },
+  {
+   "text": "way",
+   "start": 83.332,
+   "end": 83.499
+  },
+  {
+   "text": "we",
+   "start": 83.499,
+   "end": 83.666
+  },
+  {
+   "text": "had",
+   "start": 83.666,
+   "end": 83.834
+  },
+  {
+   "text": "counted",
+   "start": 83.834,
+   "end": 84.168
+  },
+  {
+   "text": "them",
+   "start": 84.168,
+   "end": 84.336
+  },
+  {
+   "text": "for",
+   "start": 84.336,
+   "end": 84.503
+  },
+  {
+   "text": "a",
+   "start": 84.503,
+   "end": 84.671
+  },
+  {
+   "text": "hundred",
+   "start": 84.671,
+   "end": 85.005
+  },
+  {
+   "text": "years",
+   "start": 85.005,
+   "end": 85.541
+  },
+  {
+   "text": "One",
+   "start": 85.781,
+   "end": 85.893
+  },
+  {
+   "text": "was",
+   "start": 85.893,
+   "end": 86.005
+  },
+  {
+   "text": "missing",
+   "start": 86.005,
+   "end": 86.476
+  },
+  {
+   "text": "They",
+   "start": 86.716,
+   "end": 86.942
+  },
+  {
+   "text": "found",
+   "start": 86.942,
+   "end": 87.168
+  },
+  {
+   "text": "the",
+   "start": 87.168,
+   "end": 87.393
+  },
+  {
+   "text": "boat",
+   "start": 87.393,
+   "end": 87.619
+  },
+  {
+   "text": "at",
+   "start": 87.619,
+   "end": 87.845
+  },
+  {
+   "text": "dawn",
+   "start": 87.845,
+   "end": 88.568
+  },
+  {
+   "text": "Empty",
+   "start": 88.568,
+   "end": 89.516
+  },
+  {
+   "text": "The",
+   "start": 89.516,
+   "end": 89.742
+  },
+  {
+   "text": "lamp",
+   "start": 89.742,
+   "end": 89.968
+  },
+  {
+   "text": "still",
+   "start": 89.968,
+   "end": 90.194
+  },
+  {
+   "text": "burning",
+   "start": 90.194,
+   "end": 91.142
+  },
+  {
+   "text": "My",
+   "start": 91.382,
+   "end": 91.594
+  },
+  {
+   "text": "grandfather",
+   "start": 91.594,
+   "end": 92.228
+  },
+  {
+   "text": "never",
+   "start": 92.228,
+   "end": 92.651
+  },
+  {
+   "text": "rang",
+   "start": 92.651,
+   "end": 92.863
+  },
+  {
+   "text": "again",
+   "start": 92.863,
+   "end": 93.751
+  },
+  {
+   "text": "He",
+   "start": 93.751,
+   "end": 93.962
+  },
+  {
+   "text": "sat",
+   "start": 93.962,
+   "end": 94.174
+  },
+  {
+   "text": "by",
+   "start": 94.174,
+   "end": 94.386
+  },
+  {
+   "text": "the",
+   "start": 94.386,
+   "end": 94.597
+  },
+  {
+   "text": "window",
+   "start": 94.597,
+   "end": 95.02
+  },
+  {
+   "text": "and",
+   "start": 95.02,
+   "end": 95.232
+  },
+  {
+   "text": "looked",
+   "start": 95.232,
+   "end": 95.655
+  },
+  {
+   "text": "at",
+   "start": 95.655,
+   "end": 95.866
+  },
+  {
+   "text": "the",
+   "start": 95.866,
+   "end": 96.078
+  },
+  {
+   "text": "water",
+   "start": 96.078,
+   "end": 96.966
+  },
+  {
+   "text": "Then",
+   "start": 97.206,
+   "end": 97.42
+  },
+  {
+   "text": "he",
+   "start": 97.42,
+   "end": 97.635
+  },
+  {
+   "text": "told",
+   "start": 97.635,
+   "end": 97.849
+  },
+  {
+   "text": "me",
+   "start": 97.849,
+   "end": 98.064
+  },
+  {
+   "text": "the",
+   "start": 98.064,
+   "end": 98.278
+  },
+  {
+   "text": "rest",
+   "start": 98.278,
+   "end": 98.493
+  },
+  {
+   "text": "of",
+   "start": 98.493,
+   "end": 98.707
+  },
+  {
+   "text": "the",
+   "start": 98.707,
+   "end": 98.922
+  },
+  {
+   "text": "rule",
+   "start": 98.922,
+   "end": 99.608
+  },
+  {
+   "text": "The",
+   "start": 99.608,
+   "end": 99.822
+  },
+  {
+   "text": "part",
+   "start": 99.822,
+   "end": 100.037
+  },
+  {
+   "text": "he",
+   "start": 100.037,
+   "end": 100.251
+  },
+  {
+   "text": "had",
+   "start": 100.251,
+   "end": 100.466
+  },
+  {
+   "text": "kept",
+   "start": 100.466,
+   "end": 100.68
+  },
+  {
+   "text": "for",
+   "start": 100.68,
+   "end": 100.895
+  },
+  {
+   "text": "last",
+   "start": 100.895,
+   "end": 101.581
+  },
+  {
+   "text": "A",
+   "start": 101.821,
+   "end": 101.991
+  },
+  {
+   "text": "bell",
+   "start": 101.991,
+   "end": 102.16
+  },
+  {
+   "text": "rung",
+   "start": 102.16,
+   "end": 102.33
+  },
+  {
+   "text": "for",
+   "start": 102.33,
+   "end": 102.5
+  },
+  {
+   "text": "nothing",
+   "start": 102.5,
+   "end": 102.839
+  },
+  {
+   "text": "must",
+   "start": 102.839,
+   "end": 103.009
+  },
+  {
+   "text": "be",
+   "start": 103.009,
+   "end": 103.179
+  },
+  {
+   "text": "paid",
+   "start": 103.179,
+   "end": 103.348
+  },
+  {
+   "text": "for",
+   "start": 103.348,
+   "end": 103.891
+  },
+  {
+   "text": "It",
+   "start": 103.891,
+   "end": 104.061
+  },
+  {
+   "text": "takes",
+   "start": 104.061,
+   "end": 104.401
+  },
+  {
+   "text": "a",
+   "start": 104.401,
+   "end": 104.57
+  },
+  {
+   "text": "ringer",
+   "start": 104.57,
+   "end": 105.283
+  },
+  {
+   "text": "I",
+   "start": 105.523,
+   "end": 105.869
+  },
+  {
+   "text": "have",
+   "start": 105.869,
+   "end": 106.215
+  },
+  {
+   "text": "been",
+   "start": 106.215,
+   "end": 106.561
+  },
+  {
+   "text": "the",
+   "start": 106.561,
+   "end": 106.908
+  },
+  {
+   "text": "ringer",
+   "start": 106.908,
+   "end": 107.6
+  },
+  {
+   "text": "now",
+   "start": 107.6,
+   "end": 107.946
+  },
+  {
+   "text": "for",
+   "start": 107.946,
+   "end": 108.292
+  },
+  {
+   "text": "thirty",
+   "start": 108.292,
+   "end": 108.984
+  },
+  {
+   "text": "years",
+   "start": 108.984,
+   "end": 110.092
+  },
+  {
+   "text": "I",
+   "start": 110.332,
+   "end": 110.47
+  },
+  {
+   "text": "ring",
+   "start": 110.47,
+   "end": 110.608
+  },
+  {
+   "text": "it",
+   "start": 110.608,
+   "end": 110.746
+  },
+  {
+   "text": "true",
+   "start": 110.746,
+   "end": 111.188
+  },
+  {
+   "text": "I",
+   "start": 111.188,
+   "end": 111.326
+  },
+  {
+   "text": "know",
+   "start": 111.326,
+   "end": 111.464
+  },
+  {
+   "text": "every",
+   "start": 111.464,
+   "end": 111.879
+  },
+  {
+   "text": "name",
+   "start": 111.879,
+   "end": 112.017
+  },
+  {
+   "text": "it",
+   "start": 112.017,
+   "end": 112.155
+  },
+  {
+   "text": "has",
+   "start": 112.155,
+   "end": 112.293
+  },
+  {
+   "text": "called",
+   "start": 112.293,
+   "end": 112.873
+  },
+  {
+   "text": "But",
+   "start": 113.113,
+   "end": 113.402
+  },
+  {
+   "text": "some",
+   "start": 113.402,
+   "end": 113.69
+  },
+  {
+   "text": "nights",
+   "start": 113.69,
+   "end": 114.239
+  },
+  {
+   "text": "when",
+   "start": 114.239,
+   "end": 114.528
+  },
+  {
+   "text": "the",
+   "start": 114.528,
+   "end": 114.816
+  },
+  {
+   "text": "wind",
+   "start": 114.816,
+   "end": 115.105
+  },
+  {
+   "text": "comes",
+   "start": 115.105,
+   "end": 115.682
+  },
+  {
+   "text": "off",
+   "start": 115.682,
+   "end": 115.971
+  },
+  {
+   "text": "the",
+   "start": 115.971,
+   "end": 116.26
+  },
+  {
+   "text": "water",
+   "start": 116.26,
+   "end": 117.097
+  },
+  {
+   "text": "I",
+   "start": 117.097,
+   "end": 117.386
+  },
+  {
+   "text": "hear",
+   "start": 117.386,
+   "end": 117.674
+  },
+  {
+   "text": "it",
+   "start": 117.674,
+   "end": 117.963
+  },
+  {
+   "text": "ring",
+   "start": 117.963,
+   "end": 118.252
+  },
+  {
+   "text": "once",
+   "start": 118.252,
+   "end": 118.8
+  },
+  {
+   "text": "all",
+   "start": 118.8,
+   "end": 119.089
+  },
+  {
+   "text": "by",
+   "start": 119.089,
+   "end": 119.378
+  },
+  {
+   "text": "itself",
+   "start": 119.378,
+   "end": 120.59
+  },
+  {
+   "text": "And",
+   "start": 120.83,
+   "end": 121.045
+  },
+  {
+   "text": "I",
+   "start": 121.045,
+   "end": 121.26
+  },
+  {
+   "text": "know",
+   "start": 121.26,
+   "end": 121.475
+  },
+  {
+   "text": "it",
+   "start": 121.475,
+   "end": 121.69
+  },
+  {
+   "text": "is",
+   "start": 121.69,
+   "end": 121.905
+  },
+  {
+   "text": "not",
+   "start": 121.905,
+   "end": 122.12
+  },
+  {
+   "text": "calling",
+   "start": 122.12,
+   "end": 122.551
+  },
+  {
+   "text": "anyone",
+   "start": 122.551,
+   "end": 122.981
+  },
+  {
+   "text": "home",
+   "start": 122.981,
+   "end": 123.669
+  },
+  {
+   "text": "It",
+   "start": 123.909,
+   "end": 124.042
+  },
+  {
+   "text": "is",
+   "start": 124.042,
+   "end": 124.176
+  },
+  {
+   "text": "calling",
+   "start": 124.176,
+   "end": 124.443
+  },
+  {
+   "text": "me",
+   "start": 124.443,
+   "end": 124.87
   }
  ],
- "fps": 30,
  "lines": [
-  "In this *town, when the *second *moon appears in a *puddle, you have *exactly *ten *minutes to get *indoors.",
-  "Because if your *reflection *looks *up at you, *something *underneath the *water *knows where you *live.",
-  "I'm *Ethan. I'm *17.",
-  "And *tonight, my *little *sister *Lily saw her *reflection *smile.",
-  "It started *raining just after *sunset.",
-  "*Mom was working the *night *shift at the *hospital, so it was *just *me and *Lily at *home.",
-  "Our *street had *one *rule. *Never *look into *standing *water after the *church *bell rings *nine *times."
- ],
- "preroll": 0.45
+  {
+   "words": [
+    {
+     "text": "My",
+     "start": 3.058,
+     "end": 3.315
+    }
+   ],
+   "start": 3.028,
+   "end": 3.375,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "village",
+     "start": 3.315,
+     "end": 3.828
+    }
+   ],
+   "start": 3.285,
+   "end": 3.888,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "had",
+     "start": 3.828,
+     "end": 4.084
+    }
+   ],
+   "start": 3.798,
+   "end": 4.144,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "one",
+     "start": 4.084,
+     "end": 4.341
+    }
+   ],
+   "start": 4.054,
+   "end": 4.401,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "bell",
+     "start": 4.341,
+     "end": 5.162
+    }
+   ],
+   "start": 4.311,
+   "end": 5.222,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "It",
+     "start": 5.402,
+     "end": 5.625
+    }
+   ],
+   "start": 5.372,
+   "end": 5.685,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "hung",
+     "start": 5.625,
+     "end": 5.848
+    }
+   ],
+   "start": 5.595,
+   "end": 5.908,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 5.848,
+     "end": 6.071
+    }
+   ],
+   "start": 5.818,
+   "end": 6.131,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 6.071,
+     "end": 6.294
+    }
+   ],
+   "start": 6.041,
+   "end": 6.354,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "tower",
+     "start": 6.294,
+     "end": 6.74
+    }
+   ],
+   "start": 6.264,
+   "end": 6.8,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "above",
+     "start": 6.74,
+     "end": 7.186
+    }
+   ],
+   "start": 6.71,
+   "end": 7.246,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 7.186,
+     "end": 7.409
+    }
+   ],
+   "start": 7.156,
+   "end": 7.469,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "harbour",
+     "start": 7.409,
+     "end": 8.056
+    }
+   ],
+   "start": 7.379,
+   "end": 8.116,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 8.056,
+     "end": 8.279
+    }
+   ],
+   "start": 8.026,
+   "end": 8.339,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 8.279,
+     "end": 8.502
+    }
+   ],
+   "start": 8.249,
+   "end": 8.562,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rang",
+     "start": 8.502,
+     "end": 8.725
+    }
+   ],
+   "start": 8.472,
+   "end": 8.785,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "when",
+     "start": 8.725,
+     "end": 8.948
+    }
+   ],
+   "start": 8.695,
+   "end": 9.008,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 8.948,
+     "end": 9.171
+    }
+   ],
+   "start": 8.918,
+   "end": 9.231,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "sea",
+     "start": 9.171,
+     "end": 9.394
+    }
+   ],
+   "start": 9.141,
+   "end": 9.454,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 9.394,
+     "end": 9.616
+    }
+   ],
+   "start": 9.364,
+   "end": 9.676,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "going",
+     "start": 9.616,
+     "end": 9.839
+    }
+   ],
+   "start": 9.586,
+   "end": 9.899,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "to",
+     "start": 9.839,
+     "end": 10.062
+    }
+   ],
+   "start": 9.809,
+   "end": 10.122,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "take",
+     "start": 10.062,
+     "end": 10.285
+    }
+   ],
+   "start": 10.032,
+   "end": 10.345,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "somebody",
+     "start": 10.285,
+     "end": 11.668
+    }
+   ],
+   "start": 10.255,
+   "end": 11.728,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "My",
+     "start": 11.908,
+     "end": 12.085
+    }
+   ],
+   "start": 11.878,
+   "end": 12.145,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "grandfather",
+     "start": 12.085,
+     "end": 12.615
+    }
+   ],
+   "start": 12.055,
+   "end": 12.675,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "rang",
+     "start": 12.615,
+     "end": 12.792
+    }
+   ],
+   "start": 12.585,
+   "end": 12.852,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 12.792,
+     "end": 12.969
+    }
+   ],
+   "start": 12.762,
+   "end": 13.029,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 12.969,
+     "end": 13.145
+    }
+   ],
+   "start": 12.939,
+   "end": 13.205,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "forty",
+     "start": 13.145,
+     "end": 13.499
+    }
+   ],
+   "start": 13.115,
+   "end": 13.559,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "years",
+     "start": 13.499,
+     "end": 13.835
+    }
+   ],
+   "start": 13.469,
+   "end": 13.895,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 13.835,
+     "end": 14.011
+    }
+   ],
+   "start": 13.805,
+   "end": 14.071,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "he",
+     "start": 14.011,
+     "end": 14.188
+    }
+   ],
+   "start": 13.981,
+   "end": 14.248,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "never",
+     "start": 14.188,
+     "end": 14.542
+    }
+   ],
+   "start": 14.158,
+   "end": 14.602,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "rang",
+     "start": 14.542,
+     "end": 14.719
+    }
+   ],
+   "start": 14.512,
+   "end": 14.779,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 14.719,
+     "end": 14.895
+    }
+   ],
+   "start": 14.689,
+   "end": 14.955,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "once",
+     "start": 14.895,
+     "end": 15.072
+    }
+   ],
+   "start": 14.865,
+   "end": 15.132,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "by",
+     "start": 15.072,
+     "end": 15.249
+    }
+   ],
+   "start": 15.042,
+   "end": 15.309,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "accident",
+     "start": 15.249,
+     "end": 16.168
+    }
+   ],
+   "start": 15.219,
+   "end": 16.228,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "He",
+     "start": 16.408,
+     "end": 16.568
+    }
+   ],
+   "start": 16.378,
+   "end": 16.628,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "had",
+     "start": 16.568,
+     "end": 16.727
+    }
+   ],
+   "start": 16.538,
+   "end": 16.787,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "one",
+     "start": 16.727,
+     "end": 16.887
+    }
+   ],
+   "start": 16.697,
+   "end": 16.947,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rule",
+     "start": 16.887,
+     "end": 17.397
+    }
+   ],
+   "start": 16.857,
+   "end": 17.457,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "He",
+     "start": 17.397,
+     "end": 17.557
+    }
+   ],
+   "start": 17.367,
+   "end": 17.617,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "said",
+     "start": 17.557,
+     "end": 17.717
+    }
+   ],
+   "start": 17.527,
+   "end": 17.777,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 17.717,
+     "end": 17.876
+    }
+   ],
+   "start": 17.687,
+   "end": 17.936,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 17.876,
+     "end": 18.036
+    }
+   ],
+   "start": 17.846,
+   "end": 18.096,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "way",
+     "start": 18.036,
+     "end": 18.195
+    }
+   ],
+   "start": 18.006,
+   "end": 18.255,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "other",
+     "start": 18.195,
+     "end": 18.515
+    }
+   ],
+   "start": 18.165,
+   "end": 18.575,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "men",
+     "start": 18.515,
+     "end": 18.674
+    }
+   ],
+   "start": 18.485,
+   "end": 18.734,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "say",
+     "start": 18.674,
+     "end": 18.834
+    }
+   ],
+   "start": 18.644,
+   "end": 18.894,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "their",
+     "start": 18.834,
+     "end": 18.993
+    }
+   ],
+   "start": 18.804,
+   "end": 19.053,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "prayers",
+     "start": 18.993,
+     "end": 19.504
+    }
+   ],
+   "start": 18.963,
+   "end": 19.564,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 19.744,
+     "end": 19.99
+    }
+   ],
+   "start": 19.714,
+   "end": 20.05,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "bell",
+     "start": 19.99,
+     "end": 20.236
+    }
+   ],
+   "start": 19.96,
+   "end": 20.296,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "is",
+     "start": 20.236,
+     "end": 20.482
+    }
+   ],
+   "start": 20.206,
+   "end": 20.542,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "not",
+     "start": 20.482,
+     "end": 20.727
+    }
+   ],
+   "start": 20.452,
+   "end": 20.787,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 20.727,
+     "end": 20.973
+    }
+   ],
+   "start": 20.697,
+   "end": 21.033,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "voice",
+     "start": 20.973,
+     "end": 21.76
+    }
+   ],
+   "start": 20.943,
+   "end": 21.82,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "It",
+     "start": 21.76,
+     "end": 22.006
+    }
+   ],
+   "start": 21.73,
+   "end": 22.066,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "is",
+     "start": 22.006,
+     "end": 22.252
+    }
+   ],
+   "start": 21.976,
+   "end": 22.312,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 22.252,
+     "end": 22.497
+    }
+   ],
+   "start": 22.222,
+   "end": 22.557,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "warning",
+     "start": 22.497,
+     "end": 23.53
+    }
+   ],
+   "start": 22.467,
+   "end": 23.59,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Ring",
+     "start": 23.77,
+     "end": 23.99
+    }
+   ],
+   "start": 23.74,
+   "end": 24.05,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 23.99,
+     "end": 24.209
+    }
+   ],
+   "start": 23.96,
+   "end": 24.269,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "only",
+     "start": 24.209,
+     "end": 24.648
+    }
+   ],
+   "start": 24.179,
+   "end": 24.708,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "when",
+     "start": 24.648,
+     "end": 24.868
+    }
+   ],
+   "start": 24.618,
+   "end": 24.928,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "you",
+     "start": 24.868,
+     "end": 25.087
+    }
+   ],
+   "start": 24.838,
+   "end": 25.147,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "have",
+     "start": 25.087,
+     "end": 25.307
+    }
+   ],
+   "start": 25.057,
+   "end": 25.367,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "seen",
+     "start": 25.307,
+     "end": 25.526
+    }
+   ],
+   "start": 25.277,
+   "end": 25.586,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 25.526,
+     "end": 25.746
+    }
+   ],
+   "start": 25.496,
+   "end": 25.806,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "light",
+     "start": 25.746,
+     "end": 25.965
+    }
+   ],
+   "start": 25.716,
+   "end": 26.025,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "go",
+     "start": 25.965,
+     "end": 26.185
+    }
+   ],
+   "start": 25.935,
+   "end": 26.245,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "out",
+     "start": 26.185,
+     "end": 26.887
+    }
+   ],
+   "start": 26.155,
+   "end": 26.947,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 27.127,
+     "end": 27.369
+    }
+   ],
+   "start": 27.097,
+   "end": 27.429,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 27.369,
+     "end": 27.611
+    }
+   ],
+   "start": 27.339,
+   "end": 27.671,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "twelve",
+     "start": 27.611,
+     "end": 27.853
+    }
+   ],
+   "start": 27.581,
+   "end": 27.913,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 27.853,
+     "end": 28.095
+    }
+   ],
+   "start": 27.823,
+   "end": 28.155,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "summer",
+     "start": 28.095,
+     "end": 28.579
+    }
+   ],
+   "start": 28.065,
+   "end": 28.639,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 28.579,
+     "end": 28.821
+    }
+   ],
+   "start": 28.549,
+   "end": 28.881,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "broke",
+     "start": 28.821,
+     "end": 29.063
+    }
+   ],
+   "start": 28.791,
+   "end": 29.123,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 29.063,
+     "end": 29.838
+    }
+   ],
+   "start": 29.033,
+   "end": 29.898,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 30.078,
+     "end": 30.35
+    }
+   ],
+   "start": 30.048,
+   "end": 30.41,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "fair",
+     "start": 30.35,
+     "end": 30.621
+    }
+   ],
+   "start": 30.32,
+   "end": 30.681,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "came",
+     "start": 30.621,
+     "end": 31.137
+    }
+   ],
+   "start": 30.591,
+   "end": 31.197,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 31.137,
+     "end": 31.409
+    }
+   ],
+   "start": 31.107,
+   "end": 31.469,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 31.409,
+     "end": 31.681
+    }
+   ],
+   "start": 31.379,
+   "end": 31.741,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "whole",
+     "start": 31.681,
+     "end": 31.952
+    }
+   ],
+   "start": 31.651,
+   "end": 32.012,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "village",
+     "start": 31.952,
+     "end": 32.496
+    }
+   ],
+   "start": 31.922,
+   "end": 32.556,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "stood",
+     "start": 32.496,
+     "end": 32.767
+    }
+   ],
+   "start": 32.466,
+   "end": 32.827,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "on",
+     "start": 32.767,
+     "end": 33.039
+    }
+   ],
+   "start": 32.737,
+   "end": 33.099,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 33.039,
+     "end": 33.311
+    }
+   ],
+   "start": 33.009,
+   "end": 33.371,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "harbour",
+     "start": 33.311,
+     "end": 33.854
+    }
+   ],
+   "start": 33.281,
+   "end": 33.914,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "wall",
+     "start": 33.854,
+     "end": 34.37
+    }
+   ],
+   "start": 33.824,
+   "end": 34.43,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 34.37,
+     "end": 34.642
+    }
+   ],
+   "start": 34.34,
+   "end": 34.702,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 34.642,
+     "end": 34.914
+    }
+   ],
+   "start": 34.612,
+   "end": 34.974,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "wanted",
+     "start": 34.914,
+     "end": 35.457
+    }
+   ],
+   "start": 34.884,
+   "end": 35.517,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "them",
+     "start": 35.457,
+     "end": 35.729
+    }
+   ],
+   "start": 35.427,
+   "end": 35.789,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "to",
+     "start": 35.729,
+     "end": 36.0
+    }
+   ],
+   "start": 35.699,
+   "end": 36.06,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "look",
+     "start": 36.0,
+     "end": 36.272
+    }
+   ],
+   "start": 35.97,
+   "end": 36.332,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "at",
+     "start": 36.272,
+     "end": 36.544
+    }
+   ],
+   "start": 36.242,
+   "end": 36.604,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "me",
+     "start": 36.544,
+     "end": 37.413
+    }
+   ],
+   "start": 36.514,
+   "end": 37.473,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "So",
+     "start": 37.653,
+     "end": 37.926
+    }
+   ],
+   "start": 37.623,
+   "end": 37.986,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 37.926,
+     "end": 38.2
+    }
+   ],
+   "start": 37.896,
+   "end": 38.26,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "climbed",
+     "start": 38.2,
+     "end": 38.746
+    }
+   ],
+   "start": 38.17,
+   "end": 38.806,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 38.746,
+     "end": 39.019
+    }
+   ],
+   "start": 38.716,
+   "end": 39.079,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "tower",
+     "start": 39.019,
+     "end": 40.167
+    }
+   ],
+   "start": 38.989,
+   "end": 40.227,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 40.167,
+     "end": 40.44
+    }
+   ],
+   "start": 40.137,
+   "end": 40.5,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "took",
+     "start": 40.44,
+     "end": 40.713
+    }
+   ],
+   "start": 40.41,
+   "end": 40.773,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 40.713,
+     "end": 40.987
+    }
+   ],
+   "start": 40.683,
+   "end": 41.047,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rope",
+     "start": 40.987,
+     "end": 41.26
+    }
+   ],
+   "start": 40.957,
+   "end": 41.32,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 41.26,
+     "end": 41.533
+    }
+   ],
+   "start": 41.23,
+   "end": 41.593,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "both",
+     "start": 41.533,
+     "end": 41.806
+    }
+   ],
+   "start": 41.503,
+   "end": 41.866,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "hands",
+     "start": 41.806,
+     "end": 42.681
+    }
+   ],
+   "start": 41.776,
+   "end": 42.741,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "And",
+     "start": 42.681,
+     "end": 42.954
+    }
+   ],
+   "start": 42.651,
+   "end": 43.014,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 42.954,
+     "end": 43.227
+    }
+   ],
+   "start": 42.924,
+   "end": 43.287,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "pulled",
+     "start": 43.227,
+     "end": 44.375
+    }
+   ],
+   "start": 43.197,
+   "end": 44.435,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 44.615,
+     "end": 44.818
+    }
+   ],
+   "start": 44.585,
+   "end": 44.878,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "sound",
+     "start": 44.818,
+     "end": 45.021
+    }
+   ],
+   "start": 44.788,
+   "end": 45.081,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "went",
+     "start": 45.021,
+     "end": 45.224
+    }
+   ],
+   "start": 44.991,
+   "end": 45.284,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "out",
+     "start": 45.224,
+     "end": 45.427
+    }
+   ],
+   "start": 45.194,
+   "end": 45.487,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "over",
+     "start": 45.427,
+     "end": 45.833
+    }
+   ],
+   "start": 45.397,
+   "end": 45.893,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 45.833,
+     "end": 46.036
+    }
+   ],
+   "start": 45.803,
+   "end": 46.096,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "water",
+     "start": 46.036,
+     "end": 46.442
+    }
+   ],
+   "start": 46.006,
+   "end": 46.502,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "like",
+     "start": 46.442,
+     "end": 46.645
+    }
+   ],
+   "start": 46.412,
+   "end": 46.705,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 46.645,
+     "end": 46.848
+    }
+   ],
+   "start": 46.615,
+   "end": 46.908,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "knife",
+     "start": 46.848,
+     "end": 47.497
+    }
+   ],
+   "start": 46.818,
+   "end": 47.557,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Every",
+     "start": 47.737,
+     "end": 48.192
+    }
+   ],
+   "start": 47.707,
+   "end": 48.252,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "door",
+     "start": 48.192,
+     "end": 48.343
+    }
+   ],
+   "start": 48.162,
+   "end": 48.403,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "opened",
+     "start": 48.343,
+     "end": 49.132
+    }
+   ],
+   "start": 48.313,
+   "end": 49.192,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Every",
+     "start": 49.132,
+     "end": 49.587
+    }
+   ],
+   "start": 49.102,
+   "end": 49.647,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "lamp",
+     "start": 49.587,
+     "end": 49.738
+    }
+   ],
+   "start": 49.557,
+   "end": 49.798,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "came",
+     "start": 49.738,
+     "end": 49.89
+    }
+   ],
+   "start": 49.708,
+   "end": 49.95,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "on",
+     "start": 49.89,
+     "end": 50.375
+    }
+   ],
+   "start": 49.86,
+   "end": 50.435,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 50.375,
+     "end": 50.527
+    }
+   ],
+   "start": 50.345,
+   "end": 50.587,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "whole",
+     "start": 50.527,
+     "end": 50.678
+    }
+   ],
+   "start": 50.497,
+   "end": 50.738,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "village",
+     "start": 50.678,
+     "end": 50.982
+    }
+   ],
+   "start": 50.648,
+   "end": 51.042,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "came",
+     "start": 50.982,
+     "end": 51.133
+    }
+   ],
+   "start": 50.952,
+   "end": 51.193,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "running",
+     "start": 51.133,
+     "end": 51.77
+    }
+   ],
+   "start": 51.103,
+   "end": 51.83,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "And",
+     "start": 52.01,
+     "end": 52.187
+    }
+   ],
+   "start": 51.98,
+   "end": 52.247,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "nothing",
+     "start": 52.187,
+     "end": 52.542
+    }
+   ],
+   "start": 52.157,
+   "end": 52.602,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "had",
+     "start": 52.542,
+     "end": 52.719
+    }
+   ],
+   "start": 52.512,
+   "end": 52.779,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "happened",
+     "start": 52.719,
+     "end": 53.641
+    }
+   ],
+   "start": 52.689,
+   "end": 53.701,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 53.881,
+     "end": 54.126
+    }
+   ],
+   "start": 53.851,
+   "end": 54.186,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "boats",
+     "start": 54.126,
+     "end": 54.37
+    }
+   ],
+   "start": 54.096,
+   "end": 54.43,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "were",
+     "start": 54.37,
+     "end": 54.615
+    }
+   ],
+   "start": 54.34,
+   "end": 54.675,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "all",
+     "start": 54.615,
+     "end": 54.86
+    }
+   ],
+   "start": 54.585,
+   "end": 54.92,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 54.86,
+     "end": 55.642
+    }
+   ],
+   "start": 54.83,
+   "end": 55.702,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 55.642,
+     "end": 55.887
+    }
+   ],
+   "start": 55.612,
+   "end": 55.947,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "sea",
+     "start": 55.887,
+     "end": 56.132
+    }
+   ],
+   "start": 55.857,
+   "end": 56.192,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 56.132,
+     "end": 56.376
+    }
+   ],
+   "start": 56.102,
+   "end": 56.436,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "flat",
+     "start": 56.376,
+     "end": 56.621
+    }
+   ],
+   "start": 56.346,
+   "end": 56.681,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "as",
+     "start": 56.621,
+     "end": 56.866
+    }
+   ],
+   "start": 56.591,
+   "end": 56.926,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 56.866,
+     "end": 57.11
+    }
+   ],
+   "start": 56.836,
+   "end": 57.17,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "plate",
+     "start": 57.11,
+     "end": 57.893
+    }
+   ],
+   "start": 57.08,
+   "end": 57.953,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "My",
+     "start": 57.893,
+     "end": 58.138
+    }
+   ],
+   "start": 57.863,
+   "end": 58.198,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "father's",
+     "start": 58.138,
+     "end": 58.627
+    }
+   ],
+   "start": 58.108,
+   "end": 58.687,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "lamp",
+     "start": 58.627,
+     "end": 58.872
+    }
+   ],
+   "start": 58.597,
+   "end": 58.932,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 58.872,
+     "end": 59.116
+    }
+   ],
+   "start": 58.842,
+   "end": 59.176,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 59.116,
+     "end": 59.361
+    }
+   ],
+   "start": 59.086,
+   "end": 59.421,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "last",
+     "start": 59.361,
+     "end": 59.606
+    }
+   ],
+   "start": 59.331,
+   "end": 59.666,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "one",
+     "start": 59.606,
+     "end": 59.85
+    }
+   ],
+   "start": 59.576,
+   "end": 59.91,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "home",
+     "start": 59.85,
+     "end": 60.315
+    }
+   ],
+   "start": 59.82,
+   "end": 60.375,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 60.315,
+     "end": 60.56
+    }
+   ],
+   "start": 60.285,
+   "end": 60.62,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 60.56,
+     "end": 60.804
+    }
+   ],
+   "start": 60.53,
+   "end": 60.864,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 60.804,
+     "end": 61.049
+    }
+   ],
+   "start": 60.774,
+   "end": 61.109,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "lit",
+     "start": 61.049,
+     "end": 61.832
+    }
+   ],
+   "start": 61.019,
+   "end": 61.892,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "He",
+     "start": 62.072,
+     "end": 62.362
+    }
+   ],
+   "start": 62.042,
+   "end": 62.422,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "looked",
+     "start": 62.362,
+     "end": 62.941
+    }
+   ],
+   "start": 62.332,
+   "end": 63.001,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "up",
+     "start": 62.941,
+     "end": 63.23
+    }
+   ],
+   "start": 62.911,
+   "end": 63.29,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "at",
+     "start": 63.23,
+     "end": 63.52
+    }
+   ],
+   "start": 63.2,
+   "end": 63.58,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 63.52,
+     "end": 63.809
+    }
+   ],
+   "start": 63.49,
+   "end": 63.869,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "tower",
+     "start": 63.809,
+     "end": 65.025
+    }
+   ],
+   "start": 63.779,
+   "end": 65.085,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "He",
+     "start": 65.025,
+     "end": 65.315
+    }
+   ],
+   "start": 64.995,
+   "end": 65.375,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "did",
+     "start": 65.315,
+     "end": 65.604
+    }
+   ],
+   "start": 65.285,
+   "end": 65.664,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "not",
+     "start": 65.604,
+     "end": 65.894
+    }
+   ],
+   "start": 65.574,
+   "end": 65.954,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "shout",
+     "start": 65.894,
+     "end": 66.82
+    }
+   ],
+   "start": 65.864,
+   "end": 66.88,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "That",
+     "start": 66.82,
+     "end": 67.11
+    }
+   ],
+   "start": 66.79,
+   "end": 67.17,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 67.11,
+     "end": 67.399
+    }
+   ],
+   "start": 67.08,
+   "end": 67.459,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "worse",
+     "start": 67.399,
+     "end": 68.326
+    }
+   ],
+   "start": 67.369,
+   "end": 68.386,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "That",
+     "start": 68.566,
+     "end": 68.774
+    }
+   ],
+   "start": 68.536,
+   "end": 68.834,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "night",
+     "start": 68.774,
+     "end": 68.982
+    }
+   ],
+   "start": 68.744,
+   "end": 69.042,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 68.982,
+     "end": 69.19
+    }
+   ],
+   "start": 68.952,
+   "end": 69.25,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "lay",
+     "start": 69.19,
+     "end": 69.398
+    }
+   ],
+   "start": 69.16,
+   "end": 69.458,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "awake",
+     "start": 69.398,
+     "end": 69.814
+    }
+   ],
+   "start": 69.368,
+   "end": 69.874,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 69.814,
+     "end": 70.022
+    }
+   ],
+   "start": 69.784,
+   "end": 70.082,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "listened",
+     "start": 70.022,
+     "end": 70.646
+    }
+   ],
+   "start": 69.992,
+   "end": 70.706,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "to",
+     "start": 70.646,
+     "end": 70.854
+    }
+   ],
+   "start": 70.616,
+   "end": 70.914,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 70.854,
+     "end": 71.062
+    }
+   ],
+   "start": 70.824,
+   "end": 71.122,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rain",
+     "start": 71.062,
+     "end": 71.727
+    }
+   ],
+   "start": 71.032,
+   "end": 71.787,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "And",
+     "start": 71.967,
+     "end": 72.155
+    }
+   ],
+   "start": 71.937,
+   "end": 72.215,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "at",
+     "start": 72.155,
+     "end": 72.343
+    }
+   ],
+   "start": 72.125,
+   "end": 72.403,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "three",
+     "start": 72.343,
+     "end": 72.532
+    }
+   ],
+   "start": 72.313,
+   "end": 72.592,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 72.532,
+     "end": 72.72
+    }
+   ],
+   "start": 72.502,
+   "end": 72.78,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 72.72,
+     "end": 72.908
+    }
+   ],
+   "start": 72.69,
+   "end": 72.968,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "morning",
+     "start": 72.908,
+     "end": 73.454
+    }
+   ],
+   "start": 72.878,
+   "end": 73.514,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 73.454,
+     "end": 73.642
+    }
+   ],
+   "start": 73.424,
+   "end": 73.702,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "bell",
+     "start": 73.642,
+     "end": 73.83
+    }
+   ],
+   "start": 73.612,
+   "end": 73.89,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "rang",
+     "start": 73.83,
+     "end": 74.432
+    }
+   ],
+   "start": 73.8,
+   "end": 74.492,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 74.672,
+     "end": 75.588
+    }
+   ],
+   "start": 74.642,
+   "end": 75.648,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 75.588,
+     "end": 75.893
+    }
+   ],
+   "start": 75.558,
+   "end": 75.953,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 75.893,
+     "end": 76.199
+    }
+   ],
+   "start": 75.863,
+   "end": 76.259,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 76.199,
+     "end": 76.504
+    }
+   ],
+   "start": 76.169,
+   "end": 76.564,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "tower",
+     "start": 76.504,
+     "end": 77.786
+    }
+   ],
+   "start": 76.474,
+   "end": 77.846,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 77.786,
+     "end": 78.092
+    }
+   ],
+   "start": 77.756,
+   "end": 78.152,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "looked",
+     "start": 78.092,
+     "end": 79.374
+    }
+   ],
+   "start": 78.062,
+   "end": 79.434,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 79.374,
+     "end": 79.679
+    }
+   ],
+   "start": 79.344,
+   "end": 79.739,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rope",
+     "start": 79.679,
+     "end": 79.985
+    }
+   ],
+   "start": 79.649,
+   "end": 80.045,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "hung",
+     "start": 79.985,
+     "end": 80.29
+    }
+   ],
+   "start": 79.955,
+   "end": 80.35,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "still",
+     "start": 80.29,
+     "end": 81.267
+    }
+   ],
+   "start": 80.26,
+   "end": 81.327,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "We",
+     "start": 81.507,
+     "end": 81.674
+    }
+   ],
+   "start": 81.477,
+   "end": 81.734,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "counted",
+     "start": 81.674,
+     "end": 82.009
+    }
+   ],
+   "start": 81.644,
+   "end": 82.069,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 82.009,
+     "end": 82.177
+    }
+   ],
+   "start": 81.979,
+   "end": 82.237,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "lights",
+     "start": 82.177,
+     "end": 82.344
+    }
+   ],
+   "start": 82.147,
+   "end": 82.404,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "in",
+     "start": 82.344,
+     "end": 82.511
+    }
+   ],
+   "start": 82.314,
+   "end": 82.571,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 82.511,
+     "end": 82.679
+    }
+   ],
+   "start": 82.481,
+   "end": 82.739,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "harbour",
+     "start": 82.679,
+     "end": 83.164
+    }
+   ],
+   "start": 82.649,
+   "end": 83.224,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 83.164,
+     "end": 83.332
+    }
+   ],
+   "start": 83.134,
+   "end": 83.392,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "way",
+     "start": 83.332,
+     "end": 83.499
+    }
+   ],
+   "start": 83.302,
+   "end": 83.559,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "we",
+     "start": 83.499,
+     "end": 83.666
+    }
+   ],
+   "start": 83.469,
+   "end": 83.726,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "had",
+     "start": 83.666,
+     "end": 83.834
+    }
+   ],
+   "start": 83.636,
+   "end": 83.894,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "counted",
+     "start": 83.834,
+     "end": 84.168
+    }
+   ],
+   "start": 83.804,
+   "end": 84.228,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "them",
+     "start": 84.168,
+     "end": 84.336
+    }
+   ],
+   "start": 84.138,
+   "end": 84.396,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 84.336,
+     "end": 84.503
+    }
+   ],
+   "start": 84.306,
+   "end": 84.563,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 84.503,
+     "end": 84.671
+    }
+   ],
+   "start": 84.473,
+   "end": 84.731,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "hundred",
+     "start": 84.671,
+     "end": 85.005
+    }
+   ],
+   "start": 84.641,
+   "end": 85.065,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "years",
+     "start": 85.005,
+     "end": 85.541
+    }
+   ],
+   "start": 84.975,
+   "end": 85.601,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "One",
+     "start": 85.781,
+     "end": 85.893
+    }
+   ],
+   "start": 85.751,
+   "end": 85.953,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "was",
+     "start": 85.893,
+     "end": 86.005
+    }
+   ],
+   "start": 85.863,
+   "end": 86.065,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "missing",
+     "start": 86.005,
+     "end": 86.476
+    }
+   ],
+   "start": 85.975,
+   "end": 86.536,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "They",
+     "start": 86.716,
+     "end": 86.942
+    }
+   ],
+   "start": 86.686,
+   "end": 87.002,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "found",
+     "start": 86.942,
+     "end": 87.168
+    }
+   ],
+   "start": 86.912,
+   "end": 87.228,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 87.168,
+     "end": 87.393
+    }
+   ],
+   "start": 87.138,
+   "end": 87.453,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "boat",
+     "start": 87.393,
+     "end": 87.619
+    }
+   ],
+   "start": 87.363,
+   "end": 87.679,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "at",
+     "start": 87.619,
+     "end": 87.845
+    }
+   ],
+   "start": 87.589,
+   "end": 87.905,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "dawn",
+     "start": 87.845,
+     "end": 88.568
+    }
+   ],
+   "start": 87.815,
+   "end": 88.628,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Empty",
+     "start": 88.568,
+     "end": 89.516
+    }
+   ],
+   "start": 88.538,
+   "end": 89.576,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 89.516,
+     "end": 89.742
+    }
+   ],
+   "start": 89.486,
+   "end": 89.802,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "lamp",
+     "start": 89.742,
+     "end": 89.968
+    }
+   ],
+   "start": 89.712,
+   "end": 90.028,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "still",
+     "start": 89.968,
+     "end": 90.194
+    }
+   ],
+   "start": 89.938,
+   "end": 90.254,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "burning",
+     "start": 90.194,
+     "end": 91.142
+    }
+   ],
+   "start": 90.164,
+   "end": 91.202,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "My",
+     "start": 91.382,
+     "end": 91.594
+    }
+   ],
+   "start": 91.352,
+   "end": 91.654,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "grandfather",
+     "start": 91.594,
+     "end": 92.228
+    }
+   ],
+   "start": 91.564,
+   "end": 92.288,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "never",
+     "start": 92.228,
+     "end": 92.651
+    }
+   ],
+   "start": 92.198,
+   "end": 92.711,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "rang",
+     "start": 92.651,
+     "end": 92.863
+    }
+   ],
+   "start": 92.621,
+   "end": 92.923,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "again",
+     "start": 92.863,
+     "end": 93.751
+    }
+   ],
+   "start": 92.833,
+   "end": 93.811,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "He",
+     "start": 93.751,
+     "end": 93.962
+    }
+   ],
+   "start": 93.721,
+   "end": 94.022,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "sat",
+     "start": 93.962,
+     "end": 94.174
+    }
+   ],
+   "start": 93.932,
+   "end": 94.234,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "by",
+     "start": 94.174,
+     "end": 94.386
+    }
+   ],
+   "start": 94.144,
+   "end": 94.446,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 94.386,
+     "end": 94.597
+    }
+   ],
+   "start": 94.356,
+   "end": 94.657,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "window",
+     "start": 94.597,
+     "end": 95.02
+    }
+   ],
+   "start": 94.567,
+   "end": 95.08,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "and",
+     "start": 95.02,
+     "end": 95.232
+    }
+   ],
+   "start": 94.99,
+   "end": 95.292,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "looked",
+     "start": 95.232,
+     "end": 95.655
+    }
+   ],
+   "start": 95.202,
+   "end": 95.715,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "at",
+     "start": 95.655,
+     "end": 95.866
+    }
+   ],
+   "start": 95.625,
+   "end": 95.926,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 95.866,
+     "end": 96.078
+    }
+   ],
+   "start": 95.836,
+   "end": 96.138,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "water",
+     "start": 96.078,
+     "end": 96.966
+    }
+   ],
+   "start": 96.048,
+   "end": 97.026,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "Then",
+     "start": 97.206,
+     "end": 97.42
+    }
+   ],
+   "start": 97.176,
+   "end": 97.48,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "he",
+     "start": 97.42,
+     "end": 97.635
+    }
+   ],
+   "start": 97.39,
+   "end": 97.695,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "told",
+     "start": 97.635,
+     "end": 97.849
+    }
+   ],
+   "start": 97.605,
+   "end": 97.909,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "me",
+     "start": 97.849,
+     "end": 98.064
+    }
+   ],
+   "start": 97.819,
+   "end": 98.124,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 98.064,
+     "end": 98.278
+    }
+   ],
+   "start": 98.034,
+   "end": 98.338,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rest",
+     "start": 98.278,
+     "end": 98.493
+    }
+   ],
+   "start": 98.248,
+   "end": 98.553,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "of",
+     "start": 98.493,
+     "end": 98.707
+    }
+   ],
+   "start": 98.463,
+   "end": 98.767,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 98.707,
+     "end": 98.922
+    }
+   ],
+   "start": 98.677,
+   "end": 98.982,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "rule",
+     "start": 98.922,
+     "end": 99.608
+    }
+   ],
+   "start": 98.892,
+   "end": 99.668,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "The",
+     "start": 99.608,
+     "end": 99.822
+    }
+   ],
+   "start": 99.578,
+   "end": 99.882,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "part",
+     "start": 99.822,
+     "end": 100.037
+    }
+   ],
+   "start": 99.792,
+   "end": 100.097,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "he",
+     "start": 100.037,
+     "end": 100.251
+    }
+   ],
+   "start": 100.007,
+   "end": 100.311,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "had",
+     "start": 100.251,
+     "end": 100.466
+    }
+   ],
+   "start": 100.221,
+   "end": 100.526,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "kept",
+     "start": 100.466,
+     "end": 100.68
+    }
+   ],
+   "start": 100.436,
+   "end": 100.74,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 100.68,
+     "end": 100.895
+    }
+   ],
+   "start": 100.65,
+   "end": 100.955,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "last",
+     "start": 100.895,
+     "end": 101.581
+    }
+   ],
+   "start": 100.865,
+   "end": 101.641,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "A",
+     "start": 101.821,
+     "end": 101.991
+    }
+   ],
+   "start": 101.791,
+   "end": 102.051,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "bell",
+     "start": 101.991,
+     "end": 102.16
+    }
+   ],
+   "start": 101.961,
+   "end": 102.22,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "rung",
+     "start": 102.16,
+     "end": 102.33
+    }
+   ],
+   "start": 102.13,
+   "end": 102.39,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 102.33,
+     "end": 102.5
+    }
+   ],
+   "start": 102.3,
+   "end": 102.56,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "nothing",
+     "start": 102.5,
+     "end": 102.839
+    }
+   ],
+   "start": 102.47,
+   "end": 102.899,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "must",
+     "start": 102.839,
+     "end": 103.009
+    }
+   ],
+   "start": 102.809,
+   "end": 103.069,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "be",
+     "start": 103.009,
+     "end": 103.179
+    }
+   ],
+   "start": 102.979,
+   "end": 103.239,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "paid",
+     "start": 103.179,
+     "end": 103.348
+    }
+   ],
+   "start": 103.149,
+   "end": 103.408,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 103.348,
+     "end": 103.891
+    }
+   ],
+   "start": 103.318,
+   "end": 103.951,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "It",
+     "start": 103.891,
+     "end": 104.061
+    }
+   ],
+   "start": 103.861,
+   "end": 104.121,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "takes",
+     "start": 104.061,
+     "end": 104.401
+    }
+   ],
+   "start": 104.031,
+   "end": 104.461,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "a",
+     "start": 104.401,
+     "end": 104.57
+    }
+   ],
+   "start": 104.371,
+   "end": 104.63,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "ringer",
+     "start": 104.57,
+     "end": 105.283
+    }
+   ],
+   "start": 104.54,
+   "end": 105.343,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 105.523,
+     "end": 105.869
+    }
+   ],
+   "start": 105.493,
+   "end": 105.929,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "have",
+     "start": 105.869,
+     "end": 106.215
+    }
+   ],
+   "start": 105.839,
+   "end": 106.275,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "been",
+     "start": 106.215,
+     "end": 106.561
+    }
+   ],
+   "start": 106.185,
+   "end": 106.621,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 106.561,
+     "end": 106.908
+    }
+   ],
+   "start": 106.531,
+   "end": 106.968,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "ringer",
+     "start": 106.908,
+     "end": 107.6
+    }
+   ],
+   "start": 106.878,
+   "end": 107.66,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "now",
+     "start": 107.6,
+     "end": 107.946
+    }
+   ],
+   "start": 107.57,
+   "end": 108.006,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "for",
+     "start": 107.946,
+     "end": 108.292
+    }
+   ],
+   "start": 107.916,
+   "end": 108.352,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "thirty",
+     "start": 108.292,
+     "end": 108.984
+    }
+   ],
+   "start": 108.262,
+   "end": 109.044,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "years",
+     "start": 108.984,
+     "end": 110.092
+    }
+   ],
+   "start": 108.954,
+   "end": 110.152,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 110.332,
+     "end": 110.47
+    }
+   ],
+   "start": 110.302,
+   "end": 110.53,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "ring",
+     "start": 110.47,
+     "end": 110.608
+    }
+   ],
+   "start": 110.44,
+   "end": 110.668,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 110.608,
+     "end": 110.746
+    }
+   ],
+   "start": 110.578,
+   "end": 110.806,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "true",
+     "start": 110.746,
+     "end": 111.188
+    }
+   ],
+   "start": 110.716,
+   "end": 111.248,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 111.188,
+     "end": 111.326
+    }
+   ],
+   "start": 111.158,
+   "end": 111.386,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "know",
+     "start": 111.326,
+     "end": 111.464
+    }
+   ],
+   "start": 111.296,
+   "end": 111.524,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "every",
+     "start": 111.464,
+     "end": 111.879
+    }
+   ],
+   "start": 111.434,
+   "end": 111.939,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "name",
+     "start": 111.879,
+     "end": 112.017
+    }
+   ],
+   "start": 111.849,
+   "end": 112.077,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 112.017,
+     "end": 112.155
+    }
+   ],
+   "start": 111.987,
+   "end": 112.215,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "has",
+     "start": 112.155,
+     "end": 112.293
+    }
+   ],
+   "start": 112.125,
+   "end": 112.353,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "called",
+     "start": 112.293,
+     "end": 112.873
+    }
+   ],
+   "start": 112.263,
+   "end": 112.933,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "But",
+     "start": 113.113,
+     "end": 113.402
+    }
+   ],
+   "start": 113.083,
+   "end": 113.462,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "some",
+     "start": 113.402,
+     "end": 113.69
+    }
+   ],
+   "start": 113.372,
+   "end": 113.75,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "nights",
+     "start": 113.69,
+     "end": 114.239
+    }
+   ],
+   "start": 113.66,
+   "end": 114.299,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "when",
+     "start": 114.239,
+     "end": 114.528
+    }
+   ],
+   "start": 114.209,
+   "end": 114.588,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 114.528,
+     "end": 114.816
+    }
+   ],
+   "start": 114.498,
+   "end": 114.876,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "wind",
+     "start": 114.816,
+     "end": 115.105
+    }
+   ],
+   "start": 114.786,
+   "end": 115.165,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "comes",
+     "start": 115.105,
+     "end": 115.682
+    }
+   ],
+   "start": 115.075,
+   "end": 115.742,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "off",
+     "start": 115.682,
+     "end": 115.971
+    }
+   ],
+   "start": 115.652,
+   "end": 116.031,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "the",
+     "start": 115.971,
+     "end": 116.26
+    }
+   ],
+   "start": 115.941,
+   "end": 116.32,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "water",
+     "start": 116.26,
+     "end": 117.097
+    }
+   ],
+   "start": 116.23,
+   "end": 117.157,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 117.097,
+     "end": 117.386
+    }
+   ],
+   "start": 117.067,
+   "end": 117.446,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "hear",
+     "start": 117.386,
+     "end": 117.674
+    }
+   ],
+   "start": 117.356,
+   "end": 117.734,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 117.674,
+     "end": 117.963
+    }
+   ],
+   "start": 117.644,
+   "end": 118.023,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "ring",
+     "start": 117.963,
+     "end": 118.252
+    }
+   ],
+   "start": 117.933,
+   "end": 118.312,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "once",
+     "start": 118.252,
+     "end": 118.8
+    }
+   ],
+   "start": 118.222,
+   "end": 118.86,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "all",
+     "start": 118.8,
+     "end": 119.089
+    }
+   ],
+   "start": 118.77,
+   "end": 119.149,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "by",
+     "start": 119.089,
+     "end": 119.378
+    }
+   ],
+   "start": 119.059,
+   "end": 119.438,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "itself",
+     "start": 119.378,
+     "end": 120.59
+    }
+   ],
+   "start": 119.348,
+   "end": 120.65,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "And",
+     "start": 120.83,
+     "end": 121.045
+    }
+   ],
+   "start": 120.8,
+   "end": 121.105,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "I",
+     "start": 121.045,
+     "end": 121.26
+    }
+   ],
+   "start": 121.015,
+   "end": 121.32,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "know",
+     "start": 121.26,
+     "end": 121.475
+    }
+   ],
+   "start": 121.23,
+   "end": 121.535,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "it",
+     "start": 121.475,
+     "end": 121.69
+    }
+   ],
+   "start": 121.445,
+   "end": 121.75,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "is",
+     "start": 121.69,
+     "end": 121.905
+    }
+   ],
+   "start": 121.66,
+   "end": 121.965,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "not",
+     "start": 121.905,
+     "end": 122.12
+    }
+   ],
+   "start": 121.875,
+   "end": 122.18,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "calling",
+     "start": 122.12,
+     "end": 122.551
+    }
+   ],
+   "start": 122.09,
+   "end": 122.611,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "anyone",
+     "start": 122.551,
+     "end": 122.981
+    }
+   ],
+   "start": 122.521,
+   "end": 123.041,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "home",
+     "start": 122.981,
+     "end": 123.669
+    }
+   ],
+   "start": 122.951,
+   "end": 123.729,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "It",
+     "start": 123.909,
+     "end": 124.042
+    }
+   ],
+   "start": 123.879,
+   "end": 124.102,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "is",
+     "start": 124.042,
+     "end": 124.176
+    }
+   ],
+   "start": 124.012,
+   "end": 124.236,
+   "stress": false
+  },
+  {
+   "words": [
+    {
+     "text": "calling",
+     "start": 124.176,
+     "end": 124.443
+    }
+   ],
+   "start": 124.146,
+   "end": 124.503,
+   "stress": true
+  },
+  {
+   "words": [
+    {
+     "text": "me",
+     "start": 124.443,
+     "end": 124.87
+    }
+   ],
+   "start": 124.413,
+   "end": 124.93,
+   "stress": false
+  }
+ ]
 }

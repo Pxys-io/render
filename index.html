@@ -1,9 +1,34 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Anton';src:url('/fonts/Anton-Regular.ttf') format('truetype');font-weight:400;font-style:normal;}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block;position:absolute;top:0;left:0}
+#cap{position:absolute;left:0;right:0;bottom:250px;text-align:center;font-family:'Anton',sans-serif;
+     padding:0 60px;pointer-events:none}
+#lineWrap{display:inline-block}
+.line{display:none;line-height:1.06}
+.line.on{display:block}
+.w{display:inline-block;color:#fff;font-size:132px;letter-spacing:0.5px;text-transform:uppercase;
+   margin:0 8px;transform-origin:50% 60%;transition:color .05s linear;
+   text-shadow:
+     -6px -6px 0 #000, 6px -6px 0 #000, -6px 6px 0 #000, 6px 6px 0 #000,
+     0 -7px 0 #000, 0 7px 0 #000, -7px 0 0 #000, 7px 0 0 #000,
+     -4px -7px 0 #000, 4px -7px 0 #000, -4px 7px 0 #000, 4px 7px 0 #000;
+}
+.w.stress{color:#ffd400}
+.w.pop{transform:scale(1.05)}
+#vig{position:absolute;inset:0;pointer-events:none;
+     background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.55) 100%);}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none;opacity:1}
+</style>
 <script type="importmap">
 {"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
 </script>
 </head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<div id="vig"></div>
+<div id="cap"></div>
+<div id="fade"></div>
 <script type="module" src="/scene.js"></script>
 </body></html>
