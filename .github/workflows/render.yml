@@ -76,6 +76,14 @@ jobs:
           echo "collected $N frames, expected $TOTAL_FRAMES"
           if [ "$N" -ne "$TOTAL_FRAMES" ]; then echo "frame count mismatch"; exit 1; fi
 
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
       - name: Encode
         run: |
           ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i audio/mix.wav \
