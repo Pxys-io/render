@@ -68,36 +68,59 @@ export function makeActor(key, opts = {}){
     if (hairMeshes.length && hairMeshes[0].material && hairMeshes[0].material.color) colour = hairMeshes[0].material.color.clone().multiplyScalar(0.62);
     for (const h of hairMeshes) h.visible = false;
     const capMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.62, metalness: 0.03 });
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(Math.max(hs.x, hs.z) * 0.52, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.46), capMat);
-    cap.scale.set(1.06, 0.72, 1.10);
-    cap.position.set(hc.x, hb.max.y - hs.y * 0.10, hc.z);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(Math.max(hs.x, hs.z) * 0.60, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), capMat);
+    cap.scale.set(1.00, 0.80, 0.98);
+    cap.position.set(hc.x, hb.max.y - hs.y * 0.20, hc.z - hs.z * 0.06);
+    cap.rotation.x = -0.10;
     cap.castShadow = true; cap.receiveShadow = true;
     cap.name = 'HairCap';
     model.add(cap);
     // a hairline is not a straight edge: one shaped plane across the brow, lower on one side
-    const fringe = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.92, hs.y * 0.16, hs.z * 0.30), capMat);
-    fringe.position.set(hc.x - hs.x * 0.03, hb.max.y - hs.y * 0.40, hc.z + hs.z * 0.18);
-    fringe.rotation.z = 0.16; fringe.rotation.x = -0.18;
-    fringe.castShadow = true; fringe.name = 'HairFringe';
-    model.add(fringe);
+    // hairline: two planes at different angles, the lower one coming down past the brow on one side
+    const fringeA = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.66, hs.y * 0.15, hs.z * 0.26), capMat);
+    fringeA.position.set(hc.x - hs.x * 0.16, hb.max.y - hs.y * 0.22, hc.z + hs.z * 0.16);
+    fringeA.rotation.set(-0.22, 0.10, 0.20); fringeA.castShadow = true; fringeA.name = 'HairFringeA';
+    const fringeB = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.40, hs.y * 0.26, hs.z * 0.22), capMat);
+    fringeB.position.set(hc.x + hs.x * 0.22, hb.max.y - hs.y * 0.34, hc.z + hs.z * 0.12);
+    fringeB.rotation.set(-0.10, -0.16, -0.26); fringeB.castShadow = true; fringeB.name = 'HairFringeB';
+    model.add(fringeA); model.add(fringeB);
 
-    // face geometry: a face is a shape, not a decal. Brow ridge, nose, mouth and eye sockets
-    // are built from the head's own bounding box so every character gets them in proportion.
+    // face geometry: a face is a shape, not a decal. Everything is sized from the head's own box.
     const skin = new THREE.MeshStandardMaterial({ color: colour.clone().lerp(new THREE.Color(0xd8a882), 0.86), roughness: 0.72 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.5 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.55 });
+    const white = new THREE.MeshStandardMaterial({ color: 0xf2f0e8, roughness: 0.28 });
     const front = hb.max.z;
-    const add = (geo, mat, x, y, z, rz = 0, rx = 0, name = 'FacePart') => {
+    const parts = [];
+    const add = (geo, mat, x, y, z, rz = 0, rx = 0, name = 'FacePart', rz2 = 0) => {
       const m = new THREE.Mesh(geo, mat);
-      m.position.set(x, y, z); m.rotation.z = rz; m.rotation.x = rx;
-      m.castShadow = true; m.name = name; model.add(m); return m;
+      m.position.set(x, y, z); m.rotation.set(rx, rz2, rz);
+      m.castShadow = true; m.name = name; model.add(m); parts.push(m); return m;
     };
-    add(new THREE.BoxGeometry(hs.x * 0.78, hs.y * 0.09, hs.z * 0.14), skin, hc.x, hc.y + hs.y * 0.20, front + hs.z * 0.04, 0, 0, 'Brow');
-    add(new THREE.BoxGeometry(hs.x * 0.13, hs.y * 0.20, hs.z * 0.22), skin, hc.x, hc.y + hs.y * 0.02, front + hs.z * 0.10, 0, 0, 'Nose');
-    add(new THREE.BoxGeometry(hs.x * 0.30, hs.y * 0.055, hs.z * 0.10), dark, hc.x, hc.y - hs.y * 0.20, front + hs.z * 0.04, 0, 0, 'Mouth');
+    // brow: narrower than the head and inset, so it never runs proud of the silhouette
+    add(new THREE.BoxGeometry(hs.x * 0.62, hs.y * 0.075, hs.z * 0.10), skin, hc.x, hc.y + hs.y * 0.19, front - hs.z * 0.01, 0, 0, 'Brow');
+    // bridge: joins the brow to the nose so they read as one form
+    add(new THREE.BoxGeometry(hs.x * 0.14, hs.y * 0.16, hs.z * 0.16), skin, hc.x, hc.y + hs.y * 0.09, front + hs.z * 0.03, 0, 0, 'NoseBridge');
+    // nose: more depth, and it sits proud of the face plane
+    add(new THREE.BoxGeometry(hs.x * 0.15, hs.y * 0.20, hs.z * 0.30), skin, hc.x, hc.y - hs.y * 0.03, front + hs.z * 0.13, 0, 0, 'Nose');
+    add(new THREE.BoxGeometry(hs.x * 0.30, hs.y * 0.05, hs.z * 0.10), dark, hc.x, hc.y - hs.y * 0.21, front + hs.z * 0.03, 0, 0, 'Mouth');
     for (const sx of [-1, 1]) {
-      add(new THREE.SphereGeometry(hs.x * 0.105, 12, 8), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.10, front - hs.z * 0.02, 0, 0, 'EyeSocket');
-      add(new THREE.SphereGeometry(hs.x * 0.048, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf0f0ea, roughness: 0.3 }), hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.10, front + hs.z * 0.01, 0, 0, 'Eye');
+      // socket: a shallow dark disc, not a hole; the eye sits proud of it and catches the key
+      const sock = add(new THREE.SphereGeometry(hs.x * 0.115, 14, 10), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.005, 0, 0, 'EyeSocket');
+      sock.scale.z = 0.38;
+      add(new THREE.SphereGeometry(hs.x * 0.062, 12, 10), white, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.055, 0, 0, 'Eye');
+      add(new THREE.SphereGeometry(hs.x * 0.026, 10, 8), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.09, front + hs.z * 0.105, 0, 0, 'Pupil');
     }
+
+    // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
+    // down by the same factor about the head's own centre, so proportions inside the face hold.
+    const k = 0.84;
+    const shrink = (obj) => {
+      obj.position.set(hc.x + (obj.position.x - hc.x) * k, hc.y + (obj.position.y - hc.y) * k, hc.z + (obj.position.z - hc.z) * k);
+      obj.scale.multiplyScalar(k);
+    };
+    headMesh.scale.multiplyScalar(k); shrink(headMesh);
+    shrink(cap); shrink(fringeA); shrink(fringeB);
+    for (const p2 of parts) shrink(p2);
   }
 
   // hands: an arm that ends in a cut plane reads as a white box, so each forearm gets a block
