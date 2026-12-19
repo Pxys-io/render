@@ -30,17 +30,31 @@ scene.background = new THREE.Color(0x2b2f36);
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
 
 // lights: warm key from front-left, cool rim behind
-const key = new THREE.DirectionalLight(0xffe3c0, 2.6); key.position.set(-0.7, 0.9, 1.1);
-const rim = new THREE.DirectionalLight(0x9fc4ff, 1.4); rim.position.set(0.8, 0.5, -1.0);
-const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(1.0, -0.2, 0.6);
-scene.add(key, rim, fill, new THREE.HemisphereLight(0xbfd4ff, 0x2a2118, 0.6));
+const key = new THREE.DirectionalLight(0xffe3c0, 2.4); key.position.set(-0.7, 0.9, 1.1);
+const rim = new THREE.DirectionalLight(0xbcd6ff, 2.1); rim.position.set(0.8, 0.75, -1.05);
+const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(1.0, -0.2, 0.6);
+const top = new THREE.DirectionalLight(0xfff0d8, 0.75); top.position.set(-0.2, 1.2, -0.4);
+scene.add(key, rim, fill, top, new THREE.HemisphereLight(0xbfd4ff, 0x2a2118, 0.55));
 
 // --- our standard head, same construction as scene.js avatar()
 const bust = new THREE.Group(); scene.add(bust);
 const skin = new THREE.MeshStandardMaterial({ color: 0xe6b892, roughness: 0.62 });
 const cloth = new THREE.MeshStandardMaterial({ color: 0x3a4450, roughness: 0.8 });
 const head = new THREE.Group(); head.userData.headSize = HEAD; head.userData.headWidth = HEADW; head.userData.headDepth = HEADD; head.userData.hairColor = 0x2a1a12; bust.add(head);
-const skull = new THREE.Mesh(new RoundedBoxGeometry(HEADW, HEAD, HEADD, 8, HEADW * 0.30), skin); head.add(skull);
+const skullGeo = new RoundedBoxGeometry(HEADW, HEAD, HEADD, 8, HEADW * 0.15);
+{ // jaw taper and a softly rounded crown, so the front stays a flat face plane
+  const pos = skullGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const t = Math.max(-1, Math.min(1, y / (HEAD / 2)));
+    const jaw = 1 - 0.11 * Math.pow(Math.max(0, -t), 1.4);
+    const crown = 1 - 0.05 * Math.pow(Math.max(0, t - 0.55) / 0.45, 1.6);
+    const k = jaw * crown;
+    pos.setX(i, x * k); pos.setZ(i, z * k);
+  }
+  skullGeo.computeVertexNormals();
+}
+const skull = new THREE.Mesh(skullGeo, skin); head.add(skull);
 const neck = new THREE.Mesh(new RoundedBoxGeometry(HEADW * 0.46, HEAD * 0.26, HEADW * 0.46, 2, HEAD * 0.05), skin);
 neck.position.set(0, -HEAD * 0.60, 0); bust.add(neck);
 const shoulders = new THREE.Mesh(new RoundedBoxGeometry(HEADW * 2.3, HEAD * 0.42, HEADW * 0.9, 3, HEAD * 0.07), cloth);
@@ -54,9 +68,8 @@ function eyeTexture(open, wide){
   if (FACE[k]) return FACE[k];
   const t = cvTex(64, 64, g => {
     g.clearRect(0, 0, 64, 64);
-    g.fillStyle = '#f4f1ea'; g.beginPath(); g.ellipse(32, 32, 24 * wide, 27, 0, 0, 7); g.fill();
-    g.fillStyle = '#2a1e1a'; g.beginPath(); g.ellipse(32, 34, 13 * wide, 16, 0, 0, 7); g.fill();
-    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(27, 27, 4, 5, 0, 0, 7); g.fill();
+    g.fillStyle = '#1c1512'; g.beginPath(); g.ellipse(32, 32, 22 * wide, 26, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.ellipse(25, 24, 3.2, 3.8, 0, 0, 7); g.fill();
   });
   FACE[k] = t; return t;
 }
@@ -94,10 +107,10 @@ function buildFace(seed){
   const r = rnd(seed * 7 + 3);
   const eyeOpen = 0.9 + r() * 0.35, eyeWide = 0.88 + r() * 0.3;
   const gap = HEADW * (0.17 + r() * 0.05);
-  const eyeH = HEAD * (0.15 + r() * 0.05);
+  const eyeH = HEAD * (0.075 + r() * 0.022);
   const eyeMat = new THREE.MeshBasicMaterial({ map: eyeTexture(eyeOpen, eyeWide), transparent: true, depthWrite: false });
-  decal(eyeH * 1.35, eyeH, eyeMat, -gap, HEAD * (0.02 + r() * 0.02));
-  decal(eyeH * 1.35, eyeH, eyeMat,  gap, HEAD * (0.02 + r() * 0.02));
+  decal(eyeH * 1.2, eyeH, eyeMat, -gap, HEAD * (0.03 + r() * 0.02));
+  decal(eyeH * 1.2, eyeH, eyeMat,  gap, HEAD * (0.03 + r() * 0.02));
   const browAngle = -0.35 + r() * 0.7, browThick = 5 + r() * 3, browArch = 0.35 + r() * 0.4;
   const browMat = new THREE.MeshBasicMaterial({ map: browTexture(browAngle, browThick, browArch), transparent: true, depthWrite: false });
   const browY = HEAD * (0.105 + r() * 0.02);

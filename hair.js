@@ -51,7 +51,7 @@ function rnd(seed){
 }
 
 function hairMaterial(color){
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.0, side: THREE.DoubleSide, flatShading: false });
+  return new THREE.MeshStandardMaterial({ color, roughness: 0.46, metalness: 0.0, side: THREE.DoubleSide, flatShading: false });
 }
 
 // Fits one vendored mesh to the head box and parents it to `head`.
