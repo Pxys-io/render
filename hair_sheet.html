@@ -33,7 +33,7 @@ const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 50);
 const key = new THREE.DirectionalLight(0xffe3c0, 2.4); key.position.set(-0.7, 0.9, 1.1);
 const rim = new THREE.DirectionalLight(0xbcd6ff, 2.1); rim.position.set(0.8, 0.75, -1.05);
 const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(1.0, -0.2, 0.6);
-const top = new THREE.DirectionalLight(0xfff0d8, 0.6); top.position.set(-0.2, 1.2, -0.4);
+const top = new THREE.DirectionalLight(0xfff0d8, 0.45); top.position.set(-0.2, 1.2, -0.4);
 scene.add(key, rim, fill, top, new THREE.HemisphereLight(0xbfd4ff, 0x2a2118, 0.55));
 
 // --- our standard head, same construction as scene.js avatar()
