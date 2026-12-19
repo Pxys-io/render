@@ -1551,6 +1551,19 @@
    "note": "",
    "sea": 1,
    "rain": 0
+  },
+  {
+   "i": 119,
+   "name": "qh_endcard#0",
+   "base": "qh_endcard",
+   "v": 0,
+   "start": 170.19,
+   "end": 174.19,
+   "dur": 4.0,
+   "subject": "card",
+   "note": "end card",
+   "sea": 0,
+   "rain": 0
   }
  ],
  "lines": [
@@ -4018,5 +4031,6 @@
    "start": 166.71,
    "dur": 3.48
   }
- ]
+ ],
+ "title": "THE QUIET HOUR"
 }

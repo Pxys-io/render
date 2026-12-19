@@ -256,6 +256,7 @@ function headHitsCaption(p,h,subjGroup){
   return unoccluded(mid, subjGroup);
 }
 function checkSubject(s){
+  if(s.subject==='card') return null;          // the card is the frame; there is nothing to look for
   // a group subject is in frame when any of its members is
   if(s.subject==='crowd'){
     const vis=crowd.filter(c=>c.group.visible);
@@ -627,8 +628,10 @@ function fadeOpacity(t){
   return 0;
 }
 
-fetch('/timeline.json').then(r=>r.json()).then(j=>{
-  TL=j; buildCaptions();
+// the end card is drawn on a canvas, and a canvas will silently fall back to Helvetica if the
+// face has not loaded yet, so the page is not ready until Anton is
+Promise.all([document.fonts.load('700 118px Anton').catch(()=>null), fetch('/timeline.json').then(r=>r.json())]).then(([_f,j])=>{
+  TL=j; window.FILM_TITLE=j.title||'THE FILM'; buildCaptions();
   try{ addContactShadows(world,2.4); }catch(e){}
   window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
   window.SHOTSUBJECTS=()=>TL.shots.map(s=>(s.subject===undefined?null:s.subject));

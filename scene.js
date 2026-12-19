@@ -2234,6 +2234,60 @@ SH.qh_pair=(t,D)=>{
   // heads filling the frame against a pale wall
   camIn(CITY_POS,V(7.20-0.3*k,2.90,11.60-0.4*k), V(0.30,1.75,3.40), 34); shake(t,0.002);
 };
+
+// ---- the end card -------------------------------------------------------------------------
+// A film that stops on a mid-scene frame with nothing after it reads as an unfinished export.
+// The card is drawn in the page, not in ffmpeg, so it is part of the cut and every film gets it
+// from the same place. The title comes from timeline.json; the line under it is the call to
+// action, and it stays empty until the film's owner says what it should say.
+SH.qh_endcard=(t,D)=>{
+  world.visible=false; hall.visible=false; city.visible=false; cottageIn.visible=false;
+  towerIn.visible=false; bedroom.visible=false; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); dog.visible=false; walker.group.visible=false;
+  lightsOff();
+  hemi.intensity=0; fillL.intensity=0; rimL.intensity=0;
+  scene.background=new THREE.Color(0x07080a);
+  setFog(0x07080a,0.0);
+  cam.position.set(0,2,6.2); cam.up.set(0,1,0); cam.lookAt(0,2,0);
+  cam.fov=40; cam.updateProjectionMatrix();
+  if(!window.__card){
+    const W2=1080,H2=1920;
+    const tex=cvTex(W2,H2,(g)=>{
+      g.fillStyle='#07080a'; g.fillRect(0,0,W2,H2);
+      const vg=g.createRadialGradient(W2/2,H2*0.46,80,W2/2,H2*0.46,W2*0.95);
+      vg.addColorStop(0,'rgba(28,30,36,0.95)'); vg.addColorStop(1,'rgba(7,8,10,1)');
+      g.fillStyle=vg; g.fillRect(0,0,W2,H2);
+      const title=(window.FILM_TITLE||'THE FILM').toUpperCase();
+      g.textAlign='center'; g.textBaseline='middle';
+      // the title is set in the same face as the captions, so the card belongs to the film
+      const size=title.length>16?92:118;
+      g.font=`${size}px Anton, sans-serif`;
+      g.fillStyle='#f4f1ea';
+      g.shadowColor='rgba(0,0,0,0.85)'; g.shadowBlur=24;
+      const lines=title.split(' ');
+      let y=H2*0.46-(lines.length-1)*size*0.62;
+      for(const ln of lines){ g.fillText(ln,W2/2,y); y+=size*1.24; }
+      g.shadowBlur=0;
+      const ruleY=H2*0.46+(lines.length)*size*0.78;
+      g.fillStyle='rgba(244,241,234,0.55)';
+      g.fillRect(W2*0.36,ruleY,W2*0.28,3);
+      const cta=(window.CARD_CTA||'').toUpperCase();
+      if(cta){
+        g.font='34px Anton, sans-serif';
+        g.fillStyle='rgba(244,241,234,0.82)';
+        g.fillText(cta,W2/2,ruleY+96);
+      }
+    });
+    const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:1,fog:false,depthTest:false,depthWrite:false});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(3.7,6.6),mat);
+    m.position.set(0,2,0); m.renderOrder=999; scene.add(m); window.__card=m;
+  }
+  window.__card.visible=true;
+  const k=clamp(t/Math.max(D,0.001),0,1);
+  window.__card.material.opacity=clamp(t/0.55,0,1);          // fade up from black, not a pop
+  const s=1.015-0.015*smooth(k);
+  window.__card.scale.set(s,s,1);
+};
 // ================================================================ POST STACK
 // One shared look for every film: HDRI sky + image-based lighting, ACES tone
 // mapping, ground-truth ambient occlusion, restrained bloom, depth of field,
@@ -2595,6 +2649,7 @@ function headHitsCaption(p,h,subjGroup){
   return unoccluded(mid, subjGroup);
 }
 function checkSubject(s){
+  if(s.subject==='card') return null;          // the card is the frame; there is nothing to look for
   // a group subject is in frame when any of its members is
   if(s.subject==='crowd'){
     const vis=crowd.filter(c=>c.group.visible);
@@ -2966,8 +3021,10 @@ function fadeOpacity(t){
   return 0;
 }
 
-fetch('/timeline.json').then(r=>r.json()).then(j=>{
-  TL=j; buildCaptions();
+// the end card is drawn on a canvas, and a canvas will silently fall back to Helvetica if the
+// face has not loaded yet, so the page is not ready until Anton is
+Promise.all([document.fonts.load('700 118px Anton').catch(()=>null), fetch('/timeline.json').then(r=>r.json())]).then(([_f,j])=>{
+  TL=j; window.FILM_TITLE=j.title||'THE FILM'; buildCaptions();
   try{ addContactShadows(world,2.4); }catch(e){}
   window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
   window.SHOTSUBJECTS=()=>TL.shots.map(s=>(s.subject===undefined?null:s.subject));
