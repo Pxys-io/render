@@ -448,7 +448,7 @@ function avatar(cfg){
   const darkM=M(0x1a1614,{roughness:0.7});
   const metalM=M(0x9a8a5a,{roughness:0.34,metalness:0.75});
   const trim=clothMat(cfg.trim??(cfg.cloth??0x2f6bd8),{roughness:0.78});
-  const hipY=0.76, torsoH=0.60, torsoW=0.74, torsoD=0.36, headS=0.54;
+  const hipY=0.80, torsoH=0.66, torsoW=0.74, torsoD=0.36, headS=0.42;
   // ---- legs: thigh, shin, boot with sole and cuff
   const legMk=(x)=>{
     const leg=new THREE.Group(); leg.position.set(x,hipY,0); g.add(leg);
@@ -472,8 +472,16 @@ function avatar(cfg){
   for(let i=0;i<3;i++){ rbox(0.022,0.022,0.02,0.008,metalM,0,hipY+torsoH*0.72-i*0.13,torsoD/2+0.005,g); }
   // ---- head
   const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headS/2+0.10,0); g.add(head);
-  rbox(headS*0.86,headS*1.02,headS*0.98,0.075,skin,0,0.01,0,head);   // skull, narrower than shoulders
-  rbox(headS*0.72,headS*0.30,headS*0.90,0.055,skin,0,-headS*0.42,0.01,head); // jaw, tapered
+  { // single tapered head: bottom vertices pulled in so the jaw flows into the cheek
+    const geo=new RoundedBoxGeometry(headS*0.90,headS*1.06,headS*1.00,3,headS*0.10);
+    const pos=geo.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const y=pos.getY(i);
+      if(y<0){ const k=1+ (y/(headS*0.53))*0.30; pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*(0.5+ (k*0.5)) ); }
+    }
+    pos.needsUpdate=true; geo.computeVertexNormals();
+    const hm2=new THREE.Mesh(geo,skin); hm2.castShadow=true; hm2.receiveShadow=true; head.add(hm2);
+  }
   rbox(0.09,0.11,0.09,0.03,skin,0,-0.045,headS/2+0.02,head);          // nose
   rbox(0.05,0.11,0.09,0.022,skin,-headS/2-0.005,0.01,0,head);         // ear L
   rbox(0.05,0.11,0.09,0.022,skin,headS/2+0.005,0.01,0,head);          // ear R
@@ -515,17 +523,21 @@ function avatar(cfg){
   }
   if(cfg.skirt){
     const sm=clothMat(cfg.skirt,{roughness:0.9});
-    const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.54,0.64,14,1,false),sm);
-    sk.position.set(0,hipY-0.16,0); sk.castShadow=true; sk.receiveShadow=true; g.add(sk);
-    const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.545,0.55,0.05,14),darkM);
-    hem.position.set(0,hipY-0.46,0); g.add(hem);
+    const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.52,0.72,16,1,false),sm);
+    sk.position.set(0,hipY-0.10,0); sk.castShadow=true; sk.receiveShadow=true; g.add(sk);
+    const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.545,0.07,16),darkM);
+    hem.position.set(0,hipY-0.44,0); g.add(hem);
     legL.visible=false; legR.visible=false;
     rbox(0.10,0.22,0.10,0.03,skin,-0.14,hipY-0.55,0,g);
     rbox(0.10,0.22,0.10,0.03,skin,0.14,hipY-0.55,0,g);
   }
-  if(cfg.apron){
-    const am=rbox(0.50,0.54,0.035,0.012,M(cfg.apron,{roughness:0.95}),0,hipY+0.14,torsoD/2+0.02,g);
-    am.castShadow=false;
+  if(cfg.apron && !cfg.skirt){
+    const am=M(cfg.apron,{roughness:0.95});
+    rbox(0.40,0.46,0.05,0.02,am,0,hipY+0.10,torsoD/2+0.03,g);          // bib
+    rbox(0.055,0.34,0.05,0.015,am,-0.13,hipY+torsoH-0.04,torsoD/2+0.01,g); // strap L
+    rbox(0.055,0.34,0.05,0.015,am,0.13,hipY+torsoH-0.04,torsoD/2+0.01,g);  // strap R
+    rbox(0.62,0.30,0.06,0.02,am,0,hipY-0.12,torsoD/2+0.06,g);           // skirt of the apron
+    rbox(0.60,0.05,0.07,0.015,darkM,0,hipY-0.26,torsoD/2+0.07,g);       // apron hem
   }
   if(cfg.topHat){
     const hm=M(cfg.topHat,{roughness:0.55});
