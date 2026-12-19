@@ -79,11 +79,25 @@ export function makeActor(key, opts = {}){
       m.castShadow = true; m.receiveShadow = true; m.name = name; model.add(m); return m;
     };
     const capped = ['ethan','dark_cap_man','flat_cap_man'].includes(key);
-    const cap = capped ? null : slab(hs.x * 1.015, hs.y * 0.34, hs.z * 1.025, hc.x, hb.max.y - hs.y * 0.17, hc.z - hs.z * 0.04, 0.04, 0, 0, 'HairCrown');
-    const fringeA = capped ? null : slab(hs.x * 0.83, hs.y * 0.23, hs.z * 0.36, hc.x - hs.x * 0.12, hb.max.y - hs.y * 0.30, hc.z + hs.z * 0.36, -0.24, 0.10, 0.18, 'HairFringeA');
-    const templeL = capped ? null : slab(hs.x * 0.095, hs.y * 0.36, hs.z * 0.26, hc.x - hs.x * 0.46, hc.y + hs.y * 0.02, hc.z + hs.z * 0.12, 0, 0, 0.06, 'HairTempleL');
-    const templeR = capped ? null : slab(hs.x * 0.095, hs.y * 0.36, hs.z * 0.26, hc.x + hs.x * 0.46, hc.y + hs.y * 0.02, hc.z + hs.z * 0.12, 0, 0, -0.06, 'HairTempleR');
-    const nape = capped ? null : slab(hs.x * 0.90, hs.y * 0.34, hs.z * 0.22, hc.x, hc.y - hs.y * 0.10, hc.z - hs.z * 0.44, 0.10, 0, 0, 'HairNape');
+    // Hair is not a helmet: a parting off centre, locks of different lengths over the brow so the
+    // front edge is a broken line rather than one straight cut, a mass at the back that comes down
+    // past the nape, and strands in front of each ear. Five or six shaped masses, not a hundred.
+    const hairParts = [];
+    if (!capped) {
+      const partX = hc.x - hs.x * 0.16;                     // the parting sits left of centre
+      hairParts.push(slab(hs.x * 0.55, hs.y * 0.31, hs.z * 0.99, partX - hs.x * 0.12, hb.max.y - hs.y * 0.16, hc.z - hs.z * 0.05, 0.05, 0, 0.05, 'HairCrownL'));
+      hairParts.push(slab(hs.x * 0.50, hs.y * 0.28, hs.z * 0.98, partX + hs.x * 0.30, hb.max.y - hs.y * 0.19, hc.z - hs.z * 0.05, 0.06, 0, -0.14, 'HairCrownR'));
+      // three locks over the brow, each a different length and rake, so the edge is irregular
+      hairParts.push(slab(hs.x * 0.38, hs.y * 0.24, hs.z * 0.28, hc.x - hs.x * 0.30, hb.max.y - hs.y * 0.31, hc.z + hs.z * 0.32, -0.26, 0.12, 0.12, 'HairLockL'));
+      hairParts.push(slab(hs.x * 0.30, hs.y * 0.22, hs.z * 0.28, hc.x - hs.x * 0.02, hb.max.y - hs.y * 0.30, hc.z + hs.z * 0.38, -0.20, -0.06, -0.10, 'HairLockM'));
+      hairParts.push(slab(hs.x * 0.32, hs.y * 0.28, hs.z * 0.28, hc.x + hs.x * 0.30, hb.max.y - hs.y * 0.34, hc.z + hs.z * 0.32, -0.30, -0.14, -0.14, 'HairLockR'));
+      // a mass at the back that comes down past the nape
+      hairParts.push(slab(hs.x * 0.86, hs.y * 0.52, hs.z * 0.24, hc.x, hc.y - hs.y * 0.20, hc.z - hs.z * 0.43, 0.12, 0, 0, 'HairBack'));
+      // a strand in front of each ear
+      hairParts.push(slab(hs.x * 0.075, hs.y * 0.24, hs.z * 0.15, hc.x - hs.x * 0.47, hc.y + hs.y * 0.08, hc.z + hs.z * 0.16, 0, 0.08, 0.03, 'HairStrandL'));
+      hairParts.push(slab(hs.x * 0.075, hs.y * 0.22, hs.z * 0.15, hc.x + hs.x * 0.47, hc.y + hs.y * 0.04, hc.z + hs.z * 0.16, 0, -0.08, -0.03, 'HairStrandR'));
+    }
+    const cap = null, fringeA = null, templeL = null, templeR = null, nape = null;
 
     // face geometry: a face is a shape, not a decal. Everything is sized from the head's own box.
     const skin = new THREE.MeshStandardMaterial({ color: key === 'ginger_woman' ? 0xa77c6b : 0xefcfb4, roughness: 0.76 });
@@ -135,7 +149,7 @@ export function makeActor(key, opts = {}){
       const old = model.getObjectByName('Neck');
       if (old) old.visible = false;
       const neckTop = jawY + headH * 0.10, neckBot = jawY - headH * 0.62;
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.275, hs.x * 0.320, neckTop - neckBot, 16, 1), skin);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.185, hs.x * 0.215, neckTop - neckBot, 16, 1), skin);
       neck.position.set(hc.x, (neckTop + neckBot) / 2, hc.z - hs.z * 0.02);
       neck.scale.z = 1.22;                       // an oval, to cover the hole the export leaves
       neck.castShadow = true; neck.receiveShadow = true; neck.name = 'NeckMesh';
@@ -186,7 +200,7 @@ export function makeActor(key, opts = {}){
         movingHead.attach(part);
       }
     }
-    for (const part of [cap, fringeA, templeL, templeR, nape, ...parts].filter(Boolean)) {
+    for (const part of [...hairParts, ...parts].filter(Boolean)) {
       part.position.sub(seat).multiplyScalar(k).add(seat);
       part.scale.multiplyScalar(k);
       movingHead.attach(part); // preserve fit, then follow the same pivot when the actor turns
@@ -274,7 +288,7 @@ export function makeActor(key, opts = {}){
     const upper = L * 0.44, fore = L * 0.36, handH = L * 0.15;
     const flat = Math.min(0.92, Math.max(0.62, D / W));   // shallower than it is wide
     const top = bb.max.y;
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 0.88, 14, 10), sleeveMat);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 1.04, 14, 10), sleeveMat);
     cap.scale.set(1.0, 0.86, flat); cap.position.y = top - r0 * 1.05; g.add(cap);
     const up = limb(r0 * 0.98, r0 * 0.74, upper, sleeveMat);
     up.position.y = top - r0 * 0.95 - upper * 0.5; up.scale.z = flat; g.add(up);
@@ -361,7 +375,7 @@ export function seatNecks(actors){
     const hb = new THREE.Box3().setFromObject(head).applyMatrix4(toModel);
     const headH = hb.max.y - hb.min.y;
     if (!(headH > 0)) continue;
-    const collarY = hb.min.y - headH * 0.40;          // the shoulder line, under the jaw
+    const collarY = hb.min.y - headH * 0.26;          // the collar rides just under the jaw
     const meshToModel = toModel.clone().multiply(tm.matrixWorld);
     const modelToMesh = meshToModel.clone().invert();
     const p = tm.geometry.attributes.position, v = new THREE.Vector3();
@@ -379,7 +393,13 @@ export function seatNecks(actors){
       arm.updateMatrixWorld(true);
       const ab = new THREE.Box3().setFromObject(arm).applyMatrix4(toModel);
       const drop = ab.max.y - collarY;
-      if (drop > 0.004) { arm.position.y -= drop; arm.updateMatrixWorld(true); }
+      if (drop > 0.004) { arm.position.y -= drop; }
+      // and push it inboard so the sleeve cap intersects the torso: an arm grows out of the
+      // shoulder, it is not parked next to it
+      const w = ab.max.x - ab.min.x;
+      const sign = arm.position.x > 0 ? 1 : -1;
+      arm.position.x -= sign * w * 0.10;
+      arm.updateMatrixWorld(true);
     }
   }
 }

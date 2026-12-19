@@ -80,7 +80,7 @@ function roomCam(spec,room,p,h){
   dist=Math.max(dist,0.35);
   const fovNeeded=2*Math.atan((h/fill)/(2*dist))*180/Math.PI;      // widen the lens rather than leave the room
   const fov=Math.min(92,Math.max(fovNeeded,22));
-  const y=Math.min(Math.max(p.y+h*0.62,ymin),ymax);
+  const y=Math.min(Math.max(p.y+h*(spec.eye??0.62),ymin),ymax);
   const x=Math.min(Math.max(p.x+(spec.off||0),room.base.x+room.min.x+0.28),room.base.x+room.max.x-0.28);
   const p0=new THREE.Vector3(x,y,camZ);
   const p1=p0.clone().add(new THREE.Vector3(0,0,(camZ>p.z?-1:1)*Math.min(0.30,dist*0.06)));
@@ -153,7 +153,7 @@ const CAMV={
   qh_door:        {m:{subj:'walker',lens:50, fill:0.45, yaw:0.5, move:'push'},
                    c:{subj:'walker',lens:85, fill:0.32, yaw:0.5}},
   qh_flour:       {m:{subj:'mother',lens:35, fill:0.58, yaw:1.0, move:'pan'},
-                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.4}},
+                   c:{subj:'boy',   lens:50, fill:0.42, yaw:0.4, aim:0.78, eye:0.38}},
   qh_yard:        {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.8, move:'pan'},
                    c:{subj:'mother',lens:50, fill:0.38, yaw:1.4}},
   qh_mother_close:{m:{subj:'mother',lens:50, fill:0.42, yaw:1.2, move:'push'},
