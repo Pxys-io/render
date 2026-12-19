@@ -451,7 +451,7 @@ function updatePeopleContact(){
     const on = g.visible && (hall.visible || world.visible);
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
-      blob=contactShadow(scene,0,0,0,0.43,0.72);
+      blob=contactShadow(scene,0,0,0,0.58,0.94);
       blob.userData.contactOnly=true;
       peopleContact.set(g,blob);
     }
@@ -460,7 +460,7 @@ function updatePeopleContact(){
     const floor = inRoom ? 0.044 : floorAt(x,z);
     blob.visible = g.position.y-floor<0.16;
     blob.position.set(x,floor+0.012,z);
-    blob.scale.set(0.88,0.66,1);
+    blob.scale.set(1.0,0.74,1);
   }
 }
 window.renderAt=(t)=>{

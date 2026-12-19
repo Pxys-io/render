@@ -1521,7 +1521,7 @@ const bedroom=new THREE.Group(); bedroom.position.copy(BED_POS); scene.add(bedro
 // ================================================================ LIGHT RIG
 const hemi=new THREE.HemisphereLight(0x4a6a90,0x1a1c20,0.55); scene.add(hemi);
 const keyL=new THREE.DirectionalLight(0xbcd2ff,1.2); keyL.castShadow=true;
-keyL.shadow.mapSize.set(2048,2048);
+keyL.shadow.mapSize.set(4096,4096);
 keyL.shadow.camera.left=-20; keyL.shadow.camera.right=20;   // tighter frustum: 2048 over 40 units is about 2.1 times the linear shadow resolution the film had
 keyL.shadow.camera.top=20; keyL.shadow.camera.bottom=-20;
 keyL.shadow.camera.near=1; keyL.shadow.camera.far=120;
@@ -2779,7 +2779,7 @@ function updatePeopleContact(){
     const on = g.visible && (hall.visible || world.visible);
     if(!on){ if(blob) blob.visible=false; continue; }
     if(!blob){
-      blob=contactShadow(scene,0,0,0,0.43,0.72);
+      blob=contactShadow(scene,0,0,0,0.58,0.94);
       blob.userData.contactOnly=true;
       peopleContact.set(g,blob);
     }
@@ -2788,7 +2788,7 @@ function updatePeopleContact(){
     const floor = inRoom ? 0.044 : floorAt(x,z);
     blob.visible = g.position.y-floor<0.16;
     blob.position.set(x,floor+0.012,z);
-    blob.scale.set(0.88,0.66,1);
+    blob.scale.set(1.0,0.74,1);
   }
 }
 window.renderAt=(t)=>{

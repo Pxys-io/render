@@ -95,7 +95,7 @@ const bedroom=new THREE.Group(); bedroom.position.copy(BED_POS); scene.add(bedro
 // ================================================================ LIGHT RIG
 const hemi=new THREE.HemisphereLight(0x4a6a90,0x1a1c20,0.55); scene.add(hemi);
 const keyL=new THREE.DirectionalLight(0xbcd2ff,1.2); keyL.castShadow=true;
-keyL.shadow.mapSize.set(2048,2048);
+keyL.shadow.mapSize.set(4096,4096);
 keyL.shadow.camera.left=-20; keyL.shadow.camera.right=20;   // tighter frustum: 2048 over 40 units is about 2.1 times the linear shadow resolution the film had
 keyL.shadow.camera.top=20; keyL.shadow.camera.bottom=-20;
 keyL.shadow.camera.near=1; keyL.shadow.camera.far=120;

@@ -1,6 +1,6 @@
 // Burned captions belong in the render, not in a DOM overlay that only exists in a browser.
 // This turns the word timings in timeline.json into an ASS track with the film's caption style:
-// Anton 239 px in ASS units - libass draws smaller than the browser for the same number, so the
+// Anton 130 px in ASS units - libass draws smaller than the browser for the same number, so the
 // size was measured against a DOM reference frame rather than assumed (132 -> 239, outline 7 -> 13), the stressed word in #ffd400, lower third,
 // 250 px from the bottom of a 1080x1920 frame.
 import fs from 'fs';
@@ -19,8 +19,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Word,Anton,239,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,13,0,2,60,60,218,1
-Style: Stress,Anton,239,&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,13,0,2,60,60,218,1
+Style: Word,Anton,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,175,1
+Style: Stress,Anton,130,&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,175,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
