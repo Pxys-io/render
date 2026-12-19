@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const FILES=['cast01_ginger_woman','cast02_black_haired_woman','cast03_dark_cap_man','cast04_flat_cap_man','cast05_child_in_yellow','cast06_blonde_in_green','cast07_grey_haired','cast08_dark_haired_pale_jacket','cast09_ethan_boy','cast10_lily_girl'];
+const loader=new GLTFLoader(); const out=[];
+for(const f of FILES){
+  const g=await loader.loadAsync('/assets/cast/'+f+'.glb');
+  const s=g.scene; s.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(s);
+  out.push({f, h:+(b.max.y-b.min.y).toFixed(3), foot:+b.min.y.toFixed(3), top:+b.max.y.toFixed(3), w:+(b.max.x-b.min.x).toFixed(3), d:+(b.max.z-b.min.z).toFixed(3)});
+}
+window.REPORT=out;
+// render cast01 from +Z and -Z
+const W=420,H=760;
+const canvas=document.getElementById('c'); canvas.width=W*2; canvas.height=H;
+const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+r.setSize(W*2,H,false); r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene(); sc.background=new THREE.Color(0x2a2d33);
+sc.add(new THREE.HemisphereLight(0xffffff,0x333333,2.0));
+const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); sc.add(dl);
+const g=await loader.loadAsync('/assets/cast/cast01_ginger_woman.glb');
+const s=g.scene; const bb=new THREE.Box3().setFromObject(s); const h=bb.max.y-bb.min.y;
+const cam=new THREE.PerspectiveCamera(32,W/H,0.01,100);
+const cy=bb.min.y+h*0.55, d=h*1.55;
+sc.add(s);
+// left: camera on +Z looking toward -Z
+cam.position.set(0, cy, d); cam.lookAt(0,cy,0);
+r.setViewport(0,0,W,H); r.setScissor(0,0,W,H); r.setScissorTest(true); r.render(sc,cam);
+// right: camera on -Z
+cam.position.set(0, cy, -d); cam.lookAt(0,cy,0);
+r.setViewport(W,0,W,H); r.setScissor(W,0,W,H); r.render(sc,cam);
+window.RENDERED=true;
+</script></body></html>

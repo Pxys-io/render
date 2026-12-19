@@ -36,8 +36,14 @@ Things that are decided. Do not re-litigate them per film; change them here if t
 ## Cast
 - The cast is assembled behind `assembleCharacter(seed, opts)` in `src_shared/characters.js`. Nothing
   in the shot list or the camera path reads a body proportion, so a cast change needs no camera pass.
-- The assembled avatar's front is -Z. The cast carries its own height at 0.46 m to the world unit
-  (1.72 m adult, 1.24 m child). Never rescale by bounding box.
+- The approved cast (10 files, `assets/cast/`) faces **+Z** with no rotation. Verified by rendering
+  cast01 from both sides: the face is on the +Z view. The earlier "-Z" note was for the hand-built
+  builder and is wrong for these files - applying a pi turn shows their backs.
+- Scale is **0.6086 m per glTF unit**, not 0.46. Measured world-space bounding boxes: cast01 is
+  2.826 units tall and is the 1.72 m adult reference (1.72 / 2.826 = 0.6086). Children measure
+  2.03-2.19 units = 1.24-1.33 m. At 0.46 m per unit every adult would be 1.30 m.
+- Never rescale by bounding box; the files carry their own height. Feet sit at y = -1.973 units, so
+  a character placed at ground level needs +1.973 units of lift (x 0.6086 = 1.20 m).
 
 ## Gates before a film is tagged
 1. `tools/audit.mjs`: zero subject failures across every shot, and report the empty-frame count
