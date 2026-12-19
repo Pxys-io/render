@@ -2578,7 +2578,7 @@ const CAMV={
   qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.86, yaw:0.62, move:'pull'},
                    c:{subj:'boy',   lens:50, fill:0.60, yaw:1.1}},
   qh_dog:         {m:{subj:'dog',   lens:35, fill:0.50, yaw:0.8, move:'pan'},
-                   c:{subj:'boy',   lens:50, fill:0.38, yaw:0.2}},
+                   c:{subj:'dog',   lens:50, fill:0.34, yaw:0.85}},
   qh_strike:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:2.6, move:'push'},
                    c:{subj:new THREE.Vector3(0,9.0,20.0), lens:50, fill:0.50, dist:12, move:'rise'}},
   qh_frozen:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:1.2, move:'pan'},

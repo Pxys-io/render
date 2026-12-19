@@ -163,14 +163,16 @@ export function makeActor(key, opts = {}){
     // the first hood was a dome twice as wide as it was deep and read as a bowl. Each row is
     // height (in head heights, negative runs down the neck), radial growth, and an x narrowing.
     const hoodSpec = [
-      [-1.35,0.42,0.4],
-      [-1.15,0.46,0.44],
-      [-0.95,0.5,0.48],
-      [-0.75,0.56,0.53],
-      [-0.55,0.64,0.6],
-      [-0.38,0.74,0.7],
-      [-0.24,0.86,0.82],
-      [-0.12,0.96,0.92],
+      [-1.4,0.4,0.36],
+      [-1.35,0.5,0.46],
+      [-1.2,0.54,0.5],
+      [-1.05,0.58,0.54],
+      [-0.9,0.63,0.59],
+      [-0.75,0.68,0.64],
+      [-0.55,0.76,0.72],
+      [-0.38,0.86,0.82],
+      [-0.24,0.94,0.9],
+      [-0.12,1.0,0.96],
       [-0.02,1.03,0.97],
       [0.06,1.06,1.0],
       [0.16,1.08,1.0],
@@ -179,11 +181,12 @@ export function makeActor(key, opts = {}){
       [0.56,1.08,0.99],
       [0.7,1.07,0.97],
       [0.82,1.05,0.94],
-      [0.91,1.02,0.91],
-      [0.99,0.95,0.86],
-      [1.04,0.84,0.76],
-      [1.07,0.62,0.56],
-      [1.08,0.3,0.28],
+      [0.976,0.985,0.889],
+      [1.01,0.883,0.797],
+      [1.039,0.721,0.651],
+      [1.061,0.51,0.46],
+      [1.075,0.264,0.238],
+      [1.08,0.0,0.0],
     ];
     const hoodProf = hoodSpec.map(r => r[0]);
     const hoodRings = hoodSpec.map(([f, g, xs]) => hoodRing(f, g, xs));
@@ -192,7 +195,7 @@ export function makeActor(key, opts = {}){
       for (const r of hoodRings) for (const p of r) pos.push(p.x, p.y, p.z);
       const frontHalf = (i, N2) => {
         const a = (i / N2) * Math.PI * 2;
-        return Math.sin(a) > 0.62;            // the sector the face occupies
+        return Math.sin(a) > 0.78;            // the sector the face occupies
       };
       for (let k = 0; k + 1 < hoodRings.length; k++) {
         const topRing = hoodProf[k + 1] >= 0.80;   // the crown is covered all the way round
@@ -360,7 +363,7 @@ export function makeActor(key, opts = {}){
       m.castShadow = true; m.name = name; model.add(m); parts.push(m); return m;
     };
     // brow: narrower than the head and inset, so it never runs proud of the silhouette
-    add(new RoundedBoxGeometry(hs.x * 0.59, hs.y * 0.083, hs.z * 0.10, 1, hs.y*0.025), skin, hc.x, hc.y + hs.y * 0.19, front - hs.z * 0.01, 0, 0, 'Brow');
+    add(new RoundedBoxGeometry(hs.x * 0.52, hs.y * 0.083, hs.z * 0.10, 1, hs.y*0.025), skin, hc.x, hc.y + hs.y * 0.19, front - hs.z * 0.01, 0, 0, 'Brow');
     // bridge: joins the brow to the nose so they read as one form
     add(new THREE.BoxGeometry(hs.x * 0.14, hs.y * 0.16, hs.z * 0.16), skin, hc.x, hc.y + hs.y * 0.09, front + hs.z * 0.03, 0, 0, 'NoseBridge');
     // nose: more depth, and it sits proud of the face plane
@@ -385,6 +388,15 @@ export function makeActor(key, opts = {}){
       hl.name = 'EyeHighlight'; model.add(hl); parts.push(hl);
     }
 
+    // the skull is narrowed above (SKULL_X), so every feature fitted to the old head box has to
+    // come in with it: an eye or a brow left at the vendored offset sits proud of the hair and
+    // reads as a knob bolted to the side of the head.
+    const FEAT_X = 0.45;   // inside the narrowed skull, but not so tight the eyes crowd
+    for (const m of parts) {
+      m.position.x = hc.x + (m.position.x - hc.x) * FEAT_X;
+      m.scale.x *= FEAT_X;
+    }
+
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
     // down by the same factor about the head's own centre, so proportions inside the face hold.
     // Nobody had a neck: the torso mesh runs a cloth stub up past the jaw, so the head reads as a
@@ -397,7 +409,7 @@ export function makeActor(key, opts = {}){
       const old = model.getObjectByName('Neck');
       if (old) old.visible = false;
       const neckTop = jawY + headH * 0.10, neckBot = jawY - headH * 0.62;
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.185, hs.x * 0.250, neckTop - neckBot, 16, 1), skin);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.100, hs.x * 0.130, neckTop - neckBot, 16, 1), skin);
       neck.position.set(hc.x, (neckTop + neckBot) / 2, hc.z - hs.z * 0.02);
       neck.scale.z = 1.30;                       // an oval, to cover the hole the export leaves
       neck.castShadow = true; neck.receiveShadow = true; neck.name = 'NeckMesh';
