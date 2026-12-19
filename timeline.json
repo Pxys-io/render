@@ -37,7 +37,7 @@
    "base": "qh_square",
    "v": 2,
    "start": 3.032,
-   "end": 4.547,
+   "end": 4.548,
    "dur": 1.516,
    "subject": "crowd",
    "note": "",
@@ -49,8 +49,8 @@
    "name": "qh_square#0",
    "base": "qh_square",
    "v": 0,
-   "start": 4.547,
-   "end": 6.063,
+   "start": 4.548,
+   "end": 6.064,
    "dur": 1.516,
    "subject": "crowd",
    "note": "",
@@ -62,8 +62,8 @@
    "name": "qh_square#1",
    "base": "qh_square",
    "v": 1,
-   "start": 6.063,
-   "end": 7.579,
+   "start": 6.064,
+   "end": 7.58,
    "dur": 1.516,
    "subject": "crowd",
    "note": "",
@@ -75,7 +75,7 @@
    "name": "qh_clock#0",
    "base": "qh_clock",
    "v": 0,
-   "start": 7.579,
+   "start": 7.58,
    "end": 9.053,
    "dur": 1.473,
    "subject": "pt:-14,11.5,21.4",
@@ -154,7 +154,7 @@
    "base": "qh_crowd",
    "v": 0,
    "start": 16.349,
-   "end": 17.798,
+   "end": 17.799,
    "dur": 1.45,
    "subject": "crowd",
    "note": "",
@@ -166,8 +166,8 @@
    "name": "qh_crowd#1",
    "base": "qh_crowd",
    "v": 1,
-   "start": 17.798,
-   "end": 19.248,
+   "start": 17.799,
+   "end": 19.249,
    "dur": 1.45,
    "subject": "crowd",
    "note": "",
@@ -179,8 +179,8 @@
    "name": "qh_crowd#2",
    "base": "qh_crowd",
    "v": 2,
-   "start": 19.248,
-   "end": 20.698,
+   "start": 19.249,
+   "end": 20.699,
    "dur": 1.45,
    "subject": "crowd",
    "note": "",
@@ -192,8 +192,8 @@
    "name": "qh_shoulder#0",
    "base": "qh_shoulder",
    "v": 0,
-   "start": 20.698,
-   "end": 22.064,
+   "start": 20.699,
+   "end": 22.065,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -205,8 +205,8 @@
    "name": "qh_shoulder#1",
    "base": "qh_shoulder",
    "v": 1,
-   "start": 22.064,
-   "end": 23.429,
+   "start": 22.065,
+   "end": 23.431,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -218,8 +218,8 @@
    "name": "qh_shoulder#2",
    "base": "qh_shoulder",
    "v": 2,
-   "start": 23.429,
-   "end": 24.795,
+   "start": 23.431,
+   "end": 24.797,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -231,8 +231,8 @@
    "name": "qh_shoulder#0",
    "base": "qh_shoulder",
    "v": 0,
-   "start": 24.795,
-   "end": 26.161,
+   "start": 24.797,
+   "end": 26.163,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -244,8 +244,8 @@
    "name": "qh_shoulder#1",
    "base": "qh_shoulder",
    "v": 1,
-   "start": 26.161,
-   "end": 27.526,
+   "start": 26.163,
+   "end": 27.529,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -257,8 +257,8 @@
    "name": "qh_shoulder#2",
    "base": "qh_shoulder",
    "v": 2,
-   "start": 27.526,
-   "end": 28.892,
+   "start": 27.529,
+   "end": 28.895,
    "dur": 1.366,
    "subject": "mother",
    "note": "",
@@ -270,8 +270,8 @@
    "name": "qh_boy_face#0",
    "base": "qh_boy_face",
    "v": 0,
-   "start": 28.892,
-   "end": 30.336,
+   "start": 28.895,
+   "end": 30.339,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -283,8 +283,8 @@
    "name": "qh_boy_face#1",
    "base": "qh_boy_face",
    "v": 1,
-   "start": 30.336,
-   "end": 31.781,
+   "start": 30.339,
+   "end": 31.783,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -296,8 +296,8 @@
    "name": "qh_boy_face#2",
    "base": "qh_boy_face",
    "v": 2,
-   "start": 31.781,
-   "end": 33.225,
+   "start": 31.783,
+   "end": 33.227,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -309,8 +309,8 @@
    "name": "qh_boy_face#0",
    "base": "qh_boy_face",
    "v": 0,
-   "start": 33.225,
-   "end": 34.67,
+   "start": 33.227,
+   "end": 34.671,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -322,8 +322,8 @@
    "name": "qh_boy_face#1",
    "base": "qh_boy_face",
    "v": 1,
-   "start": 34.67,
-   "end": 36.114,
+   "start": 34.671,
+   "end": 36.115,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -335,8 +335,8 @@
    "name": "qh_boy_face#2",
    "base": "qh_boy_face",
    "v": 2,
-   "start": 36.114,
-   "end": 37.558,
+   "start": 36.115,
+   "end": 37.559,
    "dur": 1.444,
    "subject": "boy",
    "note": "",
@@ -348,8 +348,8 @@
    "name": "qh_boy_square#0",
    "base": "qh_boy_square",
    "v": 0,
-   "start": 37.558,
-   "end": 38.945,
+   "start": 37.559,
+   "end": 38.946,
    "dur": 1.387,
    "subject": "boy",
    "note": "",
@@ -361,7 +361,7 @@
    "name": "qh_boy_square#1",
    "base": "qh_boy_square",
    "v": 1,
-   "start": 38.945,
+   "start": 38.946,
    "end": 40.333,
    "dur": 1.387,
    "subject": "boy",
@@ -401,7 +401,7 @@
    "base": "qh_dog",
    "v": 1,
    "start": 43.222,
-   "end": 44.723,
+   "end": 44.724,
    "dur": 1.502,
    "subject": "dog",
    "note": "",
@@ -413,8 +413,8 @@
    "name": "qh_dog#2",
    "base": "qh_dog",
    "v": 2,
-   "start": 44.723,
-   "end": 46.225,
+   "start": 44.724,
+   "end": 46.226,
    "dur": 1.502,
    "subject": "dog",
    "note": "",
@@ -426,8 +426,8 @@
    "name": "qh_dog#0",
    "base": "qh_dog",
    "v": 0,
-   "start": 46.225,
-   "end": 47.726,
+   "start": 46.226,
+   "end": 47.728,
    "dur": 1.502,
    "subject": "dog",
    "note": "",
@@ -439,8 +439,8 @@
    "name": "qh_strike#0",
    "base": "qh_strike",
    "v": 0,
-   "start": 47.726,
-   "end": 49.024,
+   "start": 47.728,
+   "end": 49.026,
    "dur": 1.298,
    "subject": "boy",
    "note": "",
@@ -452,8 +452,8 @@
    "name": "qh_strike#1",
    "base": "qh_strike",
    "v": 1,
-   "start": 49.024,
-   "end": 50.322,
+   "start": 49.026,
+   "end": 50.324,
    "dur": 1.298,
    "subject": "boy",
    "note": "",
@@ -465,8 +465,8 @@
    "name": "qh_strike#2",
    "base": "qh_strike",
    "v": 2,
-   "start": 50.322,
-   "end": 51.62,
+   "start": 50.324,
+   "end": 51.622,
    "dur": 1.298,
    "subject": "boy",
    "note": "",
@@ -478,8 +478,8 @@
    "name": "qh_strike#0",
    "base": "qh_strike",
    "v": 0,
-   "start": 51.62,
-   "end": 52.918,
+   "start": 51.622,
+   "end": 52.92,
    "dur": 1.298,
    "subject": "boy",
    "note": "",
@@ -491,8 +491,8 @@
    "name": "qh_frozen#0",
    "base": "qh_frozen",
    "v": 0,
-   "start": 52.918,
-   "end": 54.321,
+   "start": 52.92,
+   "end": 54.323,
    "dur": 1.403,
    "subject": "crowd",
    "note": "",
@@ -504,8 +504,8 @@
    "name": "qh_frozen#1",
    "base": "qh_frozen",
    "v": 1,
-   "start": 54.321,
-   "end": 55.725,
+   "start": 54.323,
+   "end": 55.726,
    "dur": 1.403,
    "subject": "crowd",
    "note": "",
@@ -517,8 +517,8 @@
    "name": "qh_frozen#2",
    "base": "qh_frozen",
    "v": 2,
-   "start": 55.725,
-   "end": 57.128,
+   "start": 55.726,
+   "end": 57.129,
    "dur": 1.403,
    "subject": "crowd",
    "note": "",
@@ -530,8 +530,8 @@
    "name": "qh_frozen#0",
    "base": "qh_frozen",
    "v": 0,
-   "start": 57.128,
-   "end": 58.531,
+   "start": 57.129,
+   "end": 58.532,
    "dur": 1.403,
    "subject": "crowd",
    "note": "",
@@ -543,8 +543,8 @@
    "name": "qh_frozen#1",
    "base": "qh_frozen",
    "v": 1,
-   "start": 58.531,
-   "end": 59.934,
+   "start": 58.532,
+   "end": 59.935,
    "dur": 1.403,
    "subject": "crowd",
    "note": "",
@@ -556,7 +556,7 @@
    "name": "qh_frozen#2",
    "base": "qh_frozen",
    "v": 2,
-   "start": 59.934,
+   "start": 59.935,
    "end": 61.338,
    "dur": 1.403,
    "subject": "crowd",
@@ -583,7 +583,7 @@
    "base": "qh_run",
    "v": 0,
    "start": 62.741,
-   "end": 64.263,
+   "end": 64.264,
    "dur": 1.523,
    "subject": "boy",
    "note": "",
@@ -595,8 +595,8 @@
    "name": "qh_run#1",
    "base": "qh_run",
    "v": 1,
-   "start": 64.263,
-   "end": 65.786,
+   "start": 64.264,
+   "end": 65.787,
    "dur": 1.523,
    "subject": "boy",
    "note": "",
@@ -608,8 +608,8 @@
    "name": "qh_run_faces#0",
    "base": "qh_run_faces",
    "v": 0,
-   "start": 65.786,
-   "end": 67.216,
+   "start": 65.787,
+   "end": 67.217,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -621,8 +621,8 @@
    "name": "qh_run_faces#1",
    "base": "qh_run_faces",
    "v": 1,
-   "start": 67.216,
-   "end": 68.646,
+   "start": 67.217,
+   "end": 68.647,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -634,8 +634,8 @@
    "name": "qh_run_faces#2",
    "base": "qh_run_faces",
    "v": 2,
-   "start": 68.646,
-   "end": 70.075,
+   "start": 68.647,
+   "end": 70.077,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -647,8 +647,8 @@
    "name": "qh_run_faces#0",
    "base": "qh_run_faces",
    "v": 0,
-   "start": 70.075,
-   "end": 71.505,
+   "start": 70.077,
+   "end": 71.507,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -660,8 +660,8 @@
    "name": "qh_fountain#0",
    "base": "qh_fountain",
    "v": 0,
-   "start": 71.505,
-   "end": 72.935,
+   "start": 71.507,
+   "end": 72.937,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -673,8 +673,8 @@
    "name": "qh_fountain#1",
    "base": "qh_fountain",
    "v": 1,
-   "start": 72.935,
-   "end": 74.365,
+   "start": 72.937,
+   "end": 74.367,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -686,8 +686,8 @@
    "name": "qh_fountain#2",
    "base": "qh_fountain",
    "v": 2,
-   "start": 74.365,
-   "end": 75.795,
+   "start": 74.367,
+   "end": 75.797,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -699,8 +699,8 @@
    "name": "qh_fountain#0",
    "base": "qh_fountain",
    "v": 0,
-   "start": 75.795,
-   "end": 77.225,
+   "start": 75.797,
+   "end": 77.227,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -712,8 +712,8 @@
    "name": "qh_fountain#1",
    "base": "qh_fountain",
    "v": 1,
-   "start": 77.225,
-   "end": 78.655,
+   "start": 77.227,
+   "end": 78.657,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -725,8 +725,8 @@
    "name": "qh_faces#0",
    "base": "qh_faces",
    "v": 0,
-   "start": 78.655,
-   "end": 80.038,
+   "start": 78.657,
+   "end": 80.04,
    "dur": 1.383,
    "subject": "crowd",
    "note": "",
@@ -738,8 +738,8 @@
    "name": "qh_faces#1",
    "base": "qh_faces",
    "v": 1,
-   "start": 80.038,
-   "end": 81.421,
+   "start": 80.04,
+   "end": 81.423,
    "dur": 1.383,
    "subject": "crowd",
    "note": "",
@@ -751,8 +751,8 @@
    "name": "qh_faces#2",
    "base": "qh_faces",
    "v": 2,
-   "start": 81.421,
-   "end": 82.804,
+   "start": 81.423,
+   "end": 82.806,
    "dur": 1.383,
    "subject": "crowd",
    "note": "",
@@ -764,8 +764,8 @@
    "name": "qh_thaw#0",
    "base": "qh_thaw",
    "v": 0,
-   "start": 82.804,
-   "end": 84.191,
+   "start": 82.806,
+   "end": 84.193,
    "dur": 1.387,
    "subject": "crowd",
    "note": "",
@@ -777,8 +777,8 @@
    "name": "qh_thaw#1",
    "base": "qh_thaw",
    "v": 1,
-   "start": 84.191,
-   "end": 85.579,
+   "start": 84.193,
+   "end": 85.58,
    "dur": 1.387,
    "subject": "crowd",
    "note": "",
@@ -790,8 +790,8 @@
    "name": "qh_thaw#2",
    "base": "qh_thaw",
    "v": 2,
-   "start": 85.579,
-   "end": 86.966,
+   "start": 85.58,
+   "end": 86.967,
    "dur": 1.387,
    "subject": "crowd",
    "note": "",
@@ -803,8 +803,8 @@
    "name": "qh_walk_home#0",
    "base": "qh_walk_home",
    "v": 0,
-   "start": 86.966,
-   "end": 88.285,
+   "start": 86.967,
+   "end": 88.286,
    "dur": 1.319,
    "subject": "boy",
    "note": "",
@@ -816,8 +816,8 @@
    "name": "qh_walk_home#1",
    "base": "qh_walk_home",
    "v": 1,
-   "start": 88.285,
-   "end": 89.604,
+   "start": 88.286,
+   "end": 89.605,
    "dur": 1.319,
    "subject": "boy",
    "note": "",
@@ -829,7 +829,7 @@
    "name": "qh_walk_home#2",
    "base": "qh_walk_home",
    "v": 2,
-   "start": 89.604,
+   "start": 89.605,
    "end": 90.924,
    "dur": 1.319,
    "subject": "boy",
@@ -869,7 +869,7 @@
    "base": "qh_hall",
    "v": 1,
    "start": 93.555,
-   "end": 94.866,
+   "end": 94.867,
    "dur": 1.312,
    "subject": "walker",
    "note": "",
@@ -881,8 +881,8 @@
    "name": "qh_hall#2",
    "base": "qh_hall",
    "v": 2,
-   "start": 94.866,
-   "end": 96.178,
+   "start": 94.867,
+   "end": 96.179,
    "dur": 1.312,
    "subject": "walker",
    "note": "",
@@ -894,8 +894,8 @@
    "name": "qh_hall#0",
    "base": "qh_hall",
    "v": 0,
-   "start": 96.178,
-   "end": 97.489,
+   "start": 96.179,
+   "end": 97.491,
    "dur": 1.312,
    "subject": "walker",
    "note": "",
@@ -907,8 +907,8 @@
    "name": "qh_door#0",
    "base": "qh_door",
    "v": 0,
-   "start": 97.489,
-   "end": 98.612,
+   "start": 97.491,
+   "end": 98.614,
    "dur": 1.123,
    "subject": "walker",
    "note": "",
@@ -920,8 +920,8 @@
    "name": "qh_door#1",
    "base": "qh_door",
    "v": 1,
-   "start": 98.612,
-   "end": 99.734,
+   "start": 98.614,
+   "end": 99.737,
    "dur": 1.123,
    "subject": "walker",
    "note": "",
@@ -933,8 +933,8 @@
    "name": "qh_flour#0",
    "base": "qh_flour",
    "v": 0,
-   "start": 99.734,
-   "end": 101.288,
+   "start": 99.737,
+   "end": 101.291,
    "dur": 1.554,
    "subject": "mother",
    "note": "",
@@ -946,8 +946,8 @@
    "name": "qh_flour#1",
    "base": "qh_flour",
    "v": 1,
-   "start": 101.288,
-   "end": 102.841,
+   "start": 101.291,
+   "end": 102.845,
    "dur": 1.554,
    "subject": "mother",
    "note": "",
@@ -959,8 +959,8 @@
    "name": "qh_flour#2",
    "base": "qh_flour",
    "v": 2,
-   "start": 102.841,
-   "end": 104.395,
+   "start": 102.845,
+   "end": 104.399,
    "dur": 1.554,
    "subject": "mother",
    "note": "",
@@ -972,8 +972,8 @@
    "name": "qh_yard#0",
    "base": "qh_yard",
    "v": 0,
-   "start": 104.395,
-   "end": 105.825,
+   "start": 104.399,
+   "end": 105.829,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -985,8 +985,8 @@
    "name": "qh_yard#1",
    "base": "qh_yard",
    "v": 1,
-   "start": 105.825,
-   "end": 107.255,
+   "start": 105.829,
+   "end": 107.259,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -998,8 +998,8 @@
    "name": "qh_yard#2",
    "base": "qh_yard",
    "v": 2,
-   "start": 107.255,
-   "end": 108.684,
+   "start": 107.259,
+   "end": 108.689,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -1011,8 +1011,8 @@
    "name": "qh_yard#0",
    "base": "qh_yard",
    "v": 0,
-   "start": 108.684,
-   "end": 110.114,
+   "start": 108.689,
+   "end": 110.119,
    "dur": 1.43,
    "subject": "boy",
    "note": "",
@@ -1024,8 +1024,8 @@
    "name": "qh_mother_close#0",
    "base": "qh_mother_close",
    "v": 0,
-   "start": 110.114,
-   "end": 111.646,
+   "start": 110.119,
+   "end": 111.651,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1037,8 +1037,8 @@
    "name": "qh_mother_close#1",
    "base": "qh_mother_close",
    "v": 1,
-   "start": 111.646,
-   "end": 113.178,
+   "start": 111.651,
+   "end": 113.183,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1050,8 +1050,8 @@
    "name": "qh_mother_close#2",
    "base": "qh_mother_close",
    "v": 2,
-   "start": 113.178,
-   "end": 114.711,
+   "start": 113.183,
+   "end": 114.715,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1063,8 +1063,8 @@
    "name": "qh_mother_close#0",
    "base": "qh_mother_close",
    "v": 0,
-   "start": 114.711,
-   "end": 116.243,
+   "start": 114.715,
+   "end": 116.247,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1076,8 +1076,8 @@
    "name": "qh_mother_close#1",
    "base": "qh_mother_close",
    "v": 1,
-   "start": 116.243,
-   "end": 117.775,
+   "start": 116.247,
+   "end": 117.779,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1089,8 +1089,8 @@
    "name": "qh_mother_close#2",
    "base": "qh_mother_close",
    "v": 2,
-   "start": 117.775,
-   "end": 119.307,
+   "start": 117.779,
+   "end": 119.311,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1102,8 +1102,8 @@
    "name": "qh_mother_close#0",
    "base": "qh_mother_close",
    "v": 0,
-   "start": 119.307,
-   "end": 120.839,
+   "start": 119.311,
+   "end": 120.843,
    "dur": 1.532,
    "subject": "mother",
    "note": "",
@@ -1115,8 +1115,8 @@
    "name": "qh_boy_listen#0",
    "base": "qh_boy_listen",
    "v": 0,
-   "start": 120.839,
-   "end": 122.321,
+   "start": 120.843,
+   "end": 122.325,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1128,8 +1128,8 @@
    "name": "qh_boy_listen#1",
    "base": "qh_boy_listen",
    "v": 1,
-   "start": 122.321,
-   "end": 123.803,
+   "start": 122.325,
+   "end": 123.807,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1141,8 +1141,8 @@
    "name": "qh_boy_listen#2",
    "base": "qh_boy_listen",
    "v": 2,
-   "start": 123.803,
-   "end": 125.284,
+   "start": 123.807,
+   "end": 125.289,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1154,8 +1154,8 @@
    "name": "qh_boy_listen#0",
    "base": "qh_boy_listen",
    "v": 0,
-   "start": 125.284,
-   "end": 126.766,
+   "start": 125.289,
+   "end": 126.771,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1167,8 +1167,8 @@
    "name": "qh_boy_listen#1",
    "base": "qh_boy_listen",
    "v": 1,
-   "start": 126.766,
-   "end": 128.248,
+   "start": 126.771,
+   "end": 128.253,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1180,8 +1180,8 @@
    "name": "qh_boy_listen#2",
    "base": "qh_boy_listen",
    "v": 2,
-   "start": 128.248,
-   "end": 129.73,
+   "start": 128.253,
+   "end": 129.735,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1193,8 +1193,8 @@
    "name": "qh_boy_listen#0",
    "base": "qh_boy_listen",
    "v": 0,
-   "start": 129.73,
-   "end": 131.211,
+   "start": 129.735,
+   "end": 131.217,
    "dur": 1.482,
    "subject": "boy",
    "note": "",
@@ -1206,8 +1206,8 @@
    "name": "qh_city#0",
    "base": "qh_city",
    "v": 0,
-   "start": 131.211,
-   "end": 132.628,
+   "start": 131.217,
+   "end": 132.633,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1219,8 +1219,8 @@
    "name": "qh_city#1",
    "base": "qh_city",
    "v": 1,
-   "start": 132.628,
-   "end": 134.044,
+   "start": 132.633,
+   "end": 134.049,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1232,8 +1232,8 @@
    "name": "qh_city#2",
    "base": "qh_city",
    "v": 2,
-   "start": 134.044,
-   "end": 135.46,
+   "start": 134.049,
+   "end": 135.465,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1245,8 +1245,8 @@
    "name": "qh_city#0",
    "base": "qh_city",
    "v": 0,
-   "start": 135.46,
-   "end": 136.876,
+   "start": 135.465,
+   "end": 136.881,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1258,8 +1258,8 @@
    "name": "qh_city#1",
    "base": "qh_city",
    "v": 1,
-   "start": 136.876,
-   "end": 138.293,
+   "start": 136.881,
+   "end": 138.297,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1271,8 +1271,8 @@
    "name": "qh_city#2",
    "base": "qh_city",
    "v": 2,
-   "start": 138.293,
-   "end": 139.709,
+   "start": 138.297,
+   "end": 139.713,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1284,8 +1284,8 @@
    "name": "qh_city#0",
    "base": "qh_city",
    "v": 0,
-   "start": 139.709,
-   "end": 141.125,
+   "start": 139.713,
+   "end": 141.129,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1297,8 +1297,8 @@
    "name": "qh_city#1",
    "base": "qh_city",
    "v": 1,
-   "start": 141.125,
-   "end": 142.541,
+   "start": 141.129,
+   "end": 142.545,
    "dur": 1.416,
    "subject": "grown",
    "note": "",
@@ -1310,8 +1310,8 @@
    "name": "qh_city_pass#0",
    "base": "qh_city_pass",
    "v": 0,
-   "start": 142.541,
-   "end": 144.057,
+   "start": 142.545,
+   "end": 144.061,
    "dur": 1.516,
    "subject": "grown",
    "note": "",
@@ -1323,8 +1323,8 @@
    "name": "qh_city_pass#1",
    "base": "qh_city_pass",
    "v": 1,
-   "start": 144.057,
-   "end": 145.573,
+   "start": 144.061,
+   "end": 145.577,
    "dur": 1.516,
    "subject": "grown",
    "note": "",
@@ -1336,8 +1336,8 @@
    "name": "qh_city_pass#2",
    "base": "qh_city_pass",
    "v": 2,
-   "start": 145.573,
-   "end": 147.089,
+   "start": 145.577,
+   "end": 147.093,
    "dur": 1.516,
    "subject": "grown",
    "note": "",
@@ -1349,8 +1349,8 @@
    "name": "qh_city_pass#0",
    "base": "qh_city_pass",
    "v": 0,
-   "start": 147.089,
-   "end": 148.606,
+   "start": 147.093,
+   "end": 148.609,
    "dur": 1.516,
    "subject": "grown",
    "note": "",
@@ -1362,8 +1362,8 @@
    "name": "qh_city_wait#0",
    "base": "qh_city_wait",
    "v": 0,
-   "start": 148.606,
-   "end": 149.959,
+   "start": 148.609,
+   "end": 149.962,
    "dur": 1.353,
    "subject": "grown",
    "note": "",
@@ -1375,8 +1375,8 @@
    "name": "qh_city_wait#1",
    "base": "qh_city_wait",
    "v": 1,
-   "start": 149.959,
-   "end": 151.313,
+   "start": 149.962,
+   "end": 151.315,
    "dur": 1.353,
    "subject": "grown",
    "note": "",
@@ -1388,8 +1388,8 @@
    "name": "qh_city_wait#2",
    "base": "qh_city_wait",
    "v": 2,
-   "start": 151.313,
-   "end": 152.666,
+   "start": 151.315,
+   "end": 152.668,
    "dur": 1.353,
    "subject": "grown",
    "note": "",
@@ -1401,8 +1401,8 @@
    "name": "qh_city_wait#0",
    "base": "qh_city_wait",
    "v": 0,
-   "start": 152.666,
-   "end": 154.02,
+   "start": 152.668,
+   "end": 154.021,
    "dur": 1.353,
    "subject": "grown",
    "note": "",
@@ -1414,8 +1414,8 @@
    "name": "qh_city_wait#1",
    "base": "qh_city_wait",
    "v": 1,
-   "start": 154.02,
-   "end": 155.373,
+   "start": 154.021,
+   "end": 155.374,
    "dur": 1.353,
    "subject": "grown",
    "note": "",
@@ -1427,8 +1427,8 @@
    "name": "qh_footsteps#0",
    "base": "qh_footsteps",
    "v": 0,
-   "start": 155.373,
-   "end": 156.741,
+   "start": 155.374,
+   "end": 156.742,
    "dur": 1.368,
    "subject": "walker",
    "note": "",
@@ -1440,7 +1440,7 @@
    "name": "qh_footsteps#1",
    "base": "qh_footsteps",
    "v": 1,
-   "start": 156.741,
+   "start": 156.742,
    "end": 158.11,
    "dur": 1.368,
    "subject": "walker",
@@ -1480,7 +1480,7 @@
    "base": "qh_footsteps",
    "v": 1,
    "start": 160.846,
-   "end": 162.215,
+   "end": 162.214,
    "dur": 1.368,
    "subject": "walker",
    "note": "",
@@ -1492,8 +1492,8 @@
    "name": "qh_footsteps#2",
    "base": "qh_footsteps",
    "v": 2,
-   "start": 162.215,
-   "end": 163.583,
+   "start": 162.214,
+   "end": 163.582,
    "dur": 1.368,
    "subject": "walker",
    "note": "",
@@ -1505,8 +1505,8 @@
    "name": "qh_pair#0",
    "base": "qh_pair",
    "v": 0,
-   "start": 163.583,
-   "end": 165.235,
+   "start": 163.582,
+   "end": 165.234,
    "dur": 1.652,
    "subject": "grown",
    "note": "",
@@ -1518,7 +1518,7 @@
    "name": "qh_pair#1",
    "base": "qh_pair",
    "v": 1,
-   "start": 165.235,
+   "start": 165.234,
    "end": 166.886,
    "dur": 1.652,
    "subject": "grown",
@@ -1572,7 +1572,7 @@
      "text": "town",
      "start": 0.9,
      "end": 1.32,
-     "stress": true
+     "stress": false
     },
     {
      "text": "at",
@@ -1584,25 +1584,25 @@
      "text": "three",
      "start": 1.74,
      "end": 2.16,
-     "stress": true
+     "stress": false
     },
     {
      "text": "o'clock",
      "start": 2.16,
      "end": 3,
-     "stress": true
+     "stress": false
     },
     {
      "text": "everything",
      "start": 3,
      "end": 4.68,
-     "stress": true
+     "stress": false
     },
     {
      "text": "stops",
      "start": 4.68,
      "end": 5.1,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 0.06,
@@ -1628,7 +1628,7 @@
      "text": "church",
      "start": 6.843,
      "end": 7.43,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 5.67,
@@ -1660,7 +1660,7 @@
      "text": "heat",
      "start": 9.32,
      "end": 9.76,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 8,
@@ -1698,7 +1698,7 @@
      "text": "walks",
      "start": 12.155,
      "end": 12.52,
-     "stress": true
+     "stress": false
     },
     {
      "text": "at",
@@ -1710,7 +1710,7 @@
      "text": "three",
      "start": 12.885,
      "end": 13.25,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 10.33,
@@ -1730,7 +1730,7 @@
      "text": "rule",
      "start": 14.168,
      "end": 14.864,
-     "stress": true
+     "stress": false
     },
     {
      "text": "is",
@@ -1742,7 +1742,7 @@
      "text": "older",
      "start": 15.212,
      "end": 15.908,
-     "stress": true
+     "stress": false
     },
     {
      "text": "than",
@@ -1760,7 +1760,7 @@
      "text": "cobbles",
      "start": 16.604,
      "end": 17.3,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 13.82,
@@ -1786,13 +1786,13 @@
      "text": "clock",
      "start": 18.488,
      "end": 18.797,
-     "stress": true
+     "stress": false
     },
     {
      "text": "strikes",
      "start": 18.797,
      "end": 19.415,
-     "stress": true
+     "stress": false
     },
     {
      "text": "you",
@@ -1804,13 +1804,13 @@
      "text": "stand",
      "start": 19.725,
      "end": 20.034,
-     "stress": true
+     "stress": false
     },
     {
      "text": "still",
      "start": 20.034,
      "end": 20.343,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -1834,13 +1834,13 @@
      "text": "nothing",
      "start": 21.27,
      "end": 21.888,
-     "stress": true
+     "stress": false
     },
     {
      "text": "until",
      "start": 21.888,
      "end": 22.506,
-     "stress": true
+     "stress": false
     },
     {
      "text": "the",
@@ -1852,7 +1852,7 @@
      "text": "minute",
      "start": 22.815,
      "end": 23.743,
-     "stress": true
+     "stress": false
     },
     {
      "text": "is",
@@ -1864,7 +1864,7 @@
      "text": "done",
      "start": 24.052,
      "end": 24.67,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 17.87,
@@ -1884,13 +1884,13 @@
      "text": "mother",
      "start": 25.543,
      "end": 26.149,
-     "stress": true
+     "stress": false
     },
     {
      "text": "taught",
      "start": 26.149,
      "end": 26.451,
-     "stress": true
+     "stress": false
     },
     {
      "text": "it",
@@ -1926,7 +1926,7 @@
      "text": "hand",
      "start": 27.966,
      "end": 28.269,
-     "stress": true
+     "stress": false
     },
     {
      "text": "on",
@@ -1944,7 +1944,7 @@
      "text": "shoulder",
      "start": 28.874,
      "end": 29.48,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 25.24,
@@ -1976,7 +1976,7 @@
      "text": "move",
      "start": 31.346,
      "end": 32.21,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 30.05,
@@ -2008,7 +2008,7 @@
      "text": "speak",
      "start": 34.52,
      "end": 35.1,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 32.78,
@@ -2040,13 +2040,13 @@
      "text": "even",
      "start": 36.575,
      "end": 37.179,
-     "stress": true
+     "stress": false
     },
     {
      "text": "blink",
      "start": 37.179,
      "end": 37.481,
-     "stress": true
+     "stress": false
     },
     {
      "text": "if",
@@ -2070,7 +2070,7 @@
      "text": "help",
      "start": 38.386,
      "end": 38.688,
-     "stress": true
+     "stress": false
     },
     {
      "text": "it",
@@ -2102,7 +2102,7 @@
      "text": "fifteen",
      "start": 40.158,
      "end": 40.755,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2120,7 +2120,7 @@
      "text": "thought",
      "start": 41.353,
      "end": 41.652,
-     "stress": true
+     "stress": false
     },
     {
      "text": "it",
@@ -2144,7 +2144,7 @@
      "text": "story",
      "start": 42.548,
      "end": 43.146,
-     "stress": true
+     "stress": false
     },
     {
      "text": "to",
@@ -2156,19 +2156,19 @@
      "text": "keep",
      "start": 43.445,
      "end": 43.744,
-     "stress": true
+     "stress": false
     },
     {
      "text": "children",
      "start": 43.744,
      "end": 44.341,
-     "stress": true
+     "stress": false
     },
     {
      "text": "quiet",
      "start": 44.341,
      "end": 44.64,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 39.56,
@@ -2188,7 +2188,7 @@
      "text": "summer",
      "start": 45.561,
      "end": 46.263,
-     "stress": true
+     "stress": false
     },
     {
      "text": "a",
@@ -2212,7 +2212,7 @@
      "text": "loose",
      "start": 47.317,
      "end": 48.019,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -2230,7 +2230,7 @@
      "text": "square",
      "start": 48.721,
      "end": 49.423,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2260,7 +2260,7 @@
      "text": "mine",
      "start": 50.828,
      "end": 51.53,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 45.21,
@@ -2280,13 +2280,13 @@
      "text": "clock",
      "start": 52.446,
      "end": 52.792,
-     "stress": true
+     "stress": false
     },
     {
      "text": "began",
      "start": 52.792,
      "end": 53.484,
-     "stress": true
+     "stress": false
     },
     {
      "text": "to",
@@ -2298,7 +2298,7 @@
      "text": "strike",
      "start": 53.829,
      "end": 54.521,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2316,19 +2316,19 @@
      "text": "whole",
      "start": 55.213,
      "end": 55.905,
-     "stress": true
+     "stress": false
     },
     {
      "text": "town",
      "start": 55.905,
      "end": 56.251,
-     "stress": true
+     "stress": false
     },
     {
      "text": "turned",
      "start": 56.251,
      "end": 56.942,
-     "stress": true
+     "stress": false
     },
     {
      "text": "to",
@@ -2340,7 +2340,7 @@
      "text": "stone",
      "start": 57.288,
      "end": 57.98,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 52.1,
@@ -2360,7 +2360,7 @@
      "text": "baker",
      "start": 58.95,
      "end": 59.75,
-     "stress": true
+     "stress": false
     },
     {
      "text": "with",
@@ -2378,7 +2378,7 @@
      "text": "tray",
      "start": 60.55,
      "end": 60.95,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 58.55,
@@ -2398,7 +2398,7 @@
      "text": "mayor",
      "start": 61.903,
      "end": 62.286,
-     "stress": true
+     "stress": false
     },
     {
      "text": "with",
@@ -2416,13 +2416,13 @@
      "text": "mouth",
      "start": 63.051,
      "end": 63.434,
-     "stress": true
+     "stress": false
     },
     {
      "text": "open",
      "start": 63.434,
      "end": 64.2,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 61.52,
@@ -2442,13 +2442,13 @@
      "text": "pigeons",
      "start": 65.11,
      "end": 65.79,
-     "stress": true
+     "stress": false
     },
     {
      "text": "stopped",
      "start": 65.79,
      "end": 66.47,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -2512,7 +2512,7 @@
      "text": "caught",
      "start": 70.277,
      "end": 70.565,
-     "stress": true
+     "stress": false
     },
     {
      "text": "the",
@@ -2542,7 +2542,7 @@
      "text": "fountain",
      "start": 71.714,
      "end": 72.289,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2560,13 +2560,13 @@
      "text": "turned",
      "start": 72.864,
      "end": 73.438,
-     "stress": true
+     "stress": false
     },
     {
      "text": "around",
      "start": 73.438,
      "end": 74.013,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2578,13 +2578,13 @@
      "text": "every",
      "start": 74.301,
      "end": 75.163,
-     "stress": true
+     "stress": false
     },
     {
      "text": "face",
      "start": 75.163,
      "end": 75.737,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -2602,7 +2602,7 @@
      "text": "square",
      "start": 76.312,
      "end": 76.887,
-     "stress": true
+     "stress": false
     },
     {
      "text": "was",
@@ -2614,7 +2614,7 @@
      "text": "looking",
      "start": 77.174,
      "end": 77.749,
-     "stress": true
+     "stress": false
     },
     {
      "text": "at",
@@ -2668,7 +2668,7 @@
      "text": "moving",
      "start": 80.335,
      "end": 80.91,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 69.99,
@@ -2694,13 +2694,13 @@
      "text": "minute",
      "start": 82.12,
      "end": 83.08,
-     "stress": true
+     "stress": false
     },
     {
      "text": "ended",
      "start": 83.08,
      "end": 83.72,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2718,13 +2718,13 @@
      "text": "town",
      "start": 84.36,
      "end": 84.68,
-     "stress": true
+     "stress": false
     },
     {
      "text": "breathed",
      "start": 84.68,
      "end": 85.32,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -2742,13 +2742,13 @@
      "text": "mother",
      "start": 85.96,
      "end": 86.6,
-     "stress": true
+     "stress": false
     },
     {
      "text": "took",
      "start": 86.6,
      "end": 86.92,
-     "stress": true
+     "stress": false
     },
     {
      "text": "me",
@@ -2760,13 +2760,13 @@
      "text": "home",
      "start": 87.24,
      "end": 87.88,
-     "stress": true
+     "stress": false
     },
     {
      "text": "without",
      "start": 87.88,
      "end": 88.52,
-     "stress": true
+     "stress": false
     },
     {
      "text": "a",
@@ -2778,7 +2778,7 @@
      "text": "word",
      "start": 88.84,
      "end": 89.16,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 81.48,
@@ -2798,7 +2798,7 @@
      "text": "night",
      "start": 90.066,
      "end": 90.403,
-     "stress": true
+     "stress": false
     },
     {
      "text": "I",
@@ -2810,19 +2810,19 @@
      "text": "heard",
      "start": 90.739,
      "end": 91.076,
-     "stress": true
+     "stress": false
     },
     {
      "text": "something",
      "start": 91.076,
      "end": 92.085,
-     "stress": true
+     "stress": false
     },
     {
      "text": "walking",
      "start": 92.085,
      "end": 92.758,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -2840,13 +2840,13 @@
      "text": "hall",
      "start": 93.431,
      "end": 93.768,
-     "stress": true
+     "stress": false
     },
     {
      "text": "outside",
      "start": 93.768,
      "end": 94.777,
-     "stress": true
+     "stress": false
     },
     {
      "text": "my",
@@ -2858,7 +2858,7 @@
      "text": "room",
      "start": 95.114,
      "end": 95.45,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 89.73,
@@ -2900,7 +2900,7 @@
      "text": "Counting",
      "start": 100,
      "end": 101.2,
-     "stress": true
+     "stress": false
     },
     {
      "text": "the",
@@ -2912,7 +2912,7 @@
      "text": "doors",
      "start": 101.8,
      "end": 102.4,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 100,
@@ -2932,7 +2932,7 @@
      "text": "stopped",
      "start": 103.383,
      "end": 104.21,
-     "stress": true
+     "stress": false
     },
     {
      "text": "at",
@@ -2944,7 +2944,7 @@
      "text": "mine",
      "start": 104.623,
      "end": 105.45,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 102.97,
@@ -2970,7 +2970,7 @@
      "text": "morning",
      "start": 106.7,
      "end": 107.38,
-     "stress": true
+     "stress": false
     },
     {
      "text": "there",
@@ -2988,7 +2988,7 @@
      "text": "footprints",
      "start": 108.74,
      "end": 109.42,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -3006,7 +3006,7 @@
      "text": "flour",
      "start": 110.1,
      "end": 110.44,
-     "stress": true
+     "stress": false
     },
     {
      "text": "by",
@@ -3024,19 +3024,19 @@
      "text": "kitchen",
      "start": 111.12,
      "end": 111.8,
-     "stress": true
+     "stress": false
     },
     {
      "text": "door",
      "start": 111.8,
      "end": 112.14,
-     "stress": true
+     "stress": false
     },
     {
      "text": "going",
      "start": 112.14,
      "end": 112.48,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -3054,13 +3054,13 @@
      "text": "none",
      "start": 113.16,
      "end": 113.84,
-     "stress": true
+     "stress": false
     },
     {
      "text": "coming",
      "start": 113.84,
      "end": 114.52,
-     "stress": true
+     "stress": false
     },
     {
      "text": "out",
@@ -3086,13 +3086,13 @@
      "text": "mother",
      "start": 115.723,
      "end": 116.308,
-     "stress": true
+     "stress": false
     },
     {
      "text": "found",
      "start": 116.308,
      "end": 116.601,
-     "stress": true
+     "stress": false
     },
     {
      "text": "me",
@@ -3116,7 +3116,7 @@
      "text": "yard",
      "start": 117.48,
      "end": 117.772,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -3134,7 +3134,7 @@
      "text": "held",
      "start": 118.358,
      "end": 118.651,
-     "stress": true
+     "stress": false
     },
     {
      "text": "me",
@@ -3158,7 +3158,7 @@
      "text": "said",
      "start": 119.529,
      "end": 119.822,
-     "stress": true
+     "stress": false
     },
     {
      "text": "the",
@@ -3170,7 +3170,7 @@
      "text": "thing",
      "start": 120.115,
      "end": 120.408,
-     "stress": true
+     "stress": false
     },
     {
      "text": "she",
@@ -3188,19 +3188,19 @@
      "text": "never",
      "start": 120.993,
      "end": 121.579,
-     "stress": true
+     "stress": false
     },
     {
      "text": "said",
      "start": 121.579,
      "end": 121.872,
-     "stress": true
+     "stress": false
     },
     {
      "text": "before",
      "start": 121.872,
      "end": 122.75,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 115.43,
@@ -3238,7 +3238,7 @@
      "text": "minute",
      "start": 124.458,
      "end": 125.311,
-     "stress": true
+     "stress": false
     },
     {
      "text": "for",
@@ -3282,7 +3282,7 @@
      "text": "minute",
      "start": 127.2,
      "end": 127.95,
-     "stress": true
+     "stress": false
     },
     {
      "text": "for",
@@ -3320,13 +3320,13 @@
      "text": "only",
      "start": 129.644,
      "end": 130.268,
-     "stress": true
+     "stress": false
     },
     {
      "text": "take",
      "start": 130.268,
      "end": 130.892,
-     "stress": true
+     "stress": false
     },
     {
      "text": "what",
@@ -3344,7 +3344,7 @@
      "text": "moving",
      "start": 131.516,
      "end": 132.14,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 129.02,
@@ -3370,7 +3370,7 @@
      "text": "forty",
      "start": 133.398,
      "end": 134.086,
-     "stress": true
+     "stress": false
     },
     {
      "text": "now",
@@ -3396,7 +3396,7 @@
      "text": "live",
      "start": 135.297,
      "end": 135.891,
-     "stress": true
+     "stress": false
     },
     {
      "text": "in",
@@ -3414,7 +3414,7 @@
      "text": "city",
      "start": 136.486,
      "end": 137.08,
-     "stress": true
+     "stress": false
     },
     {
      "text": "with",
@@ -3432,13 +3432,13 @@
      "text": "such",
      "start": 137.674,
      "end": 137.971,
-     "stress": true
+     "stress": false
     },
     {
      "text": "rule",
      "start": 137.971,
      "end": 138.566,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -3456,19 +3456,19 @@
      "text": "three",
      "start": 139.16,
      "end": 139.457,
-     "stress": true
+     "stress": false
     },
     {
      "text": "o'clock",
      "start": 139.457,
      "end": 140.051,
-     "stress": true
+     "stress": false
     },
     {
      "text": "every",
      "start": 140.051,
      "end": 140.943,
-     "stress": true
+     "stress": false
     },
     {
      "text": "day",
@@ -3480,7 +3480,7 @@
      "text": "wherever",
      "start": 141.24,
      "end": 142.131,
-     "stress": true
+     "stress": false
     },
     {
      "text": "I",
@@ -3504,7 +3504,7 @@
      "text": "stop",
      "start": 143.023,
      "end": 143.32,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 135,
@@ -3518,19 +3518,19 @@
      "text": "People",
      "start": 143.89,
      "end": 144.583,
-     "stress": true
+     "stress": false
     },
     {
      "text": "walk",
      "start": 144.583,
      "end": 144.93,
-     "stress": true
+     "stress": false
     },
     {
      "text": "around",
      "start": 144.93,
      "end": 145.623,
-     "stress": true
+     "stress": false
     },
     {
      "text": "me",
@@ -3550,19 +3550,19 @@
      "text": "Someone",
      "start": 146.54,
      "end": 147.555,
-     "stress": true
+     "stress": false
     },
     {
      "text": "always",
      "start": 147.555,
      "end": 148.231,
-     "stress": true
+     "stress": false
     },
     {
      "text": "asks",
      "start": 148.231,
      "end": 148.569,
-     "stress": true
+     "stress": false
     },
     {
      "text": "if",
@@ -3592,7 +3592,7 @@
      "text": "right",
      "start": 149.922,
      "end": 150.26,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 146.54,
@@ -3642,7 +3642,7 @@
      "text": "wait",
      "start": 152.9,
      "end": 153.245,
-     "stress": true
+     "stress": false
     },
     {
      "text": "out",
@@ -3660,7 +3660,7 @@
      "text": "minute",
      "start": 153.935,
      "end": 154.97,
-     "stress": true
+     "stress": false
     },
     {
      "text": "and",
@@ -3678,7 +3678,7 @@
      "text": "listen",
      "start": 155.66,
      "end": 156.35,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 150.83,
@@ -3692,31 +3692,31 @@
      "text": "Because",
      "start": 156.92,
      "end": 157.991,
-     "stress": true
+     "stress": false
     },
     {
      "text": "some",
      "start": 157.991,
      "end": 158.705,
-     "stress": true
+     "stress": false
     },
     {
      "text": "afternoons",
      "start": 158.705,
      "end": 159.775,
-     "stress": true
+     "stress": false
     },
     {
      "text": "just",
      "start": 159.775,
      "end": 160.132,
-     "stress": true
+     "stress": false
     },
     {
      "text": "before",
      "start": 160.132,
      "end": 161.203,
-     "stress": true
+     "stress": false
     },
     {
      "text": "it",
@@ -3728,7 +3728,7 @@
      "text": "ends",
      "start": 161.56,
      "end": 161.917,
-     "stress": true
+     "stress": false
     },
     {
      "text": "I",
@@ -3740,19 +3740,19 @@
      "text": "hear",
      "start": 162.274,
      "end": 162.631,
-     "stress": true
+     "stress": false
     },
     {
      "text": "footsteps",
      "start": 162.631,
      "end": 163.345,
-     "stress": true
+     "stress": false
     },
     {
      "text": "come",
      "start": 163.345,
      "end": 164.058,
-     "stress": true
+     "stress": false
     },
     {
      "text": "up",
@@ -3764,7 +3764,7 @@
      "text": "behind",
      "start": 164.415,
      "end": 165.129,
-     "stress": true
+     "stress": false
     },
     {
      "text": "me",
@@ -3782,7 +3782,7 @@
      "text": "stop",
      "start": 165.843,
      "end": 166.2,
-     "stress": true
+     "stress": false
     }
    ],
    "start": 156.92,
@@ -3814,7 +3814,7 @@
      "text": "wait",
      "start": 168.45,
      "end": 169.01,
-     "stress": true
+     "stress": false
     },
     {
      "text": "with",
