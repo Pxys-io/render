@@ -1,0 +1,71 @@
+// cast.js - the approved ten-character cast, loaded once and handed back in the shape
+// the beats already pose: group, head, armL, armR, legL, legR.
+// Files: assets/cast/*.glb. Front is +Z with no rotation. Feet sit at y=-1.973 units, so the
+// adapter lifts each character by that amount and the group's origin becomes the ground.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+export const CAST_FILES = {
+  ginger_woman:      'cast01_ginger_woman.glb',
+  black_haired_woman:'cast02_black_haired_woman.glb',
+  dark_cap_man:      'cast03_dark_cap_man.glb',
+  flat_cap_man:      'cast04_flat_cap_man.glb',
+  child_yellow:      'cast05_child_in_yellow.glb',
+  blonde_green:      'cast06_blonde_in_green.glb',
+  grey_haired:       'cast07_grey_haired.glb',
+  pale_jacket:       'cast08_dark_haired_pale_jacket.glb',
+  ethan:             'cast09_ethan_boy.glb',
+  lily:              'cast10_lily_girl.glb',
+};
+export const METRES_PER_UNIT = 0.6086;   // cast01 is 2.826 units = the 1.72 m adult
+
+const loader = new GLTFLoader();
+const cache = new Map();
+
+export async function loadCast(base = 'assets/cast/'){
+  await Promise.all(Object.entries(CAST_FILES).map(async ([k,f])=>{
+    try { cache.set(k, await loader.loadAsync(base + f)); }
+    catch(e){ console.warn('cast: could not load', k, e.message); }
+  }));
+  return cache.size;
+}
+
+// One actor, shaped like the ones the beats already know.
+// group is the ground origin; the model is lifted so its feet sit on it.
+export function makeActor(key, opts = {}){
+  const gltf = cache.get(key);
+  if(!gltf) return null;
+  const model = gltf.scene.clone(true);
+  model.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(model);
+  const heightUnits = bb.max.y - bb.min.y;
+  const s = opts.scale ?? 1;                       // never derived from the bounding box
+  model.scale.setScalar(s);
+  model.position.y = -bb.min.y * s;                // feet on the group origin
+  model.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
+
+  const group = new THREE.Group();
+  group.add(model);
+  group.rotation.y = opts.yaw ?? 0;                // front is +Z, so no correction is applied
+  const find = n => model.getObjectByName(n) || null;
+  const actor = {
+    group, model,
+    head: find('Head') || find('head') || null,
+    armL: find('Shoulder_L'), armR: find('Shoulder_R'),
+    legL: find('Hip_L'),     legR: find('Hip_R'),
+    userData: { cast: key, heightUnits, heightMetres: heightUnits * s * METRES_PER_UNIT, bakedFace: true },
+  };
+  // the beats write armL.rotation.x etc; if a pivot is missing the pose silently does nothing,
+  // so say so once rather than shipping a character with frozen arms
+  for(const part of ['armL','armR','legL','legR']){
+    if(!actor[part]) console.warn('cast: no pivot for', part, 'on', key);
+  }
+  return actor;
+}
+
+// A stable pose helper with the same signature the beats use.
+export function poseActor(actor, x, z, ry, y = 0){
+  if(!actor) return;
+  actor.group.position.set(x, y, z);
+  actor.group.rotation.y = ry;
+}

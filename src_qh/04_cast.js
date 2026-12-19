@@ -1,9 +1,9 @@
 // ================================================================ CAST
 const CAST={};
-const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral',hairId:'short_punk',hairSeed:11});
-const grandad=avatar({skin:0xd8ab86,cloth:0x2a3446,pants:0x22262e,hair:0xa8a49a,shoe:0x14161a,cap:0x24282e,beard:0xb4b0a6,scale:1.0,expr:'flat',hairId:'buzzed',beardId:'beard',hairSeed:5});
-const father=avatar({skin:0xe2b189,cloth:0x5a4632,pants:0x2a2620,hair:0x2a1e16,shoe:0x1a1612,cap:0x3a3026,scale:1.02,expr:'flat',hairId:'simple_parted',hairSeed:3});
-const ringer=avatar({skin:0xe0b48c,cloth:0x23282e,pants:0x1a1c22,hair:0x2a2018,shoe:0x121216,scale:1.02,expr:'flat',hairId:'upcomb',hairSeed:9});
+const boy=makeActor('ethan');
+const grandad=makeActor('grey_haired');
+const father=makeActor('flat_cap_man');
+const ringer=makeActor('dark_cap_man');
 const cast=[boy,grandad,father,ringer];
 cast.forEach(a=>{a.group.visible=false;scene.add(a.group);});
 
@@ -33,7 +33,7 @@ const crowd=[];
     else if(i%4===0){ cfg.topHat=hats[i%hats.length]; cfg.moustache=0x2a1c14; }
     else if(i%5===2){ cfg.apron=0xf0ece0; }
     else if(i%3===0){ cfg.cap=hats[i%hats.length]; }
-    const a=avatar(cfg);
+    const a=makeActor(CROWD_KEYS[i%CROWD_KEYS.length]);
     a.group.visible=false; scene.add(a.group);
     a.userData={homeX:(R()-0.5)*32, homeZ:6+R()*32, phase:R()*6.28, speed:0.55+R()*0.5, dir:R()>0.5?1:-1};
     crowd.push(a);
@@ -187,12 +187,12 @@ function updateWorld(t,o={}){
     if(!c.group.visible) return;
     if(window.FREEZE){
       c.group.position.y=(c.userData.baseY??2.4);
-      c.torso.scale.y=1;
+      if(c.torso) c.torso.scale.y=1;
       return;
     }
     c.group.position.y=(c.userData.baseY??2.4)+Math.abs(Math.sin(t*1.6+c.userData.phase))*0.02;
-    c.head.rotation.y=Math.sin(t*0.6+c.userData.phase)*0.25;
-    c.torso.scale.y=1+0.02*Math.sin(t*2.2+c.userData.phase);
+    if(c.head) c.head.rotation.y=Math.sin(t*0.6+c.userData.phase)*0.25;
+    if(c.torso) c.torso.scale.y=1+0.02*Math.sin(t*2.2+c.userData.phase);
     const drift=Math.sin(t*0.12*c.userData.speed+c.userData.phase)*2.2;
     c.group.position.x=(c.userData.homeX??0)+drift;
     c.group.rotation.y=(c.userData.dir>0?1:-1)*Math.PI*0.5+Math.sin(t*0.3+c.userData.phase)*0.4;

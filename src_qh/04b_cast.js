@@ -1,7 +1,7 @@
 // ================================================================ CAST (Quiet Hour)
-const qh15=avatar({skin:0xf2c39a,cloth:0x6a7a5a,pants:0x3a3a42,hair:0x3a2418,shoe:0x1a1a1e,scale:1.0,expr:'neutral'});
-const mother=avatar({skin:0xe8bc95,cloth:0x5a4a6a,pants:0x2a2a32,hair:0x2a1c14,shoe:0x1a1a1e,skirt:0x5a4a6a,apron:0xf0ece0,scale:1.02,expr:'worried'});
-const qh40=avatar({skin:0xe2b189,cloth:0x33383f,pants:0x2a2e36,hair:0x2a1c14,shoe:0x141418,scarf:0x6a3a3a,scale:1.03,expr:'flat'});
+const qh15=makeActor('ethan');
+const mother=makeActor('ginger_woman');
+const qh40=makeActor('pale_jacket');
 const qhCast=[qh15,mother,qh40];
 qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
 
@@ -49,7 +49,7 @@ const peds=[];
       pants:0x2a2e36, hair:[0x2a1c14,0x4a2a18,0x1a1410,0x8a7a5a][i%4],
       shoe:0x1a1a1e, scale:0.95+((i*5)%4)*0.03, expr:'flat'};
     if(isDress) cfg.skirt=[0x8a4a5a,0x3a5a7a,0x6a6a3a][i%3];
-    const a=avatar(cfg);
+    const a=makeActor(CROWD_KEYS[i%CROWD_KEYS.length]);
     a.group.visible=false; scene.add(a.group);
     a.userData={phase:R()*6.28, speed:0.7+R()*0.5, lane:(R()-0.5)*8};
     peds.push(a);
@@ -69,5 +69,5 @@ function placePeds(visible,t){
 }
 
 // the walker: only ever seen as a shape
-const walker=avatar({skin:0xd6a883,cloth:0x262a34,pants:0x1e2028,hair:0x241a14,shoe:0x14161a,scale:1.08,expr:'flat',hairId:'side_parting',hairSeed:17});
+const walker=makeActor('dark_cap_man');
 walker.group.visible=false; scene.add(walker.group);

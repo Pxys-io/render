@@ -11,10 +11,13 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, hairReady } from './src_shared/hair_real.js';
+import { loadCast, makeActor, CAST_FILES, METRES_PER_UNIT } from './src_shared/cast.js';
 
 // vendored CC0 hair meshes (assets/hair/, licence per file in assets/hair/CREDITS.md).
 // Loaded before anything is built, so avatar() can attach hair synchronously.
 const HAIR_N = await loadHairLibrary('assets/hair/');
+const CAST_N = await loadCast('assets/cast/');
+const CROWD_KEYS = ['ginger_woman','black_haired_woman','dark_cap_man','flat_cap_man','child_yellow','blonde_green','grey_haired','pale_jacket','lily','ethan'];   // the approved ten; beats pose them like the old cast
 const HAIR_ALIAS = { bowl:'buzzed', sidepart:'simple_parted', bun:'buns', ponytail:'ponytail',
   crop:'buzzed', curls:'long', braids:'dread_ponytail', hatover:'ranger_hood', bald:'buzzed' };
 const hairId = (s) => (s && (HAIR_ALIAS[s] || s)) || 'buzzed';
@@ -630,6 +633,7 @@ function avatar(cfg){
   return a;
 }
 function setFace(a,kind){
+  if(a.userData && a.userData.bakedFace) return;   // the approved cast carries its face in the mesh
   if(a.expr===kind) return;
   const e=EXPR[kind]||EXPR.neutral;
   a.expr=kind;
