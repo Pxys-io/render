@@ -32,5 +32,16 @@ r.setViewport(0,0,W,H); r.setScissor(0,0,W,H); r.setScissorTest(true); r.render(
 // right: camera on -Z
 cam.position.set(0, cy, -d); cam.lookAt(0,cy,0);
 r.setViewport(W,0,W,H); r.setScissor(W,0,W,H); r.render(sc,cam);
+// pose test: rotate the shoulder and hip pivots and report the node names found
+const names=[]; s.traverse(o=>{ if(o.name) names.push(o.name); });
+const sh=s.getObjectByName('Shoulder_R')||s.getObjectByName('RightShoulder')||s.getObjectByName('ShoulderR');
+const hp=s.getObjectByName('Hip_L')||s.getObjectByName('LeftHip')||s.getObjectByName('HipL');
+window.PIVOTS={found:names.filter(n=>/shoulder|hip|arm|leg/i.test(n)).slice(0,12), shoulder:!!sh, hip:!!hp};
+if(sh){ sh.rotation.x=-1.1; }
+if(hp){ hp.rotation.x=0.7; }
+r.setViewport(0,0,W,H); r.setScissor(0,0,W,H); r.setScissorTest(true);
+cam.position.set(0, cy, d); cam.lookAt(0,cy,0); r.render(sc,cam);
+r.setViewport(W,0,W,H); r.setScissor(W,0,W,H);
+cam.position.set(0, cy, -d); cam.lookAt(0,cy,0); r.render(sc,cam);
 window.RENDERED=true;
 </script></body></html>

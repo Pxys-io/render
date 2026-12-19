@@ -15,6 +15,7 @@ page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
 await page.goto('http://127.0.0.1:8101/cast_probe.html',{waitUntil:'domcontentloaded'});
 await page.waitForFunction('window.RENDERED===true',{timeout:90000});
 const rep=await page.evaluate(()=>window.REPORT);
+console.log('PIVOTS', JSON.stringify(await page.evaluate(()=>window.PIVOTS)));
 for(const r of rep) console.log(r.f, 'h='+r.h, 'foot='+r.foot, 'top='+r.top, 'w='+r.w, 'd='+r.d);
 await page.screenshot({path:'/downloads/cast_probe.png',type:'png'});
 await browser.close(); server.close();
