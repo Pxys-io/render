@@ -55,25 +55,16 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
     rg.addColorStop(1,'rgba(230,226,214,0)');
     g.fillStyle=rg; g.fillRect(0,0,w,h);
     const R=seeded(41);
-    for(let i=0;i<160;i++){ g.fillStyle=`rgba(250,248,240,${0.10+R()*0.16})`; g.beginPath(); g.arc(R()*w,R()*h,R()*1.5+0.4,0,7); g.fill(); }
+    // dust, not gravel: fewer, larger, softer grains. Small hard dots at this scale read as
+    // white blobs stuck to the carpet rather than flour scattered on it.
+    for(let i=0;i<34;i++){ g.fillStyle=`rgba(250,248,240,${0.05+R()*0.07})`; g.beginPath(); g.arc(R()*w,R()*h,R()*5+2.5,0,7); g.fill(); }
   });
   const spill=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4),new THREE.MeshBasicMaterial({map:flour,transparent:true,opacity:0.85,depthWrite:false}));
   spill.rotation.x=-Math.PI/2; spill.position.set(-0.2,0.05,3.4); hall.add(spill);
   const prints=new THREE.Group(); hall.add(prints);
-  // flour footprints: one deliberate pair of prints per stride, ball and heel, alternating side
-  const printMat=new THREE.MeshBasicMaterial({color:0xc4bda8,transparent:true,opacity:0.26,depthWrite:false});
-  const heelMat=printMat.clone(); heelMat.opacity=0.16;
-  for(let i=0;i<5;i++){
-    const side=(i%2)?1:-1;
-    const x=-0.10+side*0.13, z=3.50-i*0.26;
-    const sole=new THREE.Mesh(new THREE.CircleGeometry(0.052,12),printMat);
-    sole.scale.set(1,1.45,1);
-    sole.rotation.x=-Math.PI/2; sole.rotation.z=side*0.09;
-    sole.position.set(x,0.058,z); prints.add(sole);
-    const heel=new THREE.Mesh(new THREE.CircleGeometry(0.034,10),heelMat);
-    heel.rotation.x=-Math.PI/2;
-    heel.position.set(x+side*0.010,0.058,z+0.10); prints.add(heel);
-  }
+  // Footprints were tried here twice and read as white blobs at this scale both times. Main's
+  // call: a clean carpet beats a speckled one. The spill carries the beat on its own.
+  hall.userData={spill,prints};
   hall.userData={spill,prints};
 }
 
@@ -93,7 +84,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   const R=seeded(303);
   const cols=[0xd8d0c4,0xc8c0b4,0xb8b0a8,0xd0c8bc,0xa8a8a4];
   for(const side of [-1,1]){
-    for(let i=0;i<5;i++){
+    for(let i=0;i<6;i++){
       const w=7+R()*3, h=14+R()*14, d=6+R()*3;
       const bx=side*(12+R()*2), bz=-12+i*7;
       const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);

@@ -11,7 +11,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, hairReady } from './src_shared/hair_real.js';
-import { loadCast, makeActor, CAST_FILES, METRES_PER_UNIT } from './src_shared/cast.js';
+import { loadCast, makeActor, seatNecks, CAST_FILES, METRES_PER_UNIT } from './src_shared/cast.js';
 
 // vendored CC0 hair meshes (assets/hair/, licence per file in assets/hair/CREDITS.md).
 // Loaded before anything is built, so avatar() can attach hair synchronously.
@@ -1343,25 +1343,16 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
     rg.addColorStop(1,'rgba(230,226,214,0)');
     g.fillStyle=rg; g.fillRect(0,0,w,h);
     const R=seeded(41);
-    for(let i=0;i<160;i++){ g.fillStyle=`rgba(250,248,240,${0.10+R()*0.16})`; g.beginPath(); g.arc(R()*w,R()*h,R()*1.5+0.4,0,7); g.fill(); }
+    // dust, not gravel: fewer, larger, softer grains. Small hard dots at this scale read as
+    // white blobs stuck to the carpet rather than flour scattered on it.
+    for(let i=0;i<34;i++){ g.fillStyle=`rgba(250,248,240,${0.05+R()*0.07})`; g.beginPath(); g.arc(R()*w,R()*h,R()*5+2.5,0,7); g.fill(); }
   });
   const spill=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4),new THREE.MeshBasicMaterial({map:flour,transparent:true,opacity:0.85,depthWrite:false}));
   spill.rotation.x=-Math.PI/2; spill.position.set(-0.2,0.05,3.4); hall.add(spill);
   const prints=new THREE.Group(); hall.add(prints);
-  // flour footprints: one deliberate pair of prints per stride, ball and heel, alternating side
-  const printMat=new THREE.MeshBasicMaterial({color:0xc4bda8,transparent:true,opacity:0.26,depthWrite:false});
-  const heelMat=printMat.clone(); heelMat.opacity=0.16;
-  for(let i=0;i<5;i++){
-    const side=(i%2)?1:-1;
-    const x=-0.10+side*0.13, z=3.50-i*0.26;
-    const sole=new THREE.Mesh(new THREE.CircleGeometry(0.052,12),printMat);
-    sole.scale.set(1,1.45,1);
-    sole.rotation.x=-Math.PI/2; sole.rotation.z=side*0.09;
-    sole.position.set(x,0.058,z); prints.add(sole);
-    const heel=new THREE.Mesh(new THREE.CircleGeometry(0.034,10),heelMat);
-    heel.rotation.x=-Math.PI/2;
-    heel.position.set(x+side*0.010,0.058,z+0.10); prints.add(heel);
-  }
+  // Footprints were tried here twice and read as white blobs at this scale both times. Main's
+  // call: a clean carpet beats a speckled one. The spill carries the beat on its own.
+  hall.userData={spill,prints};
   hall.userData={spill,prints};
 }
 
@@ -1381,7 +1372,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   const R=seeded(303);
   const cols=[0xd8d0c4,0xc8c0b4,0xb8b0a8,0xd0c8bc,0xa8a8a4];
   for(const side of [-1,1]){
-    for(let i=0;i<5;i++){
+    for(let i=0;i<6;i++){
       const w=7+R()*3, h=14+R()*14, d=6+R()*3;
       const bx=side*(12+R()*2), bz=-12+i*7;
       const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);
@@ -1696,6 +1687,7 @@ const mother=makeActor('ginger_woman');
 const qh40=makeActor('pale_jacket');
 const qhCast=[qh15,mother,qh40];
 qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
+seatNecks([...cast,...crowd,...qhCast]);
 
 // the dog
 const dog=new THREE.Group();
@@ -1884,11 +1876,22 @@ SH.qh_shoulder=(t,D)=>{
   mother.group.rotation.y=Math.atan2(cp.x-mother.group.position.x, cp.z-mother.group.position.z);
   qh15.group.rotation.y=Math.atan2(cp.x-qh15.group.position.x, cp.z-qh15.group.position.z);
   mother.group.updateMatrixWorld(true); qh15.group.updateMatrixWorld(true);
+  const J=mother.armR.userData.limbJoints;
   const S1=mother.armR.getWorldPosition(new THREE.Vector3());
   const T1=qh15.armL.getWorldPosition(new THREE.Vector3());
-  const dW=T1.clone().sub(S1).normalize();
-  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(dW));
+  // two-bone solve: aim the upper arm at a point offset outward from his shoulder, then bend the
+  // elbow back in, so her arm goes around him instead of straight across her own chest
+  const L1=J.upper, L2=J.fore;
+  const d=Math.min(Math.max(S1.distanceTo(T1),Math.abs(L1-L2)+0.02),L1+L2-0.02);
+  const bend=Math.PI-Math.acos(Math.max(-1,Math.min(1,(L1*L1+L2*L2-d*d)/(2*L1*L2))));
+  const aimOff=Math.asin(Math.max(-1,Math.min(1,(L2*Math.sin(bend))/d)));
+  const dir0=T1.clone().sub(S1).normalize();
+  const up=V(0,1,0);
+  const sideW=new THREE.Vector3().crossVectors(dir0,up).normalize();
+  const aimDir=dir0.clone().multiplyScalar(Math.cos(aimOff)).add(sideW.clone().multiplyScalar(-Math.sin(aimOff))).normalize();
+  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(aimDir));
   mother.armR.quaternion.setFromUnitVectors(V(0,-1,0), qB.sub(qA).normalize());
+  J.elbow.rotation.x=-bend;
   mother.group.updateMatrixWorld(true);
   qh15.armL.rotation.set(-0.08,0,-reach*0.10); qh15.armR.rotation.set(0.05,0,reach*0.08);
   qh15.head.rotation.set(0.14,-reach*0.30,0);
@@ -2452,9 +2455,9 @@ const CAMV={
   qh_shoulder:    {m:{subj:'mother',lens:35, fill:0.60, yaw:1.9, move:'pan'},
                    c:{subj:'mother',lens:35, fill:0.38, yaw:1.95, move:'pan'}},
   qh_boy_face:    {m:{subj:'boy',   lens:50, fill:0.45, yaw:0.35, move:'push'},
-                   c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.3}},
-  qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.62, yaw:0.5, move:'pull'},
-                   c:{subj:'boy',   lens:50, fill:0.40, yaw:1.1}},
+                   c:{subj:'boy',   lens:85, fill:0.62, yaw:-0.3, aim:0.66, lift:0.14}},
+  qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.86, yaw:0.62, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.60, yaw:1.1}},
   qh_dog:         {m:{subj:'dog',   lens:35, fill:0.50, yaw:0.8, move:'pan'},
                    c:{subj:'boy',   lens:50, fill:0.38, yaw:0.2}},
   qh_strike:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:2.6, move:'push'},

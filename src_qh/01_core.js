@@ -11,7 +11,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, hairReady } from './src_shared/hair_real.js';
-import { loadCast, makeActor, CAST_FILES, METRES_PER_UNIT } from './src_shared/cast.js';
+import { loadCast, makeActor, seatNecks, CAST_FILES, METRES_PER_UNIT } from './src_shared/cast.js';
 
 // vendored CC0 hair meshes (assets/hair/, licence per file in assets/hair/CREDITS.md).
 // Loaded before anything is built, so avatar() can attach hair synchronously.

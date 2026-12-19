@@ -119,11 +119,22 @@ SH.qh_shoulder=(t,D)=>{
   mother.group.rotation.y=Math.atan2(cp.x-mother.group.position.x, cp.z-mother.group.position.z);
   qh15.group.rotation.y=Math.atan2(cp.x-qh15.group.position.x, cp.z-qh15.group.position.z);
   mother.group.updateMatrixWorld(true); qh15.group.updateMatrixWorld(true);
+  const J=mother.armR.userData.limbJoints;
   const S1=mother.armR.getWorldPosition(new THREE.Vector3());
   const T1=qh15.armL.getWorldPosition(new THREE.Vector3());
-  const dW=T1.clone().sub(S1).normalize();
-  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(dW));
+  // two-bone solve: aim the upper arm at a point offset outward from his shoulder, then bend the
+  // elbow back in, so her arm goes around him instead of straight across her own chest
+  const L1=J.upper, L2=J.fore;
+  const d=Math.min(Math.max(S1.distanceTo(T1),Math.abs(L1-L2)+0.02),L1+L2-0.02);
+  const bend=Math.PI-Math.acos(Math.max(-1,Math.min(1,(L1*L1+L2*L2-d*d)/(2*L1*L2))));
+  const aimOff=Math.asin(Math.max(-1,Math.min(1,(L2*Math.sin(bend))/d)));
+  const dir0=T1.clone().sub(S1).normalize();
+  const up=V(0,1,0);
+  const sideW=new THREE.Vector3().crossVectors(dir0,up).normalize();
+  const aimDir=dir0.clone().multiplyScalar(Math.cos(aimOff)).add(sideW.clone().multiplyScalar(-Math.sin(aimOff))).normalize();
+  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(aimDir));
   mother.armR.quaternion.setFromUnitVectors(V(0,-1,0), qB.sub(qA).normalize());
+  J.elbow.rotation.x=-bend;
   mother.group.updateMatrixWorld(true);
   qh15.armL.rotation.set(-0.08,0,-reach*0.10); qh15.armR.rotation.set(0.05,0,reach*0.08);
   qh15.head.rotation.set(0.14,-reach*0.30,0);

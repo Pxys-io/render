@@ -4,6 +4,7 @@ const mother=makeActor('ginger_woman');
 const qh40=makeActor('pale_jacket');
 const qhCast=[qh15,mother,qh40];
 qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
+seatNecks([...cast,...crowd,...qhCast]);
 
 // the dog
 const dog=new THREE.Group();

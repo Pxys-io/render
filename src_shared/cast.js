@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const CAST_FILES = {
   ginger_woman:      'cast01_ginger_woman.glb',
@@ -124,6 +125,23 @@ export function makeActor(key, opts = {}){
 
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
     // down by the same factor about the head's own centre, so proportions inside the face hold.
+    // Nobody had a neck: the torso mesh runs a cloth stub up past the jaw, so the head reads as a
+    // block dropped onto the shoulders. Lift the head off the collar and put a tapered skin neck
+    // in the gap, wide enough at the base to cover the stub the export leaves behind. Reshaping
+    // the torso mesh was tried and abandoned: its geometry is not in the frame the face is fitted
+    // in, and the clamp landed in the middle of the chest.
+    {
+      const jawY = hb.min.y, headH = hs.y;
+      const old = model.getObjectByName('Neck');
+      if (old) old.visible = false;
+      const neckTop = jawY + headH * 0.10, neckBot = jawY - headH * 0.62;
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.275, hs.x * 0.320, neckTop - neckBot, 16, 1), skin);
+      neck.position.set(hc.x, (neckTop + neckBot) / 2, hc.z - hs.z * 0.02);
+      neck.scale.z = 1.22;                       // an oval, to cover the hole the export leaves
+      neck.castShadow = true; neck.receiveShadow = true; neck.name = 'NeckMesh';
+      model.add(neck);
+    }
+
     const k = 0.84;
     // Shrink about the centre of the lower rim so the head keeps its seat on the torso.
     const seat = new THREE.Vector3(hc.x, hb.min.y, hc.z);
@@ -142,16 +160,30 @@ export function makeActor(key, opts = {}){
         const b = o.geometry.boundingBox.clone().applyMatrix4(toModel.clone().multiply(o.matrixWorld));
         if (b.min.y > hb.max.y - hs.y*0.25 && b.max.y < hb.max.y + hs.y*1.1) hats.push(o);
       });
+      let capColour = new THREE.Color(0x3a4a72);
       for (const hat of hats) {
-        model.attach(hat);
-        hat.position.sub(seat).multiplyScalar(k).add(seat);
-        hat.scale.multiplyScalar(k);
-        hat.updateMatrix();
-        // seat the brim on the skull: measure the cap's own box and drop it until its underside
-        // sits just below the top of the head, instead of trusting the export's offset
-        const hbHat = hat.geometry.boundingBox.clone().applyMatrix4(hat.matrix);
-        hat.position.y += (hb.max.y - hs.y * 0.06) - hbHat.min.y;
-        movingHead.attach(hat);
+        if (hat.material && hat.material.color) capColour = hat.material.color.clone();
+        hat.visible = false;
+      }
+      // A cap is a crown that comes down over the skull, a band that meets the head, and a brim
+      // wider than the band. The export is a disc that floats; build the three parts.
+      const capMat = new THREE.MeshStandardMaterial({ color: capColour, roughness: 0.78, metalness: 0.02 });
+      // the crown is a dome that comes down over the skull, the band meets the head at its rim,
+      // and the brim is only a little wider than the band and reaches forward, not sideways
+      const crownH = hs.y * 0.62, crownBot = hb.max.y - hs.y * 0.30;
+      const crown = new THREE.Mesh(new RoundedBoxGeometry(hs.x * 1.03, crownH, hs.z * 1.02, 3, hs.x * 0.16), capMat);
+      crown.position.set(hc.x, crownBot + crownH * 0.5, hc.z - hs.z * 0.02);
+      const bandH = hs.y * 0.15;
+      const band = new THREE.Mesh(new RoundedBoxGeometry(hs.x * 1.08, bandH, hs.z * 1.06, 2, hs.x * 0.04), capMat);
+      band.position.set(hc.x, crownBot + bandH * 0.35, hc.z - hs.z * 0.02);
+      const brim = new THREE.Mesh(new RoundedBoxGeometry(hs.x * 1.12, hs.y * 0.048, hs.z * 0.46, 2, hs.y * 0.018), capMat);
+      brim.position.set(hc.x, crownBot + bandH * 0.30, hc.z + hs.z * 0.34);
+      brim.rotation.x = -0.10;
+      for (const part of [crown, band, brim]) {
+        part.castShadow = true; part.receiveShadow = true; model.add(part);
+        part.position.sub(seat).multiplyScalar(k).add(seat);
+        part.scale.multiplyScalar(k);
+        movingHead.attach(part);
       }
     }
     for (const part of [cap, fringeA, templeL, templeR, nape, ...parts].filter(Boolean)) {
@@ -185,6 +217,37 @@ export function makeActor(key, opts = {}){
   // Arms, rebuilt as geometry. The exported arm is one pale cuboid per segment: no shoulder,
   // no taper, a wrist as wide as the forearm. Build the limb instead - a shoulder wider than the
   // upper arm, a taper to a narrower forearm, a wrist, a hand with a thumb - and hide the export.
+  // Cloth reads as crumpled foil when every triangle carries its own normal. The export splits a
+  // vertex at every face, so mergeVertices cannot weld the copies (their normals differ) and a
+  // plain computeVertexNormals just re-bakes the same facets. Average the normals of the copies
+  // that share a position instead: one gradient across the form, UVs untouched.
+  const smoothByPosition = (g, tol) => {
+    const p = g.attributes.position;
+    if (!p) return;
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const n = g.attributes.normal;
+    if (!n) return;
+    const inv = 1 / tol, acc = new Map(), keys = new Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      const k = Math.round(p.getX(i) * inv) + '|' + Math.round(p.getY(i) * inv) + '|' + Math.round(p.getZ(i) * inv);
+      keys[i] = k;
+      const a = acc.get(k) || [0, 0, 0];
+      a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i);
+      acc.set(k, a);
+    }
+    for (let i = 0; i < p.count; i++) {
+      const a = acc.get(keys[i]);
+      const L = Math.hypot(a[0], a[1], a[2]);
+      if (L > 1e-6) n.setXYZ(i, a[0] / L, a[1] / L, a[2] / L);
+    }
+    n.needsUpdate = true;
+  };
+  model.traverse(o => {
+    if (!o.isMesh || !o.geometry) return;
+    const nm = (o.name || '').toLowerCase();
+    if (!/torso|skirt|dress|coat|jacket|shirt|apron|trouser|pant/.test(nm)) return;
+    try { smoothByPosition(o.geometry, 1e-3); } catch (e) { /* keep the original if it fails */ }
+  });
   const torsoMesh = model.getObjectByName('UpperTorso');
   const sleeveMat = (() => {
     const m = torsoMesh && torsoMesh.material;
@@ -217,17 +280,21 @@ export function makeActor(key, opts = {}){
     up.position.y = top - r0 * 0.95 - upper * 0.5; up.scale.z = flat; g.add(up);
     const cuff = limb(r0 * 0.78, r0 * 0.76, L * 0.045, sleeveMat);
     cuff.position.y = top - r0 * 0.95 - upper - L * 0.02; cuff.scale.z = flat; g.add(cuff);
+    // the elbow is a real pivot: everything below it hangs off one group, so a reach can bend
+    const elbow = new THREE.Group();
+    elbow.position.y = cuff.position.y - L * 0.03;
+    g.add(elbow);
     const elb = new THREE.Mesh(new THREE.SphereGeometry(r0 * 0.74, 12, 9), skinMat);
-    elb.scale.set(1, 0.9, flat); elb.position.y = cuff.position.y - L * 0.03; g.add(elb);
+    elb.scale.set(1, 0.9, flat); elbow.add(elb);
     const fo = limb(r0 * 0.70, r0 * 0.52, fore, skinMat);
-    fo.position.y = elb.position.y - fore * 0.5; fo.scale.z = flat * 0.94; g.add(fo);
+    fo.position.y = -fore * 0.5; fo.scale.z = flat * 0.94; elbow.add(fo);
     const wrist = limb(r0 * 0.50, r0 * 0.46, L * 0.05, skinMat);
-    wrist.position.y = fo.position.y - fore * 0.5 - L * 0.02; wrist.scale.z = flat * 0.9; g.add(wrist);
+    wrist.position.y = -fore - L * 0.02; wrist.scale.z = flat * 0.9; elbow.add(wrist);
     const hand = new THREE.Mesh(new RoundedBoxGeometry(r0 * 1.22, handH, r0 * 1.30 * flat * 1.6, 2, handH * 0.34), skinMat);
-    hand.position.y = wrist.position.y - handH * 0.55; hand.name = 'HandMesh' + side; g.add(hand);
+    hand.position.y = wrist.position.y - handH * 0.55; hand.name = 'HandMesh' + side; elbow.add(hand);
     const thumb = new THREE.Mesh(new RoundedBoxGeometry(r0 * 0.42, handH * 0.62, r0 * 0.44, 2, handH * 0.16), skinMat);
-    thumb.position.set(-r0 * 0.62, hand.position.y + handH * 0.12, r0 * 0.30 * flat); thumb.rotation.z = 0.35; g.add(thumb);
-    g.userData.limbJoints = { cap, up, cuff, elb, fo, wrist, hand, thumb, L };
+    thumb.position.set(-r0 * 0.62, hand.position.y + handH * 0.12, r0 * 0.30 * flat); thumb.rotation.z = 0.35; elbow.add(thumb);
+    g.userData.limbJoints = { cap, up, cuff, elbow, elb, fo, wrist, hand, thumb, L, upper: upper + L * 0.02, fore: fore + handH * 0.55 + L * 0.02 };
     return g;
   };
 
@@ -275,4 +342,44 @@ export function poseActor(actor, x, z, ry, y = 0){
   if(!actor) return;
   actor.group.position.set(x, y, z);
   actor.group.rotation.y = ry;
+}
+
+// Lower the cloth collar to the shoulder line, once the actor is in the scene and its world
+// matrices are real. The torso's own geometry is not in the frame the face is fitted in, so this
+// has to be measured from world boxes rather than from the mesh's local ones. Without it the
+// export runs a cloth stub up past the jaw and every head reads as a block on the shoulders.
+export function seatNecks(actors){
+  for (const a of (actors||[])) {
+    const g = a && a.group; if (!g) continue;
+    g.updateMatrixWorld(true);
+    const model = g.children.find(c => c && c.isObject3D && c.getObjectByName);
+    if (!model) continue;
+    const tm = model.getObjectByName('UpperTorso');
+    const head = model.getObjectByName('Head');
+    if (!tm || !head || !tm.geometry || !tm.geometry.attributes.position) continue;
+    const toModel = model.matrixWorld.clone().invert();
+    const hb = new THREE.Box3().setFromObject(head).applyMatrix4(toModel);
+    const headH = hb.max.y - hb.min.y;
+    if (!(headH > 0)) continue;
+    const collarY = hb.min.y - headH * 0.40;          // the shoulder line, under the jaw
+    const meshToModel = toModel.clone().multiply(tm.matrixWorld);
+    const modelToMesh = meshToModel.clone().invert();
+    const p = tm.geometry.attributes.position, v = new THREE.Vector3();
+    let moved = 0;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(meshToModel);
+      if (v.y > collarY) { v.y = collarY; v.applyMatrix4(modelToMesh); p.setXYZ(i, v.x, v.y, v.z); moved++; }
+    }
+    if (moved) { p.needsUpdate = true; tm.geometry.computeVertexNormals(); }
+    // The exported shoulders sit at the jaw, so the sleeve caps stand up beside the new neck like
+    // pipes. Drop each arm so its cap tucks under the collar; the hand ends lower on the thigh,
+    // which the proportions want anyway.
+    for (const side of ['armL', 'armR']) {
+      const arm = a[side]; if (!arm) continue;
+      arm.updateMatrixWorld(true);
+      const ab = new THREE.Box3().setFromObject(arm).applyMatrix4(toModel);
+      const drop = ab.max.y - collarY;
+      if (drop > 0.004) { arm.position.y -= drop; arm.updateMatrixWorld(true); }
+    }
+  }
 }
