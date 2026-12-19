@@ -2,16 +2,38 @@
 
 ## Music
 
-**Ossuary 5 - Rest**
-Kevin MacLeod (incompetech.com)
-Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%205%20-%20Rest.mp3
-Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
-https://creativecommons.org/licenses/by/4.0/
+**The Escalation** — Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
 
-Used as an underscore bed under the narration, ducked beneath the voice.
-Commercial use and redistribution are permitted under CC BY 4.0 with the
-attribution above.
+Source page (licence stated on this page): https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400041
+Audio file: https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Escalation.mp3
+Local file: `audio/music/escalation.mp3` (256 kbps stereo, 5:27)
+Genre: Horror. Feel: dark, driving, intense. Tempo: 96 bpm.
+
+Attribution to print wherever the films are published:
+
+> "The Escalation" Kevin MacLeod (incompetech.com)
+> Licensed under Creative Commons: By Attribution 4.0 License
+> http://creativecommons.org/licenses/by/4.0/
+
+## Sound design
+
+All sound design is generated procedurally in `tools/mix.py` (sea, rain, struck
+bell, footsteps). No third-party samples.
 
 ## Narration
 
-Synthesised voice, generated for this project.
+Recorded by the film's owner. Scripts live in `films/<slug>/script.md` and
+`films/<slug>/narration.txt`.
+
+## Notes on use
+
+- CC BY 4.0 permits commercial use and redistribution with attribution. The
+  attribution above must travel with any published cut.
+- Music is arranged against picture time (segments with their own source
+  offsets and gains, crossfaded), then ducked under the voice by a sidechain
+  measured from the narration envelope. It is not looped.
+- If a future film needs a different track, add it here with the same four
+  fields: title, artist, source URL, licence — and confirm the licence text on
+  the track's own page before use.
