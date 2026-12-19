@@ -1800,18 +1800,18 @@ SH.qh_strike=(t,D)=>{
   if(!tower.userData.rope){
     // the bell sits 23 units above the square, so no lens gets bell and boy in one frame from here:
     // the rope enters from the top of frame and reads as coming from the bell
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,16,6),M(0x6a5a3a,{roughness:0.9}));
-    r.position.set(-14, 12.6, 21.7); world.add(r); tower.userData.rope=r;
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,16,8),M(0x8a7550,{roughness:0.95}));
+    r.position.set(-13.2, 12.0, 21.6); world.add(r); tower.userData.rope=r;   // hangs down the tower face, into his hands
   }
   hideCrowd(); showOnlyQH([qh15]);
-  pose(qh15,-14.0,22.6,0,2.4);                 // front is -Z: rotation 0 faces the lens
+  pose(qh15,-13.2,22.0,0,2.4);                 // front is -Z: rotation 0 faces the tower, the lens is behind him
 
   qh15.armL.rotation.x=-2.55; qh15.armR.rotation.x=-2.55; qh15.head.rotation.x=-0.42;
   setFace(qh15,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  const pl=(typeof planCam==='function')?planCam({subj:'boy',lens:35,fill:0.60,yaw:0.22,move:'pull',aim:0.62}):null;
+  const pl=(typeof planCam==='function')?planCam({subj:'boy',lens:35,fill:0.55,yaw:0.36,move:'pull',aim:0.60}):null;
   if(pl){ // tilt up a little so the rope is in the shot above him, and keep his face clear of the caption
-    pl.t0.y+=0.55; pl.t1.y+=0.55; pl.p0.y+=0.15; pl.p1.y+=0.15;
+    pl.t0.y+=1.05; pl.t1.y+=1.05; pl.p0.y+=0.25; pl.p1.y+=0.25;
     cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
   else { setCam(V(-8.0,3.2,10.0), V(-14,17.0,18), 50); }
 };
