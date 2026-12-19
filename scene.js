@@ -10,7 +10,7 @@ const NOSHADOW=!!QS.get('noshadow'), NOREFL=!!QS.get('norefl');
 canvas.width=W*SS; canvas.height=H*SS;
 renderer.setPixelRatio(1); renderer.setSize(W*SS, H*SS, false);
 renderer.shadowMap.enabled = !NOSHADOW;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.22;
@@ -55,6 +55,38 @@ const poolTex=(()=>{ let t=null; return ()=>{ if(t) return t;
     lg.addColorStop(1,'rgba(255,170,100,0)');
     g.fillStyle=lg;
     g.beginPath(); g.ellipse(128,325,44,175,0,0,Math.PI*2); g.fill();
+  });
+  return t; }; })();
+
+const waterTex=(()=>{ let t=null; return ()=>{ if(t) return t;
+  t=cvTex(256,256,(g)=>{
+    // graded reflection: violet sky at the far edge, dark near the camera
+    const lg=g.createLinearGradient(0,0,0,256);
+    lg.addColorStop(0.00,'#6a5f9a');
+    lg.addColorStop(0.16,'#4a4478');
+    lg.addColorStop(0.34,'#2a2a48');
+    lg.addColorStop(0.62,'#141727');
+    lg.addColorStop(1.00,'#0a0c14');
+    g.fillStyle=lg; g.fillRect(0,0,256,256);
+    // moon sitting in the far half
+    const rg=g.createRadialGradient(118,52,0,118,52,44);
+    rg.addColorStop(0,'rgba(226,232,255,0.95)');
+    rg.addColorStop(0.35,'rgba(190,200,240,0.45)');
+    rg.addColorStop(1,'rgba(150,160,210,0)');
+    g.fillStyle=rg; g.fillRect(0,0,256,256);
+    // warm lamp smear down the middle, toward the viewer
+    const wg=g.createLinearGradient(0,60,0,190);
+    wg.addColorStop(0,'rgba(255,206,140,0.85)');
+    wg.addColorStop(0.35,'rgba(255,180,110,0.35)');
+    wg.addColorStop(1,'rgba(255,160,95,0)');
+    g.fillStyle=wg;
+    g.beginPath(); g.ellipse(126,120,20,66,0,0,Math.PI*2); g.fill();
+    // a second, fainter smear
+    const wg2=g.createLinearGradient(0,70,0,150);
+    wg2.addColorStop(0,'rgba(200,190,255,0.40)');
+    wg2.addColorStop(1,'rgba(160,150,230,0)');
+    g.fillStyle=wg2;
+    g.beginPath(); g.ellipse(180,110,9,44,0,0,Math.PI*2); g.fill();
   });
   return t; }; })();
 const softEdgeTex=(()=>{ let t=null; return ()=>{ if(t) return t;
@@ -131,6 +163,7 @@ function faceTexEye(scale){
 }
 const EXPR={
   neutral:{brow:0,browY:0,eye:1.0,curve:0.10,open:0.00},
+  flat:{brow:-0.06,browY:0.004,eye:0.98,curve:0.00,open:0.02},
   curious:{brow:0.22,browY:0.010,eye:1.08,curve:0.06,open:0.18},
   worried:{brow:-0.26,browY:0.006,eye:0.94,curve:-0.24,open:0.00},
   scared:{brow:-0.44,browY:0.014,eye:1.30,curve:-0.10,open:0.55},
@@ -252,7 +285,7 @@ function rippleSet(n, radius, color=0x9fd0e0){
 
 // ============================== STREET WORLD ==============================
 const STREET_PUDDLES=[
-  {x:0.7,z:7.6,rx:1.15,rz:1.55},
+  {x:-1.15,z:3.20,rx:1.00,rz:1.25},
   {x:-1.9,z:9.4,rx:0.95,rz:1.35},
   {x:2.0,z:13.0,rx:0.85,rz:1.2},
   {x:7.4,z:4.2,rx:1.15,rz:1.5},
@@ -261,7 +294,7 @@ const STREET_PUDDLES=[
 ];
 function groundWithHoles(puddles){
   const shape=new THREE.Shape();
-  shape.moveTo(-45,-90); shape.lineTo(45,-90); shape.lineTo(45,40); shape.lineTo(-45,40); shape.closePath();
+  shape.moveTo(-45,-90); shape.lineTo(45,-90); shape.lineTo(45,95); shape.lineTo(-45,95); shape.closePath();
 
   const geo=new THREE.ShapeGeometry(shape,16);
   geo.rotateX(-Math.PI/2);
@@ -367,12 +400,12 @@ function buildStreet(){
   const sky=new THREE.Mesh(new THREE.SphereGeometry(160,32,24), new THREE.MeshBasicMaterial({map:skyTexture(), side:THREE.BackSide, depthWrite:false, fog:false}));
   root.add(sky);
   const nTex=noiseTex.clone(); nTex.wrapS=nTex.wrapT=THREE.RepeatWrapping; nTex.repeat.set(26,26); nTex.needsUpdate=true;
-  const ground=new THREE.Mesh(groundWithHoles(STREET_PUDDLES), M(0x252c3a,{roughness:0.55,metalness:0.25,map:nTex}));
+  const ground=new THREE.Mesh(groundWithHoles(STREET_PUDDLES), M(0x2e3746,{roughness:0.40,metalness:0.34,map:nTex}));
   ground.receiveShadow=false; root.add(ground);
   // road strip + sidewalks
   const nRoad=noiseTex.clone(); nRoad.wrapS=nRoad.wrapT=THREE.RepeatWrapping; nRoad.repeat.set(10,60); nRoad.needsUpdate=true;
-  const road=plane(7.2,105,M(0x2a3140,{roughness:0.45,metalness:0.25,map:nRoad})); road.rotation.x=-Math.PI/2; road.position.set(0,0.004,30); root.add(road);
-  const walkM=M(0x30384a,{roughness:0.85});
+  const road=plane(7.2,105,M(0x39424f,{roughness:0.30,metalness:0.42,map:nRoad})); road.rotation.x=-Math.PI/2; road.position.set(0,0.004,30); root.add(road);
+  const walkM=M(0x232a38,{roughness:0.75,metalness:0.12});
   for(const s of [-1,1]){ const w=box(1.9,0.14,105,walkM,s*4.6,0.07,30,root); }
   const curbM=M(0x3e4759);
   for(const s of [-1,1]) box(0.18,0.2,105,curbM,s*3.62,0.1,30,root);
@@ -382,7 +415,7 @@ function buildStreet(){
   deco.add(lampSet(-4.9,-1.0,0)); deco.add(lampSet(4.9,10.5,Math.PI)); deco.add(lampSet(-4.9,14,0)); deco.add(lampSet(4.9,21,Math.PI));
   deco.add(lampSet(4.9,30,Math.PI)); deco.add(lampSet(-4.9,38,0));
   deco.add(poleSet(5.2,10)); deco.add(poleSet(-5.3,24));
-  const church=churchSet(1.5,62); deco.add(church);
+  const church=churchSet(1.5,62); church.rotation.y=Math.PI; deco.add(church);
   root.userData.church=church;
   // puddles: painted reflection (sky, moon, house silhouettes) + wet sheen on top
   const reflTex=(seed)=>{
@@ -415,14 +448,14 @@ function buildStreet(){
       refl=new Reflector(new THREE.CircleGeometry(1,64), {clipBias:0.004, textureWidth:512, textureHeight:512, color:0x8fa0b0});
       refl.rotation.x=-Math.PI/2; refl.scale.set(p.rx,p.rz,1); refl.position.set(p.x,0.03,p.z);
       refl.visible=false; root.userData.heroMirror=refl;
-      const hd=new THREE.Mesh(new THREE.CircleGeometry(1,48), new THREE.MeshBasicMaterial({map:softEdgeTex(), color:0x121b26, transparent:true, opacity:0.92, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-6, polygonOffsetUnits:-6}));
+      const hd=new THREE.Mesh(new THREE.CircleGeometry(1,48), new THREE.MeshBasicMaterial({map:waterTex(), alphaMap:softEdgeTex(), transparent:true, opacity:1.0, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-6, polygonOffsetUnits:-6}));
       hd.rotation.x=-Math.PI/2; hd.scale.set(p.rx,p.rz,1); hd.position.set(p.x,0.015,p.z); hd.renderOrder=1;
       root.userData.heroDisc=hd;
     } else if(false){
       refl=new Reflector(new THREE.CircleGeometry(1,48), {clipBias:0.004, textureWidth:768, textureHeight:768, color:0x2f383e});
       refl.rotation.x=-Math.PI/2; refl.scale.set(p.rx,p.rz,1); refl.position.set(p.x,0.015,p.z);
     } else {
-      refl=new THREE.Mesh(new THREE.CircleGeometry(1,48), new THREE.MeshBasicMaterial({map:softEdgeTex(), color:0x121b26, transparent:true, opacity:0.92, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-6, polygonOffsetUnits:-6}));
+      refl=new THREE.Mesh(new THREE.CircleGeometry(1,48), new THREE.MeshBasicMaterial({map:waterTex(), alphaMap:softEdgeTex(), transparent:true, opacity:1.0, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-6, polygonOffsetUnits:-6}));
       refl.rotation.x=-Math.PI/2; refl.scale.set(p.rx,p.rz,1); refl.position.set(p.x,0.015,p.z);
       refl.renderOrder=1;
     }
@@ -486,7 +519,7 @@ function buildStreet(){
   const dir=new THREE.DirectionalLight(0xa8bce0, 2.2); dir.position.set(-9,16,-7); root.add(dir);
   dir.castShadow=true; dir.shadow.mapSize.set(1024,1024);
   dir.shadow.camera.left=-22; dir.shadow.camera.right=22; dir.shadow.camera.top=28; dir.shadow.camera.bottom=-14;
-  dir.shadow.camera.near=1; dir.shadow.camera.far=70; dir.shadow.bias=-0.0008; dir.shadow.normalBias=0.03;
+  dir.shadow.camera.near=1; dir.shadow.camera.far=70; dir.shadow.bias=-0.0006; dir.shadow.normalBias=0.05; dir.shadow.radius=4;
   root.userData.sun=dir;
   const fill=new THREE.DirectionalLight(0x3a4e7a, 0.5); fill.position.set(6,6,20); root.add(fill);
   // rain
@@ -543,15 +576,15 @@ function dressDriveway(root){
     t.rotation.z=Math.PI/2; t.position.set(w[0],0.34,w[1]); car.add(t);
   });
   studGrid(car,0,0.92,0.5,1.85,3.2,M(0x2558b8));
-  car.position.set(2.35,0,13.4); car.rotation.y=0.06; g.add(car);
+  car.position.set(-2.55,0,20.5); car.rotation.y=0.06; g.add(car);
   // traffic sign
   box(0.10,2.2,0.10,metal,-3.2,1.1,9.0,g);
   box(0.86,0.86,0.08,M(0xd8d2c0,{roughness:0.7}),-3.2,2.05,9.0,g);
   box(0.60,0.60,0.10,M(0xc03a2a,{roughness:0.6}),-3.2,2.05,9.05,g);
   // a couple of foreground blocks near camera: curb stub + hydrant
-  box(0.42,0.72,0.42,M(0xb0342a,{roughness:0.6}),4.05,0.36,2.95,g);
-  box(0.52,0.16,0.52,M(0x8a2a22,{roughness:0.6}),4.05,0.78,2.95,g);
-  studGrid(g,4.05,0.87,2.95,0.52,0.52,metal);
+  box(0.42,0.72,0.42,M(0xb0342a,{roughness:0.6}),4.05,0.36,1.40,g);
+  box(0.52,0.16,0.52,M(0x8a2a22,{roughness:0.6}),4.05,0.78,1.40,g);
+  studGrid(g,4.05,0.87,1.40,0.52,0.52,metal);
   root.add(g); return g;
 }
   dressDriveway(root);
@@ -618,6 +651,26 @@ function buildInterior(){
   const hP=mkHand(0.105,0.022,0.038,0x14171a);
   const sP=mkHand(0.175,0.006,0.046,0x8a2b20);
   root.userData.clock={mP,hP,sP};
+  // front-wall dressing: framed picture, cabinet, coat on a hook
+  const picG=new THREE.Group(); picG.position.set(0.95,1.72,RZ-0.03); picG.rotation.y=Math.PI; root.add(picG);
+  box(0.86,0.62,0.05,M(0x0a1214),0,0,0,picG);
+  const picArt=plane(0.74,0.50,new THREE.MeshStandardMaterial({map:cvTex(128,96,(g,w,h)=>{
+    const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#2a3c4a'); gr.addColorStop(0.55,'#5e7a6a'); gr.addColorStop(1,'#1a2a24');
+    g.fillStyle=gr; g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(220,230,240,0.55)'; g.beginPath(); g.arc(w*0.62,h*0.34,9,0,7); g.fill();
+    g.fillStyle='rgba(10,20,18,0.75)';
+    for(let i=0;i<7;i++){ const x=i*(w/6.5); g.beginPath(); g.moveTo(x,h); g.lineTo(x+w*0.06,h*0.42); g.lineTo(x+w*0.12,h); g.fill(); }
+  }),roughness:0.8}),picG);
+  picArt.position.z=0.035;
+  box(0.90,0.06,0.06,M(0x0a1214),0,0.32,0.02,picG);
+  const cab=new THREE.Group(); cab.position.set(-1.55,0,RZ-0.22); root.add(cab);
+  box(1.5,0.86,0.40,M(0x123034,{roughness:0.55}),0,0.43,0,cab);
+  box(1.56,0.05,0.44,M(0x1b4045,{roughness:0.3,metalness:0.35}),0,0.88,0,cab);
+  for(const hx of [-0.36,0.36]) box(0.05,0.05,0.05,M(0x9c968a,{metalness:0.6,roughness:0.4}),hx,0.55,0.21,cab);
+  const coat=new THREE.Group(); coat.position.set(2.35,1.62,RZ-0.06); root.add(coat);
+  box(0.10,0.10,0.06,M(0x0a1214),0,0.20,0,coat);
+  box(0.42,0.72,0.10,M(0x2a3a2e,{roughness:0.95}),0,-0.20,0.06,coat);
+  box(0.44,0.16,0.12,M(0x223028,{roughness:0.95}),0,0.14,0.06,coat);
   // table + chairs
   const tbl=new THREE.Group(); tbl.position.set(-1.35,0,1.35); root.add(tbl);
   box(1.3,0.06,0.95,M(0x1d3a3c,{roughness:0.5}),0,0.74,0,tbl);
@@ -626,7 +679,7 @@ function buildInterior(){
     box(0.46,0.06,0.46,M(0x16333a),0,0.46,0,c); box(0.46,0.52,0.06,M(0x16333a),0,0.72,-0.2,c);
     for(const sx of [-0.19,0.19]) for(const sz of [-0.19,0.19]) box(0.05,0.46,0.05,M(0x0f2226),sx,0.23,sz,c);
     return c; };
-  chair(-0.75,1.15,0.2); chair(0.55,1.45,-0.5); chair(-1.35,2.0,Math.PI*0.95);
+  chair(-0.75,1.15,0.2); chair(0.55,1.45,-0.5); chair(-1.35,1.05,Math.PI*0.95);
   const plate=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.14,0.025,24),M(0xb9b6a8,{roughness:0.5})); plate.position.set(-0.4,0.79,0.3); tbl.add(plate);
   const phone=box(0.10,0.012,0.19,new THREE.MeshStandardMaterial({color:0x05060a,emissive:0x6fd8ff,emissiveIntensity:1.6}),0.1,0.78,0.15,tbl);
   phone.rotation.y=0.3;
@@ -659,7 +712,8 @@ function buildInterior(){
   roomKey.shadow.camera.left=-5; roomKey.shadow.camera.right=5; roomKey.shadow.camera.top=4; roomKey.shadow.camera.bottom=-4;
   roomKey.shadow.bias=-0.0009; root.add(roomKey);
   const tealL=new THREE.PointLight(0xe6f2ec, 3.0, 9, 2); tealL.position.set(0,HH-0.20,0.6); root.add(tealL);
-  const counterL=new THREE.PointLight(0xffb070, 6, 4.5, 2); counterL.position.set(-2.1,2.2,-2.2); root.add(counterL);
+  const intAmb=new THREE.AmbientLight(0x2e6a78, 0.85); root.add(intAmb);
+  const counterL=new THREE.PointLight(0xffb070, 3.2, 4.0, 2); counterL.position.set(-2.1,2.2,-2.2); root.add(counterL);
   root.userData.lights={tealL,tvLight,winLight,counterL};
   root.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
   return root;
@@ -707,6 +761,8 @@ function buildUnderwater(){
   const e2=new THREE.Mesh(new THREE.SphereGeometry(0.055,8,8),eyeM); e2.position.set(0.22,0.72,0.46); thing.add(e2);
   const eyeGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(220,245,255), transparent:true, opacity:0.5, blending:THREE.AdditiveBlending, depthWrite:false, fog:false}));
   eyeGlow.scale.set(1.6,1.0,1); eyeGlow.position.set(0,0.72,0.5); thing.add(eyeGlow);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(70,130,150), transparent:true, opacity:0.42, blending:THREE.AdditiveBlending, depthWrite:false, fog:false}));
+  halo.scale.set(7,6,1); halo.position.set(0,0.4,-0.9); thing.add(halo);
   root.userData.thing=thing;
   const topL=new THREE.PointLight(0xff9a60, 12, 14, 2); topL.position.set(0,1.9,0); root.add(topL);
   const amb=new THREE.AmbientLight(0x1a4a52, 1.1); root.add(amb);
@@ -735,6 +791,7 @@ const keyL=new THREE.DirectionalLight(0xffb27a,0); scene.add(keyL);
 const rimL=new THREE.DirectionalLight(0xff6a34,0); scene.add(rimL);
 const fillL=new THREE.DirectionalLight(0x3fd8c8,0); scene.add(fillL);
 const faceL=new THREE.DirectionalLight(0xffe8d0,0); scene.add(faceL);
+const faceKeyL=new THREE.PointLight(0xfff4e6,0,4.5,2.0); scene.add(faceKeyL);
 const cam=new THREE.PerspectiveCamera(38, W/H, 0.12, 260);
 function setCam(pos, look, fov=38, roll=0){
   cam.position.copy(pos); cam.fov=fov; cam.updateProjectionMatrix();
@@ -774,7 +831,7 @@ const drive=plane(3.4,5.2,M(0x15171c,{roughness:0.35,metalness:0.35})); drive.ro
 box(3.4,2.3,0.16,M(0x101216),8.4,1.15,7.55,props);
 const garageWin=plane(1.2,0.7,new THREE.MeshStandardMaterial({color:0x3a1e0c, emissive:0xffa257, emissiveIntensity:1.2}),props);
 garageWin.position.set(8.4,1.55,7.45); garageWin.rotation.y=Math.PI;
-const porch=new THREE.PointLight(0xffa257, 26, 12, 2); porch.position.set(8.0,2.9,7.0); props.add(porch);
+const porch=new THREE.PointLight(0xffc078, 6, 8, 2); porch.position.set(8.0,2.9,7.0); props.add(porch);
 box(0.22,0.22,0.14,new THREE.MeshStandardMaterial({color:0x2a1a10, emissive:0xffb066, emissiveIntensity:2.4}),7.15,2.9,7.45,props);
 const toy=box(0.26,0.2,0.18,M(0xd94f3a,{roughness:0.6}),7.05,0.10,4.9,props);
 const signG=new THREE.Group(); signG.position.set(-4.30,0,8.2); props.add(signG);
@@ -794,6 +851,20 @@ const signFace=plane(1.44,0.40,new THREE.MeshBasicMaterial({map:signTex}),signG)
 signFace.position.set(0.35,3.35,0.031);
 const signFaceB=plane(1.44,0.40,new THREE.MeshBasicMaterial({map:signTex}),signG);
 signFaceB.position.set(0.35,3.35,-0.031); signFaceB.rotation.y=Math.PI;
+// ---- sunset backdrop (house_sunset beat)
+const sunsetG=new THREE.Group(); sunsetG.visible=false; street.add(sunsetG);
+const sunT=cvTex(64,256,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,'#241030'); gr.addColorStop(0.30,'#5e2038'); gr.addColorStop(0.52,'#a8402a');
+  gr.addColorStop(0.66,'#e0703c'); gr.addColorStop(0.76,'#ffc070'); gr.addColorStop(0.84,'#c2521f');
+  gr.addColorStop(1,'#2a1018');
+  g.fillStyle=gr; g.fillRect(0,0,w,h);
+});
+const sunP=new THREE.Mesh(new THREE.PlaneGeometry(120,60), new THREE.MeshBasicMaterial({map:sunT, fog:false, transparent:true, opacity:0.96, depthWrite:false}));
+sunP.position.set(-20,15,46); sunP.lookAt(1.1,3.0,2.2); sunsetG.add(sunP);
+const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(255,190,120), transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false, fog:false}));
+sunGlow.scale.set(46,30,1); sunGlow.position.set(-13,9,44); sunsetG.add(sunGlow);
+const sunRim=new THREE.DirectionalLight(0xff9a55, 2.2); sunRim.position.set(-14,7,30); sunsetG.add(sunRim);
 // mailbox
 box(0.3,0.3,0.5,M(0x101418),-3.9,0.5,5.0,props);
 box(0.08,0.5,0.08,M(0x0d1013),-3.9,0.25,5.0,props);
@@ -804,7 +875,7 @@ const ripC=rippleSet(5,0.8); ripC.position.set(2.0,0.02,12.4); street.add(ripC);
 const waterGlowA=street.userData.poolA, waterGlowB=street.userData.poolB;
 [ripA,ripB,ripC].forEach(r=>r.visible=false);
 
-function visStreet(){ street.visible=true; interior.visible=false; underwater.visible=false; scene.fog=new THREE.FogExp2(0x1b2340,0.011); scene.background=new THREE.Color(0x080b16); }
+function visStreet(){ if(typeof sunsetG!=='undefined') sunsetG.visible=false; street.visible=true; interior.visible=false; underwater.visible=false; scene.fog=new THREE.FogExp2(0x1b2340,0.011); scene.background=new THREE.Color(0x080b16); }
 function visInterior(){ street.visible=false; interior.visible=true; underwater.visible=false; scene.fog=new THREE.FogExp2(0x07161a,0.045); scene.background=new THREE.Color(0x04100f); }
 function visUnder(){ street.visible=false; interior.visible=false; underwater.visible=true; scene.fog=new THREE.FogExp2(0x04161c,0.10); scene.background=new THREE.Color(0x03141a); }
 function reflHead(a,x,z,ry,headY){
@@ -838,12 +909,14 @@ SH.street_wide=(t,D)=>{
 SH.puddle_moon=(t,D)=>{
   visStreet(); hideAll(); ripA.visible=true; ripB.visible=false; ripC.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.70,3.30-0.16*k,1.05+0.22*k), V(0.70,0,3.70), 44); shake(t,0.003);
+  const C=V(-1.15,1.70-0.08*k,-0.30+0.22*k);
+  setCam(C, V(-1.15,0.30,3.20), 46); shake(t,0.003);
+  placeMoon(V(-1.15,0,3.20), C);
 };
 SH.clock=(t,D)=>{
   visInterior(); hideAll();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.85-0.20*k,1.70+0.04*k,-0.70-0.45*k), V(-0.30,2.02,-2.95), 34-3*k); shake(t,0.0025);
+  setCam(V(1.05-0.14*k,1.62+0.04*k,-0.10-0.35*k), V(-0.45,1.85,-2.95), 38-2*k); shake(t,0.0025);
   const c=interior.userData.clock;
   const mins=lerp(4.2, -2.72, k*1.0);
   c.mP.rotation.z=mins; c.hP.rotation.z=0.9+k*0.12;
@@ -851,32 +924,26 @@ SH.clock=(t,D)=>{
 };
 SH.ethan_puddle=(t,D)=>{
   visStreet(); hideAll(); ripA.visible=true; ripB.visible=false; ripC.visible=false;
-  ethan.group.visible=true; eRefl.group.visible=true;
-  pose(ethan,0.70,6.15,Math.PI);
-  setFace(ethan,'flat',t); setFace(eRefl,'wide',t);
+  ethan.group.visible=true; eRefl.group.visible=false;
+  pose(ethan,0.70,7.10,Math.PI);
+  setFace(ethan,'worried',t);
   ethan.head.rotation.x=0.45; ethan.armL.rotation.x=-0.55; ethan.armR.rotation.x=-0.55;
   rimL.intensity=2.2; rimL.position.set(-3.6,5.2,7.4); rimL.color.setHex(0xff7a3c);
-  fillL.intensity=0.35; fillL.position.set(1.5,1.0,4.0); fillL.color.setHex(0x3a6a8a);
+  fillL.intensity=0.55; fillL.position.set(1.5,1.2,3.2); fillL.color.setHex(0x4a7a9a);
+  faceKeyL.intensity=2.6; faceKeyL.position.set(0.70,1.95,5.60); faceKeyL.color.setHex(0xfff0dc);
+  keyL.intensity=3.0; keyL.position.set(-2.0,3.0,8.0); keyL.color.setHex(0xbcd4f0);
   const k=smooth(clamp(t/D,0,1));
-  eRefl.group.visible=true;
-  eRefl.group.position.set(0.70,-1.78,4.30);
-  eRefl.group.rotation.set(0,Math.PI,0);
-  eRefl.head.rotation.set(-0.25,0,0);
-  eRefl.armL.rotation.set(0.05,0,0.04); eRefl.armR.rotation.set(0.05,0,-0.04);
-  eRefl.group.scale.setScalar(0.94);
-  waterGlowA.visible=true; waterGlowA.position.set(0.70,0.085,4.60); waterGlowA.material.opacity=0.62;
-  setCam(V(0.70,2.30-0.08*k,1.85+0.12*k), V(0.70,-0.05,4.55), 44); shake(t,0.004);
+  waterGlowA.visible=true; waterGlowA.position.set(0.70,0.085,5.20); waterGlowA.material.opacity=0.55;
+  setCam(V(0.70,1.32-0.05*k,1.15+0.16*k), V(0.70,0.88,7.10), 42); shake(t,0.004);
 };
 SH.underwater=(t,D)=>{
-  visStreet(); hideAll(); ripA.visible=true; ripB.visible=false; ripC.visible=false;
+  visUnder(); hideAll(); threat.group.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  threat.group.visible=true;
-  threat.group.position.set(0.70,0.045,5.55);
-  threat.group.rotation.set(-Math.PI/2,0,0);
-  threat.group.scale.setScalar(0.55+0.55*k);
-  threat.head.rotation.set(0,0,0);
-  eyeG.material.opacity=0.05+0.85*smooth(clamp((k-0.15)/0.7,0,1));
-  setCam(V(0.70,3.20-0.14*k,1.15+0.20*k), V(0.70,0,3.95), 44); shake(t,0.005);
+  const u=underwater.userData;
+  u.thing.position.set(0.42+0.06*Math.sin(t*0.7), -1.35+0.85*k, -8.6+1.3*k);
+  u.thing.scale.setScalar(0.88);
+  u.thing.rotation.z=Math.sin(t*0.6)*0.03;
+  setCam(V(1.05,0.42-0.05*k,3.30-0.55*k), V(0.45,0.72+0.20*k,-5.3), 46); shake(t,0.005);
 };
 SH.ethan_hall=(t,D)=>{
   visInterior(); hideAll();
@@ -888,19 +955,20 @@ SH.ethan_hall=(t,D)=>{
   rimL.intensity=2.2; rimL.position.set(2.2,2.5,2.8); rimL.color.setHex(0xff5a26);
   fillL.intensity=0.55; fillL.position.set(1.6,1.6,-1.4); fillL.color.setHex(0xffb27a);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(1.15,1.58,-3.15+0.55*k), V(0.42,1.50,1.05), 34); shake(t,0.003);
+  setCam(V(1.15,1.58,-3.15+0.55*k), V(0.42,1.50,1.05), 36); shake(t,0.003);
 };
 SH.driveway_lily=(t,D)=>{
   visStreet(); hideAll(); ripB.visible=true; ripA.visible=false; ripC.visible=false;
   lily.group.visible=true; lRefl.group.visible=false;
-  pose(lily,4.95,5.40,Math.PI*0.86); setFace(lily,'wonder',t);
+  pose(lily,4.95,5.40,Math.PI*0.86,0.14); setFace(lily,'wonder',t);
   rimL.intensity=2.6; rimL.position.set(6.6,3.9,8.8); rimL.color.setHex(0xff7a3c);
   keyL.intensity=3.6; keyL.position.set(3.0,3.4,2.4); keyL.color.setHex(0xc6dbf5);
-  fillL.intensity=0.6; fillL.position.set(6.2,1.4,3.0); fillL.color.setHex(0x7aa0cc);
+  fillL.intensity=2.6; fillL.position.set(2.6,3.4,4.2); fillL.color.setHex(0x9ab8e0);
+  faceKeyL.intensity=2.4; faceKeyL.distance=1.7; faceKeyL.position.set(4.55,1.58,4.35); faceKeyL.color.setHex(0xfff0dc);
   const k=smooth(clamp(t/D,0,1));
   lily.head.rotation.x=-0.18-0.22*k;
   lily.armL.rotation.x=-0.30; lily.armR.rotation.x=-0.22;
-  setCam(V(2.35,1.52,2.35), V(4.95,1.18,5.40), 42); shake(t,0.004);
+  setCam(V(2.95,1.38,2.90), V(4.95,1.34,5.40), 40); shake(t,0.004);
 };
 SH.lily_reflection=(t,D)=>{
   visStreet(); hideAll(); ripB.visible=false; ripA.visible=false; ripC.visible=false;
@@ -918,48 +986,51 @@ SH.lily_reflection=(t,D)=>{
   lRefl.group.visible=false;
   lily.group.updateMatrixWorld(true);
   const hv=new THREE.Vector3(); lily.head.getWorldPosition(hv);
-  smileSprite.visible=true;
-  smileSprite.position.set(hv.x, 0.06-hv.y+0.10, hv.z);
-  faceL.intensity=3.4; faceL.position.set(2.60,2.30,7.60); faceL.color.setHex(0xfff0dc);
+  if(window.__heroMirror) window.__heroMirror.material.uniforms.uRip.value=t*1.4;
+  faceL.intensity=1.2; faceL.position.set(2.60,2.30,7.60); faceL.color.setHex(0xfff0dc);
+  faceKeyL.intensity=4.2; faceKeyL.position.set(3.28,1.52,4.30); faceKeyL.color.setHex(0xfff6ea);
   waterGlowB.visible=false;
   setCam(V(2.70,0.30,1.35), V(3.00,0.38,5.10), 52); shake(t,0.002);
 };
 SH.house_sunset=(t,D)=>{
   visStreet(); hideAll(); ripA.visible=false; ripB.visible=false; ripC.visible=false;
+  sunsetG.visible=true;
+  scene.fog=new THREE.FogExp2(0x3a1a26,0.016); scene.background=new THREE.Color(0x2c1220);
   const k=smooth(clamp(t/D,0,1));
   setCam(V(1.10,1.55+0.30*k,2.20-0.30*k), V(-6.0,5.0+5.0*k,14.0), 46); shake(t,0.005);
 };
 SH.empty_chair=(t,D)=>{
   visInterior(); hideAll();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.30-0.15*k,1.28,2.55-0.35*k), V(-1.35,0.88,1.30), 34); shake(t,0.0025);
+  setCam(V(0.60-0.08*k,1.35,-0.70+0.18*k), V(-2.60,0.85,2.45), 46); shake(t,0.0025);
 };
 SH.living_room=(t,D)=>{
   visInterior(); hideAll();
   ethan.group.visible=true; lily.group.visible=true;
-  pose(ethan,1.05,0.05,Math.PI,0.40); ethan.legL.rotation.x=-1.35; ethan.legR.rotation.x=-1.35;
-  pose(lily,2.05,0.05,Math.PI,0.40); lily.legL.rotation.x=-1.35; lily.legR.rotation.x=-1.35;
+  pose(ethan,1.05,0.05,Math.PI*0.92,0.40); ethan.legL.rotation.x=-1.35; ethan.legR.rotation.x=-1.35;
+  pose(lily,2.05,0.05,Math.PI*1.06,0.40); lily.legL.rotation.x=-1.35; lily.legR.rotation.x=-1.35;
   setFace(ethan,'flat',t); setFace(lily,'flat',t);
   ethan.head.rotation.x=-0.05; lily.head.rotation.x=-0.05;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.55+1.30*k,1.72,2.95), V(1.55,0.95,-2.9), 46); shake(t,0.004);
+  setCam(V(-1.62+0.28*k,2.10,2.55-0.20*k), V(1.85,1.15,-0.30), 64); shake(t,0.004);
+  keyL.intensity=4.2; keyL.position.set(-2.4,2.4,2.2); keyL.color.setHex(0xffd8b0);
 };
 SH.street_sign=(t,D)=>{
   visStreet(); hideAll(); ripA.visible=false; ripB.visible=false; ripC.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-1.95,1.45+0.10*k,4.95+0.15*k), V(-4.05,3.35+0.85*k,8.20), 48); shake(t,0.004);
+  setCam(V(-0.55,1.52+0.10*k,3.05+0.20*k), V(-3.95,3.30+0.55*k,8.20), 46); shake(t,0.004);
 };
 SH.puddle_moon2=(t,D)=>{
   visStreet(); hideAll(); ripC.visible=true; ripA.visible=false; ripB.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  const C=V(2.00,0.60-0.06*k,10.30+0.35*k);
-  setCam(C, V(2.00,0.05,12.40), 44); shake(t,0.003);
-  placeMoon(V(2.0,0,12.4), C);
+  const C=V(2.00,1.80-0.08*k,9.10+0.25*k);
+  setCam(C, V(2.00,0.30,13.00), 46); shake(t,0.003);
+  placeMoon(V(2.0,0,13.0), C);
 };
 SH.church=(t,D)=>{
   visStreet(); hideAll(); ripA.visible=false; ripB.visible=false; ripC.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(1.2,1.55+0.25*k,30-7*k), V(1.5,10.5+4.5*k,62), 36); shake(t,0.004);
+  setCam(V(1.6,1.85+0.35*k,20.5-2.2*k), V(1.5,12.0+2.5*k,62), 40); shake(t,0.004);
   const b=street.userData.church.userData.bell;
   b.rotation.x=0.25+0.42*Math.sin(t*2.4);
 };
@@ -1009,9 +1080,29 @@ function shotAt(t){
 }
 
 // ---- camera test presets for the reflection beat
-const smileSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:faceTexMouth(0.85,0.08), transparent:true, depthTest:false, depthWrite:false}));
-smileSprite.scale.set(0.30,0.19,1); smileSprite.renderOrder=9; smileSprite.visible=false; scene.add(smileSprite);
-window.__smile=smileSprite;
+// hero mirror: smile only in the reflection pass, plus a ripple warp on its UVs
+(()=>{
+  const hm=street.userData.heroMirror; if(!hm) return;
+  hm.material.uniforms.uRip={value:0};
+  hm.material.onBeforeCompile=(sh)=>{
+    sh.uniforms.uRip=hm.material.uniforms.uRip;
+    sh.fragmentShader='uniform float uRip;\n'+sh.fragmentShader.replace(
+      'vec4 base = texture2DProj( tDiffuse, vUv );',
+      `vec2 uvw = vUv.xy / vUv.w;
+       uvw.x += sin(uvw.y*46.0 + uRip)*0.0038 + sin(uvw.y*17.0 - uRip*0.7)*0.0026;
+       uvw.y += cos(uvw.x*38.0 + uRip*0.9)*0.0032;
+       vec4 base = texture2D( tDiffuse, uvw );`);
+  };
+  hm.material.needsUpdate=true;
+  const orig=hm.onBeforeRender;
+  hm.onBeforeRender=function(...a){
+    const prev=lily.expr;
+    setFace(lily,'smile',0);
+    orig.apply(this,a);
+    setFace(lily,prev,0);
+  };
+  window.__heroMirror=hm;
+})();
 window.__camPresets=[
  ()=>{ cam.fov=46; cam.updateProjectionMatrix(); cam.position.set(4.30,1.40,8.30); cam.lookAt(2.60,0.25,4.00); },
  ()=>{ cam.fov=50; cam.updateProjectionMatrix(); cam.position.set(3.20,0.55,6.60); cam.lookAt(2.55,0.52,3.70); },
