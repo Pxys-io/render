@@ -103,7 +103,7 @@ jobs:
           node -e '
             const fs=require("fs");
             const {execSync}=require("child_process");
-            const raw=execSync("ffmpeg -v error -i /tmp/capcheck.png -f rawvideo -pix_fmt rgb24 -").toString("binary");
+            const raw=execSync("ffmpeg -v error -i /tmp/capcheck.png -f rawvideo -pix_fmt rgb24 -",{maxBuffer:64*1024*1024}).toString("binary");
             const buf=Buffer.from(raw,"binary");
             const W=1080,H=1920;
             let white=0, yellow=0;
