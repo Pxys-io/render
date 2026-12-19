@@ -1,0 +1,13 @@
+{
+  "name": "second-moon-render",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:local": "START=0 END=569 node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^23.11.1",
+    "three": "0.187.0"
+  }
+}

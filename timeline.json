@@ -1,0 +1,836 @@
+{
+ "total": 23.719,
+ "shots": [
+  {
+   "i": 0,
+   "name": "street_wide",
+   "start": 0.45,
+   "end": 1.037,
+   "dur": 0.587
+  },
+  {
+   "i": 1,
+   "name": "puddle_moon",
+   "start": 1.037,
+   "end": 2.323,
+   "dur": 1.286
+  },
+  {
+   "i": 2,
+   "name": "clock",
+   "start": 2.323,
+   "end": 4.859,
+   "dur": 2.536
+  },
+  {
+   "i": 3,
+   "name": "ethan_puddle",
+   "start": 4.859,
+   "end": 6.603,
+   "dur": 1.744
+  },
+  {
+   "i": 4,
+   "name": "underwater",
+   "start": 6.603,
+   "end": 8.826,
+   "dur": 2.223
+  },
+  {
+   "i": 5,
+   "name": "ethan_hall",
+   "start": 8.826,
+   "end": 10.561,
+   "dur": 1.735
+  },
+  {
+   "i": 6,
+   "name": "driveway_lily",
+   "start": 10.561,
+   "end": 11.806,
+   "dur": 1.245
+  },
+  {
+   "i": 7,
+   "name": "lily_reflection",
+   "start": 11.806,
+   "end": 13.413,
+   "dur": 1.607
+  },
+  {
+   "i": 8,
+   "name": "house_sunset",
+   "start": 13.413,
+   "end": 15.333,
+   "dur": 1.92
+  },
+  {
+   "i": 9,
+   "name": "empty_chair",
+   "start": 15.333,
+   "end": 16.885,
+   "dur": 1.552
+  },
+  {
+   "i": 10,
+   "name": "living_room",
+   "start": 16.885,
+   "end": 18.505,
+   "dur": 1.62
+  },
+  {
+   "i": 11,
+   "name": "street_sign",
+   "start": 18.505,
+   "end": 19.765,
+   "dur": 1.26
+  },
+  {
+   "i": 12,
+   "name": "puddle_moon2",
+   "start": 19.765,
+   "end": 21.224,
+   "dur": 1.459
+  },
+  {
+   "i": 13,
+   "name": "church",
+   "start": 21.224,
+   "end": 23.719,
+   "dur": 2.495
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 0.45,
+   "end": 0.602
+  },
+  {
+   "text": "this",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 0.602,
+   "end": 0.755
+  },
+  {
+   "text": "town",
+   "stress": true,
+   "punct": ",",
+   "line": 0,
+   "start": 0.755,
+   "end": 0.907
+  },
+  {
+   "text": "when",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 1.037,
+   "end": 1.19
+  },
+  {
+   "text": "the",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 1.19,
+   "end": 1.342
+  },
+  {
+   "text": "second",
+   "stress": true,
+   "punct": "",
+   "line": 0,
+   "start": 1.342,
+   "end": 1.604
+  },
+  {
+   "text": "moon",
+   "stress": true,
+   "punct": "",
+   "line": 0,
+   "start": 1.604,
+   "end": 1.756
+  },
+  {
+   "text": "appears",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 1.756,
+   "end": 2.018
+  },
+  {
+   "text": "in",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 2.018,
+   "end": 2.17
+  },
+  {
+   "text": "a",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 2.17,
+   "end": 2.323
+  },
+  {
+   "text": "puddle",
+   "stress": true,
+   "punct": ",",
+   "line": 0,
+   "start": 2.323,
+   "end": 2.584
+  },
+  {
+   "text": "you",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 2.714,
+   "end": 2.867
+  },
+  {
+   "text": "have",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 2.867,
+   "end": 3.019
+  },
+  {
+   "text": "exactly",
+   "stress": true,
+   "punct": "",
+   "line": 0,
+   "start": 3.019,
+   "end": 3.389
+  },
+  {
+   "text": "ten",
+   "stress": true,
+   "punct": "",
+   "line": 0,
+   "start": 3.389,
+   "end": 3.542
+  },
+  {
+   "text": "minutes",
+   "stress": true,
+   "punct": "",
+   "line": 0,
+   "start": 3.542,
+   "end": 3.912
+  },
+  {
+   "text": "to",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 3.912,
+   "end": 4.065
+  },
+  {
+   "text": "get",
+   "stress": false,
+   "punct": "",
+   "line": 0,
+   "start": 4.065,
+   "end": 4.217
+  },
+  {
+   "text": "indoors",
+   "stress": true,
+   "punct": ".",
+   "line": 0,
+   "start": 4.217,
+   "end": 4.479
+  },
+  {
+   "text": "Because",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 4.859,
+   "end": 5.131
+  },
+  {
+   "text": "if",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 5.131,
+   "end": 5.291
+  },
+  {
+   "text": "your",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 5.291,
+   "end": 5.45
+  },
+  {
+   "text": "reflection",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 5.45,
+   "end": 5.837
+  },
+  {
+   "text": "looks",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 5.837,
+   "end": 5.996
+  },
+  {
+   "text": "up",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 5.996,
+   "end": 6.155
+  },
+  {
+   "text": "at",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 6.155,
+   "end": 6.314
+  },
+  {
+   "text": "you",
+   "stress": false,
+   "punct": ",",
+   "line": 1,
+   "start": 6.314,
+   "end": 6.473
+  },
+  {
+   "text": "something",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 6.603,
+   "end": 6.99
+  },
+  {
+   "text": "underneath",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 6.99,
+   "end": 7.377
+  },
+  {
+   "text": "the",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 7.377,
+   "end": 7.536
+  },
+  {
+   "text": "water",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 7.536,
+   "end": 7.809
+  },
+  {
+   "text": "knows",
+   "stress": true,
+   "punct": "",
+   "line": 1,
+   "start": 7.809,
+   "end": 7.968
+  },
+  {
+   "text": "where",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 7.968,
+   "end": 8.127
+  },
+  {
+   "text": "you",
+   "stress": false,
+   "punct": "",
+   "line": 1,
+   "start": 8.127,
+   "end": 8.286
+  },
+  {
+   "text": "live",
+   "stress": true,
+   "punct": ".",
+   "line": 1,
+   "start": 8.286,
+   "end": 8.446
+  },
+  {
+   "text": "I'm",
+   "stress": false,
+   "punct": "",
+   "line": 2,
+   "start": 8.826,
+   "end": 9.071
+  },
+  {
+   "text": "Ethan",
+   "stress": true,
+   "punct": ".",
+   "line": 2,
+   "start": 9.071,
+   "end": 9.491
+  },
+  {
+   "text": "I'm",
+   "stress": false,
+   "punct": "",
+   "line": 2,
+   "start": 9.691,
+   "end": 9.936
+  },
+  {
+   "text": "17",
+   "stress": true,
+   "punct": ".",
+   "line": 2,
+   "start": 9.936,
+   "end": 10.181
+  },
+  {
+   "text": "And",
+   "stress": false,
+   "punct": "",
+   "line": 3,
+   "start": 10.561,
+   "end": 10.717
+  },
+  {
+   "text": "tonight",
+   "stress": true,
+   "punct": ",",
+   "line": 3,
+   "start": 10.717,
+   "end": 10.985
+  },
+  {
+   "text": "my",
+   "stress": false,
+   "punct": "",
+   "line": 3,
+   "start": 11.115,
+   "end": 11.271
+  },
+  {
+   "text": "little",
+   "stress": true,
+   "punct": "",
+   "line": 3,
+   "start": 11.271,
+   "end": 11.538
+  },
+  {
+   "text": "sister",
+   "stress": true,
+   "punct": "",
+   "line": 3,
+   "start": 11.538,
+   "end": 11.806
+  },
+  {
+   "text": "Lily",
+   "stress": true,
+   "punct": "",
+   "line": 3,
+   "start": 11.806,
+   "end": 12.074
+  },
+  {
+   "text": "saw",
+   "stress": false,
+   "punct": "",
+   "line": 3,
+   "start": 12.074,
+   "end": 12.23
+  },
+  {
+   "text": "her",
+   "stress": false,
+   "punct": "",
+   "line": 3,
+   "start": 12.23,
+   "end": 12.386
+  },
+  {
+   "text": "reflection",
+   "stress": true,
+   "punct": "",
+   "line": 3,
+   "start": 12.386,
+   "end": 12.765
+  },
+  {
+   "text": "smile",
+   "stress": true,
+   "punct": ".",
+   "line": 3,
+   "start": 12.765,
+   "end": 13.033
+  },
+  {
+   "text": "It",
+   "stress": false,
+   "punct": "",
+   "line": 4,
+   "start": 13.413,
+   "end": 13.587
+  },
+  {
+   "text": "started",
+   "stress": false,
+   "punct": "",
+   "line": 4,
+   "start": 13.587,
+   "end": 13.885
+  },
+  {
+   "text": "raining",
+   "stress": true,
+   "punct": "",
+   "line": 4,
+   "start": 13.885,
+   "end": 14.183
+  },
+  {
+   "text": "just",
+   "stress": false,
+   "punct": "",
+   "line": 4,
+   "start": 14.183,
+   "end": 14.357
+  },
+  {
+   "text": "after",
+   "stress": false,
+   "punct": "",
+   "line": 4,
+   "start": 14.357,
+   "end": 14.655
+  },
+  {
+   "text": "sunset",
+   "stress": true,
+   "punct": ".",
+   "line": 4,
+   "start": 14.655,
+   "end": 14.953
+  },
+  {
+   "text": "Mom",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 15.333,
+   "end": 15.46
+  },
+  {
+   "text": "was",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 15.46,
+   "end": 15.588
+  },
+  {
+   "text": "working",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 15.588,
+   "end": 15.807
+  },
+  {
+   "text": "the",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 15.807,
+   "end": 15.934
+  },
+  {
+   "text": "night",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 15.934,
+   "end": 16.062
+  },
+  {
+   "text": "shift",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 16.062,
+   "end": 16.19
+  },
+  {
+   "text": "at",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 16.19,
+   "end": 16.317
+  },
+  {
+   "text": "the",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 16.317,
+   "end": 16.445
+  },
+  {
+   "text": "hospital",
+   "stress": true,
+   "punct": ",",
+   "line": 5,
+   "start": 16.445,
+   "end": 16.755
+  },
+  {
+   "text": "so",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 16.885,
+   "end": 17.012
+  },
+  {
+   "text": "it",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 17.012,
+   "end": 17.14
+  },
+  {
+   "text": "was",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 17.14,
+   "end": 17.268
+  },
+  {
+   "text": "just",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 17.268,
+   "end": 17.395
+  },
+  {
+   "text": "me",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 17.395,
+   "end": 17.523
+  },
+  {
+   "text": "and",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 17.523,
+   "end": 17.651
+  },
+  {
+   "text": "Lily",
+   "stress": true,
+   "punct": "",
+   "line": 5,
+   "start": 17.651,
+   "end": 17.869
+  },
+  {
+   "text": "at",
+   "stress": false,
+   "punct": "",
+   "line": 5,
+   "start": 17.869,
+   "end": 17.997
+  },
+  {
+   "text": "home",
+   "stress": true,
+   "punct": ".",
+   "line": 5,
+   "start": 17.997,
+   "end": 18.125
+  },
+  {
+   "text": "Our",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 18.505,
+   "end": 18.69
+  },
+  {
+   "text": "street",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 18.69,
+   "end": 18.876
+  },
+  {
+   "text": "had",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 18.876,
+   "end": 19.062
+  },
+  {
+   "text": "one",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 19.062,
+   "end": 19.247
+  },
+  {
+   "text": "rule",
+   "stress": true,
+   "punct": ".",
+   "line": 6,
+   "start": 19.247,
+   "end": 19.565
+  },
+  {
+   "text": "Never",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 19.765,
+   "end": 20.084
+  },
+  {
+   "text": "look",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 20.084,
+   "end": 20.269
+  },
+  {
+   "text": "into",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 20.269,
+   "end": 20.588
+  },
+  {
+   "text": "standing",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 20.588,
+   "end": 20.906
+  },
+  {
+   "text": "water",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 20.906,
+   "end": 21.224
+  },
+  {
+   "text": "after",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 21.224,
+   "end": 21.542
+  },
+  {
+   "text": "the",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 21.542,
+   "end": 21.728
+  },
+  {
+   "text": "church",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 21.728,
+   "end": 21.913
+  },
+  {
+   "text": "bell",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 21.913,
+   "end": 22.099
+  },
+  {
+   "text": "rings",
+   "stress": false,
+   "punct": "",
+   "line": 6,
+   "start": 22.099,
+   "end": 22.285
+  },
+  {
+   "text": "nine",
+   "stress": true,
+   "punct": "",
+   "line": 6,
+   "start": 22.285,
+   "end": 22.47
+  },
+  {
+   "text": "times",
+   "stress": true,
+   "punct": ".",
+   "line": 6,
+   "start": 22.47,
+   "end": 22.789
+  }
+ ],
+ "fps": 30,
+ "lines": [
+  "In this *town, when the *second *moon appears in a *puddle, you have *exactly *ten *minutes to get *indoors.",
+  "Because if your *reflection *looks *up at you, *something *underneath the *water *knows where you *live.",
+  "I'm *Ethan. I'm *17.",
+  "And *tonight, my *little *sister *Lily saw her *reflection *smile.",
+  "It started *raining just after *sunset.",
+  "*Mom was working the *night *shift at the *hospital, so it was *just *me and *Lily at *home.",
+  "Our *street had *one *rule. *Never *look into *standing *water after the *church *bell rings *nine *times."
+ ],
+ "preroll": 0.45
+}

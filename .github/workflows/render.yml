@@ -1,0 +1,103 @@
+name: render
+
+on:
+  push:
+    tags:
+      - 'render*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TOTAL_FRAMES: 569
+  SHARD_FRAMES: 36
+  SHARDS: 16
+  FPS: 24
+
+jobs:
+  frames:
+    name: frames ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Render shard
+        run: |
+          START=$(( ${{ matrix.shard }} * $SHARD_FRAMES ))
+          END=$(( START + SHARD_FRAMES ))
+          if [ "$END" -gt "$TOTAL_FRAMES" ]; then END=$TOTAL_FRAMES; fi
+          echo "shard ${{ matrix.shard }}: frames $START..$((END-1))"
+          START=$START END=$END FPS=$FPS node render.mjs
+
+      - name: Upload frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: frames/
+          retention-days: 2
+
+  compose:
+    name: compose and release
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+
+      - name: Check frame count
+        run: |
+          N=$(ls frames/f_*.png | wc -l)
+          echo "collected $N frames, expected $TOTAL_FRAMES"
+          if [ "$N" -ne "$TOTAL_FRAMES" ]; then echo "frame count mismatch"; exit 1; fi
+
+      - name: Encode
+        run: |
+          ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i audio/mix.wav \
+            -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart -shortest second-moon.mp4
+          ls -lh second-moon.mp4
+
+      - name: Set release tag
+        id: rel
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=render-run-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: THE SECOND MOON ${{ steps.rel.outputs.tag }}
+          files: second-moon.mp4
+          fail_on_unmatched_files: true
+
+      - name: Upload mp4 as artifact too
+        uses: actions/upload-artifact@v4
+        with:
+          name: second-moon-mp4
+          path: second-moon.mp4
+          retention-days: 14
