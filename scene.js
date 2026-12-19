@@ -362,11 +362,11 @@ function pose(a,x,z,ry=0,y=0){
   a.head.rotation.set(0,0,0);
   return a;
 }
-function walk(a,t,speed=1.6,amp=0.55){
+function walk(a,t,speed=1.6,amp=0.55,baseY=0){
   const p=t*speed*Math.PI*2;
   a.legL.rotation.x=Math.sin(p)*amp; a.legR.rotation.x=-Math.sin(p)*amp;
   a.armL.rotation.x=-Math.sin(p)*amp*0.8; a.armR.rotation.x=Math.sin(p)*amp*0.8;
-  a.group.position.y=Math.abs(Math.sin(p))*0.045;
+  a.group.position.y=baseY+Math.abs(Math.sin(p))*0.045;
 }
 // ================================================================ WORLD
 const winMats=[];
@@ -932,6 +932,128 @@ const fair=new THREE.Group(); fair.visible=false; world.add(fair);
     fl2.userData.phase=i*1.3;
   }
 }
+// ================================================================ EXTRA SETS (Quiet Hour)
+const HALL_POS=V(1000,0,0);
+const CITY_POS=V(1400,0,0);
+
+// ---- the house at night: hallway, doors, flour
+const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
+{
+  const wm=new THREE.MeshStandardMaterial({map:PLASTER.clone(),color:0xe8dcc4,roughness:0.95});
+  wm.map.repeat.set(3,2); wm.map.needsUpdate=true;
+  box(0.2,3.0,14,wm,-1.3,1.5,0,hall);
+  box(0.2,3.0,14,wm,1.3,1.5,0,hall);
+  box(2.6,3.0,0.2,wm,0,1.5,-7,hall);
+  box(2.6,3.0,0.2,wm,0,1.5,7,hall);
+  box(2.6,0.2,14,MAT.woodDark,0,3.0,0,hall);
+  const fm=new THREE.MeshStandardMaterial({map:WOOD.clone(),color:0x9a6a40,roughness:0.9});
+  fm.map.repeat.set(2,7); fm.map.needsUpdate=true;
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,14),fm);
+  fl.rotation.x=-Math.PI/2; fl.position.y=0.02; fl.receiveShadow=true; hall.add(fl);
+  // runner rug
+  const rug=new THREE.Mesh(new THREE.PlaneGeometry(1.2,11),M(0x6a2f2a,{roughness:1}));
+  rug.rotation.x=-Math.PI/2; rug.position.set(0,0.03,0); hall.add(rug);
+  // doors
+  for(const side of [-1,1]) for(const z of [-4.6,-2.0,1.4,4.6]){
+    const d=new THREE.Group(); d.position.set(side*1.28,0,z); d.rotation.y=side>0?-Math.PI/2:Math.PI/2; hall.add(d);
+    box(1.0,2.2,0.12,M(0x5a3a24,{roughness:0.8}),0,1.1,0,d);
+    box(1.16,0.16,0.2,M(0xd8ccb4,{roughness:0.9}),0,2.28,0,d);
+    box(0.08,0.08,0.16,MAT.bronze,0.34,1.05,0.06,d);
+    box(0.9,0.06,0.14,MAT.woodDark,0,0.03,0.02,d);
+  }
+  // wall lamps
+  for(const z of [-5.4,5.4]){
+    const lg=new THREE.Group(); lg.position.set(1.2,2.2,z); hall.add(lg);
+    box(0.14,0.36,0.14,MAT.iron,0,0,0,lg);
+    box(0.24,0.3,0.24,lampMat(0xffcf90,2.4),0,0.26,0,lg);
+    const gl=sprite(glowTex(255,190,120),0xffc890,2.0,lg,0.5); gl.position.y=0.26;
+    const pl=new THREE.PointLight(0xffb070,9,7,2); pl.position.set(1.2,2.4,z); hall.add(pl);
+  }
+  // flour spill and footprints
+  const flour=cvTex(256,256,(g,w,h)=>{
+    g.clearRect(0,0,w,h);
+    const rg=g.createRadialGradient(128,128,0,128,128,120);
+    rg.addColorStop(0,'rgba(240,236,224,0.95)');
+    rg.addColorStop(0.6,'rgba(235,230,218,0.55)');
+    rg.addColorStop(1,'rgba(230,226,214,0)');
+    g.fillStyle=rg; g.fillRect(0,0,w,h);
+    const R=seeded(41);
+    for(let i=0;i<300;i++){ g.fillStyle=`rgba(250,248,240,${R()*0.5})`; g.beginPath(); g.arc(R()*w,R()*h,R()*3+0.5,0,7); g.fill(); }
+  });
+  const spill=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4),new THREE.MeshBasicMaterial({map:flour,transparent:true,opacity:0.85,depthWrite:false}));
+  spill.rotation.x=-Math.PI/2; spill.position.set(-0.2,0.05,3.4); hall.add(spill);
+  const prints=new THREE.Group(); hall.add(prints);
+  for(let i=0;i<6;i++){
+    const p=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.30),new THREE.MeshBasicMaterial({color:0xb0a894,transparent:true,opacity:0.55,depthWrite:false}));
+    p.rotation.x=-Math.PI/2; p.rotation.z=(i%2?0.12:-0.12);
+    p.position.set(-0.16+(i%2)*0.3,0.055,3.4-i*0.42); prints.add(p);
+  }
+  hall.userData={spill,prints};
+}
+
+// ---- the city, years later
+const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
+{
+  const paveM=new THREE.MeshStandardMaterial({color:0x9a9a96,roughness:0.95});
+  const pave=new THREE.Mesh(new THREE.PlaneGeometry(60,26),paveM);
+  pave.rotation.x=-Math.PI/2; pave.receiveShadow=true; city.add(pave);
+  const roadM=new THREE.MeshStandardMaterial({color:0x3a3a3e,roughness:0.9});
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(60,9),roadM);
+  road.rotation.x=-Math.PI/2; road.position.set(0,0.01,10.5); city.add(road);
+  for(let i=-7;i<=7;i++){ const d=box(1.8,0.02,0.16,M(0xe8e8e0,{roughness:0.9}),i*3.6,0.02,10.5,city); }
+  // kerb
+  box(60,0.18,0.4,paveM,0,0.09,5.9,city);
+  // tall buildings
+  const R=seeded(303);
+  const cols=[0xd8d0c4,0xc8c0b4,0xb8b0a8,0xd0c8bc,0xa8a8a4];
+  for(const side of [-1,1]){
+    for(let i=0;i<5;i++){
+      const w=7+R()*3, h=14+R()*14, d=6+R()*3;
+      const bx=side*(12+R()*2), bz=-12+i*7;
+      const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);
+      // window grid on the street face
+      const wm=new THREE.MeshStandardMaterial({color:0x3a4a58,roughness:0.3,metalness:0.5});
+      const rows=Math.floor(h/3.2), colsN=3;
+      for(let r=0;r<rows;r++) for(let c=0;c<colsN;c++){
+        const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+ (c+1)*(d/(colsN+1));
+        box(0.1,1.3,1.0,wm,wx,wy,wz,city);
+      }
+    }
+  }
+  // street furniture
+  const bench=new THREE.Group(); bench.position.set(-4,0,4.6); city.add(bench);
+  box(2.0,0.12,0.6,MAT.woodDark,0,0.45,0,bench);
+  box(2.0,0.6,0.12,MAT.woodDark,0,0.75,-0.24,bench);
+  for(const sx of [-0.8,0.8]) box(0.1,0.45,0.5,MAT.iron,sx,0.22,0,bench);
+  // bin
+  cyl(0.32,0.28,0.9,10,M(0x3a4a3a,{roughness:0.9}),3.0,0.45,4.4,city);
+  // traffic light
+  const tl=new THREE.Group(); tl.position.set(6.0,0,6.2); city.add(tl);
+  cyl(0.09,0.11,4.2,8,MAT.iron,0,2.1,0,tl);
+  box(0.5,1.2,0.4,M(0x2a2a2e,{roughness:0.7}),0,4.4,0,tl);
+  const lampCols=[0xd04030,0xe0b040,0x40b060];
+  lampCols.forEach((c,i)=>{
+    const l=box(0.22,0.22,0.08,new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i===2?1.6:0.15}),0,4.78-i*0.34,0.22,tl);
+  });
+  // street lamps
+  for(const x of [-9,9]){
+    const g2=new THREE.Group(); g2.position.set(x,0,4.2); city.add(g2);
+    cyl(0.1,0.14,5.2,8,MAT.iron,0,2.6,0,g2);
+    box(0.7,0.16,0.3,MAT.iron,0,5.2,0.2,g2);
+    box(0.4,0.16,0.5,lampMat(0xfff0d0,0.4),0,5.05,0.45,g2);
+  }
+  // shop front with awning
+  const shop=new THREE.Group(); shop.position.set(-12,0,-2); city.add(shop);
+  box(8,4.0,0.3,M(0xe0d8c8,{roughness:0.9}),0,2.0,0,shop);
+  box(8.2,0.2,1.6,M(0xb03a30,{roughness:0.9}),0,3.4,0.9,shop);
+  box(6.0,2.2,0.2,new THREE.MeshStandardMaterial({color:0x2a3a44,roughness:0.25,metalness:0.5}),0,1.5,0.22,shop);
+  // a few planters
+  for(const x of [-6,2,7]){
+    box(1.2,0.7,1.2,M(0x8a8a84,{roughness:0.95}),x,0.35,4.0,city);
+    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),M(0x3f6a3a,{roughness:0.95}));
+    bush.position.set(x,0.95,4.0); city.add(bush);
+  }
+}
 // ================================================================ CAST
 const CAST={};
 const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral'});
@@ -1112,12 +1234,21 @@ function updateWorld(t,o={}){
   fair.children.forEach((c,i)=>{ if(c.userData.phase!==undefined) c.rotation.z=Math.sin(t*2.4+c.userData.phase)*0.16; });
   // glints shimmer
   glints.forEach((g,i)=>{ g.material.opacity=0.20+0.12*Math.sin(t*2.2+i*1.3); });
-  // crowd sway
+  // crowd sway, or stand frozen
   crowd.forEach((c,i)=>{
     if(!c.group.visible) return;
+    if(window.FREEZE){
+      c.group.position.y=(c.userData.baseY??2.4);
+      c.torso.scale.y=1;
+      return;
+    }
     c.group.position.y=(c.userData.baseY??2.4)+Math.abs(Math.sin(t*1.6+c.userData.phase))*0.02;
     c.head.rotation.y=Math.sin(t*0.6+c.userData.phase)*0.25;
     c.torso.scale.y=1+0.02*Math.sin(t*2.2+c.userData.phase);
+    const drift=Math.sin(t*0.12*c.userData.speed+c.userData.phase)*2.2;
+    c.group.position.x=(c.userData.homeX??0)+drift;
+    c.group.rotation.y=(c.userData.dir>0?1:-1)*Math.PI*0.5+Math.sin(t*0.3+c.userData.phase)*0.4;
+    walk(c,t*c.userData.speed*0.55,1.1,0.35);
   });
   // interiors
   towerIn.userData.dust.rotation.y=t*0.05;
@@ -1150,404 +1281,427 @@ function bellRings(t,origin,scale=1,strength=1){
     r.material.opacity=Math.max(0,(1-ph)*0.35*strength);
   });
 }
-// ================================================================ SHOTS A
-const SH={};
-function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
-function setVisible(w,tin,cot,bed){
-  world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed;
-  rings.forEach(r=>{ if(!w) r.visible=false; });
+// ================================================================ CAST (Quiet Hour)
+const qh15=avatar({skin:0xf2c39a,cloth:0x6a7a5a,pants:0x3a3a42,hair:0x3a2418,shoe:0x1a1a1e,scale:1.0,expr:'neutral'});
+const mother=avatar({skin:0xe8bc95,cloth:0x5a4a6a,pants:0x2a2a32,hair:0x2a1c14,shoe:0x1a1a1e,skirt:0x5a4a6a,apron:0xf0ece0,scale:1.02,expr:'worried'});
+const qh40=avatar({skin:0xe2b189,cloth:0x33383f,pants:0x2a2e36,hair:0x2a1c14,shoe:0x141418,scarf:0x6a3a3a,scale:1.03,expr:'flat'});
+const qhCast=[qh15,mother,qh40];
+qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
+
+// the dog
+const dog=new THREE.Group();
+{
+  const fur=M(0x6a4a30,{roughness:0.95});
+  const fur2=M(0x8a6a48,{roughness:0.95});
+  const body=rbox(0.62,0.34,0.30,0.06,fur,0,0.40,0,dog);
+  const head=new THREE.Group(); head.position.set(0,0.52,0.30); dog.add(head);
+  rbox(0.30,0.28,0.28,0.05,fur,0,0,0,head);
+  rbox(0.14,0.10,0.14,0.03,fur2,0,-0.04,0.17,head);
+  const earL=rbox(0.06,0.14,0.10,0.02,fur2,-0.13,0.13,-0.02,head);
+  const earR=rbox(0.06,0.14,0.10,0.02,fur2,0.13,0.13,-0.02,head);
+  const eyeM=new THREE.MeshBasicMaterial({color:0x12100e});
+  for(const sx of [-0.08,0.08]){
+    const e=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6),eyeM);
+    e.position.set(sx,0.04,0.145); head.add(e);
+  }
+  const legs=[];
+  for(const [lx,lz] of [[-0.2,0.18],[0.2,0.18],[-0.2,-0.18],[0.2,-0.18]]){
+    const l=rbox(0.10,0.34,0.10,0.03,fur,lx,0.17,lz,dog); legs.push(l);
+  }
+  const tail=rbox(0.08,0.08,0.30,0.03,fur2,0,0.48,-0.24,dog);
+  dog.userData={head,legs,tail,earL,earR};
+  dog.visible=false; scene.add(dog);
 }
-function duskRig(){
-  setSky('dusk'); setFog(0x2a3450,0.010);
-  hemi.color.setHex(0x5a6a90); hemi.groundColor.setHex(0x2a2a30); hemi.intensity=0.65;
-  keyL.color.setHex(0xbcd0ff); keyL.intensity=1.6; keyL.position.set(-26,34,34); keyL.target.position.set(0,4,10);
-  rimL.color.setHex(0xff8a4a); rimL.intensity=1.6; rimL.position.set(28,10,-26);
-  fillL.color.setHex(0x3f6f9a); fillL.intensity=0.5; fillL.position.set(-14,8,26);
-}
-function nightRig(){
-  setSky('night'); setFog(0x152238,0.011);
-  hemi.color.setHex(0x5a7aa8); hemi.groundColor.setHex(0x2e3644); hemi.intensity=0.95;
-  keyL.color.setHex(0xa8c0f0); keyL.intensity=2.4; keyL.position.set(-20,34,26); keyL.target.position.set(0,4,10);
-  rimL.color.setHex(0xffa060); rimL.intensity=2.0; rimL.position.set(24,8,-20);
-  fillL.color.setHex(0x4a6a9a); fillL.intensity=1.0; fillL.position.set(-10,6,20);
+function dogWalk(t,speed=1.0){
+  const p=t*speed*Math.PI*2;
+  dog.userData.legs.forEach((l,i)=>{ l.rotation.x=Math.sin(p+i*Math.PI/2)*0.5; });
+  dog.userData.tail.rotation.z=Math.sin(p*2)*0.35;
+  dog.userData.head.rotation.y=Math.sin(t*1.3)*0.15;
 }
 
-// 1. the harbour and the square, wide
-SH.harbour_wide=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:1.0});
-  showOnly([]); dayRig();
+// modern pedestrians for the city
+const peds=[];
+{
+  const R=seeded(909);
+  const coats=[0x2a3038,0x4a4038,0x38424a,0x5a5050,0x2f3a44,0x6a5a4a];
+  const shirts=[0xe8e8e0,0xd0d8e0,0xc8c0b0,0xe0d8d0];
+  for(let i=0;i<14;i++){
+    const isDress=i%5===2;
+    const cfg={skin:[0xe8bc95,0xf0c8a0,0xd8a880,0xc08a68][i%4],
+      cloth:isDress?[0x8a4a5a,0x3a5a7a,0x6a6a3a][i%3]:shirts[i%shirts.length],
+      pants:0x2a2e36, hair:[0x2a1c14,0x4a2a18,0x1a1410,0x8a7a5a][i%4],
+      shoe:0x1a1a1e, scale:0.95+((i*5)%4)*0.03, expr:'flat'};
+    if(isDress) cfg.skirt=[0x8a4a5a,0x3a5a7a,0x6a6a3a][i%3];
+    const a=avatar(cfg);
+    a.group.visible=false; scene.add(a.group);
+    a.userData={phase:R()*6.28, speed:0.7+R()*0.5, lane:(R()-0.5)*8};
+    peds.push(a);
+  }
+}
+function placePeds(visible,t){
+  peds.forEach((p,i)=>{
+    p.group.visible=visible;
+    if(!visible) return;
+    const span=26;
+    const u=mod(t*p.userData.speed*0.06+p.userData.phase,1);
+    const z=-13+u*span;
+    p.group.position.set(CITY_POS.x+p.userData.lane, 0, CITY_POS.z+z);
+    p.group.rotation.y=Math.PI;
+    walk(p,t*p.userData.speed,1.2,0.5);
+  });
+}
+
+// the walker: only ever seen as a shape
+const walker=avatar({skin:0x0c0c10,cloth:0x0c0c10,pants:0x0c0c10,hair:0x0c0c10,shoe:0x0c0c10,scale:1.08,expr:'flat'});
+walker.group.visible=false; scene.add(walker.group);
+// ================================================================ SHOTS A (Quiet Hour)
+const SH={};
+function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
+function setVisible(w,tin,cot,bed){ world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed; }
+function showOnlyQH(list){ qhCast.forEach(a=>a.group.visible=false); dog.visible=false; (list||[]).forEach(a=>{ if(a===dog) dog.visible=true; else a.group.visible=true; }); }
+function freezePose(){
+  window.FREEZE=true;
+  crowd.forEach((c,i)=>{
+    if(!c.group.visible) return;
+    c.group.position.y=(c.userData.baseY??2.4);
+    const k=i%4;
+    if(k===0){ c.armL.rotation.x=-1.2; c.armR.rotation.x=-1.2; }        // arms up, mid-gesture
+    else if(k===1){ c.legL.rotation.x=0.5; c.legR.rotation.x=-0.4; c.armL.rotation.x=-0.5; }
+    else if(k===2){ c.armR.rotation.x=-2.4; c.head.rotation.y=0.4; }     // hand raised
+    else { c.legL.rotation.x=-0.45; c.legR.rotation.x=0.35; }
+  });
+}
+function thawPose(){ window.FREEZE=false; }
+
+// 1. the square, busy, before three
+SH.qh_square=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:1.0});
+  showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(20-k*2.6,13.0-k*1.2,-56+k*4), V(-2,7.0,22), 42); shake(t,0.004);
+  setCam(V(16-k*2.4,10.0-k*1.0,-18+k*3), V(-1,6.0,22), 44); shake(t,0.004);
 };
-// 2. the tower over the roofs
-SH.tower_low=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:0.9});
-  showOnly([]); dayRig();
+// 2. the clock, one minute to
+SH.qh_clock=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-1.0+0.8*k,3.2,-2.0-0.6*k), V(-14,14.0+1.0*k,18), 52); shake(t,0.003);
+  setCam(V(-14+0.25*k,12.0,30.0-0.6*k), V(-14,11.5,21.4), 40); shake(t,0.002);
 };
-// 3. grandfather at the rope
-SH.grandad_rope=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([grandad]); dayRig();
-  const a=grandad;
-  pose(a,0.10+TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,Math.PI*1.0);
-  setFace(a,'flat',t);
-  a.armL.rotation.x=-2.35; a.armR.rotation.x=-2.35;
-  a.armL.rotation.z=0.18; a.armR.rotation.z=-0.18;
-  a.head.rotation.x=0.22;
-  const pull=Math.sin(t*2.1)*0.06;
-  a.group.position.y=pull*0.6; a.armL.rotation.x=-2.35+pull; a.armR.rotation.x=-2.35+pull;
-  keyL.intensity=0.9; rimL.intensity=0.5;
-  towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.7)*0.10;
-  camIn(TOWER_IN_POS,V(3.30,1.45,2.70), V(0.0,2.10,0.0), 46); shake(t,0.003);
-};
-// 4. his face
-SH.grandad_face=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([grandad]); dayRig();
-  const a=grandad;
-  pose(a,TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,0);
-  setFace(a,'flat',t);
-  a.head.rotation.set(0.10+0.03*Math.sin(t*1.3),0.06,0);
-  a.armL.rotation.x=-2.30; a.armR.rotation.x=-2.30;
-  keyL.intensity=0.5; rimL.intensity=0.4;
-  faceL.intensity=0.55; faceL.position.set(0.4+TOWER_IN_POS.x,2.4,1.2+TOWER_IN_POS.z);
-  faceKeyL.intensity=0.75; faceKeyL.position.set(0.18+TOWER_IN_POS.x,1.86,0.95+TOWER_IN_POS.z); faceKeyL.color.setHex(0xffe8c8);
+// 3. the town mid-motion
+SH.qh_crowd=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:0.85});
+  showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(0.30-0.05*k,1.86,2.35-0.15*k), V(0,1.74,0.35), 30); shake(t,0.002);
+  setCam(V(7.5-0.6*k,3.9,17.0-0.5*k), V(-2.0,3.6,25.0), 46); shake(t,0.004);
 };
-// 5. the bell swinging
-SH.bell_swing=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]); dayRig();
+// 4. her hand on his shoulder
+SH.qh_shoulder=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
+  pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
+  pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
+  mother.armR.rotation.x=-1.05; mother.armR.rotation.z=-0.35;
+  qh15.head.rotation.y=-0.25;
+  setFace(qh15,'flat',t); setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  tower.userData.bell.rotation.z=Math.sin(t*1.5)*0.34;
-  rimL.intensity=2.2; rimL.position.set(-6,30,26); rimL.color.setHex(0xffd0a0);
-  setCam(V(-12.0+0.4*k,26.3,24.6-0.5*k), V(-14,25.0,18), 46); shake(t,0.004);
-  bellRings(t, V(-14,25.2,18), 0.55, 0.5);
+  setCam(V(-0.95-0.10*k,4.02,14.35), V(-5.45,3.92,14.45), 42); shake(t,0.002);
 };
-// 6. a lamp going out on the water
-SH.lamp_out=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]); duskRig();
-  const b=boats[0];
-  const lg=b.userData.lantern;
-  const k=clamp(t/(D*0.85),0,1);
-  const flick=0.55+0.45*Math.abs(Math.sin(t*13.0))*Math.abs(Math.cos(t*7.3));
-  const fade=1-smooth(k);
-  lg.children[1].material.emissiveIntensity=4.0*fade*flick+0.2;
-  b.userData.glow.material.opacity=0.8*fade*flick;
-  setCam(V(-4.4,1.9,-7.0+0.5*k), V(-6.05,1.72,-11), 40); shake(t,0.003);
-};
-// 7. the boy on the quay
-SH.boy_quay=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:0.8,z:8.0});
-  showOnly([boy]); dayRig();
+// 5. his face
+SH.qh_boy_face=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([qh15]); dayRig();
+  pose(qh15,-6.0,14.0,Math.PI*0.1,2.4);
+  setFace(qh15,'flat',t);
+  qh15.head.rotation.set(0.04,0.12+0.03*Math.sin(t*0.9),0);
+  faceKeyL.intensity=0.5; faceKeyL.position.set(-5.4,3.6,12.8);
   const k=smooth(clamp(t/D,0,1));
-  pose(boy,-3.4,9.0,Math.PI*0.78);
-  setFace(boy,'neutral',t);
-  boy.head.rotation.x=-0.26-0.10*k;
-  boy.armL.rotation.x=0.05; boy.armR.rotation.x=-0.05;
-  rimL.intensity=0.9;
-  setCam(V(1.6-0.4*k,3.55,12.6-0.5*k), V(-9.0,7.4,16.5), 48); shake(t,0.004);
+  setCam(V(-6.02-0.05*k,4.10,17.55), V(-6.0,4.06,14.0), 34); shake(t,0.002);
 };
-// 8. the square, the fair
-SH.fair=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  fair.visible=false; placeCrowd(true,{spread:1.0});
-  showOnly([boy]); dayRig();
+// 6. fifteen, in the square
+SH.qh_boy_square=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:0.9});
+  showOnlyQH([qh15]); dayRig();
+  pose(qh15,-6.5,25.5,Math.PI*1.55,2.4);
+  setFace(qh15,'flat',t);
+  qh15.armL.rotation.x=0.06; qh15.armR.rotation.x=-0.06;
   const k=smooth(clamp(t/D,0,1));
-  const bx=-8.0+k*9.0;
-  pose(boy,bx,20.0,Math.PI*1.58);
-  walk(boy,t*1.05,1.1,0.45);
-  boy.group.position.y=2.4+Math.abs(Math.sin(t*1.05*6.28))*0.03;
-  setFace(boy,'wonder',t);
-  keyL.intensity=2.9;
-  setCam(V(13.0-1.2*k,7.2,7.0+1.4*k), V(-5.0,5.2,25.0), 46); shake(t,0.004);
+  setCam(V(-2.4-0.4*k,4.05,28.6-0.4*k), V(-6.5,3.95,25.5), 34); shake(t,0.004);
 };
-// 9. the tower door
-SH.tower_door=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([boy]); dayRig();
+// 7. the dog pulls
+SH.qh_dog=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([qh15,dog]); dayRig();
+  pose(qh15,-6.6,17.6,Math.PI*1.35,2.4);
+  qh15.armR.rotation.x=-0.95;
+  setFace(qh15,'worried',t);
+  dog.position.set(-5.5,2.4,16.6);
+  dog.rotation.y=Math.PI*1.15;
+  dogWalk(t,1.6);
+  dog.userData.legs.forEach(l=>{ l.rotation.x=0.55; });
+  dog.userData.head.rotation.x=-0.2;
   const k=smooth(clamp(t/D,0,1));
-  pose(boy,-14,22.6,Math.PI);
-  boy.group.position.y=2.4;
-  boy.armL.rotation.x=-1.15+0.5*k; boy.armR.rotation.x=-1.15+0.5*k;
-  boy.head.rotation.x=-0.10;
-  setFace(boy,'worried',t);
-  keyL.intensity=1.8;
-  setCam(V(-10.6+0.35*k,3.9,26.0-0.6*k), V(-14,4.6,21.4), 42); shake(t,0.004);
+  setCam(V(-3.40,3.35,14.20+0.3*k), V(-6.60,3.05,17.40), 46); shake(t,0.003);
 };
-// 10. climbing the ladder
-SH.climb=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([boy]); dayRig();
+// 8. the clock strikes
+SH.qh_strike=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([]); dayRig();
+  tower.userData.bell.rotation.z=Math.sin(t*7.0)*0.30;
+  bellRings(t, V(-14,25.2,18), 0.9, 0.8);
   const k=smooth(clamp(t/D,0,1));
-  boy.group.rotation.set(0,-0.5+Math.PI,0);
-  boy.group.position.set(2.98+TOWER_IN_POS.x,0.5+k*1.7,-1.60+TOWER_IN_POS.z);
-  const p=t*2.4;
-  boy.legL.rotation.x=Math.sin(p)*0.5+0.3; boy.legR.rotation.x=-Math.sin(p)*0.5+0.3;
-  boy.armL.rotation.x=-2.2+Math.sin(p)*0.4; boy.armR.rotation.x=-2.2-Math.sin(p)*0.4;
-  boy.head.rotation.x=-0.35;
-  setFace(boy,'worried',t);
-  keyL.intensity=1.1; rimL.intensity=0.5;
-  towerIn.userData.lamps.forEach(l=>l.intensity=22);
-  camIn(TOWER_IN_POS,V(2.35,0.85,0.35), V(3.0,2.5+k*1.2,-1.6), 50); shake(t,0.004);
+  setCam(V(-8.0+0.6*k,3.2,10.0-0.6*k), V(-14,17.0+1.5*k,18), 50); shake(t,0.006);
 };
-// 11. hands on the rope
-SH.hands_rope=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([boy]); dayRig();
-  pose(boy,TOWER_IN_POS.x,0.30+TOWER_IN_POS.z,0);
-  boy.group.position.y=0;
-  const k=clamp(t/(D*0.7),0,1);
-  const pull=smooth(k);
-  boy.armL.rotation.x=-2.5+pull*0.9; boy.armR.rotation.x=-2.5+pull*0.9;
-  boy.head.rotation.x=0.15-pull*0.25;
-  setFace(boy,pull>0.6?'grim':'worried',t);
-  towerIn.userData.rope.position.y=3.3-pull*0.22;
-  keyL.intensity=0.8; rimL.intensity=0.5;
-  camIn(TOWER_IN_POS,V(1.75,1.40,1.55), V(0.0,1.85,0.10), 42); shake(t,0.002);
-};
-// 12. the sound goes out
-SH.bell_sound=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]); dayRig();
+// 9. the town stops
+SH.qh_frozen=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  tower.userData.bell.rotation.z=Math.sin(t*2.0)*0.42;
-  setCam(V(-6.0+k*1.2,30.0-k*1.2,34.0-k*2.0), V(-14,24.0,18), 46); shake(t,0.006);
-  bellRings(t, V(-14,25.2,18), 1.15, 1.0);
+  setCam(V(13.0-1.6*k,7.0,9.0+1.6*k), V(-1.0,4.2,24.0), 48); shake(t,0.003);
 };
-// 13. the square answers (overhead)
-SH.village_answer=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:1.0});
-  showOnly([]); dayRig();
-  tower.userData.bell.rotation.z=Math.sin(t*1.8)*0.30;
+// 10. he runs
+SH.qh_run=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([qh15]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-14,35.0,11.0), V(-1,2.4,25.0), 62-k*2); shake(t,0.004);
+  const x=7.0-k*8.0;
+  pose(qh15,x,14.0,Math.PI*1.5);
+  qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
+  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  setFace(qh15,'scared',t);
+  setCam(V(x+3.6,4.1,16.9), V(x,3.7,14.0), 42); shake(t,0.006);
 };
-// ================================================================ SHOTS B
-// 14. the harbour, flat calm
-SH.boats_calm=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=false;
-  placeCrowd(true,{spread:0.9});
-  showOnly([]); goldenRig();
+// 11. past the frozen faces
+SH.qh_run_faces=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:0.8}); freezePose();
+  showOnlyQH([qh15]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(4.0,8.4,14.0-k*1.0), V(-1.0,1.2,-26), 44); shake(t,0.003);
+  const z=18.0-k*6.0;
+  pose(qh15,-4.0,z,Math.PI);
+  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
+  setFace(qh15,'scared',t);
+  setCam(V(-4.0,3.62,z-3.40), V(-4.0,3.55,z+0.60), 44); shake(t,0.005);
 };
-// 15. father on the deck, looking up
-SH.father_look=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([father]); goldenRig();
-  const b=boats[1];
-  const by=Math.sin(t*0.9+1.7)*0.12;
-  father.group.position.set(10.0,1.15+by,-16.1);
-  father.group.rotation.y=Math.PI*1.15;
-  setFace(father,'flat',t);
-  father.head.rotation.x=-0.42; father.head.rotation.y=0.22;
-  father.armL.rotation.x=0.08; father.armR.rotation.x=0.06;
-  keyL.intensity=0.8; rimL.intensity=1.2; rimL.position.set(2,8,6);
-  faceL.intensity=0.7; faceL.position.set(10,4,-8); faceL.color.setHex(0xffd0a0);
+// 12. the fountain
+SH.qh_fountain=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([qh15,dog]); dayRig();
+  const k=clamp(t/(D*0.6),0,1);
+  pose(qh15,4.15,22.9,Math.PI*0.35);
+  qh15.group.position.y=2.4-0.28*smooth(k);
+  qh15.legL.rotation.x=-1.3*smooth(k); qh15.legR.rotation.x=-1.1*smooth(k);
+  qh15.armL.rotation.x=-1.0*smooth(k); qh15.armR.rotation.x=-1.2*smooth(k);
+  qh15.head.rotation.x=0.25;
+  setFace(qh15,'worried',t);
+  dog.position.set(3.35,2.4,22.2); dog.rotation.y=Math.PI*1.1;
+  dogWalk(t*0.4,0.4);
+  const kk=smooth(clamp(t/D,0,1));
+  setCam(V(7.4-0.5*kk,3.70,24.6-0.4*kk), V(3.9,3.60,22.4), 38); shake(t,0.003);
+};
+// 13. every face looking
+SH.qh_faces=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:0.9}); freezePose();
+  showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(13.4-0.5*k,2.45+by, -10.6+0.5*k), V(10.0,2.85+by,-16.1), 36); shake(t,0.004);
+  setCam(V(-3.6,3.5,11.4-0.5*k), V(-3.9,3.5,18.0), 44); shake(t,0.003);
 };
-// 16. the boy in the tower
-SH.boy_guilt=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([boy]); duskRig();
-  pose(boy,TOWER_IN_POS.x,0.55+TOWER_IN_POS.z,0.15);
-  setFace(boy,'sad',t);
-  boy.head.rotation.set(0.34+0.05*Math.sin(t*0.9),0.10,0);
-  boy.armL.rotation.x=0.10; boy.armR.rotation.x=0.04;
-  keyL.intensity=0.2; rimL.intensity=0.9; rimL.position.set(0,6,-6); rimL.color.setHex(0x9fc0ff);
-  faceKeyL.intensity=0.7; faceKeyL.position.set(-0.3+TOWER_IN_POS.x,1.9,-0.4+TOWER_IN_POS.z); faceKeyL.color.setHex(0xbcd2ff);
+// ================================================================ SHOTS B (Quiet Hour)
+// 14. the town breathes again
+SH.qh_thaw=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); thawPose();
+  showOnlyQH([qh15]); dayRig();
+  pose(qh15,4.15,22.9,Math.PI*0.35,2.4);
+  setFace(qh15,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(0.45-0.05*k,1.80,2.55), V(0,1.72,0.45), 32); shake(t,0.002);
+  setCam(V(9.0-1.2*k,6.4,10.0+1.2*k), V(0.5,4.0,22.0), 48); shake(t,0.004);
 };
-// 17. lying awake, rain
-SH.bedroom_rain=(t,D)=>{
-  setVisible(false,false,false,true); hideCrowd(); rain.visible=false;
-  showOnly([boy]); nightRig();
-  boy.group.rotation.set(0,2.35,0);
-  boy.group.position.set(1.75+BED_POS.x,0.62,0.55+BED_POS.z);
-  boy.legL.rotation.x=-1.35; boy.legR.rotation.x=-1.35;
-  boy.head.rotation.x=0.10; boy.head.rotation.y=0.35;
-  boy.armL.rotation.x=0.4; boy.armR.rotation.x=-0.3;
-  setFace(boy,'worried',t);
-  keyL.intensity=2.2; rimL.intensity=0.5; keyL.color.setHex(0x9fbce8);
-  keyL.position.set(-6,10,-4);
-  faceKeyL.intensity=1.6; faceKeyL.position.set(0.2+BED_POS.x,1.7,-0.4+BED_POS.z); faceKeyL.color.setHex(0xffb070);
+// 15. she takes him home
+SH.qh_walk_home=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([mother,qh15]); goldenRig();
   const k=smooth(clamp(t/D,0,1));
-  camIn(BED_POS,V(0.95,1.72,1.35), V(-0.45,1.78,-2.10), 46); shake(t,0.003);
-  // lightning
-  const fl=Math.max(0,Math.sin(t*1.1)-0.86)*7;
-  hemi.intensity=0.32+fl*0.5; keyL.intensity=0.5+fl*1.6;
+  const z=26.0+k*4.0;
+  pose(mother,0.6,z,Math.PI*1.0); walk(mother,t*0.9,0.9,0.4,2.4);
+  pose(qh15,1.9,z+0.2,Math.PI*1.02); walk(qh15,t*0.9,0.9,0.4,2.4);
+  mother.armL.rotation.x=0.1;
+  setFace(mother,'sad',t); setFace(qh15,'sad',t);
+  setCam(V(4.6,3.9,z-2.4), V(1.2,3.7,z+0.4), 40); shake(t,0.004);
 };
-// 18. the bell rings by itself
-SH.bell_alone=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=true;
-  showOnly([]); nightRig();
+// 16. something walks the hall
+SH.qh_hall=(t,D)=>{
+  setVisible(false,false,false,false); world.visible=false; hall.visible=true; city.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  rain.visible=false;
+  setSky('night'); setFog(0x1a1e2c,0.02);
+  hemi.color.setHex(0x5a6a88); hemi.groundColor.setHex(0x2a2620); hemi.intensity=0.85;
+  keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.6; rimL.position.set(0.5,3.2,z-4.0); rimL.target.position.set(0,1.2,z); fillL.intensity=0.25;
   const k=smooth(clamp(t/D,0,1));
-  tower.userData.bell.rotation.z=Math.sin(t*1.35)*0.40;
-  setFog(0x0a1018,0.020);
-  setCam(V(-9.4+0.5*k,26.8,23.4-0.6*k), V(-14,25.2,18), 46); shake(t,0.006);
-  bellRings(t, V(-14,25.2,18), 0.8, 0.8);
-  const fl=Math.max(0,Math.sin(t*0.7)-0.9)*9;
-  hemi.intensity=0.32+fl*0.6; keyL.intensity=0.6+fl*1.4;
+  walker.group.visible=true;
+  const z=3.4-k*6.6;
+  walker.group.position.set(HALL_POS.x+0.0,0,HALL_POS.z+z);
+  walker.group.rotation.y=Math.PI;
+  walk(walker,t*0.55,0.9,0.35);
+  camIn(HALL_POS,V(0.15,1.75,5.2), V(0.0,1.55,z-0.6), 44); shake(t,0.003);
 };
-// 19. the tower, empty, the rope still
-SH.tower_empty=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]); nightRig();
-  towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.25)*0.13;
-  towerIn.userData.lamps.forEach(l=>l.intensity=4);
+// 17. it stops at his door
+SH.qh_door=(t,D)=>{
+  world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  setSky('night'); setFog(0x1a1e2c,0.02);
+  hemi.color.setHex(0x5a6a88); hemi.intensity=0.8;
+  keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.7; rimL.position.set(-1.2,2.6,-4.6); rimL.target.position.set(-0.55,1.0,-2.0); fillL.intensity=0.2;
+  walker.group.visible=true;
+  walker.group.position.set(HALL_POS.x-0.55,0,HALL_POS.z-2.0);
+  walker.group.rotation.y=Math.PI*0.5;
+  walker.armL.rotation.x=0; walker.armR.rotation.x=0;
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(1.7-0.6*k,1.30+k*2.6,3.5-k*0.8), V(0,4.0+k*3.2,0), 52); shake(t,0.003);
+  camIn(HALL_POS,V(0.62,1.32,0.55+k*0.3), V(-0.1,1.05,-2.0), 40); shake(t,0.002);
 };
-// 20. the village counting the lights
-SH.crowd_count=(t,D)=>{
-  setVisible(true,false,false,false); rain.visible=true;
-  placeCrowd(true,{x:0,z:3.0,spread:1.05});
-  showOnly([]); nightRig();
-  setFog(0x152238,0.013);
-  lamps.forEach(l=>{ if(l.userData.light) l.userData.light.intensity=26; });
-  hemi.intensity=1.15;
+// 18. footprints in the flour
+SH.qh_flour=(t,D)=>{
+  world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  setSky('day'); setFog(0xd8d0c0,0.01);
+  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
+  keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
+  rimL.intensity=0.3; fillL.intensity=0.4;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(2.0-0.6*k,3.9,20.5-k*1.0), V(-0.5,3.1,2.0), 46); shake(t,0.005);
+  camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002);
 };
-// 21. one light missing
-SH.missing_light=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=true;
-  showOnly([]); nightRig();
-  hemi.intensity=1.1;
-  boats[2].visible=false;
+// 19. she holds him in the yard
+SH.qh_yard=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([mother,qh15]); goldenRig();
+  pose(qh15,0.9,26.0,Math.PI*0.9,2.4);
+  pose(mother,1.55,26.6,Math.PI*1.1,2.4);
+  mother.armL.rotation.x=-1.35; mother.armR.rotation.x=-1.35;
+  qh15.armL.rotation.x=-0.9; qh15.armR.rotation.x=-0.9;
+  qh15.head.rotation.x=0.25;
+  setFace(qh15,'sad',t); setFace(mother,'sad',t);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(0.5,1.55,-4.0-k*1.2), V(2.0,1.25,-30), 38); shake(t,0.004);
+  setCam(V(5.0-0.3*k,3.95,23.4), V(1.2,3.60,26.4), 42); shake(t,0.003);
 };
-// 22. the empty boat at dawn
-SH.empty_boat=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]);
-  setSky('dawn'); setFog(0x6a6a78,0.030);
-  hemi.color.setHex(0x8a90b0); hemi.groundColor.setHex(0x2a3038); hemi.intensity=0.75;
-  keyL.color.setHex(0xffd8b0); keyL.intensity=1.0; keyL.position.set(-30,16,-60); keyL.target.position.set(0,0,-30);
-  rimL.intensity=0.5; fillL.intensity=0.5;
-  boats[4].position.set(6,0,-40); boats[4].rotation.y=0.6;
-  boats[4].userData.lantern.children[1].material.emissiveIntensity=4.0;
-  boats[4].userData.glow.material.opacity=0.7;
-  boats.forEach((b,i)=>{ if(i!==4) b.visible=false; });
+// 20. the real rule
+SH.qh_mother_close=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([mother]); goldenRig();
+  pose(mother,1.55,26.6,Math.PI*1.1,2.4);
+  mother.head.rotation.set(0.05,0.10+0.03*Math.sin(t*0.7),0);
+  setFace(mother,'grim',t);
+  faceKeyL.intensity=0.55; faceKeyL.position.set(1.2,3.5,25.4);
+  faceL.intensity=0.3; faceL.position.set(2.4,4.0,27.6);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(2.6+0.6*k,2.5, -31.0-1.2*k), V(6.0,1.35,-40), 40); shake(t,0.004);
+  setCam(V(3.40-0.05*k,4.15,24.45), V(1.55,4.02,26.6), 40); shake(t,0.002);
 };
-// 23. grandfather in the chair
-SH.grandad_chair=(t,D)=>{
-  setVisible(false,false,true,false); hideCrowd(); rain.visible=false;
-  showOnly([grandad]); nightRig();
-  const a=grandad;
-  a.group.position.set(0.4+COT_POS.x,0.52,0.35+COT_POS.z); a.group.rotation.y=0.18;
-  a.legL.rotation.x=-1.45; a.legR.rotation.x=-1.45;
-  a.armL.rotation.x=-0.75; a.armR.rotation.x=-0.75;
-  a.head.rotation.x=0.06;
-  setFace(a,'sad',t);
-  keyL.intensity=0.25; rimL.intensity=0.3;
+// 21. he listens
+SH.qh_boy_listen=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([qh15]); goldenRig();
+  pose(qh15,0.9,26.0,Math.PI*0.95,2.4);
+  qh15.head.rotation.set(0.10,0.12,0);
+  setFace(qh15,'worried',t);
+  faceKeyL.intensity=0.55; faceKeyL.position.set(0.4,3.5,25.0);
   const k=smooth(clamp(t/D,0,1));
-  camIn(COT_POS,V(-2.35+0.3*k,1.95,2.75-0.2*k), V(0.4,1.85,0.2), 48); shake(t,0.003);
+  setCam(V(-0.50+0.05*k,4.15,23.40), V(0.9,4.02,26.0), 38); shake(t,0.002);
 };
-// 24. the rest of the rule
-SH.grandad_close=(t,D)=>{
-  setVisible(false,false,true,false); hideCrowd(); rain.visible=false;
-  showOnly([grandad]); nightRig();
-  const a=grandad;
-  a.group.position.set(0.4+COT_POS.x,0.52,0.35+COT_POS.z); a.group.rotation.y=0.18;
-  a.legL.rotation.x=-1.45; a.legR.rotation.x=-1.45;
-  a.armL.rotation.x=-0.75; a.armR.rotation.x=-0.70;
-  a.head.rotation.set(0.04,0.10+0.04*Math.sin(t*0.7),0);
-  setFace(a,'grim',t);
-  keyL.intensity=0; rimL.intensity=0;
-  faceKeyL.intensity=0.85; faceKeyL.position.set(0.95+COT_POS.x,2.25,-1.10+COT_POS.z); faceKeyL.color.setHex(0xffc890);
-  faceL.intensity=0.3; faceL.position.set(0.4+COT_POS.x,1.8,-2.0+COT_POS.z);
+// 22. the city, at three
+SH.qh_city=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  rimL.intensity=0.4; fillL.intensity=0.35;
+  placePeds(true,t);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI,0);
+  qh40.armL.rotation.x=0; qh40.armR.rotation.x=0;
+  qh40.legL.rotation.x=0; qh40.legR.rotation.x=0;
+  setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(COT_POS,V(0.05,2.14,2.35), V(0.4,2.10,0.35), 34); shake(t,0.002);
+  camIn(CITY_POS,V(6.0-1.0*k,1.78,10.4-1.2*k), V(0.0,1.28,2.0), 44); shake(t,0.004);
 };
-// 25. the rule: the bell and the rope
-SH.rule_bell=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]); nightRig();
-  towerIn.userData.lamps.forEach(l=>l.intensity=22);
-  towerIn.userData.rope.rotation.z=Math.sin(t*0.9)*0.02;
+// 23. they walk around him
+SH.qh_city_pass=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(true,t);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(0.9,1.05,2.6-0.3*k), V(0,6.2,0), 48); shake(t,0.003);
+  camIn(CITY_POS,V(3.0-0.4*k,1.72,5.6-0.6*k), V(0.0,1.25,2.0), 44); shake(t,0.003);
 };
-// 26. the ringer, thirty years on
-SH.ringer_hands=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([ringer]); nightRig();
-  const a=ringer;
-  pose(a,0.05+TOWER_IN_POS.x,0.32+TOWER_IN_POS.z,Math.PI);
-  const k=clamp(t/(D*0.8),0,1);
-  const pull=smooth(k);
-  a.armL.rotation.x=-2.45+pull*0.85; a.armR.rotation.x=-2.45+pull*0.85;
-  a.head.rotation.x=0.18-pull*0.22;
-  setFace(a,'grim',t);
-  towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.9)*0.16;
-  keyL.intensity=0.4; rimL.intensity=0.5;
-  camIn(TOWER_IN_POS,V(2.45,1.55,2.10), V(0.0,1.70,0.05), 44); shake(t,0.003);
-};
-// 27. he rings it true
-SH.ringer_bell=(t,D)=>{
-  setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
-  showOnly([ringer]); nightRig();
-  const a=ringer;
-  pose(a,TOWER_IN_POS.x,0.35+TOWER_IN_POS.z,Math.PI);
-  a.armL.rotation.x=-1.55; a.armR.rotation.x=-1.55;
-  a.head.rotation.x=-0.35;
-  setFace(a,'flat',t);
-  towerIn.userData.bellMesh.rotation.z=Math.sin(t*2.2)*0.30;
+// 24. he waits and listens
+SH.qh_city_wait=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.9;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.8; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  qh40.head.rotation.set(0.06,0.05,0);
+  setFace(qh40,'worried',t);
+  faceKeyL.intensity=0.45; faceKeyL.position.set(0.6,3.4,3.2);
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(2.9-0.3*k,1.75,2.3-0.3*k), V(-0.1,3.0,0), 52); shake(t,0.005);
-  bellRings(t, V(0,7.0,0), 0.35, 0.5);
+  faceKeyL.intensity=0.9; faceKeyL.position.set(CITY_POS.x+0.9,2.7,CITY_POS.z+4.4);
+  fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
+  camIn(CITY_POS,V(0.95-0.04*k,1.60,5.60), V(0.0,1.36,2.0), 40); shake(t,0.002);
 };
-// 28. the storm
-SH.storm_tower=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=true;
-  showOnly([]);
-  setSky('storm'); setFog(0x0c1218,0.020);
-  hemi.color.setHex(0x2a3a4a); hemi.groundColor.setHex(0x101418); hemi.intensity=0.3;
-  keyL.color.setHex(0x9fb4cc); keyL.intensity=0.7; keyL.position.set(-18,30,18);
-  rimL.intensity=0.6;
-  tower.userData.bell.rotation.z=Math.sin(t*1.9)*0.38;
+// 25. footsteps behind him
+SH.qh_footsteps=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  qh40.head.rotation.y=-0.12;
+  setFace(qh40,'worried',t);
+  walker.group.visible=true;
+  walker.group.position.set(CITY_POS.x+0.35,0,CITY_POS.z+5.2);
+  walker.group.rotation.y=Math.PI;
+  walk(walker,t*0.4,0.75,0.3);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(3.0-1.6*k,7.0+6.0*k,34.0-6.0*k), V(-14,20.0+4.0*k,18), 50); shake(t,0.007);
-  const fl=Math.max(0,Math.sin(t*0.9)-0.93)*11;
-  hemi.intensity=0.3+fl*0.7; keyL.intensity=0.7+fl*2.0;
+  camIn(CITY_POS,V(1.45,1.70,1.35), V(0.2,1.42,4.6), 38); shake(t,0.002);
 };
-// 29. the belfry, empty
-SH.belfry_empty=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=true;
-  showOnly([]);
-  setSky('storm'); setFog(0x0c1218,0.022);
-  hemi.intensity=0.28; keyL.intensity=0.6; rimL.intensity=0.5;
-  tower.userData.bell.rotation.z=Math.sin(t*1.6)*0.26;
+// 26. and they wait with him
+SH.qh_pair=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  setFace(qh40,'flat',t);
+  walker.group.visible=true;
+  walker.group.position.set(CITY_POS.x+0.62,0,CITY_POS.z+2.35);
+  walker.group.rotation.y=Math.PI*1.02;
+  walker.armL.rotation.x=0; walker.armR.rotation.x=0;
+  walker.legL.rotation.x=0; walker.legR.rotation.x=0;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-9.8+0.3*k,25.7,25.0-0.4*k), V(-14,25.5,18), 46); shake(t,0.005);
-};
-// 30. the tower, alone
-SH.tower_final=(t,D)=>{
-  setVisible(true,false,false,false); hideCrowd(); rain.visible=false;
-  showOnly([]);
-  setSky('night'); setFog(0x070c14,0.018);
-  hemi.color.setHex(0x1e2c44); hemi.intensity=0.24;
-  keyL.color.setHex(0x8fa8d8); keyL.intensity=0.5; keyL.position.set(-24,30,26);
-  rimL.intensity=0.5;
-  tower.userData.bell.rotation.z=Math.sin(t*1.2)*0.22;
-  const k=smooth(clamp(t/D,0,1));
-  setCam(V(9.0-3.6*k,3.4+1.6*k,42.0-4.0*k), V(-12.0,17.0+3.0*k,18), 46); shake(t,0.004);
-  bellRings(t, V(-14,25.2,18), 1.6, 0.35);
+  fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
+  camIn(CITY_POS,V(3.10-0.2*k,1.55,5.60-0.3*k), V(0.3,1.12,2.2), 42); shake(t,0.002);
 };
 // ================================================================ BOOT
 const capEl=document.getElementById('cap');
@@ -1599,6 +1753,8 @@ window.renderAt=(t)=>{
   const local=clamp(t-s.start,0,D);
   lightsOff();
   fair.visible=false;
+  hall.visible=false; city.visible=false;
+  peds.forEach(p=>{ p.group.visible=false; }); walker.group.visible=false;
   boats.forEach(b=>{ b.visible=true; });
   winMats.forEach(m=>{ m.emissiveIntensity=2.2; });
   const fn=SH[s.name]||SH.harbour_wide;
@@ -1622,4 +1778,4 @@ fetch('/timeline.json').then(r=>r.json()).then(j=>{
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 
-window.SCENE={scene,cam,world,towerIn,cottageIn,bedroom,SH,THREE,renderer};
+window.SCENE={scene,cam,world,towerIn,cottageIn,bedroom,hall,city,SH,THREE,renderer,crowd,qhCast,dog,walker};

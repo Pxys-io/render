@@ -1,0 +1,161 @@
+// ================================================================ SHOTS A (Quiet Hour)
+const SH={};
+function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
+function setVisible(w,tin,cot,bed){ world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed; }
+function showOnlyQH(list){ qhCast.forEach(a=>a.group.visible=false); dog.visible=false; (list||[]).forEach(a=>{ if(a===dog) dog.visible=true; else a.group.visible=true; }); }
+function freezePose(){
+  window.FREEZE=true;
+  crowd.forEach((c,i)=>{
+    if(!c.group.visible) return;
+    c.group.position.y=(c.userData.baseY??2.4);
+    const k=i%4;
+    if(k===0){ c.armL.rotation.x=-1.2; c.armR.rotation.x=-1.2; }        // arms up, mid-gesture
+    else if(k===1){ c.legL.rotation.x=0.5; c.legR.rotation.x=-0.4; c.armL.rotation.x=-0.5; }
+    else if(k===2){ c.armR.rotation.x=-2.4; c.head.rotation.y=0.4; }     // hand raised
+    else { c.legL.rotation.x=-0.45; c.legR.rotation.x=0.35; }
+  });
+}
+function thawPose(){ window.FREEZE=false; }
+
+// 1. the square, busy, before three
+SH.qh_square=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:1.0});
+  showOnlyQH([]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(16-k*2.4,10.0-k*1.0,-18+k*3), V(-1,6.0,22), 44); shake(t,0.004);
+};
+// 2. the clock, one minute to
+SH.qh_clock=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-14+0.25*k,12.0,30.0-0.6*k), V(-14,11.5,21.4), 40); shake(t,0.002);
+};
+// 3. the town mid-motion
+SH.qh_crowd=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:0.85});
+  showOnlyQH([]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(7.5-0.6*k,3.9,17.0-0.5*k), V(-2.0,3.6,25.0), 46); shake(t,0.004);
+};
+// 4. her hand on his shoulder
+SH.qh_shoulder=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([mother,qh15]); dayRig();
+  pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
+  pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
+  mother.armR.rotation.x=-1.05; mother.armR.rotation.z=-0.35;
+  qh15.head.rotation.y=-0.25;
+  setFace(qh15,'flat',t); setFace(mother,'worried',t);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-0.95-0.10*k,4.02,14.35), V(-5.45,3.92,14.45), 42); shake(t,0.002);
+};
+// 5. his face
+SH.qh_boy_face=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([qh15]); dayRig();
+  pose(qh15,-6.0,14.0,Math.PI*0.1,2.4);
+  setFace(qh15,'flat',t);
+  qh15.head.rotation.set(0.04,0.12+0.03*Math.sin(t*0.9),0);
+  faceKeyL.intensity=0.5; faceKeyL.position.set(-5.4,3.6,12.8);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-6.02-0.05*k,4.10,17.55), V(-6.0,4.06,14.0), 34); shake(t,0.002);
+};
+// 6. fifteen, in the square
+SH.qh_boy_square=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  thawPose(); placeCrowd(true,{spread:0.9});
+  showOnlyQH([qh15]); dayRig();
+  pose(qh15,-6.5,25.5,Math.PI*1.55,2.4);
+  setFace(qh15,'flat',t);
+  qh15.armL.rotation.x=0.06; qh15.armR.rotation.x=-0.06;
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-2.4-0.4*k,4.05,28.6-0.4*k), V(-6.5,3.95,25.5), 34); shake(t,0.004);
+};
+// 7. the dog pulls
+SH.qh_dog=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([qh15,dog]); dayRig();
+  pose(qh15,-6.6,17.6,Math.PI*1.35,2.4);
+  qh15.armR.rotation.x=-0.95;
+  setFace(qh15,'worried',t);
+  dog.position.set(-5.5,2.4,16.6);
+  dog.rotation.y=Math.PI*1.15;
+  dogWalk(t,1.6);
+  dog.userData.legs.forEach(l=>{ l.rotation.x=0.55; });
+  dog.userData.head.rotation.x=-0.2;
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-3.40,3.35,14.20+0.3*k), V(-6.60,3.05,17.40), 46); shake(t,0.003);
+};
+// 8. the clock strikes
+SH.qh_strike=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([]); dayRig();
+  tower.userData.bell.rotation.z=Math.sin(t*7.0)*0.30;
+  bellRings(t, V(-14,25.2,18), 0.9, 0.8);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-8.0+0.6*k,3.2,10.0-0.6*k), V(-14,17.0+1.5*k,18), 50); shake(t,0.006);
+};
+// 9. the town stops
+SH.qh_frozen=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(13.0-1.6*k,7.0,9.0+1.6*k), V(-1.0,4.2,24.0), 48); shake(t,0.003);
+};
+// 10. he runs
+SH.qh_run=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([qh15]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  const x=7.0-k*8.0;
+  pose(qh15,x,14.0,Math.PI*1.5);
+  qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
+  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  setFace(qh15,'scared',t);
+  setCam(V(x+3.6,4.1,16.9), V(x,3.7,14.0), 42); shake(t,0.006);
+};
+// 11. past the frozen faces
+SH.qh_run_faces=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:0.8}); freezePose();
+  showOnlyQH([qh15]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  const z=18.0-k*6.0;
+  pose(qh15,-4.0,z,Math.PI);
+  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
+  setFace(qh15,'scared',t);
+  setCam(V(-4.0,3.62,z-3.40), V(-4.0,3.55,z+0.60), 44); shake(t,0.005);
+};
+// 12. the fountain
+SH.qh_fountain=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); freezePose();
+  showOnlyQH([qh15,dog]); dayRig();
+  const k=clamp(t/(D*0.6),0,1);
+  pose(qh15,4.15,22.9,Math.PI*0.35);
+  qh15.group.position.y=2.4-0.28*smooth(k);
+  qh15.legL.rotation.x=-1.3*smooth(k); qh15.legR.rotation.x=-1.1*smooth(k);
+  qh15.armL.rotation.x=-1.0*smooth(k); qh15.armR.rotation.x=-1.2*smooth(k);
+  qh15.head.rotation.x=0.25;
+  setFace(qh15,'worried',t);
+  dog.position.set(3.35,2.4,22.2); dog.rotation.y=Math.PI*1.1;
+  dogWalk(t*0.4,0.4);
+  const kk=smooth(clamp(t/D,0,1));
+  setCam(V(7.4-0.5*kk,3.70,24.6-0.4*kk), V(3.9,3.60,22.4), 38); shake(t,0.003);
+};
+// 13. every face looking
+SH.qh_faces=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:0.9}); freezePose();
+  showOnlyQH([]); dayRig();
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-3.6,3.5,11.4-0.5*k), V(-3.9,3.5,18.0), 44); shake(t,0.003);
+};

@@ -1,0 +1,188 @@
+// ================================================================ SHOTS B (Quiet Hour)
+// 14. the town breathes again
+SH.qh_thaw=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  placeCrowd(true,{spread:1.0}); thawPose();
+  showOnlyQH([qh15]); dayRig();
+  pose(qh15,4.15,22.9,Math.PI*0.35,2.4);
+  setFace(qh15,'worried',t);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(9.0-1.2*k,6.4,10.0+1.2*k), V(0.5,4.0,22.0), 48); shake(t,0.004);
+};
+// 15. she takes him home
+SH.qh_walk_home=(t,D)=>{
+  setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
+  hideCrowd(); showOnlyQH([mother,qh15]); goldenRig();
+  const k=smooth(clamp(t/D,0,1));
+  const z=26.0+k*4.0;
+  pose(mother,0.6,z,Math.PI*1.0); walk(mother,t*0.9,0.9,0.4,2.4);
+  pose(qh15,1.9,z+0.2,Math.PI*1.02); walk(qh15,t*0.9,0.9,0.4,2.4);
+  mother.armL.rotation.x=0.1;
+  setFace(mother,'sad',t); setFace(qh15,'sad',t);
+  setCam(V(4.6,3.9,z-2.4), V(1.2,3.7,z+0.4), 40); shake(t,0.004);
+};
+// 16. something walks the hall
+SH.qh_hall=(t,D)=>{
+  setVisible(false,false,false,false); world.visible=false; hall.visible=true; city.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  rain.visible=false;
+  setSky('night'); setFog(0x1a1e2c,0.02);
+  hemi.color.setHex(0x5a6a88); hemi.groundColor.setHex(0x2a2620); hemi.intensity=0.85;
+  keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.6; rimL.position.set(0.5,3.2,z-4.0); rimL.target.position.set(0,1.2,z); fillL.intensity=0.25;
+  const k=smooth(clamp(t/D,0,1));
+  walker.group.visible=true;
+  const z=3.4-k*6.6;
+  walker.group.position.set(HALL_POS.x+0.0,0,HALL_POS.z+z);
+  walker.group.rotation.y=Math.PI;
+  walk(walker,t*0.55,0.9,0.35);
+  camIn(HALL_POS,V(0.15,1.75,5.2), V(0.0,1.55,z-0.6), 44); shake(t,0.003);
+};
+// 17. it stops at his door
+SH.qh_door=(t,D)=>{
+  world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  setSky('night'); setFog(0x1a1e2c,0.02);
+  hemi.color.setHex(0x5a6a88); hemi.intensity=0.8;
+  keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.7; rimL.position.set(-1.2,2.6,-4.6); rimL.target.position.set(-0.55,1.0,-2.0); fillL.intensity=0.2;
+  walker.group.visible=true;
+  walker.group.position.set(HALL_POS.x-0.55,0,HALL_POS.z-2.0);
+  walker.group.rotation.y=Math.PI*0.5;
+  walker.armL.rotation.x=0; walker.armR.rotation.x=0;
+  const k=smooth(clamp(t/D,0,1));
+  camIn(HALL_POS,V(0.62,1.32,0.55+k*0.3), V(-0.1,1.05,-2.0), 40); shake(t,0.002);
+};
+// 18. footprints in the flour
+SH.qh_flour=(t,D)=>{
+  world.visible=false; hall.visible=true; city.visible=false; towerIn.visible=false; cottageIn.visible=false; bedroom.visible=false;
+  hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
+  setSky('day'); setFog(0xd8d0c0,0.01);
+  hemi.color.setHex(0xd8d0c0); hemi.intensity=0.9;
+  keyL.color.setHex(0xfff0d8); keyL.intensity=2.0; keyL.position.set(3,6,4); keyL.target.position.set(0,0,2);
+  rimL.intensity=0.3; fillL.intensity=0.4;
+  const k=smooth(clamp(t/D,0,1));
+  camIn(HALL_POS,V(0.55,0.95,5.2-k*0.6), V(-0.1,0.28,2.4), 46); shake(t,0.002);
+};
+// 19. she holds him in the yard
+SH.qh_yard=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([mother,qh15]); goldenRig();
+  pose(qh15,0.9,26.0,Math.PI*0.9,2.4);
+  pose(mother,1.55,26.6,Math.PI*1.1,2.4);
+  mother.armL.rotation.x=-1.35; mother.armR.rotation.x=-1.35;
+  qh15.armL.rotation.x=-0.9; qh15.armR.rotation.x=-0.9;
+  qh15.head.rotation.x=0.25;
+  setFace(qh15,'sad',t); setFace(mother,'sad',t);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(5.0-0.3*k,3.95,23.4), V(1.2,3.60,26.4), 42); shake(t,0.003);
+};
+// 20. the real rule
+SH.qh_mother_close=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([mother]); goldenRig();
+  pose(mother,1.55,26.6,Math.PI*1.1,2.4);
+  mother.head.rotation.set(0.05,0.10+0.03*Math.sin(t*0.7),0);
+  setFace(mother,'grim',t);
+  faceKeyL.intensity=0.55; faceKeyL.position.set(1.2,3.5,25.4);
+  faceL.intensity=0.3; faceL.position.set(2.4,4.0,27.6);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(3.40-0.05*k,4.15,24.45), V(1.55,4.02,26.6), 40); shake(t,0.002);
+};
+// 21. he listens
+SH.qh_boy_listen=(t,D)=>{
+  world.visible=true; hall.visible=false; city.visible=false;
+  placeCrowd(false); showOnlyQH([qh15]); goldenRig();
+  pose(qh15,0.9,26.0,Math.PI*0.95,2.4);
+  qh15.head.rotation.set(0.10,0.12,0);
+  setFace(qh15,'worried',t);
+  faceKeyL.intensity=0.55; faceKeyL.position.set(0.4,3.5,25.0);
+  const k=smooth(clamp(t/D,0,1));
+  setCam(V(-0.50+0.05*k,4.15,23.40), V(0.9,4.02,26.0), 38); shake(t,0.002);
+};
+// 22. the city, at three
+SH.qh_city=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  rimL.intensity=0.4; fillL.intensity=0.35;
+  placePeds(true,t);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI,0);
+  qh40.armL.rotation.x=0; qh40.armR.rotation.x=0;
+  qh40.legL.rotation.x=0; qh40.legR.rotation.x=0;
+  setFace(qh40,'flat',t);
+  const k=smooth(clamp(t/D,0,1));
+  camIn(CITY_POS,V(6.0-1.0*k,1.78,10.4-1.2*k), V(0.0,1.28,2.0), 44); shake(t,0.004);
+};
+// 23. they walk around him
+SH.qh_city_pass=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(true,t);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  setFace(qh40,'flat',t);
+  const k=smooth(clamp(t/D,0,1));
+  camIn(CITY_POS,V(3.0-0.4*k,1.72,5.6-0.6*k), V(0.0,1.25,2.0), 44); shake(t,0.003);
+};
+// 24. he waits and listens
+SH.qh_city_wait=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.9;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.8; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  qh40.head.rotation.set(0.06,0.05,0);
+  setFace(qh40,'worried',t);
+  faceKeyL.intensity=0.45; faceKeyL.position.set(0.6,3.4,3.2);
+  const k=smooth(clamp(t/D,0,1));
+  faceKeyL.intensity=0.9; faceKeyL.position.set(CITY_POS.x+0.9,2.7,CITY_POS.z+4.4);
+  fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
+  camIn(CITY_POS,V(0.95-0.04*k,1.60,5.60), V(0.0,1.36,2.0), 40); shake(t,0.002);
+};
+// 25. footsteps behind him
+SH.qh_footsteps=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  qh40.head.rotation.y=-0.12;
+  setFace(qh40,'worried',t);
+  walker.group.visible=true;
+  walker.group.position.set(CITY_POS.x+0.35,0,CITY_POS.z+5.2);
+  walker.group.rotation.y=Math.PI;
+  walk(walker,t*0.4,0.75,0.3);
+  const k=smooth(clamp(t/D,0,1));
+  camIn(CITY_POS,V(1.45,1.70,1.35), V(0.2,1.42,4.6), 38); shake(t,0.002);
+};
+// 26. and they wait with him
+SH.qh_pair=(t,D)=>{
+  world.visible=false; hall.visible=false; cottageIn.visible=false; towerIn.visible=false; bedroom.visible=false;
+  city.visible=true; rain.visible=false; hideCrowd();
+  qhCast.forEach(a=>a.group.visible=false); qh40.group.visible=true; dog.visible=false;
+  setSky('day'); setFog(0xc8d0d8,0.008);
+  hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
+  keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
+  placePeds(false);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  setFace(qh40,'flat',t);
+  walker.group.visible=true;
+  walker.group.position.set(CITY_POS.x+0.62,0,CITY_POS.z+2.35);
+  walker.group.rotation.y=Math.PI*1.02;
+  walker.armL.rotation.x=0; walker.armR.rotation.x=0;
+  walker.legL.rotation.x=0; walker.legR.rotation.x=0;
+  const k=smooth(clamp(t/D,0,1));
+  fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
+  camIn(CITY_POS,V(3.10-0.2*k,1.55,5.60-0.3*k), V(0.3,1.12,2.2), 42); shake(t,0.002);
+};
