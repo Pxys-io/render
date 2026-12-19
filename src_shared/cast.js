@@ -68,8 +68,15 @@ export function makeActor(key, opts = {}){
     const hb = headMesh.geometry.boundingBox.clone().applyMatrix4(headToModel);
     const hc = hb.getCenter(new THREE.Vector3());
     const hs = hb.getSize(new THREE.Vector3());
-    let colour = new THREE.Color(0x3a2a20);
-    if (hairMeshes.length && hairMeshes[0].material && hairMeshes[0].material.color) colour = hairMeshes[0].material.color.clone().multiplyScalar(0.62);
+    // Hair has to be a distinctly darker value than the skin or it does not read as hair at all:
+    // a shade of the face colour reads as a bald head with a band across it. Grey stays grey.
+    let colour = new THREE.Color(0x241812);
+    if (hairMeshes.length && hairMeshes[0].material && hairMeshes[0].material.color) {
+      const base = hairMeshes[0].material.color, hsl = {};
+      base.getHSL(hsl);
+      const grey = hsl.s < 0.14 && hsl.l > 0.34;
+      colour = grey ? new THREE.Color().setHSL(0.09, 0.04, 0.40) : new THREE.Color(0x241812);
+    }
     for (const h of hairMeshes) h.visible = false;
     const capMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.80, metalness: 0.02 });
     // Five fitted masses: crowned top, raked fringe, two temples, and nape.
@@ -84,18 +91,17 @@ export function makeActor(key, opts = {}){
     // past the nape, and strands in front of each ear. Five or six shaped masses, not a hundred.
     const hairParts = [];
     if (!capped) {
-      const partX = hc.x - hs.x * 0.16;                     // the parting sits left of centre
-      hairParts.push(slab(hs.x * 0.55, hs.y * 0.31, hs.z * 0.99, partX - hs.x * 0.12, hb.max.y - hs.y * 0.16, hc.z - hs.z * 0.05, 0.05, 0, 0.05, 'HairCrownL'));
-      hairParts.push(slab(hs.x * 0.50, hs.y * 0.28, hs.z * 0.98, partX + hs.x * 0.30, hb.max.y - hs.y * 0.19, hc.z - hs.z * 0.05, 0.06, 0, -0.14, 'HairCrownR'));
-      // three locks over the brow, each a different length and rake, so the edge is irregular
-      hairParts.push(slab(hs.x * 0.38, hs.y * 0.24, hs.z * 0.28, hc.x - hs.x * 0.30, hb.max.y - hs.y * 0.31, hc.z + hs.z * 0.32, -0.26, 0.12, 0.12, 'HairLockL'));
-      hairParts.push(slab(hs.x * 0.30, hs.y * 0.22, hs.z * 0.28, hc.x - hs.x * 0.02, hb.max.y - hs.y * 0.30, hc.z + hs.z * 0.38, -0.20, -0.06, -0.10, 'HairLockM'));
-      hairParts.push(slab(hs.x * 0.32, hs.y * 0.28, hs.z * 0.28, hc.x + hs.x * 0.30, hb.max.y - hs.y * 0.34, hc.z + hs.z * 0.32, -0.30, -0.14, -0.14, 'HairLockR'));
-      // a mass at the back that comes down past the nape
-      hairParts.push(slab(hs.x * 0.86, hs.y * 0.52, hs.z * 0.24, hc.x, hc.y - hs.y * 0.20, hc.z - hs.z * 0.43, 0.12, 0, 0, 'HairBack'));
-      // a strand in front of each ear
-      hairParts.push(slab(hs.x * 0.075, hs.y * 0.24, hs.z * 0.15, hc.x - hs.x * 0.47, hc.y + hs.y * 0.08, hc.z + hs.z * 0.16, 0, 0.08, 0.03, 'HairStrandL'));
-      hairParts.push(slab(hs.x * 0.075, hs.y * 0.22, hs.z * 0.15, hc.x + hs.x * 0.47, hc.y + hs.y * 0.04, hc.z + hs.z * 0.16, 0, -0.08, -0.03, 'HairStrandR'));
+      // One mass covers the skull - hair that leaves the crown bare reads as a beret, not hair -
+      // and the front edge is broken by three locks of different length and rake.
+      hairParts.push(slab(hs.x * 1.06, hs.y * 0.44, hs.z * 1.04, hc.x - hs.x * 0.02, hb.max.y - hs.y * 0.13, hc.z - hs.z * 0.04, 0.05, 0, 0, 'HairCrown'));
+      const hz = hc.z + hs.z * 0.40, hy = hb.max.y - hs.y * 0.26;
+      hairParts.push(slab(hs.x * 0.46, hs.y * 0.26, hs.z * 0.30, hc.x - hs.x * 0.28, hy + hs.y * 0.04, hz, -0.18, 0.10, 0.10, 'HairLockL'));
+      hairParts.push(slab(hs.x * 0.34, hs.y * 0.20, hs.z * 0.28, hc.x - hs.x * 0.01, hy - hs.y * 0.03, hz + hs.z * 0.01, -0.10, -0.06, -0.04, 'HairLockM'));
+      hairParts.push(slab(hs.x * 0.40, hs.y * 0.24, hs.z * 0.30, hc.x + hs.x * 0.28, hy + hs.y * 0.02, hz, -0.16, -0.12, -0.10, 'HairLockR'));
+      // a mass at the back that comes down past the nape, and a strand in front of each ear
+      hairParts.push(slab(hs.x * 0.90, hs.y * 0.50, hs.z * 0.24, hc.x, hc.y - hs.y * 0.18, hc.z - hs.z * 0.44, 0.10, 0, 0, 'HairBack'));
+      hairParts.push(slab(hs.x * 0.10, hs.y * 0.26, hs.z * 0.16, hc.x - hs.x * 0.47, hc.y + hs.y * 0.08, hc.z + hs.z * 0.14, 0, 0.06, 0.03, 'HairStrandL'));
+      hairParts.push(slab(hs.x * 0.10, hs.y * 0.22, hs.z * 0.16, hc.x + hs.x * 0.47, hc.y + hs.y * 0.04, hc.z + hs.z * 0.14, 0, -0.06, -0.03, 'HairStrandR'));
     }
     const cap = null, fringeA = null, templeL = null, templeR = null, nape = null;
 
@@ -288,8 +294,8 @@ export function makeActor(key, opts = {}){
     const upper = L * 0.44, fore = L * 0.36, handH = L * 0.15;
     const flat = Math.min(0.92, Math.max(0.62, D / W));   // shallower than it is wide
     const top = bb.max.y;
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 1.04, 14, 10), sleeveMat);
-    cap.scale.set(1.0, 0.86, flat); cap.position.y = top - r0 * 1.05; g.add(cap);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 0.95, 14, 10), sleeveMat);
+    cap.scale.set(1.0, 0.86, flat); cap.position.y = top - r0 * 1.45; g.add(cap);   // inside the torso, under the collar
     const up = limb(r0 * 0.98, r0 * 0.74, upper, sleeveMat);
     up.position.y = top - r0 * 0.95 - upper * 0.5; up.scale.z = flat; g.add(up);
     const cuff = limb(r0 * 0.78, r0 * 0.76, L * 0.045, sleeveMat);
@@ -375,7 +381,7 @@ export function seatNecks(actors){
     const hb = new THREE.Box3().setFromObject(head).applyMatrix4(toModel);
     const headH = hb.max.y - hb.min.y;
     if (!(headH > 0)) continue;
-    const collarY = hb.min.y - headH * 0.26;          // the collar rides just under the jaw
+    const collarY = hb.min.y - headH * 0.34;          // the collar rides just under the jaw
     const meshToModel = toModel.clone().multiply(tm.matrixWorld);
     const modelToMesh = meshToModel.clone().invert();
     const p = tm.geometry.attributes.position, v = new THREE.Vector3();
