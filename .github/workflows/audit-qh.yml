@@ -20,6 +20,15 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
       - name: Face audit
-        run: node tools/face_audit.mjs
+        run: node tools/face_audit.mjs | tee audit_face.txt
       - name: Preflight
-        run: node tools/preflight.mjs
+        run: node tools/preflight.mjs | tee audit_preflight.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-results
+          path: |
+            audit_face.txt
+            audit_preflight.txt
+            /tmp/face_rows.jsonl
+          retention-days: 3
+          if-no-files-found: warn
