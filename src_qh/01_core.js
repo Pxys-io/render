@@ -461,9 +461,22 @@ function avatar(cfg){
   };
   const legL=legMk(-0.17), legR=legMk(0.17);
   // ---- torso: chest, collar, belt, buttons
-  const torso=rbox(torsoW*0.92,torsoH,torsoD,0.055,cloth,0,hipY+torsoH/2,0,g);
-  rbox(torsoW*0.38,0.17,torsoD*0.98,0.06,cloth,-torsoW*0.36,hipY+torsoH-0.02,0,g);   // shoulder L
-  rbox(torsoW*0.38,0.17,torsoD*0.98,0.06,cloth,torsoW*0.36,hipY+torsoH-0.02,0,g);    // shoulder R
+  let torso;
+  {
+    const geo=new RoundedBoxGeometry(torsoW,torsoH,torsoD,3,0.06);
+    const pos=geo.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const y=pos.getY(i);
+      const t=(y/(torsoH*0.5));                 // -1 at the waist, +1 at the shoulders
+      const k=1+0.14*t;                          // shoulders wider, waist narrower
+      pos.setX(i,pos.getX(i)*k);
+      pos.setZ(i,pos.getZ(i)*(1+0.05*t));
+    }
+    pos.needsUpdate=true; geo.computeVertexNormals();
+    torso=new THREE.Mesh(geo,cloth);
+    torso.position.set(0,hipY+torsoH/2,0);
+    torso.castShadow=true; torso.receiveShadow=true; g.add(torso);
+  }
   rbox(0.21,0.16,0.20,0.045,skin,0,hipY+torsoH+0.06,0,g);     // neck
   rbox(torsoW*0.62,0.07,0.06,0.02,trim,0,hipY+torsoH-0.02,torsoD/2-0.01,g);   // collar front
   rbox(torsoW*0.62,0.07,0.06,0.02,trim,0,hipY+torsoH-0.02,-torsoD/2+0.01,g);  // collar back
@@ -482,9 +495,10 @@ function avatar(cfg){
     pos.needsUpdate=true; geo.computeVertexNormals();
     const hm2=new THREE.Mesh(geo,skin); hm2.castShadow=true; hm2.receiveShadow=true; head.add(hm2);
   }
-  rbox(0.09,0.11,0.09,0.03,skin,0,-0.045,headS/2+0.02,head);          // nose
-  rbox(0.05,0.11,0.09,0.022,skin,-headS/2-0.005,0.01,0,head);         // ear L
-  rbox(0.05,0.11,0.09,0.022,skin,headS/2+0.005,0.01,0,head);          // ear R
+  const FS=headS/0.54;                                                 // face features scale with the head
+  rbox(0.09*FS,0.11*FS,0.09*FS,0.03,skin,0,-0.045*FS,headS/2+0.02*FS,head);   // nose
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,-headS/2-0.005,0.01,0,head);   // ear L
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,headS/2+0.005,0.01,0,head);    // ear R
   // hair: crown + back mass + side tufts
   addHair(head, cfg.hairStyle||'bowl', cfg.hair??0x2a1a12, headS);
   const fz=headS/2+0.010;
@@ -496,26 +510,26 @@ function avatar(cfg){
   const eyeMat=new THREE.MeshBasicMaterial({map:EYETEX,transparent:true,depthWrite:false});
   const fv=cfg.faceVar||{};
   const eyeGap=(fv.eyeGap??1.0), eyeScale=(fv.eyeScale??1.0), mouthW=(fv.mouthW??1.0);
-  const eyeL=mkQuad(0.092*eyeScale,0.112*eyeScale,eyeMat,-0.112*eyeGap,0.014);
-  const eyeR=mkQuad(0.092*eyeScale,0.112*eyeScale,eyeMat,0.116*eyeGap,0.011);
+  const eyeL=mkQuad(0.092*FS*eyeScale,0.112*FS*eyeScale,eyeMat,-0.112*FS*eyeGap,0.014*FS);
+  const eyeR=mkQuad(0.092*FS*eyeScale,0.112*FS*eyeScale,eyeMat,0.116*FS*eyeGap,0.011*FS);
   eyeL.userData.ey=1; eyeR.userData.ey=1;
   const browMat=new THREE.MeshBasicMaterial({color:0x241416,transparent:true,depthWrite:false});
-  const browL=mkQuad(0.100*(fv.browW??1.0),0.013,browMat,-0.112*eyeGap,0.108+(fv.browY??0));
-  const browR=mkQuad(0.088*(fv.browW??0.94),0.012,browMat,0.114*eyeGap,0.100+(fv.browY??0));
+  const browL=mkQuad(0.100*FS*(fv.browW??1.0),0.013*FS,browMat,-0.112*FS*eyeGap,0.108*FS+(fv.browY??0));
+  const browR=mkQuad(0.088*FS*(fv.browW??0.94),0.012*FS,browMat,0.114*FS*eyeGap,0.100*FS+(fv.browY??0));
   browL.userData.tilt=0.10; browR.userData.tilt=-0.03;
   const mouthMat=new THREE.MeshBasicMaterial({map:faceTexMouth(0.1,0),transparent:true,depthWrite:false});
-  const mouth=mkQuad(0.20*mouthW,0.13,mouthMat,0,-0.145);
+  const mouth=mkQuad(0.20*FS*mouthW,0.13*FS,mouthMat,0,-0.145*FS);
   // ---- arms: upper, forearm, cuff, hand, thumb
   const mkArm=(x)=>{
     const a=new THREE.Group(); a.position.set(x,hipY+torsoH-0.05,0); g.add(a);
-    rbox(0.20,0.30,0.22,0.05,cloth,0,-0.15,0,a);
-    rbox(0.185,0.26,0.20,0.045,cloth,0,-0.42,0,a);
-    rbox(0.205,0.055,0.215,0.02,trim,0,-0.555,0,a);            // cuff
-    rbox(0.165,0.15,0.185,0.045,skin,0,-0.65,0.005,a);         // hand
-    rbox(0.05,0.09,0.06,0.02,skin,0.085,-0.63,0.02,a);         // thumb
+    rbox(0.215,0.32,0.235,0.055,cloth,0,-0.14,0,a);            // upper arm
+    rbox(0.175,0.28,0.195,0.045,cloth,0,-0.42,0,a);            // forearm, narrower
+    rbox(0.195,0.055,0.215,0.02,trim,0,-0.565,0,a);            // cuff
+    rbox(0.150,0.145,0.170,0.04,skin,0,-0.655,0.005,a);        // hand
+    rbox(0.045,0.085,0.055,0.018,skin,0.080,-0.635,0.02,a);    // thumb
     return a;
   };
-  const armL=mkArm(-(torsoW/2+0.11)), armR=mkArm(torsoW/2+0.11);
+  const armL=mkArm(-(torsoW*0.5+0.055)), armR=mkArm(torsoW*0.5+0.055);
   if(cfg.cap){
     const cm=clothMat(cfg.cap,{roughness:0.8});
     rbox(headS*1.07,0.15,headS*1.07,0.055,cm,0,headS*0.50,0,head).userData.facePart=true;
@@ -528,8 +542,11 @@ function avatar(cfg){
     const hem=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.545,0.07,16),darkM);
     hem.position.set(0,hipY-0.44,0); g.add(hem);
     legL.visible=false; legR.visible=false;
-    rbox(0.10,0.22,0.10,0.03,skin,-0.14,hipY-0.55,0,g);
-    rbox(0.10,0.22,0.10,0.03,skin,0.14,hipY-0.55,0,g);
+    for(const sx of [-1,1]){
+      rbox(0.13,0.34,0.14,0.04,skin,sx*0.13,hipY-0.52,0,g);              // shin
+      rbox(0.15,0.11,0.30,0.035,shoeM,sx*0.13,hipY-0.70,0.04,g);         // shoe
+      rbox(0.16,0.035,0.33,0.014,darkM,sx*0.13,hipY-0.755,0.05,g);       // sole
+    }
   }
   if(cfg.apron && !cfg.skirt){
     const am=M(cfg.apron,{roughness:0.95});
@@ -559,7 +576,7 @@ function avatar(cfg){
     rbox(0.10,0.06,0.03,0.014,bm,0,-0.06,fz+0.004,head);
   }
   g.scale.setScalar(s);
-  const a={group:g,head,armL,armR,legL,legR,torso,eyeL,eyeR,browL,browR,mouth,mouthMat,expr:'neutral',
+  const a={group:g,head,headSizeK:headS/0.54,armL,armR,legL,legR,torso,eyeL,eyeR,browL,browR,mouth,mouthMat,expr:'neutral',
            blinkAt:cfg.blinkAt??1.7,blinkRate:cfg.blinkRate??3.6,cfg};
   setFace(a,cfg.expr||'neutral');
   return a;
@@ -570,11 +587,11 @@ function setFace(a,kind){
   a.expr=kind;
   a.browL.rotation.z=e.brow*0.6+(a.browL.userData.tilt||0);
   a.browR.rotation.z=-e.brow*0.6+(a.browR.userData.tilt||0);
-  a.browL.position.y=0.112+e.browY; a.browR.position.y=0.104+e.browY;
+  a.browL.position.y=0.112*(a.headSizeK||1)+e.browY; a.browR.position.y=0.104*(a.headSizeK||1)+e.browY;
   a.eyeL.scale.set(1,e.eye,1); a.eyeR.scale.set(1,e.eye,1);
   a.mouthMat.map=faceTexMouth(e.curve,e.open); a.mouthMat.needsUpdate=true;
   a.mouth.scale.y=1+e.open*0.5;
-  a.mouth.position.y=-0.145-e.open*0.02;
+  a.mouth.position.y=-0.145*(a.headSizeK||1)-e.open*0.02;
 }
 function blink(a,t){
   const p=mod(t+a.blinkAt,a.blinkRate);
