@@ -59,6 +59,28 @@ export function makeActor(key, opts = {}){
     if (!headMesh && n === 'head') headMesh = o;
     if (n.includes('hair')) hairMeshes.push(o);
   });
+  // The arm is three rigid pieces: a sleeve, a 0.048-tall cuff band that is as deep as the sleeve,
+  // and a hand a third that deep. The band is what reads as a ring floating between two boxes.
+  // Match the band to the hand's section and bridge the shoulder to the torso; the Shoulder
+  // groups and everything that drives the swing stay exactly as they are.
+  for (const sname of ['Shoulder_L','Shoulder_R']) {
+    const sh = model.getObjectByName(sname);
+    if (!sh) continue;
+    const parts = [];
+    sh.traverse(o => { if (o.isMesh && o.geometry) { o.geometry.computeBoundingBox(); parts.push(o); } });
+    if (parts.length < 3) continue;
+    parts.sort((a,b)=> (b.geometry.boundingBox.max.y-b.geometry.boundingBox.min.y) - (a.geometry.boundingBox.max.y-a.geometry.boundingBox.min.y));
+    const sleeve = parts[0], band = parts[1], hand = parts[2];
+    const sb = sleeve.geometry.boundingBox, bb2 = band.geometry.boundingBox, hb2 = hand.geometry.boundingBox;
+    const sw = sb.max.x-sb.min.x, sd = sb.max.z-sb.min.z;
+    const hw = hb2.max.x-hb2.min.x, hd = hb2.max.z-hb2.min.z;
+    if (sw > 0 && sd > 0) band.scale.set((hw*1.06)/sw, 1, (hd*1.06)/sd);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(sw*0.56, 14, 10), sleeve.material);
+    cap.position.set(0, sb.max.y - sw*0.10, (sb.max.z+sb.min.z)/2);
+    cap.scale.set(1.0, 0.92, sd/Math.max(sw,1e-6));
+    cap.castShadow = true; cap.receiveShadow = true;
+    sh.add(cap);
+  }
   if (headMesh) {
     // Fit in model space, including the inverse translation from the foot lift. Dividing
     // world coordinates by scale alone put the added geometry an entire head above the actor.
@@ -77,34 +99,39 @@ export function makeActor(key, opts = {}){
       const grey = hsl.s < 0.14 && hsl.l > 0.34;
       colour = grey ? new THREE.Color().setHSL(0.09, 0.04, 0.40) : new THREE.Color(0x241812);
     }
-    for (const h of hairMeshes) h.visible = false;
-    const capMat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.80, metalness: 0.02 });
-    // Five fitted masses: crowned top, raked fringe, two temples, and nape.
-    const slab = (w, h, d, x, y, z, rx = 0, ry = 0, rz = 0, name = 'HairSlab') => {
-      const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 1, Math.min(w,h,d)*0.24), capMat);
-      m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
-      m.castShadow = true; m.receiveShadow = true; m.name = name; model.add(m); return m;
-    };
+    // The hair is a real mesh in the glb, a sibling of the head with no transform of its own,
+    // and it is 1.31 head widths across - a lid sitting on the skull. Fit that mesh instead of
+    // hiding it: one uniform scalar about its own origin, then set it down onto the crown.
     const capped = ['ethan','dark_cap_man','flat_cap_man'].includes(key);
-    // Hair is not a helmet: a parting off centre, locks of different lengths over the brow so the
-    // front edge is a broken line rather than one straight cut, a mass at the back that comes down
-    // past the nape, and strands in front of each ear. Five or six shaped masses, not a hundred.
-    const hairParts = [];
-    if (!capped) {
-      // One mass covers the skull - hair that leaves the crown bare reads as a beret, not hair -
-      // and the front edge is broken by three locks of different length and rake.
-      hairParts.push(slab(hs.x * 1.06, hs.y * 0.44, hs.z * 1.04, hc.x - hs.x * 0.02, hb.max.y - hs.y * 0.13, hc.z - hs.z * 0.04, 0.05, 0, 0, 'HairCrown'));
-      // One mass with a stepped lower edge, not three blocks: the pieces overlap and share the
-      // colour, so the silhouette reads as hair falling rather than as Lego.
-      const hz = hc.z + hs.z * 0.40, hy = hb.max.y - hs.y * 0.24;
-      hairParts.push(slab(hs.x * 0.92, hs.y * 0.20, hs.z * 0.32, hc.x, hy, hz, -0.14, 0, 0, 'HairFringe'));
-      hairParts.push(slab(hs.x * 0.34, hs.y * 0.28, hs.z * 0.31, hc.x - hs.x * 0.26, hy - hs.y * 0.05, hz + hs.z * 0.005, -0.16, 0.08, 0.06, 'HairFringeL'));
-      hairParts.push(slab(hs.x * 0.26, hs.y * 0.24, hs.z * 0.30, hc.x + hs.x * 0.30, hy - hs.y * 0.02, hz, -0.15, -0.10, -0.05, 'HairFringeR'));
-      // a mass at the back that comes down past the nape, and a strand in front of each ear
-      hairParts.push(slab(hs.x * 0.90, hs.y * 0.50, hs.z * 0.24, hc.x, hc.y - hs.y * 0.18, hc.z - hs.z * 0.44, 0.10, 0, 0, 'HairBack'));
-      hairParts.push(slab(hs.x * 0.10, hs.y * 0.26, hs.z * 0.16, hc.x - hs.x * 0.47, hc.y + hs.y * 0.08, hc.z + hs.z * 0.14, 0, 0.06, 0.03, 'HairStrandL'));
-      hairParts.push(slab(hs.x * 0.10, hs.y * 0.22, hs.z * 0.16, hc.x + hs.x * 0.47, hc.y + hs.y * 0.04, hc.z + hs.z * 0.14, 0, -0.06, -0.03, 'HairStrandR'));
+    if (hairMeshes.length && !capped) {
+      // The vendored hair was modelled for a rounder skull: at its own scale it is 1.31 head
+      // widths across and reads as a mop from behind; scaled uniformly to fit it loses its height
+      // and perches like a toupee. Fit it in two axes only: width and depth to the head, height
+      // kept, then set down so the hairline meets the brow and the crown is covered.
+      const headWorld = new THREE.Box3().setFromObject(headMesh);
+      const headW = headWorld.max.x - headWorld.min.x;
+      const headD = headWorld.max.z - headWorld.min.z;
+      const headH = headWorld.max.y - headWorld.min.y;
+      const ws = model.getWorldScale(new THREE.Vector3());
+      const anchor = new THREE.Vector3(
+        (headWorld.max.x + headWorld.min.x) / 2,
+        headWorld.max.y + headH * 0.02,
+        (headWorld.max.z + headWorld.min.z) / 2);
+      for (const h of hairMeshes) {
+        h.visible = true;
+        const b0 = new THREE.Box3().setFromObject(h);
+        const w0 = b0.max.x - b0.min.x, d0 = b0.max.z - b0.min.z;
+        if (w0 > 0 && d0 > 0) h.scale.set((headW * 1.0) / w0, 1, (headD * 1.12) / d0);
+        h.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(h);
+        const c = b.getCenter(new THREE.Vector3());
+        h.position.x += (anchor.x - c.x) / ws.x;
+        h.position.z += (anchor.z - c.z) / ws.z;
+        h.position.y += (anchor.y - b.max.y) / ws.y;
+        if (h.material && h.material.color) h.material.color.multiplyScalar(0.72);
+      }
     }
+    const hairParts = [];
     const cap = null, fringeA = null, templeL = null, templeR = null, nape = null;
 
     // face geometry: a face is a shape, not a decal. Everything is sized from the head's own box.
