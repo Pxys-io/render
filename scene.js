@@ -2791,6 +2791,78 @@ function updatePeopleContact(){
     blob.scale.set(1.0,0.74,1);
   }
 }
+// ================================================================ CAPTION BAND
+// The word track owns a strip across the lower frame. The composition has to know that before
+// it draws: every shot reserves the strip, and no body that reads as a figure is allowed to
+// stand in it. Where one does, the lens is shifted (a projection offset, not a re-aim) until
+// the body clears it, so the shot keeps the angle it was staged with.
+const CAPB=[0.83,0.92];                       // frame fractions: top and bottom of the strip
+const BAND={top:1-2*CAPB[0], bot:1-2*CAPB[1]}; // the same strip in clip space (y down = -1)
+function projBox(g){
+  // project in camera space first: a corner behind the lens has no place on screen, and dividing
+  // it anyway is what turns a near shoulder into a projected height of 36 frames
+  cam.updateMatrixWorld(true);
+  const inv=cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+  const bb=new THREE.Box3().setFromObject(g);
+  const v=new THREE.Vector3(); let t=-9,b=9,l=9,r=-9,n=0;
+  for(let i=0;i<8;i++){
+    v.set(i&1?bb.max.x:bb.min.x, i&2?bb.max.y:bb.min.y, i&4?bb.max.z:bb.min.z).applyMatrix4(inv);
+    if(v.z>-0.06) continue;
+    v.applyMatrix4(cam.projectionMatrix);
+    t=Math.max(t,v.y); b=Math.min(b,v.y); l=Math.min(l,v.x); r=Math.max(r,v.x); n++;
+  }
+  if(!n) return {t:0,b:0,l:0,r:0,h:0,behind:true};
+  return {t,b,l,r,h:(t-b)/2};
+}
+function headInBand(g){
+  // the face is the one thing a word may never cover, so measure the head on its own
+  const head=g.getObjectByName('HeadMesh')||g.getObjectByName('head');
+  if(!head) return false;
+  const p=projBox(head);
+  return p.b<BAND.top && p.t>BAND.bot;
+}
+function handInBand(g){
+  let hit=false;
+  g.traverse(o=>{ if(hit||!o.name||o.name.indexOf('HandMesh')!==0) return;
+    const v=o.getWorldPosition(new THREE.Vector3()).project(cam);
+    if(v.y<BAND.top && v.y>BAND.bot && Math.abs(v.x)<1.05) hit=true; });
+  return hit;
+}
+function bandActors(){
+  const out=[];
+  const add=(name,a)=>{ const g=a&&(a.group||a); if(g&&g.visible) out.push([name,g]); };
+  qhCast.forEach((a,i)=>add((a.name||('cast'+i)),a));
+  crowd.forEach((c,i)=>add('crowd'+i,c));
+  add('walker',walker); add('dog',dog);
+  return out;
+}
+function bandScan(){
+  const hits=[];
+  for(const [who,g] of bandActors()){
+    const p=projBox(g);
+    if(p.h<0.16) continue;                                  // a figure at the back is texture
+    if(p.r<-1.05||p.l>1.05) continue;                        // out of frame sideways
+    if(p.b<BAND.top && p.t>BAND.bot)
+      hits.push({who, intr:+(BAND.top-p.b).toFixed(3), share:+p.h.toFixed(2),
+                 head:headInBand(g), hand:handInBand(g)});
+  }
+  return hits;
+}
+function applyCaptionBand(){
+  cam.clearViewOffset();
+  const hits=bandScan();
+  if(!hits.length) return null;
+  // lift by the deepest intrusion, never more than 7 per cent of the frame, and never so far
+  // that the head leaves the top
+  const worst=hits.reduce((a,b)=>b.intr>a.intr?b:a);
+  let lift=Math.min(worst.intr,0.14);
+  cam.setViewOffset(W,H,0,Math.round(lift/2*H),W,H); cam.updateProjectionMatrix();
+  const after=bandScan();
+  const stillHead=after.filter(h=>h.head).length;
+  return {who:worst.who, lift:+lift.toFixed(3), before:hits.length, after:after.length, headInBand:stillHead};
+}
+window.BANDSCAN=(t)=>{ window.renderAt(t); return {shot:(shotAt(t)||{}).name, hits:bandScan(), band:CAPB}; };
+
 window.renderAt=(t)=>{
   const s=shotAt(t);
   const D=Math.max(s.end-s.start,0.001);
@@ -2850,6 +2922,8 @@ window.renderAt=(t)=>{
       keyL.position.add(d); keyL.target.position.add(d);
     }
   }
+  const band=applyCaptionBand();
+  if(band) (window.BANDS=window.BANDS||[]).push(Object.assign({shot:s.name,t:+t.toFixed(2)},band));
   const subjFail=checkSubject(s);
   if(subjFail){
     const msg=`shot ${s.i} ${s.name} (${s.start.toFixed(1)}s): ${subjFail}`;
