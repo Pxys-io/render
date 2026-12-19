@@ -46,14 +46,18 @@ function subjPoint(s){
   const a=(typeof s==='string')?(ACT[s]?ACT[s]():null):s;
   if(!a) return null;
   const g=a.group||a;
-  g.updateWorldMatrix(true,false);
+  g.updateWorldMatrix(true,true);
   const v=new THREE.Vector3(); g.getWorldPosition(v);
-  return {p:v, s:(a.userData&&a.userData.scale)||g.scale.y||1};
+  // measure the actor instead of trusting a typed height: the cast changes, the camera should not
+  let h=0;
+  try{ const b=new THREE.Box3().setFromObject(g); const hh=b.max.y-b.min.y; if(hh>0.2&&hh<6) h=hh; }catch(e){}
+  if(!h) h=1.8*((a.userData&&a.userData.scale)||g.scale.y||1);
+  return {p:v, h, s:(a.userData&&a.userData.scale)||g.scale.y||1};
 }
 // frame an actor (or a fixed point) so its whole height fits with margin, then move the lens
 function planCam(spec){
   const q=subjPoint(spec.subj); if(!q) return null;
-  const p=q.p, h=1.8*q.s;
+  const p=q.p, h=q.h;
   const lens=spec.lens||35, fill=spec.fill||0.62;
   const f=LENS[lens]*Math.PI/180;
   const d0=spec.dist ?? (h/fill)/(2*Math.tan(f/2));
@@ -128,6 +132,33 @@ const CAMV={
                    c:{subj:'mother',lens:50, fill:0.36, yaw:0.8}},
 };
 
+const _ray=new THREE.Raycaster(); _ray.far=400;
+function clearSight(plan, subjGroup){
+  if(!plan || !window.SCENE || !window.SCENE.scene) return plan;
+  try{
+    window.SCENE.scene.updateMatrixWorld(true);
+    const tgt=plan.t0.clone();
+    for(let a=0;a<9;a++){
+      const dir=tgt.clone().sub(plan.p0); const dist=dir.length(); if(dist<0.2) return plan;
+      dir.normalize();
+      _ray.set(plan.p0, dir);
+      const hits=_ray.intersectObject(window.SCENE.scene, true).filter(h=>{
+        const o=h.object;
+        if(!o.geometry || !o.visible || !o.material) return false;
+        if(o.material.opacity===0) return false;
+        let n=o; while(n){ if(subjGroup && n===subjGroup) return false; n=n.parent; }
+        return true;
+      });
+      if(!hits.length || hits[0].distance > dist*0.94) return plan;
+      const yaw=Math.atan2(dir.x,dir.z)+((a%2)?-1:1)*(0.5+0.25*Math.floor(a/2));
+      const np=tgt.clone().add(new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)).multiplyScalar(-dist));
+      np.y=plan.p0.y;
+      plan.p0.copy(np);
+      plan.p1.copy(np).add(np.clone().sub(tgt).multiplyScalar(-0.13));
+    }
+  }catch(e){ return plan; }
+  return plan;
+}
 function shotAt(t){
   let i=0;
   for(let k=0;k<TL.shots.length;k++){ if(t>=TL.shots[k].start-0.001) i=k; }
@@ -149,12 +180,13 @@ window.renderAt=(t)=>{
   fn(local,D);
   if(s.v){                                   // coverage shot: the beat stages, the lens is ours
     const cv=CAMV[base];
-    const a=(typeof (s.v===1?cv&&cv.m:c&&cv.c)==='object')?null:null;
     if(cv){
-      const spec=s.v===1?cv.m:cv.c;
-      const plan=planCam(spec);
+      const raw=s.v===1?cv.m:cv.c;
+      const spec=Object.assign({},raw);
+      if(raw.subj!==undefined){ spec.fill=(raw.fill||0.6)*(s.v===1?0.92:1.04); spec.off=(raw.off!==undefined?raw.off:(s.v===1?0.10:-0.12)); }
       const who=(typeof spec.subj==='string')?ACT[spec.subj]&&ACT[spec.subj]():null;
       const onStage=!who || (who.group? who.group.visible : who.visible);
+      const plan=onStage?clearSight(planCam(spec), who&&(who.group||who)):null;
       if(plan && onStage){
         const k=smooth(clamp(local/Math.max(D,0.001),0,1));
         cam.position.lerpVectors(plan.p0,plan.p1,k);
