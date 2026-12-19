@@ -1,0 +1,1322 @@
+{
+ "items": {
+  "7074729": {
+   "id": "7074729",
+   "fetched": "2026-12-19T03:57:50.989Z",
+   "source": "https://www.roblox.com/asset/?id=7074729",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "7074712",
+   "scale": null,
+   "attachment": null,
+   "name": "Glee",
+   "kind": "decal",
+   "files": {
+    "texture": "7074712"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-01-14T19:09:36.743Z",
+   "price": 75,
+   "isLimited": false,
+   "description": "Hehe!",
+   "textureFile": "assets/roblox/textures/7074712.png"
+  },
+  "7074764": {
+   "id": "7074764",
+   "fetched": "2026-12-19T03:57:49.756Z",
+   "source": "https://www.roblox.com/asset/?id=7074764",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "7074749",
+   "scale": null,
+   "attachment": null,
+   "name": "Chill",
+   "kind": "decal",
+   "files": {
+    "texture": "7074749"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-01-14T19:11:37.353Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "It's time to chillax.",
+   "textureFile": "assets/roblox/textures/7074749.png"
+  },
+  "7074786": {
+   "id": "7074786",
+   "fetched": "2026-12-19T03:57:58.912Z",
+   "source": "https://www.roblox.com/asset/?id=7074786",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "7074780",
+   "scale": null,
+   "attachment": null,
+   "name": "Check It",
+   "kind": "decal",
+   "files": {
+    "texture": "7074780"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-01-14T19:13:44.297Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "I'm hip. I'm with it. I'm a whole new me!",
+   "textureFile": "assets/roblox/textures/7074780.png"
+  },
+  "7699174": {
+   "id": "7699174",
+   "fetched": "2026-12-19T03:57:48.405Z",
+   "source": "https://www.roblox.com/asset/?id=7699174",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "7699086",
+   "scale": null,
+   "attachment": null,
+   "name": "Silly Fun",
+   "kind": "decal",
+   "files": {
+    "texture": "7699086"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-02-06T19:51:50.08Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Super Silly Fun Face?",
+   "textureFile": "assets/roblox/textures/7699086.png"
+  },
+  "12145366": {
+   "id": "12145366",
+   "fetched": "2026-12-19T03:57:51.869Z",
+   "source": "https://www.roblox.com/asset/?id=12145366",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "12145059",
+   "scale": null,
+   "attachment": null,
+   "name": "Freckles",
+   "kind": "decal",
+   "files": {
+    "texture": "12145059"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-06-22T23:50:33.857Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "People with freckles are more sensitive to the sun. Except in ROBLOX where people are generally made out of plastic.",
+   "textureFile": "assets/roblox/textures/12145059.png"
+  },
+  "13745548": {
+   "id": "13745548",
+   "fetched": "2026-12-19T03:57:37.744Z",
+   "source": "https://www.roblox.com/asset/?id=13745548",
+   "type": "xml",
+   "meshId": "13070796",
+   "textureId": "13694600",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.899999976,
+     0
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     0.995037198,
+     0.0995037183,
+     0,
+     -0.0995037183,
+     0.995037198
+    ]
+   },
+   "name": "Cinnamon Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "13070796",
+    "texture": "13694600"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-07-29T22:17:17.737Z",
+   "price": 80,
+   "isLimited": false,
+   "description": "Lovely locks of cinnamon brown.",
+   "textureFile": "assets/roblox/textures/13694600.png",
+   "meshFile": "assets/roblox/meshes/13070796.glb",
+   "stats": {
+    "verts": 760,
+    "tris": 5320
+   }
+  },
+  "16630147": {
+   "id": "16630147",
+   "fetched": "2026-12-19T03:57:30.533Z",
+   "source": "https://www.roblox.com/asset/?id=16630147",
+   "type": "xml",
+   "meshId": "16627529",
+   "textureId": "16627494",
+   "scale": [
+    1.04999995,
+    1.04999995,
+    1.04999995
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Beautiful Hair for Beautiful People",
+   "kind": "mesh",
+   "files": {
+    "mesh": "16627529",
+    "texture": "16627494"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-10-06T22:57:27.95Z",
+   "price": 95,
+   "isLimited": false,
+   "description": "You are all beautiful to me.",
+   "textureFile": "assets/roblox/textures/16627494.png",
+   "meshFile": "assets/roblox/meshes/16627529.glb",
+   "stats": {
+    "verts": 424,
+    "tris": 2968
+   }
+  },
+  "18151826": {
+   "id": "18151826",
+   "fetched": "2026-12-19T03:57:55.241Z",
+   "source": "https://www.roblox.com/asset/?id=18151826",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "18151722",
+   "scale": null,
+   "attachment": null,
+   "name": ":]",
+   "kind": "decal",
+   "files": {
+    "texture": "18151722"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2009-11-16T23:59:20.29Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "He's so happy!",
+   "textureFile": "assets/roblox/textures/18151722.png"
+  },
+  "20418658": {
+   "id": "20418658",
+   "fetched": "2026-12-19T03:57:54.247Z",
+   "source": "https://www.roblox.com/asset/?id=20418658",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "20418518",
+   "scale": null,
+   "attachment": null,
+   "name": "Err...",
+   "kind": "decal",
+   "files": {
+    "texture": "20418518"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2010-01-09T01:27:06.877Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "What's with this guy?",
+   "textureFile": "assets/roblox/textures/20418518.png"
+  },
+  "25166274": {
+   "id": "25166274",
+   "fetched": "2026-12-19T03:57:56.141Z",
+   "source": "https://www.roblox.com/asset/?id=25166274",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "25165947",
+   "scale": null,
+   "attachment": null,
+   "name": "Squiggle Mouth",
+   "kind": "decal",
+   "files": {
+    "texture": "25165947"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2010-04-07T01:25:26.927Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "You know what you want to say, but the right words don't come.  It's just like a comic strip.",
+   "textureFile": "assets/roblox/textures/25165947.png"
+  },
+  "63690008": {
+   "id": "63690008",
+   "fetched": "2026-12-19T03:54:08.860Z",
+   "source": "https://www.roblox.com/asset/?id=63690008",
+   "type": "rbxm",
+   "name": "Pal Hair",
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2011-10-14T18:01:31.177Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Yeah buddy!  Pal hair for the win."
+  },
+  "86487700": {
+   "id": "86487700",
+   "fetched": "2026-12-19T03:57:52.872Z",
+   "source": "https://www.roblox.com/asset/?id=86487700",
+   "type": "rbxm",
+   "name": "Man Face",
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2012-07-12T20:16:18.917Z",
+   "price": 0,
+   "isLimited": false,
+   "description": ""
+  },
+  "144075659": {
+   "id": "144075659",
+   "fetched": "2026-12-19T03:54:08.375Z",
+   "source": "https://www.roblox.com/asset/?id=144075659",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "144080495",
+   "scale": null,
+   "attachment": null,
+   "name": "Smile",
+   "kind": "decal",
+   "files": {
+    "texture": "144080495"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2014-01-27T23:14:45.12Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "",
+   "textureFile": "assets/roblox/textures/144080495.png"
+  },
+  "144076358": {
+   "id": "144076358",
+   "fetched": "2026-12-19T03:58:05.933Z",
+   "source": "https://www.roblox.com/asset/?id=144076358",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "144076357",
+   "scale": null,
+   "attachment": null,
+   "name": "Blue and Black Motorcycle Shirt",
+   "kind": "shirt",
+   "files": {
+    "texture": "144076357"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2014-01-27T23:19:33.113Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Shirt",
+   "textureFile": "assets/roblox/textures/144076357.png"
+  },
+  "144076436": {
+   "id": "144076436",
+   "fetched": "2026-12-19T03:58:01.356Z",
+   "source": "https://www.roblox.com/asset/?id=144076436",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "144076435",
+   "scale": null,
+   "attachment": null,
+   "name": "Grey Striped Shirt with Denim Jacket",
+   "kind": "shirt",
+   "files": {
+    "texture": "144076435"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2014-01-27T23:20:10.04Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Shirt",
+   "textureFile": "assets/roblox/textures/144076435.png"
+  },
+  "144076760": {
+   "id": "144076760",
+   "fetched": "2026-12-19T03:58:08.572Z",
+   "source": "https://www.roblox.com/asset/?id=144076760",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "144076759",
+   "scale": null,
+   "attachment": null,
+   "name": "Dark Green Jeans",
+   "kind": "pants",
+   "files": {
+    "texture": "144076759"
+   },
+   "assetTypeId": 12,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2014-01-27T23:22:31.827Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Pants",
+   "textureFile": "assets/roblox/textures/144076759.png"
+  },
+  "209994875": {
+   "id": "209994875",
+   "fetched": "2026-12-19T03:57:57.932Z",
+   "source": "https://www.roblox.com/asset/?id=209994875",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "209713952",
+   "scale": null,
+   "attachment": null,
+   "name": "Smiling Girl",
+   "kind": "decal",
+   "files": {
+    "texture": "209713952"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2015-01-30T21:58:33.44Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Got nothing to do today but smile!",
+   "textureFile": "assets/roblox/textures/209713952.png"
+  },
+  "376524487": {
+   "id": "376524487",
+   "fetched": "2026-12-19T03:57:35.564Z",
+   "source": "https://www.roblox.com/asset/?id=376524487",
+   "type": "xml",
+   "meshId": "319337852",
+   "textureId": "376189070",
+   "scale": [
+    0.550000012,
+    0.550000012,
+    0.550000012
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.129999995,
+     0.0309999995
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Blonde Spiked Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "319337852",
+    "texture": "376189070"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-02T17:48:47.273Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "A winning 'do.",
+   "textureFile": "assets/roblox/textures/376189070.png",
+   "meshFile": "assets/roblox/meshes/319337852.glb",
+   "stats": {
+    "verts": 626,
+    "tris": 4382
+   }
+  },
+  "376526888": {
+   "id": "376526888",
+   "fetched": "2026-12-19T03:57:34.445Z",
+   "source": "https://www.roblox.com/asset/?id=376526888",
+   "type": "xml",
+   "meshId": "319354652",
+   "textureId": "376186990",
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.800000012,
+     -0.0199999996
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Straight Blonde Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "319354652",
+    "texture": "376186990"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-02T17:53:20.353Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Bright and ready for the day!",
+   "textureFile": "assets/roblox/textures/376186990.png",
+   "meshFile": "assets/roblox/meshes/319354652.glb",
+   "stats": {
+    "verts": 1048,
+    "tris": 7336
+   }
+  },
+  "376527350": {
+   "id": "376527350",
+   "fetched": "2026-12-19T03:57:32.087Z",
+   "source": "https://www.roblox.com/asset/?id=376527350",
+   "type": "xml",
+   "meshId": "319344974",
+   "textureId": "376188601",
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.629999995,
+     -0.0399999991
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Black Ponytail",
+   "kind": "mesh",
+   "files": {
+    "mesh": "319344974",
+    "texture": "376188601"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-02T23:53:57.077Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Ponytails are always in style!",
+   "textureFile": "assets/roblox/textures/376188601.png",
+   "meshFile": "assets/roblox/meshes/319344974.glb",
+   "stats": {
+    "verts": 949,
+    "tris": 6643
+   }
+  },
+  "376548738": {
+   "id": "376548738",
+   "fetched": "2026-12-19T03:57:33.279Z",
+   "source": "https://www.roblox.com/asset/?id=376548738",
+   "type": "xml",
+   "meshId": "74878559",
+   "textureId": "382682502",
+   "scale": [
+    1.04999995,
+    1,
+    1.04999995
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.075000003,
+     0.0500000007
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Brown Charmer Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "74878559",
+    "texture": "382682502"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-03T00:37:22.637Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "You're a charmer. I can tell by looking at your hair.",
+   "textureFile": "assets/roblox/textures/382682502.png",
+   "meshFile": "assets/roblox/meshes/74878559.glb",
+   "stats": {
+    "verts": 1978,
+    "tris": 13846
+   }
+  },
+  "382537702": {
+   "id": "382537702",
+   "fetched": "2026-12-19T03:54:09.425Z",
+   "source": "https://www.roblox.com/asset/?id=382537702",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "382537700",
+   "scale": null,
+   "attachment": null,
+   "name": "Teal Shirt",
+   "kind": "shirt",
+   "files": {
+    "texture": "382537700"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-15T02:43:47.963Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "",
+   "textureFile": "assets/roblox/textures/382537700.png"
+  },
+  "382538059": {
+   "id": "382538059",
+   "fetched": "2026-12-19T03:58:03.157Z",
+   "source": "https://www.roblox.com/asset/?id=382538059",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "382538058",
+   "scale": null,
+   "attachment": null,
+   "name": "Green Jersey",
+   "kind": "shirt",
+   "files": {
+    "texture": "382538058"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-15T02:45:29.987Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "",
+   "textureFile": "assets/roblox/textures/382538058.png"
+  },
+  "382538295": {
+   "id": "382538295",
+   "fetched": "2026-12-19T03:58:06.743Z",
+   "source": "https://www.roblox.com/asset/?id=382538295",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "382538294",
+   "scale": null,
+   "attachment": null,
+   "name": "Guitar Tee with Black Jacket",
+   "kind": "shirt",
+   "files": {
+    "texture": "382538294"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-03-15T02:46:04.23Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "",
+   "textureFile": "assets/roblox/textures/382538294.png"
+  },
+  "398633584": {
+   "id": "398633584",
+   "fetched": "2026-12-19T03:57:59.859Z",
+   "source": "https://www.roblox.com/asset/?id=398633584",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398633582",
+   "scale": null,
+   "attachment": null,
+   "name": "Denim Jacket with White Hoodie",
+   "kind": "shirt",
+   "files": {
+    "texture": "398633582"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:13:55.85Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by TheBestKing the creator of Fresh Era Clothing. Stay fresh and be sure to check out other items made by TheBestKing in the catalog.",
+   "textureFile": "assets/roblox/textures/398633582.png"
+  },
+  "398633812": {
+   "id": "398633812",
+   "fetched": "2026-12-19T03:58:07.607Z",
+   "source": "https://www.roblox.com/asset/?id=398633812",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398633811",
+   "scale": null,
+   "attachment": null,
+   "name": "Black Jeans with White Shoes",
+   "kind": "pants",
+   "files": {
+    "texture": "398633811"
+   },
+   "assetTypeId": 12,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:14:24.117Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by TheBestKing the creator of Fresh Era Clothing. Stay fresh and be sure to check out other items made by TheBestKing in the catalog.",
+   "textureFile": "assets/roblox/textures/398633811.png"
+  },
+  "398634295": {
+   "id": "398634295",
+   "fetched": "2026-12-19T03:58:04.457Z",
+   "source": "https://www.roblox.com/asset/?id=398634295",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398634294",
+   "scale": null,
+   "attachment": null,
+   "name": "Pastel Starburst Top with Gray Jacket",
+   "kind": "shirt",
+   "files": {
+    "texture": "398634294"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:15:26.733Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by missmudman the creator of MMM Designs. Enjoy her original clothing with unique style and be sure to check out other items made by missmudman in the catalog.",
+   "textureFile": "assets/roblox/textures/398634294.png"
+  },
+  "398634487": {
+   "id": "398634487",
+   "fetched": "2026-12-19T03:54:07.401Z",
+   "source": "https://www.roblox.com/asset/?id=398634487",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398634485",
+   "scale": null,
+   "attachment": null,
+   "name": "Beautiful You Jeans",
+   "kind": "pants",
+   "files": {
+    "texture": "398634485"
+   },
+   "assetTypeId": 12,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:16:01.037Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by missmudman the creator of MMM Designs. Enjoy her original clothing with unique style and be sure to check out other items made by missmudman in the catalog.",
+   "textureFile": "assets/roblox/textures/398634485.png"
+  },
+  "398635081": {
+   "id": "398635081",
+   "fetched": "2026-12-19T03:58:02.255Z",
+   "source": "https://www.roblox.com/asset/?id=398635081",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398635080",
+   "scale": null,
+   "attachment": null,
+   "name": "Blue Plaid Shirt ",
+   "kind": "shirt",
+   "files": {
+    "texture": "398635080"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:17:11.523Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by GPR3 the creator of so many top ROBLOX items. Be sure to check out other items made by GPR3 in the catalog.",
+   "textureFile": "assets/roblox/textures/398635080.png"
+  },
+  "398635338": {
+   "id": "398635338",
+   "fetched": "2026-12-19T03:58:09.731Z",
+   "source": "https://www.roblox.com/asset/?id=398635338",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "398635336",
+   "scale": null,
+   "attachment": null,
+   "name": "Ripped Skater Pants",
+   "kind": "pants",
+   "files": {
+    "texture": "398635336"
+   },
+   "assetTypeId": 12,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-04-14T23:17:39.267Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Designed and provided to the community by GPR3 the creator of so many top ROBLOX items. Be sure to check out other items made by GPR3 in the catalog.",
+   "textureFile": "assets/roblox/textures/398635336.png"
+  },
+  "417457461": {
+   "id": "417457461",
+   "fetched": "2026-12-19T03:58:10.559Z",
+   "source": "https://www.roblox.com/asset/?id=417457461",
+   "type": "xml",
+   "meshId": "417373422",
+   "textureId": "417371021",
+   "scale": [
+    0.519999981,
+    0.519999981,
+    0.519999981
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     -0.0500000007,
+     0.109999999
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "ROBLOX 'R' Baseball Cap",
+   "kind": "mesh",
+   "files": {
+    "mesh": "417373422",
+    "texture": "417371021"
+   },
+   "assetTypeId": 8,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-05-21T04:40:59.493Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Imagine a world where you own this baseball cap.  Oh - that's this world!",
+   "textureFile": "assets/roblox/textures/417371021.png",
+   "meshFile": "assets/roblox/meshes/417373422.glb",
+   "stats": {
+    "verts": 705,
+    "tris": 4935
+   }
+  },
+  "451220849": {
+   "id": "451220849",
+   "fetched": "2026-12-19T03:57:37.268Z",
+   "source": "https://www.roblox.com/asset/?id=451220849",
+   "type": "rbxm",
+   "name": "Lavender Updo",
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-07-08T19:27:52.757Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "What could be more wonderful than lavender?"
+  },
+  "451221329": {
+   "id": "451221329",
+   "fetched": "2026-12-19T03:57:41.328Z",
+   "source": "https://www.roblox.com/asset/?id=451221329",
+   "type": "xml",
+   "meshId": "188004660",
+   "textureId": "451217406",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     0.0500000007,
+     0
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "True Blue Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "188004660",
+    "texture": "451217406"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-07-08T19:28:18.45Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "I like you best because you're true blue.",
+   "textureFile": "assets/roblox/textures/451217406.png",
+   "meshFile": "assets/roblox/meshes/188004660.glb",
+   "stats": {
+    "verts": 694,
+    "tris": 4858
+   }
+  },
+  "553722174": {
+   "id": "553722174",
+   "fetched": "2026-12-19T03:57:38.941Z",
+   "source": "https://www.roblox.com/asset/?id=553722174",
+   "type": "xml",
+   "meshId": "417376490",
+   "textureId": "553920683",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "attachment": {
+    "pos": [
+     0.0799999982,
+     0.300000012,
+     -0.0500000007
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Crimson Shaggy 2.0",
+   "kind": "mesh",
+   "files": {
+    "mesh": "417376490",
+    "texture": "553920683"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2016-11-22T21:56:05.193Z",
+   "price": 65,
+   "isLimited": false,
+   "description": "Now and forever the boldest shaggy around.",
+   "textureFile": "assets/roblox/textures/553920683.png",
+   "meshFile": "assets/roblox/meshes/417376490.glb",
+   "stats": {
+    "verts": 1806,
+    "tris": 12642
+   }
+  },
+  "607702162": {
+   "id": "607702162",
+   "fetched": "2026-12-19T03:54:08.966Z",
+   "source": "https://www.roblox.com/asset/?id=607702162",
+   "type": "xml",
+   "meshId": "71483350",
+   "textureId": "607698990",
+   "scale": [
+    0.660000026,
+    0.660000026,
+    0.660000026
+   ],
+   "attachment": {
+    "pos": [
+     0,
+     -0.075000003,
+     0.200000003
+    ],
+    "rot": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "name": "Roblox Baseball Cap",
+   "kind": "mesh",
+   "files": {
+    "mesh": "71483350",
+    "texture": "607698990"
+   },
+   "assetTypeId": 8,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2017-01-10T17:13:36.81Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Powering Imagination!",
+   "meshFile": "assets/roblox/meshes/71483350.glb",
+   "textureFile": "assets/roblox/textures/607698990.png",
+   "stats": {
+    "verts": 506,
+    "tris": 3542
+   }
+  },
+  "607785314": {
+   "id": "607785314",
+   "fetched": "2026-12-19T03:54:06.497Z",
+   "source": "https://www.roblox.com/asset/?id=607785314",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "607785311",
+   "scale": null,
+   "attachment": null,
+   "name": "ROBLOX Jacket",
+   "kind": "shirt",
+   "files": {
+    "texture": "607785311"
+   },
+   "assetTypeId": 11,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2017-01-10T18:22:59.57Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Stay stylish in the latest ROBLOX jacket.",
+   "textureFile": "assets/roblox/textures/607785311.png"
+  },
+  "616380929": {
+   "id": "616380929",
+   "fetched": "2026-12-19T03:57:53.394Z",
+   "source": "https://www.roblox.com/asset/?id=616380929",
+   "type": "xml",
+   "meshId": null,
+   "textureId": "616395480",
+   "scale": null,
+   "attachment": null,
+   "name": "The Winning Smile",
+   "kind": "decal",
+   "files": {
+    "texture": "616395480"
+   },
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2017-01-17T01:56:06.227Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "A winning smile captivates any audience.\r\n",
+   "textureFile": "assets/roblox/textures/616395480.png"
+  },
+  "2956239660": {
+   "id": "2956239660",
+   "fetched": "2026-12-19T03:54:06.243Z",
+   "source": "https://www.roblox.com/asset/?id=2956239660",
+   "type": "xml",
+   "meshId": "2907183829",
+   "textureId": "2907184367",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "attachment": {
+    "pos": [
+     0.00837624073,
+     0.928572655,
+     -0.184735298
+    ],
+    "rot": [
+     1,
+     7.87137555e-9,
+     3.02998127e-15,
+     -7.87137555e-9,
+     1,
+     -4.1444258e-16,
+     -3.02998127e-15,
+     4.14442554e-16,
+     1
+    ]
+   },
+   "name": "Belle Of Belfast Long Red Hair",
+   "kind": "mesh",
+   "files": {
+    "mesh": "2907183829",
+    "texture": "2907184367"
+   },
+   "assetTypeId": 41,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2019-03-13T18:27:20.387Z",
+   "price": 0,
+   "isLimited": false,
+   "description": "Rock your red locks!",
+   "meshFile": "assets/roblox/meshes/2907183829.glb",
+   "textureFile": "assets/roblox/textures/2907184367.png",
+   "stats": {
+    "verts": 838,
+    "tris": 1330
+   },
+   "zOffset": 0.3
+  },
+  "4018627046": {
+   "id": "4018627046",
+   "fetched": "2026-12-19T03:57:57.446Z",
+   "source": "https://www.roblox.com/asset/?id=4018627046",
+   "type": "rbxm",
+   "name": "Classic Female - Face",
+   "assetTypeId": 18,
+   "creator": "Roblox",
+   "creatorId": 1,
+   "creatorType": "User",
+   "created": "2019-09-30T21:24:54.443Z",
+   "price": 0,
+   "isLimited": false,
+   "description": ""
+  },
+  "7259123616": {
+   "id": "7259123616",
+   "fetched": "2026-12-19T03:57:36.772Z",
+   "source": "https://www.roblox.com/asset/?id=7259123616",
+   "type": "rbxm",
+   "name": "Black Messy Hairstyle",
+   "assetTypeId": 41,
+   "creator": "DIDIgamedev",
+   "creatorId": 2398773364,
+   "creatorType": "User",
+   "created": "2021-08-15T14:00:39.12Z",
+   "price": 65,
+   "isLimited": false,
+   "description": "Other colors:\nhttps://www.roblox.com/catalog/?Keyword=Messy&Category=13&CreatorName=DIDIgamedev"
+  },
+  "4935029747": {
+   "id": "4935029747",
+   "fetched": "2026-12-19T03:57:40.864Z",
+   "source": "https://www.roblox.com/asset/?id=4935029747",
+   "type": "rbxm",
+   "name": "Black Royal Braid",
+   "assetTypeId": 41,
+   "creator": "Erythia",
+   "creatorId": 51645737,
+   "creatorType": "User",
+   "created": "2020-04-23T16:23:14.077Z",
+   "price": 130,
+   "isLimited": false,
+   "description": "A style for royalty and no less.\n\nCheck out my most popular hairs: \nhttps://www.roblox.com/catalog/?Category=13&Subcategory=20&CreatorName=Erythia&SortType=2&SortAggregation=5"
+  },
+  "5890690147": {
+   "id": "5890690147",
+   "fetched": "2026-12-19T03:57:42.563Z",
+   "source": "https://www.roblox.com/asset/?id=5890690147",
+   "type": "rbxm",
+   "name": "Popstar Hair",
+   "assetTypeId": 41,
+   "creator": "genkroco",
+   "creatorId": 63297083,
+   "creatorType": "User",
+   "created": "2020-10-28T23:04:10.503Z",
+   "price": 79,
+   "isLimited": false,
+   "description": "Recolors below vvvv https://www.roblox.com/catalog?Keyword=popstar&Category=13&Subcategory=20&CreatorName=genkroco"
+  },
+  "6413290259": {
+   "id": "6413290259",
+   "fetched": "2026-12-19T03:57:43.118Z",
+   "source": "https://www.roblox.com/asset/?id=6413290259",
+   "type": "rbxm",
+   "name": "Blonde Flowy Pigtails",
+   "assetTypeId": 41,
+   "creator": "simplyalemon",
+   "creatorId": 138579882,
+   "creatorType": "User",
+   "created": "2021-02-18T20:18:24.857Z",
+   "price": 80,
+   "isLimited": false,
+   "description": "model by Aquarids\ncheck out my other items!:) \nhttps://www.roblox.com/catalog/?Category=13&Subcategory=40&CreatorName=SimplyALemon&SortType=3"
+  },
+  "6005325038": {
+   "id": "6005325038",
+   "fetched": "2026-12-19T03:57:43.597Z",
+   "source": "https://www.roblox.com/asset/?id=6005325038",
+   "type": "rbxm",
+   "name": "Blonde Celebrity Ponytails",
+   "assetTypeId": 41,
+   "creator": "Archi_tecture",
+   "creatorId": 30355890,
+   "creatorType": "User",
+   "created": "2020-11-26T16:57:48.863Z",
+   "price": 65,
+   "isLimited": false,
+   "description": "Famous!"
+  },
+  "6211939438": {
+   "id": "6211939438",
+   "fetched": "2026-12-19T03:57:44.222Z",
+   "source": "https://www.roblox.com/asset/?id=6211939438",
+   "type": "rbxm",
+   "name": "Loose Black Anime Side Buns",
+   "assetTypeId": 41,
+   "creator": "bunnexh",
+   "creatorId": 138957456,
+   "creatorType": "User",
+   "created": "2021-01-08T16:52:41.013Z",
+   "price": 80,
+   "isLimited": false,
+   "description": "Other colors:\nhttps://www.roblox.com/catalog/?Keyword=Loose&Category=13&Subcategory=40&CreatorName=bunnexh\nJoin my group to be notified about new items! \nhttps://www.roblox.com/groups/4915388/NNA#!/ab"
+  },
+  "6849134538": {
+   "id": "6849134538",
+   "fetched": "2026-12-19T03:57:44.703Z",
+   "source": "https://www.roblox.com/asset/?id=6849134538",
+   "type": "rbxm",
+   "name": "Aesthetic low piggytails in blonde",
+   "assetTypeId": 41,
+   "creator": "Archi_tecture",
+   "creatorId": 30355890,
+   "creatorType": "User",
+   "created": "2021-05-22T12:18:17.41Z",
+   "price": 75,
+   "isLimited": false,
+   "description": "Piggytails!"
+  },
+  "4904891637": {
+   "id": "4904891637",
+   "fetched": "2026-12-19T03:58:11.756Z",
+   "source": "https://www.roblox.com/asset/?id=4904891637",
+   "type": "rbxm",
+   "name": "Black Trendy Hat",
+   "assetTypeId": 8,
+   "creator": "Ellzd",
+   "creatorId": 55799235,
+   "creatorType": "User",
+   "created": "2020-04-16T06:35:27.447Z",
+   "price": 95,
+   "isLimited": false,
+   "description": "https://www.roblox.com/groups/5081353/Ellzd\n\nMore Colors! \nhttps://www.roblox.com/catalog?Keyword=trendy%20hat&Category=13&Subcategory=40&CreatorName=ellzd"
+  }
+ }
+}

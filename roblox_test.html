@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#c9ccd2;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { buildAvatar } from './roblox_avatar.js';
+const W = 460, H = 820;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setPixelRatio(2); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc9ccd2);
+const camera = new THREE.PerspectiveCamera(28, W / H, 0.01, 200);
+scene.add(new THREE.HemisphereLight(0xd6e4ff, 0x9a8a74, 1.05));
+const key = new THREE.DirectionalLight(0xffe9c6, 2.2); key.position.set(-4, 6.5, 4.2); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 3;
+key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 8; key.shadow.camera.bottom = -2;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xc8dcff, 0.5); fill.position.set(5, 2.5, 4); scene.add(fill);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xa8a49c, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -1.99; ground.receiveShadow = true; scene.add(ground);
+const loader = new GLTFLoader();
+const manifest = await (await fetch('assets/roblox/manifest.json')).json();
+let current = null;
+window.show = async (spec, view) => {
+  try {
+  if (current) scene.remove(current);
+  current = await buildAvatar(loader, spec, manifest);
+  scene.add(current);
+  current.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(current);
+  const h = box.max.y - box.min.y;
+  const ang = view === 'side' ? Math.PI / 2 : view === 'q34' ? Math.PI / 5 : 0;
+  const d = h * 2.3;
+  camera.position.set(Math.sin(ang) * d, box.min.y + h * 0.62, Math.cos(ang) * d);
+  camera.lookAt(0, box.min.y + h * 0.5, 0);
+  renderer.render(scene, camera);
+  const parts = [];
+  current.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); parts.push([o.name, +b.min.y.toFixed(2), +b.max.y.toFixed(2), +b.min.z.toFixed(2), +b.max.z.toFixed(2)]); } });
+  return { h: +h.toFixed(3), min: +box.min.y.toFixed(3), max: +box.max.y.toFixed(3), cam: camera.position.toArray().map(v => +v.toFixed(2)), parts };
+  } catch (e) { return { error: String(e && e.stack || e) }; }
+};
+window.showCast = async (cast, cols = 10) => {
+  for (const c of (current && current.children ? [] : [])) {}
+  if (current) { scene.remove(current); current = null; }
+  const group = new THREE.Group(); scene.add(group); current = group;
+  let i = 0;
+  for (const spec of cast) {
+    const row = Math.floor(i / cols), col = i % cols;
+    const a = await buildAvatar(loader, spec, manifest);
+    a.position.set((col - (cols - 1) / 2) * 2.05 + (row ? 1.0 : 0), 0, -row * 3.2);
+    group.add(a);
+    i++;
+  }
+  group.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(group);
+  const w = box.max.x - box.min.x, h = box.max.y - box.min.y;
+  const vfov = 24 * Math.PI / 180, aspect = W / H;
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+  const dist = Math.max((w / 2) / Math.tan(hfov / 2), (h / 2) / Math.tan(vfov / 2)) * 1.1;
+  const cam = new THREE.PerspectiveCamera(24, aspect, 0.1, 400);
+  cam.position.set(0, box.min.y + h * 0.55, dist);
+  cam.lookAt(0, box.min.y + h * 0.5, 0);
+  renderer.render(scene, cam);
+  return { w: +w.toFixed(2), h: +h.toFixed(2) };
+};
+window.READY = true;
+</script></body></html>
