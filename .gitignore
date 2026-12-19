@@ -3,3 +3,4 @@ frames/
 *.mp4
 __pycache__/
 *.pyc
+frames_qh/
