@@ -55,15 +55,24 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
     rg.addColorStop(1,'rgba(230,226,214,0)');
     g.fillStyle=rg; g.fillRect(0,0,w,h);
     const R=seeded(41);
-    for(let i=0;i<300;i++){ g.fillStyle=`rgba(250,248,240,${R()*0.5})`; g.beginPath(); g.arc(R()*w,R()*h,R()*3+0.5,0,7); g.fill(); }
+    for(let i=0;i<160;i++){ g.fillStyle=`rgba(250,248,240,${0.10+R()*0.16})`; g.beginPath(); g.arc(R()*w,R()*h,R()*1.5+0.4,0,7); g.fill(); }
   });
   const spill=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4),new THREE.MeshBasicMaterial({map:flour,transparent:true,opacity:0.85,depthWrite:false}));
   spill.rotation.x=-Math.PI/2; spill.position.set(-0.2,0.05,3.4); hall.add(spill);
   const prints=new THREE.Group(); hall.add(prints);
-  for(let i=0;i<6;i++){
-    const p=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.30),new THREE.MeshBasicMaterial({color:0xb0a894,transparent:true,opacity:0.55,depthWrite:false}));
-    p.rotation.x=-Math.PI/2; p.rotation.z=(i%2?0.12:-0.12);
-    p.position.set(-0.16+(i%2)*0.3,0.055,3.4-i*0.42); prints.add(p);
+  // flour footprints: one deliberate pair of prints per stride, ball and heel, alternating side
+  const printMat=new THREE.MeshBasicMaterial({color:0xc4bda8,transparent:true,opacity:0.26,depthWrite:false});
+  const heelMat=printMat.clone(); heelMat.opacity=0.16;
+  for(let i=0;i<5;i++){
+    const side=(i%2)?1:-1;
+    const x=-0.10+side*0.13, z=3.50-i*0.26;
+    const sole=new THREE.Mesh(new THREE.CircleGeometry(0.052,12),printMat);
+    sole.scale.set(1,1.45,1);
+    sole.rotation.x=-Math.PI/2; sole.rotation.z=side*0.09;
+    sole.position.set(x,0.058,z); prints.add(sole);
+    const heel=new THREE.Mesh(new THREE.CircleGeometry(0.034,10),heelMat);
+    heel.rotation.x=-Math.PI/2;
+    heel.position.set(x+side*0.010,0.058,z+0.10); prints.add(heel);
   }
   hall.userData={spill,prints};
 }

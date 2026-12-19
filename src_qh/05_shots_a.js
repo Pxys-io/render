@@ -79,13 +79,56 @@ SH.qh_crowd=(t,D)=>{
 SH.qh_shoulder=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   hideCrowd(); showOnlyQH([mother,qh15]); duskRig();
-  pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
-  pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
-  mother.armR.rotation.x=-0.06; mother.armR.rotation.z=0.0;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
-  qh15.head.rotation.y=-0.25;
-  setFace(qh15,'flat',t); setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-0.95-0.10*k,4.02,14.35), V(-5.45,3.92,14.45), 42); shake(t,0.002);
+  // Blocking solved, not typed. Her reach and his stand are laid out on the camera's own
+  // screen-x axis, and the lens is then aimed at their midpoint so both are in frame whatever
+  // the geometry does. A mother reaching for her son is a diagonal across the lens.
+  const mz=14.70, mx=-5.60;
+  const lens=V(-0.40,4.02,14.30);
+  const v=lens.clone().sub(V(mx,3.9,mz)).normalize();
+  const side=new THREE.Vector3().crossVectors(V(0,1,0),v).normalize();   // camera screen-x in world
+  pose(mother,mx,mz,Math.atan2(lens.x-mx,lens.z-mz),2.4);
+  const xLocal0=V(Math.cos(mother.group.rotation.y),0,-Math.sin(mother.group.rotation.y));
+  const reach=Math.sign(xLocal0.dot(side))||1;
+  pose(qh15,mx,mz,Math.atan2(lens.x-mx,lens.z-mz),2.4);
+  mother.legL.rotation.x=-0.16; mother.legR.rotation.x=0.10;
+  mother.armR.rotation.set(0,0,0); mother.armL.rotation.set(0,0,0);
+  mother.head.rotation.set(0.05,reach*0.34,0);
+  mother.group.updateMatrixWorld(true);
+  const joints=mother.armR.userData.limbJoints;
+  const S0=mother.armR.getWorldPosition(new THREE.Vector3());
+  const H0=joints.hand.getWorldPosition(new THREE.Vector3());
+  const reachLen=S0.distanceTo(H0);
+  // he stands one arm's length off her shoulder, on the camera's screen-x axis, so the hand
+  // can land on his shoulder by construction rather than by eye
+  const bpos=S0.clone().add(side.clone().multiplyScalar(reachLen*0.94)).add(V(0,2.4-S0.y,0));
+  qh15.group.position.set(bpos.x,2.4,bpos.z);
+  qh15.group.rotation.y=Math.atan2(lens.x-bpos.x,lens.z-bpos.z);
+  qh15.group.updateMatrixWorld(true);
+  // aim her whole arm at his near shoulder
+  const T=qh15.armL.getWorldPosition(new THREE.Vector3());
+  const dirW=T.clone().sub(S0).normalize();
+  const pA=mother.group.worldToLocal(S0.clone()), pB=mother.group.worldToLocal(S0.clone().add(dirW));
+  const dirL=pB.sub(pA).normalize();
+  mother.armR.quaternion.setFromUnitVectors(V(0,-1,0),dirL);
+  mother.group.updateMatrixWorld(true);
+  const mid=V((mother.group.position.x+qh15.group.position.x)/2,(3.95+3.45)/2,(mother.group.position.z+qh15.group.position.z)/2);
+  const cp=mid.clone().add(v.clone().multiplyScalar(-4.1)).add(V(0,0.30,0));
+  setCam(cp,mid,46);
+  // both face the lens the shot actually uses, not the probe point the blocking was laid out from
+  mother.group.rotation.y=Math.atan2(cp.x-mother.group.position.x, cp.z-mother.group.position.z);
+  qh15.group.rotation.y=Math.atan2(cp.x-qh15.group.position.x, cp.z-qh15.group.position.z);
+  mother.group.updateMatrixWorld(true); qh15.group.updateMatrixWorld(true);
+  const S1=mother.armR.getWorldPosition(new THREE.Vector3());
+  const T1=qh15.armL.getWorldPosition(new THREE.Vector3());
+  const dW=T1.clone().sub(S1).normalize();
+  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(dW));
+  mother.armR.quaternion.setFromUnitVectors(V(0,-1,0), qB.sub(qA).normalize());
+  mother.group.updateMatrixWorld(true);
+  qh15.armL.rotation.set(-0.08,0,-reach*0.10); qh15.armR.rotation.set(0.05,0,reach*0.08);
+  qh15.head.rotation.set(0.14,-reach*0.30,0);
+  setFace(qh15,'flat',t); setFace(mother,'worried',t);
+  shake(t,0.002);
 };
 // 5. his face
 SH.qh_boy_face=(t,D)=>{

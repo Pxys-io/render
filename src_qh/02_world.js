@@ -78,6 +78,8 @@ for(let i=0;i<3;i++){
 }
 
 // ---- cottages
+const stalls=[];        // market stalls, so a close-up can drop one that crops into a floating plank
+const windowBoxes=[];   // flower boxes, likewise
 function cottage(x,z,w,d,h,opts={}){
   const g2=new THREE.Group(); g2.position.set(x,2.4,z); g2.rotation.y=opts.ry||0; ground.add(g2);
   const wallM=plaster(opts.color??0xf0e4cc);
@@ -158,12 +160,14 @@ function cottage(x,z,w,d,h,opts={}){
     const sm=M(shCol,{roughness:0.8});
     const s1=box(ww*0.52,wh*1.02,0.07,sm,wx-ww*0.78,wy,wz+0.08,g2); s1.rotation.y=0.35;
     const s2=box(ww*0.52,wh*1.02,0.07,sm,wx+ww*0.78,wy,wz+0.08,g2); s2.rotation.y=-0.35;
-    // window box with flowers
-    box(ww*1.1,0.22,0.3,M(0x6a4a34,{roughness:0.9}),wx,wy-wh/2-0.22,wz+0.16,g2);
+    // window box with flowers - kept in a list so a close-up can drop the ones it would crop
+    // into floating plates
+    const fb=new THREE.Group(); g2.add(fb); windowBoxes.push(fb);
+    box(ww*1.1,0.22,0.3,M(0x6a4a34,{roughness:0.9}),wx,wy-wh/2-0.22,wz+0.16,fb);
     for(let i=0;i<4;i++){
       const fm=M([0xd0403a,0xe07a9a,0xe8c84a][i%3],{roughness:0.9});
       const s=new THREE.Mesh(new THREE.SphereGeometry(0.11,7,6),fm);
-      s.position.set(wx-0.32+i*0.22, wy-wh/2-0.10, wz+0.18); g2.add(s);
+      s.position.set(wx-0.32+i*0.22, wy-wh/2-0.10, wz+0.18); fb.add(s);
     }
   };
   const floors=h>8?3:2;
@@ -246,10 +250,10 @@ function stall(x,z,ry,c1,c2){
   box(0.5,0.5,0.4,MAT.woodDark,0,1.7,0.3,g2);
   return g2;
 }
-stall(-9,12,0.10,0xf0e0c0,0xc0402a);
-stall(11,14,-0.12,0xf0e0c0,0x2f6b6a);
-stall(-13,30,0.22,0xf0e0c0,0xd8a03a);
-stall(13,32,-0.18,0xf0e0c0,0x3a5a8a);
+stalls.push(stall(-9,12,0.10,0xf0e0c0,0xc0402a));
+stalls.push(stall(11,14,-0.12,0xf0e0c0,0x2f6b6a));
+stalls.push(stall(-13,30,0.22,0xf0e0c0,0xd8a03a));
+stalls.push(stall(13,32,-0.18,0xf0e0c0,0x3a5a8a));
 // bunting across the square, on real ropes
 const bunting=new THREE.Group(); square.add(bunting);
 {

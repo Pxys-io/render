@@ -86,13 +86,15 @@ SH.qh_yard=(t,D)=>{
 SH.qh_mother_close=(t,D)=>{
   world.visible=true; hall.visible=false; city.visible=false;
   placeCrowd(false); showOnlyQH([mother]); goldenRig();
+  stalls.forEach(s2=>{ s2.visible=false; });   // a stall awning crosses this lens as a floating plank
+  windowBoxes.forEach(b2=>{ b2.visible=false; });  // and a flower box cropped off its window reads as a floating plate
   pose(mother,1.55,26.6,Math.PI*1.1,2.4);
   mother.head.rotation.set(0.05,0.10+0.03*Math.sin(t*0.7),0);
   setFace(mother,'grim',t);
   faceKeyL.intensity=0.55; faceKeyL.position.set(1.2,3.5,25.4);
   faceL.intensity=0.3; faceL.position.set(2.4,4.0,27.6);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(3.40-0.05*k,4.15,24.45), V(1.55,4.02,26.6), 40); shake(t,0.002);
+  setCam(V(3.05-0.05*k,4.55,25.15), V(1.58,3.80,26.6), 36); shake(t,0.002);
 };
 // 21. he listens
 SH.qh_boy_listen=(t,D)=>{

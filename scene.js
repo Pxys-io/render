@@ -746,6 +746,8 @@ for(let i=0;i<3;i++){
 }
 
 // ---- cottages
+const stalls=[];        // market stalls, so a close-up can drop one that crops into a floating plank
+const windowBoxes=[];   // flower boxes, likewise
 function cottage(x,z,w,d,h,opts={}){
   const g2=new THREE.Group(); g2.position.set(x,2.4,z); g2.rotation.y=opts.ry||0; ground.add(g2);
   const wallM=plaster(opts.color??0xf0e4cc);
@@ -826,12 +828,14 @@ function cottage(x,z,w,d,h,opts={}){
     const sm=M(shCol,{roughness:0.8});
     const s1=box(ww*0.52,wh*1.02,0.07,sm,wx-ww*0.78,wy,wz+0.08,g2); s1.rotation.y=0.35;
     const s2=box(ww*0.52,wh*1.02,0.07,sm,wx+ww*0.78,wy,wz+0.08,g2); s2.rotation.y=-0.35;
-    // window box with flowers
-    box(ww*1.1,0.22,0.3,M(0x6a4a34,{roughness:0.9}),wx,wy-wh/2-0.22,wz+0.16,g2);
+    // window box with flowers - kept in a list so a close-up can drop the ones it would crop
+    // into floating plates
+    const fb=new THREE.Group(); g2.add(fb); windowBoxes.push(fb);
+    box(ww*1.1,0.22,0.3,M(0x6a4a34,{roughness:0.9}),wx,wy-wh/2-0.22,wz+0.16,fb);
     for(let i=0;i<4;i++){
       const fm=M([0xd0403a,0xe07a9a,0xe8c84a][i%3],{roughness:0.9});
       const s=new THREE.Mesh(new THREE.SphereGeometry(0.11,7,6),fm);
-      s.position.set(wx-0.32+i*0.22, wy-wh/2-0.10, wz+0.18); g2.add(s);
+      s.position.set(wx-0.32+i*0.22, wy-wh/2-0.10, wz+0.18); fb.add(s);
     }
   };
   const floors=h>8?3:2;
@@ -914,10 +918,10 @@ function stall(x,z,ry,c1,c2){
   box(0.5,0.5,0.4,MAT.woodDark,0,1.7,0.3,g2);
   return g2;
 }
-stall(-9,12,0.10,0xf0e0c0,0xc0402a);
-stall(11,14,-0.12,0xf0e0c0,0x2f6b6a);
-stall(-13,30,0.22,0xf0e0c0,0xd8a03a);
-stall(13,32,-0.18,0xf0e0c0,0x3a5a8a);
+stalls.push(stall(-9,12,0.10,0xf0e0c0,0xc0402a));
+stalls.push(stall(11,14,-0.12,0xf0e0c0,0x2f6b6a));
+stalls.push(stall(-13,30,0.22,0xf0e0c0,0xd8a03a));
+stalls.push(stall(13,32,-0.18,0xf0e0c0,0x3a5a8a));
 // bunting across the square, on real ropes
 const bunting=new THREE.Group(); square.add(bunting);
 {
@@ -1339,15 +1343,24 @@ const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
     rg.addColorStop(1,'rgba(230,226,214,0)');
     g.fillStyle=rg; g.fillRect(0,0,w,h);
     const R=seeded(41);
-    for(let i=0;i<300;i++){ g.fillStyle=`rgba(250,248,240,${R()*0.5})`; g.beginPath(); g.arc(R()*w,R()*h,R()*3+0.5,0,7); g.fill(); }
+    for(let i=0;i<160;i++){ g.fillStyle=`rgba(250,248,240,${0.10+R()*0.16})`; g.beginPath(); g.arc(R()*w,R()*h,R()*1.5+0.4,0,7); g.fill(); }
   });
   const spill=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.4),new THREE.MeshBasicMaterial({map:flour,transparent:true,opacity:0.85,depthWrite:false}));
   spill.rotation.x=-Math.PI/2; spill.position.set(-0.2,0.05,3.4); hall.add(spill);
   const prints=new THREE.Group(); hall.add(prints);
-  for(let i=0;i<6;i++){
-    const p=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.30),new THREE.MeshBasicMaterial({color:0xb0a894,transparent:true,opacity:0.55,depthWrite:false}));
-    p.rotation.x=-Math.PI/2; p.rotation.z=(i%2?0.12:-0.12);
-    p.position.set(-0.16+(i%2)*0.3,0.055,3.4-i*0.42); prints.add(p);
+  // flour footprints: one deliberate pair of prints per stride, ball and heel, alternating side
+  const printMat=new THREE.MeshBasicMaterial({color:0xc4bda8,transparent:true,opacity:0.26,depthWrite:false});
+  const heelMat=printMat.clone(); heelMat.opacity=0.16;
+  for(let i=0;i<5;i++){
+    const side=(i%2)?1:-1;
+    const x=-0.10+side*0.13, z=3.50-i*0.26;
+    const sole=new THREE.Mesh(new THREE.CircleGeometry(0.052,12),printMat);
+    sole.scale.set(1,1.45,1);
+    sole.rotation.x=-Math.PI/2; sole.rotation.z=side*0.09;
+    sole.position.set(x,0.058,z); prints.add(sole);
+    const heel=new THREE.Mesh(new THREE.CircleGeometry(0.034,10),heelMat);
+    heel.rotation.x=-Math.PI/2;
+    heel.position.set(x+side*0.010,0.058,z+0.10); prints.add(heel);
   }
   hall.userData={spill,prints};
 }
@@ -1831,13 +1844,56 @@ SH.qh_crowd=(t,D)=>{
 SH.qh_shoulder=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   hideCrowd(); showOnlyQH([mother,qh15]); duskRig();
-  pose(qh15,-6.0,14.0,Math.PI*0.15,2.4);
-  pose(mother,-5.05,14.8,Math.PI*0.95,2.4);
-  mother.armR.rotation.x=-0.06; mother.armR.rotation.z=0.0;  // hangs at her side: anything further forward points at the lens and reads as a foreshortened slab
-  qh15.head.rotation.y=-0.25;
-  setFace(qh15,'flat',t); setFace(mother,'worried',t);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(-0.95-0.10*k,4.02,14.35), V(-5.45,3.92,14.45), 42); shake(t,0.002);
+  // Blocking solved, not typed. Her reach and his stand are laid out on the camera's own
+  // screen-x axis, and the lens is then aimed at their midpoint so both are in frame whatever
+  // the geometry does. A mother reaching for her son is a diagonal across the lens.
+  const mz=14.70, mx=-5.60;
+  const lens=V(-0.40,4.02,14.30);
+  const v=lens.clone().sub(V(mx,3.9,mz)).normalize();
+  const side=new THREE.Vector3().crossVectors(V(0,1,0),v).normalize();   // camera screen-x in world
+  pose(mother,mx,mz,Math.atan2(lens.x-mx,lens.z-mz),2.4);
+  const xLocal0=V(Math.cos(mother.group.rotation.y),0,-Math.sin(mother.group.rotation.y));
+  const reach=Math.sign(xLocal0.dot(side))||1;
+  pose(qh15,mx,mz,Math.atan2(lens.x-mx,lens.z-mz),2.4);
+  mother.legL.rotation.x=-0.16; mother.legR.rotation.x=0.10;
+  mother.armR.rotation.set(0,0,0); mother.armL.rotation.set(0,0,0);
+  mother.head.rotation.set(0.05,reach*0.34,0);
+  mother.group.updateMatrixWorld(true);
+  const joints=mother.armR.userData.limbJoints;
+  const S0=mother.armR.getWorldPosition(new THREE.Vector3());
+  const H0=joints.hand.getWorldPosition(new THREE.Vector3());
+  const reachLen=S0.distanceTo(H0);
+  // he stands one arm's length off her shoulder, on the camera's screen-x axis, so the hand
+  // can land on his shoulder by construction rather than by eye
+  const bpos=S0.clone().add(side.clone().multiplyScalar(reachLen*0.94)).add(V(0,2.4-S0.y,0));
+  qh15.group.position.set(bpos.x,2.4,bpos.z);
+  qh15.group.rotation.y=Math.atan2(lens.x-bpos.x,lens.z-bpos.z);
+  qh15.group.updateMatrixWorld(true);
+  // aim her whole arm at his near shoulder
+  const T=qh15.armL.getWorldPosition(new THREE.Vector3());
+  const dirW=T.clone().sub(S0).normalize();
+  const pA=mother.group.worldToLocal(S0.clone()), pB=mother.group.worldToLocal(S0.clone().add(dirW));
+  const dirL=pB.sub(pA).normalize();
+  mother.armR.quaternion.setFromUnitVectors(V(0,-1,0),dirL);
+  mother.group.updateMatrixWorld(true);
+  const mid=V((mother.group.position.x+qh15.group.position.x)/2,(3.95+3.45)/2,(mother.group.position.z+qh15.group.position.z)/2);
+  const cp=mid.clone().add(v.clone().multiplyScalar(-4.1)).add(V(0,0.30,0));
+  setCam(cp,mid,46);
+  // both face the lens the shot actually uses, not the probe point the blocking was laid out from
+  mother.group.rotation.y=Math.atan2(cp.x-mother.group.position.x, cp.z-mother.group.position.z);
+  qh15.group.rotation.y=Math.atan2(cp.x-qh15.group.position.x, cp.z-qh15.group.position.z);
+  mother.group.updateMatrixWorld(true); qh15.group.updateMatrixWorld(true);
+  const S1=mother.armR.getWorldPosition(new THREE.Vector3());
+  const T1=qh15.armL.getWorldPosition(new THREE.Vector3());
+  const dW=T1.clone().sub(S1).normalize();
+  const qA=mother.group.worldToLocal(S1.clone()), qB=mother.group.worldToLocal(S1.clone().add(dW));
+  mother.armR.quaternion.setFromUnitVectors(V(0,-1,0), qB.sub(qA).normalize());
+  mother.group.updateMatrixWorld(true);
+  qh15.armL.rotation.set(-0.08,0,-reach*0.10); qh15.armR.rotation.set(0.05,0,reach*0.08);
+  qh15.head.rotation.set(0.14,-reach*0.30,0);
+  setFace(qh15,'flat',t); setFace(mother,'worried',t);
+  shake(t,0.002);
 };
 // 5. his face
 SH.qh_boy_face=(t,D)=>{
@@ -2050,13 +2106,15 @@ SH.qh_yard=(t,D)=>{
 SH.qh_mother_close=(t,D)=>{
   world.visible=true; hall.visible=false; city.visible=false;
   placeCrowd(false); showOnlyQH([mother]); goldenRig();
+  stalls.forEach(s2=>{ s2.visible=false; });   // a stall awning crosses this lens as a floating plank
+  windowBoxes.forEach(b2=>{ b2.visible=false; });  // and a flower box cropped off its window reads as a floating plate
   pose(mother,1.55,26.6,Math.PI*1.1,2.4);
   mother.head.rotation.set(0.05,0.10+0.03*Math.sin(t*0.7),0);
   setFace(mother,'grim',t);
   faceKeyL.intensity=0.55; faceKeyL.position.set(1.2,3.5,25.4);
   faceL.intensity=0.3; faceL.position.set(2.4,4.0,27.6);
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(3.40-0.05*k,4.15,24.45), V(1.55,4.02,26.6), 40); shake(t,0.002);
+  setCam(V(3.05-0.05*k,4.55,25.15), V(1.58,3.80,26.6), 36); shake(t,0.002);
 };
 // 21. he listens
 SH.qh_boy_listen=(t,D)=>{
