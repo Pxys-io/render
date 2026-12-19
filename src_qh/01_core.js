@@ -41,20 +41,38 @@ function glowTex(r=255,gr=150,b=80){
     g.fillStyle=rg; g.fillRect(0,0,128,128);
   });
 }
-const STONE = cvTex(512,512,(g,w,h)=>{
-  g.fillStyle='#9a9484'; g.fillRect(0,0,w,h);
+const STONE = cvTex(1024,1024,(g,w,h)=>{
+  g.fillStyle='#8f897a'; g.fillRect(0,0,w,h);
   const R=seeded(7);
-  for(let y=0;y<h;y+=64){
-    const off=(y/64)%2?32:0;
-    for(let x=-64;x<w;x+=96){
-      const v=0.82+R()*0.34;
-      g.fillStyle=`rgb(${Math.round(196*v)},${Math.round(188*v)},${Math.round(170*v)})`;
-      g.fillRect(x+off+3,y+3,90,58);
-      g.fillStyle='rgba(255,255,255,0.06)'; g.fillRect(x+off+3,y+3,90,6);
-      g.fillStyle='rgba(0,0,0,0.18)'; g.fillRect(x+off+3,y+55,90,6);
+  let y=0, row=0;
+  while(y<h){
+    const rh=52+Math.round(R()*34);            // course height varies
+    let x=-120+Math.round(R()*40);
+    while(x<w){
+      const bw=64+Math.round(R()*74);          // block width varies within a course
+      const v=0.80+R()*0.36;
+      const warm=R()*0.10;
+      g.fillStyle=`rgb(${Math.round(196*v*(1+warm))},${Math.round(188*v)},${Math.round(170*v*(1-warm*0.6))})`;
+      g.fillRect(x+3,y+3,bw-6,rh-6);
+      g.fillStyle='rgba(255,255,255,0.07)'; g.fillRect(x+3,y+3,bw-6,5);
+      g.fillStyle='rgba(0,0,0,0.20)'; g.fillRect(x+3,y+rh-9,bw-6,6);
+      g.fillStyle='rgba(0,0,0,0.10)'; g.fillRect(x+bw-5,y+3,4,rh-6);
+      x+=bw;
     }
+    y+=rh; row++;
   }
-  for(let i=0;i<900;i++){ g.fillStyle=`rgba(0,0,0,${R()*0.10})`; g.fillRect(R()*w,R()*h,R()*8,R()*8); }
+  // large-scale mottling so the tile does not read as a grid
+  for(let i=0;i<26;i++){
+    const cx=R()*w, cy=R()*h, r=180+R()*420;
+    const grd=g.createRadialGradient(cx,cy,0,cx,cy,r);
+    const dark=R()>0.5;
+    grd.addColorStop(0,dark?'rgba(60,54,44,0.16)':'rgba(240,236,222,0.14)');
+    grd.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=grd; g.beginPath(); g.arc(cx,cy,r,0,7); g.fill();
+  }
+  for(let i=0;i<1800;i++){ g.fillStyle=`rgba(0,0,0,${R()*0.09})`; g.fillRect(R()*w,R()*h,R()*9,R()*9); }
+  // moss in the joints
+  for(let i=0;i<420;i++){ g.fillStyle=`rgba(90,110,70,${R()*0.16})`; g.fillRect(R()*w,R()*h,R()*12+2,R()*5+1); }
 });
 STONE.wrapS=STONE.wrapT=THREE.RepeatWrapping;
 const PLASTER = cvTex(256,256,(g,w,h)=>{
@@ -147,10 +165,10 @@ function skyTex(mode){
         g.beginPath(); g.arc(x,y,s,0,7); g.fill();
       }
     }
-    // cloud banks
-    const n = mode==='storm'?42:mode==='dawn'?22:mode==='day'?34:26;
+    // cloud banks, kept above the horizon line (v = 0.5 on the sky sphere)
+    const n = mode==='storm'?42:mode==='dawn'?22:mode==='day'?40:26;
     for(let i=0;i<n;i++){
-      const cx=R()*w, cy=h*(0.28+R()*0.42), rw=90+R()*260, rh=26+R()*70;
+      const cx=R()*w, cy=h*(0.06+R()*0.36), rw=90+R()*260, rh=26+R()*70;
       const a=mode==='storm'?0.30:mode==='night'?0.16:mode==='day'?0.55:0.20;
       const grd=g.createRadialGradient(cx,cy,0,cx,cy,rw);
       const col = mode==='storm'?'140,150,158':mode==='dawn'?'236,200,190':mode==='night'?'60,78,112':mode==='day'?'255,255,255':'150,120,150';
@@ -160,6 +178,15 @@ function skyTex(mode){
       g.save(); g.translate(cx,cy); g.scale(1,rh/rw); g.translate(-cx,-cy);
       g.fillStyle=grd; g.beginPath(); g.arc(cx,cy,rw,0,7); g.fill(); g.restore();
     }
+    // horizon haze band: softens the join between sky and ground
+    const hz=g.createLinearGradient(0,h*0.34,0,h*0.53);
+    const hazeCol = mode==='night' ? '70,88,120' : mode==='storm' ? '150,162,172'
+                  : mode==='dawn' ? '240,206,180' : '226,238,248';
+    hz.addColorStop(0,`rgba(${hazeCol},0)`);
+    hz.addColorStop(0.55,`rgba(${hazeCol},${mode==='day'?0.34:0.24})`);
+    hz.addColorStop(0.92,`rgba(${hazeCol},${mode==='day'?0.62:0.42})`);
+    hz.addColorStop(1,`rgba(${hazeCol},${mode==='day'?0.52:0.34})`);
+    g.fillStyle=hz; g.fillRect(0,h*0.34,w,h*0.19);
   });
 }
 const SKY={day:skyTex('day'),dusk:skyTex('dusk'),night:skyTex('night'),storm:skyTex('storm'),dawn:skyTex('dawn')};
@@ -325,8 +352,8 @@ function avatar(cfg){
   };
   // ---- face: smaller eyes, thin asymmetric brows, shaped mouth
   const eyeMat=new THREE.MeshBasicMaterial({map:EYETEX,transparent:true,depthWrite:false});
-  const eyeL=mkQuad(0.074,0.088,eyeMat,-0.108,0.012);
-  const eyeR=mkQuad(0.074,0.088,eyeMat,0.112,0.010);
+  const eyeL=mkQuad(0.092,0.112,eyeMat,-0.112,0.014);
+  const eyeR=mkQuad(0.092,0.112,eyeMat,0.116,0.011);
   eyeL.userData.ey=1; eyeR.userData.ey=1;
   const browMat=new THREE.MeshBasicMaterial({color:0x241416,transparent:true,depthWrite:false});
   const browL=mkQuad(0.118,0.024,browMat,-0.118,0.112);

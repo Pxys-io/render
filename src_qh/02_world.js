@@ -37,7 +37,7 @@ const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughnes
 deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(16,10); deckMat.map.needsUpdate=true;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
-wallMat.map=STONE.clone(); wallMat.map.repeat.set(12,1.4); wallMat.map.needsUpdate=true;
+wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;
 box(160,3.0,1.6,wallMat,0,1.5,0.2,ground);
 const coping=new THREE.Group(); ground.add(coping); coping.position.set(0,2.4,0);
 box(160,0.5,2.0,MAT.stone,0,0.0,0.2,coping);
