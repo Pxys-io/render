@@ -28,7 +28,7 @@ for(let i=A;i<Math.min(B,shots.length);i++){
     ? (named.length? named.filter(x=>x.pct<floor[x.who]||x.edgePct>25) : [{who:decl,px:0,pct:0,edgePct:0}])
     : [];
   if(bad.length) fails++;
-  lines.push(`${i}\t${name}\tsubj=${decl||'-'}\t${parts.join(' ')||'NOTHING'}\t${bad.length?'FAIL '+bad.map(b=>`${b.who}@${b.pct}%`).join(','):'ok'}`);
+  lines.push(`${i}\t${name}\tMID=${(s+(e-s)*0.5).toFixed(1)}\tsubj=${decl||'-'}\t${parts.join(' ')||'NOTHING'}\t${bad.length?'FAIL '+bad.map(b=>`${b.who}@${b.pct}%`).join(','):'ok'}`);
 }
 console.log(lines.join('\n'));
 console.log('SHOTS_WITH_A_FAILING_SUBJECT', fails);

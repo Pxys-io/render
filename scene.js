@@ -651,14 +651,16 @@ function blink(a,t){
   a.eyeL.scale.y=(a.eyeL.userData.ey??1)*(1-b*0.92);
   a.eyeR.scale.y=a.eyeL.scale.y;
 }
-function pose(a,x,z,ry=0,y=0){
+function pose(a,x,z,ry=0,y){                                  // no default: the ground comes from the set
+  if(y===undefined) y=(typeof floorAt==='function')?floorAt(x,z):2.4;
   a.group.position.set(x,y,z); a.group.rotation.y=ry;
   a.armL.rotation.set(0,0,0); a.armR.rotation.set(0,0,0);
   a.legL.rotation.set(0,0,0); a.legR.rotation.set(0,0,0);
   a.head.rotation.set(0,0,0);
   return a;
 }
-function walk(a,t,speed=1.6,amp=0.55,baseY=0){
+function walk(a,t,speed=1.6,amp=0.55,baseY){                  // no default: the ground comes from where the actor already stands
+  if(baseY===undefined) baseY=(a.group&&isFinite(a.group.position.y))?a.group.position.y:0;
   const p=t*speed*Math.PI*2;
   a.legL.rotation.x=Math.sin(p)*amp; a.legR.rotation.x=-Math.sin(p)*amp;
   a.armL.rotation.x=-Math.sin(p)*amp*0.8; a.armR.rotation.x=Math.sin(p)*amp*0.8;
@@ -1276,6 +1278,13 @@ const fair=new THREE.Group(); fair.visible=false; world.add(fair);
 const HALL_POS=V(1000,0,0);
 const CITY_POS=V(1400,0,0);
 
+// Rooms declare their own bounds and their own floor. An actor or a camera placed inside one
+// reads the floor from the room, so nothing can be placed at zero by omission, and a camera can
+// never be solved to a point outside the walls.
+const ROOMS=[
+  {name:'hall', base:HALL_POS, min:V(-1.3,0.02,-7.0), max:V(1.3,3.0,7.0), long:'z'},
+];
+
 // ---- the house at night: hallway, doors, flour
 const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
 {
@@ -1705,8 +1714,25 @@ const walker=makeActor('dark_cap_man');
 walker.group.visible=false; scene.add(walker.group);
 // ================================================================ SHOTS A (Quiet Hour)
 const SH={};
+function roomAt(x,z){
+  for(const r of (typeof ROOMS!=='undefined'?ROOMS:[])){
+    const lx=x-r.base.x, lz=z-r.base.z;
+    if(lx>=r.min.x-0.02 && lx<=r.max.x+0.02 && lz>=r.min.z-0.02 && lz<=r.max.z+0.02) return r;
+  }
+  return null;
+}
+// the ground an actor stands on: the room's own floor when they are inside a room, the
+// square's paving otherwise. Never zero, and never a caller's silent default.
+function floorAt(x,z){ const r=roomAt(x,z); return r? (r.base.y + r.min.y) : 2.4; }
 function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
 function setVisible(w,tin,cot,bed){ world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed; }
+function crowdCentre(){
+  const vis=crowd.filter(c=>(c.group||c).visible);
+  if(!vis.length) return V(0,2.4,20);
+  const bb=new THREE.Box3();
+  for(const c of vis){ const g=c.group||c; g.updateWorldMatrix(true,true); bb.expandByObject(g); }
+  return bb.getCenter(new THREE.Vector3());
+}
 function showOnlyQH(list){ qhCast.forEach(a=>a.group.visible=false); dog.visible=false; (list||[]).forEach(a=>{ if(a===dog) dog.visible=true; else a.group.visible=true; }); }
 function freezePose(){
   window.FREEZE=true;
@@ -1741,9 +1767,24 @@ SH.qh_clock=(t,D)=>{
 SH.qh_crowd=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   thawPose(); placeCrowd(true,{spread:0.85});
+  // the crowd's home positions spread them across thirty-three units, most of it behind the
+  // camera this beat uses. Gather them in a ring round the middle of the square, where the lens
+  // is actually pointed, and turn them to it. The beat's subject is the crowd, so the crowd has
+  // to be in the beat.
+  crowd.forEach((c,i)=>{
+    const a=(i/Math.max(crowd.length,1))*Math.PI*2;
+    const r=3.0+((i*7)%5)*0.42;
+    c.group.position.set(-3.0+Math.cos(a)*r, 2.4, 26.5+Math.sin(a)*r*0.55);
+    c.group.rotation.y=Math.PI+Math.atan2(7.2-( -3.0+Math.cos(a)*r), 16.7-(26.5+Math.sin(a)*r*0.55));
+    c.userData.baseY=2.4;
+  });
   showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(7.5-0.6*k,3.9,17.0-0.5*k), V(-2.0,3.6,25.0), 46); shake(t,0.004);
+  // aim at where the crowd actually stands, not at a coordinate typed before they were placed
+  const cc=crowdCentre();
+  // higher and further back: the well parapet sits between the old camera and the square,
+  // and it cut the crowd off at the shoulders. Shoot over it.
+  setCam(V(6.4-0.5*k,6.1,11.4-0.4*k), V(cc.x,cc.y+0.5,cc.z), 46); shake(t,0.004);
 };
 // 4. her hand on his shoulder
 SH.qh_shoulder=(t,D)=>{
@@ -2246,9 +2287,38 @@ function subjPoint(s){
   return {p:v, h, s:(a.userData&&a.userData.scale)||g.scale.y||1};
 }
 // frame an actor (or a fixed point) so its whole height fits with margin, then move the lens
+function roomCam(spec,room,p,h){
+  const fill=spec.fill||0.62;
+  const margin=0.30;
+  const zmin=room.base.z+room.min.z+margin, zmax=room.base.z+room.max.z-margin;
+  const ymin=room.base.y+0.45, ymax=room.base.y+room.max.y-0.15;
+  const lens=spec.lens||35, f=LENS[lens]*Math.PI/180;
+  let d=(h/fill)/(2*Math.tan(f/2));
+  const side=(p.z-room.base.z)<0?1:-1;              // shoot from the room's middle toward the wall
+  let camZ=p.z+side*d;
+  if(camZ>zmax||camZ<zmin) camZ=side>0?Math.min(zmax,p.z+d):Math.max(zmin,p.z-d);
+  let dist=Math.abs(camZ-p.z);
+  if(dist<0.6){ camZ=p.z-side*d; dist=Math.abs(camZ-p.z); }        // the near wall is too close: turn around
+  dist=Math.max(dist,0.35);
+  const fovNeeded=2*Math.atan((h/fill)/(2*dist))*180/Math.PI;      // widen the lens rather than leave the room
+  const fov=Math.min(92,Math.max(fovNeeded,22));
+  const y=Math.min(Math.max(p.y+h*0.62,ymin),ymax);
+  const x=Math.min(Math.max(p.x+(spec.off||0),room.base.x+room.min.x+0.28),room.base.x+room.max.x-0.28);
+  const p0=new THREE.Vector3(x,y,camZ);
+  const p1=p0.clone().add(new THREE.Vector3(0,0,(camZ>p.z?-1:1)*Math.min(0.30,dist*0.06)));
+  const t0=new THREE.Vector3(p.x,p.y+h*(spec.aim??0.55),p.z);
+  return {p0,p1,t0,t1:t0.clone(),fov};
+}
 function planCam(spec){
   const q=subjPoint(spec.subj); if(!q) return null;
   const p=q.p, h=q.h;
+  // inside a room the camera cannot stand outside the walls, and a corridor has only one axis
+  // long enough to hold a medium: solve along that axis, widen the lens if the room is short,
+  // and keep the camera inside the room whatever the subject's size asks for.
+  if(typeof roomAt==='function'){
+    const room=roomAt(p.x,p.z);
+    if(room) return roomCam(spec,room,p,h);
+  }
   const lens=spec.lens||35, fill=spec.fill||0.62;
   const f=LENS[lens]*Math.PI/180;
   const d0=spec.dist ?? (h/fill)/(2*Math.tan(f/2));

@@ -65,9 +65,38 @@ function subjPoint(s){
   return {p:v, h, s:(a.userData&&a.userData.scale)||g.scale.y||1};
 }
 // frame an actor (or a fixed point) so its whole height fits with margin, then move the lens
+function roomCam(spec,room,p,h){
+  const fill=spec.fill||0.62;
+  const margin=0.30;
+  const zmin=room.base.z+room.min.z+margin, zmax=room.base.z+room.max.z-margin;
+  const ymin=room.base.y+0.45, ymax=room.base.y+room.max.y-0.15;
+  const lens=spec.lens||35, f=LENS[lens]*Math.PI/180;
+  let d=(h/fill)/(2*Math.tan(f/2));
+  const side=(p.z-room.base.z)<0?1:-1;              // shoot from the room's middle toward the wall
+  let camZ=p.z+side*d;
+  if(camZ>zmax||camZ<zmin) camZ=side>0?Math.min(zmax,p.z+d):Math.max(zmin,p.z-d);
+  let dist=Math.abs(camZ-p.z);
+  if(dist<0.6){ camZ=p.z-side*d; dist=Math.abs(camZ-p.z); }        // the near wall is too close: turn around
+  dist=Math.max(dist,0.35);
+  const fovNeeded=2*Math.atan((h/fill)/(2*dist))*180/Math.PI;      // widen the lens rather than leave the room
+  const fov=Math.min(92,Math.max(fovNeeded,22));
+  const y=Math.min(Math.max(p.y+h*0.62,ymin),ymax);
+  const x=Math.min(Math.max(p.x+(spec.off||0),room.base.x+room.min.x+0.28),room.base.x+room.max.x-0.28);
+  const p0=new THREE.Vector3(x,y,camZ);
+  const p1=p0.clone().add(new THREE.Vector3(0,0,(camZ>p.z?-1:1)*Math.min(0.30,dist*0.06)));
+  const t0=new THREE.Vector3(p.x,p.y+h*(spec.aim??0.55),p.z);
+  return {p0,p1,t0,t1:t0.clone(),fov};
+}
 function planCam(spec){
   const q=subjPoint(spec.subj); if(!q) return null;
   const p=q.p, h=q.h;
+  // inside a room the camera cannot stand outside the walls, and a corridor has only one axis
+  // long enough to hold a medium: solve along that axis, widen the lens if the room is short,
+  // and keep the camera inside the room whatever the subject's size asks for.
+  if(typeof roomAt==='function'){
+    const room=roomAt(p.x,p.z);
+    if(room) return roomCam(spec,room,p,h);
+  }
   const lens=spec.lens||35, fill=spec.fill||0.62;
   const f=LENS[lens]*Math.PI/180;
   const d0=spec.dist ?? (h/fill)/(2*Math.tan(f/2));

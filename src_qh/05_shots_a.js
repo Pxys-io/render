@@ -1,7 +1,24 @@
 // ================================================================ SHOTS A (Quiet Hour)
 const SH={};
+function roomAt(x,z){
+  for(const r of (typeof ROOMS!=='undefined'?ROOMS:[])){
+    const lx=x-r.base.x, lz=z-r.base.z;
+    if(lx>=r.min.x-0.02 && lx<=r.max.x+0.02 && lz>=r.min.z-0.02 && lz<=r.max.z+0.02) return r;
+  }
+  return null;
+}
+// the ground an actor stands on: the room's own floor when they are inside a room, the
+// square's paving otherwise. Never zero, and never a caller's silent default.
+function floorAt(x,z){ const r=roomAt(x,z); return r? (r.base.y + r.min.y) : 2.4; }
 function camIn(base,p,l,fov){ setCam(p.clone().add(base), l.clone().add(base), fov); }
 function setVisible(w,tin,cot,bed){ world.visible=w; towerIn.visible=tin; cottageIn.visible=cot; bedroom.visible=bed; }
+function crowdCentre(){
+  const vis=crowd.filter(c=>(c.group||c).visible);
+  if(!vis.length) return V(0,2.4,20);
+  const bb=new THREE.Box3();
+  for(const c of vis){ const g=c.group||c; g.updateWorldMatrix(true,true); bb.expandByObject(g); }
+  return bb.getCenter(new THREE.Vector3());
+}
 function showOnlyQH(list){ qhCast.forEach(a=>a.group.visible=false); dog.visible=false; (list||[]).forEach(a=>{ if(a===dog) dog.visible=true; else a.group.visible=true; }); }
 function freezePose(){
   window.FREEZE=true;
@@ -36,9 +53,24 @@ SH.qh_clock=(t,D)=>{
 SH.qh_crowd=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   thawPose(); placeCrowd(true,{spread:0.85});
+  // the crowd's home positions spread them across thirty-three units, most of it behind the
+  // camera this beat uses. Gather them in a ring round the middle of the square, where the lens
+  // is actually pointed, and turn them to it. The beat's subject is the crowd, so the crowd has
+  // to be in the beat.
+  crowd.forEach((c,i)=>{
+    const a=(i/Math.max(crowd.length,1))*Math.PI*2;
+    const r=3.0+((i*7)%5)*0.42;
+    c.group.position.set(-3.0+Math.cos(a)*r, 2.4, 26.5+Math.sin(a)*r*0.55);
+    c.group.rotation.y=Math.PI+Math.atan2(7.2-( -3.0+Math.cos(a)*r), 16.7-(26.5+Math.sin(a)*r*0.55));
+    c.userData.baseY=2.4;
+  });
   showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(7.5-0.6*k,3.9,17.0-0.5*k), V(-2.0,3.6,25.0), 46); shake(t,0.004);
+  // aim at where the crowd actually stands, not at a coordinate typed before they were placed
+  const cc=crowdCentre();
+  // higher and further back: the well parapet sits between the old camera and the square,
+  // and it cut the crowd off at the shoulders. Shoot over it.
+  setCam(V(6.4-0.5*k,6.1,11.4-0.4*k), V(cc.x,cc.y+0.5,cc.z), 46); shake(t,0.004);
 };
 // 4. her hand on his shoulder
 SH.qh_shoulder=(t,D)=>{

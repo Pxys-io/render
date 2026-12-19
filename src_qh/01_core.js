@@ -651,14 +651,16 @@ function blink(a,t){
   a.eyeL.scale.y=(a.eyeL.userData.ey??1)*(1-b*0.92);
   a.eyeR.scale.y=a.eyeL.scale.y;
 }
-function pose(a,x,z,ry=0,y=0){
+function pose(a,x,z,ry=0,y){                                  // no default: the ground comes from the set
+  if(y===undefined) y=(typeof floorAt==='function')?floorAt(x,z):2.4;
   a.group.position.set(x,y,z); a.group.rotation.y=ry;
   a.armL.rotation.set(0,0,0); a.armR.rotation.set(0,0,0);
   a.legL.rotation.set(0,0,0); a.legR.rotation.set(0,0,0);
   a.head.rotation.set(0,0,0);
   return a;
 }
-function walk(a,t,speed=1.6,amp=0.55,baseY=0){
+function walk(a,t,speed=1.6,amp=0.55,baseY){                  // no default: the ground comes from where the actor already stands
+  if(baseY===undefined) baseY=(a.group&&isFinite(a.group.position.y))?a.group.position.y:0;
   const p=t*speed*Math.PI*2;
   a.legL.rotation.x=Math.sin(p)*amp; a.legR.rotation.x=-Math.sin(p)*amp;
   a.armL.rotation.x=-Math.sin(p)*amp*0.8; a.armR.rotation.x=Math.sin(p)*amp*0.8;

@@ -2,6 +2,13 @@
 const HALL_POS=V(1000,0,0);
 const CITY_POS=V(1400,0,0);
 
+// Rooms declare their own bounds and their own floor. An actor or a camera placed inside one
+// reads the floor from the room, so nothing can be placed at zero by omission, and a camera can
+// never be solved to a point outside the walls.
+const ROOMS=[
+  {name:'hall', base:HALL_POS, min:V(-1.3,0.02,-7.0), max:V(1.3,3.0,7.0), long:'z'},
+];
+
 // ---- the house at night: hallway, doors, flour
 const hall=new THREE.Group(); hall.position.copy(HALL_POS); scene.add(hall);
 {
