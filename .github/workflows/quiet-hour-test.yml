@@ -1,0 +1,41 @@
+name: quiet-hour-test
+
+# Two frames only. This exists to prove the payload reaches a runner: every module scene.js
+# imports, the cast, the hair, the hdri, the font, the timeline. A missing import here is a
+# five-minute answer; the same failure on the full matrix wastes forty runners.
+on:
+  workflow_dispatch:
+
+env:
+  FPS: 24
+  AA: '0'
+  POST: '0'
+  STRICT: '0'
+
+jobs:
+  two-frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Render two frames
+        run: |
+          mkdir -p frames
+          START=240 END=242 FPS=$FPS AA=$AA POST=$POST STRICT=$STRICT node render.mjs
+          ls -l frames
+      - name: Prove the frame is a picture
+        run: |
+          N=$(ls frames/f_*.png | wc -l)
+          echo "frames written: $N"
+          test "$N" -eq 2
+          file frames/f_00240.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-hour-test-frames
+          path: frames/
+          retention-days: 2
