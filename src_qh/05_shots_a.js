@@ -57,12 +57,15 @@ SH.qh_crowd=(t,D)=>{
   // camera this beat uses. Gather them in a ring round the middle of the square, where the lens
   // is actually pointed, and turn them to it. The beat's subject is the crowd, so the crowd has
   // to be in the beat.
+  // the crowd's own update writes position.x from userData.homeX every frame and walk() writes
+  // position.y, so a placement that only sets position is overwritten before the frame renders.
+  // Place them by their home values, which is where the update reads from.
   crowd.forEach((c,i)=>{
     const a=(i/Math.max(crowd.length,1))*Math.PI*2;
-    const r=3.0+((i*7)%5)*0.42;
-    c.group.position.set(-3.0+Math.cos(a)*r, 2.4, 26.5+Math.sin(a)*r*0.55);
-    c.group.rotation.y=Math.PI+Math.atan2(7.2-( -3.0+Math.cos(a)*r), 16.7-(26.5+Math.sin(a)*r*0.55));
-    c.userData.baseY=2.4;
+    const r=2.1+((i*7)%5)*0.34;
+    const hx=-2.6+Math.cos(a)*r, hz=24.2+Math.sin(a)*r*0.5;
+    c.userData.homeX=hx; c.userData.baseY=2.4;
+    c.group.position.set(hx,2.4,hz);
   });
   showOnlyQH([]); dayRig();
   const k=smooth(clamp(t/D,0,1));
@@ -70,7 +73,7 @@ SH.qh_crowd=(t,D)=>{
   const cc=crowdCentre();
   // higher and further back: the well parapet sits between the old camera and the square,
   // and it cut the crowd off at the shoulders. Shoot over it.
-  setCam(V(6.4-0.5*k,6.1,11.4-0.4*k), V(cc.x,cc.y+0.5,cc.z), 46); shake(t,0.004);
+  setCam(V(6.0-0.4*k,5.05,14.4-0.4*k), V(cc.x,cc.y+0.55,cc.z), 44); shake(t,0.004);
 };
 // 4. her hand on his shoulder
 SH.qh_shoulder=(t,D)=>{
