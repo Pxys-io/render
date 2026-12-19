@@ -38,7 +38,7 @@ function updateCaptions(t){
 
 // ---- coverage: lens package and the framing helper used by the split shot list
 const LENS={18:67.4,24:53.1,35:37.8,50:27.0,85:16.1};
-const ACT={boy:()=>qh15, mother:()=>mother, father:()=>father, grandad:()=>grandad,
+const ACT={boy:()=>qh15, grown:()=>qh40, mother:()=>mother, father:()=>father, grandad:()=>grandad,
            ringer:()=>ringer, walker:()=>walker, dog:()=>dog};
 function subjPoint(s){
   if(s && s.isVector3) return {p:s.clone(), s:1};
@@ -169,6 +169,57 @@ function clearSight(plan, subjGroup){
   }catch(e){ return plan; }
   return plan;
 }
+// ---- the subject field: every shot names what it is about, and a shot that cannot see
+// its subject fails loudly instead of quietly rendering an empty frame
+const STRICT = QS.get('strict')!=='0';
+window.FAILURES = [];
+function resolveSubject(id){
+  if(!id) return null;
+  if(id.startsWith('pt:')){
+    const a=id.slice(3).split(',').map(Number);
+    if(a.length<3 || a.some(isNaN)) return null;
+    return {p:new THREE.Vector3(a[0],a[1],a[2]), h:a[3]||1.0, prop:true};
+  }
+  const who=ACT[id];
+  if(who){ const a=who(); if(!a) return null; const g=a.group||a; if(!g.visible) return null; }
+  return subjPoint(id);
+}
+function inFramePoint(p,h){
+  cam.updateMatrixWorld(true);
+  for(let i=0;i<5;i++){
+    const w=p.clone(); w.y=p.y+h*(0.1+0.2*i);
+    const q=w.project(cam);
+    if(q.z<1 && Math.abs(q.x)<=0.98 && Math.abs(q.y)<=0.98) return true;
+  }
+  return false;
+}
+function checkSubject(s){
+  // a group subject is in frame when any of its members is
+  if(s.subject==='crowd'){
+    const vis=crowd.filter(c=>c.group.visible);
+    if(!vis.length) return `subject "crowd" is not on stage`;
+    for(const c of vis){
+      c.group.updateWorldMatrix(true,true);
+      const v=new THREE.Vector3(); c.group.getWorldPosition(v);
+      let hh=1.8; try{ const b=new THREE.Box3().setFromObject(c.group); const d=b.max.y-b.min.y; if(d>0.2&&d<6) hh=d; }catch(e){}
+      if(inFramePoint(v,hh)) return null;
+    }
+    return `subject "crowd" is not in frame (${vis.length} on stage, none visible)`;
+  }
+  const q=resolveSubject(s.subject);
+  if(!q) return `subject "${s.subject}" is not on stage`;
+  cam.updateMatrixWorld(true);              // the projection is stale until the camera's matrices are current
+  // some part of the subject has to be in frame: sample up the body, so a close-up that
+  // frames only the head is not failed for having the feet outside the bottom edge
+  const h=q.h||1.8; let best=null;
+  for(let i=0;i<5;i++){
+    const w=q.p.clone(); w.y=q.p.y+h*(0.1+0.2*i);
+    const p=w.project(cam);
+    if(p.z<1 && Math.abs(p.x)<=0.98 && Math.abs(p.y)<=0.98) return null;
+    if(!best || Math.abs(p.x)+Math.abs(p.y) < Math.abs(best.x)+Math.abs(best.y)) best=p;
+  }
+  return `subject "${s.subject}" is not in frame (nearest ndc ${best.x.toFixed(2)}, ${best.y.toFixed(2)})`;
+}
 function shotAt(t){
   let i=0;
   for(let k=0;k<TL.shots.length;k++){ if(t>=TL.shots[k].start-0.001) i=k; }
@@ -189,7 +240,7 @@ window.renderAt=(t)=>{
   const fn=SH[base]||SH.harbour_wide;
   fn(local,D);
   if(s.v){                                   // coverage shot: the beat stages, the lens is ours
-    const cv=CAMV[base];
+    const cv=(String(s.subject||'').startsWith('pt:'))?null:CAMV[base];   // a fixed prop is framed by its own beat
     if(cv){
       const raw=s.v===1?cv.m:cv.c;
       const spec=Object.assign({},raw);
@@ -205,6 +256,12 @@ window.renderAt=(t)=>{
         cam.lookAt(tg); cam.fov=plan.fov; cam.updateProjectionMatrix();
       }
     }
+  }
+  const subjFail=checkSubject(s);
+  if(subjFail){
+    const msg=`shot ${s.i} ${s.name} (${s.start.toFixed(1)}s): ${subjFail}`;
+    window.FAILURES.push(msg);
+    if(STRICT) throw new Error(msg);
   }
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
   updateCaptions(t);
