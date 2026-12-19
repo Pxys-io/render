@@ -13,11 +13,11 @@ function duskRig(){
   fillL.color.setHex(0x3f6f9a); fillL.intensity=0.5; fillL.position.set(-14,8,26);
 }
 function nightRig(){
-  setSky('night'); setFog(0x0e1830,0.014);
-  hemi.color.setHex(0x2a3c5a); hemi.groundColor.setHex(0x101216); hemi.intensity=0.42;
-  keyL.color.setHex(0x8fa8e0); keyL.intensity=0.9; keyL.position.set(-20,32,26); keyL.target.position.set(0,4,10);
-  rimL.color.setHex(0xff8a4a); rimL.intensity=1.3; rimL.position.set(24,8,-20);
-  fillL.color.setHex(0x2a4a6a); fillL.intensity=0.4; fillL.position.set(-10,6,20);
+  setSky('night'); setFog(0x152238,0.011);
+  hemi.color.setHex(0x5a7aa8); hemi.groundColor.setHex(0x2e3644); hemi.intensity=0.95;
+  keyL.color.setHex(0xa8c0f0); keyL.intensity=2.4; keyL.position.set(-20,34,26); keyL.target.position.set(0,4,10);
+  rimL.color.setHex(0xffa060); rimL.intensity=2.0; rimL.position.set(24,8,-20);
+  fillL.color.setHex(0x4a6a9a); fillL.intensity=1.0; fillL.position.set(-10,6,20);
 }
 
 // 1. the harbour and the square, wide

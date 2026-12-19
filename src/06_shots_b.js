@@ -40,16 +40,16 @@ SH.boy_guilt=(t,D)=>{
 SH.bedroom_rain=(t,D)=>{
   setVisible(false,false,false,true); hideCrowd(); rain.visible=false;
   showOnly([boy]); nightRig();
-  boy.group.rotation.set(-Math.PI/2,0,0);
-  boy.group.position.set(0.80+BED_POS.x,1.06,0.15+BED_POS.z);
-  boy.head.rotation.x=0.30; boy.head.rotation.y=0.55;
+  boy.group.rotation.set(0,0.9,0);
+  boy.group.position.set(0.80+BED_POS.x,0.86,0.55+BED_POS.z);
+  boy.head.rotation.x=0.10; boy.head.rotation.y=0.35;
   boy.armL.rotation.x=0.4; boy.armR.rotation.x=-0.3;
   setFace(boy,'worried',t);
-  keyL.intensity=0.9; rimL.intensity=0.3; keyL.color.setHex(0x8fb0e0);
+  keyL.intensity=2.2; rimL.intensity=0.5; keyL.color.setHex(0x9fbce8);
   keyL.position.set(-6,10,-4);
-  faceKeyL.intensity=0.4; faceKeyL.position.set(0.2+BED_POS.x,1.6,-0.6+BED_POS.z); faceKeyL.color.setHex(0xffb070);
+  faceKeyL.intensity=1.6; faceKeyL.position.set(0.2+BED_POS.x,1.7,-0.4+BED_POS.z); faceKeyL.color.setHex(0xffb070);
   const k=smooth(clamp(t/D,0,1));
-  camIn(BED_POS,V(2.35-0.15*k,1.55,1.55-0.2*k), V(0.55,0.95,-0.1), 44); shake(t,0.003);
+  camIn(BED_POS,V(-2.20,1.95,1.95), V(0.80,1.30,0.30), 62); shake(t,0.003);
   // lightning
   const fl=Math.max(0,Math.sin(t*1.1)-0.86)*7;
   hemi.intensity=0.32+fl*0.5; keyL.intensity=0.5+fl*1.6;
@@ -73,21 +73,24 @@ SH.tower_empty=(t,D)=>{
   towerIn.userData.bellMesh.rotation.z=Math.sin(t*1.25)*0.13;
   towerIn.userData.lamps.forEach(l=>l.intensity=4);
   const k=smooth(clamp(t/D,0,1));
-  camIn(TOWER_IN_POS,V(1.5-0.5*k,1.35+k*2.9,3.3-k*0.7), V(0,3.2+k*2.6,0), 50); shake(t,0.003);
+  camIn(TOWER_IN_POS,V(1.7-0.6*k,1.30+k*2.6,3.5-k*0.8), V(0,4.0+k*3.2,0), 52); shake(t,0.003);
 };
 // 20. the village counting the lights
 SH.crowd_count=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=true;
   placeCrowd(true,{x:0,z:3.0,spread:1.05});
   showOnly([]); nightRig();
-  setFog(0x0c1420,0.018);
+  setFog(0x152238,0.013);
+  lamps.forEach(l=>{ if(l.userData.light) l.userData.light.intensity=26; });
+  hemi.intensity=1.15;
   const k=smooth(clamp(t/D,0,1));
-  setCam(V(4.0-0.8*k,4.6,15.0-k*1.2), V(-1.0,3.4,1.0), 48); shake(t,0.005);
+  setCam(V(2.0-0.6*k,3.9,20.5-k*1.0), V(-0.5,3.1,2.0), 46); shake(t,0.005);
 };
 // 21. one light missing
 SH.missing_light=(t,D)=>{
   setVisible(true,false,false,false); hideCrowd(); rain.visible=true;
   showOnly([]); nightRig();
+  hemi.intensity=1.1;
   boats[2].visible=false;
   const k=smooth(clamp(t/D,0,1));
   setCam(V(0.5,1.55,-4.0-k*1.2), V(2.0,1.25,-30), 38); shake(t,0.004);
@@ -141,7 +144,7 @@ SH.grandad_close=(t,D)=>{
 SH.rule_bell=(t,D)=>{
   setVisible(false,true,false,false); hideCrowd(); rain.visible=false;
   showOnly([]); nightRig();
-  towerIn.userData.lamps.forEach(l=>l.intensity=3);
+  towerIn.userData.lamps.forEach(l=>l.intensity=22);
   towerIn.userData.rope.rotation.z=Math.sin(t*0.9)*0.02;
   const k=smooth(clamp(t/D,0,1));
   camIn(TOWER_IN_POS,V(0.9,1.05,2.6-0.3*k), V(0,6.2,0), 48); shake(t,0.003);
