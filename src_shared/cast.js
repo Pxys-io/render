@@ -94,10 +94,12 @@ export function makeActor(key, opts = {}){
       // One mass covers the skull - hair that leaves the crown bare reads as a beret, not hair -
       // and the front edge is broken by three locks of different length and rake.
       hairParts.push(slab(hs.x * 1.06, hs.y * 0.44, hs.z * 1.04, hc.x - hs.x * 0.02, hb.max.y - hs.y * 0.13, hc.z - hs.z * 0.04, 0.05, 0, 0, 'HairCrown'));
-      const hz = hc.z + hs.z * 0.40, hy = hb.max.y - hs.y * 0.26;
-      hairParts.push(slab(hs.x * 0.46, hs.y * 0.26, hs.z * 0.30, hc.x - hs.x * 0.28, hy + hs.y * 0.04, hz, -0.18, 0.10, 0.10, 'HairLockL'));
-      hairParts.push(slab(hs.x * 0.34, hs.y * 0.20, hs.z * 0.28, hc.x - hs.x * 0.01, hy - hs.y * 0.03, hz + hs.z * 0.01, -0.10, -0.06, -0.04, 'HairLockM'));
-      hairParts.push(slab(hs.x * 0.40, hs.y * 0.24, hs.z * 0.30, hc.x + hs.x * 0.28, hy + hs.y * 0.02, hz, -0.16, -0.12, -0.10, 'HairLockR'));
+      // One mass with a stepped lower edge, not three blocks: the pieces overlap and share the
+      // colour, so the silhouette reads as hair falling rather than as Lego.
+      const hz = hc.z + hs.z * 0.40, hy = hb.max.y - hs.y * 0.24;
+      hairParts.push(slab(hs.x * 0.92, hs.y * 0.20, hs.z * 0.32, hc.x, hy, hz, -0.14, 0, 0, 'HairFringe'));
+      hairParts.push(slab(hs.x * 0.34, hs.y * 0.28, hs.z * 0.31, hc.x - hs.x * 0.26, hy - hs.y * 0.05, hz + hs.z * 0.005, -0.16, 0.08, 0.06, 'HairFringeL'));
+      hairParts.push(slab(hs.x * 0.26, hs.y * 0.24, hs.z * 0.30, hc.x + hs.x * 0.30, hy - hs.y * 0.02, hz, -0.15, -0.10, -0.05, 'HairFringeR'));
       // a mass at the back that comes down past the nape, and a strand in front of each ear
       hairParts.push(slab(hs.x * 0.90, hs.y * 0.50, hs.z * 0.24, hc.x, hc.y - hs.y * 0.18, hc.z - hs.z * 0.44, 0.10, 0, 0, 'HairBack'));
       hairParts.push(slab(hs.x * 0.10, hs.y * 0.26, hs.z * 0.16, hc.x - hs.x * 0.47, hc.y + hs.y * 0.08, hc.z + hs.z * 0.14, 0, 0.06, 0.03, 'HairStrandL'));
@@ -155,9 +157,9 @@ export function makeActor(key, opts = {}){
       const old = model.getObjectByName('Neck');
       if (old) old.visible = false;
       const neckTop = jawY + headH * 0.10, neckBot = jawY - headH * 0.62;
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.185, hs.x * 0.215, neckTop - neckBot, 16, 1), skin);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(hs.x * 0.185, hs.x * 0.250, neckTop - neckBot, 16, 1), skin);
       neck.position.set(hc.x, (neckTop + neckBot) / 2, hc.z - hs.z * 0.02);
-      neck.scale.z = 1.22;                       // an oval, to cover the hole the export leaves
+      neck.scale.z = 1.30;                       // an oval, to cover the hole the export leaves
       neck.castShadow = true; neck.receiveShadow = true; neck.name = 'NeckMesh';
       model.add(neck);
     }
@@ -298,8 +300,8 @@ export function makeActor(key, opts = {}){
     cap.scale.set(1.0, 0.86, flat); cap.position.y = top - r0 * 1.45; g.add(cap);   // inside the torso, under the collar
     const up = limb(r0 * 0.98, r0 * 0.74, upper, sleeveMat);
     up.position.y = top - r0 * 0.95 - upper * 0.5; up.scale.z = flat; g.add(up);
-    const cuff = limb(r0 * 0.78, r0 * 0.76, L * 0.045, sleeveMat);
-    cuff.position.y = top - r0 * 0.95 - upper - L * 0.02; cuff.scale.z = flat; g.add(cuff);
+    const cuff = limb(r0 * 0.88, r0 * 0.86, L * 0.075, sleeveMat);
+    cuff.position.y = top - r0 * 0.95 - upper - L * 0.045; cuff.scale.z = flat; g.add(cuff);
     // the elbow is a real pivot: everything below it hangs off one group, so a reach can bend
     const elbow = new THREE.Group();
     elbow.position.y = cuff.position.y - L * 0.03;
