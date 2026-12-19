@@ -90,6 +90,110 @@ export function makeActor(key, opts = {}){
     const hb = headMesh.geometry.boundingBox.clone().applyMatrix4(headToModel);
     const hc = hb.getCenter(new THREE.Vector3());
     const hs = hb.getSize(new THREE.Vector3());
+
+    // ---- the head is a form, not a box. A rounded cube leaves two flat panels with one hard
+    // crease down the middle, and no hair mesh can save that: from behind, the bare skull is the
+    // largest surface in the shot. Both the skull and the hair are lofted here, once, so every
+    // actor in every film inherits the same head.
+    const ringPts = (cx, cy, cz, w, d, flatFront) => {
+      const pts = [];
+      const N = 16;
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * Math.PI * 2;
+        const sx = Math.cos(a), sz = Math.sin(a);
+        // the front of a face is flatter than the back of a skull
+        const fz = sz > 0 ? (1 - flatFront * sz * sz) : 1;
+        pts.push(new THREE.Vector3(cx + sx * w * 0.5, cy, cz + sz * d * 0.5 * fz));
+      }
+      return pts;
+    };
+    const loft = (rings, closeTop, closeBottom) => {
+      const pos = [], idx = [];
+      const N = rings[0].length;
+      for (const r of rings) for (const p of r) pos.push(p.x, p.y, p.z);
+      for (let k = 0; k + 1 < rings.length; k++) {
+        for (let i = 0; i < N; i++) {
+          const a = k * N + i, b = k * N + (i + 1) % N, c = (k + 1) * N + i, d = (k + 1) * N + (i + 1) % N;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      if (closeTop) {
+        const base = pos.length / 3;
+        const top = rings[rings.length - 1].reduce((s2, p) => s2.add(p), new THREE.Vector3()).multiplyScalar(1 / N);
+        pos.push(top.x, top.y, top.z);
+        const k = rings.length - 1;
+        for (let i = 0; i < N; i++) idx.push(k * N + i, base, k * N + (i + 1) % N);
+      }
+      if (closeBottom) {
+        const base = pos.length / 3;
+        const bot = rings[0].reduce((s2, p) => s2.add(p), new THREE.Vector3()).multiplyScalar(1 / N);
+        pos.push(bot.x, bot.y, bot.z);
+        for (let i = 0; i < N; i++) idx.push(i, (i + 1) % N, base);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      g.computeBoundingBox(); g.computeBoundingSphere();
+      return g;
+    };
+    // skull: jaw narrower than the cheek, occiput rounder than the face, crown closing over
+    const prof = [
+      [0.00, 0.62, 0.74], [0.10, 0.80, 0.86], [0.26, 0.93, 0.96], [0.44, 1.00, 1.00],
+      [0.60, 1.00, 0.99], [0.74, 0.97, 0.95], [0.86, 0.90, 0.88], [0.95, 0.74, 0.74], [1.00, 0.46, 0.46],
+    ];
+    const skullRings = prof.map(([f, wf, df]) =>
+      ringPts(hc.x, hb.min.y + hs.y * f, hc.z, hs.x * wf, hs.z * df, 0.16));
+    const skullGeo = loft(skullRings, true, true);
+    headMesh.geometry = skullGeo;
+    headMesh.updateMatrixWorld(true);
+
+    // hair: one continuous mass from the crown over the occiput down to the nape, meeting the
+    // collar. The vendored cap sat on top of the skull and left the whole back of the head bare,
+    // which is the surface a shot from behind is made of.
+    const hoodRing = (f, grow) => {
+      const row = prof.find(r => Math.abs(r[0] - f) < 1e-6) || prof[prof.length - 1];
+      return ringPts(hc.x, hb.min.y + hs.y * f, hc.z, hs.x * row[1] * grow, hs.z * row[2] * grow, 0.16);
+    };
+    const hoodProf = [0.03, 0.10, 0.18, 0.26, 0.44, 0.60, 0.74, 0.86, 0.95, 1.00];
+    // the hood tapers in at the nape so it meets the collar instead of flaring into a ruff
+    const hoodGrow = f => (f <= 0.03 ? 0.86 : f <= 0.10 ? 0.94 : f <= 0.18 ? 0.99 : f <= 0.26 ? 1.03 : 1.075);
+    const hoodRings = hoodProf.map(f => hoodRing(f, hoodGrow(f)));
+    const hoodGeo = (() => {
+      const N = hoodRings[0].length, pos = [], idx = [];
+      for (const r of hoodRings) for (const p of r) pos.push(p.x, p.y, p.z);
+      const frontHalf = (i, N2) => {          // true when the point faces the face, not the skull
+        const a = (i / N2) * Math.PI * 2;
+        return Math.sin(a) > 0.62;            // the sector the face occupies
+      };
+      for (let k = 0; k + 1 < hoodRings.length; k++) {
+        const topRing = hoodProf[k + 1] >= 0.80;   // the crown is covered all the way round
+        for (let i = 0; i < N; i++) {
+          const j = (i + 1) % N;
+          if (!topRing && frontHalf(i, N) && frontHalf(j, N)) continue;   // leave the face open
+          const a = k * N + i, b = k * N + j, c = (k + 1) * N + i, d = (k + 1) * N + j;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      // crown cap, so the top closes over the skull
+      const base = pos.length / 3;
+      const top = hoodRings[hoodRings.length - 1].reduce((s2, p) => s2.add(p), new THREE.Vector3()).multiplyScalar(1 / N);
+      top.y += hs.y * 0.02;
+      pos.push(top.x, top.y, top.z);
+      const kk = hoodRings.length - 1;
+      for (let i = 0; i < N; i++) idx.push(kk * N + i, base, kk * N + (i + 1) % N);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      g.computeBoundingBox(); g.computeBoundingSphere();
+      return g;
+    })();
+    const hoodMesh = new THREE.Mesh(hoodGeo, new THREE.MeshStandardMaterial({ color: 0x241812, roughness: 0.8, metalness: 0.02 }));
+    hoodMesh.castShadow = true; hoodMesh.receiveShadow = true; hoodMesh.name = 'HairHood';
+    model.add(hoodMesh);
+    model.traverse(o => { if (o.isMesh && o !== hoodMesh && /hair/i.test(o.name || '')) o.visible = false; });
+
     // Hair has to be a distinctly darker value than the skin or it does not read as hair at all:
     // a shade of the face colour reads as a bald head with a band across it. Grey stays grey.
     let colour = new THREE.Color(0x241812);
@@ -112,6 +216,7 @@ export function makeActor(key, opts = {}){
       m.castShadow = true; m.receiveShadow = true; m.name = name; model.add(m); return m;
     };
     if (hairMeshes.length && !capped && !builtHair) {
+      for (const h of hairMeshes) h.visible = false;
       const headWorld = new THREE.Box3().setFromObject(headMesh);
       const headW = headWorld.max.x - headWorld.min.x;
       const headD = headWorld.max.z - headWorld.min.z;
@@ -122,7 +227,8 @@ export function makeActor(key, opts = {}){
         headWorld.max.y + headH * 0.02,
         (headWorld.max.z + headWorld.min.z) / 2);
       for (const h of hairMeshes) {
-        h.visible = true;
+        // the hood above is the hair now: the vendored caps read as a cap on a skull from behind
+        h.visible = false;
         const b0 = new THREE.Box3().setFromObject(h);
         const w0 = b0.max.x - b0.min.x, d0 = b0.max.z - b0.min.z;
         if (w0 > 0 && d0 > 0) h.scale.set((headW * 0.99) / w0, 0.85, (headD * 1.04) / d0);
@@ -163,7 +269,8 @@ export function makeActor(key, opts = {}){
       }
       // The mesh has a hole at the crown - the skull showed through it from behind. A filler
       // facet in the hair colour sits just under the mesh's surface, so a gap reads as hair.
-      facet(hs.x * 0.80, hs.y * 0.30, hs.z * 0.86, hc.x, hb.max.y - hs.y * 0.26, hc.z - hs.z * 0.02, 0, 'HairFill');
+      // the crown hole is the hood's job now; a filler facet on top of it only ever read as a
+      // second slab lying on the head
     } else if (builtHair) {
       // A built cap of hair for the actor the grey mesh leaves bald on top: one mass over the
       // skull, a fringe that meets the brow, temples, and a nape that stops at the jaw line.

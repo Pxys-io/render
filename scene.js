@@ -2725,6 +2725,38 @@ function checkSubject(s){
   { const who=ACT[s.subject]; const g=who?(who()&&(who().group||who())):null; if(g) g.updateWorldMatrix(true,true); }
   const who0=ACT[s.subject]; const sg=who0?(who0()&&(who0().group||who0())):null;
   if(headHitsCaption(q.p,h,sg)) return `subject "${s.subject}" head is under the caption band`;
+  // a limb that leaves the frame sideways is a clip, not a crop. The loop below samples the body
+  // from 10% up, so a shoe below its lowest sample could sit half outside the frame and the shot
+  // passed - which is how the clipped shoe at 146.54 got through. Horizontal only: a body that
+  // runs off the bottom edge is a framing choice, a body that runs off the side is an accident.
+  // the extremities by name: both shoes (the bottom of each leg group) and both hands. A shoe or a
+  // hand outside the frame is the same accident as a shoulder at the edge, and sampling up the
+  // body's centre line can miss it entirely.
+  {
+    const actor = who0 ? who0() : null;
+    const pts = [];
+    try{
+      for(const lg of [actor && actor.legL, actor && actor.legR]){
+        if(!lg) continue;
+        const b = new THREE.Box3().setFromObject(lg);
+        pts.push(b.min.clone());
+      }
+      sg && sg.traverse(o=>{
+        if(o.isMesh && /handmesh/i.test(o.name||'')) pts.push(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()));
+      });
+    }catch(e){}
+    for(const w of pts){
+      const p = w.project(cam);
+      if(p.z<1 && Math.abs(p.x)>0.96 && Math.abs(p.y)<=0.98 && unoccluded(w,sg))
+        return `subject "${s.subject}" has an extremity outside the frame (ndc ${p.x.toFixed(2)}, ${p.y.toFixed(2)})`;
+    }
+  }
+  for(const f of [0.02,0.06,0.15,0.3,0.5,0.7,0.9]){
+    const w=q.p.clone(); w.y=q.p.y+h*f;
+    const p=w.project(cam);
+    if(p.z<1 && Math.abs(p.x)>0.96 && Math.abs(p.y)<=0.98 && unoccluded(w,sg))
+      return `subject "${s.subject}" is clipped by the frame edge at ${Math.round(f*100)}% of the body (ndc x ${p.x.toFixed(2)})`;
+  }
   for(let i=0;i<5;i++){
     const w=q.p.clone(); w.y=q.p.y+h*(0.1+0.2*i);
     const p=w.project(cam);
