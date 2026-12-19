@@ -97,16 +97,19 @@ SH.qh_strike=(t,D)=>{
   bellRings(t, V(-14,25.2,18), 0.9, 0.8);
   // the shot needs a subject: a rope from the bell into the square and the boy hauling on it
   if(!tower.userData.rope){
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,17,6),M(0x6a5a3a,{roughness:0.9}));
-    r.position.set(0, belY+0.2-8.5, 0); tower.add(r); tower.userData.rope=r;
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,21,6),M(0x6a5a3a,{roughness:0.9}));
+    r.position.set(-14, 15.5, 20.4); world.add(r); tower.userData.rope=r;   // hangs down the tower face, in the open
   }
   hideCrowd(); showOnlyQH([qh15]);
-  pose(qh15,-14.0,22.6,Math.PI,2.4);
+  pose(qh15,-14.0,22.6,0,2.4);                 // front is -Z: rotation 0 faces the lens
+
   qh15.armL.rotation.x=-2.55; qh15.armR.rotation.x=-2.55; qh15.head.rotation.x=-0.42;
   setFace(qh15,'flat',t);
   const k=smooth(clamp(t/D,0,1));
   const pl=(typeof planCam==='function')?planCam({subj:'boy',lens:35,fill:0.60,yaw:0.22,move:'pull',aim:0.62}):null;
-  if(pl){ cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
+  if(pl){ // tilt up a little so the rope is in the shot above him, and keep his face clear of the caption
+    pl.t0.y+=0.55; pl.t1.y+=0.55; pl.p0.y+=0.15; pl.p1.y+=0.15;
+    cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
   else { setCam(V(-8.0,3.2,10.0), V(-14,17.0,18), 50); }
 };
 // 9. the town stops

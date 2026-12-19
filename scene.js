@@ -1798,16 +1798,19 @@ SH.qh_strike=(t,D)=>{
   bellRings(t, V(-14,25.2,18), 0.9, 0.8);
   // the shot needs a subject: a rope from the bell into the square and the boy hauling on it
   if(!tower.userData.rope){
-    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,17,6),M(0x6a5a3a,{roughness:0.9}));
-    r.position.set(0, belY+0.2-8.5, 0); tower.add(r); tower.userData.rope=r;
+    const r=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,21,6),M(0x6a5a3a,{roughness:0.9}));
+    r.position.set(-14, 15.5, 20.4); world.add(r); tower.userData.rope=r;   // hangs down the tower face, in the open
   }
   hideCrowd(); showOnlyQH([qh15]);
-  pose(qh15,-14.0,22.6,Math.PI,2.4);
+  pose(qh15,-14.0,22.6,0,2.4);                 // front is -Z: rotation 0 faces the lens
+
   qh15.armL.rotation.x=-2.55; qh15.armR.rotation.x=-2.55; qh15.head.rotation.x=-0.42;
   setFace(qh15,'flat',t);
   const k=smooth(clamp(t/D,0,1));
   const pl=(typeof planCam==='function')?planCam({subj:'boy',lens:35,fill:0.60,yaw:0.22,move:'pull',aim:0.62}):null;
-  if(pl){ cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
+  if(pl){ // tilt up a little so the rope is in the shot above him, and keep his face clear of the caption
+    pl.t0.y+=0.55; pl.t1.y+=0.55; pl.p0.y+=0.15; pl.p1.y+=0.15;
+    cam.position.copy(pl.p0); cam.lookAt(pl.t0); cam.fov=pl.fov; cam.updateProjectionMatrix(); shake(t,0.006); }
   else { setCam(V(-8.0,3.2,10.0), V(-14,17.0,18), 50); }
 };
 // 9. the town stops
@@ -2357,7 +2360,22 @@ function resolveSubject(id){
   if(who){ const a=who(); if(!a) return null; const g=a.group||a; if(!g.visible) return null; }
   return subjPoint(id);
 }
-function inFramePoint(p,h){
+// is this point actually visible from the lens, or is something nearer in the way?
+function unoccluded(world, subjGroup){
+  if(!window.SCENE || !window.SCENE.scene) return true;
+  try{
+    const dir=world.clone().sub(cam.position); const dist=dir.length(); if(dist<0.05) return true;
+    _ray.set(cam.position, dir.normalize()); _ray.far=dist-0.05;
+    const hits=_ray.intersectObject(window.SCENE.scene, true).filter(h=>{
+      const o=h.object;
+      if(!o.geometry || !o.visible || !o.material || o.material.opacity===0) return false;
+      let n=o; while(n){ if(subjGroup && n===subjGroup) return false; n=n.parent; }
+      return true;
+    });
+    return !hits.length || hits[0].distance >= dist-0.06;
+  }catch(e){ return true; }
+}
+function inFramePoint(p,h,subjGroup){
   // a sliver of a shoulder at the edge is not a subject in frame: at least two of the five
   // samples up the body have to land inside the frame
   cam.updateMatrixWorld(true);
@@ -2365,7 +2383,7 @@ function inFramePoint(p,h){
   for(let i=0;i<5;i++){
     const w=p.clone(); w.y=p.y+h*(0.1+0.2*i);
     const q=w.project(cam);
-    if(q.z<1 && Math.abs(q.x)<=0.92 && Math.abs(q.y)<=0.95) n++;
+    if(q.z<1 && Math.abs(q.x)<=0.92 && Math.abs(q.y)<=0.95 && unoccluded(w,subjGroup)) n++;
   }
   return n>=2;
 }
@@ -2378,7 +2396,7 @@ function checkSubject(s){
       c.group.updateWorldMatrix(true,true);
       const v=new THREE.Vector3(); c.group.getWorldPosition(v);
       let hh=1.8; try{ const b=new THREE.Box3().setFromObject(c.group); const d=b.max.y-b.min.y; if(d>0.2&&d<6) hh=d; }catch(e){}
-      if(inFramePoint(v,hh)) return null;
+      if(inFramePoint(v,hh,c.group)) return null;
     }
     return `subject "crowd" is not in frame (${vis.length} on stage, none visible)`;
   }
@@ -2388,10 +2406,12 @@ function checkSubject(s){
   // some part of the subject has to be in frame: sample up the body, so a close-up that
   // frames only the head is not failed for having the feet outside the bottom edge
   const h=q.h||1.8; let best=null;
+  { const who=ACT[s.subject]; const g=who?(who()&&(who().group||who())):null; if(g) g.updateWorldMatrix(true,true); }
+  const who0=ACT[s.subject]; const sg=who0?(who0()&&(who0().group||who0())):null;
   for(let i=0;i<5;i++){
     const w=q.p.clone(); w.y=q.p.y+h*(0.1+0.2*i);
     const p=w.project(cam);
-    if(p.z<1 && Math.abs(p.x)<=0.98 && Math.abs(p.y)<=0.98) return null;
+    if(p.z<1 && Math.abs(p.x)<=0.92 && Math.abs(p.y)<=0.95 && unoccluded(w,sg)) return null;
     if(!best || Math.abs(p.x)+Math.abs(p.y) < Math.abs(best.x)+Math.abs(best.y)) best=p;
   }
   return `subject "${s.subject}" is not in frame (nearest ndc ${best.x.toFixed(2)}, ${best.y.toFixed(2)})`;
