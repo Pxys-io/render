@@ -40,8 +40,8 @@ SH.boy_guilt=(t,D)=>{
 SH.bedroom_rain=(t,D)=>{
   setVisible(false,false,false,true); hideCrowd(); rain.visible=false;
   showOnly([boy]); nightRig();
-  boy.group.rotation.set(0,0.75,0);
-  boy.group.position.set(0.86+BED_POS.x,0.70,0.95+BED_POS.z);
+  boy.group.rotation.set(0,2.35,0);
+  boy.group.position.set(1.75+BED_POS.x,0.62,0.55+BED_POS.z);
   boy.legL.rotation.x=-1.35; boy.legR.rotation.x=-1.35;
   boy.head.rotation.x=0.10; boy.head.rotation.y=0.35;
   boy.armL.rotation.x=0.4; boy.armR.rotation.x=-0.3;
@@ -50,7 +50,7 @@ SH.bedroom_rain=(t,D)=>{
   keyL.position.set(-6,10,-4);
   faceKeyL.intensity=1.6; faceKeyL.position.set(0.2+BED_POS.x,1.7,-0.4+BED_POS.z); faceKeyL.color.setHex(0xffb070);
   const k=smooth(clamp(t/D,0,1));
-  camIn(BED_POS,V(-1.95,1.95,2.00), V(0.55,1.55,-0.55), 64); shake(t,0.003);
+  camIn(BED_POS,V(0.95,1.72,1.35), V(-0.45,1.78,-2.10), 46); shake(t,0.003);
   // lightning
   const fl=Math.max(0,Math.sin(t*1.1)-0.86)*7;
   hemi.intensity=0.32+fl*0.5; keyL.intensity=0.5+fl*1.6;
