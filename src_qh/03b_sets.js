@@ -79,10 +79,14 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
       const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);
       // window grid on the street face
       const wm=new THREE.MeshStandardMaterial({color:0x3a4a58,roughness:0.3,metalness:0.5});
+      const fm2=M(0xdcd6cc,{roughness:0.9});
       const rows=Math.floor(h/3.2), colsN=3;
       for(let r=0;r<rows;r++) for(let c=0;c<colsN;c++){
         const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+ (c+1)*(d/(colsN+1));
-        box(0.1,1.3,1.0,wm,wx,wy,wz,city);
+        box(0.12,1.5,1.2,fm2,wx+side*0.02,wy,wz,city);        // frame surround
+        box(0.10,1.30,1.00,wm,wx,wy,wz,city);                  // glass, set inside the frame
+        box(0.22,0.09,1.34,fm2,wx-side*0.04,wy-0.79,wz,city);  // sill
+        box(0.14,0.06,0.05,M(0xb8b2a8,{roughness:0.9}),wx-side*0.06,wy,wz,city); // mullion
       }
     }
   }
@@ -115,8 +119,9 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   box(6.0,2.2,0.2,new THREE.MeshStandardMaterial({color:0x2a3a44,roughness:0.25,metalness:0.5}),0,1.5,0.22,shop);
   // a few planters
   for(const x of [-6,2,7]){
-    box(1.2,0.7,1.2,M(0x8a8a84,{roughness:0.95}),x,0.35,4.0,city);
-    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),M(0x3f6a3a,{roughness:0.95}));
-    bush.position.set(x,0.95,4.0); city.add(bush);
+    box(1.0,0.6,1.0,M(0x8a8a84,{roughness:0.95}),x,0.30,6.6,city);
+    cyl(0.06,0.08,0.5,6,M(0x5a4a34,{roughness:0.9}),x,0.82,6.6,city);
+    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.38,10,8),M(0x3f6a3a,{roughness:0.95}));
+    bush.scale.set(1,0.8,1); bush.position.set(x,1.16,6.6); city.add(bush);
   }
 }

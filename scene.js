@@ -10,6 +10,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, hairReady } from './src_shared/hair_real.js';
+
+// vendored CC0 hair meshes (assets/hair/, licence per file in assets/hair/CREDITS.md).
+// Loaded before anything is built, so avatar() can attach hair synchronously.
+const HAIR_N = await loadHairLibrary('assets/hair/');
+const HAIR_ALIAS = { bowl:'buzzed', sidepart:'simple_parted', bun:'buns', ponytail:'ponytail',
+  crop:'buzzed', curls:'long', braids:'dread_ponytail', hatover:'ranger_hood', bald:'buzzed' };
+const hairId = (s) => (s && (HAIR_ALIAS[s] || s)) || 'buzzed';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -103,17 +111,37 @@ const WOOD = cvTex(256,256,(g,w,h)=>{
   }
 });
 WOOD.wrapS=WOOD.wrapT=THREE.RepeatWrapping;
-const COBBLE = cvTex(512,512,(g,w,h)=>{
-  g.fillStyle='#7a746a'; g.fillRect(0,0,w,h);
+const COBBLE = cvTex(1024,1024,(g,w,h)=>{
+  g.fillStyle='#6b665d'; g.fillRect(0,0,w,h);
   const R=seeded(51);
-  for(let y=0;y<h;y+=40){
-    const off=(y/40)%2?24:0;
-    for(let x=-48;x<w;x+=52){
-      const v=0.8+R()*0.45;
-      g.fillStyle=`rgb(${Math.round(168*v)},${Math.round(162*v)},${Math.round(150*v)})`;
-      g.beginPath(); g.ellipse(x+off+24,y+20,22,15,0,0,7); g.fill();
-      g.fillStyle='rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(x+off+20,y+14,14,7,0,0,7); g.fill();
+  let y=0;
+  while(y<h){
+    const rh=40+Math.round(R()*18);
+    let x=-70+Math.round(R()*40);
+    while(x<w){
+      const sw=46+Math.round(R()*26);
+      const v=0.80+R()*0.36;                        // tighter value spread
+      const warm=(R()-0.5)*0.12;
+      const r=Math.round(150*v*(1+warm)), gg=Math.round(146*v), b=Math.round(136*v*(1-warm*0.7));
+      g.fillStyle=`rgb(${r},${gg},${b})`;
+      // polygonal stone: a rounded rectangle, not a circle, so the joints are thin
+      const x0=x+1, y0=y+1, w0=sw-3, h0=rh-3, rad=Math.min(9, w0*0.3);
+      g.beginPath();
+      g.moveTo(x0+rad,y0); g.lineTo(x0+w0-rad,y0); g.quadraticCurveTo(x0+w0,y0,x0+w0,y0+rad);
+      g.lineTo(x0+w0,y0+h0-rad); g.quadraticCurveTo(x0+w0,y0+h0,x0+w0-rad,y0+h0);
+      g.lineTo(x0+rad,y0+h0); g.quadraticCurveTo(x0,y0+h0,x0,y0+h0-rad);
+      g.lineTo(x0,y0+rad); g.quadraticCurveTo(x0,y0,x0+rad,y0);
+      g.closePath(); g.fill();
+      g.fillStyle='rgba(255,255,255,0.045)'; g.fillRect(x0+3,y0+2,w0-6,3);
+      g.fillStyle='rgba(0,0,0,0.10)'; g.fillRect(x0+3,y0+h0-4,w0-6,3);
+      x+=sw+1+Math.round(R()*3);
     }
+    y+=rh+1;
+  }
+  for(let i=0;i<6000;i++){
+    const a=0.015+R()*0.05;
+    g.fillStyle=(R()>0.5?`rgba(0,0,0,${a})`:`rgba(235,232,220,${a*0.6})`);
+    g.fillRect(R()*w,R()*h,1+R()*3,1+R()*3);
   }
 });
 COBBLE.wrapS=COBBLE.wrapT=THREE.RepeatWrapping;
@@ -484,24 +512,31 @@ function avatar(cfg){
   rbox(0.09,0.08,0.03,0.012,metalM,0,hipY+0.10,torsoD*0.54,g);                // buckle
   for(let i=0;i<3;i++){ rbox(0.022,0.022,0.02,0.008,metalM,0,hipY+torsoH*0.72-i*0.13,torsoD/2+0.005,g); }
   // ---- head
-  const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headS/2+0.10,0); g.add(head);
-  { // single tapered head: bottom vertices pulled in so the jaw flows into the cheek
-    const geo=new RoundedBoxGeometry(headS*0.90,headS*1.06,headS*1.00,3,headS*0.10);
+  // head: taller than wide and rounded, which is what vendored hair shells expect.
+  // proportions taken from hair/real-meshes (HEADW = HEAD/1.35, HEADD = HEADW*1.15, bevel 0.30 of width)
+  const headH=headS*1.06, headW=headH/1.35, headD=headW*1.15;
+  const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headH/2+0.10,0); g.add(head);
+  head.userData.headSize=headH; head.userData.headWidth=headW; head.userData.headDepth=headD;
+  head.userData.hairColor=cfg.hair??0x2a1a12;
+  {
+    const geo=new RoundedBoxGeometry(headW,headH,headD,8,headW*0.30);
     const pos=geo.attributes.position;
-    for(let i=0;i<pos.count;i++){
+    for(let i=0;i<pos.count;i++){                 // a little jaw taper, on top of the bevel
       const y=pos.getY(i);
-      if(y<0){ const k=1+ (y/(headS*0.53))*0.30; pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*(0.5+ (k*0.5)) ); }
+      if(y<0){ const k=1+(y/(headH*0.5))*0.12; pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*(0.6+k*0.4)); }
     }
     pos.needsUpdate=true; geo.computeVertexNormals();
     const hm2=new THREE.Mesh(geo,skin); hm2.castShadow=true; hm2.receiveShadow=true; head.add(hm2);
   }
   const FS=headS/0.54;                                                 // face features scale with the head
-  rbox(0.09*FS,0.11*FS,0.09*FS,0.03,skin,0,-0.045*FS,headS/2+0.02*FS,head);   // nose
-  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,-headS/2-0.005,0.01,0,head);   // ear L
-  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,headS/2+0.005,0.01,0,head);    // ear R
-  // hair: crown + back mass + side tufts
-  addHair(head, cfg.hairStyle||'bowl', cfg.hair??0x2a1a12, headS);
-  const fz=headS/2+0.010;
+  rbox(0.09*FS,0.11*FS,0.09*FS,0.03,skin,0,-0.045*FS,headD/2+0.02*FS,head);   // nose
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,-headW/2-0.005,0.01,0,head);   // ear L
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,headW/2+0.005,0.01,0,head);    // ear R
+  // hair: vendored CC0 meshes, fitted by the library
+  const hid=hairId(cfg.hairId||cfg.hairStyle);
+  applyHair(head, hid, cfg.hairSeed??((cfg.seed??7)+3));
+  if(cfg.beardId) applyFacePiece(head, cfg.beardId, cfg.hairSeed??3);
+  const fz=headD/2+0.010;
   const mkQuad=(w,h,mat,x,y)=>{
     const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
     q.position.set(x,y,fz); q.userData.facePart=true; head.add(q); return q;
@@ -517,20 +552,33 @@ function avatar(cfg){
   const browL=mkQuad(0.100*FS*(fv.browW??1.0),0.013*FS,browMat,-0.112*FS*eyeGap,0.108*FS+(fv.browY??0));
   const browR=mkQuad(0.088*FS*(fv.browW??0.94),0.012*FS,browMat,0.114*FS*eyeGap,0.100*FS+(fv.browY??0));
   browL.userData.tilt=0.10; browR.userData.tilt=-0.03;
+  // vendored eyebrow meshes replace the flat bars, which read as heavy at close range
+  if(applyBrows(head, cfg.browKind||'regular', cfg.hairSeed??3)){ browL.visible=false; browR.visible=false; }
   const mouthMat=new THREE.MeshBasicMaterial({map:faceTexMouth(0.1,0),transparent:true,depthWrite:false});
   const mouth=mkQuad(0.20*FS*mouthW,0.13*FS,mouthMat,0,-0.145*FS);
   // ---- arms: upper, forearm, cuff, hand, thumb
   const mkArm=(x)=>{
     const a=new THREE.Group(); a.position.set(x,hipY+torsoH-0.05,0); g.add(a);
-    rbox(0.215,0.32,0.235,0.055,cloth,0,-0.14,0,a);            // upper arm
-    rbox(0.175,0.28,0.195,0.045,cloth,0,-0.42,0,a);            // forearm, narrower
+    { // one tapered limb: wide at the shoulder, narrow at the wrist, no seam
+      const geo=new RoundedBoxGeometry(0.215,0.62,0.235,3,0.055);
+      const pos=geo.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i);
+        const t=(y/0.31);                        // +1 shoulder, -1 wrist
+        const k=0.86+0.14*t;
+        pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*k);
+      }
+      pos.needsUpdate=true; geo.computeVertexNormals();
+      const limb=new THREE.Mesh(geo,cloth); limb.position.set(0,-0.30,0);
+      limb.castShadow=true; limb.receiveShadow=true; a.add(limb);
+    }
     rbox(0.195,0.055,0.215,0.02,trim,0,-0.565,0,a);            // cuff
     rbox(0.150,0.145,0.170,0.04,skin,0,-0.655,0.005,a);        // hand
     rbox(0.045,0.085,0.055,0.018,skin,0.080,-0.635,0.02,a);    // thumb
     return a;
   };
   const armL=mkArm(-(torsoW*0.5+0.055)), armR=mkArm(torsoW*0.5+0.055);
-  if(cfg.cap){
+  if(cfg.cap && cfg.hatsOnHair){
     const cm=clothMat(cfg.cap,{roughness:0.8});
     rbox(headS*1.07,0.15,headS*1.07,0.055,cm,0,headS*0.50,0,head).userData.facePart=true;
     rbox(headS*1.00,0.055,headS*0.46,0.025,cm,0,headS*0.445,headS*0.33,head).userData.facePart=true;
@@ -648,7 +696,7 @@ function updateSea(t,amp=1){
 const world=new THREE.Group(); scene.add(world);
 const ground=new THREE.Group(); world.add(ground);
 const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughness:0.95});
-deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(52,26); deckMat.map.needsUpdate=true;
+deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(34,17); deckMat.map.needsUpdate=true;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
 wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;
@@ -1301,10 +1349,14 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
       const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);
       // window grid on the street face
       const wm=new THREE.MeshStandardMaterial({color:0x3a4a58,roughness:0.3,metalness:0.5});
+      const fm2=M(0xdcd6cc,{roughness:0.9});
       const rows=Math.floor(h/3.2), colsN=3;
       for(let r=0;r<rows;r++) for(let c=0;c<colsN;c++){
         const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+ (c+1)*(d/(colsN+1));
-        box(0.1,1.3,1.0,wm,wx,wy,wz,city);
+        box(0.12,1.5,1.2,fm2,wx+side*0.02,wy,wz,city);        // frame surround
+        box(0.10,1.30,1.00,wm,wx,wy,wz,city);                  // glass, set inside the frame
+        box(0.22,0.09,1.34,fm2,wx-side*0.04,wy-0.79,wz,city);  // sill
+        box(0.14,0.06,0.05,M(0xb8b2a8,{roughness:0.9}),wx-side*0.06,wy,wz,city); // mullion
       }
     }
   }
@@ -1337,17 +1389,18 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   box(6.0,2.2,0.2,new THREE.MeshStandardMaterial({color:0x2a3a44,roughness:0.25,metalness:0.5}),0,1.5,0.22,shop);
   // a few planters
   for(const x of [-6,2,7]){
-    box(1.2,0.7,1.2,M(0x8a8a84,{roughness:0.95}),x,0.35,4.0,city);
-    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.55,10,8),M(0x3f6a3a,{roughness:0.95}));
-    bush.position.set(x,0.95,4.0); city.add(bush);
+    box(1.0,0.6,1.0,M(0x8a8a84,{roughness:0.95}),x,0.30,6.6,city);
+    cyl(0.06,0.08,0.5,6,M(0x5a4a34,{roughness:0.9}),x,0.82,6.6,city);
+    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.38,10,8),M(0x3f6a3a,{roughness:0.95}));
+    bush.scale.set(1,0.8,1); bush.position.set(x,1.16,6.6); city.add(bush);
   }
 }
 // ================================================================ CAST
 const CAST={};
-const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral'});
-const grandad=avatar({skin:0xd8ab86,cloth:0x2a3446,pants:0x22262e,hair:0xa8a49a,shoe:0x14161a,cap:0x24282e,beard:0xb4b0a6,scale:1.0,expr:'flat'});
-const father=avatar({skin:0xe2b189,cloth:0x5a4632,pants:0x2a2620,hair:0x2a1e16,shoe:0x1a1612,cap:0x3a3026,scale:1.02,expr:'flat'});
-const ringer=avatar({skin:0xe0b48c,cloth:0x23282e,pants:0x1a1c22,hair:0x2a2018,shoe:0x121216,scale:1.02,expr:'flat'});
+const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral',hairId:'short_punk',hairSeed:11});
+const grandad=avatar({skin:0xd8ab86,cloth:0x2a3446,pants:0x22262e,hair:0xa8a49a,shoe:0x14161a,cap:0x24282e,beard:0xb4b0a6,scale:1.0,expr:'flat',hairId:'buzzed',beardId:'beard',hairSeed:5});
+const father=avatar({skin:0xe2b189,cloth:0x5a4632,pants:0x2a2620,hair:0x2a1e16,shoe:0x1a1612,cap:0x3a3026,scale:1.02,expr:'flat',hairId:'simple_parted',hairSeed:3});
+const ringer=avatar({skin:0xe0b48c,cloth:0x23282e,pants:0x1a1c22,hair:0x2a2018,shoe:0x121216,scale:1.02,expr:'flat',hairId:'upcomb',hairSeed:9});
 const cast=[boy,grandad,father,ringer];
 cast.forEach(a=>{a.group.visible=false;scene.add(a.group);});
 
@@ -1368,7 +1421,8 @@ const crowd=[];
       hair:[0x2a1c14,0x4a2a18,0x1a1410,0x6a4a2a][i%4],
       shoe:0x1a1a1e, scale:0.9+((i*7)%5)*0.035,
       expr:'neutral',
-      hairStyle:['bowl','sidepart','bun','ponytail','crop','curls','braids','hatover','bald','bowl'][i%10],
+      hairId:['buzzed','simple_parted','buns','ponytail','short_punk','long','dread_ponytail','side_parting','long_flat','upcomb'][i%10],
+      hairSeed:i*13+2,
       faceVar:{eyeGap:0.92+((i*13)%7)*0.028, eyeScale:0.92+((i*5)%5)*0.045,
                browW:0.9+((i*11)%6)*0.06, mouthW:0.9+((i*3)%5)*0.055, browY:((i*7)%3-1)*0.006}
     };
@@ -1643,7 +1697,7 @@ function placePeds(visible,t){
 }
 
 // the walker: only ever seen as a shape
-const walker=avatar({skin:0x0c0c10,cloth:0x0c0c10,pants:0x0c0c10,hair:0x0c0c10,shoe:0x0c0c10,scale:1.08,expr:'flat'});
+const walker=avatar({skin:0xd6a883,cloth:0x262a34,pants:0x1e2028,hair:0x241a14,shoe:0x14161a,scale:1.08,expr:'flat',hairId:'side_parting',hairSeed:17});
 walker.group.visible=false; scene.add(walker.group);
 // ================================================================ SHOTS A (Quiet Hour)
 const SH={};
@@ -1834,12 +1888,12 @@ SH.qh_hall=(t,D)=>{
   setVisible(false,false,false,false); world.visible=false; hall.visible=true; city.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
   rain.visible=false;
+  const k=smooth(clamp(t/D,0,1));
+  const z=3.4-k*6.6;
   setSky('night'); setFog(0x1a1e2c,0.02);
   hemi.color.setHex(0x5a6a88); hemi.groundColor.setHex(0x2a2620); hemi.intensity=0.85;
   keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.6; rimL.position.set(0.5,3.2,z-4.0); rimL.target.position.set(0,1.2,z); fillL.intensity=0.25;
-  const k=smooth(clamp(t/D,0,1));
   walker.group.visible=true;
-  const z=3.4-k*6.6;
   walker.group.position.set(HALL_POS.x+0.0,0,HALL_POS.z+z);
   walker.group.rotation.y=Math.PI;
   walk(walker,t*0.55,0.9,0.35);
@@ -2070,7 +2124,8 @@ function buildPost(){
   } catch(e) { smaaPass = null; }
   composer.addPass(new OutputPass());
 }
-buildPost();
+const POSTON = new URLSearchParams(location.search).get('post')!=='0';
+if(POSTON) buildPost();
 
 // depth of field follows the subject: focus on the point the camera looks at
 function updateFocus(){
@@ -2134,6 +2189,97 @@ function updateCaptions(t){
   }
 }
 
+// ---- coverage: lens package and the framing helper used by the split shot list
+const LENS={18:67.4,24:53.1,35:37.8,50:27.0,85:16.1};
+const ACT={boy:()=>qh15, mother:()=>mother, father:()=>father, grandad:()=>grandad,
+           ringer:()=>ringer, walker:()=>walker, dog:()=>dog};
+function subjPoint(s){
+  if(s && s.isVector3) return {p:s.clone(), s:1};
+  const a=(typeof s==='string')?(ACT[s]?ACT[s]():null):s;
+  if(!a) return null;
+  const g=a.group||a;
+  g.updateWorldMatrix(true,false);
+  const v=new THREE.Vector3(); g.getWorldPosition(v);
+  return {p:v, s:(a.userData&&a.userData.scale)||g.scale.y||1};
+}
+// frame an actor (or a fixed point) so its whole height fits with margin, then move the lens
+function planCam(spec){
+  const q=subjPoint(spec.subj); if(!q) return null;
+  const p=q.p, h=1.8*q.s;
+  const lens=spec.lens||35, fill=spec.fill||0.62;
+  const f=LENS[lens]*Math.PI/180;
+  const d0=spec.dist ?? (h/fill)/(2*Math.tan(f/2));
+  const yaw=spec.yaw||0;
+  const dir=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+  const perp=new THREE.Vector3(dir.z,0,-dir.x);
+  const aim=spec.aim??0.55, lift=spec.lift??0.16;
+  const cy=p.y+h*(aim+lift);
+  const p0=new THREE.Vector3(p.x,cy,p.z).addScaledVector(dir,d0);
+  const move=spec.move||'push';
+  const p1 = move==='pan'  ? p0.clone().addScaledVector(perp, d0*0.20)
+           : move==='pull' ? p0.clone().addScaledVector(dir,  d0*0.15)
+           : move==='rise' ? p0.clone().add(new THREE.Vector3(0, h*0.10, 0))
+           :                 p0.clone().addScaledVector(dir, -d0*0.13);
+  const t0=new THREE.Vector3(p.x, p.y+h*aim, p.z);
+  const t1=t0.clone().add(new THREE.Vector3(0, move==='rise'?h*0.06:0, 0));
+  return {p0,p1,t0,t1,fov:LENS[lens]};
+}
+// per beat: m = medium coverage, c = close coverage
+const CAMV={
+  qh_square:      {m:{subj:'crowd', lens:35, fill:0.66, yaw:0.25, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.42, yaw:0.15}},
+  qh_clock:       {m:{subj:new THREE.Vector3(-14,11.5,21.4), lens:50, fill:0.55, dist:9.0, move:'push'},
+                   c:{subj:new THREE.Vector3(-14,11.5,21.4), lens:85, fill:0.40, dist:7.5, move:'rise'}},
+  qh_crowd:       {m:{subj:'crowd', lens:35, fill:0.55, yaw:0.5, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.40, yaw:0.6}},
+  qh_shoulder:    {m:{subj:'mother',lens:35, fill:0.60, yaw:1.9, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:2.3}},
+  qh_boy_face:    {m:{subj:'boy',   lens:50, fill:0.45, yaw:0.35, move:'push'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.3}},
+  qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.62, yaw:0.5, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.40, yaw:1.1}},
+  qh_dog:         {m:{subj:'dog',   lens:35, fill:0.50, yaw:0.8, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:0.2}},
+  qh_strike:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:2.6, move:'push'},
+                   c:{subj:new THREE.Vector3(0,9.0,20.0), lens:50, fill:0.50, dist:12, move:'rise'}},
+  qh_frozen:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:1.2, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.9}},
+  qh_run:         {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.4, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:-0.5}},
+  qh_run_faces:   {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.3, move:'pan'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:0.9}},
+  qh_fountain:    {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.9, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.40, yaw:1.6}},
+  qh_faces:       {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.2, move:'push'},
+                   c:{subj:'mother',lens:85, fill:0.30, yaw:0.6}},
+  qh_thaw:        {m:{subj:'crowd', lens:35, fill:0.60, yaw:1.8, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.2}},
+  qh_walk_home:   {m:{subj:'boy',   lens:35, fill:0.56, yaw:2.4, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.38, yaw:2.0}},
+  qh_hall:        {m:{subj:'walker',lens:35, fill:0.60, yaw:0.0, move:'push'},
+                   c:{subj:'walker',lens:50, fill:0.40, yaw:0.0}},
+  qh_door:        {m:{subj:'walker',lens:50, fill:0.45, yaw:0.5, move:'push'},
+                   c:{subj:'walker',lens:85, fill:0.32, yaw:0.5}},
+  qh_flour:       {m:{subj:'mother',lens:35, fill:0.58, yaw:1.0, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.4}},
+  qh_yard:        {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.8, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.38, yaw:1.4}},
+  qh_mother_close:{m:{subj:'mother',lens:50, fill:0.42, yaw:1.2, move:'push'},
+                   c:{subj:'mother',lens:85, fill:0.30, yaw:0.6}},
+  qh_boy_listen:  {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.4, move:'push'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.2}},
+  qh_city:        {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.2, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.0}},
+  qh_city_pass:   {m:{subj:'boy',   lens:35, fill:0.52, yaw:1.6, move:'pan'},
+                   c:{subj:'walker',lens:50, fill:0.38, yaw:0.6}},
+  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.9, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.5}},
+  qh_footsteps:   {m:{subj:'walker',lens:35, fill:0.55, yaw:1.1, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.7}},
+  qh_pair:        {m:{subj:'boy',   lens:35, fill:0.55, yaw:1.4, move:'pull'},
+                   c:{subj:'mother',lens:50, fill:0.36, yaw:0.8}},
+};
+
 function shotAt(t){
   let i=0;
   for(let k=0;k<TL.shots.length;k++){ if(t>=TL.shots[k].start-0.001) i=k; }
@@ -2150,8 +2296,26 @@ window.renderAt=(t)=>{
   peds.forEach(p=>{ p.group.visible=false; }); walker.group.visible=false;
   boats.forEach(b=>{ b.visible=true; });
   winMats.forEach(m=>{ m.emissiveIntensity=2.2; });
-  const fn=SH[s.name]||SH.harbour_wide;
+  const base=s.base||s.name;
+  const fn=SH[base]||SH.harbour_wide;
   fn(local,D);
+  if(s.v){                                   // coverage shot: the beat stages, the lens is ours
+    const cv=CAMV[base];
+    const a=(typeof (s.v===1?cv&&cv.m:c&&cv.c)==='object')?null:null;
+    if(cv){
+      const spec=s.v===1?cv.m:cv.c;
+      const plan=planCam(spec);
+      const who=(typeof spec.subj==='string')?ACT[spec.subj]&&ACT[spec.subj]():null;
+      const onStage=!who || (who.group? who.group.visible : who.visible);
+      if(plan && onStage){
+        const k=smooth(clamp(local/Math.max(D,0.001),0,1));
+        cam.position.lerpVectors(plan.p0,plan.p1,k);
+        cam.up.set(0,1,0);
+        const tg=plan.t0.clone().lerp(plan.t1,k);
+        cam.lookAt(tg); cam.fov=plan.fov; cam.updateProjectionMatrix();
+      }
+    }
+  }
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
@@ -2169,7 +2333,7 @@ function fadeOpacity(t){
 fetch('/timeline.json').then(r=>r.json()).then(j=>{
   TL=j; buildCaptions();
   try{ addContactShadows(world,2.4); }catch(e){}
-  window.SHOTNAMES=()=>TL.shots.map(s=>[s.name,s.start,s.end]);
+  window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 

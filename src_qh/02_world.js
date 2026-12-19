@@ -34,7 +34,7 @@ function updateSea(t,amp=1){
 const world=new THREE.Group(); scene.add(world);
 const ground=new THREE.Group(); world.add(ground);
 const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughness:0.95});
-deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(52,26); deckMat.map.needsUpdate=true;
+deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(34,17); deckMat.map.needsUpdate=true;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
 wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;

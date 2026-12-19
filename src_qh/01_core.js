@@ -10,6 +10,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { loadHairLibrary, applyHair, applyBrows, applyFacePiece, hairReady } from './src_shared/hair_real.js';
+
+// vendored CC0 hair meshes (assets/hair/, licence per file in assets/hair/CREDITS.md).
+// Loaded before anything is built, so avatar() can attach hair synchronously.
+const HAIR_N = await loadHairLibrary('assets/hair/');
+const HAIR_ALIAS = { bowl:'buzzed', sidepart:'simple_parted', bun:'buns', ponytail:'ponytail',
+  crop:'buzzed', curls:'long', braids:'dread_ponytail', hatover:'ranger_hood', bald:'buzzed' };
+const hairId = (s) => (s && (HAIR_ALIAS[s] || s)) || 'buzzed';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -103,17 +111,37 @@ const WOOD = cvTex(256,256,(g,w,h)=>{
   }
 });
 WOOD.wrapS=WOOD.wrapT=THREE.RepeatWrapping;
-const COBBLE = cvTex(512,512,(g,w,h)=>{
-  g.fillStyle='#7a746a'; g.fillRect(0,0,w,h);
+const COBBLE = cvTex(1024,1024,(g,w,h)=>{
+  g.fillStyle='#6b665d'; g.fillRect(0,0,w,h);
   const R=seeded(51);
-  for(let y=0;y<h;y+=40){
-    const off=(y/40)%2?24:0;
-    for(let x=-48;x<w;x+=52){
-      const v=0.8+R()*0.45;
-      g.fillStyle=`rgb(${Math.round(168*v)},${Math.round(162*v)},${Math.round(150*v)})`;
-      g.beginPath(); g.ellipse(x+off+24,y+20,22,15,0,0,7); g.fill();
-      g.fillStyle='rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(x+off+20,y+14,14,7,0,0,7); g.fill();
+  let y=0;
+  while(y<h){
+    const rh=40+Math.round(R()*18);
+    let x=-70+Math.round(R()*40);
+    while(x<w){
+      const sw=46+Math.round(R()*26);
+      const v=0.80+R()*0.36;                        // tighter value spread
+      const warm=(R()-0.5)*0.12;
+      const r=Math.round(150*v*(1+warm)), gg=Math.round(146*v), b=Math.round(136*v*(1-warm*0.7));
+      g.fillStyle=`rgb(${r},${gg},${b})`;
+      // polygonal stone: a rounded rectangle, not a circle, so the joints are thin
+      const x0=x+1, y0=y+1, w0=sw-3, h0=rh-3, rad=Math.min(9, w0*0.3);
+      g.beginPath();
+      g.moveTo(x0+rad,y0); g.lineTo(x0+w0-rad,y0); g.quadraticCurveTo(x0+w0,y0,x0+w0,y0+rad);
+      g.lineTo(x0+w0,y0+h0-rad); g.quadraticCurveTo(x0+w0,y0+h0,x0+w0-rad,y0+h0);
+      g.lineTo(x0+rad,y0+h0); g.quadraticCurveTo(x0,y0+h0,x0,y0+h0-rad);
+      g.lineTo(x0,y0+rad); g.quadraticCurveTo(x0,y0,x0+rad,y0);
+      g.closePath(); g.fill();
+      g.fillStyle='rgba(255,255,255,0.045)'; g.fillRect(x0+3,y0+2,w0-6,3);
+      g.fillStyle='rgba(0,0,0,0.10)'; g.fillRect(x0+3,y0+h0-4,w0-6,3);
+      x+=sw+1+Math.round(R()*3);
     }
+    y+=rh+1;
+  }
+  for(let i=0;i<6000;i++){
+    const a=0.015+R()*0.05;
+    g.fillStyle=(R()>0.5?`rgba(0,0,0,${a})`:`rgba(235,232,220,${a*0.6})`);
+    g.fillRect(R()*w,R()*h,1+R()*3,1+R()*3);
   }
 });
 COBBLE.wrapS=COBBLE.wrapT=THREE.RepeatWrapping;
@@ -484,24 +512,31 @@ function avatar(cfg){
   rbox(0.09,0.08,0.03,0.012,metalM,0,hipY+0.10,torsoD*0.54,g);                // buckle
   for(let i=0;i<3;i++){ rbox(0.022,0.022,0.02,0.008,metalM,0,hipY+torsoH*0.72-i*0.13,torsoD/2+0.005,g); }
   // ---- head
-  const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headS/2+0.10,0); g.add(head);
-  { // single tapered head: bottom vertices pulled in so the jaw flows into the cheek
-    const geo=new RoundedBoxGeometry(headS*0.90,headS*1.06,headS*1.00,3,headS*0.10);
+  // head: taller than wide and rounded, which is what vendored hair shells expect.
+  // proportions taken from hair/real-meshes (HEADW = HEAD/1.35, HEADD = HEADW*1.15, bevel 0.30 of width)
+  const headH=headS*1.06, headW=headH/1.35, headD=headW*1.15;
+  const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headH/2+0.10,0); g.add(head);
+  head.userData.headSize=headH; head.userData.headWidth=headW; head.userData.headDepth=headD;
+  head.userData.hairColor=cfg.hair??0x2a1a12;
+  {
+    const geo=new RoundedBoxGeometry(headW,headH,headD,8,headW*0.30);
     const pos=geo.attributes.position;
-    for(let i=0;i<pos.count;i++){
+    for(let i=0;i<pos.count;i++){                 // a little jaw taper, on top of the bevel
       const y=pos.getY(i);
-      if(y<0){ const k=1+ (y/(headS*0.53))*0.30; pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*(0.5+ (k*0.5)) ); }
+      if(y<0){ const k=1+(y/(headH*0.5))*0.12; pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*(0.6+k*0.4)); }
     }
     pos.needsUpdate=true; geo.computeVertexNormals();
     const hm2=new THREE.Mesh(geo,skin); hm2.castShadow=true; hm2.receiveShadow=true; head.add(hm2);
   }
   const FS=headS/0.54;                                                 // face features scale with the head
-  rbox(0.09*FS,0.11*FS,0.09*FS,0.03,skin,0,-0.045*FS,headS/2+0.02*FS,head);   // nose
-  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,-headS/2-0.005,0.01,0,head);   // ear L
-  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,headS/2+0.005,0.01,0,head);    // ear R
-  // hair: crown + back mass + side tufts
-  addHair(head, cfg.hairStyle||'bowl', cfg.hair??0x2a1a12, headS);
-  const fz=headS/2+0.010;
+  rbox(0.09*FS,0.11*FS,0.09*FS,0.03,skin,0,-0.045*FS,headD/2+0.02*FS,head);   // nose
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,-headW/2-0.005,0.01,0,head);   // ear L
+  rbox(0.05*FS,0.11*FS,0.09*FS,0.022,skin,headW/2+0.005,0.01,0,head);    // ear R
+  // hair: vendored CC0 meshes, fitted by the library
+  const hid=hairId(cfg.hairId||cfg.hairStyle);
+  applyHair(head, hid, cfg.hairSeed??((cfg.seed??7)+3));
+  if(cfg.beardId) applyFacePiece(head, cfg.beardId, cfg.hairSeed??3);
+  const fz=headD/2+0.010;
   const mkQuad=(w,h,mat,x,y)=>{
     const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
     q.position.set(x,y,fz); q.userData.facePart=true; head.add(q); return q;
@@ -517,20 +552,33 @@ function avatar(cfg){
   const browL=mkQuad(0.100*FS*(fv.browW??1.0),0.013*FS,browMat,-0.112*FS*eyeGap,0.108*FS+(fv.browY??0));
   const browR=mkQuad(0.088*FS*(fv.browW??0.94),0.012*FS,browMat,0.114*FS*eyeGap,0.100*FS+(fv.browY??0));
   browL.userData.tilt=0.10; browR.userData.tilt=-0.03;
+  // vendored eyebrow meshes replace the flat bars, which read as heavy at close range
+  if(applyBrows(head, cfg.browKind||'regular', cfg.hairSeed??3)){ browL.visible=false; browR.visible=false; }
   const mouthMat=new THREE.MeshBasicMaterial({map:faceTexMouth(0.1,0),transparent:true,depthWrite:false});
   const mouth=mkQuad(0.20*FS*mouthW,0.13*FS,mouthMat,0,-0.145*FS);
   // ---- arms: upper, forearm, cuff, hand, thumb
   const mkArm=(x)=>{
     const a=new THREE.Group(); a.position.set(x,hipY+torsoH-0.05,0); g.add(a);
-    rbox(0.215,0.32,0.235,0.055,cloth,0,-0.14,0,a);            // upper arm
-    rbox(0.175,0.28,0.195,0.045,cloth,0,-0.42,0,a);            // forearm, narrower
+    { // one tapered limb: wide at the shoulder, narrow at the wrist, no seam
+      const geo=new RoundedBoxGeometry(0.215,0.62,0.235,3,0.055);
+      const pos=geo.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i);
+        const t=(y/0.31);                        // +1 shoulder, -1 wrist
+        const k=0.86+0.14*t;
+        pos.setX(i,pos.getX(i)*k); pos.setZ(i,pos.getZ(i)*k);
+      }
+      pos.needsUpdate=true; geo.computeVertexNormals();
+      const limb=new THREE.Mesh(geo,cloth); limb.position.set(0,-0.30,0);
+      limb.castShadow=true; limb.receiveShadow=true; a.add(limb);
+    }
     rbox(0.195,0.055,0.215,0.02,trim,0,-0.565,0,a);            // cuff
     rbox(0.150,0.145,0.170,0.04,skin,0,-0.655,0.005,a);        // hand
     rbox(0.045,0.085,0.055,0.018,skin,0.080,-0.635,0.02,a);    // thumb
     return a;
   };
   const armL=mkArm(-(torsoW*0.5+0.055)), armR=mkArm(torsoW*0.5+0.055);
-  if(cfg.cap){
+  if(cfg.cap && cfg.hatsOnHair){
     const cm=clothMat(cfg.cap,{roughness:0.8});
     rbox(headS*1.07,0.15,headS*1.07,0.055,cm,0,headS*0.50,0,head).userData.facePart=true;
     rbox(headS*1.00,0.055,headS*0.46,0.025,cm,0,headS*0.445,headS*0.33,head).userData.facePart=true;

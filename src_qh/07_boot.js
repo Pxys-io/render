@@ -36,6 +36,97 @@ function updateCaptions(t){
   }
 }
 
+// ---- coverage: lens package and the framing helper used by the split shot list
+const LENS={18:67.4,24:53.1,35:37.8,50:27.0,85:16.1};
+const ACT={boy:()=>qh15, mother:()=>mother, father:()=>father, grandad:()=>grandad,
+           ringer:()=>ringer, walker:()=>walker, dog:()=>dog};
+function subjPoint(s){
+  if(s && s.isVector3) return {p:s.clone(), s:1};
+  const a=(typeof s==='string')?(ACT[s]?ACT[s]():null):s;
+  if(!a) return null;
+  const g=a.group||a;
+  g.updateWorldMatrix(true,false);
+  const v=new THREE.Vector3(); g.getWorldPosition(v);
+  return {p:v, s:(a.userData&&a.userData.scale)||g.scale.y||1};
+}
+// frame an actor (or a fixed point) so its whole height fits with margin, then move the lens
+function planCam(spec){
+  const q=subjPoint(spec.subj); if(!q) return null;
+  const p=q.p, h=1.8*q.s;
+  const lens=spec.lens||35, fill=spec.fill||0.62;
+  const f=LENS[lens]*Math.PI/180;
+  const d0=spec.dist ?? (h/fill)/(2*Math.tan(f/2));
+  const yaw=spec.yaw||0;
+  const dir=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+  const perp=new THREE.Vector3(dir.z,0,-dir.x);
+  const aim=spec.aim??0.55, lift=spec.lift??0.16;
+  const cy=p.y+h*(aim+lift);
+  const p0=new THREE.Vector3(p.x,cy,p.z).addScaledVector(dir,d0);
+  const move=spec.move||'push';
+  const p1 = move==='pan'  ? p0.clone().addScaledVector(perp, d0*0.20)
+           : move==='pull' ? p0.clone().addScaledVector(dir,  d0*0.15)
+           : move==='rise' ? p0.clone().add(new THREE.Vector3(0, h*0.10, 0))
+           :                 p0.clone().addScaledVector(dir, -d0*0.13);
+  const t0=new THREE.Vector3(p.x, p.y+h*aim, p.z);
+  const t1=t0.clone().add(new THREE.Vector3(0, move==='rise'?h*0.06:0, 0));
+  return {p0,p1,t0,t1,fov:LENS[lens]};
+}
+// per beat: m = medium coverage, c = close coverage
+const CAMV={
+  qh_square:      {m:{subj:'crowd', lens:35, fill:0.66, yaw:0.25, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.42, yaw:0.15}},
+  qh_clock:       {m:{subj:new THREE.Vector3(-14,11.5,21.4), lens:50, fill:0.55, dist:9.0, move:'push'},
+                   c:{subj:new THREE.Vector3(-14,11.5,21.4), lens:85, fill:0.40, dist:7.5, move:'rise'}},
+  qh_crowd:       {m:{subj:'crowd', lens:35, fill:0.55, yaw:0.5, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.40, yaw:0.6}},
+  qh_shoulder:    {m:{subj:'mother',lens:35, fill:0.60, yaw:1.9, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:2.3}},
+  qh_boy_face:    {m:{subj:'boy',   lens:50, fill:0.45, yaw:0.35, move:'push'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.3}},
+  qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.62, yaw:0.5, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.40, yaw:1.1}},
+  qh_dog:         {m:{subj:'dog',   lens:35, fill:0.50, yaw:0.8, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:0.2}},
+  qh_strike:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:2.6, move:'push'},
+                   c:{subj:new THREE.Vector3(0,9.0,20.0), lens:50, fill:0.50, dist:12, move:'rise'}},
+  qh_frozen:      {m:{subj:'crowd', lens:35, fill:0.60, yaw:1.2, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.9}},
+  qh_run:         {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.4, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.38, yaw:-0.5}},
+  qh_run_faces:   {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.3, move:'pan'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:0.9}},
+  qh_fountain:    {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.9, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.40, yaw:1.6}},
+  qh_faces:       {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.2, move:'push'},
+                   c:{subj:'mother',lens:85, fill:0.30, yaw:0.6}},
+  qh_thaw:        {m:{subj:'crowd', lens:35, fill:0.60, yaw:1.8, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.2}},
+  qh_walk_home:   {m:{subj:'boy',   lens:35, fill:0.56, yaw:2.4, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.38, yaw:2.0}},
+  qh_hall:        {m:{subj:'walker',lens:35, fill:0.60, yaw:0.0, move:'push'},
+                   c:{subj:'walker',lens:50, fill:0.40, yaw:0.0}},
+  qh_door:        {m:{subj:'walker',lens:50, fill:0.45, yaw:0.5, move:'push'},
+                   c:{subj:'walker',lens:85, fill:0.32, yaw:0.5}},
+  qh_flour:       {m:{subj:'mother',lens:35, fill:0.58, yaw:1.0, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.4}},
+  qh_yard:        {m:{subj:'boy',   lens:35, fill:0.58, yaw:0.8, move:'pan'},
+                   c:{subj:'mother',lens:50, fill:0.38, yaw:1.4}},
+  qh_mother_close:{m:{subj:'mother',lens:50, fill:0.42, yaw:1.2, move:'push'},
+                   c:{subj:'mother',lens:85, fill:0.30, yaw:0.6}},
+  qh_boy_listen:  {m:{subj:'boy',   lens:50, fill:0.42, yaw:0.4, move:'push'},
+                   c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.2}},
+  qh_city:        {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.2, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.0}},
+  qh_city_pass:   {m:{subj:'boy',   lens:35, fill:0.52, yaw:1.6, move:'pan'},
+                   c:{subj:'walker',lens:50, fill:0.38, yaw:0.6}},
+  qh_city_wait:   {m:{subj:'boy',   lens:35, fill:0.55, yaw:0.9, move:'pull'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:1.5}},
+  qh_footsteps:   {m:{subj:'walker',lens:35, fill:0.55, yaw:1.1, move:'pan'},
+                   c:{subj:'boy',   lens:50, fill:0.36, yaw:0.7}},
+  qh_pair:        {m:{subj:'boy',   lens:35, fill:0.55, yaw:1.4, move:'pull'},
+                   c:{subj:'mother',lens:50, fill:0.36, yaw:0.8}},
+};
+
 function shotAt(t){
   let i=0;
   for(let k=0;k<TL.shots.length;k++){ if(t>=TL.shots[k].start-0.001) i=k; }
@@ -52,8 +143,26 @@ window.renderAt=(t)=>{
   peds.forEach(p=>{ p.group.visible=false; }); walker.group.visible=false;
   boats.forEach(b=>{ b.visible=true; });
   winMats.forEach(m=>{ m.emissiveIntensity=2.2; });
-  const fn=SH[s.name]||SH.harbour_wide;
+  const base=s.base||s.name;
+  const fn=SH[base]||SH.harbour_wide;
   fn(local,D);
+  if(s.v){                                   // coverage shot: the beat stages, the lens is ours
+    const cv=CAMV[base];
+    const a=(typeof (s.v===1?cv&&cv.m:c&&cv.c)==='object')?null:null;
+    if(cv){
+      const spec=s.v===1?cv.m:cv.c;
+      const plan=planCam(spec);
+      const who=(typeof spec.subj==='string')?ACT[spec.subj]&&ACT[spec.subj]():null;
+      const onStage=!who || (who.group? who.group.visible : who.visible);
+      if(plan && onStage){
+        const k=smooth(clamp(local/Math.max(D,0.001),0,1));
+        cam.position.lerpVectors(plan.p0,plan.p1,k);
+        cam.up.set(0,1,0);
+        const tg=plan.t0.clone().lerp(plan.t1,k);
+        cam.lookAt(tg); cam.fov=plan.fov; cam.updateProjectionMatrix();
+      }
+    }
+  }
   updateWorld(t,{seaAmp:(s.sea??1),rainRate:(s.rain??16)});
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
@@ -71,7 +180,7 @@ function fadeOpacity(t){
 fetch('/timeline.json').then(r=>r.json()).then(j=>{
   TL=j; buildCaptions();
   try{ addContactShadows(world,2.4); }catch(e){}
-  window.SHOTNAMES=()=>TL.shots.map(s=>[s.name,s.start,s.end]);
+  window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 

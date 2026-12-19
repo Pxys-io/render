@@ -69,5 +69,5 @@ function placePeds(visible,t){
 }
 
 // the walker: only ever seen as a shape
-const walker=avatar({skin:0x0c0c10,cloth:0x0c0c10,pants:0x0c0c10,hair:0x0c0c10,shoe:0x0c0c10,scale:1.08,expr:'flat'});
+const walker=avatar({skin:0xd6a883,cloth:0x262a34,pants:0x1e2028,hair:0x241a14,shoe:0x14161a,scale:1.08,expr:'flat',hairId:'side_parting',hairSeed:17});
 walker.group.visible=false; scene.add(walker.group);

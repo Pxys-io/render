@@ -74,7 +74,8 @@ function buildPost(){
   } catch(e) { smaaPass = null; }
   composer.addPass(new OutputPass());
 }
-buildPost();
+const POSTON = new URLSearchParams(location.search).get('post')!=='0';
+if(POSTON) buildPost();
 
 // depth of field follows the subject: focus on the point the camera looks at
 function updateFocus(){

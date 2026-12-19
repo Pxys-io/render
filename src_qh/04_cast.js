@@ -1,9 +1,9 @@
 // ================================================================ CAST
 const CAST={};
-const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral'});
-const grandad=avatar({skin:0xd8ab86,cloth:0x2a3446,pants:0x22262e,hair:0xa8a49a,shoe:0x14161a,cap:0x24282e,beard:0xb4b0a6,scale:1.0,expr:'flat'});
-const father=avatar({skin:0xe2b189,cloth:0x5a4632,pants:0x2a2620,hair:0x2a1e16,shoe:0x1a1612,cap:0x3a3026,scale:1.02,expr:'flat'});
-const ringer=avatar({skin:0xe0b48c,cloth:0x23282e,pants:0x1a1c22,hair:0x2a2018,shoe:0x121216,scale:1.02,expr:'flat'});
+const boy=avatar({skin:0xf2c39a,cloth:0x4b5a44,pants:0x2a2a30,hair:0x3a2418,shoe:0x1a1a1e,cap:0x2e241c,scale:0.9,expr:'neutral',hairId:'short_punk',hairSeed:11});
+const grandad=avatar({skin:0xd8ab86,cloth:0x2a3446,pants:0x22262e,hair:0xa8a49a,shoe:0x14161a,cap:0x24282e,beard:0xb4b0a6,scale:1.0,expr:'flat',hairId:'buzzed',beardId:'beard',hairSeed:5});
+const father=avatar({skin:0xe2b189,cloth:0x5a4632,pants:0x2a2620,hair:0x2a1e16,shoe:0x1a1612,cap:0x3a3026,scale:1.02,expr:'flat',hairId:'simple_parted',hairSeed:3});
+const ringer=avatar({skin:0xe0b48c,cloth:0x23282e,pants:0x1a1c22,hair:0x2a2018,shoe:0x121216,scale:1.02,expr:'flat',hairId:'upcomb',hairSeed:9});
 const cast=[boy,grandad,father,ringer];
 cast.forEach(a=>{a.group.visible=false;scene.add(a.group);});
 
@@ -24,7 +24,8 @@ const crowd=[];
       hair:[0x2a1c14,0x4a2a18,0x1a1410,0x6a4a2a][i%4],
       shoe:0x1a1a1e, scale:0.9+((i*7)%5)*0.035,
       expr:'neutral',
-      hairStyle:['bowl','sidepart','bun','ponytail','crop','curls','braids','hatover','bald','bowl'][i%10],
+      hairId:['buzzed','simple_parted','buns','ponytail','short_punk','long','dread_ponytail','side_parting','long_flat','upcomb'][i%10],
+      hairSeed:i*13+2,
       faceVar:{eyeGap:0.92+((i*13)%7)*0.028, eyeScale:0.92+((i*5)%5)*0.045,
                browW:0.9+((i*11)%6)*0.06, mouthW:0.9+((i*3)%5)*0.055, browY:((i*7)%3-1)*0.006}
     };

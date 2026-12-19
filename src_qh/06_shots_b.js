@@ -26,12 +26,12 @@ SH.qh_hall=(t,D)=>{
   setVisible(false,false,false,false); world.visible=false; hall.visible=true; city.visible=false;
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
   rain.visible=false;
+  const k=smooth(clamp(t/D,0,1));
+  const z=3.4-k*6.6;
   setSky('night'); setFog(0x1a1e2c,0.02);
   hemi.color.setHex(0x5a6a88); hemi.groundColor.setHex(0x2a2620); hemi.intensity=0.85;
   keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.6; rimL.position.set(0.5,3.2,z-4.0); rimL.target.position.set(0,1.2,z); fillL.intensity=0.25;
-  const k=smooth(clamp(t/D,0,1));
   walker.group.visible=true;
-  const z=3.4-k*6.6;
   walker.group.position.set(HALL_POS.x+0.0,0,HALL_POS.z+z);
   walker.group.rotation.y=Math.PI;
   walk(walker,t*0.55,0.9,0.35);
