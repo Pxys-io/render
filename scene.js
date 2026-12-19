@@ -1597,7 +1597,7 @@ function updateWorld(t,o={}){
     const drift=Math.sin(t*0.12*c.userData.speed+c.userData.phase)*2.2;
     c.group.position.x=(c.userData.homeX??0)+drift;
     c.group.rotation.y=(c.userData.dir>0?1:-1)*Math.PI*0.5+Math.sin(t*0.3+c.userData.phase)*0.4;
-    walk(c,t*c.userData.speed*0.55,1.1,0.35);
+    walk(c,t*c.userData.speed*0.55,1.1,0.35,c.userData.baseY??2.4);   // walk() writes position.y, so it must carry the ground height
   });
   // interiors
   towerIn.userData.dust.rotation.y=t*0.05;
