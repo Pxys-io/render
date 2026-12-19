@@ -2613,6 +2613,7 @@ fetch('/timeline.json').then(r=>r.json()).then(j=>{
   TL=j; buildCaptions();
   try{ addContactShadows(world,2.4); }catch(e){}
   window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
+  window.SHOTSUBJECTS=()=>TL.shots.map(s=>(s.subject===undefined?null:s.subject));
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 
