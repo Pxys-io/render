@@ -1,0 +1,86 @@
+name: compose-qh
+
+# Encodes an already-rendered run. The frame shards cost fifteen runner-minutes each time, so a
+# caption or gate change should not force a re-render: point this at the run that has the frames.
+on:
+  push:
+    tags:
+      - 'compose-qh*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  FPS: 24
+  TOTAL_FRAMES: 3161
+  SOURCE_RUN: '50514592845'
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect frames from the render run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+          run-id: ${{ env.SOURCE_RUN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check frame count
+        run: |
+          N=$(ls frames/f_*.png | wc -l)
+          echo "collected $N frames, expected $TOTAL_FRAMES"
+          test "$N" -eq "$TOTAL_FRAMES"
+
+      - name: Build the caption track
+        run: node tools/make_ass.mjs timeline.json quiet-hour.ass
+
+      - name: Encode with the captions burned in
+        run: |
+          ffmpeg -y -framerate $FPS -i frames/f_%05d.png -i films/the-quiet-hour/voice_synth.wav \
+            -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
+            -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart -shortest the-quiet-hour.mp4
+          ls -lh the-quiet-hour.mp4
+
+      # a gate that never fires is not a gate. Pull a frame where a word is on screen and prove the
+      # caption is in the picture, not in a DOM overlay that only exists in a browser.
+      - name: Prove a caption is burned in
+        run: |
+          ffmpeg -v error -y -ss 19.5 -i the-quiet-hour.mp4 -frames:v 1 /tmp/capcheck.png
+          node -e '
+            const {execSync}=require("child_process");
+            const W=1080,H=1920;
+            const buf=execSync("ffmpeg -v error -i /tmp/capcheck.png -f rawvideo -pix_fmt rgb24 -",{maxBuffer:64*1024*1024});
+            let white=0, yellow=0;
+            for(let y=H-560;y<H-140;y++) for(let x=0;x<W;x++){
+              const i=(y*W+x)*3; const r=buf[i],g=buf[i+1],b=buf[i+2];
+              if(r>235&&g>235&&b>235) white++;
+              if(r>215&&g>150&&g<235&&b<100) yellow++;
+            }
+            console.log("caption band: white",white,"yellow",yellow);
+            if(white+yellow<800){ console.error("no caption in the band - refusing to call this encoded"); process.exit(1); }
+          '
+
+      - name: Set release tag
+        id: rel
+        run: echo "tag=${GITHUB_REF_NAME:-compose-run-${{ github.run_number }}}" >> "$GITHUB_OUTPUT"
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: THE QUIET HOUR ${{ steps.rel.outputs.tag }}
+          files: the-quiet-hour.mp4
+          fail_on_unmatched_files: true
