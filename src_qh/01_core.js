@@ -15,7 +15,7 @@ const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
 const QS = new URLSearchParams(location.search);
-const SS = Number(QS.get('scale')||2);
+const SS = Number(QS.get('scale')||1.5);
 canvas.width = W*SS; canvas.height = H*SS;
 canvas.style.width = W+'px'; canvas.style.height = H+'px';
 renderer.setPixelRatio(1); renderer.setSize(W*SS, H*SS, false);
@@ -462,8 +462,8 @@ function avatar(cfg){
   const legL=legMk(-0.17), legR=legMk(0.17);
   // ---- torso: chest, collar, belt, buttons
   const torso=rbox(torsoW*0.92,torsoH,torsoD,0.055,cloth,0,hipY+torsoH/2,0,g);
-  rbox(torsoW*0.34,0.16,torsoD*0.96,0.06,cloth,-torsoW*0.34,hipY+torsoH-0.02,0,g);   // shoulder L
-  rbox(torsoW*0.34,0.16,torsoD*0.96,0.06,cloth,torsoW*0.34,hipY+torsoH-0.02,0,g);    // shoulder R
+  rbox(torsoW*0.38,0.17,torsoD*0.98,0.06,cloth,-torsoW*0.36,hipY+torsoH-0.02,0,g);   // shoulder L
+  rbox(torsoW*0.38,0.17,torsoD*0.98,0.06,cloth,torsoW*0.36,hipY+torsoH-0.02,0,g);    // shoulder R
   rbox(0.21,0.16,0.20,0.045,skin,0,hipY+torsoH+0.06,0,g);     // neck
   rbox(torsoW*0.62,0.07,0.06,0.02,trim,0,hipY+torsoH-0.02,torsoD/2-0.01,g);   // collar front
   rbox(torsoW*0.62,0.07,0.06,0.02,trim,0,hipY+torsoH-0.02,-torsoD/2+0.01,g);  // collar back
@@ -472,8 +472,8 @@ function avatar(cfg){
   for(let i=0;i<3;i++){ rbox(0.022,0.022,0.02,0.008,metalM,0,hipY+torsoH*0.72-i*0.13,torsoD/2+0.005,g); }
   // ---- head
   const head=new THREE.Group(); head.position.set(0,hipY+torsoH+headS/2+0.10,0); g.add(head);
-  rbox(headS*0.94,headS*1.02,headS*1.02,0.075,skin,0,0.01,0,head);   // skull, narrower than shoulders
-  rbox(headS*0.80,headS*0.30,headS*0.94,0.055,skin,0,-headS*0.42,0.01,head); // jaw, tapered
+  rbox(headS*0.86,headS*1.02,headS*0.98,0.075,skin,0,0.01,0,head);   // skull, narrower than shoulders
+  rbox(headS*0.72,headS*0.30,headS*0.90,0.055,skin,0,-headS*0.42,0.01,head); // jaw, tapered
   rbox(0.09,0.11,0.09,0.03,skin,0,-0.045,headS/2+0.02,head);          // nose
   rbox(0.05,0.11,0.09,0.022,skin,-headS/2-0.005,0.01,0,head);         // ear L
   rbox(0.05,0.11,0.09,0.022,skin,headS/2+0.005,0.01,0,head);          // ear R
