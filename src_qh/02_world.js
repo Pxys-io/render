@@ -34,7 +34,7 @@ function updateSea(t,amp=1){
 const world=new THREE.Group(); scene.add(world);
 const ground=new THREE.Group(); world.add(ground);
 const deckMat=new THREE.MeshStandardMaterial({map:COBBLE,color:0xe0d8c8,roughness:0.95});
-deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(16,10); deckMat.map.needsUpdate=true;
+deckMat.map=COBBLE.clone(); deckMat.map.repeat.set(52,26); deckMat.map.needsUpdate=true;
 const deck=box(160,2.4,80,deckMat,0,1.2,40,ground); deck.castShadow=false;
 const wallMat=new THREE.MeshStandardMaterial({map:STONE,color:0xc8c0b0,roughness:0.95});
 wallMat.map=STONE.clone(); wallMat.map.repeat.set(3.7,1.35); wallMat.map.needsUpdate=true;
@@ -85,10 +85,29 @@ function cottage(x,z,w,d,h,opts={}){
   const roofM=new THREE.MeshStandardMaterial({map:SLATE,color:opts.roof??0xc05a38,roughness:0.9});
   roofM.map=SLATE.clone(); roofM.map.repeat.set(3,2); roofM.map.needsUpdate=true;
   const slope=Math.atan2(rH,(w/2+over));
-  const slabL=box(Math.hypot(w/2+over,rH)+0.12,0.24,d+over*2,roofM,0,0,0,g2);
-  slabL.position.set(-(w/4+over/2),h+rH/2,0); slabL.rotation.z=slope;
-  const slabR=box(Math.hypot(w/2+over,rH)+0.12,0.24,d+over*2,roofM,0,0,0,g2);
-  slabR.position.set((w/4+over/2),h+rH/2,0); slabR.rotation.z=-slope;
+  const slopeLen=Math.hypot(w/2+over,rH);
+  const courses=9;
+  for(const sgn of [-1,1]){
+    const grp=new THREE.Group();
+    grp.position.set(0,h+rH,0);
+    grp.rotation.z=sgn>0?-slope:slope;
+    g2.add(grp);
+    const segLen=slopeLen/courses+0.03;
+    for(let c=0;c<courses;c++){
+      const off=(c+0.5)*(slopeLen/courses);
+      const tile=box(segLen,0.10,d+over*2,roofM,sgn*off,0.03,0,grp);
+      tile.rotation.z=0;
+    }
+  }
+  // ridge cap
+  const ridge=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,d+over*2,10),MAT.slate);
+  ridge.rotation.x=Math.PI/2; ridge.position.set(0,h+rH+0.06,0); ridge.castShadow=true; g2.add(ridge);
+  // eave gutter + downpipe on the front
+  for(const sgn of [-1,1]){
+    const gut=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,d+over*2,8),MAT.iron);
+    gut.rotation.x=Math.PI/2;
+    gut.position.set(sgn*(w/2+over-0.06), h-0.06, 0); g2.add(gut);
+  }
   const shape=new THREE.Shape();
   shape.moveTo(-w/2,0); shape.lineTo(w/2,0); shape.lineTo(0,rH); shape.lineTo(-w/2,0);
   const gableGeo=new THREE.ShapeGeometry(shape);
@@ -116,11 +135,18 @@ function cottage(x,z,w,d,h,opts={}){
   if(lit) winMats.push(winM);
   const shCol=opts.shutter??0x2f6b6a;
   const addWin=(wx,wy,wz,ww=0.9,wh=1.05)=>{
-    box(ww,wh,0.1,winM,wx,wy,wz,g2);
-    box(ww+0.16,0.14,0.16,MAT.stone,wx,wy+wh/2+0.08,wz,g2);
-    box(ww+0.16,0.14,0.16,MAT.stone,wx,wy-wh/2-0.08,wz,g2);
-    box(0.07,wh,0.14,MAT.woodDark,wx,wy,wz+0.02,g2);
-    box(ww,0.06,0.14,MAT.woodDark,wx,wy,wz+0.02,g2);
+    // recess: a dark reveal box sunk into the wall, the pane behind the
+    // wall face, then a frame standing slightly proud around the opening
+    box(ww+0.10,wh+0.10,0.16,MAT.stoneDark,wx,wy,wz-0.10,g2);          // reveal / shadow
+    box(ww,wh,0.06,winM,wx,wy,wz-0.16,g2);                             // pane, recessed
+    box(ww+0.22,0.10,0.10,MAT.woodDark,wx,wy+wh/2+0.07,wz+0.01,g2);    // head
+    box(ww+0.22,0.10,0.10,MAT.woodDark,wx,wy-wh/2-0.07,wz+0.01,g2);    // sill rail
+    box(0.10,wh+0.24,0.10,MAT.woodDark,wx-ww/2-0.06,wy,wz+0.01,g2);    // jamb L
+    box(0.10,wh+0.24,0.10,MAT.woodDark,wx+ww/2+0.06,wy,wz+0.01,g2);    // jamb R
+    box(0.07,wh,0.10,MAT.woodDark,wx,wy,wz-0.02,g2);                   // centre mullion
+    box(ww,0.06,0.10,MAT.woodDark,wx,wy,wz-0.02,g2);                   // transom
+    box(ww+0.30,0.12,0.26,MAT.stone,wx,wy+wh/2+0.15,wz+0.03,g2);       // lintel
+    box(ww+0.34,0.10,0.30,MAT.stone,wx,wy-wh/2-0.16,wz+0.05,g2);       // sill
     const sm=M(shCol,{roughness:0.8});
     const s1=box(ww*0.52,wh*1.02,0.07,sm,wx-ww*0.78,wy,wz+0.08,g2); s1.rotation.y=0.35;
     const s2=box(ww*0.52,wh*1.02,0.07,sm,wx+ww*0.78,wy,wz+0.08,g2); s2.rotation.y=-0.35;
