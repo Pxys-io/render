@@ -74,6 +74,48 @@ export function makeActor(key, opts = {}){
     cap.castShadow = true; cap.receiveShadow = true;
     cap.name = 'HairCap';
     model.add(cap);
+    // a hairline is not a straight edge: one shaped plane across the brow, lower on one side
+    const fringe = new THREE.Mesh(new THREE.BoxGeometry(hs.x * 0.92, hs.y * 0.16, hs.z * 0.30), capMat);
+    fringe.position.set(hc.x - hs.x * 0.03, hb.max.y - hs.y * 0.40, hc.z + hs.z * 0.18);
+    fringe.rotation.z = 0.16; fringe.rotation.x = -0.18;
+    fringe.castShadow = true; fringe.name = 'HairFringe';
+    model.add(fringe);
+
+    // face geometry: a face is a shape, not a decal. Brow ridge, nose, mouth and eye sockets
+    // are built from the head's own bounding box so every character gets them in proportion.
+    const skin = new THREE.MeshStandardMaterial({ color: colour.clone().lerp(new THREE.Color(0xd8a882), 0.86), roughness: 0.72 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.5 });
+    const front = hb.max.z;
+    const add = (geo, mat, x, y, z, rz = 0, rx = 0, name = 'FacePart') => {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z); m.rotation.z = rz; m.rotation.x = rx;
+      m.castShadow = true; m.name = name; model.add(m); return m;
+    };
+    add(new THREE.BoxGeometry(hs.x * 0.78, hs.y * 0.09, hs.z * 0.14), skin, hc.x, hc.y + hs.y * 0.20, front + hs.z * 0.04, 0, 0, 'Brow');
+    add(new THREE.BoxGeometry(hs.x * 0.13, hs.y * 0.20, hs.z * 0.22), skin, hc.x, hc.y + hs.y * 0.02, front + hs.z * 0.10, 0, 0, 'Nose');
+    add(new THREE.BoxGeometry(hs.x * 0.30, hs.y * 0.055, hs.z * 0.10), dark, hc.x, hc.y - hs.y * 0.20, front + hs.z * 0.04, 0, 0, 'Mouth');
+    for (const sx of [-1, 1]) {
+      add(new THREE.SphereGeometry(hs.x * 0.105, 12, 8), dark, hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.10, front - hs.z * 0.02, 0, 0, 'EyeSocket');
+      add(new THREE.SphereGeometry(hs.x * 0.048, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf0f0ea, roughness: 0.3 }), hc.x + sx * hs.x * 0.20, hc.y + hs.y * 0.10, front + hs.z * 0.01, 0, 0, 'Eye');
+    }
+  }
+
+  // hands: an arm that ends in a cut plane reads as a white box, so each forearm gets a block
+  for (const side of ['L', 'R']) {
+    const armGroup = model.getObjectByName('Shoulder_' + side);
+    if (!armGroup) continue;
+    const limb = [];
+    armGroup.traverse(o => { if (o.isMesh) limb.push(o); });
+    if (!limb.length) continue;
+    const lb = new THREE.Box3();
+    for (const m of limb) lb.union(new THREE.Box3().setFromObject(m));
+    const lc = lb.getCenter(new THREE.Vector3());
+    const ls = lb.getSize(new THREE.Vector3());
+    const handMat = new THREE.MeshStandardMaterial({ color: 0xc89a78, roughness: 0.75 });
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(ls.x * 0.95, ls.y * 0.26, ls.z * 0.95), handMat);
+    hand.position.set(lc.x, lb.min.y + ls.y * 0.10, lc.z);
+    hand.castShadow = true; hand.receiveShadow = true; hand.name = 'HandMesh' + side;
+    model.add(hand);
   }
 
   const group = new THREE.Group();
