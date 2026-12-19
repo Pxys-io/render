@@ -198,6 +198,43 @@ def refine_bounds(bounds, fine, env, hop, window=1.6, passes=2):
 
 
 def word_bounds(env, hop, a, b, words, gaps=None, min_word=0.06):
+    spans=word_bounds_raw(env, hop, a, b, words, gaps=gaps, min_word=min_word)
+    if len(spans)>1:
+        spans=snap_boundaries(env, hop, spans, min_word=min_word)
+    return spans
+
+
+def snap_boundaries(env, hop, spans, min_word=0.06, window=0.25, thr=0.01):
+    """Move each internal boundary to the cut that leaves the most audio under
+    both words it separates.
+
+    The lowest-energy point near a boundary is often a stop consonant inside a
+    word, so that criterion splits words. This one scores a candidate cut by the
+    smaller of the two voiced fractions it leaves on each side and only moves a
+    boundary when that score improves, so it cannot make a boundary worse.
+    """
+    sp=[list(x) for x in spans]
+    for i in range(len(sp)-1):
+        a0,b0=sp[i]; a1,b1=sp[i+1]
+        lo=max(a0+min_word, b0-window); hi=min(b1-min_word, b0+window)
+        if hi<=lo: continue
+        def score(t):
+            i0,i1=int(a0/hop),int(t/hop); j0,j1=int(t/hop),int(b1/hop)
+            if i1<=i0 or j1<=j0: return -1.0
+            l=env[i0:i1]; r=env[j0:j1]
+            return min(float((l>thr).mean()), float((r>thr).mean()))
+        cur=score(b0); best=(cur,b0)
+        t=lo
+        while t<=hi:
+            v=score(t)
+            if v>best[0]+1e-4: best=(v,t)
+            t+=hop*4
+        if best[1]!=b0:
+            sp[i][1]=best[1]; sp[i+1][0]=best[1]
+    return [tuple(x) for x in sp]
+
+
+def word_bounds_raw(env, hop, a, b, words, gaps=None, min_word=0.06):
     """Word timing: boundaries only where the audio actually pauses.
 
     Fine-grained silence gaps inside the line are the only allowed cut
