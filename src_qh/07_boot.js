@@ -125,7 +125,7 @@ const CAMV={
   qh_crowd:       {m:{subj:'crowd', lens:35, fill:0.55, yaw:0.5, move:'pan'},
                    c:{subj:'mother',lens:50, fill:0.40, yaw:0.6}},
   qh_shoulder:    {m:{subj:'mother',lens:35, fill:0.60, yaw:1.9, move:'pan'},
-                   c:{subj:'boy',   lens:50, fill:0.38, yaw:2.3}},
+                   c:{subj:'mother',lens:35, fill:0.38, yaw:1.95, move:'pan'}},
   qh_boy_face:    {m:{subj:'boy',   lens:50, fill:0.45, yaw:0.35, move:'push'},
                    c:{subj:'boy',   lens:85, fill:0.30, yaw:-0.3}},
   qh_boy_square:  {m:{subj:'boy',   lens:35, fill:0.62, yaw:0.5, move:'pull'},

@@ -132,7 +132,7 @@ SH.qh_city_pass=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.groundColor.setHex(0x8a8a86); hemi.intensity=0.95;
   keyL.color.setHex(0xfff2dc); keyL.intensity=3.2; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(true,t);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   setFace(qh40,'flat',t);
   const k=smooth(clamp(t/D,0,1));
   camIn(CITY_POS,V(3.0-0.4*k,1.72,5.6-0.6*k), V(0.0,1.25,2.0), 44); shake(t,0.003);
@@ -146,7 +146,7 @@ SH.qh_city_wait=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.intensity=0.9;
   keyL.color.setHex(0xfff2dc); keyL.intensity=2.8; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(false);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   qh40.head.rotation.set(0.06,0.05,0);
   setFace(qh40,'worried',t);
   faceKeyL.intensity=0.45; faceKeyL.position.set(0.6,3.4,3.2);
@@ -164,7 +164,7 @@ SH.qh_footsteps=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
   keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(false);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   qh40.head.rotation.y=-0.12;
   setFace(qh40,'worried',t);
   walker.group.visible=true;
@@ -183,14 +183,19 @@ SH.qh_pair=(t,D)=>{
   hemi.color.setHex(0xbcd0e8); hemi.intensity=0.85;
   keyL.color.setHex(0xfff2dc); keyL.intensity=2.6; keyL.position.set(30,40,-30); keyL.target.position.set(0,2,0);
   placePeds(false);
-  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+2.0,Math.PI*1.02,0);
+  pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4,Math.PI*0.94,0);
   setFace(qh40,'flat',t);
   walker.group.visible=true;
-  walker.group.position.set(CITY_POS.x+0.62,0,CITY_POS.z+2.35);
-  walker.group.rotation.y=Math.PI*1.02;
+  walker.group.position.set(CITY_POS.x+0.62,0,CITY_POS.z+3.75);
+  walker.group.rotation.y=Math.PI*0.94;
   walker.armL.rotation.x=0; walker.armR.rotation.x=0;
   walker.legL.rotation.x=0; walker.legR.rotation.x=0;
   const k=smooth(clamp(t/D,0,1));
   fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
-  camIn(CITY_POS,V(3.10-0.2*k,1.55,5.60-0.3*k), V(0.3,1.12,2.2), 42); shake(t,0.002);
+  // higher and a step back: at eye level the near figure's head sat flat against the pale wall
+  // low and tilted up so the heads come off the pale wall and onto sky and windows
+  // stand them further from the wall and shoot level, so the heads have depth behind them
+  // a wide rather than a tight back-shot: two small figures in the city read better than two
+  // heads filling the frame against a pale wall
+  camIn(CITY_POS,V(7.20-0.3*k,2.90,11.60-0.4*k), V(0.30,1.75,3.40), 34); shake(t,0.002);
 };
