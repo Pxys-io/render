@@ -586,6 +586,11 @@ function avatar(cfg){
       const limb=new THREE.Mesh(geo,cloth); limb.position.set(0,-0.30,0);
       limb.castShadow=true; limb.receiveShadow=true; a.add(limb);
     }
+    // the shoulder: without this the sleeve is a tube standing beside the torso with a gap at
+    // the joint, which is what reads as a stack of boxes rather than a body
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.145,14,10),cloth);
+    cap.position.set(0,-0.02,0); cap.scale.set(1.05,0.92,1.0);
+    cap.castShadow=true; cap.receiveShadow=true; a.add(cap);
     rbox(0.195,0.055,0.215,0.02,trim,0,-0.565,0,a);            // cuff
     rbox(0.150,0.145,0.170,0.04,skin,0,-0.655,0.005,a);        // hand
     rbox(0.045,0.085,0.055,0.018,skin,0.080,-0.635,0.02,a);    // thumb
@@ -593,9 +598,16 @@ function avatar(cfg){
   };
   const armL=mkArm(-(torsoW*0.5+0.055)), armR=mkArm(torsoW*0.5+0.055);
   if(cfg.cap && cfg.hatsOnHair){
+    // the cap was two boxes: a crown 1.07 head-widths across sitting on top of the skull and a
+    // brim pushed forward over the brow. From any angle that reads as a lid, and it threw a hard
+    // shadow across the eyes. The crown is now a rounded shell inside the skull's silhouette,
+    // seated down over it, and the brim is shorter, thinner and angled down.
     const cm=clothMat(cfg.cap,{roughness:0.8});
-    rbox(headS*1.07,0.15,headS*1.07,0.055,cm,0,headS*0.50,0,head).userData.facePart=true;
-    rbox(headS*1.00,0.055,headS*0.46,0.025,cm,0,headS*0.445,headS*0.33,head).userData.facePart=true;
+    const crown=new THREE.Mesh(new RoundedBoxGeometry(headS*0.96,0.135,headS*0.94,3,0.055),cm);
+    crown.position.set(0,headS*0.455,0); crown.castShadow=true; crown.userData.facePart=true; head.add(crown);
+    const brim=new THREE.Mesh(new RoundedBoxGeometry(headS*0.92,0.038,headS*0.26,2,0.016),cm);
+    brim.position.set(0,headS*0.405,headS*0.30); brim.rotation.x=0.10;
+    brim.castShadow=true; brim.userData.facePart=true; head.add(brim);
   }
   if(cfg.skirt){
     const sm=clothMat(cfg.skirt,{roughness:0.9});

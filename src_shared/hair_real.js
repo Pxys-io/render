@@ -77,7 +77,9 @@ export function applyHair(head, styleId, seed = 0){
   inner.updateMatrixWorld(true);
   let box = new THREE.Box3().setFromObject(inner);
   const size = box.getSize(new THREE.Vector3());
-  const s = (headW * style.fit) / Math.max(size.x, 1e-6);
+  // a shell wider than the skull reads as a lid or a hat, not hair: fit it inside the silhouette
+  // (0.94 of the width it used to take) and sit it down onto the crown rather than on top of it
+  const s = (headW * style.fit * 0.80) / Math.max(size.x, 1e-6);
   inner.scale.setScalar(s);
   inner.updateMatrixWorld(true);
   box = new THREE.Box3().setFromObject(inner);
@@ -91,7 +93,7 @@ export function applyHair(head, styleId, seed = 0){
     ? (style.zOff ?? 0) * headS - c.z
     : (headD * 0.5 + (style.zOff ?? 0) * headS) - box.max.z;
   g.position.set(-c.x + jx,
-                 headS * 0.5 + style.yTop * headS - box.max.y + jy,
+                 headS * 0.5 + style.yTop * headS * 0.90 - box.max.y + jy,
                  zPos + jz);
   head.add(g);
   head.userData.hairGroup = g;
