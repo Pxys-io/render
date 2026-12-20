@@ -530,10 +530,10 @@ export function shotPose(t = SHOT.holdS) {
   };
 }
 
-export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72 } = {}) {
+export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72, camX = 0, lookX = 0 } = {}) {
   cam.fov = fov; cam.updateProjectionMatrix();
-  cam.position.set(0, camY, camZ);
-  cam.lookAt(0, lookY, 0);
+  cam.position.set(camX, camY, camZ);
+  cam.lookAt(lookX, lookY, 0);
 }
 
 // ---------------------------------------------------------------- post
