@@ -1,0 +1,22 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const ROOT=process.cwd();
+const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.hdr':'application/octet-stream','.ttf':'font/ttf'};
+const server=http.createServer((q,r)=>{const p=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);r.end();return;}r.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});r.end(b);});});
+await new Promise(r=>server.listen(8603,r));
+const br=await puppeteer.launch({headless:'new',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const pg=await br.newPage(); pg.on('pageerror',e=>console.log('ERR',e.message));
+await pg.goto('http://127.0.0.1:8603/films/the-tide-mark/scene.html?scale=1',{waitUntil:'domcontentloaded'});
+await pg.waitForFunction('window.READY===true',{timeout:120000});
+await new Promise(r=>setTimeout(r,1200));
+console.log(await pg.evaluate(()=>{
+  const S=window.SCENE; const out=[]; let meshes=0, bad=[];
+  S.wall.group.traverse(o=>{ if(o.isMesh){ meshes++;
+    const p=o.geometry.attributes.position;
+    let nan=0; for(let i=0;i<p.array.length;i++) if(!isFinite(p.array[i])) nan++;
+    if(nan) bad.push(o.name+':'+nan+'/'+p.array.length);
+    if(meshes<=6) out.push(o.name+' v='+p.count+' vis='+o.visible);
+  }});
+  return JSON.stringify({meshes, bad, out, cam:S.camera.position.toArray(), sceneChildren:S.scene.children.map(c=>c.type+':'+(c.name||''))});
+}));
+await br.close(); server.close();

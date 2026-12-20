@@ -80,3 +80,17 @@ with real gaps was the fix, and losing eight of the sixteen was the cost of it.
 - The wall has not been seen from the film's own camera at its own timestamps. These frames come
   from the harness, which builds the same `agedWall()` geometry under the same key, but a harness
   frame is not a film frame.
+
+## First look in the film's own scene
+
+`films/the-tide-mark/scene.html` and `scene.js` are the film's own scene: twelve metres of wall,
+the water in front of it, the dusk sky from the same HDRI the films use, and the camera at 9.2 m
+and 30 degrees. `tools/tidestill.mjs` renders a still of it through that scene.
+
+The first still says the harness was too kind. At 50 px, in the film's own light, the band is
+**darker** than the lines above it: contrast between the wall's lower and upper third is -16 levels
+at the key and -4 at the 55% dusk key. The mass does not read as the heaviest thing in the frame;
+the clean lines do. This is the inversion to fix, and it is not a number to tune in the harness.
+
+Not yet in the frame: the year cuts, the dressing, the timeline, and the film's own grade. The sky
+in these stills reads flat because the still harness captures the scene before the post chain runs.

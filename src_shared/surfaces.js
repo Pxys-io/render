@@ -359,8 +359,10 @@ export function whitewashBand(opts = {}) {
   const N = strokes;
   const profile = i => {
     const u = N <= 1 ? 0 : i / (N - 1);
-    const x = Math.max(0, (u - 0.45) / 0.55);
-    return 0.008 + 0.10 * Math.pow(x, 1.2);      // solid at the base, opening upward
+    // the opening runs across the whole band instead of starting at a hard line: a plateau followed
+    // by a sudden gap reads as a second band sitting in the middle of the wall
+    const x = Math.max(0, (u - 0.12) / 0.88);
+    return 0.008 + 0.115 * Math.pow(x, 1.7);     // solid at the base, opening upward
   };
   let raw = 0;
   for (let i = 0; i < N; i++) raw += profile(i);
