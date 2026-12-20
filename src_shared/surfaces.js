@@ -60,7 +60,10 @@ export function quayWall(opts = {}) {
       const x1 = Math.min(x + w, M(lengthM / 2));
       const ww = x1 - x0;
       if (ww > M(0.05)) {
-        const shade = 0.86 + r() * 0.28;
+        // Tone across the face is mostly the light's, not the stone's: a wide per-stone spread reads as
+        // texture at ten metres and as stacked panels at one, so the random part is small and a slow
+        // drift along the wall carries the variation instead.
+        const shade = (0.945 + r() * 0.11) * (1 + 0.05 * Math.sin((x0 / SCALE) * 0.55 + c * 0.9));
         const m = new THREE.Mesh(
           new THREE.BoxGeometry(ww - M(jointM), M(courseH) - M(jointM), M(0.045)),
           new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade), roughness: 0.95 })
