@@ -31,6 +31,17 @@ past its end. Per-stroke shade runs 0.55 to 1.0, so some marks are noticeably mo
 others. A rectangle that measures well at 50 px still reads as a pale card at 1:1; that is what this
 replaced.
 
+## The paint sits on coursed stone
+
+The wash is laid in courses, not as one flat sheet: it is thinner over every course joint, with a
+lighter lip just above each joint where the brush gathered, and a fine grain along the wall so the
+stone's tooth comes through. A joint is a recess, so it stays a faint dark line under the paint: the
+joints are drawn through the band as thin ribbons in front of the strokes, and the coursing reads at
+1:1 without the band losing its density.
+
+This has only been looked at in the harness, at 1080, in the harness key. Whether the coursing reads
+in the film's own light is still open, and it is the check the wall has to pass before it is dressed.
+
 ## Measurements
 
 Harness: `tools/walltest.html`, shot through `tools/walltest.mjs`. Camera 9.2 m from the wall at

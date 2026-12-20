@@ -371,20 +371,41 @@ export function whitewashBand(opts = {}) {
   {
     const washTop = bottomM + (opts.washShare ?? 0.62) * span;
     const segs = Math.max(20, Math.round(lengthM / 0.035));
+    // the wash is paint over stone, not fog in front of it: it is laid in courses, thinner over every
+    // joint so the coursing still reads through it, and thicker just above each joint where the
+    // brush gathered. The stone's tooth comes through as grain along the wall.
+    const courseHM = opts.courseHM ?? 0.22;
+    const jointGap = 0.009, lipGap = 0.024;
+    const joints = [];
+    for (let y = Math.ceil((bottomM + 0.01) / courseHM) * courseHM; y < washTop - 0.02; y += courseHM) joints.push(y);
+    const rows = [{ y: bottomM - 0.06, k: 1.0 }];
+    for (const jy of joints) {
+      rows.push({ y: jy - lipGap, k: 1.03 });   // paint pooled on the stone just above the joint
+      rows.push({ y: jy - jointGap, k: 0.70 }); // the joint itself, faintly through the paint
+      rows.push({ y: jy + jointGap, k: 0.76 });
+      rows.push({ y: jy + lipGap, k: 0.97 });
+    }
+    rows.push({ y: washTop, k: 1.0, ragged: true });
     const positions = [], colours = [], indices = [];
     const shadeBase = 0.78;
+    const nr = rows.length;
     for (let i = 0; i <= segs; i++) {
       const u = i / segs;
       const x = xMetres - lengthM / 2 + u * lengthM;
-      const top = washTop + (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
-      positions.push(x, bottomM - 0.06, 0);
-      positions.push(x, top, 0);
-      const sh = shadeBase * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.92 + r() * 0.16);
-      colours.push(sh * 0.9, sh * 0.9, sh * 0.9);
-      colours.push(sh, sh, sh);
+      const tooth = 0.945 + r() * 0.11;           // the stone's grain along the wall
+      for (let k = 0; k < nr; k++) {
+        const row = rows[k];
+        let y = row.y;
+        if (row.ragged) y += (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
+        positions.push(x, y, 0);
+        const sh = shadeBase * row.k * tooth * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.94 + r() * 0.12);
+        colours.push(sh * 0.9, sh * 0.9, sh * 0.9);
+      }
       if (i > 0) {
-        const a = (i - 1) * 2;
-        indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+        for (let k = 0; k < nr - 1; k++) {
+          const a = (i - 1) * nr + k, b = i * nr + k;
+          indices.push(a, b, a + 1, a + 1, b, b + 1);
+        }
       }
     }
     const g = new THREE.BufferGeometry();
@@ -428,6 +449,22 @@ export function whitewashBand(opts = {}) {
         xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: faceZ + 0.0018,
       }));
     }
+  }
+
+  // the joints still read through the paint: a course joint is a recess, and a recess under
+  // whitewash is a faint dark line, not a place where the wall stops being a wall. These sit in
+  // front of the strokes so the coursing survives the paint that covers it.
+  {
+    const jointYs = [];
+    const courseHM = opts.courseHM ?? 0.22;
+    for (let y = Math.ceil((bottomM + 0.01) / courseHM) * courseHM; y < topM - 0.03; y += courseHM) jointYs.push(y);
+    jointYs.forEach((jy, k) => {
+      const rib = strokeRibbon({
+        lengthM: lengthM * 0.985, thicknessM: 0.018, seed: 3300 + k * 7, shade: 0.30,
+        wobbleM: 0.0018, angleDeg: (r() - 0.5) * 0.12,
+      });
+      geos.push(ribbonGeometry(rib, { xMetres: xMetres, yMetres: jy, faceZ: faceZ + 0.0040 }));
+    });
   }
 
   // the oldest surviving mark is the topmost one: the band's paint reaches its stated top instead of
@@ -481,6 +518,7 @@ export function agedWall(opts = {}) {
   const band = whitewashBand({
     bottomM: bandBottomM, topM: bandTopM,
     lengthM: wall.lengthMetres * 0.92, faceZ, seed: seed + 1,
+    courseHM: wall.courseH,
   });
   wall.group.add(band.group);
 
