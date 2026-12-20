@@ -430,28 +430,56 @@ const DIGIT_STROKES = {
   '5': [[[0.50,0.05],[0.15,0.05],[0.12,0.44],[0.32,0.40],[0.50,0.57],[0.46,0.85],[0.26,0.96],[0.08,0.87]]],
   '6': [[[0.45,0.05],[0.20,0.26],[0.11,0.62],[0.20,0.91],[0.39,0.96],[0.50,0.79],[0.43,0.57],[0.23,0.53],[0.11,0.63]]],
   '7': [[[0.07,0.05],[0.53,0.05],[0.25,0.95]]],
-  '8': [[[0.31,0.05],[0.12,0.18],[0.21,0.44],[0.41,0.50],[0.50,0.23],[0.33,0.05],[0.13,0.20],[0.13,0.66],[0.30,0.95],[0.49,0.72],[0.42,0.52],[0.19,0.46],[0.10,0.68],[0.23,0.92],[0.41,0.95]]],
+  '8': [
+    [[0.30,0.04],[0.13,0.16],[0.13,0.34],[0.30,0.45],[0.47,0.34],[0.47,0.16],[0.30,0.04]],
+    [[0.30,0.45],[0.11,0.61],[0.11,0.84],[0.30,0.96],[0.49,0.84],[0.49,0.61],[0.30,0.45]],
+  ],
   '9': [[[0.49,0.35],[0.30,0.50],[0.12,0.35],[0.16,0.09],[0.37,0.03],[0.51,0.18],[0.46,0.44],[0.33,0.95]]],
 };
 
-// one stroke, one weight: a wedge entry, a body, a tapered exit, and a contour that is not a curve
+// one stroke, one brush: the digit's points are control points of a spline, not corners of a polygon,
+// and the weight changes along the path - the brush loads through the middle of a stroke, thins where
+// it turns hard and lifts at the ends. A genuine reversal stays a corner, because a brush can stop.
 function brushStroke(g, pts, w, px, py, unit, jitter) {
-  const S = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
-    const n = 9;
-    for (let k = 0; k < n; k++) S.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  const P = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[Math.min(pts.length - 1, i + 1)];
+    const v1x = b[0] - a[0], v1y = b[1] - a[1], v2x = c[0] - b[0], v2y = c[1] - b[1];
+    const l1 = Math.hypot(v1x, v1y) || 1, l2 = Math.hypot(v2x, v2y) || 1;
+    const cos = (v1x * v2x + v1y * v2y) / (l1 * l2);
+    P.push(b);
+    if (i > 0 && i < pts.length - 1 && cos < -0.2) P.push(b);   // a reversal is still a corner
   }
-  S.push(pts[pts.length - 1]);
+  const at = i => P[Math.max(0, Math.min(P.length - 1, i))];
+  const S = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    for (let k = 0; k < 8; k++) {
+      const t = k / 8, t2 = t * t, t3 = t2 * t;
+      S.push([
+        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+      ]);
+    }
+  }
+  S.push(P[P.length - 1]);
   const L = [], R = [];
   for (let i = 0; i < S.length; i++) {
     const t = i / (S.length - 1);
     const taper = Math.min(1, Math.min(t, 1 - t) / 0.16);
-    const ww = w * (0.32 + 0.68 * taper) * unit;
     const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
     let dx = b[0] - a[0], dy = b[1] - a[1];
     const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
     const nx = -dy, ny = dx;
+    let ang = 0;
+    if (i > 0 && i < S.length - 1) {
+      const p = S[i - 1], q = S[i + 1];
+      const ux = S[i][0] - p[0], uy = S[i][1] - p[1], vx = q[0] - S[i][0], vy = q[1] - S[i][1];
+      const ul = Math.hypot(ux, uy) || 1, vl = Math.hypot(vx, vy) || 1;
+      ang = Math.acos(Math.max(-1, Math.min(1, (ux * vx + uy * vy) / (ul * vl))));
+    }
+    const load = 1 + 0.16 * Math.sin(t * Math.PI) + 0.07 * Math.sin(t * 8.7 + 1.1);
+    const ww = w * (0.32 + 0.68 * taper) * load / (1 + 0.6 * ang) * unit;
     const jx = (jitter(i) - 0.5) * 1.4, jy = (jitter(i + 99) - 0.5) * 1.4;
     const cx = px + S[i][0] * unit + jx, cy = py + S[i][1] * unit + jy;
     L.push([cx + nx * ww / 2, cy + ny * ww / 2]);
@@ -466,7 +494,7 @@ function brushStroke(g, pts, w, px, py, unit, jitter) {
 }
 
 const cutCache = new Map();
-function yearTexture(year, wear = 0.35) {
+export function yearTexture(year, wear = 0.35) {
   const key = `${year}_${wear.toFixed(2)}`;
   if (cutCache.has(key)) return cutCache.get(key);
   if (typeof document === 'undefined') { cutCache.set(key, null); return null; }
