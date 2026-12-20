@@ -256,7 +256,7 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
   const COLS = 5;
   const CROWN = 0.0022;                 // metres of paint at the middle of a stroke
   const pos = new Float32Array(n * COLS * 3);
-  const col = new Float32Array(n * COLS * 3);
+  const col = new Float32Array(n * COLS * 4);      // rgba: lime soaks into the stone at a stroke's edge
   const idx = [];
   for (let i = 0; i < n; i++) {
     const x0 = ribbon.positions[i * 4], y0 = ribbon.positions[i * 4 + 1];
@@ -272,7 +272,12 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
       pos[v + 1] = M(yMetres + y0 + (y1 - y0) * t);
       pos[v + 2] = M(faceZ) + CROWN * (1 - Math.pow(2 * t - 1, 2)) * lift;
       const shade = 0.93 + 0.12 * Math.sin(Math.PI * t);
-      for (let c = 0; c < 3; c++) col[v + c] = (cL[c] + (cR[c] - cL[c]) * t) * shade;
+      const edge = 1 - Math.abs(2 * t - 1);
+      const cv = (i * COLS + k) * 4;
+      for (let c = 0; c < 3; c++) col[cv + c] = (cL[c] + (cR[c] - cL[c]) * t) * shade;
+      // the edge of a lime stroke is not a cut: it is thinner, soaks into the stone and lets the grain
+      // through, which is what stops a stroke reading as a strip of cream laid on the wall
+      col[cv + 3] = 0.58 + 0.42 * Math.pow(edge, 0.5);
       if (i > 0 && k > 0) {
         const a = ((i - 1) * COLS + (k - 1)) * 1;
         const b = ((i - 1) * COLS + k) * 1;
@@ -284,7 +289,7 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
   g.setIndex(idx);
   g.computeVertexNormals();
   return g;
@@ -293,9 +298,9 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
 // paint is a skin, not a decal: a stroke stands a few millimetres proud of the stone and drops a
 // shadow on its lee side. Without it a wall of whitewash reads as a flat wash however bright it is.
 export function ribbonShadow(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31, dropM = 0.006, shade = 0.34 } = {}) {
-  const n = ribbon.positions.length / 2;
+  const n = ribbon.positions.length / 4;          // two edges, two coordinates
   const pos = new Float32Array(n * 6);
-  const col = new Float32Array(n * 6);
+  const col = new Float32Array(n * 8);
   const idx = [];
   for (let i = 0; i < n; i++) {
     const x = xMetres + ribbon.positions[i * 2];
@@ -305,7 +310,10 @@ export function ribbonShadow(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31, d
     const u = i / (n - 1);
     // the shadow is deepest under the body of the stroke and fades where the paint thins out
     const k = shade * (0.45 + 0.55 * Math.min(1, Math.sin(Math.PI * u) * 2.0));
-    for (let v = 0; v < 2; v++) { col[i * 6 + v * 3] = k; col[i * 6 + v * 3 + 1] = k; col[i * 6 + v * 3 + 2] = k; }
+    for (let v = 0; v < 2; v++) {
+      const c0 = (i * 2 + v) * 4;
+      col[c0] = k; col[c0 + 1] = k; col[c0 + 2] = k; col[c0 + 3] = 1;
+    }
     if (i > 0) {
       const a = (i - 1) * 2;
       idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
@@ -313,9 +321,9 @@ export function ribbonShadow(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31, d
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const nrm = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) nrm[i * 3 + 2] = 1;
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  const nrm = new Float32Array(n * 2 * 3);
+  for (let i = 0; i < n * 2; i++) nrm[i * 3 + 2] = 1;
   g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
   g.setIndex(idx);
   return g;
@@ -704,7 +712,7 @@ export function whitewashBand(opts = {}) {
         if (row.ragged) y += wander + (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
         positions.push(x, y, 0);
         const sh = shadeBase * row.k * tooth * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.94 + r() * 0.12);
-        colours.push(sh * 0.9, sh * 0.9, sh * 0.9);
+        colours.push(sh * 0.9, sh * 0.9, sh * 0.9, 1);   // rgba, so the wash merges with the strokes
       }
       if (i > 0) {
         for (let k = 0; k < nr - 1; k++) {
@@ -723,7 +731,7 @@ export function whitewashBand(opts = {}) {
     const nrm = new Float32Array(positions.length);
     for (let i = 2; i < nrm.length; i += 3) nrm[i] = 1;
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 4));
     g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
     g.setIndex(indices);
     geos.push(g);
