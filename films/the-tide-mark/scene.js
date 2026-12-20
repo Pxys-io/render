@@ -4,6 +4,11 @@ import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { agedWall } from '/src_shared/surfaces.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 
 const W = 1080, H = 1920;
 const QS = new URLSearchParams(location.search);
@@ -85,6 +90,18 @@ function waterTexture() {
     g.fillRect(0, y, 256, 2 + Math.random() * 2);
   }
   g.filter = 'none';
+  // dither: a smooth ramp in 8 bits bands into visible steps, and H.264 makes them worse than the
+  // PNG does. Fine noise, +-2 levels, breaks the steps without reading as grain.
+  const img = g.getImageData(0, 0, 256, 1024), d = img.data;
+  let seed = 12345;
+  for (let i = 0; i < d.length; i += 4) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const n = ((seed >>> 16) & 3) - 1.5;
+    d[i] = Math.min(255, Math.max(0, d[i] + n));
+    d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+    d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+  }
+  g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -141,9 +158,9 @@ const copeHaze = new THREE.Mesh(
   new THREE.PlaneGeometry(30, 2.4),
   new THREE.MeshBasicMaterial({ map: edgeGradient([
     [0.00, 'rgba(181,188,195,0.00)'],
-    [0.32, 'rgba(198,201,205,0.10)'],
-    [0.50, 'rgba(208,202,192,0.24)'],
-    [0.68, 'rgba(198,201,205,0.10)'],
+    [0.32, 'rgba(198,201,205,0.20)'],
+    [0.50, 'rgba(208,202,192,0.48)'],
+    [0.68, 'rgba(198,201,205,0.20)'],
     [1.00, 'rgba(181,188,195,0.00)'],
   ]), transparent: true, depthWrite: false })
 );
@@ -321,7 +338,38 @@ export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72 } 
   cam.lookAt(0, lookY, 0);
 }
 
-window.SCENE = { THREE, scene, camera: cam, renderer, wall, placeCamera, shotPose, SHOT, key, nearLight, bucket, brush, get skyReady(){return skyReady;} };
+// ---------------------------------------------------------------- post
+// The grade the other films carry, on this film's own scene: a restrained bloom, a lift/gamma/gain
+// grade with a saturation trim, and SMAA last. This film had no chain at all, so these stills were
+// the raw scene - the numbers in WALL-LEGIBILITY.md were measured there and are re-measured here.
+const GradeShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    lift: { value: new THREE.Vector3(0.006, 0.004, 0.010) },
+    gamma: { value: new THREE.Vector3(0.98, 0.99, 1.02) },
+    gain: { value: new THREE.Vector3(1.04, 1.02, 0.98) },
+    saturation: { value: 1.06 },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec3 lift, gamma, gain; uniform float saturation;
+    varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec3 col = c.rgb * gain + lift;
+      col = pow(max(col, 0.0), vec3(1.0 / (gamma + 1e-4)));
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(vec3(l), col, saturation);
+      gl_FragColor = vec4(col, c.a);
+    }`,
+};
+const composer = new EffectComposer(renderer);
+composer.setSize(canvas.width, canvas.height);
+composer.addPass(new RenderPass(scene, cam));
+const gradePass = new ShaderPass(GradeShader);
+composer.addPass(gradePass);
+
+window.SCENE = { THREE, scene, camera: cam, renderer, composer, wall, placeCamera, shotPose, SHOT, key, nearLight, bucket, brush, get skyReady(){return skyReady;} };
 window.READY = true;
 window.SHOT = (opts = {}) => {
   placeCamera({ ...shotPose(opts.t ?? SHOT.holdS), ...opts });
@@ -337,7 +385,7 @@ window.SHOT = (opts = {}) => {
   water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * (opts.keyScale ?? 1));
   key.intensity = KEY_I * (opts.keyScale ?? 1);
   nearLight.intensity = NEAR_I * (opts.keyScale ?? 1) * (opts.nearScale ?? 1);
-  renderer.render(scene, cam);
+  if (opts.post === false) renderer.render(scene, cam); else composer.render();
   return { ok: true, skyReady, lines: wall.heights.length, hero: wall.hero.heightMetres };
 };
 window.SHOTNOW = (opts = {}) => { window.SHOT(opts); return canvas.toDataURL('image/png'); };

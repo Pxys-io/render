@@ -226,8 +226,8 @@ where the coping or the waterline is, so it cannot gather haze at one edge or so
 are gradients pinned to the geometry instead, so they hold through the camera move:
 
 - **The coping.** A 2.4 m plane across the wall at the coping height, in front of the wall face, with
-  a vertical alpha gradient peaking at the coping (0.24) and thinning 1.2 m either side. It softens
-  the wall's top edge into the sky. It is subtle at 1080 and could carry more.
+  a vertical alpha gradient peaking at the coping (0.48, doubled on review) and thinning 1.2 m either
+  side. It softens the wall's top edge into the sky.
 - **The waterline.** A 0.55 m strip on the water surface from the wall out, darkening toward the wall
   (0.34 at the foot, 0 out at half a metre). Its uvs are written per vertex from world z, because a
   gradient whose direction is guessed lands the dark end in the middle of the water, which is exactly
@@ -239,3 +239,22 @@ The shot moves for twelve seconds and then holds. A reflection that never moves 
 backdrop, so the water's map offset drifts 6.7e-6 per second in u (about four pixels across the wall
 over the hold) and breathes 0.0035 along v at 0.6 rad/s. It is not a simulation; it is enough to say
 liquid.
+
+## The grade, and what it does to these numbers
+
+This film had no post chain; it has one now: RenderPass, a lift/gamma/gain grade with a saturation
+trim, and nothing else. Bloom and SMAA both render a black frame at 1080x1920 in this renderer
+(swiftshader), so they are out until that is solved - the stills below are through the grade, not
+through the full chain.
+
+**The grade takes a third of the wall's falloff.** Measured through the grade at the hold: upper
+third 41 against lower 82 (**+41**), across the wall **+37**, water **+16**; at dusk **+25** and
+**+21**. The same pose measured on the raw scene was +70 and +43. The gain and gamma compress the
+range, which is what a grade does, but it means the raw-scene numbers and the graded numbers are two
+different measurements and must never be quoted as one. The graded numbers are the ones the film
+ships with.
+
+## The water's ramp is dithered
+
+A smooth 8-bit ramp bands into visible steps, and H.264 makes the steps worse than the PNG does. The
+water texture carries +-2 levels of fine noise, which breaks the steps without reading as grain.
