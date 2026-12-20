@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { agedWall, stoneGrain, ledgeWeather, WATER_LEVEL_Y } from '/src_shared/surfaces.js';
+import { agedWall, stoneGrain, ledgeWeather, ledgeTopSilt, WATER_LEVEL_Y } from '/src_shared/surfaces.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -425,6 +425,7 @@ const ledge = new THREE.Group();
 {
   const widths = [0.42, 0.34, 0.36];
   const ledgeRng = (() => { let s = 20251; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+  const arrisBites = [];   // where the edge above is most broken, the silt below it is deepest
   // the dressing is dressed stone: it wears the same grain as the wall, not a flat colour beside it
   const lGrain = typeof document === 'undefined' ? null : stoneGrain({ seed: 51423 });
   let x = 0.74 - (widths.reduce((a, b) => a + b, 0) / 2);
@@ -486,6 +487,7 @@ const ledge = new THREE.Group();
       const endness = Math.min(t, 1 - t) * 2;            // 0 in the middle, 1 at the ends
       const bite = ledgeRng() < 0.18 + endness * 0.55;
       const len = Math.min(w2 - ax, 0.030 + ledgeRng() * 0.13 * (1 - endness * 0.45));
+      if (bite) arrisBites.push(x + w / 2 - w2 / 2 + ax + len / 2);
       if (!bite && len > 0.010) {
         const k = (1.12 + ledgeRng() * 0.20) * (1 - endness * 0.04);
         const m2 = face(k);
@@ -509,6 +511,14 @@ const ledge = new THREE.Group();
   bed.receiveShadow = true; bed.castShadow = false;
   ledge.add(bed);
   scene.add(ledge);
+  // silt on the ledge's top: the one surface on this wall where things collect instead of washing off
+  {
+    // Silt fills the low spots and levels out, so its surface is a level above the highest block top
+    // (the blocks vary by +-15 mm): a film that followed every block would be a texture on each stone,
+    // not a deposit.
+    const silt = ledgeTopSilt({ x0: 0.74 - 0.56, x1: 0.74 + 0.56, zWall: 0.347, zLip: 0.347 + LEDGE_DEPTH, topY: LEDGE_TOP + 0.017, heavyAt: arrisBites });
+    if (silt) scene.add(silt);
+  }
   // the ledge's own weather: dirt in the joint under it and drips off the lip at uneven spacing,
   // placed at the ledge's real extent so no drip lands in mid-air
   const ledgeW = ledgeWeather({ x0: 0.74 - 0.56, x1: 0.74 + 0.56, lipY: LEDGE_TOP - LEDGE_H, faceZ: 0.31, seed: 9 });

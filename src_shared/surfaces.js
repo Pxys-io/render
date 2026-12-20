@@ -778,7 +778,7 @@ export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.0
   const widthM = heightM * (768 / 224);
   const mat = new THREE.MeshStandardMaterial({
     map: tex, transparent: true, roughness: 0.95, metalness: 0,
-    depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3,
+    depthWrite: true, polygonOffset: true, polygonOffsetFactor: -3,
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), mat);
   m.position.set(xMetres, yMetres, faceZ + 0.0014);
@@ -1156,6 +1156,151 @@ export function runoffOverlay({ lengthM = 12, baseY = 0.9, heightM = 2.6, streak
 // not as a continuation of the streaks above, and the joint where it meets the wall collects everything
 // that falls on its top. It is a separate overlay because it is a separate object: the wall-wide
 // run-off does not know where the ledge is, and guessing its extent is how a drip ends up in mid-air.
+// The ledge's top surface is the one place on this wall where things collect instead of washing off.
+// Two hundred years of rain off the wall above has carried silt down onto it, and the water then runs
+// off the front lip, so the silt is a WEDGE in section: deepest against the wall, thinning toward the
+// lip. It is interrupted, because the stones above shed water in streams that cut tongues through it,
+// and it is darker and wetter than the stone under it, with its own grain and a few things growing in
+// it at irregular intervals. A uniform dark wash on this surface is the failure mode: it reads as a
+// shadow, not as silt, and it leaves the seam as even as it was.
+export function ledgeTopSilt({ x0 = 0.18, x1 = 1.30, zWall = 0.347, zLip = 0.747, topY = 0.88, seed = 17, heavyAt = [] } = {}) {
+  if (typeof document === 'undefined') return null;
+  const spanM = x1 - x0, depthM = zLip - zWall;
+  const PX = 460;
+  const W = Math.max(64, Math.round(spanM * PX)), H = Math.max(48, Math.round(depthM * PX));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  let sd = seed * 7919 + 13;
+  const rr = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+  // canvas row 0 is the wall side, row H the lip
+  const zPx = (m) => (m / depthM) * H;
+
+  // the wedge: deepest against the wall, thinning toward the lip, and never reaching the lip
+  const wg = g.createLinearGradient(0, 0, 0, H);
+  wg.addColorStop(0.00, 'rgba(40,32,23,0.50)');
+  wg.addColorStop(0.22, 'rgba(44,35,25,0.45)');
+  wg.addColorStop(0.52, 'rgba(46,37,27,0.40)');
+  wg.addColorStop(0.78, 'rgba(50,40,30,0.20)');
+  wg.addColorStop(1.00, 'rgba(52,42,31,0.04)');
+  g.fillStyle = wg; g.fillRect(0, 0, W, H);
+
+  // where the edge above is most broken, the stone that came off it is lying here: the silt is deeper
+  // under every bite, which is what ties the two surfaces together instead of leaving a texture behind
+  // a broken edge
+  for (const bx of heavyAt) {
+    const px = (bx - x0) * PX;
+    const rad = (0.05 + rr() * 0.10) * PX;
+    const grd = g.createRadialGradient(px, 0, 0, px, 0, rad);
+    grd.addColorStop(0.00, 'rgba(32,25,18,0.42)');
+    grd.addColorStop(0.55, 'rgba(34,27,20,0.30)');
+    grd.addColorStop(1.00, 'rgba(36,29,21,0.00)');
+    g.fillStyle = grd;
+    g.fillRect(px - rad, 0, rad * 2, zPx(depthM * (0.45 + rr() * 0.5)));
+  }
+
+  // the inner boundary of the silt wanders: it is not a straight edge at a constant depth, it is the
+  // line where the last wash of water stopped, so its depth varies smoothly along the wall
+  g.globalCompositeOperation = 'destination-out';
+  {
+    let h1 = 0.37, h2 = 0.71, h3 = 0.93;
+    const hash = (n) => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+    for (let x = 0; x < W; x++) {
+      const u = x / W;
+      const n = 0.5 * Math.sin(u * 9.1 + 1.3) + 0.3 * Math.sin(u * 23.7 + 0.4) + 0.2 * hash(Math.floor(x / 9));
+      const d = depthM * (0.26 + 0.30 * (n * 0.5 + 0.5));
+      g.fillStyle = `rgba(0,0,0,${(0.30 + 0.25 * hash(x)).toFixed(3)})`;
+      g.fillRect(x, zPx(d), 1, H - zPx(d));
+    }
+  }
+  g.globalCompositeOperation = 'source-over';
+
+  // its own grain: fine grit and a few brighter silt grains, denser where the silt is deep
+  for (let i = 0; i < 5200; i++) {
+    const y = Math.pow(rr(), 1.7) * H;
+    const x = rr() * W;
+    const r = 0.5 + rr() * 1.2;
+    const dark = rr() < 0.72;
+    g.fillStyle = dark
+      ? `rgba(${26 + rr() * 14 | 0},${21 + rr() * 11 | 0},${16 + rr() * 9 | 0},${(0.10 + rr() * 0.22).toFixed(3)})`
+      : `rgba(${96 + rr() * 40 | 0},${84 + rr() * 34 | 0},${64 + rr() * 26 | 0},${(0.05 + rr() * 0.14).toFixed(3)})`;
+    g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  }
+
+  // a few things growing in it, at irregular intervals, small and clumped: never a fringe
+  let cx = rr() * 0.10;
+  while (cx < spanM) {
+    const n = 1 + (rr() < 0.5 ? 1 : 0) + (rr() < 0.25 ? 1 : 0);
+    for (let k = 0; k < n; k++) {
+      const px = (cx + (rr() - 0.5) * 0.045) * PX;
+      const py = Math.pow(rr(), 1.6) * zPx(depthM * 0.42);
+      const rad = (0.004 + rr() * 0.013) * PX;
+      const green = rr() < 0.6;
+      g.fillStyle = green
+        ? `rgba(${34 + rr() * 16 | 0},${42 + rr() * 18 | 0},${26 + rr() * 12 | 0},${(0.55 + rr() * 0.35).toFixed(3)})`
+        : `rgba(${52 + rr() * 16 | 0},${44 + rr() * 14 | 0},${30 + rr() * 12 | 0},${(0.45 + rr() * 0.3).toFixed(3)})`;
+      g.beginPath(); g.ellipse(px, py, rad * (0.7 + rr() * 0.8), rad, rr() * 3.14, 0, 6.2832); g.fill();
+    }
+    cx += 0.16 + Math.pow(rr(), 1.3) * 0.42;
+  }
+
+  // the tongues: water off the stones above cuts channels through the silt toward the lip. They are
+  // irregular in width and reach, they converge, and they are what makes the seam's edge break up.
+  g.globalCompositeOperation = 'destination-out';
+  let tx = -0.04 + rr() * 0.08;
+  while (tx < spanM + 0.04) {
+    const w = 0.020 + Math.pow(rr(), 1.5) * 0.105;
+    const reach = depthM * (0.30 + Math.pow(rr(), 0.8) * 0.78);
+    const drift = (rr() - 0.5) * 0.10;
+    const strength = 0.30 + rr() * 0.35;
+    const grd = g.createLinearGradient(0, 0, 0, zPx(reach));
+    grd.addColorStop(0.00, `rgba(0,0,0,${strength.toFixed(3)})`);
+    grd.addColorStop(0.45, `rgba(0,0,0,${strength.toFixed(3)})`);
+    grd.addColorStop(1.00, 'rgba(0,0,0,0)');
+    g.fillStyle = grd;
+    g.beginPath();
+    g.moveTo((tx - w / 2) * PX, 0);
+    g.lineTo((tx + w / 2) * PX, 0);
+    g.lineTo((tx + drift + w * 0.35) * PX, zPx(reach));
+    g.lineTo((tx + drift - w * 0.35) * PX, zPx(reach));
+    g.closePath(); g.fill();
+    if (rr() < 0.3) {
+      const w2 = w * (0.35 + rr() * 0.4), off = (rr() - 0.5) * 0.05;
+      g.fillRect((tx + off - w2 / 2) * PX, 0, w2 * PX, zPx(reach * (0.5 + rr() * 0.4)));
+    }
+    tx += 0.035 + Math.pow(rr(), 1.25) * 0.19;
+  }
+  // and the depth of the silt itself varies along the wall: some bays collect, some are scoured bare,
+  // which is what breaks the seam into a line of unequal darkness instead of a drawn stripe
+  let bx = -0.06;
+  while (bx < spanM + 0.06) {
+    const w = 0.03 + Math.pow(rr(), 1.4) * 0.13;
+    const strength = 0.20 + rr() * 0.35;
+    const grd = g.createLinearGradient((bx) * PX, 0, (bx + w) * PX, 0);
+    grd.addColorStop(0.00, 'rgba(0,0,0,0)');
+    grd.addColorStop(0.50, `rgba(0,0,0,${strength.toFixed(3)})`);
+    grd.addColorStop(1.00, 'rgba(0,0,0,0)');
+    g.fillStyle = grd;
+    g.fillRect(bx * PX, 0, w * PX, zPx(depthM * (0.55 + rr() * 0.45)));
+    bx += 0.12 + Math.pow(rr(), 1.2) * 0.26;
+  }
+  g.globalCompositeOperation = 'source-over';
+
+  const soft = document.createElement('canvas'); soft.width = W; soft.height = H;
+  const sg = soft.getContext('2d'); sg.filter = 'blur(0.9px)'; sg.drawImage(c, 0, 0);
+  const t = new THREE.CanvasTexture(soft);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(M(spanM), M(depthM)),
+    new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.30, side: THREE.DoubleSide,
+      roughness: 0.62, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(M((x0 + x1) / 2), M(topY) + 0.0015, M((zWall + zLip) / 2));
+  mesh.receiveShadow = true;
+  mesh.name = 'ledgeTopSilt';
+  return mesh;
+}
+
 export function ledgeWeather({ x0 = 0, x1 = 1, lipY = 0.71, faceZ = 0.31, seed = 3 } = {}) {
   if (typeof document === 'undefined') return null;
   const spanM = x1 - x0, heightM = 0.85;
