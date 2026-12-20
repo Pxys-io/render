@@ -47,7 +47,25 @@ actions - not a character pipeline.
   not a rendering number. It cannot be estimated honestly from today's work, because today built one surface
   and no character.
 
-## The decisions this plan needs from main
+## Decided, 23:03
+
+1. **No face is ever seen.** Not one, not a suggestion of one in silhouette. A silhouette that reads as a
+   person doing a thing is a rig; a face that reads at 400 px is a character pipeline, and we are not building
+   one.
+2. **The narrator is one body, from behind, in silhouette**, for all sixteen shots. It does not age on screen:
+   if time passes, the voice and the wall do it.
+3. **Three bodies** - narrator, harbourmaster, mother. The brother has no body and never gets one. A fourth
+   figure for a crowd is a duplicate of one of the three.
+
+So the build is one rig, three bodies, six actions, five props, no faces. The acceptance test is one
+sentence: does a silhouette read as a person doing a thing, do the feet stay on the ground, do the hands meet
+their objects.
+
+**Before the rig is built, one still settles it**: a single figure at the height it will be seen, drawing the
+brush level - the hardest of the six actions. If that silhouette does not read, the plan is wrong, and it is
+better to find out for the price of one frame than a week.
+
+## The decisions this plan needed (answered above)
 
 1. How many bodies. One boy who ages, plus a mother and a harbourmaster is three. A single body with a
    change of coat and a change of posture would be one, and at 200-600 px it may be enough.
