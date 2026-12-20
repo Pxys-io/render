@@ -658,7 +658,19 @@ function avatar(cfg){
   setFace(a,cfg.expr||'neutral');
   return a;
 }
+// a painted feature is a decal on a curved surface: at a grazing angle it slides to the silhouette
+// and reads as a black mark. the cast carries skull, hair and ear, and nothing drawn on it.
+const FACE_PART_NAMES=['Eye','EyeSocket','Pupil','EyeLid','EyeHighlight','Brow','Mouth'];
+function stripFace(a){
+  if(!a) return a;
+  [a.eyeL,a.eyeR,a.browL,a.browR,a.mouth].forEach(q=>{ if(q) q.visible=false; });
+  // the approved cast builds its face as named meshes on the model (cast.js), so on a cast actor
+  // the quads above are all undefined and this is the list that actually removes the face
+  if(a.model) a.model.traverse(o=>{ if(o.isMesh && FACE_PART_NAMES.includes(o.name)) o.visible=false; });
+  a.noFace=true; return a;
+}
 function setFace(a,kind){
+  if(a.noFace){ [a.eyeL,a.eyeR,a.browL,a.browR,a.mouth].forEach(q=>{ if(q) q.visible=false; }); return; }
   if(a.userData && a.userData.bakedFace) return;   // the approved cast carries its face in the mesh
   if(a.expr===kind) return;
   const e=EXPR[kind]||EXPR.neutral;
@@ -1851,6 +1863,7 @@ const qh15=makeActor('ethan');
 const mother=makeActor('ginger_woman');
 const qh40=makeActor('pale_jacket');
 const qhCast=[qh15,mother,qh40];
+qhCast.forEach(stripFace);
 window.QHCAST={qh15,mother,qh40};
 window.CITY_POS_REF=()=>CITY_POS;
 qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
@@ -1920,7 +1933,7 @@ function placePeds(visible,t){
 }
 
 // the walker: only ever seen as a shape
-const walker=makeActor('dark_cap_man');
+const walker=stripFace(makeActor('dark_cap_man'));
 walker.group.visible=false; scene.add(walker.group);
 // ================================================================ SHOTS A (Quiet Hour)
 const SH={};
@@ -2414,9 +2427,20 @@ SH.qh_pair=(t,D)=>{
   walk(qh40,t,1.30,0.40);
   setFace(qh40,'flat',t);
   walker.group.visible=true;
-  walker.group.position.set(CITY_POS.x+0.95,0,CITY_POS.z+4.05+dz);   // a step to the side and back, so both read
+  // a step to the side, not in front: at this camera the old spacing put the boy's back on the
+  // father's chest and the two read as one figure with a head at each end
+  walker.group.position.set(CITY_POS.x+1.28,0,CITY_POS.z+3.72+dz);
   walker.group.rotation.y=Math.PI*0.94;
-  walk(walker,t,1.30,0.40);
+  // his legs are half the length, so the same amplitude reads as standing: longer stride, and a
+  // phase offset that puts him mid-step rather than feet-together
+  walk(walker,t+0.38,1.30,0.46);
+  // the son turns his head toward his father; that turn is the shot. the father's is a small
+  // glance, not a turn: from behind, a bigger yaw swings his pale face out from under the hair
+  // and reads as a white wedge in the middle of his head
+  qh40.head.rotation.y=-0.16;
+  qh40.head.rotation.x=0.12;
+  walker.head.rotation.y=0.30;
+  walker.head.rotation.x=-0.08;
   fillL.color.setHex(0xffffff); fillL.intensity=1.5; fillL.position.set(CITY_POS.x+2.0,3.0,CITY_POS.z+7.0);
   // higher and a step back: at eye level the near figure's head sat flat against the pale wall
   // low and tilted up so the heads come off the pale wall and onto sky and windows
