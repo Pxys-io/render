@@ -37,3 +37,6 @@ Recorded by the film's owner. Scripts live in `films/<slug>/script.md` and
 - If a future film needs a different track, add it here with the same four
   fields: title, artist, source URL, licence — and confirm the licence text on
   the track's own page before use.
+
+## Facade textures
+- beige_wall_001, beige_wall_002, clay_plaster, brick_wall_001 - Poly Haven, CC0. albedo + normal(GL) + roughness, 1k JPG, in assets/tex/.

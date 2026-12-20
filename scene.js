@@ -694,6 +694,41 @@ function walk(a,t,speed=1.6,amp=0.55,baseY){                  // no default: the
 }
 // ================================================================ WORLD
 const winMats=[];
+// ---- real facade textures (CC0, Poly Haven). one tile is about 3.2 units of wall.
+const TEXC={};
+function texLoad(url,srgb){
+  const t=new THREE.TextureLoader().load(url);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8;
+  if(srgb) t.colorSpace=THREE.SRGBColorSpace;
+  return t;
+}
+function facadeMat(id,w,h,tint){
+  const key=id+'|'+w.toFixed(1)+'x'+h.toFixed(1)+'|'+tint;
+  if(TEXC[key]) return TEXC[key];
+  const map=texLoad('/assets/tex/'+id+'_diff_1k.jpg',true);
+  const nor=texLoad('/assets/tex/'+id+'_nor_gl_1k.jpg',false);
+  const rgh=texLoad('/assets/tex/'+id+'_rough_1k.jpg',false);
+  const rx=Math.max(2,Math.round(w/2.2)), ry=Math.max(3,Math.round(h/2.2));
+  for(const t of [map,nor,rgh]) t.repeat.set(rx,ry);
+  const m=new THREE.MeshStandardMaterial({color:tint,map,normalMap:nor,roughnessMap:rgh,
+    roughness:0.95,metalness:0.0,normalScale:new THREE.Vector2(1.3,1.3)});
+  TEXC[key]=m; return m;
+}
+// glass is a mirror first: it takes the hour from the sky instead of being painted with it
+const GLASS={};
+function glassMat(lit,rnd){
+  if(lit){
+    const c=0xffd9a0;
+    return new THREE.MeshStandardMaterial({color:0x2a2418,emissive:c,emissiveIntensity:0.55,
+      roughness:0.18,metalness:0.6,envMapIntensity:0.9});
+  }
+  const k=rnd?Math.round(rnd()*3):0;
+  if(GLASS[k]) return GLASS[k];
+  const tint=[0x6a7c8c,0x74808a,0x5e7284,0x7c8890][k];
+  const m=new THREE.MeshStandardMaterial({color:tint,roughness:0.07,metalness:1.0,
+    envMapIntensity:1.6});
+  GLASS[k]=m; return m;
+}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x8fb8dc);
 scene.fog=new THREE.FogExp2(0xa8c4dc,0.006);
@@ -1415,24 +1450,40 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   for(let i=-7;i<=7;i++){ const d=box(1.8,0.02,0.16,M(0xe8e8e0,{roughness:0.9}),i*3.6,0.02,10.5,city); }
   // kerb
   box(60,0.18,0.4,paveM,0,0.09,5.9,city);
-  // tall buildings
+  // tall buildings. the walls are real CC0 facade scans from Poly Haven (assets/tex/, albedo +
+  // normal + roughness), the glass mirrors the sky instead of being painted, and every window sits
+  // in a reveal rather than on the wall like a sticker. the street itself is unchanged.
   const R=seeded(303);
-  const cols=[0xd8d0c4,0xc8c0b4,0xb8b0a8,0xd0c8bc,0xa8a8a4];
+  const WALL_IDS=['beige_wall_001','beige_wall_002','clay_plaster','brick_wall_001'];
+  const TINT=[0xffffff,0xf4efe6,0xece6da,0xe2dbcf,0xf7f3ec,0xe8e0d4];
+  const frameMats=[M(0xbdb6a8,{roughness:0.9}),M(0xa8a294,{roughness:0.92}),M(0xcac2b2,{roughness:0.9})];
   for(const side of [-1,1]){
     for(let i=0;i<6;i++){
       const w=7+R()*3, h=14+R()*14, d=6+R()*3;
       const bx=side*(12+R()*2), bz=-12+i*7;
-      const b=box(w,h,d,M(cols[(i+ (side>0?1:0))%cols.length],{roughness:0.92}),bx,h/2,bz,city);
-      // window grid on the street face
-      const wm=new THREE.MeshStandardMaterial({color:0x3a4a58,roughness:0.3,metalness:0.5});
-      const fm2=M(0xdcd6cc,{roughness:0.9});
+      const wid=WALL_IDS[(i+(side>0?1:0))%WALL_IDS.length];
+      const wm=facadeMat(wid,w,h,TINT[(i*2+(side>0?1:0))%TINT.length]);
+      const b=box(w,h,d,wm,bx,h/2,bz,city);
+      const fm2=frameMats[(i+(side>0?2:0))%frameMats.length];
       const rows=Math.floor(h/3.2), colsN=3;
+      const rnd=seeded(900+i*17+(side>0?3:0));
       for(let r=0;r<rows;r++) for(let c=0;c<colsN;c++){
-        const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+ (c+1)*(d/(colsN+1));
-        box(0.12,1.5,1.2,fm2,wx+side*0.02,wy,wz,city);        // frame surround
-        box(0.10,1.30,1.00,wm,wx,wy,wz,city);                  // glass, set inside the frame
-        box(0.22,0.09,1.34,fm2,wx-side*0.04,wy-0.79,wz,city);  // sill
-        box(0.14,0.06,0.05,M(0xb8b2a8,{roughness:0.9}),wx-side*0.06,wy,wz,city); // mullion
+        const jitter=(rnd()-0.5)*0.10;                        // no street has one window repeated
+        const ww=1.10+jitter, wh=1.34+jitter*0.6;
+        const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+(c+1)*(d/(colsN+1));
+        const lit=rnd()<0.16;
+        // a ring, not a slab: four bars leave the opening clear so the glass behind is visible
+        const bw=0.09;
+        box(0.30,bw,ww+bw*2,fm2,wx+side*0.12,wy+wh/2+bw/2,wz,city);        // head
+        box(0.30,bw,ww+bw*2,fm2,wx+side*0.12,wy-wh/2-bw/2,wz,city);        // foot
+        box(0.30,wh,bw,fm2,wx+side*0.12,wy,wz-ww/2-bw/2,city);             // jamb
+        box(0.30,wh,bw,fm2,wx+side*0.12,wy,wz+ww/2+bw/2,city);             // jamb
+        const gm=glassMat(lit,rnd);
+        box(0.05,wh,ww,gm,wx+side*0.26,wy,wz,city);                        // glass at the back of the reveal
+        if(rnd()<0.45) box(0.06,wh,0.05,fm2,wx+side*0.21,wy,wz,city);      // a mullion, not on every window
+        if(rnd()<0.30) box(0.06,0.05,ww*0.94,fm2,wx+side*0.21,wy+wh*0.22,wz,city); // transom
+        box(0.30,0.10,ww+bw*2+0.14,fm2,wx-side*0.04,wy-wh/2-bw-0.07,wz,city); // sill with real depth
+        if(rnd()<0.22) box(0.04,wh*0.7,ww*0.8,M(0x2a2622,{roughness:1.0}),wx+side*0.23,wy-wh*0.1,wz,city); // a blind
       }
     }
   }
