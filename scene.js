@@ -747,9 +747,9 @@ function glassMat(lit,rnd){
   }
   const k=rnd?Math.round(rnd()*3):0;
   if(GLASS[k]) return GLASS[k];
-  const tint=[0x6a7c8c,0x74808a,0x5e7284,0x7c8890][k];
-  const m=new THREE.MeshStandardMaterial({color:tint,roughness:0.07,metalness:1.0,
-    envMapIntensity:1.6});
+  const tint=[0x8fa2b2,0x98a4b0,0x8498aa,0xa0acb4][k];
+  const m=new THREE.MeshStandardMaterial({color:tint,roughness:0.06,metalness:0.9,
+    envMapIntensity:2.6});
   GLASS[k]=m; return m;
 }
 const scene=new THREE.Scene();
@@ -1497,16 +1497,20 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
         const lit=rnd()<0.34;
         // a ring, not a slab: four bars leave the opening clear so the glass behind is visible
         const bw=0.09;
-        box(0.30,bw,ww+bw*2,fm2,wx+side*0.12,wy+wh/2+bw/2,wz,city);        // head
-        box(0.30,bw,ww+bw*2,fm2,wx+side*0.12,wy-wh/2-bw/2,wz,city);        // foot
-        box(0.30,wh,bw,fm2,wx+side*0.12,wy,wz-ww/2-bw/2,city);             // jamb
-        box(0.30,wh,bw,fm2,wx+side*0.12,wy,wz+ww/2+bw/2,city);             // jamb
+        // the wall is a solid box, so anything placed behind its face is inside the geometry and
+        // invisible: the old glass sat 0.10 inside the wall and put 658 red pixels on screen for
+        // 59 lit panes, and not one unlit pane showed anywhere. glass now sits on the face with the
+        // bars proud of it, which is how a punched opening actually reads
+        box(0.10,bw,ww+bw*2,fm2,wx-side*0.03,wy+wh/2+bw/2,wz,city);        // head
+        box(0.10,bw,ww+bw*2,fm2,wx-side*0.03,wy-wh/2-bw/2,wz,city);        // foot
+        box(0.10,wh,bw,fm2,wx-side*0.03,wy,wz-ww/2-bw/2,city);             // jamb
+        box(0.10,wh,bw,fm2,wx-side*0.03,wy,wz+ww/2+bw/2,city);             // jamb
         const gm=glassMat(lit,rnd);
-        box(0.05,wh,ww,gm,wx+side*0.26,wy,wz,city);                        // glass at the back of the reveal
-        if(rnd()<0.45) box(0.06,wh,0.05,fm2,wx+side*0.21,wy,wz,city);      // a mullion, not on every window
-        if(rnd()<0.30) box(0.06,0.05,ww*0.94,fm2,wx+side*0.21,wy+wh*0.22,wz,city); // transom
+        box(0.04,wh,ww,gm,wx+side*0.02,wy,wz,city);                        // glass, just inside the reveal
+        if(rnd()<0.45) box(0.05,wh,0.05,fm2,wx-side*0.01,wy,wz,city);      // a mullion, not on every window
+        if(rnd()<0.30) box(0.05,0.05,ww*0.94,fm2,wx-side*0.01,wy+wh*0.22,wz,city); // transom
         box(0.30,0.10,ww+bw*2+0.14,fm2,wx-side*0.04,wy-wh/2-bw-0.07,wz,city); // sill with real depth
-        if(rnd()<0.22) box(0.04,wh*0.7,ww*0.8,M(0x2a2622,{roughness:1.0}),wx+side*0.23,wy-wh*0.1,wz,city); // a blind
+        if(rnd()<0.22) box(0.04,wh*0.7,ww*0.8,M(0x2a2622,{roughness:1.0}),wx+side*0.01,wy-wh*0.1,wz,city); // a blind
       }
     }
   }
@@ -3303,4 +3307,5 @@ Promise.all([document.fonts.load('700 118px Anton').catch(()=>null), fetch('/tim
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 
+window.THREE=THREE;
 window.SCENE={scene,cam,composer,world,towerIn,cottageIn,bedroom,hall,city,SH,THREE,renderer,crowd,qhCast,dog,walker};
