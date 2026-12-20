@@ -50,14 +50,14 @@ export function quayWall(opts = {}) {
     const gr = () => ((gs = (gs * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
     for (let i = 0; i < N * N; i++) {
       // per-pixel grain, mean 235 of 255 so the map does not move the wall's value
-      let v = 235 + (gr() - 0.5) * 22;
+      let v = 235 + (gr() - 0.5) * 46;
       img.data[i * 4] = v; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = v * 0.995; img.data[i * 4 + 3] = 255;
     }
     g.putImageData(img, 0, 0);
     // pits: small, dark, and clustered where water sits
     for (let i = 0; i < 900; i++) {
       const x = gr() * N, y = gr() * N, rr = 0.7 + gr() * 2.2;
-      g.fillStyle = `rgba(120,112,100,${(0.18 + gr() * 0.3).toFixed(2)})`;
+      g.fillStyle = `rgba(104,96,84,${(0.26 + gr() * 0.34).toFixed(2)})`;
       g.beginPath(); g.ellipse(x, y, rr, rr * (0.6 + gr() * 0.8), gr() * 3.14, 0, 6.2832); g.fill();
     }
     // mould and damp in the low spots: soft, green-grey, larger than the grain
@@ -67,6 +67,23 @@ export function quayWall(opts = {}) {
       grd.addColorStop(0, `rgba(96,104,84,${(0.05 + gr() * 0.09).toFixed(3)})`);
       grd.addColorStop(1, 'rgba(96,104,84,0)');
       g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+    }
+    // a second, coarser octave: stone at arm's length is not one size of speckle. Pits gather where the
+    // stone is softer, they range over an order of magnitude, and the surface between them holds broad
+    // patches of slightly different tone - which is what a photograph of lime on stone shows.
+    for (let i = 0; i < 240; i++) {
+      const x = gr() * N, y = gr() * N, rr = 4 + gr() * 16;
+      const grd = g.createRadialGradient(x, y, 0, x, y, rr);
+      const dark = gr() < 0.62;
+      grd.addColorStop(0, dark ? `rgba(120,112,98,${(0.20 + gr() * 0.30).toFixed(3)})`
+                               : `rgba(255,250,238,${(0.14 + gr() * 0.24).toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+    }
+    for (let i = 0; i < 900; i++) {
+      const x = gr() * N, y = gr() * N, rr = 1.5 + gr() * 5;
+      g.fillStyle = `rgba(96,88,76,${(0.18 + gr() * 0.34).toFixed(3)})`;
+      g.beginPath(); g.ellipse(x, y, rr, rr * (0.5 + gr() * 0.9), gr() * 3.14, 0, 6.2832); g.fill();
     }
     // a few pale crystals in the stone
     for (let i = 0; i < 220; i++) {
@@ -122,7 +139,12 @@ export function quayWall(opts = {}) {
         // texture at ten metres and as stacked panels at one, so the random part is small and a slow
         // drift along the wall carries the variation instead.
         const shade = (0.945 + r() * 0.11) * (1 + 0.05 * Math.sin((x0 / SCALE) * 0.55 + c * 0.9));
-        const stoneMatOne = new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade / (grain ? 0.92 : 1)), roughness: 0.95 });
+        // No two stones are the same temperature: the ones that have had the sun are warmer, the wet lower
+        // courses and the shaded faces are cooler. A face of one hue is what makes grain look printed on.
+        const warm = (r() - 0.5) * 0.12 - 0.05 * (1 - (c + 0.5) / courses);
+        const stoneCol = new THREE.Color(stoneColour).multiplyScalar(shade / (grain ? 0.92 : 1));
+        stoneCol.r *= 1 + warm; stoneCol.b *= 1 - warm;
+        const stoneMatOne = new THREE.MeshStandardMaterial({ color: stoneCol, roughness: 0.95 });
         // one grain tile per stone face, offset per stone so no two stones repeat, and the same tile as
         // bump so the low light breaks across the surface instead of lying on it. Built only where there
         // is a canvas: the tests run in node and must not need one.
@@ -130,7 +152,7 @@ export function quayWall(opts = {}) {
           const mapOne = grain.clone(); mapOne.needsUpdate = true;
           mapOne.offset.set(r(), r());
           stoneMatOne.map = mapOne;
-          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.012;
+          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.028;
         }
         // a joint is not one width along a wall, and two runs that meet at a right angle read as a drawn
         // cross: the joint varies stone to stone and each stone sits a fraction off level and off plane
