@@ -40,7 +40,7 @@ export function quayWall(opts = {}) {
   // Stone at arm's length is not a flat field: it is grain, pits, mould sitting in the low spots and a
   // surface irregular enough to catch a low light unevenly. All of that lives below a stone's own tone,
   // so it is a map and not a colour: fine enough that a whole stone stays one tone and is still full.
-  const grain = (() => {
+  const grain = typeof document === 'undefined' ? null : (() => {
     const N = 512;
     const c = document.createElement('canvas'); c.width = N; c.height = N;
     const g = c.getContext('2d');
@@ -104,13 +104,16 @@ export function quayWall(opts = {}) {
         // texture at ten metres and as stacked panels at one, so the random part is small and a slow
         // drift along the wall carries the variation instead.
         const shade = (0.945 + r() * 0.11) * (1 + 0.05 * Math.sin((x0 / SCALE) * 0.55 + c * 0.9));
-        const stoneMatOne = new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade / 0.92), roughness: 0.95 });
+        const stoneMatOne = new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade / (grain ? 0.92 : 1)), roughness: 0.95 });
         // one grain tile per stone face, offset per stone so no two stones repeat, and the same tile as
-        // bump so the low light breaks across the surface instead of lying on it
-        const mapOne = grain.clone(); mapOne.needsUpdate = true;
-        mapOne.offset.set(r(), r());
-        stoneMatOne.map = mapOne;
-        stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.012;
+        // bump so the low light breaks across the surface instead of lying on it. Built only where there
+        // is a canvas: the tests run in node and must not need one.
+        if (grain) {
+          const mapOne = grain.clone(); mapOne.needsUpdate = true;
+          mapOne.offset.set(r(), r());
+          stoneMatOne.map = mapOne;
+          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.012;
+        }
         const m = new THREE.Mesh(
           new THREE.BoxGeometry(ww - M(jointM), M(courseH) - M(jointM), M(0.045)),
           stoneMatOne
