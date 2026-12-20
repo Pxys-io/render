@@ -22,6 +22,14 @@ a coincidence, it is a property of this renderer, so it goes first.
    overlay and every conclusion drawn from it was about the wrong surface. Assert on the object, not on
    the pattern: name the mesh, then read it back out of the scene before believing the frame.
 
+6. **A number that is real and irrelevant.** The high-pass standard deviation on the ledge's faces barely
+   moved when the speckle was removed, because a handful of one-pixel specks hardly changes a standard
+   deviation while it dominates what the eye reads as texture. The number was measuring what it was built
+   to measure rather than what is on screen. The same day, twice: a row mean over a seam that is one pixel
+   tall measured the wall behind it, and a run-length script that counted runs of "same as previous"
+   returned identical lists for both sides. Ask what the statistic would do if the thing you can see were
+   gone - if the answer is "hardly move", it is the wrong statistic.
+
 ## The order to check in
 
 - **Before believing any value: measure what it does to the frame.** A number in the code is a claim, not
