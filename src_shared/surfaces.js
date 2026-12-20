@@ -1156,6 +1156,67 @@ export function runoffOverlay({ lengthM = 12, baseY = 0.9, heightM = 2.6, streak
 // not as a continuation of the streaks above, and the joint where it meets the wall collects everything
 // that falls on its top. It is a separate overlay because it is a separate object: the wall-wide
 // run-off does not know where the ledge is, and guessing its extent is how a drip ends up in mid-air.
+// A dressed stone face has its mottle at three scales, not one. One frequency distributed evenly is what
+// makes a leopard: patches a fifth of the face across that shift the whole block's tone, patches a tenth
+// that read as mineral staining, and the stone's own fine tooth on top. The patches have irregular
+// outlines and cluster, and there is clean stone between them - a stone's mottle is not a scatter.
+export function ledgeFaceGrain(stoneCanvas, { wM = 0.42, hM = 0.17, seed = 31 } = {}) {
+  if (typeof document === 'undefined' || !stoneCanvas) return null;
+  const PX = 820;
+  const W = Math.max(64, Math.round(wM * PX)), H = Math.max(48, Math.round(hM * PX));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  let sd = seed * 4409 + 11;
+  const rr = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+
+  // the stone's own tooth, tiled so its grain stays millimetres rather than stretching to the face
+  const tile = 96;
+  for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) {
+    g.globalAlpha = 0.30 + rr() * 0.10;
+    g.drawImage(stoneCanvas, x, y, tile, tile);
+  }
+  g.globalAlpha = 1;
+
+  const blob = (cx, cy, rad, tone, a) => {
+    // irregular outline: a closed path of varying radius rather than a circle
+    g.beginPath();
+    const n = 14;
+    for (let i = 0; i <= n; i++) {
+      const th = (i / n) * 6.2832;
+      const k = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(th * 3.1 + rad) * Math.sin(th * 1.7 + 0.9));
+      const x = cx + Math.cos(th) * rad * k, y = cy + Math.sin(th) * rad * k * 0.8;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.closePath();
+    const grd = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    grd.addColorStop(0.00, `rgba(${tone},${a})`);
+    grd.addColorStop(0.70, `rgba(${tone},${(a * 0.65).toFixed(3)})`);
+    grd.addColorStop(1.00, `rgba(${tone},0)`);
+    g.fillStyle = grd; g.fill();
+  };
+
+  // scale one: a few patches a fifth of the face across, shifting the block's tone in that area only
+  const big = 2 + Math.floor(rr() * 3);
+  for (let i = 0; i < big; i++) {
+    const cx = (0.15 + rr() * 0.7) * W, cy = (0.2 + rr() * 0.6) * H;
+    const rad = (0.09 + rr() * 0.06) * W;
+    blob(cx, cy, rad, rr() < 0.5 ? '92,84,68' : '196,186,166', 0.16 + rr() * 0.12);
+  }
+  // scale two: mineral staining, clustered in twos and threes rather than scattered
+  let clusters = 4 + Math.floor(rr() * 3);
+  while (clusters-- > 0) {
+    const cx = rr() * W, cy = rr() * H, n = 2 + Math.floor(rr() * 2);
+    for (let k = 0; k < n; k++) {
+      blob(cx + (rr() - 0.5) * 0.09 * W, cy + (rr() - 0.5) * 0.12 * H,
+        (0.022 + rr() * 0.028) * W, rr() < 0.6 ? '120,86,54' : '86,80,66', 0.10 + rr() * 0.12);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
 // The ledge's top surface is the one place on this wall where things collect instead of washing off.
 // Two hundred years of rain off the wall above has carried silt down onto it, and the water then runs
 // off the front lip, so the silt is a WEDGE in section: deepest against the wall, thinning toward the
@@ -1248,7 +1309,10 @@ export function ledgeTopSilt({ x0 = 0.18, x1 = 1.30, zWall = 0.347, zLip = 0.747
   g.globalCompositeOperation = 'destination-out';
   let tx = -0.04 + rr() * 0.08;
   while (tx < spanM + 0.04) {
-    const w = 0.018 + Math.pow(rr(), 1.5) * 0.130;
+    // tongue widths vary the way the bites do: mostly narrow, a long tail, and a couple wide enough to
+    // cut the deposit back to the stone. Even widths were leaving tails that clustered at one length.
+    const wr = rr();
+    const w = 0.008 + Math.pow(wr, 2.1) * 0.165;
     const reach = depthM * (0.30 + Math.pow(rr(), 0.8) * 0.78);
     const drift = (rr() - 0.5) * 0.10;
     const strength = rr() < 0.28 ? 1.0 : 0.45 + rr() * 0.40;

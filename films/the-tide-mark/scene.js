@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { agedWall, stoneGrain, ledgeWeather, ledgeTopSilt, WATER_LEVEL_Y } from '/src_shared/surfaces.js';
+import { agedWall, stoneGrain, ledgeFaceGrain, ledgeWeather, ledgeTopSilt, WATER_LEVEL_Y } from '/src_shared/surfaces.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -444,10 +444,12 @@ const ledge = new THREE.Group();
         // The map is the stone's own mottle and speckle, at the density the wall wears it. It is a COLOUR
         // map only: used as a bump map at this repeat the noise is smeared by the mip filter into wavy
         // horizontal bands, and a banded grain is wood. Stone is mottled in patches, not striped.
-        const g = lGrain.clone(); g.needsUpdate = true;
-        g.repeat.set(2.4 + ledgeRng() * 1.2, 2.4 + ledgeRng() * 1.2);
-        g.offset.set(ledgeRng(), ledgeRng());
-        m.map = g;
+        // The grain has to be FINER than the eye's blotch scale. At 2.4-3.6 repeats across a 0.4 m block
+        // the map's mottle lands at 5-15 cm, which reads as leopard spots at a metre and a half; the
+        // stone's own grain is millimetres, so the repeat goes up until the mottle is a texture rather
+        // than a pattern.
+        const fg = ledgeFaceGrain(lGrain.image, { wM: w, hM: LEDGE_H, seed: 71 + i * 13 });
+        if (fg) m.map = fg; else m.map = lGrain;
       }
       return m;
     };
