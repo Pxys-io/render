@@ -35,28 +35,26 @@ def onepole_fast(x, a):
     return np.convolve(x, ker, mode='full')[:len(x)]
 
 def room_tone(n, sr, rms_db=-46.0, seed=11):
-    """A room, not a rumble.
+    """A room, measured as one.
 
-    Two poles of low-pass on white noise is brown noise, and brown noise has a problem as a bed:
-    its energy sits so low that a 20 ms window can land on a zero crossing and measure -58 dBFS,
-    which is a hole in the room in exactly the place the bed exists to prevent. This is one pole
-    plus a quiet broadband floor, so every window carries energy while the mass stays low.
+    The bed has to fall away up the spectrum or it is hiss: a room reads as a room when its energy
+    is low and falls steeply, so this is white noise through two poles at about 600 Hz. That is
+    -12 dB per octave above the corner, which puts the 8-16 kHz octave far below the 1-2 kHz one,
+    and its correlation time is short enough that no 20 ms window can land on a zero crossing.
     """
     rng = np.random.default_rng(seed)
     w = rng.standard_normal(n).astype(np.float32)
-    low = onepole_fast(w, 0.97)                    # about 115 Hz: the body of the room
-    low /= (np.sqrt((low ** 2).mean()) + 1e-12)
-    floor = rng.standard_normal(n).astype(np.float32)
-    floor = onepole_fast(floor, 0.55)              # a few kHz: enough to hold every window up
-    floor /= (np.sqrt((floor ** 2).mean()) + 1e-12)
+    a = 0.87                                   # one pole at about 600 Hz at 24 kHz
+    x = onepole_fast(onepole_fast(w, a), a)    # two poles: -12 dB per octave
+    x /= (np.sqrt((x ** 2).mean()) + 1e-12)
     t = np.arange(n) / sr
-    mod = 1.0 + 0.18 * np.sin(2 * np.pi * 0.061 * t + 0.4) + 0.09 * np.sin(2 * np.pi * 0.017 * t)
-    mix = (low + floor * 0.22) * mod.astype(np.float32)
-    mix /= (np.sqrt((mix ** 2).mean()) + 1e-12)
-    return (mix * (10 ** (rms_db / 20.0))).astype(np.float32)
+    mod = 1.0 + 0.16 * np.sin(2 * np.pi * 0.061 * t + 0.4) + 0.08 * np.sin(2 * np.pi * 0.017 * t)
+    x = x * mod.astype(np.float32)
+    x /= (np.sqrt((x ** 2).mean()) + 1e-12)
+    return (x * (10 ** (rms_db / 20.0))).astype(np.float32)
 
 
-def bell(n, sr, at, f0=98.0, level=0.30, ring=3.6, seed=5):
+def bell(n, sr, at, f0=196.0, level=0.30, ring=3.6, seed=5):
     """A struck bell, not a sub.
 
     A bell is inharmonic: the partials sit at about 2.0, 2.4, 3.0, 4.2 and 5.4 times the
@@ -73,10 +71,12 @@ def bell(n, sr, at, f0=98.0, level=0.30, ring=3.6, seed=5):
     t = np.arange(dur) / sr
     # the upper partials carry real weight and ring nearly as long as the low ones: that is what
     # a bell has and a boom does not
-    parts = [(1.00, 0.50, 0.95), (2.00, 0.40, 0.62), (2.40, 0.31, 0.50),
-             (3.00, 0.24, 0.42), (4.20, 0.22, 0.36), (5.40, 0.20, 0.32),
-             (7.10, 0.19, 0.30), (9.20, 0.18, 0.28), (11.30, 0.17, 0.26),
-             (13.50, 0.15, 0.24), (16.20, 0.13, 0.20), (19.00, 0.11, 0.17)]
+    # the upper partials are not decoration: they are what makes it a bell rather than a boom, so
+    # they carry real amplitude and ring for most of the tail
+    parts = [(1.00, 0.34, 0.95), (2.00, 0.34, 0.80), (2.40, 0.36, 0.74),
+             (3.00, 0.38, 0.68), (4.20, 0.42, 0.62), (5.40, 0.44, 0.58),
+             (7.10, 0.46, 0.54), (9.20, 0.42, 0.48), (11.30, 0.38, 0.42),
+             (13.50, 0.34, 0.36)]
     sig = np.zeros(dur, dtype=np.float32)
     rng = np.random.default_rng(seed)
     for ratio, amp, dec in parts:
@@ -144,8 +144,12 @@ def main():
     room = room_tone(n, sr, a.room)
     mix = voice + room
     if a.endcard is not None:
-        ev = bell(n, sr, a.endcard, f0=98.0, level=a.bell, ring=3.6)
-        ev += bell(n, sr, a.endcard + 0.09, f0=146.8, level=a.bell * 0.45, ring=3.0)
+        ev = bell(n, sr, a.endcard, f0=196.0, level=a.bell, ring=3.6)
+        ev += bell(n, sr, a.endcard + 0.07, f0=293.7, level=a.bell * 0.42, ring=2.8)
+        # the event lets go before the last frame, so the film ends on the room and not on a bell
+        # still ringing at the cut
+        tl = int(0.7 * sr)
+        if tl < len(ev): ev[-tl:] *= np.linspace(1.0, 0.06, tl, dtype=np.float32)
         mix += ev
         i0 = int(round(a.endcard * sr))
         win = mix[i0:]
@@ -156,10 +160,13 @@ def main():
     # sample exactly at 0 in the gaps would still be silence in a float export, so floor it
     mix = np.where(np.abs(mix) < 1e-5, np.sign(mix + 1e-12) * 1e-5, mix)
 
-    # 30 ms fade at the head and tail so the room tone does not start or stop on a step
+    # a fade at the head so the bed does not start on a step. The tail fades only to the room
+    # floor: a film that ends in digital silence ends on a hole, and the room should be the last
+    # thing in the file, not a hard zero.
     f = int(0.03 * sr)
     mix[:f] *= np.linspace(0, 1, f, dtype=np.float32)
-    mix[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+    tf = int(0.10 * sr)
+    mix[-tf:] *= np.linspace(1, 0.20, tf, dtype=np.float32)   # down to the room floor, not to zero
 
     peak = float(np.abs(mix).max())
     print('pre-master peak %.2f dBFS, rms %.2f dBFS' % (20*np.log10(peak+1e-12), 20*np.log10(np.sqrt((mix**2).mean())+1e-12)))
