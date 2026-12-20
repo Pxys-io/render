@@ -77,6 +77,12 @@ jobs:
           echo "shard ${{ matrix.shard }}: frames $START..$((END-1)) of $TOTAL"
           START=$START END=$END FPS=24 AA=0 POST=0 STRICT=0 node render.mjs
 
+      # a page that throws still screenshots: black, white and one-colour frames all
+      # fail here, so a green shard cannot hide a film made of blank frames
+      - name: Assert the shard drew something
+        if: hashFiles('frames/f_*.png') != ''
+        run: python3 tools/notflat.py "$(ls frames/f_*.png | head -1)" "$(ls frames/f_*.png | tail -1)"
+
       - name: Upload frames
         if: hashFiles('frames/f_*.png') != ''
         uses: actions/upload-artifact@v4
