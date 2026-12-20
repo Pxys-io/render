@@ -151,7 +151,29 @@ below two thirds. It is a black wedge by the test above, and the pass has not to
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
-### 6. The joint at the ledge's top is a joint, not a line### 6a. Baseline, shot 84, at d0c7ecb
+### 6. The joint at the ledge's top is a joint, not a line### 6b. Correction: row 1053 is not the ledge's top
+
+Raycasting the running scene at (400, 1072) in shot 84 returns the WALL at (-0.28, 0.64, 0.36): the rows
+the baseline above was measured on are the wall BELOW the lip, carrying the ledgeWeather joint, not the
+ledge's top surface. The ledge's top is at 0.88 m, which on this camera is row 929, and its face is seen
+almost exactly edge-on from 0.15 m above it at 7 m, which is why it reads as a one-pixel line.
+
+So 6a measured the wrong surface. The numbers there describe the joint under the lip and are useful as
+that, but they are not the seam. The seam's row is 929.
+
+### 6c. The silt: built, in the scene, and not visible
+
+ledgeTopSilt() builds a plane over the ledge's top with a wedge of silt (deepest at the wall, thinning to
+the lip), grain, clumps at irregular intervals and tongues erased through it, at y = LEDGE_TOP + 0.032.
+The mesh is in the scene, its texture is 515x184 with alpha up to 233 of 255, and it draws - with
+depthTest off it covers rows 1138-1266 in shot 191. With depthTest on it is invisible at both cameras,
+through transparent, depthWrite and alphaTest variants alike. Nothing about the surface changed at row
+929 in shot 84 (mean 160.2, sd 7.4 before and after).
+
+So the next run's first question is what occludes it, and the probe now answers that in one call:
+raycast (400, 929) in shot 84 and read the chain. Do that before touching the texture again.
+
+### 6a. Baseline, shot 84, at d0c7ecb
 
 The seam at the ledge's top is at row 1053 and reads mean 165.9, standard deviation along x 7.9.
 Course joints at mid-wall read 127.2 (sd 17.1), 145.5 (sd 34.5), 131.2 (sd 19.8) and 156.9 (sd 19.2).

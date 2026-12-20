@@ -15,7 +15,7 @@ await page.setViewport({ width:1080, height:1920, deviceScaleFactor:1 });
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 await page.goto('http://127.0.0.1:8614/films/the-tide-mark/scene.html?scale=1', { waitUntil:'domcontentloaded', timeout:180000 });
 await page.waitForFunction('window.READY===true', { timeout:180000 });
-await page.evaluate((o) => window.SHOTNOW(o), { t:18, light:'night', camZ:2.2, camY:1.32, fov:40, lookY:0.95 });
+await page.evaluate((o) => window.SHOTNOW(o), { t:18, light:'night', camZ:7, camY:1.05, fov:32, lookY:0.85 });
 const out = await page.evaluate(([px,py]) => {
   const S = window.SCENE || {};
   const scene = S.scene || S.root || (S.isScene ? S : null);
@@ -35,7 +35,16 @@ const out = await page.evaluate(([px,py]) => {
           tr: m.transparent, side: m.side, rough: m.roughness === undefined ? null : +m.roughness.toFixed(2),
           type: m.type })) });
     });
-    res.blocks = blocks.slice(0, 8);
+    res.blocks = blocks.slice(0, 2);
+    const silts = [];
+    scene.traverse(o => { if (o.isMesh && /silt/i.test(o.name||'')) { const wp=new o.position.constructor(); o.getWorldPosition(wp);
+      silts.push({ name:o.name, pos:[+wp.x.toFixed(3),+wp.y.toFixed(3),+wp.z.toFixed(3)], visible:o.visible,
+        rot:[+o.rotation.x.toFixed(2),+o.rotation.y.toFixed(2)], renderOrder:o.renderOrder,
+        mat:{ type:o.material.type, transparent:o.material.transparent, opacity:o.material.opacity, depthTest:o.material.depthTest } }); } });
+    res.silts = silts;
+    let texUrl = null;
+    scene.traverse(o => { if (o.isMesh && /silt/i.test(o.name||'') && o.material && o.material.map && o.material.map.image && o.material.map.image.toDataURL) texUrl = o.material.map.image.toDataURL(); });
+    res.siltTex = texUrl;
   }
   const T = S.THREE || window.THREE;
   if (scene && cam && T) {
@@ -55,5 +64,7 @@ const out = await page.evaluate(([px,py]) => {
   }
   return res;
 }, [px,py]);
+const tex = out.siltTex; delete out.siltTex;
 console.log(JSON.stringify(out, null, 1));
+if (tex) { fs.writeFileSync('/downloads/silt_tex.png', Buffer.from(tex.split(',')[1],'base64')); console.log('TEX WRITTEN'); }
 await browser.close(); server.close();
