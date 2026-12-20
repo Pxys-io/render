@@ -296,6 +296,57 @@ export function strokeProfile() {
   return t;
 }
 
+// The boundary between paint and stone is not a cut. Lime thins out over its last few millimetres, it
+// is semi-transparent where it is thin, and the stone's own tooth comes through it, so the edge is
+// ragged and breaks up along the stroke instead of running true. That ragged edge is what makes paint
+// read as soaked into a surface rather than laid on it, and at this shot size it does more work than
+// the bead does. The fade is measured in PIXELS, not in stroke widths: a stroke narrower than the fade
+// keeps its own coverage, so the edge thins the paint at distance instead of deleting the stroke.
+export function limeEdge(mat, { px = 2.5 } = {}) {
+  mat.transparent = true;
+  mat.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLimePos;\nvarying vec2 vLimeUv;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLimePos = position;\n  vLimeUv = uv;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vLimePos;
+varying vec2 vLimeUv;
+float limeHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float limeNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(limeHash(i), limeHash(i + vec2(1.0, 0.0)), f.x),
+             mix(limeHash(i + vec2(0.0, 1.0)), limeHash(i + vec2(1.0, 1.0)), f.x), f.y);
+}`)
+      .replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
+  {
+    float halfT = 0.5 - abs(vLimeUv.x - 0.5);
+    float pxPerT = max(fwidth(vLimeUv.x), 1e-5);
+    float halfWidthPx = 0.5 / pxPerT;
+    // the stone's tooth is millimetres wide, and at any real camera distance a pixel covers more than
+    // one of those cycles: sampled unfiltered it turns the edge into a moire of dark dashes, which is
+    // what a barcode along the top of the wall was. So the fine tooth is only used where the frame can
+    // resolve it, and averages to its mean where it cannot.
+    float fw = max(fwidth(vLimePos.x), fwidth(vLimePos.y));
+    float fineVis = 1.0 - smoothstep(0.0004, 0.0012, fw);
+    float toothFine = limeNoise(vLimePos.xy * 820.0) * 0.6 + limeNoise(vLimePos.xy * 190.0) * 0.4;
+    float tooth = mix(0.5, toothFine, fineVis);
+    float fadePx = ${px.toFixed(2)} * (0.35 + 1.3 * tooth);
+    fadePx = min(fadePx, halfWidthPx * 0.6);
+    float a = smoothstep(0.0, max(fadePx, 1e-4), halfT / pxPerT);
+    a = mix(a, 1.0, clamp(1.0 - halfWidthPx / 1.5, 0.0, 1.0));
+    diffuseColor.a *= a;
+    // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
+    // through it as a value change, at a scale big enough to survive the distance to the camera
+    float toothValue = limeNoise(vLimePos.xy * 26.0) * 0.62 + limeNoise(vLimePos.xy * 88.0) * 0.38;
+    diffuseColor.rgb *= 0.89 + 0.22 * toothValue;
+  }`);
+  };
+  mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2);
+  return mat;
+}
+
 // a ribbon turned into a mesh on the wall face, one per stroke, so a group of them can be merged.
 // The ribbon itself is two edges; the mesh gives it a body. Paint stands a couple of millimetres proud
 // in the middle of a stroke and drops to nothing at both edges, so the strip is expanded across its
@@ -701,7 +752,7 @@ export function wallOfYears(opts = {}) {
 export function whitewashBand(opts = {}) {
   const {
     bottomM = 0.0, topM = 1.62, lengthM = 9.0, xMetres = 0,
-    strokes = 64, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
+    marks = 16, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
   } = opts;
 
   const r = rng(seed);
@@ -711,33 +762,19 @@ export function whitewashBand(opts = {}) {
     color: colour, roughness: 0.95, transparent: true, opacity: 0.95, vertexColors: true,
     side: THREE.DoubleSide, map: strokeProfile(),
   });
+  limeEdge(mat);
   const span = topM - bottomM;
   const geos = [];
-  const strokeYs = [];
 
-  // y sampling on a ladder whose steps grow geometrically: the base of the band is strokes laid on
-  // top of each other until they are solid, and the top of the band is marks with bare stone between
-  // them. The change is the whole point - the eye must read receding time, not two different things.
-  const N = strokes;
-  const profile = i => {
-    const u = N <= 1 ? 0 : i / (N - 1);
-    // the opening runs across the whole band instead of starting at a hard line: a plateau followed
-    // by a sudden gap reads as a second band sitting in the middle of the wall
-    const x = Math.max(0, (u - 0.12) / 0.88);
-    return 0.008 + 0.115 * Math.pow(x, 1.7);     // solid at the base, opening upward
-  };
-  let raw = 0;
-  for (let i = 0; i < N; i++) raw += profile(i);
-  const scale = span / raw;
-
-  // under the strokes there is a wash: the years that were painted over so often that nothing of
-  // them is left but paint. Its top edge is ragged, because it is where the repainting stopped.
+  // THE FIELD. A band is a wash that covers a wall, not the pile of strokes that made it: the years
+  // were repainted until nothing of them was left but paint. So the field is the substance of the
+  // band - it carries most of the span - and its top edge is where the repainting stopped: ragged, in
+  // tongues, with bare stone between them.
+  const washShare = opts.washShare ?? 0.86;
+  const washTop = bottomM + washShare * span;
+  let washArea = 0;
   {
-    const washTop = bottomM + (opts.washShare ?? 0.62) * span;
-    const segs = Math.max(20, Math.round(lengthM / 0.035));
-    // the wash is paint over stone, not fog in front of it: it is laid in courses, thinner over every
-    // joint so the coursing still reads through it, and thicker just above each joint where the
-    // brush gathered. The stone's tooth comes through as grain along the wall.
+    const segs = Math.max(40, Math.round(lengthM / 0.012));
     const courseHM = opts.courseHM ?? 0.22;
     const jointGap = 0.009, lipGap = 0.024;
     const joints = [];
@@ -749,26 +786,50 @@ export function whitewashBand(opts = {}) {
       rows.push({ y: jy + jointGap, k: 0.76 });
       rows.push({ y: jy + lipGap, k: 0.97 });
     }
-    rows.push({ y: washTop, k: 1.0, ragged: true });
+    // the top of the field is not a line: it thins over the last 100 mm, in tongues whose reach varies
+    // along the wall, so some places are painted almost to the top and others gave up early
+    rows.push({ y: washTop - 0.10, k: 0.98, edge: 0.80 });
+    rows.push({ y: washTop - 0.05, k: 0.96, edge: 0.50 });
+    rows.push({ y: washTop - 0.005, k: 0.93, edge: 0.16, ragged: true });
     const positions = [], colours = [], indices = [];
     const shadeBase = 0.78;
     const nr = rows.length;
-    // the wash does not stop at one edge: it ends in tongues, so high up it is fragments with bare
-    // stone between them and it only becomes continuous lower down. The one unbroken line across
-    // the whole wall is the 2019 mark.
+    const segW = lengthM / segs;
     for (let i = 0; i <= segs; i++) {
       const u = i / segs;
       const x = xMetres - lengthM / 2 + u * lengthM;
       const tooth = 0.945 + r() * 0.11;           // the stone's grain along the wall
       const wander = span * (0.13 * Math.sin(u * 5.7 + 1.1) + 0.07 * Math.sin(u * 12.3 + 3.4) + 0.04 * (r() - 0.5));
+      // the tongues are a metre or so wide, so they read as a brush running out of paint rather than as
+      // a row of bars: a high frequency here draws a barcode along the top of the wall
+      const tongue = 0.55 + 0.45 * Math.sin(u * 2 * Math.PI * lengthM / 1.15 + 1.3);
+      let topY = washTop, sumA = 0, prevY = -1e9;
       for (let k = 0; k < nr; k++) {
         const row = rows[k];
         let y = row.y;
-        if (row.ragged) y += wander + (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
+        if (row.ragged) {
+          // the top of the field wanders, but it never paints above the band's own top: the band ends
+          // where the wall says it does, not where a sine wave put it
+          y = Math.min(topM - 0.02, y + wander + (r() - 0.5) * thicknessM * 0.5 * (0.5 + 0.5 * Math.sin(u * 9.1 + 0.4)));
+          topY = y;
+        }
+        // the rows must never cross: a strip that folds back on itself turns its back faces to the
+        // camera, and a back face of the paint is lit from behind, which draws black dashes down the
+        // wall wherever the fold is
+        y = Math.max(y, prevY + 0.0015);
+        prevY = y;
         positions.push(x, y, 0);
         const sh = shadeBase * row.k * tooth * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.94 + r() * 0.12);
-        colours.push(sh * 0.9, sh * 0.9, sh * 0.9, 1);   // rgba, so the wash merges with the strokes
+        // the field is thickest at the base, where it was painted over most often, and thins upward
+        const h = Math.max(0, Math.min(1, (y - bottomM) / span / washShare));
+        let a = 0.94 - 0.42 * Math.pow(h, 1.5);
+        if (row.edge !== undefined) a *= row.edge * (0.62 + 0.38 * tongue);
+        sumA += a;
+        colours.push(sh * 0.9, sh * 0.9, sh * 0.9, a);
       }
+      // the paint this segment actually covers: its height times the mean alpha down that column, so a
+      // field that is thin at the top counts as the paint it is and not as a solid slab
+      if (i < segs) washArea += segW * Math.max(0, topY - (bottomM - 0.06)) * (sumA / nr);
       if (i > 0) {
         for (let k = 0; k < nr - 1; k++) {
           const a = (i - 1) * nr + k, b = i * nr + k;
@@ -785,8 +846,8 @@ export function whitewashBand(opts = {}) {
     col.set(colours);
     const nrm = new Float32Array(positions.length);
     for (let i = 2; i < nrm.length; i += 3) nrm[i] = 1;
-    // the wash underlay samples the middle of the stroke profile: it is a field of paint, not a stroke,
-    // so it carries the load and none of the bead
+    // the field samples the middle of the stroke profile: it is a field of paint, not a stroke, so it
+    // carries the load and none of the bead
     const uvArr = new Float32Array((positions.length / 3) * 2);
     for (let i = 0; i < positions.length / 3; i++) { uvArr[i * 2] = 0.5; uvArr[i * 2 + 1] = 0.5; }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -797,57 +858,54 @@ export function whitewashBand(opts = {}) {
     geos.push(g);
   }
 
-  let yAt = bottomM;
-  for (let i = 0; i < N; i++) {
-    const step = profile(i) * scale;
-    const jitter = (r() - 0.5) * Math.min(step, thicknessM) * 0.5;
-    const y = yAt + jitter;
-    yAt += step;
-    strokeYs.push(y);
-    const t = Math.max(0, Math.min(1, (y - bottomM) / span));
-    const th = thicknessM * (0.85 + r() * 0.4) * (1.55 - 0.75 * t);
-    // each stroke is its own run of wall, broken and uneven; at the top of the band the marks are
-    // short, because a mark that survives on its own was never painted over
-    // two hundred years is not one hand doing the same thing: a share of the marks run up and down and
-    // diagonally, lengths run from a hand's width to wider than the wall, and the later coats lie over
-    // the earlier ones in patches rather than beside them
-    const dirRoll = r();
-    const dir = dirRoll < 0.20 ? 90 + (r() - 0.5) * 30
-      : dirRoll < 0.52 ? (r() < 0.5 ? 1 : -1) * (16 + r() * 40)
-        : (r() - 0.5) * 8;
-    // long enough to cross a close frame, never longer than the wall itself: a mark that ran past the
-    // end of the wall would be a mark in the air
-    const len = Math.min(lengthM * 0.97, lengthM * (0.10 + Math.pow(r(), 1.6) * 1.25) * (1 - 0.55 * t));
-    // keep every mark inside the wall's own length once it is turned: a diagonal or upright stroke
-    // reaches further across the wall than its length
-    const rad = Math.abs(dir) * Math.PI / 180;
-    // an upright stroke is as long as the band is tall and no longer: its length is its height
-    // and it fits where it stands: an upright mark at the top of the band cannot be taller than the
-    // room above it, or it paints the sky
-    const room2 = 2 * Math.min(Math.max(y - bottomM, 0.02), Math.max(topM - y, 0.02));
-    const lenFit = Math.abs(Math.sin(rad)) > 0.05
-      ? Math.min(len, (span * 0.92) / Math.abs(Math.sin(rad)), Math.max(0.06, room2 / Math.abs(Math.sin(rad))))
-      : len;
-    const ext = Math.abs(lenFit * Math.cos(rad)) + Math.abs(th * Math.sin(rad));
-    const room = Math.max(0, lengthM - Math.min(ext, lengthM * 0.98));
-    const x = xMetres + (r() - 0.5) * room;
-    // some strokes hold their paint and some have weathered back to the stone
-    const shade = 0.66 + r() * 0.34;
-    const ribbon = strokeRibbon({
-      lengthM: lenFit, thicknessM: th, seed: 500 + i * 13, shade,
-      wobbleM: th * 0.16, angleDeg: dir,
+  // THE MARKS. What survives a wash is what the repainting never reached: a few short marks near the
+  // top, where the hand stopped, and a handful still showing through the paint lower down. They are
+  // laid in COATS, and within a coat every mark runs the same way, so marks in a coat cannot cross each
+  // other; a later coat sits in front of the earlier one, so where two coats meet the later one covers
+  // it. Layering, not lattice - and no two crowns adding where two marks cross, because they do not.
+  const COATS = 4;
+  const coatDir = [3.0, -5.0, 13.0, 90];
+  const perCoat = Math.max(2, Math.round(marks / COATS));
+  const coats = [];
+  for (let c = 0; c < COATS; c++) {
+    coats.push({
+      dir: coatDir[c] + (r() - 0.5) * 2.0,
+      z: faceZ + 0.0016 + c * 0.0006,
+      x0: xMetres - lengthM / 2 + r() * lengthM * 0.35,
+      run: lengthM * (0.18 + r() * 0.34),
     });
-    geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: faceZ + 0.0015 }));
-    for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + i * 31, shade, count: 2 })) {
-      geos.push(ribbonGeometry(b.ribbon, {
-        xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: faceZ + 0.0018,
-      }));
+  }
+  const markList = [];
+  for (let c = 0; c < COATS; c++) {
+    const coat = coats[c];
+    const upright = Math.abs(coat.dir) > 60;
+    // the oldest surviving marks are the highest, near the band's top; the recent ones sit lower and
+    // show through the wash
+    const yC = bottomM + span * (0.90 - c * 0.13);
+    for (let k = 0; k < perCoat; k++) {
+      const th = thicknessM * (0.8 + r() * 0.35) * (1.15 - 0.35 * (c / COATS));
+      const len = upright
+        ? Math.min(span * 0.35, 0.12 + r() * 0.34)
+        : Math.min(1.25, coat.run * (0.35 + r() * 0.5));
+      const y = Math.max(bottomM + th * 0.6,
+        Math.min(topM - th * 0.6 - 0.006, yC + (k - (perCoat - 1) / 2) * (thicknessM * 2.1) + (r() - 0.5) * 0.03));
+      const x = coat.x0 + (k + 0.5) * (coat.run / perCoat) + (r() - 0.5) * 0.06;
+      // the marks under the wash are dirtier than the ones the repainting never reached
+      const shade = c >= 2 ? 0.70 + r() * 0.16 : 0.84 + r() * 0.14;
+      const ribbon = strokeRibbon({
+        lengthM: len, thicknessM: th, seed: 500 + c * 97 + k * 13, shade,
+        wobbleM: th * 0.16, angleDeg: coat.dir + (r() - 0.5) * 1.5,
+      });
+      geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: coat.z }));
+      for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + c * 71 + k * 31, shade, count: 2 })) {
+        geos.push(ribbonGeometry(b.ribbon, { xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: coat.z + 0.0002 }));
+      }
+      markList.push({ lengthM: len, thicknessM: th, angleDeg: coat.dir, coat: c, xMetres: x, yMetres: y, z: coat.z });
     }
   }
 
-  // the joints still read through the paint: a course joint is a recess, and a recess under
-  // whitewash is a faint dark line, not a place where the wall stops being a wall. These sit in
-  // front of the strokes so the coursing survives the paint that covers it.
+  // the joints still read through the paint: a course joint is a recess, and a recess under whitewash
+  // is a faint dark line, not a place where the wall stops being a wall
   {
     const jointYs = [];
     const courseHM = opts.courseHM ?? 0.22;
@@ -864,9 +922,10 @@ export function whitewashBand(opts = {}) {
   // the oldest surviving mark is the topmost one: the band's paint reaches its stated top instead of
   // stopping wherever the random sampling happened to end
   {
-    const len = lengthM * 0.22;
-    const ribbon = strokeRibbon({ lengthM: len, thicknessM: thicknessM * 0.55, seed: 4242, shade: 0.6, wobbleM: thicknessM * 0.1 });
-    geos.push(ribbonGeometry(ribbon, { xMetres: xMetres, yMetres: topM - thicknessM * 0.25, faceZ: faceZ + 0.0015 }));
+    const len = Math.min(0.6, lengthM * 0.09);
+    const ribbon = strokeRibbon({ lengthM: len, thicknessM: thicknessM * 0.55, seed: 4242, shade: 0.66, wobbleM: thicknessM * 0.1 });
+    geos.push(ribbonGeometry(ribbon, { xMetres: xMetres, yMetres: topM - thicknessM * 0.25, faceZ: faceZ + 0.0034 }));
+    markList.push({ lengthM: len, thicknessM: thicknessM * 0.55, angleDeg: coats[0].dir, coat: 0, xMetres, yMetres: topM - thicknessM * 0.25, z: faceZ + 0.0034 });
   }
 
   const merged = mergeGeometries(geos, false);
@@ -878,16 +937,12 @@ export function whitewashBand(opts = {}) {
   group.add(mesh);
 
   const band = {
-    group, mesh, material: mat, strokeYs,
+    group, mesh, material: mat, marks: markList, coats, washTop,
     bottomM, topM, lengthM, xMetres,
-    get strokeCount() { return strokeYs.length; },
-    // strokes crossing a height: the density the eye sees there
-    coverageAt(yM, toleranceM = 0.012) {
-      return strokeYs.filter(y => Math.abs(y - yM) <= toleranceM).length;
-    },
-    strokesAt(yM, windowM = 0.1) {
-      return strokeYs.filter(y => Math.abs(y - yM) <= windowM / 2).length / windowM;
-    },
+    get strokeCount() { return markList.length; },
+    // the fraction of the band's own area that is paint rather than bare stone: the field is the
+    // substance of the band, so this is the number that says whether it is a wash or a pile of strokes
+    paintFraction() { return Math.max(0, Math.min(1, washArea / (lengthM * span))); },
     setOpacity(o) { mat.opacity = Math.max(0, Math.min(1, o)); return band; },
   };
   return band;

@@ -91,15 +91,23 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
   ok('band ends where it was asked', near(b.max.y, 2.0, 0.06), `${b.max.y.toFixed(3)} m`);
   ok('band sits on the wall face, not inside the stone',
      near(b.max.z, 0.31 + 0.0015 + 0.0005, 0.005), `${b.max.z.toFixed(4)} m`);
-  ok('band is denser at the bottom than the top',
-     band.strokesAt(0.35) > band.strokesAt(1.75) * 2,
-     `${band.strokesAt(0.35).toFixed(0)}/m at 0.35 m vs ${band.strokesAt(1.75).toFixed(0)}/m at 1.75 m`);
-  ok('the base of the band is solid: strokes are closer together than they are thick',
-     band.strokesAt(0.35) * 0.045 > 1.5,
-     `${band.strokesAt(0.35).toFixed(0)}/m against a 45 mm stroke`);
-  ok('the top of the band is broken, not solid: bare stone between the marks',
-     band.strokesAt(1.95) * 0.045 < 0.8,
-     `${band.strokesAt(1.95).toFixed(0)}/m at 1.95 m`);
+  // A band is a wash that covers a wall, not the pile of strokes that made it. These two tests used to
+  // count strokes per metre, which measured the thing that was wrong: a band with enough strokes to pass
+  // is a band of planks. What matters is how much of the band is paint, and that what is left over is a
+  // handful of marks rather than a lattice.
+  ok('the band is paint, not strokes: the field covers most of it',
+     band.paintFraction() > 0.6, `${(band.paintFraction() * 100).toFixed(0)} % of the band is paint`);
+  ok('what survives the wash is a handful of marks, not a pile',
+     band.marks.length <= 24, `${band.marks.length} marks over ${(band.topM - band.bottomM).toFixed(2)} m`);
+  ok('no surviving mark is longer than a brush can reach',
+     Math.max(...band.marks.map(m => m.lengthM)) <= 1.3,
+     `longest ${Math.max(...band.marks.map(m => m.lengthM)).toFixed(2)} m`);
+  ok('marks in a coat all run the same way, so they cannot cross each other',
+     band.coats.every((c, i) => band.marks.filter(m => m.coat === i).every(m => Math.abs(m.angleDeg - c.dir) < 1e-9)),
+     `${band.coats.length} coats at ${band.coats.map(c => c.dir.toFixed(1)).join(', ')} deg`);
+  ok('each coat sits in front of the one before it, so a later coat covers an earlier one',
+     band.coats.every((c, i) => i === 0 || c.z > band.coats[i - 1].z),
+     `z ${band.coats.map(c => c.z.toFixed(4)).join(' < ')}`);
   ok('the band is one merged mesh, not thousands of draw calls',
      band.group.children.length === 1 && band.mesh.isMesh, `${band.group.children.length} child`);
 }
