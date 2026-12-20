@@ -239,63 +239,65 @@ const nightSky = (() => {
 // wash has a ragged upper edge, pits where the stone is pitted, a few drips, and an algae line exactly
 // where the water reaches. It has to survive a 360-wide thumbnail, so it is a value change first and a
 // detail second.
-const WET_H_M = 0.17;
+const WET_H_M = 0.28;                 // the wet zone plus the salt bloom above it
 const wetBand = (() => {
   const c = document.createElement('canvas');
-  c.width = 1024; c.height = 96;              // 12 m x 0.17 m: about 85 px per metre either way
+  c.width = 1024; c.height = 160;      // 12 m x 0.28 m: about 85 px per metre across, 570 up
   const g = c.getContext('2d');
+  const H = 160;                       // the waterline is the bottom edge of the canvas
   let seed = 6151;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
-  // The top edge is not a ripple with a dominant scale: wet stone goes up twenty centimetres where a
-  // crack carries water, sits almost flat for a metre, jumps again, and drops to nearly nothing where
-  // the stone is sheltered. So the edge is built in segments whose character changes along the wall,
-  // not one frequency with jitter on top of it.
+  // The top edge is not a ripple with a dominant scale: wet stone goes up where a crack carries water,
+  // sits almost flat for a metre, jumps again, and drops to nearly nothing where the stone is sheltered.
   const edge = new Float32Array(1024);
   {
     let x = 0;
     while (x < 1024) {
-      const segLen = 45 + Math.floor(rnd() * 170);        // half a metre to two and a half metres
+      const segLen = 45 + Math.floor(rnd() * 170);
       const kind = rnd();
-      const base = kind < 0.22 ? 68 + rnd() * 22        // a crack carries the water high
-        : kind < 0.52 ? 28 + rnd() * 14                 // ordinary stone
-          : kind < 0.80 ? 11 + rnd() * 10               // sheltered
-            : 3 + rnd() * 5;                            // almost dry
+      const base = kind < 0.22 ? 78 + rnd() * 24
+        : kind < 0.52 ? 34 + rnd() * 16
+          : kind < 0.80 ? 14 + rnd() * 11
+            : 4 + rnd() * 6;
       const slope = (rnd() - 0.5) * 0.22;
-      for (let k = 0; k < segLen && x < 1024; k++, x++) {
-        edge[x] = Math.max(2, base + slope * k + (rnd() - 0.5) * 2.2);
-      }
+      for (let k = 0; k < segLen && x < 1024; k++, x++) edge[x] = Math.max(2, base + slope * k + (rnd() - 0.5) * 2.2);
     }
-    // one pass of smoothing so the segment joins are not steps, which the stone would not have
     const sm = Float32Array.from(edge);
     for (let i = 2; i < 1022; i++) edge[i] = (sm[i - 2] + sm[i - 1] + sm[i] + sm[i + 1] + sm[i + 2]) / 5;
   }
-  // the wash, from the bottom of the frame up to the edge, deepening toward the water: dry stone at
-  // the ragged top of the band, soaked stone at the waterline, so the step into the water is between
-  // two dark values and the reflection can carry across it
-  const wash = g.createLinearGradient(0, 96 - 44, 0, 96);
+  // the wash, deepening toward the water
+  const wash = g.createLinearGradient(0, H - 78, 0, H);
   wash.addColorStop(0.00, 'rgba(11,14,12,0.34)');
   wash.addColorStop(0.55, 'rgba(9,12,11,0.68)');
   wash.addColorStop(1.00, 'rgba(6,9,8,0.90)');
   g.fillStyle = wash;
-  g.beginPath(); g.moveTo(0, 96);
-  for (let x = 0; x < 1024; x++) g.lineTo(x, 96 - edge[x]);
-  g.lineTo(1024, 96); g.closePath(); g.fill();
-  // the algae line: at the water itself, not at the top of the wash. Sharper and narrower than the wet
-  // zone and continuous along its whole length, because that is where the water actually reaches and
-  // the growth concentrates. It wavers by a pixel, it does not break.
+  g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x < 1024; x++) g.lineTo(x, H - edge[x]);
+  g.lineTo(1024, H); g.closePath(); g.fill();
+  // Salt bloom: a sea wall just above the wet line carries salt, pale and patchy, and that bloom is the
+  // brightest thing at the boundary. A 25-level change of value does not read as a shape at any size;
+  // a bright patchy band above a dark wet band does, at 360, in the dark, and without more darkness.
+  for (let x = 0; x < 1024; x++) {
+    const top = H - edge[x];
+    const bh = 10 + 26 * Math.abs(Math.sin(x * 0.017 + 0.6)) * (0.5 + 0.5 * Math.abs(Math.sin(x * 0.11)));
+    const a = 0.16 + 0.24 * Math.abs(Math.sin(x * 0.041 + 1.1));
+    g.fillStyle = `rgba(226,221,205,${a.toFixed(3)})`;
+    g.fillRect(x, top - bh, 1, bh);
+  }
+  // the algae line at the water itself: sharp, narrow, continuous
   g.fillStyle = 'rgba(4,7,5,0.92)';
   for (let x = 0; x < 1024; x++) {
-    const y = 96 - 4.2 + Math.sin(x * 0.31) * 0.9 + Math.sin(x * 0.07 + 1.2) * 0.7;
+    const y = H - 4.2 + Math.sin(x * 0.31) * 0.9 + Math.sin(x * 0.07 + 1.2) * 0.7;
     g.fillRect(x, y, 1, 4.4);
   }
   // pits and drips
   g.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 260; i++) g.fillRect(rnd() * 1024, 96 - rnd() * 60, 1 + rnd() * 7, 1 + rnd() * 3);
+  for (let i = 0; i < 300; i++) g.fillRect(rnd() * 1024, H - rnd() * 110, 1 + rnd() * 7, 1 + rnd() * 3);
   g.globalCompositeOperation = 'source-over';
   for (let i = 0; i < 26; i++) {
     const x = rnd() * 1024, h = 3 + rnd() * 16, w = 1 + rnd() * 2.5;
     g.fillStyle = 'rgba(9,12,11,' + (0.12 + rnd() * 0.25).toFixed(2) + ')';
-    g.fillRect(x, 96 - edge[Math.floor(x)] - h, w, h);
+    g.fillRect(x, H - edge[Math.floor(x)] - h, w, h);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -303,12 +305,6 @@ const wetBand = (() => {
     new THREE.PlaneGeometry(12.0, WET_H_M),
     new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 1 })
   );
-  // in front of the stone's own relief: at a millimetre the relief occludes the wash and it averages
-  // out to almost nothing
-  // the canvas's bottom edge is the waterline: the plane sits on it, so the wash's darkest part is
-  // exactly where the water meets the stone and not below it where nobody can see it
-  // the water surface is at y = 0.335, so the band starts there: built from y = 0 it was entirely
-  // under the water and invisible, which is why two passes of this measured nothing
   m.position.set(0, 0.335 + WET_H_M / 2, 0.347 + 0.0045);
   scene.add(m);
   return m;
