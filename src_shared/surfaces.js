@@ -15,6 +15,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 // is drawn by the alpha path from one that is drawn by geometry or shading.
 const PAGE_QS = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
 export const ALPHA1 = !!(PAGE_QS && PAGE_QS.get('alpha1'));
+// nobump drops the stones' bump map, to separate a grain the map draws from one the bump draws.
+export const NOBUMP = !!(PAGE_QS && PAGE_QS.get('nobump'));
 
 export const SCALE = 1.0;            // scene units per metre, for this film's sets
 const M = v => v * SCALE;
@@ -160,9 +162,16 @@ export function quayWall(opts = {}) {
         // is a canvas: the tests run in node and must not need one.
         if (grain) {
           const mapOne = grain.clone(); mapOne.needsUpdate = true;
+          // A stone face is 0.40 m by 0.22 m and a stone at eight metres is about 60 px tall. One 512 px
+          // tile stretched over the whole face is 1.8 to 1 anisotropic in world space, and the mip filter
+          // then smears it along the course: that is the banded, veneered grain on every stone in the
+          // film. The tile is fixed to a size in METRES instead, the same in both axes, so what the frame
+          // cannot resolve averages to the mean instead of to a row of streaks.
+          const TILE_M = 0.085;
+          mapOne.repeat.set(Math.max(1, ww / TILE_M), Math.max(1, M(courseH) / TILE_M));
           mapOne.offset.set(r(), r());
           stoneMatOne.map = mapOne;
-          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 2.5;
+          if (!NOBUMP) { stoneMatOne.bumpMap = mapOne; stoneMatOne.bumpScale = 2.5; }
         }
         // a joint is not one width along a wall, and two runs that meet at a right angle read as a drawn
         // cross: the joint varies stone to stone and each stone sits a fraction off level and off plane
