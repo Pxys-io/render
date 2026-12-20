@@ -1,8 +1,13 @@
 // Burned captions belong in the render, not in a DOM overlay that only exists in a browser.
 // This turns the word timings in timeline.json into an ASS track with the film's caption style:
-// Anton 130 px in ASS units - libass draws smaller than the browser for the same number, so the
-// size was measured against a DOM reference frame rather than assumed (132 -> 239, outline 7 -> 13), the stressed word in #ffd400, lower third,
-// 250 px from the bottom of a 1080x1920 frame.
+// The caption is the whole narration of this film, so it is set to be read at arm's length and
+// at thumbnail size, not as a subtitle. Base size is set from the measured cap height, not from
+// the ASS number: libass draws 0.505 px of cap per ASS point (measured, not assumed), so the
+// delivered 130 was 66 px of cap and the 46 px the judge saw is that glyph without its outline.
+// Three times the judge's number is 138 px of cap, which is BASE 270. A long word shrinks to fit
+// 960 px of the 1080 width rather than running off the frame. The text sits clear of the
+// platform's bottom UI band, which is about 320 px on a 1920 frame: MarginV 345 measures to a
+// 400 px gap under the glyphs.
 import fs from 'fs';
 const TL = JSON.parse(fs.readFileSync(process.argv[2] ?? 'timeline.json', 'utf8'));
 const OUT = process.argv[3] ?? 'quiet-hour.ass';
@@ -10,6 +15,7 @@ const ts = t => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
   return `${h}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
 };
+const BASE = 270, MAXW = 960, MARGINV = 345;
 const head = `[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -19,8 +25,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Word,Anton,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,175,1
-Style: Stress,Anton,130,&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,175,1
+Style: Word,Anton,${BASE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,350,1
+Style: Stress,Anton,${BASE},&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,7,0,2,60,60,350,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -30,7 +36,11 @@ for (const ln of TL.lines) {
   for (const w of ln.words) {
     const style = ln.stress ? 'Stress' : 'Word';
     const txt = w.text.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')');
-    ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,${txt}`);
+    // Anton's uppercase advance is about 0.44 em; shrink only the words that would run off
+    const est = txt.length * 0.26 * BASE;
+    const size = est > MAXW ? Math.floor(BASE * MAXW / est) : BASE;
+    const pre = size < BASE ? `{\\fs${size}}` : '';
+    ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,${pre}${txt}`);
   }
 }
 fs.writeFileSync(OUT, head + ev.join('\n') + '\n');

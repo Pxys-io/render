@@ -548,8 +548,8 @@ export function makeActor(key, opts = {}){
     const upper = L * 0.44, fore = L * 0.36, handH = L * 0.15;
     const flat = Math.min(0.92, Math.max(0.62, D / W));   // shallower than it is wide
     const top = bb.max.y;
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 0.95, 14, 10), sleeveMat);
-    cap.scale.set(1.0, 0.86, flat); cap.position.y = top - r0 * 1.45; g.add(cap);   // inside the torso, under the collar
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(r0 * 1.06, 16, 12), sleeveMat);
+    cap.scale.set(1.0, 0.9, flat); cap.position.y = top - r0 * 0.92; g.add(cap);   // at the sleeve's mouth, so the tube meets a shoulder
     const up = limb(r0 * 0.98, r0 * 0.74, upper, sleeveMat);
     up.position.y = top - r0 * 0.95 - upper * 0.5; up.scale.z = flat; g.add(up);
     const cuff = limb(r0 * 0.88, r0 * 0.86, L * 0.075, sleeveMat);

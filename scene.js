@@ -2094,9 +2094,13 @@ SH.qh_boy_square=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   thawPose(); placeCrowd(true,{spread:0.9});
   showOnlyQH([qh15]); dayRig();
-  pose(qh15,-6.5,25.5,Math.PI*1.55,2.4);
+  pose(qh15,-6.5,25.5,Math.PI*1.38,2.4);
   setFace(qh15,'flat',t);
-  qh15.armL.rotation.x=0.06; qh15.armR.rotation.x=-0.06;
+  // mid-stride, and looking up at the tower: the same standing pose here as at 0:35.0 read as
+  // the film stopping to reuse a shot
+  qh15.legL.rotation.x=0.34; qh15.legR.rotation.x=-0.30;
+  qh15.armL.rotation.x=-0.26; qh15.armR.rotation.x=0.22;
+  qh15.head.rotation.x=-0.20; qh15.head.rotation.y=0.12;
   const k=smooth(clamp(t/D,0,1));
   setCam(V(-2.4-0.4*k,4.05,28.6-0.4*k), V(-6.5,3.95,25.5), 34); shake(t,0.004);
 };

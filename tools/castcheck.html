@@ -1,0 +1,37 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import { loadCast, makeActor, CAST_FILES } from './src_shared/cast.js';
+const keys=Object.keys(CAST_FILES);
+await loadCast('/assets/cast/');
+window.THREE=THREE;
+window.HAIRCHECK=(key)=>{
+  const a=makeActor(key); if(!a) return {key,err:'no actor'};
+  const model=a.model; model.updateMatrixWorld(true);
+  const head=model.getObjectByName('Head'); if(!head) return {key,err:'no head'};
+  const hb=new THREE.Box3().setFromObject(head);
+  const c=hb.getCenter(new THREE.Vector3()), size=hb.getSize(new THREE.Vector3());
+  const R=Math.max(size.x,size.y,size.z)*1.2;
+  const rc=new THREE.Raycaster();
+  const bad=[]; let n=0;
+  for(let iy=0;iy<=8;iy++){
+    const pitch=(-55+ (110*iy/8))*Math.PI/180;      // -55..+55 above/below the equator
+    for(let ia=0;ia<24;ia++){
+      const yaw=(ia/24)*Math.PI*2;
+      // skip the face sector: the hood is open there on purpose (sin(a)>0.78 in cast.js)
+      const front=Math.sin(yaw)>0.62;
+      const dir=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).normalize();
+      const from=c.clone().addScaledVector(dir,R);
+      rc.set(from,dir.clone().negate());
+      const hits=rc.intersectObject(model,true).filter(h=>h.object.visible && h.object.isMesh);
+      if(!hits.length) continue;
+      const first=hits[0].object;
+      const isHair=/hair/i.test(first.name||'');
+      const isSkin=/^(Head|NeckMesh)$/.test(first.name||'');
+      if(isHair||isSkin){ n++; if(isSkin && !front) bad.push({yaw:+(yaw*180/Math.PI).toFixed(0),pitch:+(pitch*180/Math.PI).toFixed(0),name:first.name}); }
+    }
+  }
+  return {key,n,badCount:bad.length,bad:bad.slice(0,40),size:[+size.x.toFixed(3),+size.y.toFixed(3),+size.z.toFixed(3)]};
+};
+window.CASTKEYS=keys;
+window.READY=true;
+</script></body></html>
