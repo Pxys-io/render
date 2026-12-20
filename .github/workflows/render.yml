@@ -124,7 +124,9 @@ jobs:
           pip install --quiet numpy
           # FILM_SECONDS, not SECONDS: SECONDS is a bash builtin that counts this shell's own
           # uptime, so "$SECONDS" in a run step is a small integer and not the film's length
-          ENDCARD=$(python3 -c "print(round(float('$FILM_SECONDS') - 4.0, 2))")
+          # the end card's start comes from the timeline, not from "total minus four": the audio is built
+          # half a second past the picture, so subtracting four put the bell half a second late
+          ENDCARD=$(node tools/expected.mjs --json | jq -r .endcard)
           bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$FILM_SECONDS" "$ENDCARD"
 
       - name: Build the caption track

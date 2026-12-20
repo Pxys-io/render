@@ -3,7 +3,7 @@
 // cannot leave a stale number behind in one file and pass a gate that agrees with itself.
 //
 //   node tools/expected.mjs            -> KEY=VALUE lines, for $GITHUB_ENV
-//   node tools/expected.mjs --json     -> {"fps":24,"seconds":170.19,"frames":4085,"lines":36}
+//   node tools/expected.mjs --json     -> {fps, seconds, frames, lines, endcard}
 import fs from 'fs';
 
 const tl = JSON.parse(fs.readFileSync('timeline.json', 'utf8'));
@@ -17,7 +17,8 @@ try {
 } catch (e) { /* the line count is a report, not a gate */ }
 
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({ fps, seconds, frames, lines }));
+  const last = tl.shots[tl.shots.length - 1];
+  console.log(JSON.stringify({ fps, seconds, frames, lines, endcard: last.start }));
 } else {
   console.log(`FPS=${fps}`);
   console.log(`SECONDS=${seconds}`);
