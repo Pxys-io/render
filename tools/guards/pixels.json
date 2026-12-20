@@ -156,6 +156,11 @@
    "at": "2026-12-20T17:27:39.156Z",
    "head": "34dc9e7",
    "reason": "speckle out: silt grit 5200->1500, staining wider/weaker, tooth alpha halved"
+  },
+  {
+   "at": "2026-12-20T17:30:41.272Z",
+   "head": "9dc8154",
+   "reason": "dates: per-digit height, offset, tilt and drift"
   }
  ]
 }
