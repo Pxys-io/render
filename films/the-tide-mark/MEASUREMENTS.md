@@ -151,7 +151,23 @@ below two thirds. It is a black wedge by the test above, and the pass has not to
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
-### 6. The joint at the ledge's top is a joint, not a line### 6b. Correction: row 1053 is not the ledge's top
+### 6. The joint at the ledge's top is a joint, not a line### 6d. The wire is the arris, and it is uniform by construction
+
+Raycasting (700, 955) in shot 84 - the brightest row in the ledge's own column range - returns a ledge
+block at (0.30, 0.88, 0.75) with normal (0, 0.01, 1): the top FRONT edge of the block, which carries the
+worn arris. The arris is a separate mesh, `face(1.22)`, deliberately lighter than the faces either side
+of it, one continuous box per block. Measured as a line: peak brightness per column along x 660-850,
+mean 172.1, sd 2.1, min 167, max 174. It is the most uniform line in the frame because it is built that
+way, and that is the "wire".
+
+The silt cannot break it: silt lies on the top surface BEHIND the arris, so the line it leaves is the
+arris's own edge and nothing on the surface changes it. That is why every silt variant measured
+identically at that row.
+
+The fix is therefore in the arris, not the top surface: it has to be chipped, broken and varied in tone
+along x, so the line reads as the worn edge of a stone rather than a drawn line.
+
+### 6b. Correction: row 1053 is not the ledge's top
 
 Raycasting the running scene at (400, 1072) in shot 84 returns the WALL at (-0.28, 0.64, 0.36): the rows
 the baseline above was measured on are the wall BELOW the lip, carrying the ledgeWeather joint, not the
