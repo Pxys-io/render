@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Refuse a frame that is one flat colour.
+"""Refuse frames that are one flat colour.
 
-    python3 tools/notflat.py frames/a_gl/f00000.jpg [...]
+    python3 tools/notflat.py <dir-or-file> [...] [--spread N]
 
 A page that throws before it draws still screenshots: black, white, or one
-colour. The jobs then go green on a sequence of blank frames. This decodes the
-frame and fails if its luminance spans nothing - the same shape of gate as the
-font check, applied to the picture instead of the type.
+colour. The jobs then go green on a sequence of blank frames. This decodes
+frames and fails if their luminance spans nothing - the same shape of gate as
+the font check, applied to the picture instead of the type.
+
+Given a directory it samples frames spread evenly through it, not just the
+ends: a WebGL context lost in the middle of a chunk leaves the first and last
+frames fine and the middle blank, and that is the failure a two-frame check
+would pass.
 """
 import glob, os, shutil, subprocess, sys
 
@@ -36,8 +41,25 @@ def stats(path):
             d[k.strip()] = v.strip()
     return d
 
+SPREAD = 5
+args = sys.argv[1:]
+if '--spread' in args:
+    i = args.index('--spread'); SPREAD = int(args[i + 1]); del args[i:i + 2]
+
+paths = []
+for a in args:
+    if os.path.isdir(a):
+        fs = sorted(glob.glob(os.path.join(a, '**', 'f*.*'), recursive=True))
+        if not fs:
+            sys.exit('no frames in %s' % a)
+        n = min(SPREAD, len(fs))
+        idx = [round(k * (len(fs) - 1) / max(1, n - 1)) for k in range(n)] if n > 1 else [0]
+        paths += [fs[i] for i in sorted(set(idx))]
+    else:
+        paths.append(a)
+
 bad = 0
-for p in sys.argv[1:]:
+for p in paths:
     d = stats(p)
     try:
         lo, hi, avg = float(d['lavfi.signalstats.YMIN']), float(d['lavfi.signalstats.YMAX']), float(d['lavfi.signalstats.YAVG'])

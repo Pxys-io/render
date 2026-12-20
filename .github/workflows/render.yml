@@ -83,7 +83,7 @@ jobs:
         if: hashFiles('frames/f_*.png') != ''
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python3 tools/notflat.py "$(ls frames/f_*.png | head -1)" "$(ls frames/f_*.png | tail -1)"
+          python3 tools/notflat.py frames/ --spread 5
 
       - name: Upload frames
         if: hashFiles('frames/f_*.png') != ''
