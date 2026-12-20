@@ -26,7 +26,11 @@ const setup=await page.evaluate(async()=>{
   gltf.scene.position.y=-rb.min.y*k;         // feet on the group origin
   wrap.add(gltf.scene); S.scene.add(wrap);
   wrap.visible=false;
-  gltf.scene.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;} });
+  gltf.scene.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+    // a skinned mesh keeps the bounding sphere it had in bind pose; once the skeleton moves it,
+    // three culls it out of the beauty pass while the shadow pass still draws it - the figure
+    // vanishes and leaves its shadow on the ground
+    if(o.isSkinnedMesh) o.frustumCulled=false; });
   const bone=n=>sk.skeleton.bones.find(b=>b.name===n);
   const map={ armL:['LeftArm'], armR:['RightArm'], legL:['LeftUpLeg'], legR:['RightUpLeg'], head:['Head'] };
   const ch={}; const bind={};
@@ -42,14 +46,19 @@ console.log('SETUP '+JSON.stringify(setup));
 const shot=async(t,file)=>{
   const stat=await page.evaluate(tt=>{const S=window.SCENE,B=window.__B,THREE=B.cast.parent?null:null;
     window.renderAt(tt);
-    const c=B.cast; const A=B.actor;
+    // the shot's own subject, asked of the film rather than guessed: the same lookup renderAt uses
+    let A=null;
+    try{ const s=window.SHOTAT(tt); const who=s&&s.subject&&window.ACTORS[s.subject]&&window.ACTORS[s.subject](); A=who||null; }catch(e){}
+    if(!A) A=B.actor;
+    const c=(A.group||A);
     const wp=new (Object.getPrototypeOf(B.hand.position).constructor)();
     c.updateWorldMatrix(true,true); c.getWorldPosition(wp);
-    B.wrap.position.set(wp.x,0,wp.z);
+    B.wrap.position.set(wp.x,wp.y,wp.z);   // the actor's own ground height, not zero
     B.wrap.rotation.y=c.rotation.y + (c.model? c.model.rotation.y:0);
     for(const n of ['armL','armR','legL','legR','head']){
       const src=A[n]; if(src&&src.rotation) B.ch[n].rotation.copy(src.rotation);
     }
+    window.__LASTA=A&&(A.name||'?');
     B.sync();
     B.wrap.visible=true;
     // hide the current cast so only the rig is on screen
@@ -58,11 +67,11 @@ const shot=async(t,file)=>{
     const hp=new (Object.getPrototypeOf(B.hand.position).constructor)(); B.hand.getWorldPosition(hp);
     const fp=new (Object.getPrototypeOf(B.hand.position).constructor)(); B.foot.getWorldPosition(fp);
     saved.forEach(([g,v])=>g.visible=v);
-    return {t:tt, handY:+hp.y.toFixed(3), handX:+hp.x.toFixed(2), footY:+fp.y.toFixed(3), groundY:0};
+    return {t:tt, actor:window.__LASTA, handY:+hp.y.toFixed(3), handX:+hp.x.toFixed(2), footY:+fp.y.toFixed(3)};
   },t);
   const r=await page.evaluate(()=>{const g=window.SCENE.renderer.getContext();const w=g.drawingBufferWidth,h=g.drawingBufferHeight,px=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);let s='';const CH=0x8000;for(let i=0;i<px.length;i+=CH)s+=String.fromCharCode.apply(null,px.subarray(i,i+CH));return{s:btoa(s),w,h};});
   writePng(file,Buffer.from(r.s,'base64'),r.w,r.h,true);
   return stat;
 };
-for(const t of [29.6,31.1]) console.log(JSON.stringify(await shot(t,`/downloads/beat2_${String(t).replace('.','_')}.png`)));
+for(const t of [21.4,22.7]) console.log(JSON.stringify(await shot(t,`/downloads/beat2_${String(t).replace('.','_')}.png`)));
 await browser.close(); server.close();
