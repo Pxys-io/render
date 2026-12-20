@@ -7,6 +7,7 @@
 // The unit of this file is the metre. `SCALE` is the only place metres become scene units.
 
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const SCALE = 1.0;            // scene units per metre, for this film's sets
 const M = v => v * SCALE;
@@ -221,4 +222,198 @@ export function wallOfYears(opts = {}) {
     return ln;
   });
   return { wall, lines, addLine(y) { const ln = paintLine({ yMetres: y.heightMetres, year: y.year, lengthM: lineLengthM, seed: 11 + lines.length * 7, faceZ: wall.stoneFaceZ / SCALE }); wall.group.add(ln.group); lines.push(ln); return ln; } };
+}
+
+// ---------------------------------------------------------------- the band the old years became
+//
+// Two hundred years of marks on one wall are not two hundred lines. The ones at the bottom have
+// been painted over so many times that they are no longer separate marks: they are one pale band,
+// and what survives as a line is the year somebody still remembers. So the wall is built as three
+// things in one vertical run, and the change between them is a falloff and not an edge:
+//
+//   the band   - the oldest years, oversampled until the strokes touch. Solid at the bottom,
+//                thinning upward as the years get fewer and the marks stop overlapping.
+//   the lines  - the years still remembered, separate strokes whose spacing opens up as they get
+//                nearer the top, so the density falls away rather than stopping.
+//   the hero   - one line above all of them, longer and heavier, with bare wall under it.
+//
+// The band is the same primitive as a line. It is what lines become when there are too many of
+// them, which is why the join between band and lines is continuous by construction: the lowest
+// lines are close enough together to read as the top of the band.
+export function whitewashBand(opts = {}) {
+  const {
+    bottomM = 0.18, topM = 1.62, lengthM = 9.0, xMetres = 0,
+    strokes = 64, thicknessM = 0.045, seed = 31, colour = 0xf2efe6, faceZ = 0.31,
+  } = opts;
+
+  const r = rng(seed);
+  const group = new THREE.Group();
+  group.name = 'whitewashBand';
+  const mat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.95, transparent: true, opacity: 0.92, vertexColors: true });
+  const quads = [];
+  const span = topM - bottomM;
+
+  // y sampling on a ladder whose steps grow geometrically: the base of the band is strokes laid on
+  // top of each other until they are solid, and the top of the band is marks with bare stone between
+  // them. The change is the whole point - the eye must read receding time, not two different things.
+  const N = strokes;
+  const profile = i => {
+    const u = N <= 1 ? 0 : i / (N - 1);
+    const x = Math.max(0, (u - 0.45) / 0.55);
+    return 0.008 + 0.10 * Math.pow(x, 1.2);      // solid at the base, opening upward
+  };
+  let raw = 0;
+  for (let i = 0; i < N; i++) raw += profile(i);
+  const scale = span / raw;
+  const strokeYs = [];
+  let yAt = bottomM;
+  for (let i = 0; i < N; i++) {
+    const step = profile(i) * scale;
+    const jitter = (r() - 0.5) * Math.min(step, thicknessM) * 0.5;
+    const y = yAt + jitter;
+    yAt += step;
+    strokeYs.push(y);
+    const t = Math.max(0, Math.min(1, (y - bottomM) / span));
+    const th = thicknessM * (0.8 + r() * 0.4) * (1.1 - 0.3 * t);
+    // each stroke is its own run of wall, broken and uneven; at the top of the band the marks are
+    // short, because a mark that survives on its own was never painted over
+    const len = lengthM * (0.25 + r() * 0.75) * (1 - 0.5 * t);
+    const x = xMetres + (r() - 0.5) * (lengthM - len);
+    const segs = Math.max(2, Math.round(len / 0.22));
+    const segW = len / segs;
+    for (let s = 0; s < segs; s++) {
+      quads.push({
+        x: x - len / 2 + (s + 0.5) * segW,
+        y: y + (r() - 0.5) * th * 0.5,
+        w: segW * 1.06,
+        h: th * (0.7 + r() * 0.6),
+      });
+    }
+  }
+
+  // the oldest surviving mark is the topmost one: the band's paint reaches its stated top instead of
+  // stopping wherever the random sampling happened to end
+  {
+    const len = lengthM * 0.22;
+    const segs = Math.max(2, Math.round(len / 0.22));
+    for (let s = 0; s < segs; s++) {
+      quads.push({
+        x: xMetres - len / 2 + (s + 0.5) * (len / segs),
+        y: topM - thicknessM * 0.25,
+        w: (len / segs) * 1.06, h: thicknessM * 0.55,
+      });
+    }
+  }
+
+  // one merged geometry: a band of two hundred years is one surface, not two thousand draw calls
+  const geos = quads.map(q => {
+    const g = new THREE.PlaneGeometry(M(q.w), M(q.h));
+    g.translate(M(q.x), M(q.y), M(faceZ) + 0.0015);
+    // weathering: each stroke holds its paint differently, so the band is paint and not a slab
+    const shade = 0.68 + r() * 0.32;
+    const n = g.attributes.position.count;
+    const col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { col[i * 3] = shade; col[i * 3 + 1] = shade; col[i * 3 + 2] = shade; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return g;
+  });
+  const merged = mergeGeometries(geos, false);
+  geos.forEach(g => g.dispose());
+  const mesh = new THREE.Mesh(merged, mat);
+  mesh.name = 'whitewashBandMesh';
+  mesh.userData.paint = true;
+  mesh.userData.band = true;
+  group.add(mesh);
+
+  const band = {
+    group, mesh, material: mat, quads, strokeYs,
+    bottomM, topM, lengthM, xMetres,
+    get strokeCount() { return quads.length; },
+    // how many strokes cross a given height: the density the eye sees at that line
+    coverageAt(yM, toleranceM = 0.012) {
+      let n = 0;
+      for (const q of quads) if (Math.abs(q.y - yM) <= toleranceM) n++;
+      return n;
+    },
+    // strokes per metre at a height: the density the eye actually sees there
+    strokesAt(yM, windowM = 0.1) {
+      return strokeYs.filter(y => Math.abs(y - yM) <= windowM / 2).length / windowM;
+    },
+    setOpacity(o) { mat.opacity = Math.max(0, Math.min(1, o)); return band; },
+  };
+  return band;
+}
+
+// The whole record: the band of forgotten years, the lines of remembered ones, and the hero line.
+export function agedWall(opts = {}) {
+  const {
+    wall: wallOpts = {},
+    years = 200,
+    individual = 18,
+    bandBottomM = 0.18, bandTopM = 1.62,
+    lineTopM = 2.86,
+    hero = { year: 2019, heightMetres: 3.12, lengthMetres: 5.6, thicknessM: 0.11 },
+    lineThicknessM = 0.06, lineLengthM = 1.6,
+    seed = 41,
+  } = opts;
+
+  const wall = quayWall(wallOpts);
+  const faceZ = wall.stoneFaceZ / SCALE;
+
+  const band = whitewashBand({
+    bottomM: bandBottomM, topM: bandTopM,
+    lengthM: wall.lengthMetres * 0.92, faceZ, seed: seed + 1,
+  });
+  wall.group.add(band.group);
+
+  // the remembered years climb from just above the band to just under the hero, with the spacing
+  // opening up geometrically: the density falls off upward instead of stopping at an edge
+  const r = rng(seed + 2);
+  const heights = [];
+  const total = lineTopM - bandTopM;
+  let ratio = 1.0;
+  {
+    // solve sum(k * r^i) = total for the ratio, given a first gap of ~a third of a stroke
+    let lo = 1.0, hi = 1.6;
+    const first = lineThicknessM * 0.34;
+    const sum = (rt) => (Math.abs(rt - 1) < 1e-6 ? first * individual : first * (Math.pow(rt, individual) - 1) / (rt - 1));
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (sum(mid) < total) lo = mid; else hi = mid;
+    }
+    ratio = (lo + hi) / 2;
+  }
+  let y = bandTopM + lineThicknessM * 0.34;
+  for (let i = 0; i < individual; i++) {
+    heights.push(y);
+    y = y + lineThicknessM * 0.34 * Math.pow(ratio, i + 1);
+  }
+
+  const lines = heights.map((yM, i) => {
+    const ln = paintLine({
+      yMetres: yM, year: hero.year - individual + i,
+      thicknessM: lineThicknessM * (0.85 + r() * 0.3),
+      lengthM: lineLengthM * (0.8 + r() * 0.5),
+      xMetres: (r() - 0.5) * 1.4,
+      seed: 71 + i * 5, faceZ,
+    });
+    wall.group.add(ln.group);
+    return ln;
+  });
+
+  const heroLine = paintLine({
+    yMetres: hero.heightMetres, year: hero.year,
+    thicknessM: hero.thicknessM, lengthM: hero.lengthMetres,
+    xMetres: hero.xMetres ?? 0, seed: 97, faceZ,
+  });
+  wall.group.add(heroLine.group);
+
+  return {
+    wall, band, lines, hero: heroLine, heights,
+    spacingAt(i) { return i < 1 ? heights[0] - bandTopM : heights[i] - heights[i - 1]; },
+    get bandTopM() { return bandTopM; },
+    get bandBottomM() { return bandBottomM; },
+    get heroGapM() { return hero.heightMetres - heights[heights.length - 1]; },
+    get years() { return years; },
+  };
 }

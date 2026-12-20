@@ -2,7 +2,7 @@
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 </head><body><canvas id="c"></canvas><script type="module">
 import * as THREE from 'three';
-import { wallOfYears } from '/src_shared/surfaces.js';
+import { wallOfYears, agedWall } from '/src_shared/surfaces.js';
 
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
@@ -14,20 +14,31 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2a3138);
 const cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 200);
 
-// the wall of years: two hundred years of lines, one standing above the rest
-let WALL = null, LINES = [];
+// the wall of years: two hundred years of marks, the old ones merged into one band, the remembered
+// ones still separate, and one line standing above the lot
+let WALL = null, LINES = [], HERO = null, BAND = null;
 function build(opts = {}) {
-  const { count = 34, thickness = 0.022, gap = 0.042, top = 0.022, heroY = 3.10, heroLen = 5.2 } = opts;
+  const { individual = 16, lineThickness = 0.06, bandTop = 2.05, bandBottom = 0.15,
+          lineTop = 2.90, heroY = 3.12, heroLen = 5.6, heroThick = 0.11, mode = 'aged' } = opts;
   if (WALL) { scene.remove(WALL.group); }
-  const years = [];
-  let y = 1.10;
-  for (let i = 0; i < count; i++) {
-    years.push({ year: 1798 + i * 6, heightMetres: y, thicknessM: thickness });
-    y += gap + ((i * 37) % 11) * 0.004;
+  if (mode === 'lines') {
+    // the earlier build, kept for comparison: separate lines only, no band
+    const years = [];
+    let y = 1.10;
+    for (let i = 0; i < individual; i++) { years.push({ year: 1800 + i * 6, heightMetres: y }); y += 0.105; }
+    years.push({ year: 2019, heightMetres: heroY, lengthMetres: heroLen, thicknessM: heroThick });
+    const built = wallOfYears({ years, lineLengthM: 1.5, wall: { lengthM: 12, heightM: 3.4 } });
+    WALL = built.wall; LINES = built.lines; BAND = null; HERO = null;
+    scene.add(WALL.group);
+    return built;
   }
-  years.push({ year: 2019, heightMetres: heroY, lengthMetres: heroLen, thicknessM: top });
-  const built = wallOfYears({ years, lineLengthM: 1.5, wall: { lengthM: 12, heightM: 3.4 } });
-  WALL = built.wall; LINES = built.lines;
+  const built = agedWall({
+    individual, lineThicknessM: lineThickness, bandTopM: bandTop, bandBottomM: bandBottom,
+    lineTopM: lineTop,
+    hero: { year: 2019, heightMetres: heroY, lengthMetres: heroLen, thicknessM: heroThick },
+    wall: { lengthM: 12, heightM: 3.4 },
+  });
+  WALL = built.wall; LINES = built.lines; BAND = built.band; HERO = built.hero;
   scene.add(WALL.group);
   return built;
 }
@@ -55,6 +66,7 @@ cam.lookAt(0, 1.75, 0);
 window.SHOT = (opts = {}) => {
   const { camZ = 7.2, camY = 1.75, fov = 34, lookY = 1.75 } = opts;
   if (opts.build) build(opts.build);
+  if (opts.light !== undefined) { key.intensity = 2.6 * opts.light; }
   if (opts.stone || opts.floor) {
     if (opts.stone) WALL.group.traverse(o => { if (o.material && o.material.color && !o.userData.paint) o.material.color.set(opts.stone); });
     if (opts.floor) floor.material.color.set(opts.floor);
@@ -68,7 +80,7 @@ window.SHOT = (opts = {}) => {
   g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
   let s = ''; const CH = 0x8000;
   for (let i = 0; i < px.length; i += CH) s += String.fromCharCode.apply(null, px.subarray(i, i + CH));
-  return { png: btoa(s), w, h, lines: LINES.length };
+  return { png: btoa(s), w, h, lines: LINES.length, bandQuads: BAND ? BAND.strokeCount : 0 };
 };
 window.READY = true;
 </script></body></html>
