@@ -26,8 +26,7 @@
    "Mesh[2]": 23984,
    "Mesh[3]": 22406,
    "Mesh[7]": 590,
-   "Mesh[5]": 9450,
-   "quayWall/whitewashBand/whitewashBandMesh": 22622,
+   "quayWall/runoffOverlay": 78375,
    "Group[8]/Mesh[1]": 952,
    "Group[8]/Mesh[9]": 60,
    "Group[8]/Mesh[4]": 721,
@@ -38,46 +37,12 @@
    "Group[8]/Mesh[2]": 55,
    "Group[8]/Mesh[5]": 44,
    "Group[8]/Mesh[8]": 8,
-   "Group[9]/Mesh[0]": 1227,
-   "Group[10]/Mesh[2]": 35,
-   "Group[10]/Mesh[1]": 58,
-   "Group[10]/Mesh[0]": 91,
-   "Group[9]/Mesh[3]": 37,
-   "quayWall/stone_6_125": 1593,
-   "quayWall/mortarFace": 3354,
-   "quayWall/stone_6_126": 1259,
-   "quayWall/stone_6_127": 1453,
-   "quayWall/stone_6_124": 185,
-   "quayWall/stone_7_144": 1128,
-   "quayWall/stone_7_145": 1576,
-   "quayWall/stone_7_146": 2222,
-   "quayWall/stone_7_147": 1666,
-   "quayWall/stone_7_148": 78,
-   "quayWall/yearCut_2011/yearCut_2011_face": 80,
-   "quayWall/stone_8_167": 2877,
-   "quayWall/stone_8_165": 1492,
-   "quayWall/stone_8_166": 1092,
-   "quayWall/stone_8_168": 1428,
-   "quayWall/yearCut_2013/yearCut_2013_face": 80,
-   "quayWall/stone_9_185": 2360,
-   "quayWall/stone_9_186": 2444,
-   "quayWall/stone_9_187": 2158,
-   "quayWall/stone_10_203": 1701,
-   "quayWall/stone_10_204": 1261,
-   "quayWall/stone_10_205": 1188,
-   "quayWall/stone_10_206": 2138,
-   "quayWall/stone_10_202": 754,
-   "quayWall/yearCut_2014/yearCut_2014_face": 85,
-   "quayWall/stone_11_224": 1215,
-   "quayWall/stone_11_227": 2236,
-   "quayWall/stone_11_228": 709,
-   "quayWall/stone_11_225": 1134,
-   "quayWall/stone_11_226": 1400,
-   "quayWall/yearCut_2017/yearCut_2017_face": 270,
-   "quayWall/stone_12_243": 885,
-   "quayWall/stone_12_246": 715,
-   "quayWall/stone_12_244": 1354,
-   "quayWall/stone_12_245": 732
+   "Group[10]/Mesh[0]": 1227,
+   "Group[11]/Mesh[2]": 31,
+   "Group[11]/Mesh[1]": 58,
+   "Group[11]/Mesh[0]": 91,
+   "Group[10]/Mesh[3]": 37,
+   "quayWall/stone_7_144": 3
   },
   "90": {
    "quayWall/whitewashBand/whitewashBandMesh": 121928,
@@ -85,6 +50,15 @@
    "quayWall/stone_6_125": 5320,
    "quayWall/mortarFace": 336,
    "quayWall/stone_6_126": 1904
+  },
+  "191": {
+   "Mesh[7]": 2565,
+   "Mesh[3]": 2565,
+   "quayWall/runoffOverlay": 116644,
+   "Group[8]/Mesh[1]": 3247,
+   "Group[8]/Mesh[9]": 163,
+   "Group[8]/Mesh[0]": 4161,
+   "Group[8]/Mesh[2]": 255
   }
  },
  "history": [
@@ -132,6 +106,11 @@
    "at": "2026-12-20T11:03:00.904Z",
    "head": "fa4de87",
    "reason": "the paint is lime-white and every painted line now carries run-off staining, so paint and wall pixels both changed; stone geometry and the ledge are unchanged"
+  },
+  {
+   "at": "2026-12-20T12:00:20.523Z",
+   "head": "2b80041",
+   "reason": "accumulation pass 2b80041: run-off texture plane, tide band at WATER_LEVEL_Y, ledge weather (shots 84, 191)"
   }
  ]
 }

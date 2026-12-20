@@ -26,6 +26,22 @@ renderer.debug.onShaderError = (gl, program, vs, fs) => {
   const log = ((gl.getShaderInfoLog(vs) || '') + '\n' + (gl.getShaderInfoLog(fs) || '')).trim();
   shaderFaults.push(log.split('\n').slice(0, 3).join(' | '));
 };
+// The other way an object leaves the frame without a word: Object3D.add() logs to the console and
+// returns when it is handed something that is not an Object3D, so the scene builds minus that object
+// and the frame looks plausible. The tide band's weather group left the picture exactly that way.
+// Wrap add() so it throws instead of logging: a logged THREE error is a broken frame here.
+const objectAdd = THREE.Object3D.prototype.add;
+THREE.Object3D.prototype.add = function (...objs) {
+  for (const o of objs) {
+    if (!o || !o.isObject3D) {
+      const what = o === null ? 'null' : o === undefined ? 'undefined'
+        : (o.constructor && o.constructor.name) || typeof o;
+      throw new Error('Object3D.add was handed something that is not an Object3D (' + what +
+        ') on "' + (this.name || this.type) + '": that object would leave the frame silently');
+    }
+  }
+  return objectAdd.apply(this, objs);
+};
 renderer.setPixelRatio(1); renderer.setSize(W * SS, H * SS, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
