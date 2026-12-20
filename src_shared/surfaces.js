@@ -845,8 +845,9 @@ export function agedWall(opts = {}) {
       // there, and a three-coat stroke carries one you can read. The numeral is never much taller
       // than the paint it belongs to.
       const cutH = cutHeightM ?? Math.max(0.030, lineThicknessM * passes * 1.55);
-      // a year is painted on a stone, not across a joint: the cut goes in the middle of the face it
-      // lands on, so no joint runs through a numeral and a camera can frame that one stone
+      // a year is painted on a stone, not across a joint: the cut goes in the middle of the stone it
+      // lands on across the wall, so no vertical joint runs through a numeral. Its height stays with its
+      // own line - a year belongs to its stroke - which is what the height test holds.
       const wantX = ln.xMetres + ln.lengthM * (0.45 + r() * 0.25);
       const wantY = yM + cutH * 0.10;
       let onStone = null, bestD = 1e9;
@@ -857,7 +858,7 @@ export function agedWall(opts = {}) {
       const cut = yearCut({
         year: ln.year,
         xMetres: onStone ? (onStone.x0 + onStone.x1) / 2 : wantX,
-        yMetres: onStone ? onStone.yMetres : wantY,
+        yMetres: wantY,
         heightM: cutH, faceZ, wear: worn,
       });
       ln.cut = cut;
