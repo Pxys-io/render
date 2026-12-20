@@ -252,7 +252,10 @@ export function strokeRibbon(opts = {}) {
     // was what every stroke on this wall did.
     const entry = bluntEntry ? 1 : Math.min(1, u / 0.07);
     const tail = 1 - u;
-    const raggedEnd = tail < 0.09 ? Math.pow(tail / 0.09, 0.75) * (0.55 + 0.45 * r()) + 0.04 : 1;
+    // the end of a stroke is ragged, not pointed: a brush that lifts leaves a broken edge about a
+    // quarter of its width, and a ribbon that narrows to a needle fans its triangles into a dark sliver
+    // that reads as a torn shard lying on the wall
+    const raggedEnd = tail < 0.12 ? (0.34 + 0.66 * Math.pow(tail / 0.12, 0.6)) * (0.72 + 0.28 * r()) : 1;
     const h = (thicknessM * 0.5) * ends * body * raggedEnd * entry
       * (1 + 0.12 * Math.sin(p2 + u * 9.1)) * (0.9 + 0.2 * r());
     const yTop = wob + h, yBot = wob - h;
@@ -337,7 +340,11 @@ float limeNoise(vec2 p) {
     fadePx = min(fadePx, halfWidthPx * 0.6);
     float a = smoothstep(0.0, max(fadePx, 1e-4), halfT / pxPerT);
     a = mix(a, 1.0, clamp(1.0 - halfWidthPx / 1.5, 0.0, 1.0));
-    diffuseColor.a *= a;
+    // a brush lifts: the paint thins out at both ends of a stroke instead of stopping in a cut. Without
+    // this the crown's cross-section at an end stands as a bright sliver with a dark line under it, which
+    // at a metre and a half reads as a torn edge lying on the wall.
+    float endFade = smoothstep(0.0, 0.03, vLimeUv.y) * smoothstep(1.0, 0.97, vLimeUv.y);
+    diffuseColor.a *= a * endFade;
     // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
     // through it as a value change, at a scale big enough to survive the distance to the camera
     // the tooth the paint sits on, at two scales: the stone's own grain where the frame can resolve it,
@@ -345,9 +352,11 @@ float limeNoise(vec2 p) {
     // across a wall of two hundred different stones
     float stoneScale = limeNoise(vLimePos.xy * 1.9) * 0.6 + limeNoise(vLimePos.xy * 4.6) * 0.4;
     diffuseColor.rgb *= (0.84 + 0.30 * tooth) * (0.90 + 0.20 * stoneScale);
-    // where the paint is thinnest the stone's own surface comes through it: a patch of wall that shows
-    // its stones through the lime, which is what stops the field reading as suede
-    diffuseColor.a *= 0.86 + 0.14 * stoneScale;
+    // where the paint is thinnest the stone's own surface comes through it. This has to be patches and
+    // not a gradient: a gentle variation is invisible in the frame, and a patch of wall where a stone's
+    // arris reads through the lime is the thing that stops the field reading as suede.
+    float thin = smoothstep(0.52, 0.86, limeNoise(vLimePos.xy * 3.1));
+    diffuseColor.a *= 1.0 - 0.38 * thin;
   }`);
   };
   mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2);
@@ -921,7 +930,9 @@ export function whitewashBand(opts = {}) {
       // stays, the rim that threw a hard shadow along its lower edge does not
       geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: coat.z, crownM: 0.0011 }));
       for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + c * 71 + k * 31, shade, count: len > 0.4 ? 1 : 0 })) {
-        geos.push(ribbonGeometry(b.ribbon, { xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: coat.z + 0.0002 }));
+        // a bristle is a smear of paint, not a ridge: given the same crown as the stroke it stands as
+        // tall as it is wide, and at the stroke's end that reads as a bright sliver standing off the wall
+        geos.push(ribbonGeometry(b.ribbon, { xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: coat.z + 0.0002, crownM: 0.0004 }));
       }
       markList.push({ lengthM: len, thicknessM: th, angleDeg: coat.dir, coat: c, xMetres: x, yMetres: y, z: coat.z });
     }
