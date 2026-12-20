@@ -49,10 +49,12 @@ const water = new THREE.Mesh(
 );
 water.rotation.x = -Math.PI / 2;
 water.position.set(0, 0.34, 6.0);
+const waterBase = [];
 {
   const p = water.geometry.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i);
+    waterBase.push([x, y]);
     // water at night under one lamp is broken, not corrugated: a regular wave gives even bands and a
     // sheet that reads as metal. Irrational ratios and a phase that itself wobbles break them.
     const w = (a, b) => Math.sin(x * a + y * b + Math.sin(x * b * 0.7 + a) * 1.3);
@@ -61,6 +63,19 @@ water.position.set(0, 0.34, 6.0);
   water.geometry.computeVertexNormals();
 }
 water.receiveShadow = false;
+// the surface's own motion: the same irregular sum, with a time phase, so the contact with the wall
+// breathes because the water does and not because a number changed. Amplitude is 4-6 mm, which is a
+// couple of pixels at this distance: enough to be water, not enough to be a tide.
+function ripple(t = 0) {
+  const p = water.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const [x, y] = waterBase[i];
+    const w = (a, b, ph) => Math.sin(x * a + y * b + t * ph + Math.sin(x * b * 0.7 + a) * 1.3);
+    p.setZ(i, 0.004 * w(1.7, 2.3, 1.1) + 0.003 * w(3.1, 1.9, 1.7) + 0.002 * w(5.3, 4.7, 2.3) + 0.0015 * w(8.9, 7.1, 3.1));
+  }
+  p.needsUpdate = true;
+  water.geometry.computeVertexNormals();
+}
 // the water carries the wall: a true reflection under the ripple layer, so the bottom of the frame
 // is the wall's own colour in the water and not a dead bar
 // The wall in the water. A true reflector shimmers into bands at this grazing angle, and a second
@@ -594,6 +609,7 @@ window.SHOT = (opts = {}) => {
   key.intensity = KEY_I * ks;
   // at night the lamp is the only thing lighting the wall: the near light is what flattened it
   nearLight.intensity = night ? 0 : NEAR_I * ks * (opts.nearScale ?? 1);
+  ripple(opts.t ?? SHOT.holdS);
   if (opts.post === false) renderer.render(scene, cam); else composer.render();
   return { ok: true, skyReady, lines: wall.heights.length, hero: wall.hero.heightMetres };
 };
