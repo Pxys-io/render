@@ -579,7 +579,9 @@ key.shadow.camera.top = 8; key.shadow.camera.bottom = -3;
 key.shadow.camera.near = 1; key.shadow.camera.far = 40;
 key.shadow.bias = -0.0006;
 scene.add(key);
-scene.add(new THREE.HemisphereLight(0x93a8c8, 0x2a2620, 0.18));
+// The sky is what a shadowed face sees: at 0.18 over a warm ground the shadow side of the wall was
+// as orange as the lit side, so nothing on it said 'outdoors at night'.
+scene.add(new THREE.HemisphereLight(0x8fb0d8, 0x2c2c34, 1.05));
 // a second, tighter source at the near end, so the wall has a near end and a far end inside the
 // framing rather than one flat value across it
 const NEAR_I = 80;
@@ -592,7 +594,7 @@ scene.add(nearLight);
 // a dim cool fill from the water side so the far end of the wall is not black
 // the lamp: the film's night shots are "the man at the wall at night with a lamp" and "a bucket and a
 // brush on the quay at night". The lamp is the light, so it is a real light here, warm and close.
-const lamp = new THREE.PointLight(0xffb070, 0, 9, 2);
+const lamp = new THREE.PointLight(0xffd8b4, 0, 9, 2);
 // The lamp bounces off the water. The surface under it is the brightest thing below the ledge, and the
 // light it throws back up is what keeps the ledge's underside and its side faces off black. Its colour is
 // sampled from this render's own water near the lamp (#8f5a39), so the bounce and the water agree by
@@ -712,7 +714,7 @@ window.SHOT = (opts = {}) => {
     key.position.set(-11, 3.4, 8.5);
     key.color.set(0xffd0a8);
   }
-  lamp.intensity = night ? 17 : 0;
+  lamp.intensity = night ? 11.6 : 0;
   if (opts.lampX !== undefined) lamp.position.x = opts.lampX;
   waterColumn.position.x = lamp.position.x;
   bounce.position.set(lamp.position.x - 1.95, WATER_LEVEL_Y + 0.03, 1.20);

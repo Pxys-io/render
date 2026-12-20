@@ -100,7 +100,7 @@ export function quayWall(opts = {}) {
   const {
     lengthM = 12.0, heightM = 3.4, thicknessM = 0.6,
     courseH = 0.22, stoneMinW = 0.34, stoneMaxW = 0.92, jointM = 0.012,
-    seed = 7, stoneColour = 0x9a938a, mortarColour = 0x6f6a62,
+    seed = 7, stoneColour = 0x8b857c, mortarColour = 0x635e57,
   } = opts;
 
   const r = rng(seed);
