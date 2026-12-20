@@ -136,7 +136,17 @@ below two thirds. It is a black wedge by the test above, and the pass has not to
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
-### 6. The joint at the ledge's top is a joint, not a line
+### 6. The joint at the ledge's top is a joint, not a line### 6a. Baseline, shot 84, at d0c7ecb
+
+The seam at the ledge's top is at row 1053 and reads mean 165.9, standard deviation along x 7.9.
+Course joints at mid-wall read 127.2 (sd 17.1), 145.5 (sd 34.5), 131.2 (sd 19.8) and 156.9 (sd 19.2).
+
+Two things follow. The seam is BRIGHTER than every course joint on the wall, not darker, so the wire is
+a light line rather than a dark one: it is the ledge's own top face seen edge-on at this camera, a
+uniform bright band with nothing on it. And its standard deviation is a third of a course joint's, so it
+is the most uniform line in the frame. The joint it needs to become is darker and much less even.
+
+
 
 Claim: the seam where the wall meets the ledge's top is broken by shadow under the lip, dirt in it, and
 stones coming down into it.
