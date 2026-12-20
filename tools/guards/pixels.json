@@ -117,6 +117,11 @@
    "at": "2026-12-20T10:45:52.560Z",
    "head": "26c3131",
    "reason": "the paint silhouette is a coverage cut on the tooth instead of an alpha fade, so every mark's edge pixels changed in both shots; the wall, joints and ledge are unchanged"
+  },
+  {
+   "at": "2026-12-20T10:50:04.973Z",
+   "head": "dddcd78",
+   "reason": "the stones' grain tile is now isotropic and sized in metres, and the ledge's map is no longer a bump map, so every stone and every block face changed; the marks, joints and mortar are unchanged"
   }
  ]
 }
