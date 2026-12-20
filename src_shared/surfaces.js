@@ -272,6 +272,30 @@ export function strokeRibbon(opts = {}) {
   return { positions, colours, indices, shade: shadeStroke, angleDeg: (angle * 180) / Math.PI, samples: N };
 }
 
+// The cross-stroke shading lives in a texture, not in the vertex colours, so the mip chain can average
+// it away with distance: a stroke has a bead up close and reads as chalk at eight metres, which is what
+// paint does and what a baked vertex colour can never do because it does not know where the camera is.
+let _strokeProfile = null;
+export function strokeProfile() {
+  if (_strokeProfile) return _strokeProfile;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas'); c.width = 64; c.height = 8;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 64, 0);
+  grad.addColorStop(0.00, '#cfcfcf');
+  grad.addColorStop(0.12, '#f2f2f2');
+  grad.addColorStop(0.50, '#ffffff');
+  grad.addColorStop(0.88, '#f2f2f2');
+  grad.addColorStop(1.00, '#cfcfcf');
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 8);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  _strokeProfile = t;
+  return t;
+}
+
 // a ribbon turned into a mesh on the wall face, one per stroke, so a group of them can be merged.
 // The ribbon itself is two edges; the mesh gives it a body. Paint stands a couple of millimetres proud
 // in the middle of a stroke and drops to nothing at both edges, so the strip is expanded across its
@@ -282,7 +306,8 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
   const COLS = 5;
   const CROWN = 0.0022;                 // metres of paint at the middle of a stroke
   const pos = new Float32Array(n * COLS * 3);
-  const col = new Float32Array(n * COLS * 4);      // rgba: lime soaks into the stone at a stroke's edge
+  const col = new Float32Array(n * COLS * 4);
+  const uv = new Float32Array(n * COLS * 2);      // rgba: lime soaks into the stone at a stroke's edge
   const idx = [];
   for (let i = 0; i < n; i++) {
     const x0 = ribbon.positions[i * 4], y0 = ribbon.positions[i * 4 + 1];
@@ -297,13 +322,16 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
       pos[v] = M(xMetres + x0 + (x1 - x0) * t);
       pos[v + 1] = M(yMetres + y0 + (y1 - y0) * t);
       pos[v + 2] = M(faceZ) + CROWN * (1 - Math.pow(2 * t - 1, 2)) * lift;
-      const shade = 0.93 + 0.12 * Math.sin(Math.PI * t);
+      // the cross-stroke profile is in the map now; the vertex colour carries only the stroke's own load
+      const shade = 1.0;
       const edge = 1 - Math.abs(2 * t - 1);
       const cv = (i * COLS + k) * 4;
       for (let c = 0; c < 3; c++) col[cv + c] = (cL[c] + (cR[c] - cL[c]) * t) * shade;
       // the edge of a lime stroke is not a cut: it is thinner, soaks into the stone and lets the grain
       // through, which is what stops a stroke reading as a strip of cream laid on the wall
       col[cv + 3] = 0.58 + 0.42 * Math.pow(edge, 0.5);
+      uv[(i * COLS + k) * 2] = t;
+      uv[(i * COLS + k) * 2 + 1] = i / (n - 1);
       if (i > 0 && k > 0) {
         const a = ((i - 1) * COLS + (k - 1)) * 1;
         const b = ((i - 1) * COLS + k) * 1;
@@ -316,6 +344,7 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   return g;
@@ -680,7 +709,7 @@ export function whitewashBand(opts = {}) {
   group.name = 'whitewashBand';
   const mat = new THREE.MeshStandardMaterial({
     color: colour, roughness: 0.95, transparent: true, opacity: 0.95, vertexColors: true,
-    side: THREE.DoubleSide,
+    side: THREE.DoubleSide, map: strokeProfile(),
   });
   const span = topM - bottomM;
   const geos = [];
@@ -756,9 +785,14 @@ export function whitewashBand(opts = {}) {
     col.set(colours);
     const nrm = new Float32Array(positions.length);
     for (let i = 2; i < nrm.length; i += 3) nrm[i] = 1;
+    // the wash underlay samples the middle of the stroke profile: it is a field of paint, not a stroke,
+    // so it carries the load and none of the bead
+    const uvArr = new Float32Array((positions.length / 3) * 2);
+    for (let i = 0; i < positions.length / 3; i++) { uvArr[i * 2] = 0.5; uvArr[i * 2 + 1] = 0.5; }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('color', new THREE.BufferAttribute(col, 4));
     g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
     g.setIndex(indices);
     geos.push(g);
   }
