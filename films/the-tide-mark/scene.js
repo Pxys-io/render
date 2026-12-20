@@ -451,6 +451,10 @@ const ledge = new THREE.Group();
       return m;
     };
     // box groups: +x, -x, +y (the top), -y, +z (the front), -z
+    // The two END faces are drier and lighter than the faces either side of them: an end is tooled across
+    // the bed, it dries out first, and it never sees the run-off the front carries. At night that is the
+    // difference between a black wedge and a shadowed stone, because a face pointing along the wall gets
+    // no lamp at all and only a little sky. The grain stays, so it is still the same stone.
     const mats = [face(0.92), face(0.84), face(1.14), face(0.70), face(0.80), face(0.66)];
     const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.005, LEDGE_H, LEDGE_DEPTH), mats);
     b.position.set(x + w / 2, LEDGE_TOP - LEDGE_H / 2 + (ledgeRng() - 0.5) * 0.030,
@@ -560,6 +564,12 @@ scene.add(nearLight);
 // the lamp: the film's night shots are "the man at the wall at night with a lamp" and "a bucket and a
 // brush on the quay at night". The lamp is the light, so it is a real light here, warm and close.
 const lamp = new THREE.PointLight(0xffb070, 0, 9, 2);
+// The lamp bounces off the water. The surface under it is the brightest thing below the ledge, and the
+// light it throws back up is what keeps the ledge's underside and its side faces off black. Its colour is
+// sampled from this render's own water near the lamp (#8f5a39), so the bounce and the water agree by
+// construction instead of being a warm value picked by eye.
+const bounce = new THREE.PointLight(0x8f5a39, 0, 8, 2);
+scene.add(bounce);
 lamp.position.set(LAMP_X, 1.62, 1.55);
 lamp.castShadow = false;
 scene.add(lamp);
@@ -676,6 +686,10 @@ window.SHOT = (opts = {}) => {
   lamp.intensity = night ? 17 : 0;
   if (opts.lampX !== undefined) lamp.position.x = opts.lampX;
   waterColumn.position.x = lamp.position.x;
+  bounce.position.set(lamp.position.x - 1.95, WATER_LEVEL_Y + 0.03, 1.20);
+  bounce.decay = 2;
+  bounce.distance = 12;
+  bounce.intensity = night ? 22.0 : 0;
   waterColumn.visible = night;
   nightSky.visible = night;
   fill.intensity = night ? 0.02 : (morning ? 0.55 : 0.35);
