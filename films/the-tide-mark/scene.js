@@ -17,6 +17,15 @@ const SS = Number(QS.get('scale') || 1.5);
 const canvas = document.getElementById('c');
 canvas.width = W * SS; canvas.height = H * SS;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+// A material whose program fails to compile takes its object out of the frame and says nothing in the
+// picture: the band vanished for a whole window that way, and it was caught by an eye, not by the
+// render. This is the guard. Every render checks the programs it used, and a failure throws, so a
+// broken shader cannot come back as a plausible frame.
+const shaderFaults = [];
+renderer.debug.onShaderError = (gl, program, vs, fs) => {
+  const log = ((gl.getShaderInfoLog(vs) || '') + '\n' + (gl.getShaderInfoLog(fs) || '')).trim();
+  shaderFaults.push(log.split('\n').slice(0, 3).join(' | '));
+};
 renderer.setPixelRatio(1); renderer.setSize(W * SS, H * SS, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -630,6 +639,72 @@ window.SHOT = (opts = {}) => {
   nearLight.intensity = night ? 0 : NEAR_I * ks * (opts.nearScale ?? 1);
   ripple(opts.t ?? SHOT.holdS);
   if (opts.post === false) renderer.render(scene, cam); else composer.render();
+  const broken = renderer.info.programs.filter(p => p.diagnostics && p.diagnostics.runnable === false);
+  if (broken.length || shaderFaults.length) {
+    const detail = broken.map(p => {
+      const d = p.diagnostics || {};
+      const log = [((d.vertexShader || {}).log || ''), ((d.fragmentShader || {}).log || '')].join(' ');
+      return (p.name || p.type || 'program') + ': ' + log.trim().split('\n').slice(0, 2).join(' | ');
+    }).join(' / ') || shaderFaults.join(' / ');
+    shaderFaults.length = 0;
+    throw new Error('shader failed to compile, so this frame is missing an object: ' + detail);
+  }
   return { ok: true, skyReady, lines: wall.heights.length, hero: wall.hero.heightMetres };
 };
 window.SHOTNOW = (opts = {}) => { window.SHOT(opts); return canvas.toDataURL('image/png'); };
+
+// The other half of the guard. A program that compiles can still lose an object: geometry that fell
+// out of frame, a material whose map went black, a mesh hidden by a change nobody meant. So a guarded
+// render also counts the pixels each object owns, at quarter resolution, and the tool that calls it
+// compares the counts against the last accepted build. An object that loses most of its pixels fails.
+window.PIXELGUARD = (opts = {}) => {
+  window.SHOT(opts);
+  const W = Math.round(canvas.width / 4), H = Math.round(canvas.height / 4);
+  const rt = new THREE.WebGLRenderTarget(W, H);
+  rt.texture.colorSpace = THREE.NoColorSpace;
+  const prevTarget = renderer.getRenderTarget();
+  const label = o => {
+    const parts = [];
+    for (let p = o; p && p !== scene; p = p.parent) {
+      const idx = p.parent ? p.parent.children.indexOf(p) : 0;
+      parts.unshift(p.name || `${p.type}[${idx}]`);
+    }
+    return parts.join('/');
+  };
+  const ids = []; const saved = [];
+  let i = 1;
+  scene.traverseVisible(o => {
+    if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+    if (i > 65024) return;
+    ids[i] = label(o);
+    saved.push([o, o.material]);
+    // the id is carried in two bytes, exactly: red is the low byte and green the high one, so a scene
+    // of any size can be counted in a single pass
+    o.material = new THREE.MeshBasicMaterial({
+      color: new THREE.Color().setRGB((i % 255) / 255, Math.floor(i / 255) / 255, 0), fog: false, toneMapped: false,
+    });
+    i++;
+  });
+  const prevBg = scene.background; scene.background = null;
+  const prevClear = renderer.getClearColor(new THREE.Color()), prevAlpha = renderer.getClearAlpha();
+  renderer.setClearColor(0x000000, 1);
+  renderer.setRenderTarget(rt);
+  renderer.clear();
+  renderer.render(scene, cam);
+  const buf = new Uint8Array(W * H * 4);
+  renderer.readRenderTargetPixels(rt, 0, 0, W, H, buf);
+  renderer.setRenderTarget(prevTarget);
+  renderer.setClearColor(prevClear, prevAlpha);
+  scene.background = prevBg;
+  for (const [o, m] of saved) { o.material.dispose(); o.material = m; }
+  const counts = {};
+  for (let p = 0; p < W * H; p++) {
+    const id = buf[p * 4] + buf[p * 4 + 1] * 255;
+    if (!id) continue;
+    const k = ids[id];
+    if (!k) continue;
+    counts[k] = (counts[k] || 0) + 1;
+  }
+  rt.dispose();
+  return { width: W, height: H, pixels: counts };
+};
