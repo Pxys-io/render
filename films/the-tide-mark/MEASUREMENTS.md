@@ -46,6 +46,21 @@ Numbers: the mean luminance of a horizontal strip 0 to 0.30 m above the waterlin
 0.30 to 0.60 m above it. The first must be materially darker. And the top edge: the largest luminance
 step across three pixels at the top of the band.
 
+### 3a. Measured, shot 84, at ab96145
+
+Band top edge: row 1044 in the frame. Predicted from `WATER_LEVEL_Y` + 0.30 m through the camera
+(look-at 0.85 m at row 960, 499.7 px/m on the wall face) = row 1065. Off by 21 px, which is 4.2 cm,
+inside the band's own +-6 canvas px wobble (3 cm) plus the final blur. So the band is at the water's
+level and `WATER_LEVEL_Y` is doing its job: the control is the prediction, not the band.
+
+Contrast, stone only: the strip from the band's top edge down 0.20 m reads 71.9 against 140.3 for the
+wall 0.20 m above the edge, so the band is darker by 68.4.
+
+Caveat on the waterline: it cannot be measured off the frame in this shot, because the band's own
+darkest part sits just above the water and swallows the step - the strongest downward step lands at
+row 1166, 9.8 cm above where the camera says the water is. The waterline here is taken from the camera
+model, not the image. A frame where the water reads brighter than the band is needed for that control.
+
 Control, two of them. First, the same two strips in the render at b919b94, which must come out equal.
 Second, the constant itself: measure the pixel row of the waterline in the frame and the pixel row of
 the band's top edge, convert the difference to metres through the camera, and check it is 0.30 m. That
