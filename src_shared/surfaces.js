@@ -37,6 +37,46 @@ export function quayWall(opts = {}) {
   const group = new THREE.Group();
   group.name = 'quayWall';
 
+  // Stone at arm's length is not a flat field: it is grain, pits, mould sitting in the low spots and a
+  // surface irregular enough to catch a low light unevenly. All of that lives below a stone's own tone,
+  // so it is a map and not a colour: fine enough that a whole stone stays one tone and is still full.
+  const grain = (() => {
+    const N = 512;
+    const c = document.createElement('canvas'); c.width = N; c.height = N;
+    const g = c.getContext('2d');
+    const img = g.createImageData(N, N);
+    let gs = 90210;
+    const gr = () => ((gs = (gs * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
+    for (let i = 0; i < N * N; i++) {
+      // per-pixel grain, mean 235 of 255 so the map does not move the wall's value
+      let v = 235 + (gr() - 0.5) * 22;
+      img.data[i * 4] = v; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = v * 0.995; img.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    // pits: small, dark, and clustered where water sits
+    for (let i = 0; i < 900; i++) {
+      const x = gr() * N, y = gr() * N, rr = 0.7 + gr() * 2.2;
+      g.fillStyle = `rgba(120,112,100,${(0.18 + gr() * 0.3).toFixed(2)})`;
+      g.beginPath(); g.ellipse(x, y, rr, rr * (0.6 + gr() * 0.8), gr() * 3.14, 0, 6.2832); g.fill();
+    }
+    // mould and damp in the low spots: soft, green-grey, larger than the grain
+    for (let i = 0; i < 46; i++) {
+      const x = gr() * N, y = gr() * N, rr = 9 + gr() * 34;
+      const grd = g.createRadialGradient(x, y, 0, x, y, rr);
+      grd.addColorStop(0, `rgba(96,104,84,${(0.05 + gr() * 0.09).toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(96,104,84,0)');
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+    }
+    // a few pale crystals in the stone
+    for (let i = 0; i < 220; i++) {
+      g.fillStyle = `rgba(255,252,244,${(0.06 + gr() * 0.12).toFixed(2)})`;
+      g.fillRect(gr() * N, gr() * N, 1 + gr() * 2, 1 + gr() * 2);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  })();
   const stoneMat = new THREE.MeshStandardMaterial({ color: stoneColour, roughness: 0.94 });
   const mortarMat = new THREE.MeshStandardMaterial({ color: mortarColour, roughness: 0.98 });
 
@@ -64,9 +104,16 @@ export function quayWall(opts = {}) {
         // texture at ten metres and as stacked panels at one, so the random part is small and a slow
         // drift along the wall carries the variation instead.
         const shade = (0.945 + r() * 0.11) * (1 + 0.05 * Math.sin((x0 / SCALE) * 0.55 + c * 0.9));
+        const stoneMatOne = new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade / 0.92), roughness: 0.95 });
+        // one grain tile per stone face, offset per stone so no two stones repeat, and the same tile as
+        // bump so the low light breaks across the surface instead of lying on it
+        const mapOne = grain.clone(); mapOne.needsUpdate = true;
+        mapOne.offset.set(r(), r());
+        stoneMatOne.map = mapOne;
+        stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.012;
         const m = new THREE.Mesh(
           new THREE.BoxGeometry(ww - M(jointM), M(courseH) - M(jointM), M(0.045)),
-          new THREE.MeshStandardMaterial({ color: new THREE.Color(stoneColour).multiplyScalar(shade), roughness: 0.95 })
+          stoneMatOne
         );
         m.position.set((x0 + x1) / 2, y, faceZ);
         m.castShadow = true; m.receiveShadow = true;
