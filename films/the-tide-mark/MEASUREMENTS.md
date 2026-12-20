@@ -7,6 +7,11 @@ says it is. A number with no control is an opinion with a decimal point.
 Two frames are the reference for all of this: shot 84 (the wide, 7 m) and shot 90 (the close). A
 claim that only holds in one of them is a claim about one frame.
 
+Shot 84 is always the first frame, because the numbers above are measured there and a number is only
+comparable to a number taken from the same camera. Every change then gets a SECOND frame that has
+never been looked at: a different shot, a different camera height, and where the ledge is in it. A fix
+that works at 84 and nowhere else is a fix for 84.
+
 ## In the working tree, unrendered (patch at /downloads/runoff-wip.patch)
 
 ### 1. The run-off is a texture, not ribbons
