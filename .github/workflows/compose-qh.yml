@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 env:
-  SOURCE_RUN: '50526954330'
+  SOURCE_RUN: '50575686101'
 
 jobs:
   compose:
@@ -51,12 +51,19 @@ jobs:
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
 
+      - name: Master the audio
+        run: |
+          pip install --quiet numpy
+          FILM_SECONDS=$(node tools/expected.mjs --json | jq -r .seconds)
+          ENDCARD=$(python3 -c "print(round(float('$FILM_SECONDS') - 4.0, 2))")
+          bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$FILM_SECONDS" "$ENDCARD"
+
       - name: Build the caption track
         run: node tools/make_ass.mjs timeline.json quiet-hour.ass
 
       - name: Encode with the captions burned in
         run: |
-          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_lines.wav \
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_mix.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
             -c:a aac -b:a 160k -movflags +faststart -af apad -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4

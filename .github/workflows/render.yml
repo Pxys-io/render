@@ -24,13 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # SECONDS is a bash builtin that counts this shell's own uptime: `eval` sets its base and
+      # $SECONDS then reads elapsed time, so "seconds=$SECONDS" published 0 and the compose job
+      # mastered a zero-second film. Read the numbers from the timeline as data instead.
       - name: Read the length from the timeline
         id: t
         run: |
-          eval "$(node tools/expected.mjs)"
-          echo "frames=$TOTAL_FRAMES" >> "$GITHUB_OUTPUT"
-          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
-          echo "the film is ${SECONDS}s = $TOTAL_FRAMES frames at ${FPS} fps"
+          J=$(node tools/expected.mjs --json)
+          FRAMES=$(printf '%s' "$J" | jq -r .frames)
+          SECS=$(printf '%s' "$J" | jq -r .seconds)
+          echo "frames=$FRAMES" >> "$GITHUB_OUTPUT"
+          echo "seconds=$SECS" >> "$GITHUB_OUTPUT"
+          echo "the film is ${SECS}s = $FRAMES frames"
 
   frames:
     needs: setup
