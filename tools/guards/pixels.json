@@ -90,6 +90,11 @@
    "at": "2026-12-20T10:24:56.058Z",
    "head": "5523456",
    "reason": "stroke ends now feather instead of narrowing to a needle, and the paint thins in patches, so the band's coverage moved"
+  },
+  {
+   "at": "2026-12-20T10:30:15.096Z",
+   "head": "663387d",
+   "reason": "stroke ends narrowed at entry and the paint fades over 5 % at each end, so the band's edge pixels moved"
   }
  ]
 }
