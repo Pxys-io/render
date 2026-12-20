@@ -642,6 +642,10 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
     g.add(back);
     // hairline skirt: bridges the dome's rim down to just above the brow all the way round,
     // so the hair/face boundary follows the brow instead of crossing the skull diagonally
+    const nape = new THREE.Mesh(new THREE.CylinderGeometry(0.318, 0.318, 0.270, 24, 1, true, Math.PI * 0.5, Math.PI), mat);
+    nape.position.set(0, 0.000, -0.004);
+    nape.castShadow = true;
+    g.add(nape);
     const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.330, 0.334, 0.070, 32, 1, true), mat);
     skirt.position.set(0, 0.150, -0.004);
     skirt.castShadow = true;
@@ -884,16 +888,9 @@ function buildCharacterRig(data) {
     head.add(lobe);
   });
   // brow ridge and chin: a break in the profile silhouette at the brow and at the jaw, nothing on the surface
-  const browRidge = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 12), skinMat);
-  browRidge.position.set(0, 0.088, 0.268);
-  browRidge.scale.set(2.5, 0.55, 0.62);
-  browRidge.castShadow = true; head.add(browRidge);
-  const chin = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 14), skinMat);
-  chin.position.set(0, -0.212, 0.256);
-  chin.scale.set(1.7, 0.80, 0.72);
-  chin.castShadow = true; head.add(chin);
-
-  build3DFace(head, data);
+  // a face can be switched off: at a grazing angle a painted eye slides to the edge of the head
+  // and reads as a black blob on the outline, which is worse than no feature at all
+  if (!data.noFace) build3DFace(head, data);
 
   const hasHat = data.hat && data.hat !== 'none';
   const hairMesh = buildHairMesh(data.hair, data.hairColor, data.hairTip, hasHat);

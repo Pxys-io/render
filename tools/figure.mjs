@@ -29,9 +29,9 @@ const info=await page.evaluate(async(a)=>{
     hat:'none',hatColor:'#333333',hatAccent:'#999999',accessory:'none',
     mouthShape:'serious',browShape:'none',noseShape:'none'};
   const father=Object.assign({},base,{height:0.76,headS:0.95,limbT:1.0,torsoW:1.02,bodyShape:'default',
-    topColor:'#2f3b52',bottomColor:'#2a2a30',hairColor:'#22150c',hair:'short'});
+    topColor:'#2f3b52',bottomColor:'#2a2a30',hairColor:'#22150c',hair:'short',noFace:true});
   const boy=Object.assign({},base,{height:0.50,headS:1.30,limbT:0.94,torsoW:0.86,bodyShape:'slim',
-    topColor:'#7a8f4a',bottomColor:'#3a3a44',hairColor:'#3a2414',hair:'short'});
+    topColor:'#7a8f4a',bottomColor:'#3a3a44',hairColor:'#3a2414',hair:'short',noFace:true});
   const F=M.buildCharacterRig(father), B=M.buildCharacterRig(boy);
   S.scene.add(F.root); S.scene.add(B.root);
   const hOf=(o)=>{let lo=1e9,hi=-1e9; o.traverse(x=>{ if(x.isMesh){ x.geometry.computeBoundingBox(); const bx=x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld); lo=Math.min(lo,bx.min.y); hi=Math.max(hi,bx.max.y);} }); return hi-lo; };
