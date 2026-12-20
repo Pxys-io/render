@@ -52,7 +52,10 @@ water.position.set(0, 0.34, 6.0);
   const p = water.geometry.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i);
-    p.setZ(i, Math.sin(x * 1.7) * 0.006 + Math.sin(y * 2.3 + x * 0.6) * 0.005);
+    // water at night under one lamp is broken, not corrugated: a regular wave gives even bands and a
+    // sheet that reads as metal. Irrational ratios and a phase that itself wobbles break them.
+    const w = (a, b) => Math.sin(x * a + y * b + Math.sin(x * b * 0.7 + a) * 1.3);
+    p.setZ(i, 0.004 * w(1.7, 2.3) + 0.003 * w(3.1, 1.9) + 0.002 * w(5.3, 4.7) + 0.0015 * w(8.9, 7.1));
   }
   water.geometry.computeVertexNormals();
 }
@@ -90,9 +93,9 @@ function waterTexture() {
   for (let i = 0; i < 26; i++) {
     const d = i / 26;                       // 0 at the wall, 1 nine metres out
     const y = 8 + d * 1000;
-    const w = 5 + d * 34;                   // pieces widen toward the camera
+    const w = 2.5 + d * 13;                 // pieces widen toward the camera: 8 cm to 48 cm
     const a = 0.30 + 0.55 * d;              // and get brighter toward the camera
-    const x = 131 + Math.sin(i * 2.3) * (2 + d * 9);
+    const x = 131 + Math.sin(i * 2.3) * (1.5 + d * 7);
     g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
     g.fillRect(x - w / 2, y, w, 4 + d * 10);
   }
@@ -148,6 +151,9 @@ scene.add(water); // it was built and never added: the dead black bar at the foo
     v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
     water.localToWorld(v);
     uv.setY(i, Math.min(1, Math.max(0, 1 - (v.z - 0.347) / 9.0)));
+    // u covers eight metres centred on the frame, not the plane's whole eighty: at 256 px over 80 m
+    // the texture was 3.2 px per metre and no reflection could be narrower than three metres
+    uv.setX(i, Math.min(1, Math.max(0, (v.x + 4.0) / 8.0)));
   }
   uv.needsUpdate = true;
 }
