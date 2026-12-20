@@ -344,9 +344,13 @@ export function brush(opts = {}) {
 // a dark recess with a lit lip under it. The figures are type, not geometry, so they are drawn into
 // a canvas and the plane is sized in metres: the wall sets the size of the cut, not the canvas.
 const cutCache = new Map();
-function yearTexture(year) {
-  if (cutCache.has(year)) return cutCache.get(year);
-  if (typeof document === 'undefined') { cutCache.set(year, null); return null; }
+// The year is not a label beside the stroke: it is the same pigment, laid by the same hand, worn by
+// the same two hundred years. So it is drawn in the stroke's own pale paint with a soft shadow under
+// it and an edge that breaks up with wear - and a year that is worn far enough is almost nothing.
+function yearTexture(year, wear = 0.35) {
+  const key = `${year}_${wear.toFixed(2)}`;
+  if (cutCache.has(key)) return cutCache.get(key);
+  if (typeof document === 'undefined') { cutCache.set(key, null); return null; }
   const c = document.createElement('canvas');
   c.width = 768; c.height = 224;
   const g = c.getContext('2d');
@@ -354,27 +358,36 @@ function yearTexture(year) {
   const txt = String(year);
   g.font = '700 186px "Times New Roman", Georgia, serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  // the lit lip sits a hair below the recess: that is what makes it a cut and not a stain
-  // a lit lip below and to the right of the recess, then the recess itself, near black: the number
-  // has to read as cut into the stone at 1080, where it is under thirty pixels tall
-  g.fillStyle = 'rgba(228,221,203,0.62)';
-  g.fillText(txt, 390, 122);
-  g.fillStyle = 'rgba(236,230,214,0.42)';
-  g.fillText(txt, 384, 116);
-  g.fillStyle = 'rgba(4,4,4,1.0)';
+  // the shadow the paint throws on the stone, a hair below
+  g.fillStyle = 'rgba(30,24,18,0.55)';
+  g.fillText(txt, 386, 120);
+  // the paint itself, in the stroke's pigment
+  const a = Math.max(0.10, 0.96 - 0.85 * wear);
+  g.fillStyle = `rgba(233,227,211,${a.toFixed(3)})`;
   g.fillText(txt, 384, 112);
+  // wear: the paint is scrubbed off in patches, so the numeral is broken rather than faded
+  if (wear > 0.15) {
+    let seed = 3311 + year;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < Math.round(wear * 90); i++) {
+      g.fillStyle = `rgba(0,0,0,${(0.25 + rnd() * 0.6).toFixed(2)})`;
+      g.fillRect(rnd() * 768, rnd() * 224, 4 + rnd() * 26, 3 + rnd() * 12);
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
-  cutCache.set(year, t);
+  cutCache.set(key, t);
   return t;
 }
 
-export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.055, faceZ = 0.31 } = {}) {
+export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.055, faceZ = 0.31, wear = 0.35 } = {}) {
   const group = new THREE.Group();
   group.name = `yearCut_${year}`;
-  const tex = yearTexture(year);
-  if (!tex) return { group, year, heightM, widthM: heightM * (768 / 224), xMetres, yMetres };
+  const tex = yearTexture(year, wear);
+  if (!tex) return { group, year, heightM, widthM: heightM * (768 / 224), xMetres, yMetres, wear };
   const widthM = heightM * (768 / 224);
   const mat = new THREE.MeshStandardMaterial({
     map: tex, transparent: true, roughness: 0.95, metalness: 0,
@@ -386,7 +399,7 @@ export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.0
   m.userData.paint = false;
   m.userData.yearCut = year;
   group.add(m);
-  return { group, year, heightM, widthM, xMetres, yMetres };
+  return { group, year, heightM, widthM, xMetres, yMetres, wear };
 }
 
 // ---------------------------------------------------------------- the wall with its years
@@ -627,45 +640,73 @@ export function agedWall(opts = {}) {
   // between them is never less than twice a stroke's thickness: a line as thick as its own spacing
   // is not a line, it is a second band.
   const r = rng(seed + 2);
+  // the strokes' thicknesses are decided before the spacing, because the gap between two strokes has
+  // to clear the thickest of them: a line as thick as its own spacing is a second band, not a line
+  let thickScale = 1.0;
+  const passesArr = Array.from({ length: individual }, () => 0.55 + r() * 1.10);
+  const maxThickM = lineThicknessM * Math.max(...passesArr);
+  // thickScale is set by the spacing solve below, which runs before the heights
   const heights = [];
   const total = lineTopM - bandTopM;
   let ratio = 1.0;
+  let firstGap = firstGapM ?? maxThickM * 2.6;
   {
-    // solve sum(k * r^i) = total for the ratio, given a first gap of ~a third of a stroke
+    // Solve sum(first * r^i) = total for the ratio, given a first gap that clears the thickest
+    // stroke. On a wall with little room above the band, strokes that thick cannot be spaced with
+    // bare stone between them, so the thickness scale comes down until they can: the strokes get
+    // thinner before the wall gets denser, because a line as thick as its own gap is a second band.
+    const sum = (rt, first) => (Math.abs(rt - 1) < 1e-6 ? first * individual : first * (Math.pow(rt, individual) - 1) / (rt - 1));
+    if (firstGapM == null) {
+      for (let scale = 1.0; scale > 0.30; scale -= 0.04) {
+        const f = lineThicknessM * 1.65 * scale * 2.6;
+        if (sum(1.0, f) <= total) { firstGap = f; thickScale = scale; break; }
+        thickScale = scale;
+      }
+    }
     let lo = 1.0, hi = 1.6;
-    const first = firstGapM ?? lineThicknessM * 2.6;
-    const sum = (rt) => (Math.abs(rt - 1) < 1e-6 ? first * individual : first * (Math.pow(rt, individual) - 1) / (rt - 1));
     for (let i = 0; i < 60; i++) {
       const mid = (lo + hi) / 2;
-      if (sum(mid) < total) lo = mid; else hi = mid;
+      if (sum(mid, firstGap) < total) lo = mid; else hi = mid;
     }
     ratio = (lo + hi) / 2;
   }
-  const firstGap = firstGapM ?? lineThicknessM * 2.6;
   let y = bandTopM + firstGap;
   for (let i = 0; i < individual; i++) {
     heights.push(y);
     y = y + firstGap * Math.pow(ratio, i + 1);
   }
 
+  // Paint laid by hand over two hundred years is uneven in a specific way: one pass is thin, three
+  // passes are thick, some are broken where the stone spalled, some are so far gone they are barely a
+  // change in value. Eight strokes of near-identical thickness at near-identical brightness is a
+  // barcode, not a record. The density climbing toward the bottom stays - that is the one thing on
+  // this wall that says time.
   const lines = heights.map((yM, i) => {
+    const worn = 0.25 + r() * 0.7;                 // how far gone this stroke is
+    const passes = passesArr[i] * thickScale;      // one coat or three, thinned to fit the wall
     const ln = paintLine({
       yMetres: yM, year: hero.year - individual + i,
-      thicknessM: lineThicknessM * (0.85 + r() * 0.3),
-      lengthM: lineLengthM * (0.8 + r() * 0.5),
+      thicknessM: lineThicknessM * passes,
+      lengthM: lineLengthM * (0.5 + r() * 0.95),
       xMetres: (r() - 0.5) * 1.4,
+      shade: 1.15 - worn * 0.85,
       seed: 71 + i * 5, faceZ,
     });
     wall.group.add(ln.group);
     if (yearCuts) {
-      const cutH = cutHeightM ?? Math.max(0.070, lineThicknessM * 2.3);
+      // the year is in the stroke's own paint: inside its length, on its own height, same wear
+      // the year is the stroke's own mark: a thin, worn stroke carries a small year that is barely
+      // there, and a three-coat stroke carries one you can read. The numeral is never much taller
+      // than the paint it belongs to.
+      const cutH = cutHeightM ?? Math.max(0.030, lineThicknessM * passes * 1.55);
       const cut = yearCut({
         year: ln.year,
-        xMetres: ln.xMetres + ln.lengthM * 0.5 + 0.10,
-        yMetres: yM + cutH * 0.85,
-        heightM: cutH, faceZ,
+        xMetres: ln.xMetres + ln.lengthM * (0.45 + r() * 0.25),
+        yMetres: yM + cutH * 0.10,
+        heightM: cutH, faceZ, wear: worn,
       });
       ln.cut = cut;
+      ln.wear = worn;
       wall.group.add(cut.group);
     }
     return ln;
@@ -681,9 +722,9 @@ export function agedWall(opts = {}) {
     const cutH = cutHeightM ? cutHeightM * 1.8 : 0.125;
     heroLine.cut = yearCut({
       year: hero.year,
-      xMetres: (hero.xMetres ?? 0) + hero.lengthMetres * 0.5 + 0.16,
-      yMetres: hero.heightMetres + cutH * 0.85,
-      heightM: cutH, faceZ,
+      xMetres: (hero.xMetres ?? 0) + hero.lengthMetres * 0.60,
+      yMetres: hero.heightMetres + cutH * 0.12,
+      heightM: cutH, faceZ, wear: 0.10,
     });
     wall.group.add(heroLine.cut.group);
   }

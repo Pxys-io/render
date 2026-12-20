@@ -149,12 +149,20 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
   ok('a cut is a cut, not a caption: shorter than half the line it belongs to',
      a.lines.every((l) => l.cut.widthM < l.lengthM * 0.5),
      `widest ${Math.max(...a.lines.map((l) => l.cut.widthM)).toFixed(3)} m against a ${Math.min(...a.lines.map((l) => l.lengthM)).toFixed(2)} m line`);
-  ok('a cut sits beside the line, past its end, not on it',
-     a.lines.every((l) => l.cut.xMetres > l.xMetres + l.lengthM * 0.5 - 1e-9),
-     `nearest ${Math.min(...a.lines.map((l) => l.cut.xMetres - (l.xMetres + l.lengthM * 0.5))).toFixed(3)} m past the end`);
-  ok('a cut sits above its line, clear of the stroke',
-     a.lines.every((l) => l.cut.yMetres - l.yMetres > l.thicknessM),
-     `nearest ${Math.min(...a.lines.map((l) => l.cut.yMetres - l.yMetres)).toFixed(3)} m above a ${Math.max(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m stroke`);
+  // The year belongs to its stroke: painted in the same pigment, on the same surface, worn the same
+  // way. A cut floating beside the line is a label, and a label is not two hundred years of paint.
+  ok("a cut sits inside its line's own length, not past its end",
+     a.lines.every((l) => l.cut.xMetres > l.xMetres && l.cut.xMetres < l.xMetres + l.lengthM),
+     `nearest ${Math.min(...a.lines.map((l) => Math.min(l.cut.xMetres - l.xMetres, l.xMetres + l.lengthM - l.cut.xMetres))).toFixed(3)} m inside the end`);
+  ok("a cut sits on its line's own height, within the stroke it belongs to",
+     a.lines.every((l) => Math.abs(l.cut.yMetres - l.yMetres) < l.thicknessM),
+     `furthest ${Math.max(...a.lines.map((l) => Math.abs(l.cut.yMetres - l.yMetres))).toFixed(3)} m from a ${Math.min(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m stroke`);
+  ok('a cut wears with its own line: the more worn the stroke, the more worn the year',
+     a.lines.every((l) => l.wear !== undefined && l.cut.wear === l.wear),
+     a.lines.map((l) => l.wear.toFixed(2)).join(' '));
+  ok('the strokes are not all one thickness: three passes and one pass on the same wall',
+     Math.max(...a.lines.map((l) => l.thicknessM)) / Math.min(...a.lines.map((l) => l.thicknessM)) > 1.8,
+     `${Math.min(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m to ${Math.max(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m`);
   ok('the hero year is cut larger than the remembered years',
      a.hero.cut.heightM > Math.max(...a.lines.map((l) => l.cut.heightM)),
      `${a.hero.cut.heightM} m vs ${Math.max(...a.lines.map((l) => l.cut.heightM)).toFixed(3)} m`);
