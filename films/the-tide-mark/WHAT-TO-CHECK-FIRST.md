@@ -17,6 +17,11 @@ a coincidence, it is a property of this renderer, so it goes first.
    no `scene.add`. Every number about it was identical to the run without it. The question is not only
    "is the value right" but "is the value in the scene".
 
+5. **A change that landed on the wrong object.** A regex meant to swap the silt's material matched an
+   earlier material in the same file first, so a 763,245-pixel magenta frame was the wall's weather
+   overlay and every conclusion drawn from it was about the wrong surface. Assert on the object, not on
+   the pattern: name the mesh, then read it back out of the scene before believing the frame.
+
 ## The order to check in
 
 - **Before believing any value: measure what it does to the frame.** A number in the code is a claim, not

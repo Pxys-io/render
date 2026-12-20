@@ -474,13 +474,30 @@ const ledge = new THREE.Group();
     // the worn arris: the top front edge of a ledge is the one line on it that two hundred years of
     // hands, ropes and buckets have rubbed back. It is a small, unlit-free bevel of its own, lighter
     // than the face either side of it, and it must not be a dark line drawn along the block.
-    const arrisMat = face(1.22);
-    arrisMat.roughness = 0.78;
-    const arris = new THREE.Mesh(new THREE.BoxGeometry(w - 0.014, 0.008, 0.010), arrisMat);
-    arris.position.set(x + w / 2, LEDGE_TOP - 0.0025, 0.347 + LEDGE_DEPTH + 0.0395);
-    arris.rotation.y = (i - 1) * 0.006 + (ledgeRng() - 0.5) * 0.016;
-    arris.castShadow = false; arris.receiveShadow = true;
-    ledge.add(arris);
+    // One continuous box per block is a drawn line: the eye runs along it and it never breaks. Ropes and
+    // buckets take bites out of it, and the corner where it meets the end face is hit first, so the bites
+    // are densest at the ends and the middle keeps long intact stretches. A bite takes the light OFF the
+    // line - the bright edge is the arris catching the key, and where it is gone there is darker stone.
+    const w2 = w - 0.014;
+    const arrisY = LEDGE_TOP - 0.0025, arrisZ = 0.347 + LEDGE_DEPTH + 0.0395;
+    let ax = 0;
+    while (ax < w2 - 0.004) {
+      const t = ax / w2;
+      const endness = Math.min(t, 1 - t) * 2;            // 0 in the middle, 1 at the ends
+      const bite = ledgeRng() < 0.18 + endness * 0.55;
+      const len = Math.min(w2 - ax, 0.030 + ledgeRng() * 0.13 * (1 - endness * 0.45));
+      if (!bite && len > 0.010) {
+        const k = (1.12 + ledgeRng() * 0.20) * (1 - endness * 0.04);
+        const m2 = face(k);
+        m2.roughness = 0.74 + ledgeRng() * 0.14;
+        const seg = new THREE.Mesh(new THREE.BoxGeometry(len, 0.008, 0.010), m2);
+        seg.position.set(x + w / 2 - w2 / 2 + ax + len / 2, arrisY + (ledgeRng() - 0.5) * 0.0012, arrisZ);
+        seg.rotation.y = (i - 1) * 0.006 + (ledgeRng() - 0.5) * 0.016;
+        seg.castShadow = false; seg.receiveShadow = true;
+        ledge.add(seg);
+      }
+      ax += len + (0.003 + ledgeRng() * 0.026) * (0.35 + endness * 2.4);
+    }
     x += w;
   });
   // the course's setting bed: what shows in a joint is mortar, set back a few millimetres, not the
