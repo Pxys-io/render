@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { agedWall, stoneGrain } from '/src_shared/surfaces.js';
+import { agedWall, stoneGrain, ledgeWeather, WATER_LEVEL_Y } from '/src_shared/surfaces.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -57,7 +57,7 @@ const water = new THREE.Mesh(
   new THREE.MeshStandardMaterial({ color: 0x1b2426, roughness: 0.18, metalness: 0.35 })
 );
 water.rotation.x = -Math.PI / 2;
-water.position.set(0, 0.34, 6.0);
+water.position.set(0, WATER_LEVEL_Y, 6.0);
 const waterBase = [];
 {
   const p = water.geometry.attributes.position;
@@ -472,6 +472,10 @@ const ledge = new THREE.Group();
   bed.receiveShadow = true; bed.castShadow = false;
   ledge.add(bed);
   scene.add(ledge);
+  // the ledge's own weather: dirt in the joint under it and drips off the lip at uneven spacing,
+  // placed at the ledge's real extent so no drip lands in mid-air
+  const ledgeW = ledgeWeather({ x0: 0.74 - 0.56, x1: 0.74 + 0.56, lipY: LEDGE_TOP - LEDGE_H, faceZ: 0.31, seed: 9 });
+  if (ledgeW) scene.add(ledgeW);
 }
 
 const tinMat = new THREE.MeshStandardMaterial({ color: 0x6b7073, roughness: 0.72, metalness: 0.30 });

@@ -18,6 +18,10 @@ export const ALPHA1 = !!(PAGE_QS && PAGE_QS.get('alpha1'));
 // nobump drops the stones' bump map, to separate a grain the map draws from one the bump draws.
 export const NOBUMP = !!(PAGE_QS && PAGE_QS.get('nobump'));
 
+// the water's surface height in the set, shared so the tide mark on the wall cannot drift away from
+// the water it is a mark of.
+export const WATER_LEVEL_Y = 0.34;
+
 export const SCALE = 1.0;            // scene units per metre, for this film's sets
 const M = v => v * SCALE;
 
@@ -1032,46 +1036,8 @@ export function whitewashBand(opts = {}) {
   mesh.userData.band = true;
   group.add(mesh);
 
-  // ---- what two hundred years of it leaves behind
-  // Lime washes down a wall with the rain, and a mark that has stood long enough has a stain under it:
-  // widest just below the mark, thinning as it runs, broken where the water ran round a stone. This is
-  // the accumulation the frame did not have at all - the wall was as clean as the day it was painted,
-  // which is why a film about two hundred years of paint looked like a render of a clean wall.
-  const stainGeos = [];
-  const stainMat = new THREE.MeshStandardMaterial({
-    color: 0x5d4e3a, roughness: 1.0, transparent: true, opacity: 0.50,
-    vertexColors: true, depthWrite: false, side: THREE.DoubleSide,
-  });
-  for (const mk of markList) {
-    const runs = r() < 0.6 ? 3 : 2;
-    for (let s2 = 0; s2 < runs; s2++) {
-      const len = 0.16 + r() * 1.0;
-      const th = mk.thicknessM * (0.85 + r() * 1.5);
-      const ribbon = strokeRibbon({
-        lengthM: len, thicknessM: th,
-        seed: 7000 + Math.round(mk.xMetres * 977) + s2 * 31,
-        shade: 0.40 + r() * 0.26, wobbleM: th * 0.22,
-        angleDeg: -90 + (r() - 0.5) * 5,
-      });
-      stainGeos.push(ribbonGeometry(ribbon, {
-        xMetres: mk.xMetres + (r() - 0.5) * 0.025,
-        yMetres: mk.yMetres - mk.thicknessM * 0.5 - len * 0.5,
-        faceZ: faceZ + 0.0007, crownM: 0.0002,
-      }));
-    }
-  }
-  const stainMesh = new THREE.Mesh(mergeGeometries(stainGeos, false), stainMat);
-  stainGeos.forEach(g => g.dispose());
-  stainMesh.name = 'whitewashRunoff';
-  stainMesh.renderOrder = 2;
-  // the run-off is the wall's weather, not the band's paint, so it is its own object: the band stays
-  // one merged mesh of paint, and the weather is one merged mesh over the whole wall.
-  const weather = new THREE.Group();
-  weather.name = 'whitewashWeather';
-  weather.add(stainMesh);
-
   const band = {
-    group, mesh, material: mat, marks: markList, coats, washTop, weather,
+    group, mesh, material: mat, marks: markList, coats, washTop,
     bottomM, topM, lengthM, xMetres,
     get strokeCount() { return markList.length; },
     // the fraction of the band's own area that is paint rather than bare stone: the field is the
@@ -1080,6 +1046,170 @@ export function whitewashBand(opts = {}) {
     setOpacity(o) { mat.opacity = Math.max(0, Math.min(1, o)); return band; },
   };
   return band;
+}
+
+
+// ---------------------------------------------------------------- the wall's weather
+// Run-off from lime does not read as a ribbon: a ribbon has an edge, and at eight metres a stroke's
+// edge structure shows as steps. Water that has run down a stone is a soft wash, so it is a texture on
+// a plane just proud of the stones, not geometry at all.
+export function runoffOverlay({ lengthM = 12, baseY = 0.9, heightM = 2.6, streaks = [], faceZ = 0.31,
+  seed = 5, tideY = null } = {}) {
+  if (typeof document === 'undefined') return null;   // the tests run in node and need no canvas
+  const PX = 140;                                   // pixels per metre on the canvas
+  const W = Math.min(4096, Math.round(lengthM * PX)), H = Math.round(heightM * PX);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  const yPx = (yM) => (1 - (yM - baseY) / heightM) * H;
+  const xPx = (xM) => ((xM + lengthM / 2) / lengthM) * W;
+  let sd = seed * 7919 + 13;
+  const rr = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (const st of streaks) {
+    const x = xPx(st.x);
+    const yTop = yPx(st.y), yBot = yPx(st.y - st.len);
+    const w = Math.max(2, st.w * PX);
+    const grad = g.createLinearGradient(0, yTop, 0, yBot);
+    grad.addColorStop(0.00, `rgba(50,40,29,${(st.a).toFixed(3)})`);
+    grad.addColorStop(0.45, `rgba(50,40,29,${(st.a * 0.6).toFixed(3)})`);
+    grad.addColorStop(1.00, 'rgba(50,40,29,0)');
+    g.fillStyle = grad;
+    g.fillRect(x - w / 2, yTop, w, yBot - yTop);
+    // where a run stops, the water sat and dried: a small darker pool at the bottom of the flow
+    g.fillStyle = `rgba(46,36,26,${(st.a * 0.9).toFixed(3)})`;
+    g.beginPath();
+    g.ellipse(x, yBot, w * (0.55 + rr() * 0.5), w * (0.35 + rr() * 0.4), 0, 0, 6.2832);
+    g.fill();
+  }
+
+  // THE TIDE MARK. The film is named after it and the wall met the water with nothing happening there.
+  // It is the strongest accumulation on the wall: the zone the water wets and dries twice a day is the
+  // darkest, its top edge is a clean line where the water stopped, and below it the stone is stained
+  // and holds weed and salt.
+  if (tideY !== null) {
+    const topY = yPx(tideY + 0.30), wetY = yPx(tideY + 0.05), botY = yPx(baseY);
+    const tg = g.createLinearGradient(0, topY, 0, botY);
+    tg.addColorStop(0.00, 'rgba(46,38,28,0.52)');
+    tg.addColorStop(0.35, 'rgba(38,31,23,0.76)');
+    tg.addColorStop(0.72, 'rgba(32,26,19,0.90)');
+    tg.addColorStop(1.00, 'rgba(28,22,17,0.95)');
+    g.fillStyle = tg;
+    g.fillRect(0, topY, W, botY - topY);
+    // the clean edge at the top of the wet zone, broken by the stones it crosses
+    g.fillStyle = 'rgba(24,19,14,0.72)';
+    for (let x = 0; x < W; x += 2) {
+      const wob = (Math.sin(x * 0.021) * 0.5 + Math.sin(x * 0.0071 + 1.3) * 0.5) * 6;
+      g.fillRect(x, topY + wob, 2, 8);
+    }
+    // weed and salt in the wet zone: irregular, clumped, more of it where the stone is soft
+    for (let i = 0; i < 260; i++) {
+      const x = rr() * W;
+      const y = wetY + rr() * (botY - wetY);
+      const r = 1 + rr() * 4.5;
+      const green = rr() < 0.45;
+      g.fillStyle = green
+        ? `rgba(32,40,26,${(0.28 + rr() * 0.42).toFixed(3)})`
+        : `rgba(50,40,30,${(0.20 + rr() * 0.36).toFixed(3)})`;
+      g.beginPath(); g.ellipse(x, y, r, r * (0.5 + rr()), rr() * 3, 0, 6.2832); g.fill();
+    }
+  }
+  // spatter at the base: everything that comes off a brush ends up in the bottom half metre
+  for (let i = 0; i < 420; i++) {
+    const x = rr() * W;
+    const y = yPx(baseY + Math.pow(rr(), 1.7) * 0.42);
+    const r = 0.6 + Math.pow(rr(), 2.0) * 3.4;
+    g.fillStyle = `rgba(52,42,30,${(0.10 + rr() * 0.30).toFixed(3)})`;
+    g.beginPath(); g.ellipse(x, y, r, r * (0.6 + rr() * 0.8), rr() * 3, 0, 6.2832); g.fill();
+  }
+  // the corners hold the dirt nothing washes away
+  for (const dir of [0, 1]) {
+    const cg = g.createLinearGradient(dir ? W : 0, 0, dir ? W * 0.86 : W * 0.14, 0);
+    cg.addColorStop(0, 'rgba(36,29,21,0.30)');
+    cg.addColorStop(1, 'rgba(36,29,21,0.00)');
+    g.fillStyle = cg; g.fillRect(0, 0, W, H);
+  }
+  g.filter = 'none';
+
+  // one blur over the finished canvas, not a filter per fill: a blur on every one of two thousand
+  // fills is what turned a scene build into a minute of canvas work
+  const soft = document.createElement('canvas'); soft.width = W; soft.height = H;
+  const sg = soft.getContext('2d');
+  sg.filter = 'blur(1.6px)';
+  sg.drawImage(c, 0, 0);
+  const t = new THREE.CanvasTexture(soft);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(M(lengthM), M(heightM)),
+    new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 1, depthWrite: false,
+      color: 0xffffff, opacity: 1.0 })
+  );
+  mesh.position.set(0, M(baseY + heightM / 2), M(faceZ) + 0.013);
+  mesh.name = 'runoffOverlay';
+  mesh.renderOrder = 3;
+  mesh.userData.weather = true;
+  return mesh;
+}
+
+
+// A ledge projects, so what reaches the wall under it comes off its lip at a few irregular points and
+// not as a continuation of the streaks above, and the joint where it meets the wall collects everything
+// that falls on its top. It is a separate overlay because it is a separate object: the wall-wide
+// run-off does not know where the ledge is, and guessing its extent is how a drip ends up in mid-air.
+export function ledgeWeather({ x0 = 0, x1 = 1, lipY = 0.71, faceZ = 0.31, seed = 3 } = {}) {
+  if (typeof document === 'undefined') return null;
+  const spanM = x1 - x0, heightM = 0.85;
+  const PX = 260;
+  const W = Math.max(64, Math.round(spanM * PX)), H = Math.round(heightM * PX);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  let sd = seed * 6151 + 7;
+  const rr = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const yPx = (y) => (1 - (y - (lipY - heightM)) / heightM) * H;
+
+  // the joint under the lip: dirt collects on the projection's top and washes down the joint
+  const jointTop = yPx(lipY + 0.012), jointBot = yPx(lipY - 0.045);
+  const jg = g.createLinearGradient(0, jointTop, 0, jointBot);
+  jg.addColorStop(0.00, 'rgba(40,32,23,0.62)');
+  jg.addColorStop(0.55, 'rgba(44,35,25,0.34)');
+  jg.addColorStop(1.00, 'rgba(44,35,25,0.00)');
+  g.fillStyle = jg; g.fillRect(0, jointTop, W, jointBot - jointTop);
+
+  // the drips: irregular spacing, irregular length, some in pairs
+  let x = 0.02 + rr() * 0.05;
+  while (x < spanM - 0.02) {
+    const len = 0.10 + Math.pow(rr(), 1.5) * 0.62;
+    const w = 0.010 + Math.pow(rr(), 1.8) * 0.055;
+    const a = 0.18 + rr() * 0.34;
+    const px = x * PX, top = yPx(lipY - 0.01), bot = yPx(lipY - 0.01 - len);
+    const dg = g.createLinearGradient(0, top, 0, bot);
+    dg.addColorStop(0.00, `rgba(48,38,27,${a.toFixed(3)})`);
+    dg.addColorStop(0.5, `rgba(48,38,27,${(a * 0.55).toFixed(3)})`);
+    dg.addColorStop(1.00, 'rgba(48,38,27,0)');
+    g.fillStyle = dg;
+    g.fillRect(px - (w * PX) / 2, top, Math.max(2, w * PX), bot - top);
+    if (rr() < 0.35) {
+      const px2 = px + (0.008 + rr() * 0.02) * PX;
+      const len2 = len * (0.4 + rr() * 0.5);
+      g.fillStyle = `rgba(48,38,27,${(a * 0.7).toFixed(3)})`;
+      g.fillRect(px2, top, Math.max(2, w * PX * 0.7), yPx(lipY - 0.01 - len2) - top);
+    }
+    x += 0.045 + Math.pow(rr(), 1.3) * 0.22;
+  }
+  const soft = document.createElement('canvas'); soft.width = W; soft.height = H;
+  const sg = soft.getContext('2d'); sg.filter = 'blur(1.5px)'; sg.drawImage(c, 0, 0);
+  const t = new THREE.CanvasTexture(soft);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(M(spanM), M(heightM)),
+    new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 1, depthWrite: false,
+      color: 0xffffff, opacity: 0.92 })
+  );
+  mesh.position.set(M((x0 + x1) / 2), M(lipY - heightM / 2), M(faceZ) + 0.014);
+  mesh.name = 'ledgeWeather';
+  mesh.renderOrder = 3;
+  mesh.userData.weather = true;
+  return mesh;
 }
 
 // The whole record: the band of forgotten years, the lines of remembered ones, and the hero line.
@@ -1105,7 +1235,6 @@ export function agedWall(opts = {}) {
     courseHM: wall.courseH,
   });
   wall.group.add(band.group);
-  wall.group.add(band.weather);
 
   // the remembered years climb from just above the band to just under the hero. The gap between them
   // is never less than twice a stroke's thickness: a line as thick as its own spacing is not a line,
@@ -1195,42 +1324,35 @@ export function agedWall(opts = {}) {
     wall.group.add(heroLine.cut.group);
   }
 
-  // rain runs down the wall under every painted line: the lime goes into the stone, and the wall under
-  // a line is dirtier than the wall beside it. This is the accumulation the frame had none of.
+  // what two hundred years of rain leaves running down the wall under the paint: not a comb. Streaks
+  // differ in width, in how far they run and in how dark they are; some of them converge lower down;
+  // and each one stops where the water paused and dried.
+  const runoffStreaks = [];
   {
     const wr = rng(seed + 11);
-    const geos = [];
-    const addRuns = (xM, yM, lenM, thickM, n) => {
-      for (let i = 0; i < n; i++) {
-        const len = 0.18 + wr() * 1.15;
-        const x = xM + (wr() - 0.5) * lenM;
-        // a run-off is a WASH, not a scratch: wider than the stroke it runs from, soft at the edges and
-        // fainter as it goes. Two passes, a narrow darker core and a wide faint halo, because water that
-        // has run down a stone has a wet line and a stained one around it.
-        for (const pass2 of [{ w: 1.6, a: 1.0, s: 0.0 }, { w: 3.4, a: 0.45, s: 0.5 }]) {
-          const th = thickM * pass2.w * (0.8 + wr() * 0.9);
-          const rib = strokeRibbon({
-            lengthM: len * (pass2.s ? 1.25 : 1), thicknessM: th,
-            seed: 9100 + Math.round(x * 977) + i * 17 + Math.round(pass2.w * 31),
-            shade: (0.34 + wr() * 0.20) * (pass2.s ? 1.25 : 1.0),
-            wobbleM: th * 0.18, angleDeg: -90 + (wr() - 0.5) * 4,
-          });
-          geos.push(ribbonGeometry(rib, {
-            xMetres: x, yMetres: yM - thickM * 0.5 - len * 0.5,
-            faceZ: faceZ + 0.0009 + pass2.s * 0.0002, crownM: 0.0003,
-          }));
-        }
+    const run = (x, y, wScale = 1) => runoffStreaks.push({
+      x, y,
+      len: 0.10 + Math.pow(wr(), 1.6) * 1.30,
+      w: (0.010 + Math.pow(wr(), 2.0) * 0.075) * wScale,
+      a: 0.16 + wr() * 0.40,
+    });
+    for (const ln of lines) {
+      const n = 3 + Math.floor(wr() * 5);
+      for (let i = 0; i < n; i++) run(ln.xMetres + (wr() - 0.5) * ln.lengthM, ln.yMetres - ln.thicknessM * 0.5);
+      // two of them meet and go on as one, lower down and wider
+      for (let i = 0; i < 2; i++) {
+        const x0 = ln.xMetres + (wr() - 0.5) * ln.lengthM;
+        runoffStreaks.push({ x: x0 + (wr() - 0.5) * 0.05, y: ln.yMetres - ln.thicknessM * 0.5 - 0.10 - wr() * 0.25,
+          len: 0.18 + wr() * 0.55, w: 0.03 + wr() * 0.06, a: 0.24 + wr() * 0.30 });
       }
-    };
-    for (const ln of lines) addRuns(ln.xMetres, ln.yMetres, ln.lengthM, ln.thicknessM, 4);
-    addRuns(heroLine.xMetres, heroLine.yMetres, heroLine.lengthM, heroLine.thicknessM, 7);
-    const mesh = new THREE.Mesh(mergeGeometries(geos, false), band.weather.children[0].material);
-    geos.forEach(g => g.dispose());
-    mesh.name = 'lineRunoff';
-    mesh.renderOrder = 2;
-    band.weather.add(mesh);
+    }
+    for (const mk of band.marks) run(mk.xMetres + (wr() - 0.5) * 0.05, mk.yMetres - mk.thicknessM * 0.5);
   }
-
+  const runoff = runoffOverlay({
+    lengthM: wall.lengthMetres, baseY: 0.30, heightM: 3.35, faceZ, streaks: runoffStreaks, seed,
+    tideY: WATER_LEVEL_Y,
+  });
+  if (runoff) wall.group.add(runoff);
   return {
     wall, band, lines, hero: heroLine, heights,
     spacingAt(i) { return i < 1 ? heights[0] - bandTopM : heights[i] - heights[i - 1]; },
