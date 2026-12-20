@@ -736,12 +736,14 @@ function facadeMat(id,w,h,tint){
 }
 // glass is a mirror first: it takes the hour from the sky instead of being painted with it
 const GLASS={};
+window.GLASSMATS=GLASS; window.LITMATS=[];   // so a test can point at the panes directly
 function glassMat(lit,rnd){
   if(lit){
     const c=0xffd9a0;
     const w2=0.55+Math.random()*0.45;
-    return new THREE.MeshStandardMaterial({color:0x3a2a18,emissive:new THREE.Color(c).multiplyScalar(w2),
+    const lm=new THREE.MeshStandardMaterial({color:0x3a2a18,emissive:new THREE.Color(c).multiplyScalar(w2),
       emissiveIntensity:2.6,roughness:0.22,metalness:0.0,envMapIntensity:0.4});
+    window.LITMATS.push(lm); return lm;
   }
   const k=rnd?Math.round(rnd()*3):0;
   if(GLASS[k]) return GLASS[k];

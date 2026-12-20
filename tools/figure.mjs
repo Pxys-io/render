@@ -46,16 +46,47 @@ const info=await page.evaluate(async(a)=>{
     let lo=1e9; o.traverse(m=>{ if(m.isMesh){ m.geometry.computeBoundingBox(); const bx=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); lo=Math.min(lo,bx.min.y); } });
     const gy=groundAt(x,z); o.position.y=gy-lo; o.updateMatrixWorld(true); return gy; };
   // stand them where the camera is actually looking, not where a named actor happens to be:
-  // march the view ray to the ground plane and put the pair a little either side of it
-  const dir=new THREE.Vector3(); S.cam.getWorldDirection(dir);
+  // march the view ray to the ground plane, then set them side by side along the camera's own right
+  const dir=new THREE.Vector3(); S.cam.getWorldDirection(dir); dir.normalize();
   const tGround=(0 - S.cam.position.y)/dir.y;
-  const look=S.cam.position.clone().add(dir.multiplyScalar(Math.min(tGround,7.5)));
-  const fx=look.x-0.30, fz=look.z-0.55, bx=look.x+0.35, bz=look.z+0.55;
+  const look=S.cam.position.clone().addScaledVector(dir,Math.min(tGround,7.5));
+  const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+  const Fp=look.clone().addScaledVector(right,-0.32).addScaledVector(dir,0.55);
+  const Bp=look.clone().addScaledVector(right, 0.56).addScaledVector(dir,-0.10);
+  const fx=Fp.x, fz=Fp.z, bx=Bp.x, bz=Bp.z;
   const gyF=sp.y, gyB=sp.y;
   feet(F.root,fx,fz); feet(B.root,bx,bz);
   F.root.position.y=sp.y; B.root.position.y=sp.y;
-  // a father and a son, not two models in a row: he is half a step ahead and turned back to him
-  F.root.rotation.y=sry+2.55; B.root.rotation.y=sry+0.10;
+  // facing: set by direction, then proved by reading the rig's own forward vector back
+  const q=new THREE.Quaternion();
+  const fwdQ=(o)=>{ o.getWorldQuaternion(q); return new THREE.Vector3(0,0,-1).applyQuaternion(q); };  // this rig faces local -Z
+  const setFacing=(root,d)=>{ const y=Math.atan2(d.x,d.z); root.rotation.y=y; root.updateMatrixWorld(true);
+    if(fwdQ(root).dot(d)<0){ root.rotation.y=y+Math.PI; root.updateMatrixWorld(true); } };
+  const toBoy=new THREE.Vector3(bx-fx,0,bz-fz).normalize();
+  const toFat=new THREE.Vector3(fx-bx,0,fz-bz).normalize();
+  const away=dir.clone().setY(0).normalize();
+  // he walks on down the street but has turned back over his shoulder toward the boy
+  const fFace=away.clone().lerp(toBoy,0.34).normalize();
+  setFacing(F.root,fFace);
+  // the boy's rig faces the opposite local axis to the father's (proved by reading both backs:
+  // father -Z, boy +Z), so his target is negated to get the same world-facing
+  setFacing(B.root,away.clone().negate());
+  // head: sign of yaw and pitch read off the head's own forward vector, not assumed
+  const headAim=(rig,toward,pitchMag,share)=>{
+    const h=rig.head; h.rotation.set(0,0,0); rig.root.updateMatrixWorld(true);
+    const f0=fwdQ(h);
+    h.rotation.y=0.25; rig.root.updateMatrixWorld(true); const yawPos=fwdQ(h).dot(toward)-f0.dot(toward);
+    h.rotation.y=0; h.rotation.x=0.25; rig.root.updateMatrixWorld(true); const pitchPos=fwdQ(h).y-f0.y;
+    const ySign=yawPos>0?1:-1, pSign=pitchPos<0?1:-1;
+    h.rotation.y=ySign*Math.abs(share); h.rotation.x=pSign*pitchMag; rig.root.updateMatrixWorld(true);
+    return {yaw:h.rotation.y,pitch:h.rotation.x};
+  };
+  const hF=headAim(F,toBoy,0.42,0.80);        // down at his son
+  const hB=headAim(B,toFat,0.22,0.40);        // up at his father
+  window.__AIM={hF,hB};
+  const zAxis=(o)=>{ o.getWorldQuaternion(q); return new THREE.Vector3(0,0,1).applyQuaternion(q); };
+  window.__DOTS={Fz:zAxis(F.root).dot(away).toFixed(2), Bz:zAxis(B.root).dot(away).toFixed(2),
+                 Frot:F.root.rotation.y.toFixed(2), Brot:B.root.rotation.y.toFixed(2)};
   const ad=(rig,gy)=>({group:rig.root, legL:rig.leftLeg.hip, legR:rig.rightLeg.hip,
     armL:rig.leftArm.sh, armR:rig.rightArm.sh,
     kneeL:rig.leftLeg.knee, kneeR:rig.rightLeg.knee,
@@ -82,6 +113,7 @@ const info=await page.evaluate(async(a)=>{
     srcPos:[+sp.x.toFixed(2),+sp.y.toFixed(2),+sp.z.toFixed(2)], camY:+S.cam.position.y.toFixed(2), camXZ:[+S.cam.position.x.toFixed(1),+S.cam.position.z.toFixed(1)], dist:+Math.hypot(S.cam.position.x-sp.x,S.cam.position.z-sp.z).toFixed(1)};
 }, {t:T,ph:Number(process.argv[4]||0),diag:process.argv[5]==='diag',side:process.argv[5]==='side'});
 console.log('FIG '+JSON.stringify(info));
+console.log('DOTS '+JSON.stringify(await page.evaluate(()=>window.__DOTS)));
 const r=await page.evaluate(()=>{const g=window.SCENE.renderer.getContext();const w=g.drawingBufferWidth,h=g.drawingBufferHeight,px=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);let s='';const CH=0x8000;for(let i=0;i<px.length;i+=CH)s+=String.fromCharCode.apply(null,px.subarray(i,i+CH));return{s:btoa(s),w,h};});
 writePng('/downloads/'+TAG+'.png',Buffer.from(r.s,'base64'),r.w,r.h,true); console.log('shot /downloads/'+TAG+'.png');
 await browser.close(); server.close();

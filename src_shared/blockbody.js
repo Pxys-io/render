@@ -635,7 +635,7 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
   // Crisp side temple locks (tucked behind cheeks, clear of eyes!)
   if (hairStyle !== 'mohawk' && hairStyle !== 'afro') {
     [-1, 1].forEach(s => {
-      addTaperedLock(g, [[s * 0.295, 0.20, 0.06], [s * 0.318, 0.145, 0.04], [s * 0.300, 0.105, 0.05]], 0.048, 0.022, colorHex, strandOpts);
+      addTaperedLock(g, [[s * 0.272, 0.20, 0.00], [s * 0.288, 0.145, -0.02], [s * 0.272, 0.105, 0.00]], 0.034, 0.016, colorHex, strandOpts);
     });
   }
 
