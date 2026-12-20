@@ -88,7 +88,7 @@ jobs:
       - name: Read the length from the timeline
         run: |
           echo "TOTAL_FRAMES=${{ needs.setup.outputs.frames }}" >> "$GITHUB_ENV"
-          echo "SECONDS=${{ needs.setup.outputs.seconds }}" >> "$GITHUB_ENV"
+          echo "FILM_SECONDS=${{ needs.setup.outputs.seconds }}" >> "$GITHUB_ENV"
 
       - name: Collect frames
         uses: actions/download-artifact@v4
@@ -114,8 +114,10 @@ jobs:
       - name: Master the audio
         run: |
           pip install --quiet numpy
-          ENDCARD=$(python3 -c "print(round(float('$SECONDS') - 4.0, 2))")
-          bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$SECONDS" "$ENDCARD"
+          # FILM_SECONDS, not SECONDS: SECONDS is a bash builtin that counts this shell's own
+          # uptime, so "$SECONDS" in a run step is a small integer and not the film's length
+          ENDCARD=$(python3 -c "print(round(float('$FILM_SECONDS') - 4.0, 2))")
+          bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$FILM_SECONDS" "$ENDCARD"
 
       - name: Build the caption track
         run: node tools/make_ass.mjs timeline.json quiet-hour.ass

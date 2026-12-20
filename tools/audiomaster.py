@@ -47,9 +47,10 @@ def room_tone(n, sr, rms_db=-46.0, seed=11):
 
 def bell(n, sr, at, f0=98.0, level=0.30, ring=3.4):
     out = np.zeros(n, dtype=np.float32)
-    i0 = int(at * sr)
-    if i0 >= n: return out
+    i0 = int(round(at * sr))
+    if i0 < 0 or i0 >= n: return out          # an event outside the film is no event
     dur = min(int(ring * sr), n - i0)
+    if dur <= 0: return out
     t = np.arange(dur) / sr
     parts = [(1.0, 1.00, 1.00), (2.01, 0.50, 0.62), (2.98, 0.30, 0.45), (4.07, 0.18, 0.30), (5.42, 0.10, 0.20)]
     sig = np.zeros(dur, dtype=np.float32)
@@ -71,7 +72,17 @@ def main():
     ap.add_argument('--bell', type=float, default=0.26, help='end card event level')
     a = ap.parse_args()
 
+    if not (a.total and a.total > 1.0):
+        raise SystemExit('audiomaster: --total must be the film length in seconds, got %r' % (a.total,))
     v, sr = read_wav(a.voice)
+    # the film's length and its narration's length are the same number from two sources. If they
+    # disagree by more than a couple of seconds, one of them is wrong and this must not master a
+    # truncated film in silence - which is what a shell's own SECONDS variable once did.
+    voiced = len(v) / float(sr)
+    # the narration stops before the end card, so the film may be longer than its voice track by
+    # the length of the card; it may never be shorter, and it may not be wildly longer
+    if a.total < voiced - 0.5 or a.total > voiced + 30.0:
+        raise SystemExit('audiomaster: --total %.2fs against a %.2fs voice track; refusing' % (a.total, voiced))
     n = int(a.total * sr)
     voice = np.zeros(n, dtype=np.float32)
     m = min(len(v), n); voice[:m] = v[:m]

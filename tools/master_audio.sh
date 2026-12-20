@@ -9,6 +9,10 @@ VOICE=${1:-films/the-quiet-hour/voice_lines.wav}
 OUT=${2:-films/the-quiet-hour/voice_mix.wav}
 TOTAL=${3:?total seconds}
 ENDCARD=${4:-}
+case "$TOTAL" in
+  ''|*[!0-9.]*) echo "master_audio: total seconds must be a number, got '$TOTAL'" >&2; exit 2;;
+esac
+python3 -c "import sys; sys.exit(0 if float('$TOTAL') > 1.0 else 1)" || { echo "master_audio: total must be more than a second, got $TOTAL" >&2; exit 2; }
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 python3 tools/audiomaster.py --voice "$VOICE" --out "$TMP/raw.wav" --total "$TOTAL" ${ENDCARD:+--endcard "$ENDCARD"}
