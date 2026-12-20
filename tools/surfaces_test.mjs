@@ -160,9 +160,17 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
   ok("a cut sits inside its line's own length, not past its end",
      a.lines.every((l) => l.cut.xMetres > l.xMetres && l.cut.xMetres < l.xMetres + l.lengthM),
      `nearest ${Math.min(...a.lines.map((l) => Math.min(l.cut.xMetres - l.xMetres, l.xMetres + l.lengthM - l.cut.xMetres))).toFixed(3)} m inside the end`);
-  ok("a cut sits on its line's own height, within the stroke it belongs to",
-     a.lines.every((l) => Math.abs(l.cut.yMetres - l.yMetres) < l.thicknessM),
-     `furthest ${Math.max(...a.lines.map((l) => Math.abs(l.cut.yMetres - l.yMetres))).toFixed(3)} m from a ${Math.min(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m stroke`);
+  // CHANGED 20 Dec on the owner's instruction: this used to require the cut to sit inside the stroke's
+  // own thickness, so a cut could not wander off its line. On the wall that put the numeral through the
+  // paint of the very stroke it dates, which is unreadable. The rule now is the opposite: the cut sits
+  // above its line, clear of the paint, and still tied to it - the gap is derived from the line's own
+  // thickness, and this asserts both halves. Do not restore the old rule thinking this is a regression.
+  ok('a cut sits above its own line, clear of the paint and tied to it',
+     a.lines.every((l) => {
+       const gap = l.cut.yMetres - l.yMetres;
+       return gap > l.thicknessM * 0.5 && gap < l.thicknessM * 0.5 + l.cut.heightM * 1.6;
+     }),
+     `gaps ${a.lines.map((l) => (l.cut.yMetres - l.yMetres).toFixed(3)).join(' ')} m above strokes of ${a.lines.map((l) => l.thicknessM.toFixed(3)).join(' ')} m`);
   ok('a cut wears with its own line: the more worn the stroke, the more worn the year',
      a.lines.every((l) => l.wear !== undefined && l.cut.wear === l.wear),
      a.lines.map((l) => l.wear.toFixed(2)).join(' '));

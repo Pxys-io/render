@@ -223,7 +223,10 @@ export function strokeRibbon(opts = {}) {
     // a brush leaves a blunt, ragged end, not a point: the stroke stops where the brush lifted
     const ends = 0.86 + 0.14 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.2);
     const body = 0.82 + 0.18 * Math.exp(-Math.pow((u - heaviest) / 0.32, 2));
-    const raggedEnd = Math.min(u, 1 - u) < 0.05 ? (0.55 + 0.45 * r()) : 1;
+    // the brush runs out: the last few per cent of a stroke narrows to a feather instead of being cut
+    // straight across its width, which at arm's length is the thing that reads as a decal
+    const tail = Math.min(u, 1 - u);
+    const raggedEnd = tail < 0.07 ? Math.pow(tail / 0.07, 0.75) * (0.55 + 0.45 * r()) + 0.04 : 1;
     const h = (thicknessM * 0.5) * ends * body * raggedEnd
       * (1 + 0.12 * Math.sin(p2 + u * 9.1)) * (0.9 + 0.2 * r());
     const yTop = wob + h, yBot = wob - h;
@@ -872,7 +875,12 @@ export function agedWall(opts = {}) {
       // lands on across the wall, so no vertical joint runs through a numeral. Its height stays with its
       // own line - a year belongs to its stroke - which is what the height test holds.
       const wantX = ln.xMetres + ln.lengthM * (0.45 + r() * 0.25);
-      const wantY = yM + cutH * 0.10;
+      // The year sits above its own stroke and clear of the paint, not through it. The old rule kept the
+      // cut inside the stroke's thickness so it could not wander off its line; that produced a numeral
+      // painted across the line it dates, which is unreadable, and an unreadable year is worse than a
+      // year that stands a few centimetres above its stroke. The cut is still tied to the line: it is
+      // placed from the line's own height and thickness, and the test below holds the gap.
+      const wantY = yM + (lineThicknessM * passes) * 0.5 + cutH * 0.75;
       let onStone = null, bestD = 1e9;
       for (const st of (wall.stones || [])) {
         const d = Math.abs((st.x0 + st.x1) / 2 - wantX) + Math.abs(st.yMetres - wantY) * 0.6;
