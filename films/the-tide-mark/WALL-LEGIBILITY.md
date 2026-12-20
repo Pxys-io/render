@@ -102,33 +102,72 @@ leaves the frame can never again be reported as a number. The helper is `tools/m
 Not yet in the frame: the year cuts, the dressing, the timeline, and the film's own grade. The sky
 in these stills reads flat because the still harness captures the scene before the post chain runs.
 
-## The rake, and the paint as a skin
+## The rake, the second source, and the paint as a skin
 
 The key is raked across the wall from the left, close in and past the near end, with physical decay
-so the far end of the wall is lit by less of it than the near end. The paint gained relief: every
-remembered line and the hero carry a short shadow quad under the lower edge of the stroke
-(`ribbonShadow()` in `src_shared/surfaces.js`), so the stroke is a skin standing a few millimetres
-off the stone with a shadow on its lee side, and the stroke's own feathered end is where the brush
-ran out. The shadow is deliberately absent from the 64-stroke band: at 50 px overlapping dark
-strips inside a dense mass read as black slabs.
+so the far end of the wall is lit by less of it than the near end.
 
-Measured in the film's own scene, camera 9.2 m, 30 degrees, wall band 1324 px tall at 1080 and
-downsampled to 50 px:
+One raking key on its own does not make a near end and a far end. Across the wall it measured **+9**
+levels, which is flat. Driving that key to 2.6x bought +13 and cost the band its contrast, +49 down
+to +33, so the extra light is not more of the same key: the near end gets a second, tighter source
+close to the wall, and the key stays where it is. With it, the wall falls **+47** levels from the near
+third to the far third at the key and **+35** at dusk, and the band keeps its contrast.
 
-| lighting | 1080 upper | 1080 lower | contrast | 50 px upper | 50 px lower | contrast |
-| --- | --- | --- | --- | --- | --- | --- |
-| key | 86 | 135 | **+49** | 88 | 136 | **+48** |
-| key at 55% (dusk) | 39 | 84 | **+45** | 40 | 85 | **+45** |
+The paint gained relief: every remembered line and the hero carry a short shadow quad under the lower
+edge of the stroke (`ribbonShadow()` in `src_shared/surfaces.js`), so the stroke is a skin standing a
+few millimetres off the stone with a shadow on its lee side, and the stroke's own feathered end is
+where the brush ran out. The shadow is deliberately absent from the 64-stroke band: at 50 px
+overlapping dark strips inside a dense mass read as black slabs.
 
-Across the wall (mean of the whole wall height, left third / middle / right third): key 108 / 108 /
-99, a falloff of **+9** from near end to far end; dusk 54 / 58 / 55, **-1**.
+## The year cuts
+
+Every remembered year is cut into the stone beside its line: four figures incised with a chisel, a
+dark recess with a lit lip under it, 61 mm tall for the remembered years and 100 mm for the hero,
+placed 100 mm past the end of the line and 52 mm above it so the cut never sits on the paint. The
+figures are type, not geometry, so they are drawn into a canvas and the plane is sized in metres:
+the wall sets the size of the cut, not the canvas. `yearCut()` builds them; `agedWall()` adds one per
+line unless it is asked for a bare wall. At 50 px a cut is under a pixel and reads as a smudge, which
+is correct: the cuts are for the 1080 frame, the band is what carries the size.
+
+## The shot, and the hold
+
+The film's image is held once, at the end, from the water side, so the shot is an approach that
+settles: `shotPose(t)` brings the camera in from 11.9 m and 2.04 m of eye height to the hold pose of
+9.2 m and 1.72 m over the first twelve seconds, and everything after that is the hold. The hold pose
+is the pose every number in this file was measured in, so the measurements describe the frame the
+film actually holds.
+
+## The water carries the wall
+
+A true reflection shimmers into bands at this grazing angle, and a flat dark plane is a hole in the
+bottom fifth of the frame, so the water carries a drawn reflection instead: the wall's own paint
+colour smeared out from its foot, broken by the reflected course joints, fading before it reaches the
+camera, over a dark water material. Mean luminance of the bottom fifth: 77 at the key, 76 at dusk,
+against 41 for the flat dark plane it replaced.
+
+## Measurements
+
+The hold pose, out of the film's own scene (`films/the-tide-mark/scene.html` through
+`tools/tidestill.mjs`). Wall band 1324 px tall at 1080, downsampled to 50 px. "Lower" is the wall's
+lower third measured above the waterline, so the water is not inside the number. "Across" is the mean
+of the wall's near third against its far third.
+
+| lighting | 1080 upper | 1080 lower | contrast | 50 px upper | 50 px lower | contrast | across the wall |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| key | 79 | 146 | **+68** | 79 | 140 | **+60** | **+47** |
+| key at 55% (dusk) | 63 | 125 | **+62** | 64 | 118 | **+54** | **+35** |
+
+### Correction: the dusk figures in e384102
+
+The dusk numbers in that commit were measured by a still harness that set the key's intensity to
+`2.1 * keyScale` instead of `900 * keyScale`, so "dusk" there was the key almost off, not the key at
+55%. The dusk numbers above are the first ones taken with the key at a real 55%.
 
 ## What is still open
 
-- **The wall reads as a surface, not yet as near and far.** The relief and the raking key give it a
-  surface, but the across-the-wall falloff measures 9 levels at the key and none at dusk. Raising
-  the key to get it costs the band its contrast (+49 falls to +33 at 2.6x), so the fix is a second,
-  tighter source at the near end rather than more of the same key.
-- The water carries no reflection of the wall.
+- The water's reflection is drawn, not reflected: it carries the wall's colour and the reflected
+  joints, but it does not move with the surface and it does not carry the props.
 - The coping meets the sky in a hard line, with no atmosphere above it.
-- The year cuts are not on the wall, and nothing is dressed on it.
+- The grade is not applied. These stills are the scene before the post chain runs.
+- The dressing is three props on one ledge. The film's set list asks for a bucket and a brush; the
+  boots are an addition and they are not yet good enough at 1:1.

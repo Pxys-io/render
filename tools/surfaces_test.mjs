@@ -136,5 +136,32 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
      b.heights.every((h, i) => near(h, a.heights[i], 1e-9)) && b.band.strokeCount === a.band.strokeCount);
 }
 
+// ---- the year cuts
+{
+  const a = agedWall({ individual: 8, bandTopM: 2.05, bandBottomM: 0.15, lineTopM: 2.90 });
+  const cuts = a.lines.map((l) => l.cut).concat([a.hero.cut]);
+  ok('every remembered year has a cut beside it, and the hero has one',
+     cuts.length === 9 && cuts.every((c) => c && c.year),
+     `${cuts.filter((c) => c).length} cuts for ${a.lines.length} lines and a hero`);
+  ok('each cut carries the year of its own line',
+     a.lines.every((l) => l.cut.year === l.year) && a.hero.cut.year === a.hero.year,
+     `${a.lines.map((l) => l.cut.year).join(' ')} / ${a.hero.cut.year}`);
+  ok('a cut is a cut, not a caption: shorter than half the line it belongs to',
+     a.lines.every((l) => l.cut.widthM < l.lengthM * 0.5),
+     `widest ${Math.max(...a.lines.map((l) => l.cut.widthM)).toFixed(3)} m against a ${Math.min(...a.lines.map((l) => l.lengthM)).toFixed(2)} m line`);
+  ok('a cut sits beside the line, past its end, not on it',
+     a.lines.every((l) => l.cut.xMetres > l.xMetres + l.lengthM * 0.5 - 1e-9),
+     `nearest ${Math.min(...a.lines.map((l) => l.cut.xMetres - (l.xMetres + l.lengthM * 0.5))).toFixed(3)} m past the end`);
+  ok('a cut sits above its line, clear of the stroke',
+     a.lines.every((l) => l.cut.yMetres - l.yMetres > l.thicknessM),
+     `nearest ${Math.min(...a.lines.map((l) => l.cut.yMetres - l.yMetres)).toFixed(3)} m above a ${Math.max(...a.lines.map((l) => l.thicknessM)).toFixed(3)} m stroke`);
+  ok('the hero year is cut larger than the remembered years',
+     a.hero.cut.heightM > Math.max(...a.lines.map((l) => l.cut.heightM)),
+     `${a.hero.cut.heightM} m vs ${Math.max(...a.lines.map((l) => l.cut.heightM)).toFixed(3)} m`);
+  const off = agedWall({ individual: 8, yearCuts: false });
+  ok('the cuts can be turned off, so a test or a shot can ask for a bare wall',
+     off.lines.every((l) => !l.cut) && !off.hero.cut);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

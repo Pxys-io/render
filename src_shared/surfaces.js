@@ -243,7 +243,7 @@ export function bristleRibbons(opts = {}) {
 export function paintLine(opts = {}) {
   const {
     yMetres = 2.0, year = 1962, thicknessM = 0.022, lengthM = 1.6, xMetres = 0,
-    wobbleM = 0.006, seed = 3, colour = 0xf2efe6, faceZ = 0.31, shade = 1,
+    wobbleM = 0.006, seed = 3, colour = 0xe9e3d3, faceZ = 0.31, shade = 1,
   } = opts;
 
   const group = new THREE.Group();
@@ -283,7 +283,7 @@ export function paintLine(opts = {}) {
 
   const line = {
     group, parts, material: mat,
-    yMetres, year, thicknessM, lengthM,
+    yMetres, year, thicknessM, lengthM, xMetres,
     coverage: 1,
     // scrubbing: coverage 1 is a fresh line, 0 is a clean wall. Partial coverage thins the paint
     // and breaks it up rather than fading it, because a scrubbed line is patchy, not transparent.
@@ -338,6 +338,53 @@ export function brush(opts = {}) {
   return g;
 }
 
+// ---------------------------------------------------------------- the year cuts
+//
+// Every remembered year is cut into the stone beside its line: four figures incised with a chisel,
+// a dark recess with a lit lip under it. The figures are type, not geometry, so they are drawn into
+// a canvas and the plane is sized in metres: the wall sets the size of the cut, not the canvas.
+const cutCache = new Map();
+function yearTexture(year) {
+  if (cutCache.has(year)) return cutCache.get(year);
+  if (typeof document === 'undefined') { cutCache.set(year, null); return null; }
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 160;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  const txt = String(year);
+  g.font = '700 128px "Times New Roman", Georgia, serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  // the lit lip sits a hair below the recess: that is what makes it a cut and not a stain
+  g.fillStyle = 'rgba(242,234,216,0.55)';
+  g.fillText(txt, 259, 86);
+  g.fillStyle = 'rgba(9,8,7,0.95)';
+  g.fillText(txt, 256, 80);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  cutCache.set(year, t);
+  return t;
+}
+
+export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.055, faceZ = 0.31 } = {}) {
+  const group = new THREE.Group();
+  group.name = `yearCut_${year}`;
+  const tex = yearTexture(year);
+  if (!tex) return { group, year, heightM, widthM: heightM * 3.2, xMetres, yMetres };
+  const widthM = heightM * (512 / 160);
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex, transparent: true, roughness: 0.95, metalness: 0,
+    depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3,
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(widthM, heightM), mat);
+  m.position.set(xMetres, yMetres, faceZ + 0.0014);
+  m.name = `yearCut_${year}_face`;
+  m.userData.paint = false;
+  m.userData.yearCut = year;
+  group.add(m);
+  return { group, year, heightM, widthM, xMetres, yMetres };
+}
+
 // ---------------------------------------------------------------- the wall with its years
 //
 // One call builds the hero surface and the record of years painted on it, which is the thing the
@@ -381,7 +428,7 @@ export function wallOfYears(opts = {}) {
 export function whitewashBand(opts = {}) {
   const {
     bottomM = 0.0, topM = 1.62, lengthM = 9.0, xMetres = 0,
-    strokes = 64, thicknessM = 0.045, seed = 31, colour = 0xf2efe6, faceZ = 0.31,
+    strokes = 64, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
   } = opts;
 
   const r = rng(seed);
@@ -557,6 +604,7 @@ export function agedWall(opts = {}) {
     lineTopM = 2.86,
     hero = { year: 2019, heightMetres: 3.12, lengthMetres: 5.6, thicknessM: 0.11 },
     lineThicknessM = 0.032, lineLengthM = 1.6, firstGapM = null,
+    yearCuts = true, cutHeightM = null,
     seed = 41,
   } = opts;
 
@@ -605,6 +653,17 @@ export function agedWall(opts = {}) {
       seed: 71 + i * 5, faceZ,
     });
     wall.group.add(ln.group);
+    if (yearCuts) {
+      const cutH = cutHeightM ?? Math.max(0.048, lineThicknessM * 1.9);
+      const cut = yearCut({
+        year: ln.year,
+        xMetres: ln.xMetres + ln.lengthM * 0.5 + 0.10,
+        yMetres: yM + cutH * 0.85,
+        heightM: cutH, faceZ,
+      });
+      ln.cut = cut;
+      wall.group.add(cut.group);
+    }
     return ln;
   });
 
@@ -614,6 +673,16 @@ export function agedWall(opts = {}) {
     xMetres: hero.xMetres ?? 0, seed: 97, faceZ,
   });
   wall.group.add(heroLine.group);
+  if (yearCuts) {
+    const cutH = cutHeightM ? cutHeightM * 1.8 : 0.10;
+    heroLine.cut = yearCut({
+      year: hero.year,
+      xMetres: (hero.xMetres ?? 0) + hero.lengthMetres * 0.5 + 0.16,
+      yMetres: hero.heightMetres + cutH * 0.85,
+      heightM: cutH, faceZ,
+    });
+    wall.group.add(heroLine.cut.group);
+  }
 
   return {
     wall, band, lines, hero: heroLine, heights,
