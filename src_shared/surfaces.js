@@ -243,24 +243,47 @@ export function strokeRibbon(opts = {}) {
   return { positions, colours, indices, shade: shadeStroke, angleDeg: (angle * 180) / Math.PI, samples: N };
 }
 
-// a ribbon turned into a mesh on the wall face, one per stroke, so a group of them can be merged
+// a ribbon turned into a mesh on the wall face, one per stroke, so a group of them can be merged.
+// The ribbon itself is two edges; the mesh gives it a body. Paint stands a couple of millimetres proud
+// in the middle of a stroke and drops to nothing at both edges, so the strip is expanded across its
+// width into a shallow crown and the light finds a raised edge instead of a decal. The crown dies at
+// the ends, which is what a brush lifting leaves: a feather, not a square stop.
 export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 } = {}) {
-  const g = new THREE.BufferGeometry();
-  const n = ribbon.positions.length / 2;
-  const pos = new Float32Array(n * 3);
+  const n = ribbon.positions.length / 4;      // two edges, two coordinates
+  const COLS = 5;
+  const CROWN = 0.0022;                 // metres of paint at the middle of a stroke
+  const pos = new Float32Array(n * COLS * 3);
+  const col = new Float32Array(n * COLS * 3);
+  const idx = [];
   for (let i = 0; i < n; i++) {
-    pos[i * 3] = M(xMetres + ribbon.positions[i * 2]);
-    pos[i * 3 + 1] = M(yMetres + ribbon.positions[i * 2 + 1]);
-    pos[i * 3 + 2] = M(faceZ);
+    const x0 = ribbon.positions[i * 4], y0 = ribbon.positions[i * 4 + 1];
+    const x1 = ribbon.positions[i * 4 + 2], y1 = ribbon.positions[i * 4 + 3];
+    const cL = [ribbon.colours[i * 6], ribbon.colours[i * 6 + 1], ribbon.colours[i * 6 + 2]];
+    const cR = [ribbon.colours[i * 6 + 3], ribbon.colours[i * 6 + 4], ribbon.colours[i * 6 + 5]];
+    const u = i / (n - 1);
+    const lift = Math.min(1, Math.min(u, 1 - u) / 0.05);   // the brush lifts over the last few per cent
+    for (let k = 0; k < COLS; k++) {
+      const t = k / (COLS - 1);
+      const v = (i * COLS + k) * 3;
+      pos[v] = M(xMetres + x0 + (x1 - x0) * t);
+      pos[v + 1] = M(yMetres + y0 + (y1 - y0) * t);
+      pos[v + 2] = M(faceZ) + CROWN * (1 - Math.pow(2 * t - 1, 2)) * lift;
+      const shade = 0.93 + 0.12 * Math.sin(Math.PI * t);
+      for (let c = 0; c < 3; c++) col[v + c] = (cL[c] + (cR[c] - cL[c]) * t) * shade;
+      if (i > 0 && k > 0) {
+        const a = ((i - 1) * COLS + (k - 1)) * 1;
+        const b = ((i - 1) * COLS + k) * 1;
+        const cc = (i * COLS + (k - 1)) * 1;
+        const d = (i * COLS + k) * 1;
+        idx.push(a, cc, b, b, cc, d);
+      }
+    }
   }
-  const col = new Float32Array(ribbon.colours.length);
-  col.set(ribbon.colours);
-  const nrm = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) nrm[i * 3 + 2] = 1;
+  const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
-  g.setIndex(ribbon.indices);
+  g.setIndex(idx);
+  g.computeVertexNormals();
   return g;
 }
 
