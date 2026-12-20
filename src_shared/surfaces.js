@@ -10,6 +10,12 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
+// instrument switch, read from the page's own query string so a still still comes out of the film's
+// renderer: alpha1 forces every paint alpha to 1 and changes nothing else, which separates a rim that
+// is drawn by the alpha path from one that is drawn by geometry or shading.
+const PAGE_QS = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+export const ALPHA1 = !!(PAGE_QS && PAGE_QS.get('alpha1'));
+
 export const SCALE = 1.0;            // scene units per metre, for this film's sets
 const M = v => v * SCALE;
 
@@ -353,7 +359,19 @@ float limeNoise(vec2 p) {
     // this the crown's cross-section at an end stands as a bright sliver with a dark line under it, which
     // at a metre and a half reads as a torn edge lying on the wall.
     float endFade = smoothstep(0.0, 0.05, vLimeUv.y) * smoothstep(1.0, 0.95, vLimeUv.y);
-    diffuseColor.a *= a * endFade;
+    // THE SILHOUETTE IS NOT A FADE. Blending a stroke's edge to transparent puts whatever is behind it
+    // through the paint, and at a silhouette that reads as a dark rim round the whole stroke: the mark
+    // becomes a sticker with an outline. So the edge is a COVERAGE CUT instead, dithered at pixel scale
+    // on an R2 sequence: where the stroke is thin the paint is simply not there, and where it is there
+    // it is paint. The average coverage is the same; the rim cannot happen, because nothing is blended.
+    float cov = a * endFade;
+    if (${ALPHA1 ? 'false' : 'true'}) {
+      // the cut is made on the stone's own tooth, not on a screen-space sequence: an ordered dither
+      // reads as a dotted line round the stroke, which is just a different sticker outline. Biting the
+      // edge with the tooth gives irregular bites at the scale the frame resolves, so the paint ends
+      // where the stone is rough rather than on a ruled contour.
+      if (cov < tooth) discard;
+    }
     // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
     // through it as a value change, at a scale big enough to survive the distance to the camera
     // the tooth the paint sits on, at two scales: the stone's own grain where the frame can resolve it,
@@ -365,10 +383,10 @@ float limeNoise(vec2 p) {
     // not a gradient: a gentle variation is invisible in the frame, and a patch of wall where a stone's
     // arris reads through the lime is the thing that stops the field reading as suede.
     float thin = smoothstep(0.52, 0.86, limeNoise(vLimePos.xy * 3.1));
-    diffuseColor.a *= 1.0 - 0.38 * thin;
+    if (${ALPHA1 ? 'false' : 'true'}) diffuseColor.a *= 1.0 - 0.38 * thin;
   }`);
   };
-  mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2);
+  mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2) + (ALPHA1 ? '_a1' : '');
   return mat;
 }
 
@@ -405,7 +423,7 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31,
       for (let c = 0; c < 3; c++) col[cv + c] = (cL[c] + (cR[c] - cL[c]) * t) * shade;
       // the edge of a lime stroke is not a cut: it is thinner, soaks into the stone and lets the grain
       // through, which is what stops a stroke reading as a strip of cream laid on the wall
-      col[cv + 3] = 0.58 + 0.42 * Math.pow(edge, 0.5);
+      col[cv + 3] = ALPHA1 ? 1 : 0.58 + 0.42 * Math.pow(edge, 0.5);
       uv[(i * COLS + k) * 2] = t;
       uv[(i * COLS + k) * 2 + 1] = i / (n - 1);
       if (i > 0 && k > 0) {
