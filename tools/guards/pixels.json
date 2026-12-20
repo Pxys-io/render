@@ -151,6 +151,11 @@
    "at": "2026-12-20T17:22:56.510Z",
    "head": "bdc8de7",
    "reason": "water cooled: B-R -19.2 -> +3.1 against a wall at -45.7"
+  },
+  {
+   "at": "2026-12-20T17:27:39.156Z",
+   "head": "34dc9e7",
+   "reason": "speckle out: silt grit 5200->1500, staining wider/weaker, tooth alpha halved"
   }
  ]
 }
