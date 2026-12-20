@@ -111,6 +111,11 @@
    "at": "2026-12-20T12:00:20.523Z",
    "head": "2b80041",
    "reason": "accumulation pass 2b80041: run-off texture plane, tide band at WATER_LEVEL_Y, ledge weather (shots 84, 191)"
+  },
+  {
+   "at": "2026-12-20T12:35:48.892Z",
+   "head": "858ee65",
+   "reason": "bounce off the water 858ee65: end face 37.1->63.6, front +0.1%, band contrast 68.4 unchanged"
   }
  ]
 }
