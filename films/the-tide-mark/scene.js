@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { agedWall } from '/src_shared/surfaces.js';
+import { agedWall, stoneGrain } from '/src_shared/surfaces.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -404,26 +404,70 @@ scene.add(waterContact);
 // blocks with joints between them, a front edge with thickness, its top on a course line, and the
 // key throwing its shadow down the face. A bucket of whitewash and the stiff brush. Nothing else.
 const LEDGE_TOP = 0.88, LEDGE_DEPTH = 0.40, LEDGE_H = 0.17;
-const stoneColours = [0x8c8470, 0x827a67, 0x968c77];
+const stoneColours = [0x9c9078, 0x847e6b, 0xb0a189];
 const ledge = new THREE.Group();
 {
   const widths = [0.42, 0.34, 0.36];
+  const ledgeRng = (() => { let s = 20251; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+  // the dressing is dressed stone: it wears the same grain as the wall, not a flat colour beside it
+  const lGrain = typeof document === 'undefined' ? null : stoneGrain({ seed: 51423 });
   let x = 0.74 - (widths.reduce((a, b) => a + b, 0) / 2);
   widths.forEach((w, i) => {
-    const mat = new THREE.MeshStandardMaterial({ color: stoneColours[i], roughness: 0.95 });
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, LEDGE_H, LEDGE_DEPTH), mat);
-    b.position.set(x + w / 2, LEDGE_TOP - LEDGE_H / 2, 0.347 + LEDGE_DEPTH / 2);
-    b.rotation.y = (i - 1) * 0.006;
+    // No two blocks the same stone, and no two faces the same surface. A ledge of boxes in one tone
+    // reads as cardboard: real dressed stone is a different stone in every block, its top is lighter
+    // and dustier than its face, its face is damper toward the bottom, and each block has been cut
+    // from a different part of the bed so its grain does not line up with its neighbour's.
+    const base = new THREE.Color(stoneColours[i]).multiplyScalar(0.86 + ledgeRng() * 0.16);
+    const face = (k) => {
+      const m = new THREE.MeshStandardMaterial({
+        color: base.clone().multiplyScalar(k * (0.96 + ledgeRng() * 0.08)),
+        roughness: 0.84 + ledgeRng() * 0.14,
+      });
+      if (lGrain) {
+        const g = lGrain.clone(); g.needsUpdate = true;
+        g.repeat.set(5.5 + ledgeRng() * 3.0, 5.5 + ledgeRng() * 3.0);
+        g.offset.set(ledgeRng(), ledgeRng());
+        m.map = g; m.bumpMap = g; m.bumpScale = 0.0022;
+      }
+      return m;
+    };
+    // box groups: +x, -x, +y (the top), -y, +z (the front), -z
+    const mats = [face(0.92), face(0.84), face(1.14), face(0.70), face(0.80), face(0.66)];
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.005, LEDGE_H, LEDGE_DEPTH), mats);
+    b.position.set(x + w / 2, LEDGE_TOP - LEDGE_H / 2 + (ledgeRng() - 0.5) * 0.030,
+      0.347 + LEDGE_DEPTH / 2 + (ledgeRng() - 0.5) * 0.012);
+    b.rotation.y = (i - 1) * 0.006 + (ledgeRng() - 0.5) * 0.016;
+    b.rotation.x = (ledgeRng() - 0.5) * 0.024;
     b.castShadow = true; b.receiveShadow = true;
     ledge.add(b);
     // the front edge is a separate, thinner stone: it gives the course a lip and a lit top bevel
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, LEDGE_H * 0.72, 0.055), mat);
-    lip.position.set(x + w / 2, LEDGE_TOP - LEDGE_H * 0.62, 0.347 + LEDGE_DEPTH + 0.014);
-    lip.rotation.y = (i - 1) * 0.006;
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.005, LEDGE_H * 0.72, 0.055),
+      [face(0.92), face(0.86), face(1.18), face(0.70), face(0.84), face(0.66)]);
+    lip.position.set(x + w / 2, LEDGE_TOP - LEDGE_H * 0.62 + (ledgeRng() - 0.5) * 0.004,
+      0.347 + LEDGE_DEPTH + 0.014 + (ledgeRng() - 0.5) * 0.008);
+    lip.rotation.y = (i - 1) * 0.006 + (ledgeRng() - 0.5) * 0.016;
     lip.castShadow = true; lip.receiveShadow = true;
     ledge.add(lip);
+    // the worn arris: the top front edge of a ledge is the one line on it that two hundred years of
+    // hands, ropes and buckets have rubbed back. It is a small, unlit-free bevel of its own, lighter
+    // than the face either side of it, and it must not be a dark line drawn along the block.
+    const arrisMat = face(1.22);
+    arrisMat.roughness = 0.78;
+    const arris = new THREE.Mesh(new THREE.BoxGeometry(w - 0.014, 0.008, 0.010), arrisMat);
+    arris.position.set(x + w / 2, LEDGE_TOP - 0.0025, 0.347 + LEDGE_DEPTH + 0.0395);
+    arris.rotation.y = (i - 1) * 0.006 + (ledgeRng() - 0.5) * 0.016;
+    arris.castShadow = false; arris.receiveShadow = true;
+    ledge.add(arris);
     x += w;
   });
+  // the course's setting bed: what shows in a joint is mortar, set back a few millimetres, not the
+  // black gap between two boxes. Without it every joint in the run is a drawn black line.
+  const bedW = widths.reduce((a, b) => a + b, 0);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(bedW, LEDGE_H * 0.98, 0.03),
+    new THREE.MeshStandardMaterial({ color: 0x8a8474, roughness: 0.99 }));
+  bed.position.set(0.74, LEDGE_TOP - LEDGE_H * 0.52, 0.747 - 0.003 - 0.015);
+  bed.receiveShadow = true; bed.castShadow = false;
+  ledge.add(bed);
   scene.add(ledge);
 }
 
