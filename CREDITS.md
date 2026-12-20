@@ -40,3 +40,4 @@ Recorded by the film's owner. Scripts live in `films/<slug>/script.md` and
 
 ## Facade textures
 - beige_wall_001, beige_wall_002, clay_plaster, brick_wall_001 - Poly Haven, CC0. albedo + normal(GL) + roughness, 1k JPG, in assets/tex/.
+- brick_wall_08, castle_brick_02_white - Poly Haven, CC0. albedo + normal(GL) + roughness, 1k JPG.

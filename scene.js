@@ -685,11 +685,31 @@ function pose(a,x,z,ry=0,y){                                  // no default: the
   a.head.rotation.set(0,0,0);
   return a;
 }
+// the second joint, where the rig has one. the film's own cast has no knees and is left alone.
+function kneeOf(a,side){ const L=side==='L';
+  const leg=L?a.legL:a.legR;
+  return (leg&&leg.knee)||(L?a.kneeL:a.kneeR)||null; }
+function elbowOf(a,side){ const L=side==='L';
+  const arm=L?a.armL:a.armR;
+  return (arm&&arm.elbow)||(L?a.elbowL:a.elbowR)||null; }
+// knee flexion through one stride, in radians, from the hip's own phase.
+// u = cos(p) runs 0 at toe-off -> 1 at mid-swing -> 0 at heel strike -> -1 at mid-stance, so the
+// knee folds hardest a quarter cycle after the foot leaves the ground and is straight as it plants;
+// the small stance fold is the weight coming onto the leg.
+const KNEE_SWING=0.95, KNEE_STANCE=0.20, ELBOW_BASE=0.22, ELBOW_SWING=0.55;
+function kneeFlex(u){ const u2=u*u; return -(u>0? KNEE_SWING*u2 : KNEE_STANCE*u2); }
+function elbowFlex(fwd){ return -(ELBOW_BASE+ELBOW_SWING*Math.max(0,fwd)); }   // fwd 0..1, arm coming forward
 function walk(a,t,speed=1.6,amp=0.55,baseY){                  // no default: the ground comes from where the actor already stands
   if(baseY===undefined) baseY=(a.group&&isFinite(a.group.position.y))?a.group.position.y:0;
-  const p=t*speed*Math.PI*2;
-  a.legL.rotation.x=Math.sin(p)*amp; a.legR.rotation.x=-Math.sin(p)*amp;
-  a.armL.rotation.x=-Math.sin(p)*amp*0.8; a.armR.rotation.x=Math.sin(p)*amp*0.8;
+  const p=t*speed*Math.PI*2, s=Math.sin(p), c=Math.cos(p);
+  a.legL.rotation.x=s*amp; a.legR.rotation.x=-s*amp;
+  a.armL.rotation.x=-s*amp*0.8; a.armR.rotation.x=s*amp*0.8;
+  // a limb that only swings from the hip is a pendulum: the knee and elbow answer it
+  const knL=kneeOf(a,'L'), knR=kneeOf(a,'R'), elL=elbowOf(a,'L'), elR=elbowOf(a,'R');
+  if(knL) knL.rotation.x=kneeFlex(c);
+  if(knR) knR.rotation.x=kneeFlex(-c);
+  if(elL) elL.rotation.x=elbowFlex(-s);
+  if(elR) elR.rotation.x=elbowFlex(s);
   a.group.position.y=baseY+Math.abs(Math.sin(p))*0.045;
 }
 // ================================================================ WORLD
@@ -708,10 +728,10 @@ function facadeMat(id,w,h,tint){
   const map=texLoad('/assets/tex/'+id+'_diff_1k.jpg',true);
   const nor=texLoad('/assets/tex/'+id+'_nor_gl_1k.jpg',false);
   const rgh=texLoad('/assets/tex/'+id+'_rough_1k.jpg',false);
-  const rx=Math.max(2,Math.round(w/2.2)), ry=Math.max(3,Math.round(h/2.2));
+  const rx=Math.max(2,Math.round(w/2.6)), ry=Math.max(3,Math.round(h/2.6));
   for(const t of [map,nor,rgh]) t.repeat.set(rx,ry);
   const m=new THREE.MeshStandardMaterial({color:tint,map,normalMap:nor,roughnessMap:rgh,
-    roughness:0.95,metalness:0.0,normalScale:new THREE.Vector2(1.3,1.3)});
+    roughness:0.95,metalness:0.0,normalScale:new THREE.Vector2(2.0,2.0)});
   TEXC[key]=m; return m;
 }
 // glass is a mirror first: it takes the hour from the sky instead of being painted with it
@@ -719,8 +739,9 @@ const GLASS={};
 function glassMat(lit,rnd){
   if(lit){
     const c=0xffd9a0;
-    return new THREE.MeshStandardMaterial({color:0x2a2418,emissive:c,emissiveIntensity:0.55,
-      roughness:0.18,metalness:0.6,envMapIntensity:0.9});
+    const w2=0.55+Math.random()*0.45;
+    return new THREE.MeshStandardMaterial({color:0x3a2a18,emissive:new THREE.Color(c).multiplyScalar(w2),
+      emissiveIntensity:2.6,roughness:0.22,metalness:0.0,envMapIntensity:0.4});
   }
   const k=rnd?Math.round(rnd()*3):0;
   if(GLASS[k]) return GLASS[k];
@@ -1454,9 +1475,9 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
   // normal + roughness), the glass mirrors the sky instead of being painted, and every window sits
   // in a reveal rather than on the wall like a sticker. the street itself is unchanged.
   const R=seeded(303);
-  const WALL_IDS=['beige_wall_001','beige_wall_002','clay_plaster','brick_wall_001'];
-  const TINT=[0xffffff,0xf4efe6,0xece6da,0xe2dbcf,0xf7f3ec,0xe8e0d4];
-  const frameMats=[M(0xbdb6a8,{roughness:0.9}),M(0xa8a294,{roughness:0.92}),M(0xcac2b2,{roughness:0.9})];
+  const WALL_IDS=['brick_wall_001','brick_wall_08','castle_brick_02_white','clay_plaster','brick_wall_001','beige_wall_001'];
+  const TINT=[0xf2ece2,0xe6ddd0,0xf0e8dc,0xdcd4c6,0xe8e0d4,0xf4eee4];
+  const frameMats=[M(0x6e6a62,{roughness:0.94}),M(0x7a746a,{roughness:0.92}),M(0x5e5a54,{roughness:0.95})];
   for(const side of [-1,1]){
     for(let i=0;i<6;i++){
       const w=7+R()*3, h=14+R()*14, d=6+R()*3;
@@ -1471,7 +1492,7 @@ const city=new THREE.Group(); city.position.copy(CITY_POS); scene.add(city);
         const jitter=(rnd()-0.5)*0.10;                        // no street has one window repeated
         const ww=1.10+jitter, wh=1.34+jitter*0.6;
         const wx=bx-side*(w/2+0.03), wy=2.2+r*3.2, wz=bz-d/2+(c+1)*(d/(colsN+1));
-        const lit=rnd()<0.16;
+        const lit=rnd()<0.34;
         // a ring, not a slab: four bars leave the opening clear so the glass behind is visible
         const bw=0.09;
         box(0.30,bw,ww+bw*2,fm2,wx+side*0.12,wy+wh/2+bw/2,wz,city);        // head
@@ -3174,6 +3195,8 @@ function applyCaptionBand(){
   const stillHead=after.filter(h=>h.head).length;
   return {who:worst.who, lift:+lift.toFixed(3), before:hits.length, after:after.length, headInBand:stillHead};
 }
+window.WALK=(a,t,sp,amp,by)=>walk(a,t,sp,amp,by);
+window.KNEEFLEX=kneeFlex; window.ELBOWFLEX=elbowFlex;
 window.BANDSCAN=(t)=>{ window.renderAt(t); return {shot:(shotAt(t)||{}).name, hits:bandScan(), band:CAPB}; };
 
 window.renderAt=(t)=>{
