@@ -84,6 +84,19 @@ function waterTexture() {
     g.fillStyle = 'rgba(214,206,188,' + a.toFixed(3) + ')';
     g.fillRect(x0, y, w, 2 + Math.random() * 5);
   }
+  // the lamp's reflection: a vertical column of broken pieces, brighter and wider as it comes toward
+  // the camera. The lamp sits at x = 1.15 on a plane 80 m wide, so its column is at u = 0.514.
+  g.filter = 'blur(2px)';
+  for (let i = 0; i < 26; i++) {
+    const d = i / 26;                       // 0 at the wall, 1 nine metres out
+    const y = 8 + d * 1000;
+    const w = 5 + d * 34;                   // pieces widen toward the camera
+    const a = 0.30 + 0.55 * d;              // and get brighter toward the camera
+    const x = 131 + Math.sin(i * 2.3) * (2 + d * 9);
+    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
+    g.fillRect(x - w / 2, y, w, 4 + d * 10);
+  }
+  g.filter = 'blur(5px)';
   // the reflected joints: thin, soft, and gone by halfway out
   for (let i = 0; i < 22; i++) {
     const y = 2 + i * 21 + Math.sin(i * 1.3) * 4;
@@ -427,7 +440,9 @@ window.SHOT = (opts = {}) => {
   }
   const ks = opts.keyScale ?? (night ? 0 : 1);
   // the reflection is the sky's, so it dims with the light but never goes out
-  water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * ks) * (night ? 0.35 : 1);
+  // the streak is in the map, so the water itself stays dark at night and the lamp column does the work
+  water.material.emissiveIntensity = night ? 0.62 * 0.35 : 0.62 * (0.45 + 0.55 * ks);
+  water.material.roughness = night ? 0.55 : 0.30;
   key.intensity = KEY_I * ks;
   // at night the lamp is the only thing lighting the wall: the near light is what flattened it
   nearLight.intensity = night ? 0 : NEAR_I * ks * (opts.nearScale ?? 1);
