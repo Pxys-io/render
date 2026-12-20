@@ -113,6 +113,19 @@ Claim: the ledge's end faces are shadowed stone, not a hard black wedge.
 Number: the mean luminance of each ledge block's end face, against the front face of the same block and
 against the wall behind it.
 
+### 5b. Discriminators run, shot 191
+
+Hemisphere ground 0x2a2620 -> 0x5a4430 and intensity 0.18 -> 0.30: the end face moved 34.0 to 35.3
+(ratio 0.25 to 0.26), the wall's shadowed band 108.0 to 108.7, the band's contrast 68.4 to 68.5.
+Reverted. A face that takes a 67 per cent lift on a ground colour twice as bright and moves by 1.3 of
+255 is not being lit by that light.
+
+Unlit flat material over the whole ledge: the end face reads 98.8 against 104.9 for its own front face,
+a ratio of 0.94. So the surface is there, it is a ledge surface, and its colour and map are correct.
+What is zero is its LIT shading - and a hemisphere light cannot give zero to a face of any orientation,
+which leaves the third candidate: the shadow term being applied where it should not be, i.e. ambient
+being multiplied by the shadow map somewhere in that material's shader.
+
 ### 5a. Baseline, shot 191, at 899278d
 
 The ledge's end face reads 34.0 against 137.1 for the front face of the same block: a ratio of 0.25.
