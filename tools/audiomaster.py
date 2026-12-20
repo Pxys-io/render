@@ -116,7 +116,13 @@ def main():
     # the film ends on the room: the bell lets go over its last second and the bed settles to the
     # floor rather than to digital zero
     ev *= ramp(n, 1.0, 0.0, 1.2)[:, None]
-    bed *= ramp(n, 1.0, 0.30, 0.40)[:, None]
+    # the film fades into the room and then simply stops while the room is still there: the bed
+    # crossfades to a held -55 dBFS over the last 1.2 s and never reaches zero
+    k = min(n, int(1.2 * SR))
+    target = 10 ** ((-55.0 - rms_db(bed)) / 20.0)
+    g = np.ones(n, dtype=np.float32)
+    g[-k:] = np.linspace(1.0, target, k, dtype=np.float32)
+    bed *= g[:, None]
 
     mix = v + bed + ev
     pcm = np.clip(mix * 32767.0, -32768, 32767).astype('<i2')

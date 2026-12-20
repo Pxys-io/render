@@ -54,7 +54,7 @@ jobs:
       - name: Master the audio
         run: |
           pip install --quiet numpy
-          FILM_SECONDS=$(node tools/expected.mjs --json | jq -r .seconds)
+          FILM_SECONDS=$(node tools/expected.mjs --json | python3 -c "import sys,json; d=json.load(sys.stdin); print(round(d['frames']/d['fps'], 4))")
           ENDCARD=$(python3 -c "print(round(float('$FILM_SECONDS') - 4.0, 2))")
           bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$FILM_SECONDS" "$ENDCARD"
 
@@ -66,7 +66,7 @@ jobs:
           ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_mix.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -af apad -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
+            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
           ls -lh the-quiet-hour.mp4
 
       # a gate that never fires is not a gate. Pull a frame where a word is on screen and prove the

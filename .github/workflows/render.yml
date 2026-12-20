@@ -32,7 +32,10 @@ jobs:
         run: |
           J=$(node tools/expected.mjs --json)
           FRAMES=$(printf '%s' "$J" | jq -r .frames)
-          SECS=$(printf '%s' "$J" | jq -r .seconds)
+          FPS=$(printf '%s' "$J" | jq -r .fps)
+          # the audio must be exactly as long as the picture: a shorter track gets padded with
+          # digital silence by apad, which is how the film kept ending on a hard zero
+          SECS=$(python3 -c "print(round($FRAMES/$FPS, 4))")
           echo "frames=$FRAMES" >> "$GITHUB_OUTPUT"
           echo "seconds=$SECS" >> "$GITHUB_OUTPUT"
           echo "the film is ${SECS}s = $FRAMES frames"
@@ -132,7 +135,7 @@ jobs:
           ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_mix.wav \
             -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -af apad -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
+            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
           ls -lh the-quiet-hour.mp4
 
       # a gate that never fires is not a gate: pull a frame where a word is on screen and prove
