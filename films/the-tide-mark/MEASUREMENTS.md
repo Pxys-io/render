@@ -1,0 +1,81 @@
+# What gets measured, and what proves the number
+
+Every change to this wall is claimed in a number taken out of the film's own renderer, and every
+number comes with a control: a second measurement that shows the number is measuring the thing it
+says it is. A number with no control is an opinion with a decimal point.
+
+Two frames are the reference for all of this: shot 84 (the wide, 7 m) and shot 90 (the close). A
+claim that only holds in one of them is a claim about one frame.
+
+## In the working tree, unrendered (patch at /downloads/runoff-wip.patch)
+
+### 1. The run-off is a texture, not ribbons
+
+Claim: the run-off no longer steps, because it has no geometry edge to step along.
+
+Number: for a stain's left edge, the count of adjacent-row pairs where the edge position jumps by two
+pixels or more, divided by the rows it spans. Blockiness is a high count; a soft wash is near zero.
+
+Control: the same statistic on a paint stroke's edge, which IS geometry, and on a patch of the stone's
+own grain, which is a texture. If the metric cannot separate those two, it is not measuring blockiness
+and the claim is dead. It must come out high on the stroke, near zero on the grain, and near the grain
+on the stain.
+
+### 2. The run-off is irregular
+
+Claim: the streaks are not a comb.
+
+Numbers, three of them, because a comb fails on all three axes at once: the coefficient of variation
+of the streaks' widths, of their lengths, and of the gaps between neighbouring streaks along a line.
+
+Control: the same three numbers on the render at fa4de87, where widths, lengths and spacing were fixed
+by construction, so the control must come out near zero on all three. If the control is not near zero,
+the generator was already varying them and the old frame was called a comb for a different reason.
+
+### 3. The tide mark exists and sits at the water
+
+Claim: there is a band of accumulation at the water's own level, darkest just above it, with a clean
+top edge.
+
+Numbers: the mean luminance of a horizontal strip 0 to 0.30 m above the waterline, against the strip
+0.30 to 0.60 m above it. The first must be materially darker. And the top edge: the largest luminance
+step across three pixels at the top of the band.
+
+Control, two of them. First, the same two strips in the render at b919b94, which must come out equal.
+Second, the constant itself: measure the pixel row of the waterline in the frame and the pixel row of
+the band's top edge, convert the difference to metres through the camera, and check it is 0.30 m. That
+is the control on `WATER_LEVEL_Y`: if the two drift, the band is at a height that looks right and the
+constant is not doing its job.
+
+### 4. The ledge drips instead of continuing
+
+Claim: below the ledge the wall is stained by drips off the lip, not by a continuation of the streaks
+above it.
+
+Numbers: the count of distinct dark streaks in the 0.10 to 0.70 m band below the ledge, and the
+coefficient of variation of their horizontal spacing.
+
+Control: the same count and spacing for the streaks above the ledge, which come from the lines. Then
+the cross-check that matters: the correlation in x between the two sets. A continuation would give a
+strong positive correlation; drips give none. That correlation is the actual claim.
+
+## Queued, same discipline
+
+- Ledge joint: mean luminance of the 20 mm strip where the ledge meets the wall against the wall
+  100 mm below it. Control: the same strip at x where there is no ledge above it.
+- Spatter at the base: count of discrete dark specks per metre in the 0 to 0.3 m band. Control: the
+  same count in the 0.3 to 0.6 m band, which should be lower.
+- Corner darkening: luminance in the outer 10 per cent of the wall against the centre. Control: the
+  same measure on a frame with the overlay switched off.
+- Chips on the arris: the number of luminance transitions along the ledge's top edge per metre.
+  Control: the same along its bottom edge, which no hand has touched.
+- The one-brown pass, and the trap in it: report the stone's luminance, the paint's luminance and the
+  frame's mean TOGETHER. The failure mode is the ratio staying at 1.29 while the frame goes dark,
+  which looks like progress on the ratio and is not progress. The target is a wider range, not a
+  darker frame.
+
+## Rendering
+
+Renders are stopped while the box is saturated by the ad re-render (main, 13:13). Try again when it is
+idle; if the browser still will not navigate with nothing else running, it is broken and that stops
+the film, so it gets reported rather than worked around.
