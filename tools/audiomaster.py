@@ -89,6 +89,9 @@ def main():
     ap.add_argument('--endcard', type=float, required=True)
     ap.add_argument('--room-gain', type=float, default=1.0)
     ap.add_argument('--bell-gain', type=float, default=0.45)
+    ap.add_argument('--extra', type=float, default=0.5,
+                    help='seconds of room built past the last picture frame, so -shortest cuts on '
+                         'the picture and the file still ends on the room')
     a = ap.parse_args()
 
     if not (a.total and a.total > 1.0):
@@ -115,13 +118,23 @@ def main():
         ev[i0:i0 + take] = bell[:take] * a.bell_gain
     # the film ends on the room: the bell lets go over its last second and the bed settles to the
     # floor rather than to digital zero
-    ev *= ramp(n, 1.0, 0.0, 1.2)[:, None]
+    # the bell lets go before the last picture frame, so the delivered file's final hundred
+    # milliseconds are the room and nothing else
+    extra = int(min(a.extra, a.total / 2) * SR)
+    stop = max(int(1.2 * SR), n - extra)
+    ev_end = stop - int(0.15 * SR)          # gone a beat before the picture stops
+    ev_g = np.ones(n, dtype=np.float32)
+    ev_g[ev_end - int(1.2 * SR):ev_end] = np.linspace(1.0, 0.0, int(1.2 * SR), dtype=np.float32)
+    ev_g[ev_end:] = 0.0
+    ev *= ev_g[:, None]
     # the film fades into the room and then simply stops while the room is still there: the bed
     # crossfades to a held -55 dBFS over the last 1.2 s and never reaches zero
     k = min(n, int(1.2 * SR))
     target = 10 ** ((-55.0 - rms_db(bed)) / 20.0)
     g = np.ones(n, dtype=np.float32)
-    g[-k:] = np.linspace(1.0, target, k, dtype=np.float32)
+    stop = max(k, n - extra)
+    g[stop - k:stop] = np.linspace(1.0, target, k, dtype=np.float32)
+    g[stop:] = target
     bed *= g[:, None]
 
     mix = v + bed + ev

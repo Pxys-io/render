@@ -35,7 +35,7 @@ jobs:
           FPS=$(printf '%s' "$J" | jq -r .fps)
           # the audio must be exactly as long as the picture: a shorter track gets padded with
           # digital silence by apad, which is how the film kept ending on a hard zero
-          SECS=$(python3 -c "print(round($FRAMES/$FPS, 4))")
+          SECS=$(python3 -c "print(round($FRAMES/$FPS + 0.5, 4))")
           echo "frames=$FRAMES" >> "$GITHUB_OUTPUT"
           echo "seconds=$SECS" >> "$GITHUB_OUTPUT"
           echo "the film is ${SECS}s = $FRAMES frames"
