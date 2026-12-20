@@ -614,11 +614,11 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
   if (hairStyle !== 'mohawk') {
     const domeY = hasHat ? 0.115 : 0.135;
     const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(0.336, 30, 18, 0, Math.PI * 2, 0, Math.PI * 0.46),
+      new THREE.SphereGeometry(0.336, 30, 18, 0, Math.PI * 2, 0, Math.PI * 0.54),
       mat
     );
     dome.position.set(0, domeY, -0.018);
-    dome.scale.set(1.02, hasHat ? 0.62 : 0.72, 1.04);
+    dome.scale.set(1.02, hasHat ? 0.62 : 0.80, 1.04);
     dome.castShadow = true;
     g.add(dome);
     // Rich sculpted back-of-head hair shell (never touches front eyes!)
@@ -635,7 +635,7 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
   // Crisp side temple locks (tucked behind cheeks, clear of eyes!)
   if (hairStyle !== 'mohawk' && hairStyle !== 'afro') {
     [-1, 1].forEach(s => {
-      addTaperedLock(g, [[s * 0.272, 0.20, 0.00], [s * 0.288, 0.145, -0.02], [s * 0.272, 0.105, 0.00]], 0.034, 0.016, colorHex, strandOpts);
+      addTaperedLock(g, [[s * 0.252, 0.20, 0.00], [s * 0.266, 0.145, -0.02], [s * 0.252, 0.105, 0.00]], 0.028, 0.013, colorHex, strandOpts);
     });
   }
 

@@ -72,17 +72,23 @@ const info=await page.evaluate(async(a)=>{
   // father -Z, boy +Z), so his target is negated to get the same world-facing
   setFacing(B.root,away.clone().negate());
   // head: sign of yaw and pitch read off the head's own forward vector, not assumed
-  const headAim=(rig,toward,pitchMag,share)=>{
-    const h=rig.head; h.rotation.set(0,0,0); rig.root.updateMatrixWorld(true);
-    const f0=fwdQ(h);
-    h.rotation.y=0.25; rig.root.updateMatrixWorld(true); const yawPos=fwdQ(h).dot(toward)-f0.dot(toward);
-    h.rotation.y=0; h.rotation.x=0.25; rig.root.updateMatrixWorld(true); const pitchPos=fwdQ(h).y-f0.y;
-    const ySign=yawPos>0?1:-1, pSign=pitchPos<0?1:-1;
-    h.rotation.y=ySign*Math.abs(share); h.rotation.x=pSign*pitchMag; rig.root.updateMatrixWorld(true);
-    return {yaw:h.rotation.y,pitch:h.rotation.x};
+  // aim the head by measuring the result, not by assuming a sign: four candidates, keep the one
+  // whose forward vector points most at the target (and, for him, most downward)
+  const headAim=(rig,toward,pitchMag,share,up)=>{
+    const h=rig.head, nk=rig.neck;
+    const put=(y,p)=>{ h.rotation.set(p*0.62,y,0); if(nk) nk.rotation.x=p*0.38; rig.root.updateMatrixWorld(true); return fwdQ(h); };
+    h.rotation.set(0,0,0); if(nk) nk.rotation.x=0; rig.root.updateMatrixWorld(true);
+    const f0=fwdQ(h).clone();
+    let best=null,bs=-1e9;
+    [[share,pitchMag],[-share,pitchMag],[share,-pitchMag],[-share,-pitchMag]].forEach(([y,p])=>{
+      const f=put(y,p); const s=f.dot(toward)+(up?1:(f.y-f0.y)*1.6);
+      if(s>bs){bs=s;best=[y,p];}
+    });
+    const f=put(best[0],best[1]);
+    return {yaw:+best[0].toFixed(3),pitch:+best[1].toFixed(3),aim:+f.dot(toward).toFixed(3),fy:+f.y.toFixed(3)};
   };
-  const hF=headAim(F,toBoy,0.42,0.80);        // down at his son
-  const hB=headAim(B,toFat,0.22,0.40);        // up at his father
+  const hF=headAim(F,toBoy,0.42,0.80,false);        // down at his son
+  const hB=headAim(B,toFat,0.22,0.40,true);        // up at his father
   window.__AIM={hF,hB};
   const zAxis=(o)=>{ o.getWorldQuaternion(q); return new THREE.Vector3(0,0,1).applyQuaternion(q); };
   window.__DOTS={Fz:zAxis(F.root).dot(away).toFixed(2), Bz:zAxis(B.root).dot(away).toFixed(2),
@@ -94,7 +100,7 @@ const info=await page.evaluate(async(a)=>{
   // the beat's own cadence, from the shot: walk(qh40,t,1.15,0.30)
   window.__FIG={F,B,ad,gyF,gyB};
   window.WALK(ad(F,gyF), a.t+a.ph, 1.15, 0.30, gyF);
-  window.WALK(ad(B,gyB), a.t+a.ph+0.18, 1.15, 0.30, gyB);
+  window.WALK(ad(B,gyB), a.t+a.ph+0.55, 1.15, 0.44, gyB);
   if(a.diag){ return {postHip:F.leftLeg.hip.rotation.x, postKnee:F.leftLeg.knee.rotation.x,
      kneeKids:F.leftLeg.knee.children.length, hipKids:F.leftLeg.hip.children.length,
      kneeChildTypes:F.leftLeg.knee.children.map(c=>c.type+':'+(c.isMesh?'mesh':'grp')).slice(0,6),
