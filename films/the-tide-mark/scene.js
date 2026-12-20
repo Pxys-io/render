@@ -411,7 +411,7 @@ window.SHOT = (opts = {}) => {
   // the work. Everything self-lit in the scene has to come down with it or it glows in the dark.
   const mode = opts.light ?? 'day';
   const night = mode === 'night';
-  lamp.intensity = night ? 26 : 0;
+  lamp.intensity = night ? 17 : 0;
   nightSky.visible = night;
   fill.intensity = night ? 0.02 : 0.35;
   scene.backgroundIntensity = night ? 0.05 : 0.20;

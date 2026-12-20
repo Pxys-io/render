@@ -280,7 +280,7 @@ the text are at night and in the morning: the bucket set down on the quay at nig
 morning with the clean patch paler than the rest, the man at the wall at night with a lamp.
 
 `SHOT({light:'night'})`: the key is gone (`keyScale` 0) and **the lamp is the only thing lighting the
-wall** - a `PointLight` 0xffb070 at 1.15, 1.62, 1.55, intensity 26, decay 2. The near light is 0 at
+wall** - a `PointLight` 0xffb070 at 1.15, 1.62, 1.55, intensity 17, decay 2. The near light is 0 at
 night; it was what flattened the wall. The environment is 0.04 and the fill 0.02. Everything self-lit
 comes down with the light: the coping haze to 0.30, the water contact to 0.45, the water's emissive
 to 35%.
@@ -289,8 +289,15 @@ The sky is built, not dimmed. Dimming the sunset HDRI gave a pale grey-blue that
 afternoon; night is a sky dome, dark blue at the horizon going to near-black overhead, shown only at
 night.
 
+Nothing clips at night: the wall's lower fifth peaks at 198 with a 99th percentile of 188, and no
+pixel in the frame reaches 245. At lamp intensity 26 that same fifth ran mean 116 with a 99th
+percentile of 208, which is what read as near-white on the frame; 17 uses the headroom that was there.
+
+The sky is the right way round: 37 luminance at the top of frame, 55 midway, 72 just above the coping.
+It is darkest overhead and lifts toward the horizon.
+
 At the hold, night: upper third 91 against lower 120 (**+29**), and **across the wall 71 near against
-141 far, -71**, which is the wall falling away from the lamp - the lamp sits right of centre, so the
+141 far, -61**, which is the wall falling away from the lamp - the lamp sits right of centre, so the
 left end goes dark. Sky luminance 40. The paint lines and the years read better here than they did in
 daylight, because the light is close and raking.
 
