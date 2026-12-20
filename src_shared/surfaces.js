@@ -343,10 +343,55 @@ export function brush(opts = {}) {
 // Every remembered year is cut into the stone beside its line: four figures incised with a chisel,
 // a dark recess with a lit lip under it. The figures are type, not geometry, so they are drawn into
 // a canvas and the plane is sized in metres: the wall sets the size of the cut, not the canvas.
+// A year is written with a brush, so it is built as strokes and not set in a typeface. A serif face
+// reads as type however ragged its edge is, because the shape is a typeface's shape; a brush numeral
+// is one weight, wedge entry, tapered exit, no serif. These are the digits as polylines in a unit box
+// - x from 0 to 0.6, y from 0 (top) to 1 (bottom) - and brushStroke() gives each one its weight.
+const DIGIT_STROKES = {
+  '0': [[[0.30,0.05],[0.10,0.28],[0.10,0.74],[0.30,0.95],[0.50,0.74],[0.50,0.28],[0.30,0.05]]],
+  '1': [[[0.16,0.24],[0.34,0.05],[0.34,0.95]]],
+  '2': [[[0.09,0.19],[0.22,0.05],[0.42,0.06],[0.51,0.22],[0.45,0.42],[0.09,0.95],[0.53,0.95]]],
+  '3': [[[0.09,0.12],[0.30,0.03],[0.49,0.15],[0.44,0.41],[0.24,0.48],[0.46,0.58],[0.50,0.82],[0.32,0.96],[0.09,0.88]]],
+  '4': [[[0.41,0.95],[0.41,0.05],[0.07,0.66],[0.55,0.66]]],
+  '5': [[[0.50,0.05],[0.15,0.05],[0.12,0.44],[0.32,0.40],[0.50,0.57],[0.46,0.85],[0.26,0.96],[0.08,0.87]]],
+  '6': [[[0.45,0.05],[0.20,0.26],[0.11,0.62],[0.20,0.91],[0.39,0.96],[0.50,0.79],[0.43,0.57],[0.23,0.53],[0.11,0.63]]],
+  '7': [[[0.07,0.05],[0.53,0.05],[0.25,0.95]]],
+  '8': [[[0.31,0.05],[0.12,0.18],[0.21,0.44],[0.41,0.50],[0.50,0.23],[0.33,0.05],[0.13,0.20],[0.13,0.66],[0.30,0.95],[0.49,0.72],[0.42,0.52],[0.19,0.46],[0.10,0.68],[0.23,0.92],[0.41,0.95]]],
+  '9': [[[0.49,0.35],[0.30,0.50],[0.12,0.35],[0.16,0.09],[0.37,0.03],[0.51,0.18],[0.46,0.44],[0.33,0.95]]],
+};
+
+// one stroke, one weight: a wedge entry, a body, a tapered exit, and a contour that is not a curve
+function brushStroke(g, pts, w, px, py, unit, jitter) {
+  const S = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+    const n = 9;
+    for (let k = 0; k < n; k++) S.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  S.push(pts[pts.length - 1]);
+  const L = [], R = [];
+  for (let i = 0; i < S.length; i++) {
+    const t = i / (S.length - 1);
+    const taper = Math.min(1, Math.min(t, 1 - t) / 0.16);
+    const ww = w * (0.32 + 0.68 * taper) * unit;
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const nx = -dy, ny = dx;
+    const jx = (jitter(i) - 0.5) * 1.4, jy = (jitter(i + 99) - 0.5) * 1.4;
+    const cx = px + S[i][0] * unit + jx, cy = py + S[i][1] * unit + jy;
+    L.push([cx + nx * ww / 2, cy + ny * ww / 2]);
+    R.push([cx - nx * ww / 2, cy - ny * ww / 2]);
+  }
+  g.beginPath();
+  g.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i < L.length; i++) g.lineTo(L[i][0], L[i][1]);
+  for (let i = R.length - 1; i >= 0; i--) g.lineTo(R[i][0], R[i][1]);
+  g.closePath();
+  g.fill();
+}
+
 const cutCache = new Map();
-// The year is not a label beside the stroke: it is the same pigment, laid by the same hand, worn by
-// the same two hundred years. So it is drawn in the stroke's own pale paint with a soft shadow under
-// it and an edge that breaks up with wear - and a year that is worn far enough is almost nothing.
 function yearTexture(year, wear = 0.35) {
   const key = `${year}_${wear.toFixed(2)}`;
   if (cutCache.has(key)) return cutCache.get(key);
@@ -355,53 +400,42 @@ function yearTexture(year, wear = 0.35) {
   c.width = 768; c.height = 224;
   const g = c.getContext('2d');
   g.clearRect(0, 0, c.width, c.height);
-  const txt = String(year);
-  g.font = '700 186px "Times New Roman", Georgia, serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  // The numerals are paint, so they are not drawn once as type and given a shadow: type has crisp
-  // edges and clean curves, and a crisp edge is what makes a number read as a label. The figure is
-  // laid several times with a wandering hand, so its contour is ragged and the paint skips; it pools
-  // where the brush stopped; and it wears exactly as the stroke it belongs to wears.
   let seed = 8811 + year;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
   const a = Math.max(0.10, 0.96 - 0.85 * wear);
-  // the shadow the paint throws on the stone, a hair below and soft
+  const txt = String(year);
+  const unit = 168;                       // the numeral's height in canvas pixels
+  const boxW = 0.60 * unit, gapW = 0.15 * unit;
+  const totalW = txt.length * boxW + (txt.length - 1) * gapW;
+  const x0 = 384 - totalW / 2;
+  const y0 = 112 - unit / 2;
+  // the shadow the paint throws on the stone
   g.save();
-  g.filter = 'blur(2px)';
+  g.filter = 'blur(2.5px)';
   g.fillStyle = 'rgba(30,24,18,0.50)';
-  g.fillText(txt, 387, 121);
+  for (let i = 0; i < txt.length; i++) {
+    for (const st of (DIGIT_STROKES[txt[i]] || [])) brushStroke(g, st, 0.135, x0 + i * (boxW + gapW) + 4, y0 + 5, unit, rnd);
+  }
   g.restore();
-  // the paint: five wandering passes, each a little off, so no edge is true
-  for (let pass = 0; pass < 5; pass++) {
-    const dx = (rnd() - 0.5) * 5, dy = (rnd() - 0.5) * 4;
-    const pa = pass === 0 ? a : a * (0.22 + rnd() * 0.22);
-    g.fillStyle = `rgba(233,227,211,${pa.toFixed(3)})`;
-    g.fillText(txt, 384 + dx, 112 + dy);
+  // the paint, in the stroke's pigment, one brush
+  g.fillStyle = `rgba(233,227,211,${a.toFixed(3)})`;
+  for (let i = 0; i < txt.length; i++) {
+    for (const st of (DIGIT_STROKES[txt[i]] || [])) brushStroke(g, st, 0.135, x0 + i * (boxW + gapW), y0, unit, rnd);
   }
-  // pooling where the brush stopped: a slightly fatter, brighter patch at one or two stroke ends
-  for (let k = 0; k < 2; k++) {
-    const px = 384 + (rnd() - 0.5) * 240, py = 112 + (rnd() - 0.5) * 120;
-    g.fillStyle = `rgba(240,235,220,${(a * 0.85).toFixed(3)})`;
-    g.beginPath(); g.ellipse(px, py, 3 + rnd() * 5, 2 + rnd() * 3, rnd() * 3, 0, Math.PI * 2); g.fill();
+  // pooling where the brush stopped
+  g.fillStyle = `rgba(240,235,220,${(a * 0.8).toFixed(3)})`;
+  for (let k = 0; k < 3; k++) {
+    g.beginPath();
+    g.ellipse(x0 + rnd() * totalW, y0 + rnd() * unit, 2 + rnd() * 4, 1.5 + rnd() * 3, rnd() * 3, 0, Math.PI * 2);
+    g.fill();
   }
-  // the paint skips at the edges: fine speckle taken out of the figure
+  // the paint skips: speckle taken out of the figure, more of it the more worn the stroke
   g.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 260; i++) {
-    g.fillStyle = `rgba(0,0,0,${(0.15 + rnd() * 0.5).toFixed(2)})`;
-    g.fillRect(rnd() * 768, rnd() * 224, 1 + rnd() * 5, 1 + rnd() * 3);
+  for (let i = 0; i < 220 + Math.round(wear * 320); i++) {
+    g.fillStyle = `rgba(0,0,0,${(0.15 + rnd() * 0.55).toFixed(2)})`;
+    g.fillRect(rnd() * 768, rnd() * 224, 1 + rnd() * 4, 1 + rnd() * 3);
   }
   g.globalCompositeOperation = 'source-over';
-  // wear: the paint is scrubbed off in patches, so the numeral is broken rather than faded
-  if (wear > 0.15) {
-    let seed = 3311 + year;
-    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
-    g.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < Math.round(wear * 90); i++) {
-      g.fillStyle = `rgba(0,0,0,${(0.25 + rnd() * 0.6).toFixed(2)})`;
-      g.fillRect(rnd() * 768, rnd() * 224, 4 + rnd() * 26, 3 + rnd() * 12);
-    }
-    g.globalCompositeOperation = 'source-over';
-  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
