@@ -26,7 +26,7 @@
    "Mesh[2]": 23984,
    "Mesh[3]": 22406,
    "Mesh[7]": 590,
-   "quayWall/runoffOverlay": 78480,
+   "quayWall/runoffOverlay": 78396,
    "Group[8]/Mesh[5]": 332,
    "Group[8]/Mesh[1]": 952,
    "Group[8]/Mesh[13]": 33,
@@ -39,11 +39,12 @@
    "Group[8]/Mesh[4]": 13,
    "Group[8]/Mesh[7]": 15,
    "Group[8]/Mesh[8]": 13,
-   "Group[10]/Mesh[0]": 1227,
-   "Group[11]/Mesh[2]": 31,
-   "Group[11]/Mesh[1]": 58,
-   "Group[11]/Mesh[0]": 91,
-   "Group[10]/Mesh[3]": 37,
+   "Group[11]/Mesh[0]": 1227,
+   "ledgeTopSilt": 84,
+   "Group[12]/Mesh[2]": 31,
+   "Group[12]/Mesh[1]": 58,
+   "Group[12]/Mesh[0]": 91,
+   "Group[11]/Mesh[3]": 37,
    "quayWall/stone_7_144": 3
   },
   "90": {
@@ -56,12 +57,13 @@
   "191": {
    "Mesh[7]": 2565,
    "Mesh[3]": 2565,
-   "quayWall/runoffOverlay": 116644,
+   "quayWall/runoffOverlay": 116220,
    "Group[8]/Mesh[1]": 3247,
    "Group[8]/Mesh[13]": 163,
-   "Group[8]/Mesh[0]": 4166,
+   "Group[8]/Mesh[0]": 2164,
    "Group[8]/Mesh[2]": 135,
-   "Group[8]/Mesh[3]": 115
+   "Group[8]/Mesh[3]": 115,
+   "ledgeTopSilt": 2426
   }
  },
  "history": [
@@ -124,6 +126,11 @@
    "at": "2026-12-20T13:20:41.867Z",
    "head": "9f535ee",
    "reason": "chipped arris 9f535ee: line sd 2.1->10.7, mean 172.1->160.4"
+  },
+  {
+   "at": "2026-12-20T13:46:56.316Z",
+   "head": "fc4d6b0",
+   "reason": "silt on the ledge top e7eba29: line 173.6/6.0 -> 149.1/30.6, tongues deeper"
   }
  ]
 }
