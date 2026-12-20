@@ -134,8 +134,12 @@ Claim: the stones' joints and arrises carry the wall at close range, not only th
 Numbers: across a vertical scanline over 0.5 m of wall, the count of distinct edges and the mean
 luminance step across them, in shot 191.
 
-Control: the same count and step in shot 84 at eight metres, where the wall does read. If 191 comes out
-far below 84 the wall still only exists at one distance, whatever it looks like at 191 in isolation.
+Control, two of them. First, the same count and step in shot 84 at eight metres, where the wall does
+read: if 191 comes out far below 84 the wall still only exists at one distance, whatever it looks like
+at 191 in isolation. Second, and this one pins the count to the geometry rather than to static: the
+number of edges in that half metre must match the number of course joints the wall actually has there,
+taken from the scene, not from the frame. Noise is edges, so a count that rises without the geometry
+rising is texture being paid in static rather than masonry, and it fails.
 
 ### 8. The ledge's face is not empty
 
