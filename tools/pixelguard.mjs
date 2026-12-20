@@ -7,7 +7,7 @@
 //   node tools/pixelguard.mjs shots.json --bless    accept the current counts as the baseline
 //   node tools/pixelguard.mjs shots.json --tol 0.3  allow a 30 % change before failing
 import puppeteer from 'puppeteer';
-import http from 'http'; import fs from 'fs'; import path from 'path';
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { execSync } from 'child_process';
 const ROOT = process.cwd();
 const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.hdr':'application/octet-stream','.ttf':'font/ttf' };
 const server = http.createServer((req,res)=>{ const p=path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
@@ -17,6 +17,8 @@ await new Promise(r=>server.listen(8613,r));
 const args = process.argv.slice(2);
 const shotsPath = args.find(a => !a.startsWith('--'));
 const bless = args.includes('--bless');
+const reasonArg = args.indexOf('--reason');
+const reason = reasonArg >= 0 ? args[reasonArg + 1] : null;
 const tolArg = args.indexOf('--tol');
 const tol = tolArg >= 0 ? Number(args[tolArg + 1]) : 0.25;
 const BASE = path.join(ROOT, 'tools/guards/pixels.json');
@@ -46,12 +48,22 @@ for (const s of shots) {
 if (pageErrors.length) { console.log('FAIL  page errors: ' + pageErrors.slice(0,3).join(' / ')); failed++; }
 
 if (bless) {
+  // a guard that re-blesses itself is a rubber stamp with a log. Accepting a new baseline is a
+  // deliberate act: it needs a written reason, and the reason is recorded with the commit it was
+  // taken at, so the next person can see what was accepted and why.
+  if (!reason || reason.length < 10) {
+    console.log('refusing to bless without a reason: pass --reason "why this build is the one to hold to"');
+    process.exit(1);
+  }
+  const head = execSync('git rev-parse --short HEAD').toString().trim();
   fs.mkdirSync(path.dirname(BASE), { recursive: true });
   const prev = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE,'utf8')) : {};
-  fs.writeFileSync(BASE, JSON.stringify({ ...prev, ...now }, null, 1));
-  console.log(`blessed ${Object.keys(now).length} shot(s) into ${path.relative(ROOT, BASE)}`);
+  const shotsBase = { ...(prev.shots || {}), ...now };
+  const history = [...(prev.history || []), { at: new Date().toISOString(), head, reason }];
+  fs.writeFileSync(BASE, JSON.stringify({ shots: shotsBase, history }, null, 1));
+  console.log(`blessed ${Object.keys(now).length} shot(s) at ${head}: ${reason}`);
 } else if (fs.existsSync(BASE)) {
-  const base = JSON.parse(fs.readFileSync(BASE,'utf8'));
+  const base = JSON.parse(fs.readFileSync(BASE,'utf8')).shots || {};
   for (const key of Object.keys(now)) {
     const b = base[key];
     if (!b) { console.log(`shot ${key}: no baseline (run --bless)`); continue; }
