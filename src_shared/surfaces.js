@@ -1248,10 +1248,10 @@ export function ledgeTopSilt({ x0 = 0.18, x1 = 1.30, zWall = 0.347, zLip = 0.747
   g.globalCompositeOperation = 'destination-out';
   let tx = -0.04 + rr() * 0.08;
   while (tx < spanM + 0.04) {
-    const w = 0.020 + Math.pow(rr(), 1.5) * 0.105;
+    const w = 0.018 + Math.pow(rr(), 1.5) * 0.130;
     const reach = depthM * (0.30 + Math.pow(rr(), 0.8) * 0.78);
     const drift = (rr() - 0.5) * 0.10;
-    const strength = 0.30 + rr() * 0.35;
+    const strength = rr() < 0.28 ? 1.0 : 0.45 + rr() * 0.40;
     const grd = g.createLinearGradient(0, 0, 0, zPx(reach));
     grd.addColorStop(0.00, `rgba(0,0,0,${strength.toFixed(3)})`);
     grd.addColorStop(0.45, `rgba(0,0,0,${strength.toFixed(3)})`);
@@ -1267,7 +1267,7 @@ export function ledgeTopSilt({ x0 = 0.18, x1 = 1.30, zWall = 0.347, zLip = 0.747
       const w2 = w * (0.35 + rr() * 0.4), off = (rr() - 0.5) * 0.05;
       g.fillRect((tx + off - w2 / 2) * PX, 0, w2 * PX, zPx(reach * (0.5 + rr() * 0.4)));
     }
-    tx += 0.035 + Math.pow(rr(), 1.25) * 0.19;
+    tx += 0.030 + Math.pow(rr(), 1.25) * 0.16;
   }
   // and the depth of the silt itself varies along the wall: some bays collect, some are scoured bare,
   // which is what breaks the seam into a line of unequal darkness instead of a drawn stripe

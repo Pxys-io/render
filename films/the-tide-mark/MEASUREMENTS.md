@@ -151,7 +151,24 @@ below two thirds. It is a black wedge by the test above, and the pass has not to
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
-### 6. The joint at the ledge's top is a joint, not a line### 6e. Run lengths: a worn edge, not a dash pattern
+### 6. The joint at the ledge's top is a joint, not a line### 6f. The silt, measured where it can be seen
+
+Shot 84 cannot measure the top surface: it is one to two pixels there, and the peak per column in those
+rows is the stone above the silt, not the silt. The measurement belongs in shot 191, where the top is a
+large surface. There, along x 760-1060 at three depths:
+
+- row 1180 (deep, against the wall): dark runs 81, 18, 11, 6, 4; light runs 66, 36, 34, 24, 16, 4
+- row 1210 (mid): dark runs 31, 5, 5, 5, 5, 5, 4, 2; light runs 79, 49, 33, 19, 16, 15, 15, 4
+- row 1240 (near the lip): dark runs 44, 3, 1; light runs 141, 72, 33, 6
+
+Long-tailed on both sides in the deep and mid bands, which is an interrupted deposit rather than a
+stripe. The one clustered set is the mid-band dark runs at 5, which are the tails of the tongues - even
+widths there are the thing to fix next, not the depth.
+
+Shot 84's control still stands for the line as a whole: silt 149.1/30.6 against the same rows on the
+wall at 173.6/6.0.
+
+### 6e. Run lengths: a worn edge, not a dash pattern
 
 The spread alone cannot tell a broken edge from a striped one, because a regular alternation of two
 values has a large spread and is still a pattern. So threshold the peak brightness per column along the
