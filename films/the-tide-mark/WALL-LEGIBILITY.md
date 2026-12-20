@@ -87,10 +87,48 @@ with real gaps was the fix, and losing eight of the sixteen was the cost of it.
 the water in front of it, the dusk sky from the same HDRI the films use, and the camera at 9.2 m
 and 30 degrees. `tools/tidestill.mjs` renders a still of it through that scene.
 
-The first still says the harness was too kind. At 50 px, in the film's own light, the band is
-**darker** than the lines above it: contrast between the wall's lower and upper third is -16 levels
-at the key and -4 at the 55% dusk key. The mass does not read as the heaviest thing in the frame;
-the clean lines do. This is the inversion to fix, and it is not a number to tune in the harness.
+The first still said the harness was too kind: at 50 px, in the film's own light, the band measured
+**darker** than the lines above it, -16 levels at the key and -4 at dusk. That reading was wrong,
+and so is the commit message on `72f1f9e`, which repeats it.
+
+**Correction of record.** The band was never failing and there was no inversion. The measuring
+script built its rectangles from a pixel-per-metre 3.4 times too large, so the lower-third
+rectangle ran off the bottom of the image and wrapped around to the top of it: the "lower third"
+was the sea and the sky, not the wall. The wall was fine; the ruler was not. The measuring helper
+now raises if any rectangle is outside the image or has a non-positive extent, so a rectangle that
+leaves the frame can never again be reported as a number. The helper is `tools/measure.py`
+(`check_rect`, `rect_mean`, `row_band`), and every figure below comes from it.
 
 Not yet in the frame: the year cuts, the dressing, the timeline, and the film's own grade. The sky
 in these stills reads flat because the still harness captures the scene before the post chain runs.
+
+## The rake, and the paint as a skin
+
+The key is raked across the wall from the left, close in and past the near end, with physical decay
+so the far end of the wall is lit by less of it than the near end. The paint gained relief: every
+remembered line and the hero carry a short shadow quad under the lower edge of the stroke
+(`ribbonShadow()` in `src_shared/surfaces.js`), so the stroke is a skin standing a few millimetres
+off the stone with a shadow on its lee side, and the stroke's own feathered end is where the brush
+ran out. The shadow is deliberately absent from the 64-stroke band: at 50 px overlapping dark
+strips inside a dense mass read as black slabs.
+
+Measured in the film's own scene, camera 9.2 m, 30 degrees, wall band 1324 px tall at 1080 and
+downsampled to 50 px:
+
+| lighting | 1080 upper | 1080 lower | contrast | 50 px upper | 50 px lower | contrast |
+| --- | --- | --- | --- | --- | --- | --- |
+| key | 86 | 135 | **+49** | 88 | 136 | **+48** |
+| key at 55% (dusk) | 39 | 84 | **+45** | 40 | 85 | **+45** |
+
+Across the wall (mean of the whole wall height, left third / middle / right third): key 108 / 108 /
+99, a falloff of **+9** from near end to far end; dusk 54 / 58 / 55, **-1**.
+
+## What is still open
+
+- **The wall reads as a surface, not yet as near and far.** The relief and the raking key give it a
+  surface, but the across-the-wall falloff measures 9 levels at the key and none at dusk. Raising
+  the key to get it costs the band its contrast (+49 falls to +33 at 2.6x), so the fix is a second,
+  tighter source at the near end rather than more of the same key.
+- The water carries no reflection of the wall.
+- The coping meets the sky in a hard line, with no atmosphere above it.
+- The year cuts are not on the wall, and nothing is dressed on it.

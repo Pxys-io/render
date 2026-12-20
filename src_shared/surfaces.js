@@ -151,9 +151,11 @@ export function strokeRibbon(opts = {}) {
     // rotate the whole stroke about its own centre: a painted line is never level
     positions.push(along * ca - yTop * sa, along * sa + yTop * ca);
     positions.push(along * ca - yBot * sa, along * sa + yBot * ca);
-    // the edge of a wet stroke is thinner than its middle, so it is a little darker there
-    colours.push(shadeStroke * 0.86, shadeStroke * 0.86, shadeStroke * 0.86);
-    colours.push(shadeStroke * 1.0, shadeStroke * 1.0, shadeStroke * 1.0);
+    // the edge of a wet stroke is thinner than its middle, so it is a little darker there, and the
+    // feathered end where the brush ran out holds less paint than the body
+    const feathered = u > 0.78 ? 1 - 0.16 * ((u - 0.78) / 0.22) : 1;
+    colours.push(shadeStroke * 0.86 * feathered, shadeStroke * 0.86 * feathered, shadeStroke * 0.86 * feathered);
+    colours.push(shadeStroke * 1.0 * feathered, shadeStroke * 1.0 * feathered, shadeStroke * 1.0 * feathered);
     if (i > 0) {
       const a = (i - 1) * 2;
       indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
@@ -180,6 +182,37 @@ export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
   g.setIndex(ribbon.indices);
+  return g;
+}
+
+// paint is a skin, not a decal: a stroke stands a few millimetres proud of the stone and drops a
+// shadow on its lee side. Without it a wall of whitewash reads as a flat wash however bright it is.
+export function ribbonShadow(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31, dropM = 0.006, shade = 0.34 } = {}) {
+  const n = ribbon.positions.length / 2;
+  const pos = new Float32Array(n * 6);
+  const col = new Float32Array(n * 6);
+  const idx = [];
+  for (let i = 0; i < n; i++) {
+    const x = xMetres + ribbon.positions[i * 2];
+    const yb = yMetres + ribbon.positions[i * 2 + 1];
+    pos[i * 6 + 0] = M(x); pos[i * 6 + 1] = M(yb); pos[i * 6 + 2] = M(faceZ) - 0.0008;
+    pos[i * 6 + 3] = M(x); pos[i * 6 + 4] = M(yb - dropM); pos[i * 6 + 5] = M(faceZ) - 0.0008;
+    const u = i / (n - 1);
+    // the shadow is deepest under the body of the stroke and fades where the paint thins out
+    const k = shade * (0.45 + 0.55 * Math.min(1, Math.sin(Math.PI * u) * 2.0));
+    for (let v = 0; v < 2; v++) { col[i * 6 + v * 3] = k; col[i * 6 + v * 3 + 1] = k; col[i * 6 + v * 3 + 2] = k; }
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const nrm = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) nrm[i * 3 + 2] = 1;
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setIndex(idx);
   return g;
 }
 
@@ -229,6 +262,15 @@ export function paintLine(opts = {}) {
   bodyMesh.userData.paint = true;
   group.add(bodyMesh);
   parts.push(bodyMesh);
+
+  // the paint stands proud of the stone: a shadow on its lee side is what makes it a skin
+  const shadowMesh = new THREE.Mesh(
+    ribbonShadow(body, { xMetres, yMetres, faceZ: faceZ + 0.0016, dropM: Math.min(0.0025, Math.max(0.0012, thicknessM * 0.08)), shade: 0.52 }),
+    mat);
+  shadowMesh.name = `line_${year}_shadow`;
+  shadowMesh.userData.paint = true;
+  shadowMesh.userData.shadow = true;
+  group.add(shadowMesh);
 
   for (const b of bristleRibbons({ lengthM, thicknessM, seed, shade, count: 2 })) {
     const m = new THREE.Mesh(

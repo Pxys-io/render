@@ -54,8 +54,12 @@ water.receiveShadow = true; scene.add(water);
 // ---------------------------------------------------------------- the light
 // the key sits low over the water, behind the camera's shoulder, so the paint catches and the stone
 // between the marks stays dark: the whole film is one hour of light and this is it.
-const key = new THREE.DirectionalLight(0xffd0a8, 2.1);
-key.position.set(-7, 5.5, 14);
+// the key rakes ACROSS the wall from one end, not down it: it sits low and far to the left, so the
+// courses catch on their edges and the wall has a near end and a far end instead of one flat value.
+const key = new THREE.SpotLight(0xffd0a8, 900, 90, 1.0, 0.85, 2.0);
+key.position.set(-11.0, 3.4, 8.5);
+key.target.position.set(2.5, 1.4, 0);
+scene.add(key.target);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 key.shadow.camera.left = -12; key.shadow.camera.right = 12;
@@ -63,7 +67,11 @@ key.shadow.camera.top = 8; key.shadow.camera.bottom = -3;
 key.shadow.camera.near = 1; key.shadow.camera.far = 40;
 key.shadow.bias = -0.0006;
 scene.add(key);
-scene.add(new THREE.HemisphereLight(0x4a5560, 0x1a1a18, 0.25));
+scene.add(new THREE.HemisphereLight(0x93a8c8, 0x2a2620, 0.18));
+// a dim cool fill from the water side so the far end of the wall is not black
+const fill = new THREE.DirectionalLight(0x8fa6b8, 0.35);
+fill.position.set(8, 2.0, 12);
+scene.add(fill);
 
 // ---------------------------------------------------------------- the sky
 const HDRI_FILE = '/assets/hdri/qwantani_sunset_puresky_1k.hdr';
