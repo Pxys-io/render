@@ -375,11 +375,13 @@ float limeNoise(vec2 p) {
     // it is paint. The average coverage is the same; the rim cannot happen, because nothing is blended.
     float cov = a * endFade;
     if (${ALPHA1 ? 'false' : 'true'}) {
-      // the cut is made on the stone's own tooth, not on a screen-space sequence: an ordered dither
-      // reads as a dotted line round the stroke, which is just a different sticker outline. Biting the
-      // edge with the tooth gives irregular bites at the scale the frame resolves, so the paint ends
-      // where the stone is rough rather than on a ruled contour.
-      if (cov < tooth) discard;
+      // The cut is made on noise at a scale the frame RESOLVES, not on the stone's fine tooth: the fine
+      // tooth is gated off beyond a metre or two, so at eight metres it is a constant and the cut
+      // becomes a smooth iso-contour of the coverage ramp, which is the three-pixel feather. 18 mm and
+      // 5 mm features are six pixels and two pixels at eight metres, so the edge stays hard and ragged
+      // at any distance, and a screen-space dither is not used because that reads as a dotted outline.
+      float cutN = limeNoise(vLimePos.xy * 55.0) * 0.62 + limeNoise(vLimePos.xy * 190.0) * 0.38;
+      if (cov < cutN) discard;
     }
     // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
     // through it as a value change, at a scale big enough to survive the distance to the camera
@@ -387,7 +389,12 @@ float limeNoise(vec2 p) {
     // and a stone-scale variation that survives any distance, so the field is not one flat colour
     // across a wall of two hundred different stones
     float stoneScale = limeNoise(vLimePos.xy * 1.9) * 0.6 + limeNoise(vLimePos.xy * 4.6) * 0.4;
-    diffuseColor.rgb *= (0.84 + 0.30 * tooth) * (0.90 + 0.20 * stoneScale);
+    // a mid scale that the frame still resolves at eight metres: 18 mm features are about six pixels
+    // there, so the stone's tooth shows through the paint film at distance instead of averaging away.
+    // Without it the paint is one even tone edge to edge, which is what makes it read as a piece of
+    // something lying on the wall rather than lime sunk into it.
+    float midTooth = limeNoise(vLimePos.xy * 55.0) * 0.65 + limeNoise(vLimePos.xy * 130.0) * 0.35;
+    diffuseColor.rgb *= (0.82 + 0.26 * midTooth) * (0.88 + 0.24 * stoneScale) * (0.94 + 0.12 * tooth);
     // where the paint is thinnest the stone's own surface comes through it. This has to be patches and
     // not a gradient: a gentle variation is invisible in the frame, and a patch of wall where a stone's
     // arris reads through the lime is the thing that stops the field reading as suede.
