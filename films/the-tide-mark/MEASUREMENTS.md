@@ -126,6 +126,21 @@ What is zero is its LIT shading - and a hemisphere light cannot give zero to a f
 which leaves the third candidate: the shadow term being applied where it should not be, i.e. ambient
 being multiplied by the shadow map somewhere in that material's shader.
 
+### 5c. Closed: the end face is stone in shadow, at 858ee65
+
+A black wedge has a floor near nothing and almost no spread. A shadowed stone has a floor well above
+nothing and grain across it. Fifth percentile and interquartile range, shot 191:
+
+- end face: p5 39.0, IQR 11.0, mean 63.6
+- wall's shadowed band: p5 61.0, IQR 57.0, mean 119.2
+- ledge's lit front face: p5 102.0, IQR 28.0, mean 138.3
+
+The floor at 39 is the result that matters: nothing in the face is near zero any more. The raw spread
+comparison is not like for like - the wall's band spans a vertical gradient, so its IQR is mostly that
+gradient - so the spread is read against the lit front face scaled to the face's own luminance: 28 x
+(63.6/138.3) = 12.9 against the face's 11.0. Same family. Item 5 is closed on the floor and the
+scaled spread, not on the 0.6 ratio, which compared two surfaces that do not face the same way.
+
 ### 5a. Baseline, shot 191, at 899278d
 
 The ledge's end face reads 34.0 against 137.1 for the front face of the same block: a ratio of 0.25.

@@ -12,6 +12,11 @@ a coincidence, it is a property of this renderer, so it goes first.
    face. An unlit flat material over the whole ledge puts the same face at 98.8 against 104.9, so the
    surface, its colour and its map are all correct and only the lit shading is zero.
 
+4. **A value that is right and not connected.** The bounce light was created with the right colour, the
+   right intensity and the right position, and never added to the scene: `new THREE.PointLight(...)` with
+   no `scene.add`. Every number about it was identical to the run without it. The question is not only
+   "is the value right" but "is the value in the scene".
+
 ## The order to check in
 
 - **Before believing any value: measure what it does to the frame.** A number in the code is a claim, not
