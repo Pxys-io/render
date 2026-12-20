@@ -16,7 +16,8 @@ const info=await page.evaluate(async()=>{
   const base={x:0,z:0,rotY:0,skin:'#e0ac69',bottomColor:'#2b3a55',shoeColor:'#1e1e22',shoes:'sneakers',
     topColor:'#c0392b',topAccent:'#eeeeee',pattern:'plain',top:'shirt',bodyShape:'default',torsoW:1.0,limbT:1.0,
     bottom:'pants',headShape:'classicCyl',hair:'short',hairColor:'#2a1a0a',hairTip:'#2a1a0a',
-    hat:'none',hatColor:'#333333',hatAccent:'#999999',accessory:'none'};
+    hat:'none',hatColor:'#333333',hatAccent:'#999999',accessory:'none',
+    mouthShape:'serious',browShape:'none',noseShape:'none'};
   const father=Object.assign({},base,{x:0.55,z:26.6,rotY:186,height:0.76,headS:0.95,limbT:1.0,torsoW:1.02,bodyShape:'default',
     topColor:'#2f3b52',bottomColor:'#2a2a30',hairColor:'#22150c',hair:'short'});
   const boy=Object.assign({},base,{x:-0.62,z:26.35,rotY:172,height:0.50,headS:1.30,limbT:0.94,torsoW:0.86,bodyShape:'slim',
