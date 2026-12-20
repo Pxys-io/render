@@ -1664,7 +1664,10 @@ function updateWorld(t,o={}){
     // shadow of its own to throw. Measured per shot: at 45 degrees 68 of 104 sampled subjects are
     // clear, at 60 degrees 85, and above 80 the sun is overhead and the long shadow is gone. 60 is
     // the compromise main picked. The azimuth is the rig's and never moves.
-    if(world.visible){
+    // Any exterior set, not just the street: the city shots hide `world` and show `city`, and gating
+    // on world alone left them at the rig's 41.8 degrees, which is why the figure still had no shadow
+    // at 146.9 after the first pass of this fix.
+    if(world.visible || city.visible){
       const MIN_ELEV=Math.sin(60*Math.PI/180);
       const h=Math.hypot(dir.x,dir.z);
       if(dir.y<MIN_ELEV && h>1e-6){
