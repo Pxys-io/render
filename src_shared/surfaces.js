@@ -330,7 +330,8 @@ float limeNoise(vec2 p) {
     // resolve it, and averages to its mean where it cannot.
     float fw = max(fwidth(vLimePos.x), fwidth(vLimePos.y));
     float fineVis = 1.0 - smoothstep(0.0004, 0.0012, fw);
-    float toothFine = limeNoise(vLimePos.xy * 820.0) * 0.6 + limeNoise(vLimePos.xy * 190.0) * 0.4;
+    float toothFine = limeNoise(vLimePos.xy * 820.0) * 0.42 + limeNoise(vLimePos.xy * 190.0) * 0.33
+      + limeNoise(vLimePos.xy * 55.0) * 0.25;
     float tooth = mix(0.5, toothFine, fineVis);
     float fadePx = ${px.toFixed(2)} * (0.35 + 1.3 * tooth);
     fadePx = min(fadePx, halfWidthPx * 0.6);
@@ -343,7 +344,10 @@ float limeNoise(vec2 p) {
     // and a stone-scale variation that survives any distance, so the field is not one flat colour
     // across a wall of two hundred different stones
     float stoneScale = limeNoise(vLimePos.xy * 1.9) * 0.6 + limeNoise(vLimePos.xy * 4.6) * 0.4;
-    diffuseColor.rgb *= (0.84 + 0.30 * tooth) * (0.94 + 0.12 * stoneScale);
+    diffuseColor.rgb *= (0.84 + 0.30 * tooth) * (0.90 + 0.20 * stoneScale);
+    // where the paint is thinnest the stone's own surface comes through it: a patch of wall that shows
+    // its stones through the lime, which is what stops the field reading as suede
+    diffuseColor.a *= 0.86 + 0.14 * stoneScale;
   }`);
   };
   mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2);
@@ -355,10 +359,10 @@ float limeNoise(vec2 p) {
 // in the middle of a stroke and drops to nothing at both edges, so the strip is expanded across its
 // width into a shallow crown and the light finds a raised edge instead of a decal. The crown dies at
 // the ends, which is what a brush lifting leaves: a feather, not a square stop.
-export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 } = {}) {
+export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31, crownM = 0.0022 } = {}) {
   const n = ribbon.positions.length / 4;      // two edges, two coordinates
   const COLS = 5;
-  const CROWN = 0.0022;                 // metres of paint at the middle of a stroke
+  const CROWN = crownM;                 // metres of paint at the middle of a stroke
   const pos = new Float32Array(n * COLS * 3);
   const col = new Float32Array(n * COLS * 4);
   const uv = new Float32Array(n * COLS * 2);      // rgba: lime soaks into the stone at a stroke's edge
@@ -755,7 +759,7 @@ export function wallOfYears(opts = {}) {
 export function whitewashBand(opts = {}) {
   const {
     bottomM = 0.0, topM = 1.62, lengthM = 9.0, xMetres = 0,
-    marks = 16, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
+    marks = 12, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
   } = opts;
 
   const r = rng(seed);
@@ -786,12 +790,12 @@ export function whitewashBand(opts = {}) {
     for (const jy of joints) {
       // paint fills a joint: it bridges the groove, so what is left is a soft valley that is darker
       // only where the joint is deep enough to hold shadow - not a ruled line lying across the paint
-      rows.push({ y: jy - 0.055, k: 1.01 });
-      rows.push({ y: jy - 0.028, k: 0.93 });
-      rows.push({ y: jy - 0.014, k: 0.62 });
-      rows.push({ y: jy + 0.014, k: 0.78 });
-      rows.push({ y: jy + 0.030, k: 1.02 });   // paint pooled on the stone just above the joint
-      rows.push({ y: jy + 0.055, k: 1.0 });
+      rows.push({ y: jy - 0.030, k: 1.0 });    // the stone's arris turning into the gap
+      rows.push({ y: jy - 0.015, k: 0.86 });
+      rows.push({ y: jy - 0.005, k: 0.55 });   // the gap itself, bridged by paint
+      rows.push({ y: jy + 0.005, k: 0.70 });
+      rows.push({ y: jy + 0.016, k: 1.05 });   // paint pooled on the stone just above the joint
+      rows.push({ y: jy + 0.030, k: 1.0 });
     }
     // the top of the field is not a line: it thins over the last 100 mm, in tongues whose reach varies
     // along the wall, so some places are painted almost to the top and others gave up early
@@ -898,7 +902,7 @@ export function whitewashBand(opts = {}) {
     for (let k = 0; k < perCoat; k++) {
       // a surviving mark is a stroke, not a splinter: it has a body you can see at eight metres and a
       // crown that catches the light, so it reads as a different surface from the wash around it
-      const th = thicknessM * (1.2 + r() * 0.7) * (1.15 - 0.35 * (c / COATS));
+      const th = thicknessM * (1.8 + r() * 1.0) * (1.15 - 0.35 * (c / COATS));
       const len = upright
         ? Math.min(span * 0.4, 0.35 + r() * 0.4)
         : Math.min(1.3, 0.45 + r() * 0.85);
@@ -913,7 +917,9 @@ export function whitewashBand(opts = {}) {
         lengthM: len, thicknessM: th, seed: 500 + c * 97 + k * 13, shade,
         wobbleM: th * 0.16, angleDeg: coat.dir + (r() - 0.5) * 1.5,
       });
-      geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: coat.z }));
+      // a mark a few millimetres proud of the wash is a surface, not an object lying on it: the crown
+      // stays, the rim that threw a hard shadow along its lower edge does not
+      geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: coat.z, crownM: 0.0011 }));
       for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + c * 71 + k * 31, shade, count: len > 0.4 ? 1 : 0 })) {
         geos.push(ribbonGeometry(b.ribbon, { xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: coat.z + 0.0002 }));
       }
