@@ -152,7 +152,7 @@ export function quayWall(opts = {}) {
           const mapOne = grain.clone(); mapOne.needsUpdate = true;
           mapOne.offset.set(r(), r());
           stoneMatOne.map = mapOne;
-          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.028;
+          stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 2.5;
         }
         // a joint is not one width along a wall, and two runs that meet at a right angle read as a drawn
         // cross: the joint varies stone to stone and each stone sits a fraction off level and off plane
