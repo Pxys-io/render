@@ -86,6 +86,23 @@ export function quayWall(opts = {}) {
   body.castShadow = true; body.receiveShadow = true;
   body.name = 'wallBody';
   group.add(body);
+  // The stones stand 23 mm proud of the body, so a joint used to be a 23 mm deep, 12 mm wide slot and
+  // it went black. Mortar in a joint is 3 mm back from the stone face: shallow enough to take the light,
+  // and grey rather than a line.
+  const mortarMatFace = new THREE.MeshStandardMaterial({ color: new THREE.Color(mortarColour).multiplyScalar(1.18), roughness: 1 });
+  if (grain) {
+    const mg = grain.clone(); mg.needsUpdate = true; mg.repeat.set(lengthM * 2.2, heightM * 2.2);
+    mortarMatFace.map = mg;
+    mortarMatFace.bumpMap = mg; mortarMatFace.bumpScale = 0.006;
+  }
+  const mortarFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(M(lengthM), M(heightM)),
+    mortarMatFace
+  );
+  mortarFace.position.set(0, M(heightM / 2), M(thicknessM / 2) + 0.001 + M(0.045) / 2 - 0.003);
+  mortarFace.receiveShadow = true;
+  mortarFace.name = 'mortarFace';
+  group.add(mortarFace);
 
   // courses of stones, each course running bond (offset by half a stone from the one below)
   const stones = [];
@@ -114,11 +131,15 @@ export function quayWall(opts = {}) {
           stoneMatOne.map = mapOne;
           stoneMatOne.bumpMap = grain; stoneMatOne.bumpScale = 0.012;
         }
+        // a joint is not one width along a wall, and two runs that meet at a right angle read as a drawn
+        // cross: the joint varies stone to stone and each stone sits a fraction off level and off plane
+        const jm = jointM * (0.45 + r() * 1.25);
         const m = new THREE.Mesh(
-          new THREE.BoxGeometry(ww - M(jointM), M(courseH) - M(jointM), M(0.045)),
+          new THREE.BoxGeometry(ww - M(jm), M(courseH) - M(jm) + (r() - 0.5) * M(0.005), M(0.045)),
           stoneMatOne
         );
-        m.position.set((x0 + x1) / 2, y, faceZ);
+        m.position.set((x0 + x1) / 2 + (r() - 0.5) * M(0.004), y + (r() - 0.5) * M(0.003), faceZ + (r() - 0.5) * 0.0016);
+        m.rotation.z = (r() - 0.5) * 0.018;
         m.castShadow = true; m.receiveShadow = true;
         m.name = `stone_${c}_${stones.length}`;
         group.add(m);
