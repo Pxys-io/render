@@ -607,8 +607,8 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
     return g;
   }
   const hairTex = makeHairTexture(colorHex, tipHex || colorHex);
-  const mat = new THREE.MeshStandardMaterial({ map: hairTex, roughness: 0.42, metalness: 0.08 });
-  const strandOpts = { map: hairTex, roughness: 0.38, metalness: 0.08 };
+  const mat = new THREE.MeshStandardMaterial({ map: hairTex, roughness: 0.85, metalness: 0.0 });
+  const strandOpts = { map: hairTex, roughness: 0.82, metalness: 0.0 };
 
   // Hair cap sits strictly ABOVE forehead/eyes (y = 0.145, thetaLength = 0.46*PI -> bottom edge at y ~ 0.18!)
   if (hairStyle !== 'mohawk') {
@@ -635,7 +635,7 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
   // Crisp side temple locks (tucked behind cheeks, clear of eyes!)
   if (hairStyle !== 'mohawk' && hairStyle !== 'afro') {
     [-1, 1].forEach(s => {
-      addTaperedLock(g, [[s * 0.295, 0.17, 0.06], [s * 0.325, 0.04, 0.04], [s * 0.310, -0.10, 0.06]], 0.055, 0.028, colorHex, strandOpts);
+      addTaperedLock(g, [[s * 0.295, 0.20, 0.06], [s * 0.318, 0.145, 0.04], [s * 0.300, 0.105, 0.05]], 0.048, 0.022, colorHex, strandOpts);
     });
   }
 

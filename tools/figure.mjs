@@ -50,11 +50,12 @@ const info=await page.evaluate(async(a)=>{
   const dir=new THREE.Vector3(); S.cam.getWorldDirection(dir);
   const tGround=(0 - S.cam.position.y)/dir.y;
   const look=S.cam.position.clone().add(dir.multiplyScalar(Math.min(tGround,7.5)));
-  const fx=look.x-0.42, fz=look.z, bx=look.x+0.62, bz=look.z+0.30;
+  const fx=look.x-0.30, fz=look.z-0.55, bx=look.x+0.35, bz=look.z+0.55;
   const gyF=sp.y, gyB=sp.y;
   feet(F.root,fx,fz); feet(B.root,bx,bz);
   F.root.position.y=sp.y; B.root.position.y=sp.y;
-  F.root.rotation.y=sry; B.root.rotation.y=sry+0.06;
+  // a father and a son, not two models in a row: he is half a step ahead and turned back to him
+  F.root.rotation.y=sry+2.55; B.root.rotation.y=sry+0.10;
   const ad=(rig,gy)=>({group:rig.root, legL:rig.leftLeg.hip, legR:rig.rightLeg.hip,
     armL:rig.leftArm.sh, armR:rig.rightArm.sh,
     kneeL:rig.leftLeg.knee, kneeR:rig.rightLeg.knee,
@@ -67,13 +68,17 @@ const info=await page.evaluate(async(a)=>{
      kneeKids:F.leftLeg.knee.children.length, hipKids:F.leftLeg.hip.children.length,
      kneeChildTypes:F.leftLeg.knee.children.map(c=>c.type+':'+(c.isMesh?'mesh':'grp')).slice(0,6),
      hasWALK:typeof window.WALK}; }
-  F.root.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;} });
+  const matte=(root)=>{ root.traverse(o=>{ if(!o.isMesh||!o.material) return;
+    const ms=Array.isArray(o.material)?o.material:[o.material];
+    ms.forEach(m=>{ if(m.isMeshStandardMaterial){ m.roughness=Math.max(m.roughness,0.82); m.metalness=0.0; m.envMapIntensity=0.45; } });
+    o.castShadow=true; o.receiveShadow=true; }); };
+  matte(F.root); matte(B.root);
   B.root.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;} });
   S.scene.updateMatrixWorld(true);
-  if(a.side){ const c=S.cam; c.position.set(fx+3.2, 1.1, fz+0.2); c.lookAt(new THREE.Vector3(fx,1.0,fz)); c.fov=40; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
+  if(a.side){ const c=S.cam; c.position.set(fx+2.6, 0.62, fz+0.05); c.lookAt(new THREE.Vector3(fx,0.55,fz)); c.fov=46; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }
   S.renderer.render(S.scene,S.cam);
   const kF=F.root.position.clone();
-  return {look:[+look.x.toFixed(1),+look.z.toFixed(1)],srcH:+srcH.toFixed(2),h0F:+h0F.toFixed(2),h0B:+h0B.toFixed(2),fatherH:+hOf(F.root).toFixed(2), boyH:+hOf(B.root).toFixed(2), at:[+kF.x.toFixed(2),+kF.y.toFixed(2),+kF.z.toFixed(2)],
+  return {kneeL:+F.leftLeg.knee.rotation.x.toFixed(2), kneeR:+F.rightLeg.knee.rotation.x.toFixed(2), hipL:+F.leftLeg.hip.rotation.x.toFixed(2), hipR:+F.rightLeg.hip.rotation.x.toFixed(2), elbowL:+F.leftArm.elbow.rotation.x.toFixed(2), look:[+look.x.toFixed(1),+look.z.toFixed(1)],srcH:+srcH.toFixed(2),h0F:+h0F.toFixed(2),h0B:+h0B.toFixed(2),fatherH:+hOf(F.root).toFixed(2), boyH:+hOf(B.root).toFixed(2), at:[+kF.x.toFixed(2),+kF.y.toFixed(2),+kF.z.toFixed(2)],
     srcPos:[+sp.x.toFixed(2),+sp.y.toFixed(2),+sp.z.toFixed(2)], camY:+S.cam.position.y.toFixed(2), camXZ:[+S.cam.position.x.toFixed(1),+S.cam.position.z.toFixed(1)], dist:+Math.hypot(S.cam.position.x-sp.x,S.cam.position.z-sp.z).toFixed(1)};
 }, {t:T,ph:Number(process.argv[4]||0),diag:process.argv[5]==='diag',side:process.argv[5]==='side'});
 console.log('FIG '+JSON.stringify(info));
