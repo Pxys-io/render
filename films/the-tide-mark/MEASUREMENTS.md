@@ -151,7 +151,22 @@ below two thirds. It is a black wedge by the test above, and the pass has not to
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
-### 6. The joint at the ledge's top is a joint, not a line### 6d. The wire is the arris, and it is uniform by construction
+### 6. The joint at the ledge's top is a joint, not a line### 6e. Run lengths: a worn edge, not a dash pattern
+
+The spread alone cannot tell a broken edge from a striped one, because a regular alternation of two
+values has a large spread and is still a pattern. So threshold the peak brightness per column along the
+arris at the midpoint of its range and list the run lengths of lit and dark separately. A worn edge has a
+long tail on both sides; a pattern clusters around one length on both sides.
+
+Shot 84, x 660-850, threshold 150, 82 per cent of the columns lit:
+- lit runs, longest first: 67, 51, 13, 8, 7, 4, 4, 3 - mean 19.6, sd 23.3
+- dark runs, longest first: 15, 8, 3, 3, 2, 1, 1 - mean 4.7, sd 4.7
+
+Both spreads are at or above their means, so neither is clustered: two long intact stretches of 67 and 51
+columns, one 15-column bite and a scatter of small ones. That is a worn edge. A dash pattern would have
+had both sds well under both means.
+
+### 6d. The wire is the arris, and it is uniform by construction
 
 Raycasting (700, 955) in shot 84 - the brightest row in the ledge's own column range - returns a ledge
 block at (0.30, 0.88, 0.75) with normal (0, 0.01, 1): the top FRONT edge of the block, which carries the
