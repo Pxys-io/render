@@ -41,7 +41,7 @@ const quay = new THREE.Mesh(
 quay.position.set(0, -0.45, -4.4);
 quay.receiveShadow = true; scene.add(quay);
 
-const LAMP_X = 1.15;
+const LAMP_X = 0.55;
 // the water, from the wall out to the camera: the hold is from the water side
 const water = new THREE.Mesh(
   new THREE.PlaneGeometry(80, 80, 120, 120),
