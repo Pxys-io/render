@@ -18,7 +18,7 @@ const cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 200);
 // ones still separate, and one line standing above the lot
 let WALL = null, LINES = [], HERO = null, BAND = null;
 function build(opts = {}) {
-  const { individual = 16, lineThickness = 0.06, bandTop = 2.05, bandBottom = 0.15,
+  const { individual = 8, lineThickness = 0.028, bandTop = 2.05, bandBottom = 0.15,
           lineTop = 2.90, heroY = 3.12, heroLen = 5.6, heroThick = 0.11, mode = 'aged' } = opts;
   if (WALL) { scene.remove(WALL.group); }
   if (mode === 'lines') {

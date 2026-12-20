@@ -108,6 +108,101 @@ export function quayWall(opts = {}) {
   };
 }
 
+// ---------------------------------------------------------------- the brush
+//
+// A stroke of whitewash is not a rectangle and it is not a stack of rectangles. The brush goes down
+// hard, thins as it lifts, drags dry bristles past the body of the mark and leaves an end that is
+// not a straight line. So a stroke is a ribbon: a continuous strip whose top and bottom edges are
+// smooth functions of the distance along it, laid on the wall at a slightly different angle every
+// time, because a hand does not paint level.
+//
+// Ribbons are returned as geometry data (positions, shade per vertex, indices) so a test can read
+// the shape without a renderer, and a shot can merge a thousand of them into one mesh.
+export function strokeRibbon(opts = {}) {
+  const {
+    lengthM = 1.5, thicknessM = 0.05, seed = 3, shade = 1,
+    wobbleM = 0.004, angleDeg = null, samples = null,
+  } = opts;
+
+  const r = rng(seed);
+  const N = samples ?? Math.max(10, Math.min(240, Math.round(lengthM / 0.018)));
+  const angle = ((angleDeg ?? (r() - 0.5) * 1.8) * Math.PI) / 180;
+  const ca = Math.cos(angle), sa = Math.sin(angle);
+  const p1 = r() * 6.283, p2 = r() * 6.283;
+  const f1 = 1.1 + r() * 1.8, f2 = 3.5 + r() * 6.0;
+  const heaviest = 0.2 + r() * 0.55;
+  const shadeStroke = shade * (0.55 + r() * 0.45);
+
+  const positions = [];
+  const colours = [];
+  const indices = [];
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1);
+    const along = -lengthM / 2 + u * lengthM;
+    const wob = Math.sin(p1 + u * f1 * Math.PI) * wobbleM + Math.sin(p2 + u * f2 * Math.PI) * wobbleM * 0.3;
+    // down hard near `heaviest`, lifting at both ends: the stroke thins where the brush left
+    // a brush leaves a blunt, ragged end, not a point: the stroke stops where the brush lifted
+    const ends = 0.86 + 0.14 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, u))), 0.2);
+    const body = 0.82 + 0.18 * Math.exp(-Math.pow((u - heaviest) / 0.32, 2));
+    const raggedEnd = Math.min(u, 1 - u) < 0.05 ? (0.55 + 0.45 * r()) : 1;
+    const h = (thicknessM * 0.5) * ends * body * raggedEnd
+      * (1 + 0.12 * Math.sin(p2 + u * 9.1)) * (0.9 + 0.2 * r());
+    const yTop = wob + h, yBot = wob - h;
+    // rotate the whole stroke about its own centre: a painted line is never level
+    positions.push(along * ca - yTop * sa, along * sa + yTop * ca);
+    positions.push(along * ca - yBot * sa, along * sa + yBot * ca);
+    // the edge of a wet stroke is thinner than its middle, so it is a little darker there
+    colours.push(shadeStroke * 0.86, shadeStroke * 0.86, shadeStroke * 0.86);
+    colours.push(shadeStroke * 1.0, shadeStroke * 1.0, shadeStroke * 1.0);
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  return { positions, colours, indices, shade: shadeStroke, angleDeg: (angle * 180) / Math.PI, samples: N };
+}
+
+// a ribbon turned into a mesh on the wall face, one per stroke, so a group of them can be merged
+export function ribbonGeometry(ribbon, { xMetres = 0, yMetres = 0, faceZ = 0.31 } = {}) {
+  const g = new THREE.BufferGeometry();
+  const n = ribbon.positions.length / 2;
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    pos[i * 3] = M(xMetres + ribbon.positions[i * 2]);
+    pos[i * 3 + 1] = M(yMetres + ribbon.positions[i * 2 + 1]);
+    pos[i * 3 + 2] = M(faceZ);
+  }
+  const col = new Float32Array(ribbon.colours.length);
+  col.set(ribbon.colours);
+  const nrm = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) nrm[i * 3 + 2] = 1;
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setIndex(ribbon.indices);
+  return g;
+}
+
+// the bristle streaks a brush drags past the body of a mark
+export function bristleRibbons(opts = {}) {
+  const { lengthM = 1.5, thicknessM = 0.05, seed = 3, shade = 1, count = 2 } = opts;
+  const r = rng(seed + 977);
+  const out = [];
+  for (let b = 0; b < count; b++) {
+    const bl = lengthM * (0.22 + r() * 0.55);
+    const bx = -lengthM / 2 + r() * Math.max(0.001, lengthM - bl) + bl / 2;
+    const by = (r() - 0.5) * thicknessM * 1.35;
+    out.push({
+      ribbon: strokeRibbon({
+        lengthM: bl, thicknessM: thicknessM * 0.34, seed: seed + 100 + b * 7,
+        shade: shade * (0.45 + r() * 0.3), wobbleM: thicknessM * 0.12,
+      }),
+      xMetres: bx, yMetres: by,
+    });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- the paint lines
 //
 // A line is a height, a year and a coverage. Scrubbing is coverage going down; repainting is a new
@@ -115,29 +210,30 @@ export function quayWall(opts = {}) {
 export function paintLine(opts = {}) {
   const {
     yMetres = 2.0, year = 1962, thicknessM = 0.022, lengthM = 1.6, xMetres = 0,
-    wobbleM = 0.006, seed = 3, colour = 0xf2efe6, faceZ = 0.31,
+    wobbleM = 0.006, seed = 3, colour = 0xf2efe6, faceZ = 0.31, shade = 1,
   } = opts;
 
-  const r = rng(seed);
   const group = new THREE.Group();
   group.name = `paintLine_${year}`;
 
-  // hand-painted: a strip of segments, each nudged in height, so the line is uneven
-  const segs = Math.max(6, Math.round(lengthM / 0.09));
-  const segW = lengthM / segs;
-  const mat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.9, transparent: true, opacity: 1 });
+  const mat = new THREE.MeshStandardMaterial({
+    color: colour, roughness: 0.9, transparent: true, opacity: 1, vertexColors: true,
+    side: THREE.DoubleSide,
+  });
+
   const parts = [];
-  for (let i = 0; i < segs; i++) {
+  const body = strokeRibbon({ lengthM, thicknessM, seed, shade, wobbleM });
+  const bodyMesh = new THREE.Mesh(
+    ribbonGeometry(body, { xMetres, yMetres, faceZ: faceZ + 0.002 }), mat);
+  bodyMesh.name = `line_${year}_body`;
+  bodyMesh.userData.paint = true;
+  group.add(bodyMesh);
+  parts.push(bodyMesh);
+
+  for (const b of bristleRibbons({ lengthM, thicknessM, seed, shade, count: 2 })) {
     const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(M(segW * 1.02), M(thicknessM * (0.82 + r() * 0.36))),
-      mat
-    );
-    m.position.set(
-      M(xMetres - lengthM / 2 + (i + 0.5) * segW),
-      M(yMetres + (r() - 0.5) * 2 * wobbleM),
-      M(faceZ) + 0.002
-    );
-    m.name = `line_${year}_${i}`;
+      ribbonGeometry(b.ribbon, { xMetres: xMetres + b.xMetres, yMetres: yMetres + b.yMetres, faceZ: faceZ + 0.0022 }), mat);
+    m.name = `line_${year}_bristle`;
     m.userData.paint = true;
     group.add(m);
     parts.push(m);
@@ -152,7 +248,7 @@ export function paintLine(opts = {}) {
     setCoverage(t) {
       const c = Math.max(0, Math.min(1, t));
       line.coverage = c;
-      mat.opacity = 0.25 + 0.75 * c;
+      mat.opacity = 0.3 + 0.7 * c;
       parts.forEach((p, i) => {
         const keep = (i / parts.length) < c + 0.001;
         p.visible = c > 0.001 && (keep || (i % 3 === 0 && c > 0.35));
@@ -249,9 +345,13 @@ export function whitewashBand(opts = {}) {
   const r = rng(seed);
   const group = new THREE.Group();
   group.name = 'whitewashBand';
-  const mat = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.95, transparent: true, opacity: 0.92, vertexColors: true });
-  const quads = [];
+  const mat = new THREE.MeshStandardMaterial({
+    color: colour, roughness: 0.95, transparent: true, opacity: 0.95, vertexColors: true,
+    side: THREE.DoubleSide,
+  });
   const span = topM - bottomM;
+  const geos = [];
+  const strokeYs = [];
 
   // y sampling on a ladder whose steps grow geometrically: the base of the band is strokes laid on
   // top of each other until they are solid, and the top of the band is marks with bare stone between
@@ -265,7 +365,44 @@ export function whitewashBand(opts = {}) {
   let raw = 0;
   for (let i = 0; i < N; i++) raw += profile(i);
   const scale = span / raw;
-  const strokeYs = [];
+
+  // under the strokes there is a wash: the years that were painted over so often that nothing of
+  // them is left but paint. Its top edge is ragged, because it is where the repainting stopped.
+  {
+    const washTop = bottomM + (opts.washShare ?? 0.62) * span;
+    const segs = Math.max(20, Math.round(lengthM / 0.035));
+    const positions = [], colours = [], indices = [];
+    const shadeBase = 0.78;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const x = xMetres - lengthM / 2 + u * lengthM;
+      const top = washTop + (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
+      positions.push(x, bottomM - 0.06, 0);
+      positions.push(x, top, 0);
+      const sh = shadeBase * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.92 + r() * 0.16);
+      colours.push(sh * 0.9, sh * 0.9, sh * 0.9);
+      colours.push(sh, sh, sh);
+      if (i > 0) {
+        const a = (i - 1) * 2;
+        indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    const pos = new Float32Array(positions.length);
+    for (let i = 0; i < positions.length; i += 3) {
+      pos[i] = M(positions[i]); pos[i + 1] = M(positions[i + 1]); pos[i + 2] = M(faceZ) + 0.0012;
+    }
+    const col = new Float32Array(colours.length);
+    col.set(colours);
+    const nrm = new Float32Array(positions.length);
+    for (let i = 2; i < nrm.length; i += 3) nrm[i] = 1;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setIndex(indices);
+    geos.push(g);
+  }
+
   let yAt = bottomM;
   for (let i = 0; i < N; i++) {
     const step = profile(i) * scale;
@@ -274,20 +411,22 @@ export function whitewashBand(opts = {}) {
     yAt += step;
     strokeYs.push(y);
     const t = Math.max(0, Math.min(1, (y - bottomM) / span));
-    const th = thicknessM * (0.8 + r() * 0.4) * (1.1 - 0.3 * t);
+    const th = thicknessM * (0.85 + r() * 0.4) * (1.55 - 0.75 * t);
     // each stroke is its own run of wall, broken and uneven; at the top of the band the marks are
     // short, because a mark that survives on its own was never painted over
     const len = lengthM * (0.25 + r() * 0.75) * (1 - 0.5 * t);
     const x = xMetres + (r() - 0.5) * (lengthM - len);
-    const segs = Math.max(2, Math.round(len / 0.22));
-    const segW = len / segs;
-    for (let s = 0; s < segs; s++) {
-      quads.push({
-        x: x - len / 2 + (s + 0.5) * segW,
-        y: y + (r() - 0.5) * th * 0.5,
-        w: segW * 1.06,
-        h: th * (0.7 + r() * 0.6),
-      });
+    // some strokes hold their paint and some have weathered back to the stone
+    const shade = 0.66 + r() * 0.34;
+    const ribbon = strokeRibbon({
+      lengthM: len, thicknessM: th, seed: 500 + i * 13, shade,
+      wobbleM: th * 0.16, angleDeg: (r() - 0.5) * 1.4,
+    });
+    geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: faceZ + 0.0015 }));
+    for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + i * 31, shade, count: 2 })) {
+      geos.push(ribbonGeometry(b.ribbon, {
+        xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: faceZ + 0.0018,
+      }));
     }
   }
 
@@ -295,28 +434,10 @@ export function whitewashBand(opts = {}) {
   // stopping wherever the random sampling happened to end
   {
     const len = lengthM * 0.22;
-    const segs = Math.max(2, Math.round(len / 0.22));
-    for (let s = 0; s < segs; s++) {
-      quads.push({
-        x: xMetres - len / 2 + (s + 0.5) * (len / segs),
-        y: topM - thicknessM * 0.25,
-        w: (len / segs) * 1.06, h: thicknessM * 0.55,
-      });
-    }
+    const ribbon = strokeRibbon({ lengthM: len, thicknessM: thicknessM * 0.55, seed: 4242, shade: 0.6, wobbleM: thicknessM * 0.1 });
+    geos.push(ribbonGeometry(ribbon, { xMetres: xMetres, yMetres: topM - thicknessM * 0.25, faceZ: faceZ + 0.0015 }));
   }
 
-  // one merged geometry: a band of two hundred years is one surface, not two thousand draw calls
-  const geos = quads.map(q => {
-    const g = new THREE.PlaneGeometry(M(q.w), M(q.h));
-    g.translate(M(q.x), M(q.y), M(faceZ) + 0.0015);
-    // weathering: each stroke holds its paint differently, so the band is paint and not a slab
-    const shade = 0.68 + r() * 0.32;
-    const n = g.attributes.position.count;
-    const col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { col[i * 3] = shade; col[i * 3 + 1] = shade; col[i * 3 + 2] = shade; }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    return g;
-  });
   const merged = mergeGeometries(geos, false);
   geos.forEach(g => g.dispose());
   const mesh = new THREE.Mesh(merged, mat);
@@ -326,16 +447,13 @@ export function whitewashBand(opts = {}) {
   group.add(mesh);
 
   const band = {
-    group, mesh, material: mat, quads, strokeYs,
+    group, mesh, material: mat, strokeYs,
     bottomM, topM, lengthM, xMetres,
-    get strokeCount() { return quads.length; },
-    // how many strokes cross a given height: the density the eye sees at that line
+    get strokeCount() { return strokeYs.length; },
+    // strokes crossing a height: the density the eye sees there
     coverageAt(yM, toleranceM = 0.012) {
-      let n = 0;
-      for (const q of quads) if (Math.abs(q.y - yM) <= toleranceM) n++;
-      return n;
+      return strokeYs.filter(y => Math.abs(y - yM) <= toleranceM).length;
     },
-    // strokes per metre at a height: the density the eye actually sees there
     strokesAt(yM, windowM = 0.1) {
       return strokeYs.filter(y => Math.abs(y - yM) <= windowM / 2).length / windowM;
     },
@@ -349,11 +467,11 @@ export function agedWall(opts = {}) {
   const {
     wall: wallOpts = {},
     years = 200,
-    individual = 18,
+    individual = 8,
     bandBottomM = 0.18, bandTopM = 1.62,
     lineTopM = 2.86,
     hero = { year: 2019, heightMetres: 3.12, lengthMetres: 5.6, thicknessM: 0.11 },
-    lineThicknessM = 0.06, lineLengthM = 1.6,
+    lineThicknessM = 0.032, lineLengthM = 1.6, firstGapM = null,
     seed = 41,
   } = opts;
 
@@ -367,7 +485,9 @@ export function agedWall(opts = {}) {
   wall.group.add(band.group);
 
   // the remembered years climb from just above the band to just under the hero, with the spacing
-  // opening up geometrically: the density falls off upward instead of stopping at an edge
+  // opening up geometrically: the density falls off upward instead of stopping at an edge. The gap
+  // between them is never less than twice a stroke's thickness: a line as thick as its own spacing
+  // is not a line, it is a second band.
   const r = rng(seed + 2);
   const heights = [];
   const total = lineTopM - bandTopM;
@@ -375,7 +495,7 @@ export function agedWall(opts = {}) {
   {
     // solve sum(k * r^i) = total for the ratio, given a first gap of ~a third of a stroke
     let lo = 1.0, hi = 1.6;
-    const first = lineThicknessM * 0.34;
+    const first = firstGapM ?? lineThicknessM * 2.6;
     const sum = (rt) => (Math.abs(rt - 1) < 1e-6 ? first * individual : first * (Math.pow(rt, individual) - 1) / (rt - 1));
     for (let i = 0; i < 60; i++) {
       const mid = (lo + hi) / 2;
@@ -383,10 +503,11 @@ export function agedWall(opts = {}) {
     }
     ratio = (lo + hi) / 2;
   }
-  let y = bandTopM + lineThicknessM * 0.34;
+  const firstGap = firstGapM ?? lineThicknessM * 2.6;
+  let y = bandTopM + firstGap;
   for (let i = 0; i < individual; i++) {
     heights.push(y);
-    y = y + lineThicknessM * 0.34 * Math.pow(ratio, i + 1);
+    y = y + firstGap * Math.pow(ratio, i + 1);
   }
 
   const lines = heights.map((yM, i) => {

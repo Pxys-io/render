@@ -86,33 +86,41 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
 {
   const band = whitewashBand({ bottomM: 0.2, topM: 2.0, lengthM: 10, faceZ: 0.31 });
   const b = box(band.group);
-  ok('band starts where it was asked', near(b.min.y, 0.2, 0.06), `${b.min.y.toFixed(3)} m`);
+  ok('band reaches the bottom it was asked for, and runs past it like paint does',
+     b.min.y <= 0.2 + 0.02, `${b.min.y.toFixed(3)} m`);
   ok('band ends where it was asked', near(b.max.y, 2.0, 0.06), `${b.max.y.toFixed(3)} m`);
   ok('band sits on the wall face, not inside the stone',
      near(b.max.z, 0.31 + 0.0015 + 0.0005, 0.005), `${b.max.z.toFixed(4)} m`);
   ok('band is denser at the bottom than the top',
-     band.coverageAt(0.35, 0.05) > band.coverageAt(1.75, 0.05) * 3,
-     `${band.coverageAt(0.35, 0.05)} vs ${band.coverageAt(1.75, 0.05)} strokes`);
-  ok('the base of the band is solid: strokes overlap', band.coverageAt(0.35, 0.05) > 100,
-     `${band.coverageAt(0.35, 0.05)} strokes within 50 mm of 0.35 m`);
-  ok('the top of the band is broken, not solid', band.coverageAt(1.95, 0.05) < 40,
-     `${band.coverageAt(1.95, 0.05)} strokes`);
+     band.strokesAt(0.35) > band.strokesAt(1.75) * 2,
+     `${band.strokesAt(0.35).toFixed(0)}/m at 0.35 m vs ${band.strokesAt(1.75).toFixed(0)}/m at 1.75 m`);
+  ok('the base of the band is solid: strokes are closer together than they are thick',
+     band.strokesAt(0.35) * 0.045 > 1.5,
+     `${band.strokesAt(0.35).toFixed(0)}/m against a 45 mm stroke`);
+  ok('the top of the band is broken, not solid: bare stone between the marks',
+     band.strokesAt(1.95) * 0.045 < 0.8,
+     `${band.strokesAt(1.95).toFixed(0)}/m at 1.95 m`);
   ok('the band is one merged mesh, not thousands of draw calls',
      band.group.children.length === 1 && band.mesh.isMesh, `${band.group.children.length} child`);
 }
 
 // ---- the whole record: band, remembered lines, hero
 {
-  const a = agedWall({ individual: 16, bandTopM: 2.05, bandBottomM: 0.15, lineTopM: 2.90 });
-  ok('sixteen remembered years above the band', a.lines.length === 16, `${a.lines.length} lines`);
-  ok('the lowest remembered line meets the band, no hard edge',
-     a.heights[0] - a.bandTopM < 0.05, `${(a.heights[0] - a.bandTopM).toFixed(3)} m above the band top`);
+  const a = agedWall({ individual: 8, bandTopM: 2.05, bandBottomM: 0.15, lineTopM: 2.90 });
+  ok('eight remembered years above the band', a.lines.length === 8, `${a.lines.length} lines`);
+  ok('the lowest remembered line clears the band without a gap you could stand in',
+     a.heights[0] - a.bandTopM > 0.05 && a.heights[0] - a.bandTopM < 0.12,
+     `${(a.heights[0] - a.bandTopM).toFixed(3)} m above the band top`);
+  ok('every remembered line has bare stone under it: the gap is at least twice its thickness',
+     a.heights.every((h, i) => i === 0 ? (h - a.bandTopM) >= a.lines[0].thicknessM * 2
+       : (h - a.heights[i - 1]) >= Math.max(a.lines[i].thicknessM, a.lines[i - 1].thicknessM) * 2),
+     `thinnest gap ${Math.min(...a.heights.map((h, i) => i === 0 ? h - a.bandTopM : h - a.heights[i - 1])).toFixed(3)} m against a ${Math.max(...a.lines.map(l => l.thicknessM)).toFixed(3)} m stroke`);
   const spacings = a.heights.slice(1).map((h, i) => h - a.heights[i]);
   ok('the spacing opens up upward, so the density falls away',
      spacings.every((s, i) => i === 0 || s >= spacings[i - 1] - 1e-9),
      `${spacings[0].toFixed(3)} m -> ${spacings[spacings.length - 1].toFixed(3)} m`);
   ok('the hero stands above every remembered line',
-     a.hero.yMetres > a.heights[a.heights.length - 1], `${a.hero.yMetres} m vs ${a.heights[15].toFixed(3)} m`);
+     a.hero.yMetres > a.heights[a.heights.length - 1], `${a.hero.yMetres} m vs ${a.heights[a.heights.length - 1].toFixed(3)} m`);
   ok('there is bare wall between the hero and the rest', a.heroGapM >= 0.18,
      `${a.heroGapM.toFixed(3)} m of bare wall`);
   ok('the hero is longer than any remembered line',
@@ -123,7 +131,7 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
      `${a.hero.thicknessM} m vs ${Math.max(...a.lines.map(l => l.thicknessM)).toFixed(3)} m`);
   ok('nothing is painted above the coping', Math.max(a.hero.yMetres, ...a.heights) < a.wall.heightMetres,
      `${Math.max(a.hero.yMetres, ...a.heights)} m under a ${a.wall.heightMetres} m wall`);
-  const b = agedWall({ individual: 16, bandTopM: 2.05, bandBottomM: 0.15, lineTopM: 2.90 });
+  const b = agedWall({ individual: 8, bandTopM: 2.05, bandBottomM: 0.15, lineTopM: 2.90 });
   ok('the same seed builds the same wall',
      b.heights.every((h, i) => near(h, a.heights[i], 1e-9)) && b.band.strokeCount === a.band.strokeCount);
 }

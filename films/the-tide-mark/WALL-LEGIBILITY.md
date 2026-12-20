@@ -4,22 +4,32 @@ The question the film stands or falls on, asked before anything is dressed on th
 
 ## Answer
 
-**The band reads at 50 px. The individual lines do not, and are not supposed to.**
+**The band reads at 50 px, and the remembered lines separate at 1080.**
 
-The wall is not a ladder of lines any more. Two hundred years of marks on one wall are not two
-hundred lines: the ones at the base have been painted over so many times that they are one pale
-band, and each year that survives as a line is a year somebody still remembers. So the wall is
-built as three things in one vertical run, and the change between them is a falloff, not an edge:
+The wall is not a ladder of lines. Two hundred years of marks on one wall are not two hundred
+lines: the marks at the base have been painted over so many times that they are one pale band, and
+each year that survives as a line is a year somebody still remembers. So the wall is built as three
+things in one vertical run, and the change between them is a falloff, not an edge:
 
-- **the band**, bottom of the wall to 2.05 m: 64 strokes on a ladder whose steps grow upward. At
-  the base the strokes overlap into solid paint; by the top they are separate broken marks with
-  bare stone between them.
-- **the remembered lines**, 2.07 m to 2.90 m: 16 separate strokes whose spacing opens from 23 mm
-  to 107 mm, so the density keeps falling away instead of stopping.
+- **the band**, 0.15 m to 2.05 m: 64 strokes on a ladder whose steps grow upward, plus a continuous
+  wash under the solid zone. At the base the strokes overlap into solid paint; by the top they are
+  separate broken marks with bare stone between them.
+- **the remembered lines**, 2.12 m to 2.90 m: 8 separate strokes whose spacing opens geometrically
+  from 74 mm to 107 mm, each with bare stone under it (the gap is at least twice its thickness).
 - **the hero**, 3.12 m: longer, heavier, with 220 mm of bare wall under it.
 
-At 50 px the band is a pale mass across the base of a dark wall and separates at any size, which is
-the whole point: the eye reads "many marks" from the band and never has to count them.
+At 50 px the band is a pale mass across the base of a dark wall and separates at any size. The eye
+reads "many marks" from the band and never has to count them.
+
+## The marks are paint, not rectangles
+
+`strokeRibbon()` in `src_shared/surfaces.js` builds every mark as a triangle strip sampled along its
+length, not as a quad. Thickness varies along the stroke and is ragged at the ends, the edge wanders
+instead of running straight, per-vertex shade darkens the wet edge, and the whole stroke sits off
+level by up to 0.9 degrees. Each remembered line is a body ribbon plus two bristle ribbons dragged
+past its end. Per-stroke shade runs 0.55 to 1.0, so some marks are noticeably more opaque than
+others. A rectangle that measures well at 50 px still reads as a pale card at 1:1; that is what this
+replaced.
 
 ## Measurements
 
@@ -31,32 +41,26 @@ third, in 8-bit levels.
 
 | lighting | wall at 50 px | upper third | lower third | contrast |
 | --- | --- | --- | --- | --- |
-| key at full (2.6) | 52 px | 111 | 142 | 30 levels |
-| key at 55% (dusk) | 48 px | 101 | 119 | 18 levels |
+| key at full (2.6) | 52 px | 80 | 124 | 45 levels |
+| key at 55% (dusk) | 48 px | 65 | 102 | 37 levels |
 
 The band separates in both. A dimmer key lowers the contrast but does not remove the band, which is
 the case that matters, because the hold at the end of the film is a dusk shot.
 
-For the record, the earlier wall of separate lines only, measured the same way:
+### The lines at 1080
 
-| lines on the wall | line thickness | height at 50 px | rows that separate | contrast |
-| --- | --- | --- | --- | --- |
-| 34 (spacing 47 mm) | 22 mm | 0.32 px | 0 | none measurable |
-| 19 (spacing 115 mm) | 75 mm | 1.10 px | 7 of 20 | 31 levels |
-| 16 + hero | 80 mm, hero 110 mm | 1.18 px | 7 of 17 | 31 levels |
+Row-mean luminance through the lines zone (rows 420 to 809 of the frame), wall median 76. Ten peaks
+clear median+8: the eight remembered lines plus the hero's lower edge. Peak-to-trough contrast per
+line, top to bottom: 29, 67, 35, 55, 27, 24, 23, 40 levels. Bare stone sits between every pair, and
+the weakest line is 23 levels clear of the stone under it.
 
-A 22 mm line is 0.32 px when the wall is 50 px tall, so it vanishes; that is why the old version
-failed. The band does not depend on a line surviving at that size, so it does not fail the same way.
+The earlier build drew sixteen strokes of uniform thickness with a 23 mm gap at the bottom of the
+zone, which is a line as thick as its own spacing: at 1080 it merged into a second band. Eight lines
+with real gaps was the fix, and losing eight of the sixteen was the cost of it.
 
-## What is still open
+## What this does not settle
 
-The script says each remembered line has "a small year cut beside it". That is dressing, and it is
-not built yet. It cannot help at 50 px; it is there for the close shot.
-
-## What is in the repo
-
-- `src_shared/surfaces.js`: `quayWall` (stone courses in metres, salt stains clamped inside the
-  wall, a face plane for anything painted), `paintLine` (a year, a height, a coverage), `bucket`,
-  `brush`, `wallOfYears`, `whitewashBand`, `agedWall`.
-- `tools/surfaces_test.mjs`: 40 tests, all passing, asserting measurements.
-- `tools/walltest.html` and `tools/walltest.mjs`: the harness that produced these numbers.
+- The year cuts are not on the wall yet.
+- The wall has not been seen from the film's own camera at its own timestamps. These frames come
+  from the harness, which builds the same `agedWall()` geometry under the same key, but a harness
+  frame is not a film frame.
