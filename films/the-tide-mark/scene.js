@@ -424,10 +424,13 @@ const ledge = new THREE.Group();
         roughness: 0.84 + ledgeRng() * 0.14,
       });
       if (lGrain) {
+        // The map is the stone's own mottle and speckle, at the density the wall wears it. It is a COLOUR
+        // map only: used as a bump map at this repeat the noise is smeared by the mip filter into wavy
+        // horizontal bands, and a banded grain is wood. Stone is mottled in patches, not striped.
         const g = lGrain.clone(); g.needsUpdate = true;
-        g.repeat.set(5.5 + ledgeRng() * 3.0, 5.5 + ledgeRng() * 3.0);
+        g.repeat.set(2.4 + ledgeRng() * 1.2, 2.4 + ledgeRng() * 1.2);
         g.offset.set(ledgeRng(), ledgeRng());
-        m.map = g; m.bumpMap = g; m.bumpScale = 0.0022;
+        m.map = g;
       }
       return m;
     };
