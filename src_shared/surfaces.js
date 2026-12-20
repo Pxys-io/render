@@ -1173,7 +1173,7 @@ export function ledgeFaceGrain(stoneCanvas, { wM = 0.42, hM = 0.17, seed = 31 } 
   // the stone's own tooth, tiled so its grain stays millimetres rather than stretching to the face
   const tile = 96;
   for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) {
-    g.globalAlpha = 0.30 + rr() * 0.10;
+    g.globalAlpha = 0.16 + rr() * 0.06;
     g.drawImage(stoneCanvas, x, y, tile, tile);
   }
   g.globalAlpha = 1;
@@ -1208,8 +1208,10 @@ export function ledgeFaceGrain(stoneCanvas, { wM = 0.42, hM = 0.17, seed = 31 } 
   while (clusters-- > 0) {
     const cx = rr() * W, cy = rr() * H, n = 2 + Math.floor(rr() * 2);
     for (let k = 0; k < n; k++) {
+      // staining is a wash, not flecks: wider and weaker, so at a metre and a half it reads as a patch
+      // of mineral in the stone rather than as speckle on it
       blob(cx + (rr() - 0.5) * 0.09 * W, cy + (rr() - 0.5) * 0.12 * H,
-        (0.022 + rr() * 0.028) * W, rr() < 0.6 ? '120,86,54' : '86,80,66', 0.10 + rr() * 0.12);
+        (0.045 + rr() * 0.045) * W, rr() < 0.6 ? '120,86,54' : '86,80,66', 0.05 + rr() * 0.07);
     }
   }
   const t = new THREE.CanvasTexture(c);
@@ -1276,13 +1278,13 @@ export function ledgeTopSilt({ x0 = 0.18, x1 = 1.30, zWall = 0.347, zLip = 0.747
   g.globalCompositeOperation = 'source-over';
 
   // its own grain: fine grit and a few brighter silt grains, denser where the silt is deep
-  for (let i = 0; i < 5200; i++) {
+  for (let i = 0; i < 1500; i++) {
     const y = Math.pow(rr(), 1.7) * H;
     const x = rr() * W;
     const r = 0.5 + rr() * 1.2;
     const dark = rr() < 0.72;
     g.fillStyle = dark
-      ? `rgba(${26 + rr() * 14 | 0},${21 + rr() * 11 | 0},${16 + rr() * 9 | 0},${(0.10 + rr() * 0.22).toFixed(3)})`
+      ? `rgba(${26 + rr() * 14 | 0},${21 + rr() * 11 | 0},${16 + rr() * 9 | 0},${(0.06 + rr() * 0.14).toFixed(3)})`
       : `rgba(${96 + rr() * 40 | 0},${84 + rr() * 34 | 0},${64 + rr() * 26 | 0},${(0.05 + rr() * 0.14).toFixed(3)})`;
     g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
   }
