@@ -1661,10 +1661,11 @@ function updateWorld(t,o={}){
   {
     const dir=keyL.position.clone().sub(keyL.target.position).normalize();
     // The key must clear the building row or the subject stands in the buildings' shade and has no
-    // shadow of its own to throw. Measured per shot: below 45 degrees, 22 of 104 sampled subjects are
-    // behind set geometry; at 45 and above, none are. The azimuth is the rig's and never moves.
+    // shadow of its own to throw. Measured per shot: at 45 degrees 68 of 104 sampled subjects are
+    // clear, at 60 degrees 85, and above 80 the sun is overhead and the long shadow is gone. 60 is
+    // the compromise main picked. The azimuth is the rig's and never moves.
     if(world.visible){
-      const MIN_ELEV=Math.sin(45*Math.PI/180);
+      const MIN_ELEV=Math.sin(60*Math.PI/180);
       const h=Math.hypot(dir.x,dir.z);
       if(dir.y<MIN_ELEV && h>1e-6){
         const y=MIN_ELEV, r=Math.sqrt(Math.max(1-y*y,0));
