@@ -1,10 +1,10 @@
 {
  "shots": {
   "3": {
-   "quayWall/whitewashBand/whitewashBandMesh": 18360,
-   "quayWall/stone_6_125": 9071,
-   "quayWall/mortarFace": 7787,
-   "quayWall/stone_6_126": 5768,
+   "quayWall/whitewashBand/whitewashBandMesh": 15930,
+   "quayWall/stone_6_125": 10529,
+   "quayWall/mortarFace": 7832,
+   "quayWall/stone_6_126": 6695,
    "quayWall/stone_7_145": 5271,
    "quayWall/stone_7_146": 13861,
    "quayWall/yearCut_2011/yearCut_2011_face": 658,
@@ -26,7 +26,7 @@
    "Mesh[3]": 22406,
    "Mesh[7]": 590,
    "Mesh[5]": 9450,
-   "quayWall/whitewashBand/whitewashBandMesh": 23315,
+   "quayWall/whitewashBand/whitewashBandMesh": 22761,
    "Group[8]/Mesh[0]": 454,
    "Group[8]/Mesh[2]": 381,
    "Group[8]/Mesh[4]": 80,
@@ -38,10 +38,10 @@
    "Group[10]/Mesh[1]": 58,
    "Group[10]/Mesh[0]": 91,
    "Group[9]/Mesh[3]": 37,
-   "quayWall/stone_6_125": 1399,
-   "quayWall/mortarFace": 3342,
-   "quayWall/stone_6_126": 1091,
-   "quayWall/stone_6_127": 1273,
+   "quayWall/stone_6_125": 1593,
+   "quayWall/mortarFace": 3354,
+   "quayWall/stone_6_126": 1259,
+   "quayWall/stone_6_127": 1453,
    "quayWall/stone_6_124": 185,
    "quayWall/stone_7_144": 1128,
    "quayWall/stone_7_145": 1576,
@@ -80,6 +80,11 @@
    "at": "2026-12-20T10:17:19.663Z",
    "head": "8613383",
    "reason": "the band became a paint field: the whitewashBandMesh now covers the lower wall as one surface rather than a stack of planks, so its pixel count and the stones behind it legitimately changed"
+  },
+  {
+   "at": "2026-12-20T10:19:15.877Z",
+   "head": "6c7d422",
+   "reason": "the band's joints, marks and tooth all changed at main's 12:17 read, so the band's own pixels and the stone it covers moved"
   }
  ]
 }
