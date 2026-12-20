@@ -746,8 +746,19 @@ export function yearTexture(year, wear = 0.35) {
   g.restore();
   // the paint, in the stroke's pigment, one brush
   g.fillStyle = `rgba(233,227,211,${a.toFixed(3)})`;
+  // A painted date is one hand on a wall, not a font: each numeral sits at its own height, its own size
+  // and its own small tilt, and the row drifts. Four digits set on one baseline at one size is type.
+  let drift = 0;
   for (let i = 0; i < txt.length; i++) {
-    for (const st of (DIGIT_STROKES[txt[i]] || [])) brushStroke(g, st, 0.135, x0 + i * (boxW + gapW), y0, unit, rnd);
+    drift += (rnd() - 0.5) * 0.055 * unit;
+    const dy = drift + (rnd() - 0.5) * 0.045 * unit;
+    const du = unit * (0.93 + rnd() * 0.14);
+    const tilt = (rnd() - 0.5) * 0.05;
+    g.save();
+    g.translate(x0 + i * (boxW + gapW) + boxW / 2, y0 + dy + du / 2);
+    g.rotate(tilt);
+    for (const st of (DIGIT_STROKES[txt[i]] || [])) brushStroke(g, st, 0.135, -boxW / 2, -du / 2, du, rnd);
+    g.restore();
   }
   // pooling where the brush stopped
   g.fillStyle = `rgba(240,235,220,${(a * 0.8).toFixed(3)})`;
