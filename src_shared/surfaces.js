@@ -258,7 +258,10 @@ export function strokeRibbon(opts = {}) {
     // quarter of its width, and a ribbon that narrows to a needle fans its triangles into a dark sliver
     // that reads as a torn shard lying on the wall
     const raggedEnd = tail < 0.12 ? (0.34 + 0.66 * Math.pow(tail / 0.12, 0.6)) * (0.72 + 0.28 * r()) : 1;
-    const h = (thicknessM * 0.5) * ends * body * raggedEnd * entry
+    // the brush empties as it goes: a mark is at its fullest where the brush went down and narrows
+    // along its length, which is what stops a long stroke reading as a stick of constant width
+    const load = 1 - 0.45 * Math.pow(u, 1.3);
+    const h = (thicknessM * 0.5) * ends * body * raggedEnd * entry * load
       * (1 + 0.12 * Math.sin(p2 + u * 9.1)) * (0.9 + 0.2 * r());
     const yTop = wob + h, yBot = wob - h;
     // rotate the whole stroke about its own centre: a painted line is never level
@@ -492,30 +495,46 @@ export function paintLine(opts = {}) {
   });
 
   const parts = [];
-  const body = strokeRibbon({ lengthM, thicknessM, seed, shade, wobbleM });
-  const bodyMesh = new THREE.Mesh(
-    ribbonGeometry(body, { xMetres, yMetres, faceZ: faceZ + 0.002 }), mat);
-  bodyMesh.name = `line_${year}_body`;
-  bodyMesh.userData.paint = true;
-  group.add(bodyMesh);
-  parts.push(bodyMesh);
+  // A hand reaches about a metre before the brush has to be re-loaded, so a mark longer than that is
+  // not one stroke: it is passes with a break between them, each pass a little thinner than the last
+  // because the paint is going down on top of paint. One long stroke of constant width is a stick.
+  const REACH = 1.1;
+  const passes = [];
+  {
+    const n = Math.max(1, Math.ceil(lengthM / REACH));
+    const gap = n > 1 ? Math.min(0.05, lengthM * 0.03) : 0;
+    const seg = (lengthM - gap * (n - 1)) / n;
+    for (let k = 0; k < n; k++) {
+      passes.push({ x: -lengthM / 2 + k * (seg + gap) + seg / 2, len: seg, scale: 1 - 0.10 * k });
+    }
+  }
+  for (const pass of passes) {
+    const pSeed = seed + Math.round((pass.x + lengthM) * 997);
+    const body = strokeRibbon({ lengthM: pass.len, thicknessM: thicknessM * pass.scale, seed: pSeed, shade, wobbleM });
+    const bodyMesh = new THREE.Mesh(
+      ribbonGeometry(body, { xMetres: xMetres + pass.x, yMetres, faceZ: faceZ + 0.002 }), mat);
+    bodyMesh.name = `line_${year}_body`;
+    bodyMesh.userData.paint = true;
+    group.add(bodyMesh);
+    parts.push(bodyMesh);
 
-  // the paint stands proud of the stone: a shadow on its lee side is what makes it a skin
-  const shadowMesh = new THREE.Mesh(
-    ribbonShadow(body, { xMetres, yMetres, faceZ: faceZ + 0.0016, dropM: Math.min(0.0025, Math.max(0.0012, thicknessM * 0.08)), shade: 0.52 }),
-    mat);
-  shadowMesh.name = `line_${year}_shadow`;
-  shadowMesh.userData.paint = true;
-  shadowMesh.userData.shadow = true;
-  group.add(shadowMesh);
+    // the paint stands proud of the stone: a shadow on its lee side is what makes it a skin
+    const shadowMesh = new THREE.Mesh(
+      ribbonShadow(body, { xMetres: xMetres + pass.x, yMetres, faceZ: faceZ + 0.0016, dropM: Math.min(0.0025, Math.max(0.0012, thicknessM * 0.08)), shade: 0.52 }),
+      mat);
+    shadowMesh.name = `line_${year}_shadow`;
+    shadowMesh.userData.paint = true;
+    shadowMesh.userData.shadow = true;
+    group.add(shadowMesh);
 
-  for (const b of bristleRibbons({ lengthM, thicknessM, seed, shade, count: 2 })) {
-    const m = new THREE.Mesh(
-      ribbonGeometry(b.ribbon, { xMetres: xMetres + b.xMetres, yMetres: yMetres + b.yMetres, faceZ: faceZ + 0.0022 }), mat);
-    m.name = `line_${year}_bristle`;
-    m.userData.paint = true;
-    group.add(m);
-    parts.push(m);
+    for (const b of bristleRibbons({ lengthM: pass.len, thicknessM: thicknessM * pass.scale, seed: pSeed, shade, count: 2 })) {
+      const m = new THREE.Mesh(
+        ribbonGeometry(b.ribbon, { xMetres: xMetres + pass.x + b.xMetres, yMetres: yMetres + b.yMetres, faceZ: faceZ + 0.0022 }), mat);
+      m.name = `line_${year}_bristle`;
+      m.userData.paint = true;
+      group.add(m);
+      parts.push(m);
+    }
   }
 
   const line = {
