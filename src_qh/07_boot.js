@@ -278,6 +278,18 @@ function checkSubject(s){
   { const who=ACT[s.subject]; const g=who?(who()&&(who().group||who())):null; if(g) g.updateWorldMatrix(true,true); }
   const who0=ACT[s.subject]; const sg=who0?(who0()&&(who0().group||who0())):null;
   if(headHitsCaption(q.p,h,sg)) return `subject "${s.subject}" head is under the caption band`;
+  // the band is where the words go, and a word is as wide as the frame. Checking only the head
+  // let a caption run straight across a standing subject's legs: the body is in the band even
+  // when the head clears it.
+  {
+    let hit=null;
+    for(let k=1;k<=18&&!hit;k++){
+      const f=k/19, p=q.p.clone(); p.y=q.p.y+h*f;
+      const nd=p.project(cam);
+      if(Math.abs(nd.x)<=0.92 && nd.y>=CAP_LO && nd.y<=CAP_HI && unoccluded(p,sg)) hit=f;
+    }
+    if(hit) return `subject "${s.subject}" body is under the caption band (${Math.round(hit*100)}% up)`;
+  }
   // a limb that leaves the frame sideways is a clip, not a crop. The loop below samples the body
   // from 10% up, so a shoe below its lowest sample could sit half outside the frame and the shot
   // passed - which is how the clipped shoe at 146.54 got through. Horizontal only: a body that
