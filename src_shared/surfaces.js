@@ -339,8 +339,11 @@ float limeNoise(vec2 p) {
     diffuseColor.a *= a;
     // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
     // through it as a value change, at a scale big enough to survive the distance to the camera
-    float toothValue = limeNoise(vLimePos.xy * 26.0) * 0.62 + limeNoise(vLimePos.xy * 88.0) * 0.38;
-    diffuseColor.rgb *= 0.89 + 0.22 * toothValue;
+    // the tooth the paint sits on, at two scales: the stone's own grain where the frame can resolve it,
+    // and a stone-scale variation that survives any distance, so the field is not one flat colour
+    // across a wall of two hundred different stones
+    float stoneScale = limeNoise(vLimePos.xy * 1.9) * 0.6 + limeNoise(vLimePos.xy * 4.6) * 0.4;
+    diffuseColor.rgb *= (0.84 + 0.30 * tooth) * (0.94 + 0.12 * stoneScale);
   }`);
   };
   mat.customProgramCacheKey = () => 'limeEdge_' + px.toFixed(2);
@@ -781,16 +784,23 @@ export function whitewashBand(opts = {}) {
     for (let y = Math.ceil((bottomM + 0.01) / courseHM) * courseHM; y < washTop - 0.02; y += courseHM) joints.push(y);
     const rows = [{ y: bottomM - 0.06, k: 1.0 }];
     for (const jy of joints) {
-      rows.push({ y: jy - lipGap, k: 1.03 });   // paint pooled on the stone just above the joint
-      rows.push({ y: jy - jointGap, k: 0.70 }); // the joint itself, faintly through the paint
-      rows.push({ y: jy + jointGap, k: 0.76 });
-      rows.push({ y: jy + lipGap, k: 0.97 });
+      // paint fills a joint: it bridges the groove, so what is left is a soft valley that is darker
+      // only where the joint is deep enough to hold shadow - not a ruled line lying across the paint
+      rows.push({ y: jy - 0.055, k: 1.01 });
+      rows.push({ y: jy - 0.028, k: 0.93 });
+      rows.push({ y: jy - 0.014, k: 0.62 });
+      rows.push({ y: jy + 0.014, k: 0.78 });
+      rows.push({ y: jy + 0.030, k: 1.02 });   // paint pooled on the stone just above the joint
+      rows.push({ y: jy + 0.055, k: 1.0 });
     }
     // the top of the field is not a line: it thins over the last 100 mm, in tongues whose reach varies
     // along the wall, so some places are painted almost to the top and others gave up early
-    rows.push({ y: washTop - 0.10, k: 0.98, edge: 0.80 });
-    rows.push({ y: washTop - 0.05, k: 0.96, edge: 0.50 });
-    rows.push({ y: washTop - 0.005, k: 0.93, edge: 0.16, ragged: true });
+    // the three rows that make the top edge: they follow the height the paint reached at each point
+    // along the wall, so the edge wanders and dribbles where a tongue of paint ran higher and came
+    // back down, instead of ending in a line across the whole wall
+    rows.push({ y: washTop - 0.10, k: 0.98, edge: 0.80, reach: -0.10 });
+    rows.push({ y: washTop - 0.05, k: 0.96, edge: 0.50, reach: -0.05 });
+    rows.push({ y: washTop - 0.005, k: 0.93, edge: 0.16, reach: -0.005 });
     const positions = [], colours = [], indices = [];
     const shadeBase = 0.78;
     const nr = rows.length;
@@ -807,11 +817,14 @@ export function whitewashBand(opts = {}) {
       for (let k = 0; k < nr; k++) {
         const row = rows[k];
         let y = row.y;
-        if (row.ragged) {
-          // the top of the field wanders, but it never paints above the band's own top: the band ends
-          // where the wall says it does, not where a sine wave put it
-          y = Math.min(topM - 0.02, y + wander + (r() - 0.5) * thicknessM * 0.5 * (0.5 + 0.5 * Math.sin(u * 9.1 + 0.4)));
-          topY = y;
+        if (row.reach !== undefined) {
+          // where the paint stopped, as a height that varies along the wall: the slow wander is the
+          // wall being repainted in stages, the tall narrow tongues are places a brush ran high and
+          // the paint came back down as a dribble
+          const tongueH = 0.26 * Math.pow(Math.max(0, Math.sin(u * 2 * Math.PI * lengthM / 1.55 + 0.9)), 2);
+          const reach = Math.min(topM - 0.02, washTop + wander + tongueH);
+          y = reach + row.reach;
+          if (row.reach === -0.005) topY = y;
         }
         // the rows must never cross: a strip that folds back on itself turns its back faces to the
         // camera, and a back face of the paint is lit from behind, which draws black dashes down the
@@ -864,7 +877,7 @@ export function whitewashBand(opts = {}) {
   // other; a later coat sits in front of the earlier one, so where two coats meet the later one covers
   // it. Layering, not lattice - and no two crowns adding where two marks cross, because they do not.
   const COATS = 4;
-  const coatDir = [3.0, -5.0, 13.0, 90];
+  const coatDir = [3.0, -5.0, 13.0, -22.0];
   const perCoat = Math.max(2, Math.round(marks / COATS));
   const coats = [];
   for (let c = 0; c < COATS; c++) {
@@ -883,21 +896,25 @@ export function whitewashBand(opts = {}) {
     // show through the wash
     const yC = bottomM + span * (0.90 - c * 0.13);
     for (let k = 0; k < perCoat; k++) {
-      const th = thicknessM * (0.8 + r() * 0.35) * (1.15 - 0.35 * (c / COATS));
+      // a surviving mark is a stroke, not a splinter: it has a body you can see at eight metres and a
+      // crown that catches the light, so it reads as a different surface from the wash around it
+      const th = thicknessM * (1.2 + r() * 0.7) * (1.15 - 0.35 * (c / COATS));
       const len = upright
-        ? Math.min(span * 0.35, 0.12 + r() * 0.34)
-        : Math.min(1.25, coat.run * (0.35 + r() * 0.5));
+        ? Math.min(span * 0.4, 0.35 + r() * 0.4)
+        : Math.min(1.3, 0.45 + r() * 0.85);
       const y = Math.max(bottomM + th * 0.6,
         Math.min(topM - th * 0.6 - 0.006, yC + (k - (perCoat - 1) / 2) * (thicknessM * 2.1) + (r() - 0.5) * 0.03));
       const x = coat.x0 + (k + 0.5) * (coat.run / perCoat) + (r() - 0.5) * 0.06;
-      // the marks under the wash are dirtier than the ones the repainting never reached
-      const shade = c >= 2 ? 0.70 + r() * 0.16 : 0.84 + r() * 0.14;
+      // the marks under the wash are older paint and darker than the wash over them; the ones the
+      // repainting never reached are the cleanest paint on the wall. Both separate from the field in
+      // value, because pale on pale is not a mark, it is a rumour of one.
+      const shade = c >= 2 ? 0.56 + r() * 0.12 : 0.94 + r() * 0.14;
       const ribbon = strokeRibbon({
         lengthM: len, thicknessM: th, seed: 500 + c * 97 + k * 13, shade,
         wobbleM: th * 0.16, angleDeg: coat.dir + (r() - 0.5) * 1.5,
       });
       geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: coat.z }));
-      for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + c * 71 + k * 31, shade, count: 2 })) {
+      for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + c * 71 + k * 31, shade, count: len > 0.4 ? 1 : 0 })) {
         geos.push(ribbonGeometry(b.ribbon, { xMetres: x + b.xMetres, yMetres: y + b.yMetres, faceZ: coat.z + 0.0002 }));
       }
       markList.push({ lengthM: len, thicknessM: th, angleDeg: coat.dir, coat: c, xMetres: x, yMetres: y, z: coat.z });
@@ -909,7 +926,9 @@ export function whitewashBand(opts = {}) {
   {
     const jointYs = [];
     const courseHM = opts.courseHM ?? 0.22;
-    for (let y = Math.ceil((bottomM + 0.01) / courseHM) * courseHM; y < topM - 0.03; y += courseHM) jointYs.push(y);
+    // only where the paint does not cover the joint: under the field the joint is the field's own
+    // valley, and a dark line drawn over it is what made the band read as a panel with seams
+    for (let y = Math.ceil((Math.max(bottomM, washTop) + 0.01) / courseHM) * courseHM; y < topM - 0.03; y += courseHM) jointYs.push(y);
     jointYs.forEach((jy, k) => {
       const rib = strokeRibbon({
         lengthM: lengthM * 0.985, thicknessM: 0.018, seed: 3300 + k * 7, shade: 0.30,
