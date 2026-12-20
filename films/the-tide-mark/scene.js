@@ -146,15 +146,23 @@ const waterColumn = (() => {
   const g = c.getContext('2d');
   let seed = 4093;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
-  g.filter = 'blur(1.2px)';
-  for (let i = 0; i < 34; i++) {
-    const d = i / 34;                       // 0 at the wall, 1 at the near edge
-    const y = 6 + d * 500;
-    const w = 2 + d * 16;                   // pieces widen toward the camera
-    const a = 0.26 + 0.58 * d;
-    const x = 32 + (rnd() - 0.5) * (2 + d * 14);
-    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
-    g.fillRect(x - w / 2, y, w, 3 + d * 9);
+  // A reflection is not beads on a string. Each piece is a horizontal sliver - wider than it is
+  // tall - and the pieces are where a ripple face turns toward the light: the length varies a lot,
+  // the gaps are never the same size twice, and the brightness follows the length, because the long
+  // pieces are the faces that are turned furthest into the light. They foreshorten too: short and
+  // close together at the wall, long, sparse and brightest toward the camera.
+  g.filter = 'blur(0.5px)';
+  const MAXLEN = 52;
+  let y = 3;
+  while (y < 510) {
+    const d = y / 512;                            // 0 at the wall, 1 at the near edge
+    const len = Math.min(MAXLEN, (5 + d * 47) * (0.30 + rnd() * 1.35));
+    const h = d > 0.45 ? 2 : 1;                   // flattened against the surface
+    const a = (0.14 + 0.72 * (len / MAXLEN)) * (0.55 + 0.45 * d);
+    const x = 32 - len / 2 + (rnd() - 0.5) * (2 + d * 13);
+    g.fillStyle = 'rgba(255,208,152,' + a.toFixed(3) + ')';
+    g.fillRect(x, y, len, h);
+    y += (3.5 + d * 20) * (0.45 + rnd() * 1.5);   // irregular gaps, growing toward the camera
   }
   g.filter = 'none';
   const tex = new THREE.CanvasTexture(c);
