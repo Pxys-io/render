@@ -265,3 +265,24 @@ the wall beside it, in shot 84.
 
 Control: the wall beside it in the same frame. A face smoother than the wall it is cut from is the empty
 middle, and no amount of the band's paint fixes it.
+
+## Where the one pass stands, 15:52 at d30b102
+
+- Item 5, the ledge's end faces: CLOSED. End face p5 39.0, IQR 11.0 at mean 63.6 after the bounce off the
+  water (37.1 -> 63.6, ratio 0.25 -> 0.46), with the front face unchanged at +0.1 per cent and the tide
+  band's contrast intact at 68.4.
+- Item 6, the joint at the ledge's top: the seam everyone was looking at is the ARRIS, the block's top
+  front edge, a separate mesh deliberately lighter than the faces either side. It is now a run of segments
+  with bites, densest at the block ends: line sd 2.1 -> 10.7 with the max held at 172 against 174, and the
+  run lengths are long-tailed on both sides (lit 67, 51, 13, 8, 7, 4, 4, 3; dark 15, 8, 3, 3, 2, 1, 1), so
+  a worn edge and not a dash pattern.
+- Item 6, the silt: in. A wedge deepest at the wall thinning to the lip, a wandering inner boundary,
+  tongues with long-tailed widths, three-scale grit, clumps at irregular intervals, and deeper under every
+  arris bite. Shot 84's line 173.6/6.0 (wall control) -> 149.1/30.6.
+- Item 7, the masonry at a metre and a half: NOT STARTED. The stones' joints and arrises still have to
+  carry the wall close up; the edge count against the geometry control is unwritten.
+- Item 8, the ledge's face: the three-scale grain is in (blotch sd 15.58 -> 8.98), which is the grain half
+  of it. The incident half - a face as varied as the wall beside it - is not measured yet.
+- The joint where the top meets the wall: p5 34.0, IQR 75.0, mean 98.2, so stone in shadow and not a
+  wedge. Left alone deliberately.
+
