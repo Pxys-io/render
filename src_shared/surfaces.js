@@ -250,7 +250,9 @@ export function strokeRibbon(opts = {}) {
     // A loaded brush goes down BLUNT - full width within the first couple of per cent - and lifts to a
     // feather at the other end. Tapering both ends is the one shape a loaded brush cannot make, and it
     // was what every stroke on this wall did.
-    const entry = bluntEntry ? 1 : Math.min(1, u / 0.07);
+    // blunt, but not cut: a stroke that begins with a full-width straight edge reads as a shape lying
+    // on the wall wherever the frame catches its end, so the first 2 % narrows a little
+    const entry = bluntEntry ? Math.min(1, 0.55 + 0.45 * (u / 0.02)) : Math.min(1, u / 0.07);
     const tail = 1 - u;
     // the end of a stroke is ragged, not pointed: a brush that lifts leaves a broken edge about a
     // quarter of its width, and a ribbon that narrows to a needle fans its triangles into a dark sliver
@@ -343,7 +345,7 @@ float limeNoise(vec2 p) {
     // a brush lifts: the paint thins out at both ends of a stroke instead of stopping in a cut. Without
     // this the crown's cross-section at an end stands as a bright sliver with a dark line under it, which
     // at a metre and a half reads as a torn edge lying on the wall.
-    float endFade = smoothstep(0.0, 0.03, vLimeUv.y) * smoothstep(1.0, 0.97, vLimeUv.y);
+    float endFade = smoothstep(0.0, 0.05, vLimeUv.y) * smoothstep(1.0, 0.95, vLimeUv.y);
     diffuseColor.a *= a * endFade;
     // paint over stone is not a flat colour: lime is laid thin enough that the stone's tooth shows
     // through it as a value change, at a scale big enough to survive the distance to the camera
