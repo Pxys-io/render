@@ -178,7 +178,7 @@ export function quayWall(opts = {}) {
 
   return {
     group, stones, salt, stoneFaceZ,
-    lengthMetres: lengthM, heightMetres: heightM, thicknessMetres: thicknessM, courseH,
+    lengthMetres: lengthM, heightMetres: heightM, thicknessMetres: thicknessM, courseH, stones,
     courses,
     // the wall's own frame: 0 m is the quay surface, heightMetres is the coping
     yOf(metres) { return M(metres); },
@@ -845,10 +845,19 @@ export function agedWall(opts = {}) {
       // there, and a three-coat stroke carries one you can read. The numeral is never much taller
       // than the paint it belongs to.
       const cutH = cutHeightM ?? Math.max(0.030, lineThicknessM * passes * 1.55);
+      // a year is painted on a stone, not across a joint: the cut goes in the middle of the face it
+      // lands on, so no joint runs through a numeral and a camera can frame that one stone
+      const wantX = ln.xMetres + ln.lengthM * (0.45 + r() * 0.25);
+      const wantY = yM + cutH * 0.10;
+      let onStone = null, bestD = 1e9;
+      for (const st of (wall.stones || [])) {
+        const d = Math.abs((st.x0 + st.x1) / 2 - wantX) + Math.abs(st.yMetres - wantY) * 0.6;
+        if (d < bestD) { bestD = d; onStone = st; }
+      }
       const cut = yearCut({
         year: ln.year,
-        xMetres: ln.xMetres + ln.lengthM * (0.45 + r() * 0.25),
-        yMetres: yM + cutH * 0.10,
+        xMetres: onStone ? (onStone.x0 + onStone.x1) / 2 : wantX,
+        yMetres: onStone ? onStone.yMetres : wantY,
         heightM: cutH, faceZ, wear: worn,
       });
       ln.cut = cut;
