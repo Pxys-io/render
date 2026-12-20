@@ -10,7 +10,7 @@ assumed from the input.
   python3 tools/audiomaster.py --voice films/the-quiet-hour/voice_lines.wav \
       --out films/the-quiet-hour/voice_mix.wav --total 174.19 --endcard 170.19
 """
-import argparse, wave
+import argparse, sys, wave
 import numpy as np
 
 def read_wav(path):
@@ -35,34 +35,88 @@ def onepole_fast(x, a):
     return np.convolve(x, ker, mode='full')[:len(x)]
 
 def room_tone(n, sr, rms_db=-46.0, seed=11):
+    """A room, not a rumble.
+
+    Two poles of low-pass on white noise is brown noise, and brown noise has a problem as a bed:
+    its energy sits so low that a 20 ms window can land on a zero crossing and measure -58 dBFS,
+    which is a hole in the room in exactly the place the bed exists to prevent. This is one pole
+    plus a quiet broadband floor, so every window carries energy while the mass stays low.
+    """
     rng = np.random.default_rng(seed)
     w = rng.standard_normal(n).astype(np.float32)
-    # two poles down low: a room, not a hiss
-    low = onepole_fast(onepole_fast(w, 0.999), 0.995)
+    low = onepole_fast(w, 0.97)                    # about 115 Hz: the body of the room
+    low /= (np.sqrt((low ** 2).mean()) + 1e-12)
+    floor = rng.standard_normal(n).astype(np.float32)
+    floor = onepole_fast(floor, 0.55)              # a few kHz: enough to hold every window up
+    floor /= (np.sqrt((floor ** 2).mean()) + 1e-12)
     t = np.arange(n) / sr
     mod = 1.0 + 0.18 * np.sin(2 * np.pi * 0.061 * t + 0.4) + 0.09 * np.sin(2 * np.pi * 0.017 * t)
-    low = low * mod.astype(np.float32)
-    low /= (np.sqrt((low ** 2).mean()) + 1e-12)
-    return (low * (10 ** (rms_db / 20.0))).astype(np.float32)
+    mix = (low + floor * 0.22) * mod.astype(np.float32)
+    mix /= (np.sqrt((mix ** 2).mean()) + 1e-12)
+    return (mix * (10 ** (rms_db / 20.0))).astype(np.float32)
 
-def bell(n, sr, at, f0=98.0, level=0.30, ring=3.4):
+
+def bell(n, sr, at, f0=98.0, level=0.30, ring=3.6, seed=5):
+    """A struck bell, not a sub.
+
+    A bell is inharmonic: the partials sit at about 2.0, 2.4, 3.0, 4.2 and 5.4 times the
+    fundamental rather than at whole multiples, each one decaying faster than the one below it,
+    with a couple of high partials for shimmer and a short broadband transient at the strike.
+    A stack of low harmonics with no strike and nothing above 1 kHz is a boom, and it was
+    measured as one: 0.0001 per cent of the energy above 1 kHz.
+    """
     out = np.zeros(n, dtype=np.float32)
     i0 = int(round(at * sr))
     if i0 < 0 or i0 >= n: return out          # an event outside the film is no event
     dur = min(int(ring * sr), n - i0)
     if dur <= 0: return out
     t = np.arange(dur) / sr
-    parts = [(1.0, 1.00, 1.00), (2.01, 0.50, 0.62), (2.98, 0.30, 0.45), (4.07, 0.18, 0.30), (5.42, 0.10, 0.20)]
+    # the upper partials carry real weight and ring nearly as long as the low ones: that is what
+    # a bell has and a boom does not
+    parts = [(1.00, 0.50, 0.95), (2.00, 0.40, 0.62), (2.40, 0.31, 0.50),
+             (3.00, 0.24, 0.42), (4.20, 0.22, 0.36), (5.40, 0.20, 0.32),
+             (7.10, 0.19, 0.30), (9.20, 0.18, 0.28), (11.30, 0.17, 0.26),
+             (13.50, 0.15, 0.24), (16.20, 0.13, 0.20), (19.00, 0.11, 0.17)]
     sig = np.zeros(dur, dtype=np.float32)
-    for mult, amp, dec in parts:
-        sig += (amp * np.exp(-t / (dec * ring / 2.2)) * np.sin(2 * np.pi * f0 * mult * t)).astype(np.float32)
-    # a struck bell does not start at full amplitude from nothing: 8 ms attack
-    a = int(0.008 * sr)
+    rng = np.random.default_rng(seed)
+    for ratio, amp, dec in parts:
+        ph = rng.uniform(0, 2 * np.pi)
+        sig += (amp * np.exp(-t / (ring * dec)) * np.sin(2 * np.pi * f0 * ratio * t + ph)).astype(np.float32)
+    # the strike: 12 ms of broadband noise, high-passed by a first difference, decaying in 2.5 ms
+    sl = min(int(0.030 * sr), dur)
+    if sl > 4:
+        st = rng.standard_normal(sl).astype(np.float32)
+        st = np.diff(st, prepend=st[0])                       # first difference: broadband, bright
+        st *= np.exp(-np.arange(sl) / (0.0075 * sr)).astype(np.float32)
+        st /= (np.abs(st).max() + 1e-9)
+        sig[:sl] += st * 0.95
+    a = int(0.0012 * sr)
     if a > 1: sig[:a] *= np.linspace(0, 1, a, dtype=np.float32)
     out[i0:i0 + dur] += (sig / (np.abs(sig).max() + 1e-9) * level).astype(np.float32)
     return out
 
+
+def bright_fraction(x, sr, hz=1000.0):
+    """Share of a signal's energy above hz. A bell has a real one; a boom does not."""
+    if len(x) < 16: return 0.0
+    X = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2
+    f = np.fft.rfftfreq(len(x), 1.0 / sr)
+    total = X.sum() + 1e-20
+    return float(X[f >= hz].sum() / total)
+
+
+def report_windows(path):
+    v, sr = read_wav(path)
+    for ms in (20, 100):
+        w = max(1, int(ms * sr / 1000)); m = len(v) // w
+        r = np.sqrt((v[:m * w].reshape(m, w) ** 2).mean(axis=1) + 1e-20)
+        db = 20 * np.log10(r + 1e-20)
+        print('  quietest %d ms window: %.1f dBFS at %.2fs' % (ms, float(db.min()), float(np.argmin(db)) * ms / 1000.0))
+
+
 def main():
+    if '--report-windows' in sys.argv:
+        report_windows(sys.argv[sys.argv.index('--report-windows') + 1]); return
     ap = argparse.ArgumentParser()
     ap.add_argument('--voice', required=True)
     ap.add_argument('--out', required=True)
@@ -90,8 +144,13 @@ def main():
     room = room_tone(n, sr, a.room)
     mix = voice + room
     if a.endcard is not None:
-        mix += bell(n, sr, a.endcard, f0=98.0, level=a.bell, ring=3.6)
-        mix += bell(n, sr, a.endcard + 0.09, f0=146.8, level=a.bell * 0.45, ring=3.0)
+        ev = bell(n, sr, a.endcard, f0=98.0, level=a.bell, ring=3.6)
+        ev += bell(n, sr, a.endcard + 0.09, f0=146.8, level=a.bell * 0.45, ring=3.0)
+        mix += ev
+        i0 = int(round(a.endcard * sr))
+        win = mix[i0:]
+        print('end card: %.2f%% of the energy above 1 kHz (a boom measures about 0.0001%%)'
+              % (100.0 * bright_fraction(win, sr)))
 
     # nothing in the film may sit at digital zero: the room tone alone guarantees it, but a
     # sample exactly at 0 in the gaps would still be silence in a float export, so floor it
@@ -108,10 +167,17 @@ def main():
     with wave.open(a.out, 'wb') as fh:
         fh.setnchannels(1); fh.setsampwidth(2); fh.setframerate(sr)
         fh.writeframes(pcm.tobytes())
-    # how much of the film was digital silence before the room tone went in
+    # how much of the film was digital silence before the room tone went in, and the quietest
+    # window after it: the second number is the one that says whether the bed is continuous
     silent = int(np.sum(np.abs(voice) < 1e-6))
+    def minwin(x, ms):
+        w = max(1, int(ms * sr / 1000)); m = len(x) // w
+        r = np.sqrt((x[:m * w].reshape(m, w) ** 2).mean(axis=1) + 1e-20)
+        return 20 * np.log10(float(r.min()) + 1e-20)
     print('wrote %s  %.2fs  voice silence before bed: %.2f%% of the film'
           % (a.out, a.total, 100.0 * silent / max(1, len(voice))))
+    print('quietest window in the master: 20 ms %.1f dBFS, 100 ms %.1f dBFS'
+          % (minwin(mix, 20), minwin(mix, 100)))
 
 if __name__ == '__main__':
     main()
