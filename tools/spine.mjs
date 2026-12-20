@@ -11,7 +11,8 @@ const browser = await puppeteer.launch({ headless:'new', args:['--no-sandbox','-
 const page = await browser.newPage();
 await page.setViewport({ width:1080, height:1920, deviceScaleFactor:1 });
 page.on('pageerror', e=>console.error('PAGE ERROR:', e.message));
-await page.goto('http://127.0.0.1:8611/films/the-tide-mark/scene.html?scale=1', { waitUntil:'domcontentloaded' });
+const RQ = process.env.RENDER_Q || '';
+await page.goto('http://127.0.0.1:8611/films/the-tide-mark/scene.html?scale=1' + RQ, { waitUntil:'domcontentloaded' });
 await page.waitForFunction('window.READY===true', { timeout:120000 });
 await page.waitForFunction('window.SCENE && window.SCENE.skyReady===true',{timeout:120000}).catch(()=>{});
 await new Promise(r=>setTimeout(r,600));
