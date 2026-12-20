@@ -154,8 +154,11 @@ of the wall's near third against its far third.
 
 | lighting | 1080 upper | 1080 lower | contrast | 50 px upper | 50 px lower | contrast | across the wall |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| key | 79 | 149 | **+70** | 79 | 140 | **+60** | **+43** |
-| key at 55% (dusk) | 63 | 128 | **+65** | 64 | 118 | **+54** | **+32** |
+| key | 79 | 149 | **+70** | 78 | 149 | **+71** | **+43** |
+| key at 55% (dusk) | 63 | 128 | **+65** | 62 | 128 | **+66** | **+32** |
+
+The 50 px column is the 1080 bands scaled by 89/1920 and measured on the 50 px still, so it is the
+same rectangle of wall, not a second guess at where the wall is.
 
 Water strip, same pose: 98 near the wall against 60 far out at the key (**+38**), 86 against 53 at
 dusk (**+33**). It was a flat plane at 41.
