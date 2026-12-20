@@ -286,3 +286,71 @@ middle, and no amount of the band's paint fixes it.
 - The joint where the top meets the wall: p5 34.0, IQR 75.0, mean 98.2, so stone in shadow and not a
   wedge. Left alone deliberately.
 
+## The one-brown pass, written before its code
+
+The frame reads as a sepia render of three objects: a brick wall, a wooden shelf and a dark pool, with pale
+worms painted on it. The paint is at the albedo ceiling (0.95), so whitewash cannot be made to read white by
+brightening it - the stone comes down, or the light comes up - and the trap is that dropping the stone's
+albedo without raising the light just makes a darker frame with the same ratio. Every claim below has a
+control, and every one is measured on shot 84 and on a frame nobody has looked at yet.
+
+### 9. One brown, not three
+
+Claim: the stone, the ledge and the cup are one material family under one light, not three browns.
+
+Number: the spread of hue across the stone's pixels - the standard deviation of hue angle over every pixel
+in the wall, the ledge and the cup above a luminance floor.
+
+Control: the same statistic across the paint, which is lime and should stay outside the stone's family. If
+the paint's spread moves with the stone's, the metric is measuring the light rather than the material.
+
+### 10. A wider value range, not a darker frame
+
+Claim: the gap between paint and stone widens without the frame going dark.
+
+Numbers, two of them, because either alone can be gamed: the ratio of the paint's mean luminance to the
+stone's, and the frame's own mean luminance.
+
+Control: the frame's mean. A ratio that rises while the mean falls is the trap - it is a darker frame, not a
+wider range. The target is ratio up with the mean held within a few points.
+
+### 11. The key has a direction
+
+Claim: the light comes from somewhere, so the wall's luminance runs in a direction across the frame rather
+than sitting flat.
+
+Number: the slope of a plane fitted to the wall's luminance over x and y, and the fraction of the wall's
+variance that plane explains.
+
+Control: the same fit on the stone's own grain (high-passed), which has no direction and must come out with
+almost no slope and almost no explained variance. If the grain's fit explains as much as the wall's, the
+number is measuring texture.
+
+### 12. The shadow side carries sky, not black
+
+Claim: the shadow side is blue-ish because it sees the sky, not merely dark.
+
+Number: on the wall's shadowed side, the blue channel minus the red channel, meaned.
+
+Control: the same difference on the lit side, which is warm and must be negative. A shadow side that is not
+bluer than the lit side is not carrying sky.
+
+### 13. The sky, the water and the cup are in the frame
+
+Claim: the frame is a place, not a wall with a shelf on it.
+
+Numbers: the fraction of the frame each of the three owns, and each one's mean hue - three areas with three
+hues, not three areas of wall.
+
+Control: the wall itself, which should be the largest single area. If the sky and the water both read as the
+wall's hue, the pass has re-valued everything into one material and the claim fails.
+
+### 14. The dates are paint
+
+Claim: the years are painted, so they sit inside the paint's value range rather than reading as grey type.
+
+Number: the years' mean luminance against the paint's mean luminance, and their hue spread against the
+paint's.
+
+Control: the paint. If the years' hue spread is tighter than the paint's by a wide margin, they are type.
+
