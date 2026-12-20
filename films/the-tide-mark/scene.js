@@ -501,8 +501,13 @@ window.SHOT = (opts = {}) => {
   }
   const ks = opts.keyScale ?? (night ? 0 : 1);
   // the reflection is the sky's, so it dims with the light but never goes out
-  // the streak is in the map, so the water itself stays dark at night and the lamp column does the work
-  water.material.emissiveIntensity = night ? 0.62 * 0.35 : 0.62 * (0.45 + 0.55 * ks);
+  // at night the water away from the reflection should be dark, not warm: the column is its own mesh,
+  // so the surface's own glow comes right down and the column is the only light in the water
+  water.material.emissiveIntensity = night ? 0.62 * 0.13 : 0.62 * (0.45 + 0.55 * ks);
+  water.material.color.set(night ? 0x0d1013 : 0x2b2622);
+  // metalness kills the diffuse the lamp lays across the surface; what is left is the specular, which
+  // is the reflection. Without it the water is a warm lit floor with a column drawn on it.
+  water.material.metalness = night ? 0.85 : 0.10;
   water.material.roughness = night ? 0.55 : 0.30;
   key.intensity = KEY_I * ks;
   // at night the lamp is the only thing lighting the wall: the near light is what flattened it
