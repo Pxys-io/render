@@ -24,8 +24,11 @@ const n = Math.round(fps * secs);
 const t0 = Date.now();
 for (let i = 0; i < n; i++) {
   const t = (s.opts.t ?? 0) + i / fps;
-  const url = await page.evaluate((o)=>window.SHOTNOW(o), { ...s.opts, t });
-  fs.writeFileSync(path.join(outDir, `f${String(i).padStart(4,'0')}.png`), Buffer.from(url.split(',')[1],'base64'));
+  // draw the frame in the page, then take it to disk through the CDP screenshot path rather than
+  // through a base64 data URL held in memory: the data URL is a 2 MB string per frame on top of the
+  // canvas readback, and that is what killed the session after three frames.
+  await page.evaluate((o)=>window.SHOTNOW(o), { ...s.opts, t });
+  await page.screenshot({ path: path.join(outDir, `f${String(i).padStart(4,'0')}.png`), type:'png' });
   process.stdout.write('.');
 }
 console.log(`\n${n} frames in ${((Date.now()-t0)/1000).toFixed(1)}s`);
