@@ -272,3 +272,20 @@ share.
 
 **Bloom and SMAA render a black frame at 1080x1920 in this renderer.** They are out of the chain until
 that is solved; bloom would help the paint.
+
+## The light the film actually uses
+
+Every judgement before this one was made on a day key the film does not use. The wall's scenes in
+the text are at night and in the morning: the bucket set down on the quay at night, the wall in the
+morning with the clean patch paler than the rest, the man at the wall at night with a lamp.
+
+`SHOT({light:'night'})` is the first pass at that: the key is gone (`keyScale` 0), a warm lamp
+(`PointLight` 0xffb070 at 1.15, 1.62, 1.55) does the work with the near light at 1.6x, the sky comes
+down to `backgroundIntensity` 0.05 and the environment to 0.04, and everything self-lit comes down
+with it - the coping haze to 0.30, the water contact to 0.45, the water's emissive to 35%.
+
+At the hold, night: upper third 94 against lower 139 (**+45**), across the wall **+15**. The paint
+reads and the years read. What is wrong: the sky is still a pale grey-blue, so the frame reads as
+overcast afternoon rather than night, and the lamp throws a bright pool into the bottom right corner
+that reads as a light source just off frame. The waterline is a hard contrast at the foot because the
+water goes dark and the wall's foot does not. Morning is not built yet.

@@ -283,6 +283,12 @@ scene.add(nearLight.target);
 scene.add(nearLight);
 
 // a dim cool fill from the water side so the far end of the wall is not black
+// the lamp: the film's night shots are "the man at the wall at night with a lamp" and "a bucket and a
+// brush on the quay at night". The lamp is the light, so it is a real light here, warm and close.
+const lamp = new THREE.PointLight(0xffb070, 0, 9, 2);
+lamp.position.set(1.15, 1.62, 1.55);
+lamp.castShadow = false;
+scene.add(lamp);
 const fill = new THREE.DirectionalLight(0x8fa6b8, 0.35);
 fill.position.set(8, 2.0, 12);
 scene.add(fill);
@@ -377,6 +383,17 @@ window.READY = true;
 window.SHOT = (opts = {}) => {
   placeCamera({ ...shotPose(opts.t ?? SHOT.holdS), ...opts });
   if (opts.hideWater) water.visible = false;
+  // THE LIGHT THE FILM ACTUALLY USES. The wall's scenes are at night and in the morning; the day key
+  // was a test pose. Night is not the key at 55% - the key is gone and the lamp and the near light do
+  // the work. Everything self-lit in the scene has to come down with it or it glows in the dark.
+  const mode = opts.light ?? 'day';
+  const night = mode === 'night';
+  lamp.intensity = night ? 14 : 0;
+  fill.intensity = night ? 0.10 : 0.35;
+  scene.backgroundIntensity = night ? 0.05 : 0.20;
+  scene.environmentIntensity = night ? 0.04 : 0.15;
+  if (copeHaze) copeHaze.material.opacity = night ? 0.30 : 1.0;
+  if (waterContact) waterContact.material.opacity = night ? 0.45 : 1.0;
   // a reflection that never moves reads as a painted backdrop by the fourth second, so it drifts:
   // about four pixels across the wall over the hold, and a slow breath in and out along v
   {
@@ -384,10 +401,11 @@ window.SHOT = (opts = {}) => {
     water.material.map.offset.x = 6.7e-6 * t;
     water.material.map.offset.y = 0.0035 * Math.sin(t * 0.6);
   }
+  const ks = opts.keyScale ?? (night ? 0 : 1);
   // the reflection is the sky's, so it dims with the light but never goes out
-  water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * (opts.keyScale ?? 1));
-  key.intensity = KEY_I * (opts.keyScale ?? 1);
-  nearLight.intensity = NEAR_I * (opts.keyScale ?? 1) * (opts.nearScale ?? 1);
+  water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * ks) * (night ? 0.35 : 1);
+  key.intensity = KEY_I * ks;
+  nearLight.intensity = NEAR_I * (night ? 1.6 : ks) * (opts.nearScale ?? 1);
   if (opts.post === false) renderer.render(scene, cam); else composer.render();
   return { ok: true, skyReady, lines: wall.heights.length, hero: wall.hero.heightMetres };
 };
