@@ -10,9 +10,9 @@ await page.goto('http://127.0.0.1:8481/index.html?scale=1&post=0&aa=0&strict=0',
 await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
 const out=await page.evaluate(()=>{const S=window.SCENE,T3=S.THREE; window.NORENDER=true;
  const res={};
- for(const [name,t0,t1] of [['qh_walk_home',87.0,92.0],['qh_run',63.0,66.0]]){
+ for(const [name,t0,t1] of [['qh_walk_home',87.05,88.25],['qh_run',62.8,64.2]]){
    const rows=[];
-   for(let t=t0;t<=t1;t+=0.2){
+   for(let t=t0;t<=t1;t+=0.1){
      try{ window.renderAt(t); }catch(e){ continue; }
      const s=window.SHOTAT(t); const who=s&&s.subject&&window.ACTORS[s.subject]&&window.ACTORS[s.subject]();
      if(!who) continue;

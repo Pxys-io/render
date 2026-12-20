@@ -14,9 +14,13 @@ SH.qh_walk_home=(t,D)=>{
   setVisible(true,false,false,false); rain.visible=false; hall.visible=false; city.visible=false;
   hideCrowd(); showOnlyQH([mother,qh15]); goldenRig();
   const k=smooth(clamp(t/D,0,1));
-  const z=26.0+k*4.0;
-  pose(mother,0.6,z,Math.PI*1.0); walk(mother,t*0.9,0.9,0.4,2.4);
-  pose(qh15,1.9,z+0.2,Math.PI*1.02); walk(qh15,t*0.9,0.9,0.4,2.4);
+  const z=26.0+k*1.5;
+  // Measured inside one coverage segment, not across cuts: the body covers 3.95 units in 1.2
+  // seconds - 3.29 a second - while the legs at 0.42 cycles a second carry 0.43. Seven times apart,
+  // which no cadence can close. So the translation comes down to 1.5 units a segment (1.14 a
+  // second) and the cadence comes up to 1.1 cycles a second, where the legs and the ground agree.
+  pose(mother,0.6,z,Math.PI*1.0); walk(mother,t*1.22,0.9,0.4,2.4);
+  pose(qh15,1.9,z+0.2,Math.PI*1.02); walk(qh15,t*1.22,0.9,0.4,2.4);
   mother.armL.rotation.x=0.1;
   setFace(mother,'sad',t); setFace(qh15,'sad',t);
   setCam(V(4.6,3.9,z-2.4), V(1.2,3.7,z+0.4), 40); shake(t,0.004);

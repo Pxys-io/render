@@ -217,11 +217,15 @@ SH.qh_run=(t,D)=>{
   placeCrowd(true,{spread:1.0}); freezePose();
   showOnlyQH([qh15]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  const x=7.0-k*8.0;
+  // Measured in one segment: 4.66 units in 1.4 seconds, 3.33 a second, against legs of 0.487 that
+  // carry 1.63 at 1.11 cycles a second - twice as fast as the legs. The distance stays (the shot
+  // needs him to arrive); the cadence doubles to 2.0 cycles a second, where a 1.52 unit cycle
+  // covers 3.04 and the ground agrees with the feet.
+  const x=7.0-k*4.7;
   pose(qh15,x,14.0,Math.PI*1.5);
   qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
-  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
-  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  qh15.legL.rotation.x=Math.sin(t*12.6)*0.9; qh15.legR.rotation.x=-Math.sin(t*12.6)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*12.6)*0.9; qh15.armR.rotation.x=Math.sin(t*12.6)*0.9;
   setFace(qh15,'scared',t);
   setCam(V(x+3.6,4.1,16.9), V(x,3.7,14.0), 42); shake(t,0.006);
 };
@@ -233,8 +237,8 @@ SH.qh_run_faces=(t,D)=>{
   const k=smooth(clamp(t/D,0,1));
   const z=18.0-k*6.0;
   pose(qh15,-4.0,z,Math.PI);
-  qh15.legL.rotation.x=Math.sin(t*7)*0.9; qh15.legR.rotation.x=-Math.sin(t*7)*0.9;
-  qh15.armL.rotation.x=-Math.sin(t*7)*0.9; qh15.armR.rotation.x=Math.sin(t*7)*0.9;
+  qh15.legL.rotation.x=Math.sin(t*12.6)*0.9; qh15.legR.rotation.x=-Math.sin(t*12.6)*0.9;
+  qh15.armL.rotation.x=-Math.sin(t*12.6)*0.9; qh15.armR.rotation.x=Math.sin(t*12.6)*0.9;
   qh15.group.position.y=2.4+Math.abs(Math.sin(t*7))*0.06;
   setFace(qh15,'scared',t);
   setCam(V(-4.0,3.62,z-3.40), V(-4.0,3.55,z+0.60), 44); shake(t,0.005);
