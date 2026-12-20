@@ -85,6 +85,11 @@
    "at": "2026-12-20T10:19:15.877Z",
    "head": "6c7d422",
    "reason": "the band's joints, marks and tooth all changed at main's 12:17 read, so the band's own pixels and the stone it covers moved"
+  },
+  {
+   "at": "2026-12-20T10:24:56.058Z",
+   "head": "5523456",
+   "reason": "stroke ends now feather instead of narrowing to a needle, and the paint thins in patches, so the band's coverage moved"
   }
  ]
 }
