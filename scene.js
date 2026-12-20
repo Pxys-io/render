@@ -1845,6 +1845,8 @@ const qh15=makeActor('ethan');
 const mother=makeActor('ginger_woman');
 const qh40=makeActor('pale_jacket');
 const qhCast=[qh15,mother,qh40];
+window.QHCAST={qh15,mother,qh40};
+window.CITY_POS_REF=()=>CITY_POS;
 qhCast.forEach(a=>{ a.group.visible=false; scene.add(a.group); });
 seatNecks([...cast,...crowd,...qhCast]);
 
