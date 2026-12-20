@@ -8,11 +8,25 @@ colour. The jobs then go green on a sequence of blank frames. This decodes the
 frame and fails if its luminance spans nothing - the same shape of gate as the
 font check, applied to the picture instead of the type.
 """
-import json, subprocess, sys
+import glob, os, shutil, subprocess, sys
+
+def ffmpeg():
+    """A runner is not guaranteed a system ffmpeg. Playwright leaves one in its
+    cache; take whichever exists rather than assuming PATH."""
+    cand = [os.environ.get('FFMPEG'), shutil.which('ffmpeg')]
+    cand += sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/ffmpeg-*/ffmpeg-linux')))
+    for c in cand:
+        if c and os.path.exists(c):
+            return c
+    return None
+
+BIN = ffmpeg()
+if not BIN:
+    sys.exit('no ffmpeg found: install it in the job before this step')
 
 def stats(path):
     out = subprocess.run(
-        ['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-vf',
+        [BIN, '-hide_banner', '-nostats', '-i', path, '-vf',
          'signalstats,metadata=print:file=-', '-f', 'null', '-'],
         capture_output=True, text=True)
     d = {}

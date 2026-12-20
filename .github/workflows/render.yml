@@ -81,7 +81,9 @@ jobs:
       # fail here, so a green shard cannot hide a film made of blank frames
       - name: Assert the shard drew something
         if: hashFiles('frames/f_*.png') != ''
-        run: python3 tools/notflat.py "$(ls frames/f_*.png | head -1)" "$(ls frames/f_*.png | tail -1)"
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 tools/notflat.py "$(ls frames/f_*.png | head -1)" "$(ls frames/f_*.png | tail -1)"
 
       - name: Upload frames
         if: hashFiles('frames/f_*.png') != ''
