@@ -957,3 +957,31 @@ function buildCharacterRig(data) {
 }
 
 export { buildCharacterRig, makeHeadGeo, makeBevelBoxGeo, makeFabricTexture, makeFaceTexture, buildHairMesh, buildHatMesh };
+
+// ---------------------------------------------------------------------------------------------
+// The film's actor interface, built on his rig. The beats set armL.rotation and legL.rotation and
+// expect group, model and head; his rig gives sh/elbow and hip/knee. So the sh and hip groups ARE
+// the channels, and the elbow and knee ride along as derived joints.
+export function makeBlockActor(cfg, opts = {}){
+  const rig = buildCharacterRig(cfg);
+  const root = rig.root;
+  // scale to the height asked for, measured off the geometry rather than trusting cfg.height
+  root.updateMatrixWorld(true);
+  let lo = Infinity, hi = -Infinity;
+  root.traverse(o => { if(o.isMesh){ o.geometry.computeBoundingBox();
+    const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+    lo = Math.min(lo, b.min.y); hi = Math.max(hi, b.max.y); } });
+  const builtH = hi - lo;
+  const wantH = opts.height || 1.55;
+  if(builtH > 1e-6) root.scale.multiplyScalar(wantH / builtH);
+  root.updateMatrixWorld(true);
+  const a = {
+    group: root, model: root, head: rig.head,
+    armL: rig.leftArm.sh, armR: rig.rightArm.sh,
+    legL: rig.leftLeg.hip, legR: rig.rightLeg.hip,
+    elbowL: rig.leftArm.elbow, elbowR: rig.rightArm.elbow,
+    kneeL: rig.leftLeg.knee, kneeR: rig.rightLeg.knee,
+    rig, name: cfg.name || 'block', userData: { h: wantH }
+  };
+  return a;
+}
