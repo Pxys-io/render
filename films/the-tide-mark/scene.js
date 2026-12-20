@@ -586,13 +586,25 @@ window.SHOT = (opts = {}) => {
   // the work. Everything self-lit in the scene has to come down with it or it glows in the dark.
   const mode = opts.light ?? 'day';
   const night = mode === 'night';
+  // MORNING. The film's other light: the sun low from the east, so it rakes the wall from the opposite
+  // side to the day key and the stone's relief reads without a graze invented for it. Cool sky fill
+  // against a warm low sun is what makes it morning rather than afternoon.
+  const morning = mode === 'morning';
+  if (morning) {
+    key.position.set(11.5, 1.55, 5.5);
+    key.color.set(0xffd2a0);
+  } else {
+    key.position.set(-11, 3.4, 8.5);
+    key.color.set(0xffd0a8);
+  }
   lamp.intensity = night ? 17 : 0;
   if (opts.lampX !== undefined) lamp.position.x = opts.lampX;
   waterColumn.position.x = lamp.position.x;
   waterColumn.visible = night;
   nightSky.visible = night;
-  fill.intensity = night ? 0.02 : 0.35;
-  scene.backgroundIntensity = night ? 0.05 : 0.20;
+  fill.intensity = night ? 0.02 : (morning ? 0.55 : 0.35);
+  if (morning) fill.color.set(0x9fb6cc);
+  scene.backgroundIntensity = night ? 0.05 : (morning ? 0.30 : 0.20);
   scene.environmentIntensity = night ? 0.04 : 0.15;
   if (copeHaze) copeHaze.material.opacity = night ? 0.30 : 1.0;
   if (waterContact) waterContact.material.opacity = night ? 0.45 : 1.0;
@@ -603,7 +615,7 @@ window.SHOT = (opts = {}) => {
     water.material.map.offset.x = 6.7e-6 * t;
     water.material.map.offset.y = 0.0035 * Math.sin(t * 0.6);
   }
-  const ks = opts.keyScale ?? (night ? 0 : 1);
+  const ks = opts.keyScale ?? (night ? 0 : (morning ? 1.15 : 1));
   // the reflection is the sky's, so it dims with the light but never goes out
   // at night the water away from the reflection should be dark, not warm: the column is its own mesh,
   // so the surface's own glow comes right down and the column is the only light in the water
