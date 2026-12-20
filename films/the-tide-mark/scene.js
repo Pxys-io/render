@@ -233,6 +233,67 @@ const nightSky = (() => {
   return m;
 })();
 
+// ---------------------------------------------------------------- the wet band
+// The film is called The Tide Mark, and the mark is this: the stone at the water's edge is soaked, and
+// soaked stone is darker than dry stone. It is not a gradient - a gradient reads as shadow - so the
+// wash has a ragged upper edge, pits where the stone is pitted, a few drips, and an algae line exactly
+// where the water reaches. It has to survive a 360-wide thumbnail, so it is a value change first and a
+// detail second.
+const WET_H_M = 0.17;
+const wetBand = (() => {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 96;              // 12 m x 0.17 m: about 85 px per metre either way
+  const g = c.getContext('2d');
+  let seed = 6151;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
+  // the ragged top edge: three octaves, so it is uneven at more than one scale
+  const edge = new Float32Array(1024);
+  for (let x = 0; x < 1024; x++) {
+    const u = x / 1024;
+    edge[x] = 34 + 9 * Math.sin(u * 61.0 + 1.7) + 6 * Math.sin(u * 143.0 + 0.4) + 4 * Math.sin(u * 337.0 + 2.1) + (rnd() - 0.5) * 5;
+  }
+  // the wash, from the bottom of the frame up to the edge, deepening toward the water: dry stone at
+  // the ragged top of the band, soaked stone at the waterline, so the step into the water is between
+  // two dark values and the reflection can carry across it
+  const wash = g.createLinearGradient(0, 96 - 44, 0, 96);
+  wash.addColorStop(0.00, 'rgba(11,14,12,0.34)');
+  wash.addColorStop(0.55, 'rgba(9,12,11,0.68)');
+  wash.addColorStop(1.00, 'rgba(6,9,8,0.90)');
+  g.fillStyle = wash;
+  g.beginPath(); g.moveTo(0, 96);
+  for (let x = 0; x < 1024; x++) g.lineTo(x, 96 - edge[x]);
+  g.lineTo(1024, 96); g.closePath(); g.fill();
+  // the algae line, exactly where the water reaches: the eye reads this as wet, not as shadow
+  g.strokeStyle = 'rgba(4,8,5,0.85)'; g.lineWidth = 2.2;
+  g.beginPath();
+  for (let x = 0; x < 1024; x++) { const y = 96 - edge[x]; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+  g.stroke();
+  // pits and drips
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 260; i++) g.fillRect(rnd() * 1024, 96 - rnd() * 60, 1 + rnd() * 7, 1 + rnd() * 3);
+  g.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * 1024, h = 3 + rnd() * 16, w = 1 + rnd() * 2.5;
+    g.fillStyle = 'rgba(9,12,11,' + (0.12 + rnd() * 0.25).toFixed(2) + ')';
+    g.fillRect(x, 96 - edge[Math.floor(x)] - h, w, h);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(12.0, WET_H_M),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 1 })
+  );
+  // in front of the stone's own relief: at a millimetre the relief occludes the wash and it averages
+  // out to almost nothing
+  // the canvas's bottom edge is the waterline: the plane sits on it, so the wash's darkest part is
+  // exactly where the water meets the stone and not below it where nobody can see it
+  // the water surface is at y = 0.335, so the band starts there: built from y = 0 it was entirely
+  // under the water and invisible, which is why two passes of this measured nothing
+  m.position.set(0, 0.335 + WET_H_M / 2, 0.347 + 0.0045);
+  scene.add(m);
+  return m;
+})();
+
 // ---------------------------------------------------------------- atmosphere
 // Two edges that read as cut paper: the coping against a flat sky, and the waterline against the
 // wall. Neither belongs in a lift/gamma/gain grade, which has no idea where either edge is. They are
