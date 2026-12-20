@@ -10,7 +10,7 @@ set -euo pipefail
 VOICE=${1:-films/the-quiet-hour/voice_lines.wav}
 OUT=${2:-films/the-quiet-hour/voice_mix.wav}
 TOTAL=${3:?total seconds}
-ENDCARD=${4:-}
+ENDCARD=${4:?end card start}
 case "$TOTAL" in
   ''|*[!0-9.]*) echo "master_audio: total seconds must be a number, got '$TOTAL'" >&2; exit 2;;
 esac
@@ -18,10 +18,12 @@ python3 -c "import sys; sys.exit(0 if float('$TOTAL') > 1.0 else 1)" || { echo "
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-python3 tools/audiomaster.py --voice "$VOICE" --out "$TMP/raw.wav" --total "$TOTAL" ${ENDCARD:+--endcard "$ENDCARD"}
+python3 tools/audiomaster.py --voice "$VOICE" --out "$TMP/raw.wav" --total "$TOTAL" --endcard "$ENDCARD" \
+  --room films/the-quiet-hour/audio/room_quiet_hour_20s_loop.wav \
+  --bell films/the-quiet-hour/audio/bell_quiet_hour_5s.wav
 
 measure() { ffmpeg -hide_banner -v info -i "$1" -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary/,$p'; }
-LIMIT=0.82            # -1.7 dBFS sample peak, which lands the true peak near -1.3 dBTP
+LIMIT=0.72            # -2.9 dBFS sample peak: the aac encode of a bright strike overshoots
 G=3.0
 for i in 1 2 3 4 5 6; do
   ffmpeg -hide_banner -v error -y -i "$TMP/raw.wav" \
