@@ -1592,7 +1592,14 @@ function shake(t,amp=0.004){
 }
 
 function setSky(kind){ skyMat.map=SKY[kind]; skyMat.needsUpdate=true; try{ applyHdri(kind); }catch(e){} }
-function setFog(color,dens){ scene.fog.color.setHex(color); scene.fog.density=dens; }
+function setFog(color,dens){
+  // fog is the sky at a distance: colour comes from the HDRI above this shot, not a fixed hex, so
+  // distance fades to the sky that is actually up there. the hex stays as the fallback before load.
+  // density stays per-shot - each shot already picks air that suits its hour.
+  const fc=(typeof window!=='undefined'&&window.__fogFromSky)?window.__fogFromSky:null;
+  if(fc) scene.fog.color.copy(fc); else scene.fog.color.setHex(color);
+  scene.fog.density=dens;
+}
 function lightsOff(){
   keyL.intensity=0; rimL.intensity=0; fillL.intensity=0; faceL.intensity=0; faceKeyL.intensity=0;
   hemi.intensity=0.35;
@@ -2412,7 +2419,25 @@ function loadHdri(key){
     new RGBELoader().load(path, (tex)=>{
       tex.mapping = THREE.EquirectangularReflectionMapping;
       const env = pmrem.fromEquirectangular(tex).texture;
-      HDRI[key] = {tex, env};
+      // the fog is the sky seen at a distance. take its colour from this HDRI's own horizon band,
+      // normalised so it sits under the sky and over the shadows. a fixed pale blue fog washed every
+      // distant surface toward daylight whatever was overhead, which is what flattened the picture.
+      let fogCol = null;
+      try{
+        const d = tex.image.data, w = tex.image.width, hh = tex.image.height;
+        const ch = Math.round(d.length/(w*hh));
+        const half = tex.type === THREE.HalfFloatType;
+        const rd = half ? (v)=>THREE.DataUtils.fromHalfFloat(v) : (v)=>v;
+        let R=0,G=0,B=0,n=0;
+        for(let y=Math.floor(hh*0.45); y<Math.floor(hh*0.60); y++){
+          for(let x=0;x<w;x++){ const i=(y*w+x)*ch; R+=rd(d[i]); G+=rd(d[i+1]); B+=rd(d[i+2]); n++; }
+        }
+        R/=n; G/=n; B/=n;
+        const lum = 0.2126*R + 0.7152*G + 0.0722*B;
+        const k = lum > 0 ? 0.22/lum : 1;
+        fogCol = new THREE.Color().setRGB(R*k, G*k, B*k);
+      }catch(e){ fogCol = null; }
+      HDRI[key] = {tex, env, fog: fogCol};
       res(true);
     }, undefined, ()=>{ res(false); });
   });
@@ -2484,8 +2509,13 @@ function applyHdri(kind){
   try{ sky.visible=false; }catch(e){}
   scene.background = h.tex;
   scene.environment = h.env;
-  scene.backgroundIntensity = kind==='night' ? 0.08 : kind==='dusk' ? 0.40 : 0.55;
-  scene.environmentIntensity = kind==='night' ? 0.18 : kind==='dusk' ? 0.35 : 0.45;
+  // two separate dials, proven on the frames: backgroundIntensity is the sky you see and it does not
+  // move the light at all; environmentIntensity is the light the sky casts. 0.55/0.45 blew the sky to
+  // white and left no hour in it.
+  scene.backgroundIntensity = kind==='night' ? 0.08 : kind==='dusk' ? 0.20 : 0.30;
+  scene.environmentIntensity = kind==='night' ? 0.12 : kind==='dusk' ? 0.15 : 0.22;
+  window.__fogFromSky = h.fog || null;
+  if(h.fog && scene.fog){ scene.fog.color.copy(h.fog); }
 }
 
 // load both skies, then hand control to the shot list
