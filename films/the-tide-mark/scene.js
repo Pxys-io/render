@@ -121,6 +121,59 @@ scene.add(water); // it was built and never added: the dead black bar at the foo
   uv.needsUpdate = true;
 }
 
+// ---------------------------------------------------------------- atmosphere
+// Two edges that read as cut paper: the coping against a flat sky, and the waterline against the
+// wall. Neither belongs in a lift/gamma/gain grade, which has no idea where either edge is. They are
+// gradients pinned to the geometry instead, so they hold through the camera move.
+function edgeGradient(stops, w = 8, h = 256) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  for (const [p, col] of stops) grad.addColorStop(p, col);
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const COPE_Y = 3.4;
+// haze gathers at the coping: strongest on the wall's own top edge, thinning 1.2 m either side
+const copeHaze = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 2.4),
+  new THREE.MeshBasicMaterial({ map: edgeGradient([
+    [0.00, 'rgba(181,188,195,0.00)'],
+    [0.32, 'rgba(198,201,205,0.10)'],
+    [0.50, 'rgba(208,202,192,0.24)'],
+    [0.68, 'rgba(198,201,205,0.10)'],
+    [1.00, 'rgba(181,188,195,0.00)'],
+  ]), transparent: true, depthWrite: false })
+);
+copeHaze.position.set(0, COPE_Y + 0.02, 0.365);
+scene.add(copeHaze);
+// the water darkens where it meets the wall, over the first half metre out
+const waterContact = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 0.55, 1, 12),
+  new THREE.MeshBasicMaterial({ map: edgeGradient([
+    [0.00, 'rgba(16,19,20,0.00)'],
+    [0.25, 'rgba(16,19,20,0.10)'],
+    [0.60, 'rgba(13,15,16,0.22)'],
+    [1.00, 'rgba(11,13,14,0.34)'],
+  ]), transparent: true, depthWrite: false })
+);
+waterContact.rotation.x = -Math.PI / 2;
+waterContact.position.set(0, 0.3372, 0.347 + 0.275);
+{
+  waterContact.updateMatrixWorld(true);
+  const pos = waterContact.geometry.attributes.position, uv = waterContact.geometry.attributes.uv;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+    waterContact.localToWorld(v);
+    uv.setY(i, Math.min(1, Math.max(0, (v.z - 0.347) / 0.55))); // v=0 at the wall, and the canvas's last stop is the dark end
+  }
+  uv.needsUpdate = true;
+}
+scene.add(waterContact);
+
 // ---------------------------------------------------------------- the dressing
 // The props the film's set list asks for, on a projecting course of the wall's own stone: three
 // blocks with joints between them, a front edge with thickness, its top on a course line, and the
@@ -273,6 +326,13 @@ window.READY = true;
 window.SHOT = (opts = {}) => {
   placeCamera({ ...shotPose(opts.t ?? SHOT.holdS), ...opts });
   if (opts.hideWater) water.visible = false;
+  // a reflection that never moves reads as a painted backdrop by the fourth second, so it drifts:
+  // about four pixels across the wall over the hold, and a slow breath in and out along v
+  {
+    const t = opts.t ?? SHOT.holdS;
+    water.material.map.offset.x = 6.7e-6 * t;
+    water.material.map.offset.y = 0.0035 * Math.sin(t * 0.6);
+  }
   // the reflection is the sky's, so it dims with the light but never goes out
   water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * (opts.keyScale ?? 1));
   key.intensity = KEY_I * (opts.keyScale ?? 1);

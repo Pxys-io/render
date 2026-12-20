@@ -209,3 +209,33 @@ addition and at forty pixels they were one dark blob. A bucket and a brush on a 
 The eight readable years are the most recent eight of two hundred. The film's text: "two hundred
 years of painted lines in whitewash", and the band below the years is the two centuries before them.
 The density is right for a long accumulation, not for ten coats.
+
+## The water was never in the scene
+
+Read this before touching the foot of the frame. The mesh called `water` was built, textured and
+never added to the scene, so for the whole of the first build **the film had no water in it at all**.
+The dead black bar across the bottom fifth was the quay's front face at z = 0.1, nine metres from
+the camera and unlit. Every water measurement taken before `scene.add(water)` was measuring that
+face, not a surface. If you change the water and the bottom of the frame does not change, check that
+the water is in the scene before you touch the texture.
+
+## The two hard edges
+
+Neither belongs in the grade. The grade is lift / gamma / gain and a saturation trim: it has no idea
+where the coping or the waterline is, so it cannot gather haze at one edge or soften the other. Both
+are gradients pinned to the geometry instead, so they hold through the camera move:
+
+- **The coping.** A 2.4 m plane across the wall at the coping height, in front of the wall face, with
+  a vertical alpha gradient peaking at the coping (0.24) and thinning 1.2 m either side. It softens
+  the wall's top edge into the sky. It is subtle at 1080 and could carry more.
+- **The waterline.** A 0.55 m strip on the water surface from the wall out, darkening toward the wall
+  (0.34 at the foot, 0 out at half a metre). Its uvs are written per vertex from world z, because a
+  gradient whose direction is guessed lands the dark end in the middle of the water, which is exactly
+  what the first attempt did.
+
+## The reflection drifts
+
+The shot moves for twelve seconds and then holds. A reflection that never moves reads as a painted
+backdrop, so the water's map offset drifts 6.7e-6 per second in u (about four pixels across the wall
+over the hold) and breathes 0.0035 along v at 0.6 rad/s. It is not a simulation; it is enough to say
+liquid.
