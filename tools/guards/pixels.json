@@ -122,6 +122,11 @@
    "at": "2026-12-20T10:50:04.973Z",
    "head": "dddcd78",
    "reason": "the stones' grain tile is now isotropic and sized in metres, and the ledge's map is no longer a bump map, so every stone and every block face changed; the marks, joints and mortar are unchanged"
+  },
+  {
+   "at": "2026-12-20T10:52:12.154Z",
+   "head": "1689aaa",
+   "reason": "the paint's edge cut moved to noise the frame resolves and the film gained a mid-scale tooth, so every paint pixel changed; stones, ledge and mortar are unchanged"
   }
  ]
 }
