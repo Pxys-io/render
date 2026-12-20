@@ -1,0 +1,27 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+import { writePng } from './pngwrite.mjs';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.glb':'model/gltf-binary'};
+const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURIComponent(req.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end('nf');return;}res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});res.end(b);});});
+await new Promise(r=>server.listen(8157,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+await page.goto('http://127.0.0.1:8157/index.html?scale=1&post=0&aa=0&strict=0',{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
+const T=Number(process.argv[2]||146.9);
+const info=await page.evaluate(tt=>{ const S=window.SCENE,T3=S.THREE; S.city.visible=false;
+  // a plain sphere beside the figure, same ground, plain material
+  const g=S.qhCast[2].group; const b=new T3.Box3().setFromObject(g);
+  const sp=new T3.Mesh(new T3.SphereGeometry(0.9,20,14), new T3.MeshStandardMaterial({color:0xcc3333}));
+  sp.position.set(b.min.x-1.6, b.min.y+0.9, b.getCenter(new T3.Vector3()).z);
+  sp.castShadow=true; sp.receiveShadow=true; S.scene.add(sp);
+  window.renderAt(tt);
+  let skinned=0, total=0; g.traverse(o=>{ if(o.isMesh){ total++; if(o.isSkinnedMesh) skinned++; } });
+  return {skinned,total,sphere:[+sp.position.x.toFixed(1),+sp.position.y.toFixed(1),+sp.position.z.toFixed(1)], figMin:[+b.min.x.toFixed(1),+b.min.y.toFixed(1)]};
+});
+console.log(JSON.stringify(info));
+const s=await page.evaluate(()=>{ const g=window.SCENE.renderer.getContext(); const w=g.drawingBufferWidth,h=g.drawingBufferHeight; const px=new Uint8Array(w*h*4);
+  g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px); let t=''; const CH=0x8000; for(let i=0;i<px.length;i+=CH) t+=String.fromCharCode.apply(null,px.subarray(i,i+CH)); return {s:btoa(t),w,h}; });
+writePng('/downloads/spheretest.png', Buffer.from(s.s,'base64'), s.w, s.h, true);
+await browser.close(); server.close();

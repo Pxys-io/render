@@ -1,0 +1,44 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+import { writePng } from './pngwrite.mjs';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.glb':'model/gltf-binary'};
+const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURIComponent(req.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end('nf');return;}res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});res.end(b);});});
+await new Promise(r=>server.listen(8231,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+await page.goto('http://127.0.0.1:8231/index.html?scale=1&post=0&aa=0&strict=0',{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
+const T=Number(process.argv[2]||146.9);
+// geometry facts about the visible figure meshes
+const geo=await page.evaluate(tt=>{const S=window.SCENE,T3=S.THREE; window.renderAt(tt);
+ const out={meshes:0,noBS:0,nanBS:0,culled:0,noDepthWrite:0,sides:{}};
+ const seen=new Set();
+ S.scene.traverse(o=>{ if(!o.isMesh)return; let p=o,v=true; while(p){if(p.visible===false)v=false;p=p.parent;} if(!v)return;
+   if(!/Head|body|Body|Torso|leg|arm|hair|Hair/.test(o.name||'')&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.position&&o.geometry.attributes.position.count<400)return;
+   out.meshes++;
+   const g=o.geometry; if(!g.boundingSphere)out.noBS++; else if(!isFinite(g.boundingSphere.radius))out.nanBS++;
+   if(o.frustumCulled===false)out.culled++;
+   if(o.material&&o.material.depthWrite===false)out.noDepthWrite++;
+   out.sides[o.material?o.material.side:'?']=(out.sides[o.material?o.material.side:'?']||0)+1;});
+ return out;});
+console.log('GEO '+JSON.stringify(geo));
+// add a tall bright box 2 units in front of camera, 1.2m tall, and see if it enters the map
+const boxres=await page.evaluate(tt=>{const S=window.SCENE,T3=S.THREE;
+ let cam=null;S.scene.traverse(o=>{if(!cam&&o.isPerspectiveCamera)cam=o;});
+ const m=new T3.Mesh(new T3.BoxGeometry(1.2,2.4,1.2), new T3.MeshLambertMaterial({color:0xff0000}));
+ m.castShadow=true; m.receiveShadow=true;
+ // place it 3 units ahead of camera along -Z in camera space, at ground
+ const dir=new T3.Vector3(); cam.getWorldDirection(dir);
+ m.position.copy(cam.position).addScaledVector(dir,3.0); m.position.y=1.2;
+ S.scene.add(m); window.__testBox=m;
+ window.renderAt(tt); return {pos:m.position.toArray().map(v=>+v.toFixed(2)),cam:cam.position.toArray().map(v=>+v.toFixed(2))};});
+console.log('BOX '+JSON.stringify(boxres));
+const r=await page.evaluate(()=>{const S=window.SCENE;let k=null;S.scene.traverse(o=>{if(o.isDirectionalLight&&o.castShadow)k=o;});
+ const rt=k.shadow.map,sz=rt.width,px=new Uint8Array(sz*sz*4);S.renderer.readRenderTargetPixels(rt,0,0,sz,sz,px);
+ let s='';const CH=0x8000;for(let i=0;i<px.length;i+=CH)s+=String.fromCharCode.apply(null,px.subarray(i,i+CH));
+ let dark=0;for(let i=0;i<px.length;i+=4)if(px[i]<250||px[i+1]<250||px[i+2]<250)dark++;
+ return {s:btoa(s),sz,dark};});
+writePng('/downloads/smap_box.png',Buffer.from(r.s,'base64'),r.sz,r.sz,true);
+console.log('MAPBOX dark='+r.dark);
+await browser.close(); server.close();

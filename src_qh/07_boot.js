@@ -651,13 +651,11 @@ window.renderAt=(t)=>{
   }
   // Keep the sun direction from the shot rig. Translate its shadow coverage, not the angle,
   // so the actor does not drop out of the shadow atlas as the camera moves to another set.
-  if(world.visible && keyL.intensity>0){
+  {
     const g = ACT[s.subject]?.()?.group;
-    const anchor = g?.visible ? g.getWorldPosition(new THREE.Vector3()) : crowd.some(c=>c.group.visible) ? crowdCentre() : null;
-    if(anchor){
-      const d=anchor.clone().sub(keyL.target.position);
-      keyL.position.add(d); keyL.target.position.add(d);
-    }
+    const anchor = (g && g.visible) ? g.getWorldPosition(new THREE.Vector3())
+                 : crowd.some(c=>c.group.visible) ? crowdCentre() : null;
+    shadowAnchor = (world.visible && keyL.intensity>0 && anchor) ? anchor : null;
   }
   const band=applyCaptionBand();
   if(band) (window.BANDS=window.BANDS||[]).push(Object.assign({shot:s.name,t:+t.toFixed(2)},band));
@@ -672,6 +670,7 @@ window.renderAt=(t)=>{
   updateCaptions(t);
   if(fadeEl) fadeEl.style.opacity=String(TL.fade?fadeOpacity(t):0);
   updateFocus();
+  if(window.NORENDER) return s.name;   // staging hook: set the frame without drawing it
   if(composer){ composer.render(); } else { renderer.render(scene,cam); }
   return s.name;
 };
