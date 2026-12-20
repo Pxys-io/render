@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 frames_qh/
 out/
+assets/test/

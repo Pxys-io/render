@@ -1,0 +1,58 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+import { writePng } from './pngwrite.mjs';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.hdr':'image/vnd.radiance','.exr':'image/x-exr'};
+const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURIComponent(req.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end('nf');return;}res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});res.end(b);});});
+await new Promise(r=>server.listen(8421,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+page.on('console',m=>{ const t=m.text(); if(/error|fail|warn/i.test(t)) console.log('PAGE:',t.slice(0,200)); });
+await page.goto('http://127.0.0.1:8421/index.html?scale=1&post=0&aa=0&strict=0',{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
+await page.evaluate(a=>{window.__ASSET=a;},process.argv[2]||'clothedman');
+const info=await page.evaluate(async ()=>{
+  const THREE=await import('three');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const S=window.SCENE;
+  const gltf=await new GLTFLoader().loadAsync('/assets/test/'+(window.__ASSET||'clothedman')+'.glb');
+  let skinned=0,bones=0,meshes=0;
+  gltf.scene.traverse(o=>{ if(o.isSkinnedMesh)skinned++; if(o.isBone)bones++; if(o.isMesh)meshes++; });
+  const clips=gltf.animations.map(a=>({name:a.name,dur:+a.duration.toFixed(2),tracks:a.tracks.length}));
+  // place it in front of the camera, 3 units, and light it
+  const cam=S.cam;
+  const box=new THREE.Box3().setFromObject(gltf.scene); const size=box.getSize(new THREE.Vector3());
+  const k=1.75/Math.max(size.y,1e-6); gltf.scene.scale.setScalar(k);
+  const HOME=new THREE.Vector3(200,0,200);
+  gltf.scene.position.copy(HOME);
+  cam.position.set(HOME.x,1.5,HOME.z+4.2); cam.up.set(0,1,0); cam.lookAt(new THREE.Vector3(HOME.x,1.0,HOME.z));
+  cam.fov=40; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+  gltf.scene.traverse(o=>{ if(o.isMesh){o.castShadow=true;o.receiveShadow=true;} });
+  S.scene.add(gltf.scene);
+  window.__RIG={scene:gltf.scene,clips:gltf.animations,mixer:null,skinned:null};
+  window.__RIG.mixer=new THREE.AnimationMixer(gltf.scene);
+  const pick=gltf.animations.find(c=>/walk/i.test(c.name))||gltf.animations.filter(c=>c.duration>0.1).sort((x,y)=>y.duration-x.duration)[0]||gltf.animations[0];
+  window.__CLIP=pick?pick.name:null;
+  if(pick){ const a=window.__RIG.mixer.clipAction(pick); a.play(); }
+  gltf.scene.traverse(o=>{ if(o.isSkinnedMesh&&!window.__RIG.skinned) window.__RIG.skinned=o; });
+  return {skinned,bones,meshes,clips,usingClip:window.__CLIP};
+});
+console.log('LOAD '+JSON.stringify(info));
+const sample=async(t)=>{ return await page.evaluate((t)=>{
+  const S=window.SCENE, R=window.__RIG;
+  R.mixer.setTime(t); S.scene.updateMatrixWorld(true);
+  const sk=R.skinned; const b=sk&&sk.skeleton&&sk.skeleton.bones?sk.skeleton.bones[3]:null;
+  const m=b?Array.from(b.matrixWorld.elements).map(v=>+v.toFixed(3)):null;
+  S.renderer.render(S.scene,S.cam);
+  const g=S.renderer.getContext(); const w=g.drawingBufferWidth,h=g.drawingBufferHeight,px=new Uint8Array(w*h*4);
+  g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);
+  let s=''; const CH=0x8000; for(let i=0;i<px.length;i+=CH) s+=String.fromCharCode.apply(null,px.subarray(i,i+CH));
+  return {bone:m, png:btoa(s), w, h};
+},t); };
+const a=await sample(0.0); const b=await sample(0.6);
+writePng('/downloads/rig_0.png',Buffer.from(a.png,'base64'),a.w,a.h,true);
+writePng('/downloads/rig_6.png',Buffer.from(b.png,'base64'),b.w,b.h,true);
+const moved=a.bone&&b.bone?a.bone.some((v,i)=>Math.abs(v-b.bone[i])>1e-3):false;
+console.log('BONES_MOVE '+moved);
+console.log('BONE0 '+JSON.stringify(a.bone&&a.bone.slice(12,15))+' BONE6 '+JSON.stringify(b.bone&&b.bone.slice(12,15)));
+await browser.close(); server.close();
