@@ -26,17 +26,19 @@
    "Mesh[2]": 23984,
    "Mesh[3]": 22406,
    "Mesh[7]": 590,
-   "quayWall/runoffOverlay": 78375,
+   "quayWall/runoffOverlay": 78480,
+   "Group[8]/Mesh[5]": 332,
    "Group[8]/Mesh[1]": 952,
-   "Group[8]/Mesh[9]": 60,
-   "Group[8]/Mesh[4]": 721,
-   "Group[8]/Mesh[7]": 144,
-   "Group[8]/Mesh[0]": 359,
-   "Group[8]/Mesh[3]": 374,
-   "Group[8]/Mesh[6]": 81,
-   "Group[8]/Mesh[2]": 55,
-   "Group[8]/Mesh[5]": 44,
-   "Group[8]/Mesh[8]": 8,
+   "Group[8]/Mesh[13]": 33,
+   "Group[8]/Mesh[6]": 720,
+   "Group[8]/Mesh[10]": 144,
+   "Group[8]/Mesh[0]": 379,
+   "Group[8]/Mesh[9]": 70,
+   "Group[8]/Mesh[2]": 8,
+   "Group[8]/Mesh[3]": 14,
+   "Group[8]/Mesh[4]": 13,
+   "Group[8]/Mesh[7]": 15,
+   "Group[8]/Mesh[8]": 13,
    "Group[10]/Mesh[0]": 1227,
    "Group[11]/Mesh[2]": 31,
    "Group[11]/Mesh[1]": 58,
@@ -56,9 +58,10 @@
    "Mesh[3]": 2565,
    "quayWall/runoffOverlay": 116644,
    "Group[8]/Mesh[1]": 3247,
-   "Group[8]/Mesh[9]": 163,
-   "Group[8]/Mesh[0]": 4161,
-   "Group[8]/Mesh[2]": 255
+   "Group[8]/Mesh[13]": 163,
+   "Group[8]/Mesh[0]": 4166,
+   "Group[8]/Mesh[2]": 135,
+   "Group[8]/Mesh[3]": 115
   }
  },
  "history": [
@@ -116,6 +119,11 @@
    "at": "2026-12-20T12:35:48.892Z",
    "head": "858ee65",
    "reason": "bounce off the water 858ee65: end face 37.1->63.6, front +0.1%, band contrast 68.4 unchanged"
+  },
+  {
+   "at": "2026-12-20T13:20:41.867Z",
+   "head": "9f535ee",
+   "reason": "chipped arris 9f535ee: line sd 2.1->10.7, mean 172.1->160.4"
   }
  ]
 }
