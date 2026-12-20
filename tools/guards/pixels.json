@@ -146,6 +146,11 @@
    "at": "2026-12-20T17:17:29.437Z",
    "head": "577f270",
    "reason": "one-brown pass: key 0xffd8b4, stone albedo down, sky 1.05; sat 0.66->0.38, ratio 1.70->1.89"
+  },
+  {
+   "at": "2026-12-20T17:22:56.510Z",
+   "head": "bdc8de7",
+   "reason": "water cooled: B-R -19.2 -> +3.1 against a wall at -45.7"
   }
  ]
 }
