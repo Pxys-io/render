@@ -181,6 +181,22 @@ function goldenRig(){
 
 // ================================================================ WORLD MOTION
 function updateWorld(t,o={}){
+  // The key's shadow frustum follows the shot. A fixed plus/minus 20 box centred on a fixed target
+  // left the crowd outside it, so the figures never landed a shadow on the paving while the wall
+  // kept one. The light DIRECTION is preserved: only the frustum and the target move.
+  {
+    const dir=keyL.position.clone().sub(keyL.target.position).normalize();
+    const fwd=new THREE.Vector3(); cam.getWorldDirection(fwd);
+    const centre=cam.position.clone().add(fwd.multiplyScalar(12));
+    keyL.target.position.set(centre.x,2.4,centre.z);
+    keyL.position.copy(keyL.target.position).add(dir.multiplyScalar(60));
+    keyL.target.updateMatrixWorld(true); keyL.updateMatrixWorld(true);
+    const half=14;
+    const sc=keyL.shadow.camera;
+    sc.left=-half; sc.right=half; sc.top=half; sc.bottom=-half; sc.near=1; sc.far=140;
+    sc.updateProjectionMatrix();
+    keyL.shadow.needsUpdate=true;
+  }
   updateSea(t,o.seaAmp??1);
   // boats bob
   boats.forEach((b,i)=>{

@@ -689,6 +689,12 @@ Promise.all([document.fonts.load('700 118px Anton').catch(()=>null), fetch('/tim
   try{ addContactShadows(world,2.4); }catch(e){}
   window.SHOTNAMES=()=>TL.shots.map(s=>[s.base||s.name,s.start,s.end]);
   window.SHOTSUBJECTS=()=>TL.shots.map(s=>(s.subject===undefined?null:s.subject));
+  // every part of every character casts: the body was assembled from pieces that were never
+  // flagged, so a figure could stand in full sun on open paving and leave nothing under it.
+  {
+    const flag=g=>g&&g.traverse(o=>{ if(o.isMesh&&o.castShadow===false) o.castShadow=true; });
+    qhCast.forEach(a=>flag(a.group)); crowd.forEach(c=>flag(c.group)); flag(walker&&walker.group);
+  }
   window.READY=true;
 }).catch(e=>{ window.ERR=String(e); });
 
