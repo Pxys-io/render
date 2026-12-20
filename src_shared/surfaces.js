@@ -521,7 +521,7 @@ export function bristleRibbons(opts = {}) {
 export function paintLine(opts = {}) {
   const {
     yMetres = 2.0, year = 1962, thicknessM = 0.022, lengthM = 1.6, xMetres = 0,
-    wobbleM = 0.006, seed = 3, colour = 0xe9e3d3, faceZ = 0.31, shade = 1,
+    wobbleM = 0.006, seed = 3, colour = 0xf7f2e3, faceZ = 0.31, shade = 1,
   } = opts;
 
   const group = new THREE.Group();
@@ -573,6 +573,7 @@ export function paintLine(opts = {}) {
       group.add(m);
       parts.push(m);
     }
+
   }
 
   const line = {
@@ -827,7 +828,7 @@ export function wallOfYears(opts = {}) {
 export function whitewashBand(opts = {}) {
   const {
     bottomM = 0.0, topM = 1.62, lengthM = 9.0, xMetres = 0,
-    marks = 12, thicknessM = 0.045, seed = 31, colour = 0xe9e3d3, faceZ = 0.31,
+    marks = 12, thicknessM = 0.045, seed = 31, colour = 0xf7f2e3, faceZ = 0.31,
   } = opts;
 
   const r = rng(seed);
@@ -1031,8 +1032,46 @@ export function whitewashBand(opts = {}) {
   mesh.userData.band = true;
   group.add(mesh);
 
+  // ---- what two hundred years of it leaves behind
+  // Lime washes down a wall with the rain, and a mark that has stood long enough has a stain under it:
+  // widest just below the mark, thinning as it runs, broken where the water ran round a stone. This is
+  // the accumulation the frame did not have at all - the wall was as clean as the day it was painted,
+  // which is why a film about two hundred years of paint looked like a render of a clean wall.
+  const stainGeos = [];
+  const stainMat = new THREE.MeshStandardMaterial({
+    color: 0x5d4e3a, roughness: 1.0, transparent: true, opacity: 0.50,
+    vertexColors: true, depthWrite: false, side: THREE.DoubleSide,
+  });
+  for (const mk of markList) {
+    const runs = r() < 0.6 ? 3 : 2;
+    for (let s2 = 0; s2 < runs; s2++) {
+      const len = 0.16 + r() * 1.0;
+      const th = mk.thicknessM * (0.85 + r() * 1.5);
+      const ribbon = strokeRibbon({
+        lengthM: len, thicknessM: th,
+        seed: 7000 + Math.round(mk.xMetres * 977) + s2 * 31,
+        shade: 0.40 + r() * 0.26, wobbleM: th * 0.22,
+        angleDeg: -90 + (r() - 0.5) * 5,
+      });
+      stainGeos.push(ribbonGeometry(ribbon, {
+        xMetres: mk.xMetres + (r() - 0.5) * 0.025,
+        yMetres: mk.yMetres - mk.thicknessM * 0.5 - len * 0.5,
+        faceZ: faceZ + 0.0007, crownM: 0.0002,
+      }));
+    }
+  }
+  const stainMesh = new THREE.Mesh(mergeGeometries(stainGeos, false), stainMat);
+  stainGeos.forEach(g => g.dispose());
+  stainMesh.name = 'whitewashRunoff';
+  stainMesh.renderOrder = 2;
+  // the run-off is the wall's weather, not the band's paint, so it is its own object: the band stays
+  // one merged mesh of paint, and the weather is one merged mesh over the whole wall.
+  const weather = new THREE.Group();
+  weather.name = 'whitewashWeather';
+  weather.add(stainMesh);
+
   const band = {
-    group, mesh, material: mat, marks: markList, coats, washTop,
+    group, mesh, material: mat, marks: markList, coats, washTop, weather,
     bottomM, topM, lengthM, xMetres,
     get strokeCount() { return markList.length; },
     // the fraction of the band's own area that is paint rather than bare stone: the field is the
@@ -1066,6 +1105,7 @@ export function agedWall(opts = {}) {
     courseHM: wall.courseH,
   });
   wall.group.add(band.group);
+  wall.group.add(band.weather);
 
   // the remembered years climb from just above the band to just under the hero. The gap between them
   // is never less than twice a stroke's thickness: a line as thick as its own spacing is not a line,
@@ -1153,6 +1193,42 @@ export function agedWall(opts = {}) {
       heightM: cutH, faceZ, wear: 0.10,
     });
     wall.group.add(heroLine.cut.group);
+  }
+
+  // rain runs down the wall under every painted line: the lime goes into the stone, and the wall under
+  // a line is dirtier than the wall beside it. This is the accumulation the frame had none of.
+  {
+    const wr = rng(seed + 11);
+    const geos = [];
+    const addRuns = (xM, yM, lenM, thickM, n) => {
+      for (let i = 0; i < n; i++) {
+        const len = 0.18 + wr() * 1.15;
+        const x = xM + (wr() - 0.5) * lenM;
+        // a run-off is a WASH, not a scratch: wider than the stroke it runs from, soft at the edges and
+        // fainter as it goes. Two passes, a narrow darker core and a wide faint halo, because water that
+        // has run down a stone has a wet line and a stained one around it.
+        for (const pass2 of [{ w: 1.6, a: 1.0, s: 0.0 }, { w: 3.4, a: 0.45, s: 0.5 }]) {
+          const th = thickM * pass2.w * (0.8 + wr() * 0.9);
+          const rib = strokeRibbon({
+            lengthM: len * (pass2.s ? 1.25 : 1), thicknessM: th,
+            seed: 9100 + Math.round(x * 977) + i * 17 + Math.round(pass2.w * 31),
+            shade: (0.34 + wr() * 0.20) * (pass2.s ? 1.25 : 1.0),
+            wobbleM: th * 0.18, angleDeg: -90 + (wr() - 0.5) * 4,
+          });
+          geos.push(ribbonGeometry(rib, {
+            xMetres: x, yMetres: yM - thickM * 0.5 - len * 0.5,
+            faceZ: faceZ + 0.0009 + pass2.s * 0.0002, crownM: 0.0003,
+          }));
+        }
+      }
+    };
+    for (const ln of lines) addRuns(ln.xMetres, ln.yMetres, ln.lengthM, ln.thicknessM, 4);
+    addRuns(heroLine.xMetres, heroLine.yMetres, heroLine.lengthM, heroLine.thicknessM, 7);
+    const mesh = new THREE.Mesh(mergeGeometries(geos, false), band.weather.children[0].material);
+    geos.forEach(g => g.dispose());
+    mesh.name = 'lineRunoff';
+    mesh.renderOrder = 2;
+    band.weather.add(mesh);
   }
 
   return {
