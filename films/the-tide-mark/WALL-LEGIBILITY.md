@@ -240,21 +240,35 @@ backdrop, so the water's map offset drifts 6.7e-6 per second in u (about four pi
 over the hold) and breathes 0.0035 along v at 0.6 rad/s. It is not a simulation; it is enough to say
 liquid.
 
-## The grade, and what it does to these numbers
+## The grade
 
-This film had no post chain; it has one now: RenderPass, a lift/gamma/gain grade with a saturation
-trim, and nothing else. Bloom and SMAA both render a black frame at 1080x1920 in this renderer
-(swiftshader), so they are out until that is solved - the stills below are through the grade, not
-through the full chain.
+This film had no post chain; it has one now, and it is the house chain's grade verbatim: the same
+lift / gamma / gain and the same saturation trim as the root `scene.js`, then an `OutputPass`.
 
-**The grade takes a third of the wall's falloff.** Measured through the grade at the hold: upper
-third 41 against lower 82 (**+41**), across the wall **+37**, water **+16**; at dusk **+25** and
-**+21**. The same pose measured on the raw scene was +70 and +43. The gain and gamma compress the
-range, which is what a grade does, but it means the raw-scene numbers and the graded numbers are two
-different measurements and must never be quoted as one. The graded numbers are the ones the film
-ships with.
+**Without the `OutputPass` the chain ends in linear values shown as sRGB, and that is what turned the
+wall orange.** Measured on the same pose: the raw scene's lower courses are rgb(202,182,156),
+saturation 0.23; through the chain without `OutputPass` they were rgb(182,122,72), saturation 0.61;
+through the chain with it, rgb(207,185,157), saturation 0.24. So the orange was neither the light nor
+the grade's intent - it was a missing colour-space conversion. Lime whitewash stays pale.
 
-## The water's ramp is dithered
+**Falloff, measured on one build with one set of rectangles** (upper third rows 306-750, lower third
+1180-1630, full width; "across" is the wall's near third against its far third):
 
-A smooth 8-bit ramp bands into visible steps, and H.264 makes the steps worse than the PNG does. The
-water texture carries +-2 levels of fine noise, which breaks the steps without reading as grain.
+| | upper | lower | contrast | across |
+| --- | --- | --- | --- | --- |
+| the scene with no post | 100 | 147 | **+48** | **+41** |
+| through the grade | 122 | 151 | **+29** | **+39** |
+| through the grade at dusk | 112 | 130 | **+18** | **+29** |
+
+The grade lifts the wall's top more than its foot, so it takes the falloff from +48 to +29. Earlier
+numbers in this file (+70, +41) were measured on different builds - before the atmosphere and the
+water changed - and must not be quoted next to these. The graded column is the picture the film
+ships.
+
+**No other film in the house has a wall.** Only this scene builds one, so a cross-film upper-against-
+lower comparison cannot be made on a wall; measuring the same rectangles on a different subject would
+be a number without a meaning. If the comparison matters, it has to be made on a surface both films
+share.
+
+**Bloom and SMAA render a black frame at 1080x1920 in this renderer.** They are out of the chain until
+that is solved; bloom would help the paint.

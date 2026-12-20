@@ -9,6 +9,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const W = 1080, H = 1920;
 const QS = new URLSearchParams(location.search);
@@ -368,6 +369,8 @@ composer.setSize(canvas.width, canvas.height);
 composer.addPass(new RenderPass(scene, cam));
 const gradePass = new ShaderPass(GradeShader);
 composer.addPass(gradePass);
+// without this the chain ends in linear values shown as sRGB: everything darker and more saturated
+composer.addPass(new OutputPass());
 
 window.SCENE = { THREE, scene, camera: cam, renderer, composer, wall, placeCamera, shotPose, SHOT, key, nearLight, bucket, brush, get skyReady(){return skyReady;} };
 window.READY = true;
