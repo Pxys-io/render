@@ -113,6 +113,13 @@ Claim: the ledge's end faces are shadowed stone, not a hard black wedge.
 Number: the mean luminance of each ledge block's end face, against the front face of the same block and
 against the wall behind it.
 
+### 5a. Baseline, shot 191, at 899278d
+
+The ledge's end face reads 34.0 against 137.1 for the front face of the same block: a ratio of 0.25.
+The wall beside it reads 160.2, and the wall's own shadowed lower band reads 108.0 against that, a
+ratio of 0.67. So the end face sits at a quarter of its block while shadow in this frame does not go
+below two thirds. It is a black wedge by the test above, and the pass has not touched it yet.
+
 Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
 does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
 
