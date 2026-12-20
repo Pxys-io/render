@@ -99,3 +99,50 @@ strong positive correlation; drips give none. That correlation is the actual cla
 Renders are stopped while the box is saturated by the ad re-render (main, 13:13). Try again when it is
 idle; if the browser still will not navigate with nothing else running, it is broken and that stops
 the film, so it gets reported rather than worked around.
+
+## The one pass: ledge and wall together
+
+The wall dissolves at a metre and a half (shot 191) and the ledge's end faces go black. Both come from
+the same surfaces, so they are one pass and one set of numbers. The wall's course lines are NOT to be
+touched: the seam main read as a wire is the ledge's top edge, and the fix is the joint, not the courses.
+
+### 5. No face of the ledge falls into black
+
+Claim: the ledge's end faces are shadowed stone, not a hard black wedge.
+
+Number: the mean luminance of each ledge block's end face, against the front face of the same block and
+against the wall behind it.
+
+Control: the same ratio on the wall's own shadow side in the same frame. A ratio the wall's shadow side
+does not reach is a black wedge, not a shadow. Shot 191, where the face is 30 per cent of the block.
+
+### 6. The joint at the ledge's top is a joint, not a line
+
+Claim: the seam where the wall meets the ledge's top is broken by shadow under the lip, dirt in it, and
+stones coming down into it.
+
+Number: the luminance along the seam's row - its mean just under the lip (must drop) and its standard
+deviation along x (must rise, because the seam is no longer uniform).
+
+Control: the same two statistics along a course joint at mid-wall, which is a real joint and already
+reads. If the seam's numbers land on the course joint's, the seam is a joint.
+
+### 7. The masonry reads at a metre and a half
+
+Claim: the stones' joints and arrises carry the wall at close range, not only the courses.
+
+Numbers: across a vertical scanline over 0.5 m of wall, the count of distinct edges and the mean
+luminance step across them, in shot 191.
+
+Control: the same count and step in shot 84 at eight metres, where the wall does read. If 191 comes out
+far below 84 the wall still only exists at one distance, whatever it looks like at 191 in isolation.
+
+### 8. The ledge's face is not empty
+
+Claim: the band the ledge puts across a third of the frame carries as much incident as the wall.
+
+Number: the standard deviation of luminance across the ledge's front face, against the same statistic on
+the wall beside it, in shot 84.
+
+Control: the wall beside it in the same frame. A face smoother than the wall it is cut from is the empty
+middle, and no amount of the band's paint fixes it.
