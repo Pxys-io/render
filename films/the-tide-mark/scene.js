@@ -41,6 +41,7 @@ const quay = new THREE.Mesh(
 quay.position.set(0, -0.45, -4.4);
 quay.receiveShadow = true; scene.add(quay);
 
+const LAMP_X = 1.15;
 // the water, from the wall out to the camera: the hold is from the water side
 const water = new THREE.Mesh(
   new THREE.PlaneGeometry(80, 80, 120, 120),
@@ -70,62 +71,78 @@ function waterTexture() {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 1024;
   const g = c.getContext('2d');
-  // v = 1 is the wall's foot and v = 0 is nine metres out: pale at the top of the canvas, dark at
-  // the bottom. The uvs are written per-vertex below, so there is no repeat/offset guessing.
+  // v = 1 is the wall's foot and v = 0 is nine metres out. u covers eight metres centred on the
+  // frame, so the canvas is 32 px per metre in u and 114 px per metre in v.
+  const PXU = 256 / 8.0;
   const grad = g.createLinearGradient(0, 0, 0, 1024);
   grad.addColorStop(0.00, 'rgb(186,172,148)');
   grad.addColorStop(0.14, 'rgb(128,124,112)');
   grad.addColorStop(0.40, 'rgb(56,60,60)');
   grad.addColorStop(1.00, 'rgb(24,29,31)');
   g.fillStyle = grad; g.fillRect(0, 0, 256, 1024);
-  // the reflected paint: the wall's pale band, smeared and losing definition as it travels out
-  g.filter = 'blur(5px)';
-  for (let i = 0; i < 46; i++) {
-    const y = 4 + i * 11 + Math.sin(i * 1.9) * 5;
-    const x0 = Math.random() * 120, w = 60 + Math.random() * 170;
-    const a = 0.45 * Math.max(0, 1 - i / 40);
-    g.fillStyle = 'rgba(214,206,188,' + a.toFixed(3) + ')';
-    g.fillRect(x0, y, w, 2 + Math.random() * 5);
+
+  // The reflected paint is narrower than the paint. A 12 cm line on the wall is a few pixels of
+  // water here, and it is the gaps between the streaks that read as reflection rather than as a
+  // surface treatment. Foreshortening: compressed and dense at the wall, stretched and sparse
+  // toward the camera, so a streak's length and its spacing both grow with d.
+  g.filter = 'blur(1.5px)';
+  let seed = 7717;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
+  for (let i = 0; i < 150; i++) {
+    const d = Math.pow(i / 150, 0.62);          // 0 at the wall, 1 nine metres out
+    const y = 6 + d * 1012;
+    const len = (5 + d * 105) * (0.5 + rnd());  // short at the wall, long toward the camera
+    const x = rnd() * 256;
+    const w = (0.10 + rnd() * 0.30) * PXU;      // 10 to 40 cm wide
+    const a = (0.16 + 0.34 * rnd()) * (1 - 0.55 * d);
+    g.fillStyle = 'rgba(224,214,192,' + a.toFixed(3) + ')';
+    const pieces = rnd() < 0.35 ? 3 : 1;        // some of them broken
+    for (let k = 0; k < pieces; k++) {
+      const px = x + (k - (pieces - 1) / 2) * len * 0.6;
+      g.fillRect(px, y, len / pieces, Math.max(1, w));
+    }
   }
-  // the lamp's reflection: a vertical column of broken pieces, brighter and wider as it comes toward
-  // the camera. The lamp sits at x = 1.15 on a plane 80 m wide, so its column is at u = 0.514.
-  g.filter = 'blur(2px)';
-  for (let i = 0; i < 26; i++) {
-    const d = i / 26;                       // 0 at the wall, 1 nine metres out
-    const y = 8 + d * 1000;
-    const w = 2.5 + d * 13;                 // pieces widen toward the camera: 8 cm to 48 cm
-    const a = 0.30 + 0.55 * d;              // and get brighter toward the camera
-    const x = 131 + Math.sin(i * 2.3) * (1.5 + d * 7);
-    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
-    g.fillRect(x - w / 2, y, w, 4 + d * 10);
-  }
-  g.filter = 'blur(5px)';
-  // the reflected joints: thin, soft, and gone by halfway out
+  // the reflected joints: thin, soft, gone by halfway out
   for (let i = 0; i < 22; i++) {
-    const y = 2 + i * 21 + Math.sin(i * 1.3) * 4;
-    g.fillStyle = 'rgba(16,18,18,' + (0.22 * Math.max(0, 1 - i / 16)).toFixed(3) + ')';
-    g.fillRect(0, y, 256, 2 + Math.random() * 2);
+    const d = i / 22;
+    const y = 2 + Math.pow(d, 0.8) * 1010;
+    g.fillStyle = 'rgba(16,18,18,' + (0.20 * (1 - d)).toFixed(3) + ')';
+    g.fillRect(0, y, 256, 1 + (1 - d) * 2);
   }
   g.filter = 'none';
+
+  // the lamp's reflection, at the lamp's own u: pieces narrow in x and tall in v, brighter and wider
+  // toward the camera. u = (x + 4) / 8, so the column is placed from the light, not from a constant.
+  const lampU = (LAMP_X + 4.0) / 8.0;
+  const cx = lampU * 256;
+  g.filter = 'blur(1.5px)';
+  for (let i = 0; i < 30; i++) {
+    const d = i / 30;
+    const y = 8 + d * 1000;
+    const w = (0.08 + d * 0.42) * PXU;          // 8 cm at the wall to 50 cm at the near end
+    const a = 0.28 + 0.55 * d;
+    const x = cx + (rnd() - 0.5) * (2 + d * 14);
+    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
+    g.fillRect(x - w / 2, y, w, 3 + d * 9);
+  }
+  g.filter = 'none';
+
   // dither: a smooth ramp in 8 bits bands into visible steps, and H.264 makes them worse than the
   // PNG does. Fine noise, +-2 levels, breaks the steps without reading as grain.
-  const img = g.getImageData(0, 0, 256, 1024), d = img.data;
-  let seed = 12345;
-  for (let i = 0; i < d.length; i += 4) {
-    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-    const n = ((seed >>> 16) & 3) - 1.5;
-    d[i] = Math.min(255, Math.max(0, d[i] + n));
-    d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
-    d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+  const img = g.getImageData(0, 0, 256, 1024), dd = img.data;
+  let ds = 12345;
+  for (let i = 0; i < dd.length; i += 4) {
+    ds = (ds * 1103515245 + 12345) & 0x7fffffff;
+    const n = ((ds >>> 16) & 3) - 1.5;
+    dd[i] = Math.min(255, Math.max(0, dd[i] + n));
+    dd[i + 1] = Math.min(255, Math.max(0, dd[i + 1] + n));
+    dd[i + 2] = Math.min(255, Math.max(0, dd[i + 2] + n));
   }
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-// the reflection is self-lit: a flat horizontal plane under a low key catches almost no light, so
-// a map alone renders as black no matter how pale it is drawn. The map is also the emissive, which
-// is what a water surface actually does here - it shows the wall, it does not shade it.
 water.material.map = waterTexture();
 water.material.emissiveMap = water.material.map;
 water.material.emissive.set(0xffffff);
@@ -328,7 +345,7 @@ scene.add(nearLight);
 // the lamp: the film's night shots are "the man at the wall at night with a lamp" and "a bucket and a
 // brush on the quay at night". The lamp is the light, so it is a real light here, warm and close.
 const lamp = new THREE.PointLight(0xffb070, 0, 9, 2);
-lamp.position.set(1.15, 1.62, 1.55);
+lamp.position.set(LAMP_X, 1.62, 1.55);
 lamp.castShadow = false;
 scene.add(lamp);
 const fill = new THREE.DirectionalLight(0x8fa6b8, 0.35);
