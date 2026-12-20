@@ -610,6 +610,16 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
   const mat = new THREE.MeshStandardMaterial({ map: hairTex, roughness: 0.85, metalness: 0.0 });
   const strandOpts = { map: hairTex, roughness: 0.82, metalness: 0.0 };
 
+  // Under-cap: a full ring of hair over the whole skull above the brow. The dome and the back
+  // shell are separate patches, and the skin showed through the seams between them at a turned head.
+  if (hairStyle !== 'mohawk' && hairStyle !== 'afro') {
+    const under = new THREE.Mesh(new THREE.CylinderGeometry(0.322, 0.322, 0.180, 32, 1, true), mat);
+    under.position.set(0, 0.180, -0.004);
+    under.scale.set(1.0, 1.0, 1.0);
+    under.castShadow = true;
+    g.add(under);
+  }
+
   // Hair cap sits strictly ABOVE forehead/eyes (y = 0.145, thetaLength = 0.46*PI -> bottom edge at y ~ 0.18!)
   if (hairStyle !== 'mohawk') {
     const domeY = hasHat ? 0.115 : 0.135;
@@ -630,14 +640,15 @@ function buildHairMesh(hairStyle, colorHex, tipHex, hasHat = false) {
     back.scale.set(1.02, 0.96, 1.02);
     back.castShadow = true;
     g.add(back);
+    // hairline skirt: bridges the dome's rim down to just above the brow all the way round,
+    // so the hair/face boundary follows the brow instead of crossing the skull diagonally
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.330, 0.334, 0.070, 32, 1, true), mat);
+    skirt.position.set(0, 0.150, -0.004);
+    skirt.castShadow = true;
+    g.add(skirt);
   }
 
-  // Crisp side temple locks (tucked behind cheeks, clear of eyes!)
-  if (hairStyle !== 'mohawk' && hairStyle !== 'afro') {
-    [-1, 1].forEach(s => {
-      addTaperedLock(g, [[s * 0.252, 0.20, 0.00], [s * 0.266, 0.145, -0.02], [s * 0.252, 0.105, 0.00]], 0.028, 0.013, colorHex, strandOpts);
-    });
-  }
+  // (temple locks removed: at a turned head they broke the silhouette as a dark nub)
 
   if (hairStyle === 'wavy') {
     // Lush layered auburn wavy locks framing shoulders cleanly behind eyes
@@ -859,6 +870,28 @@ function buildCharacterRig(data) {
   const headMesh = new THREE.Mesh(makeHeadGeo(data.headShape || 'classicCyl'), skinMat);
   headMesh.castShadow = true; headMesh.receiveShadow = true;
   head.add(headMesh);
+
+  // Ears: at a turned head the ear is what tells the eye this is a head turned and not a head that ends
+  [-1, 1].forEach(s => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), skinMat);
+    ear.position.set(s * 0.303, 0.015, -0.02);
+    ear.scale.set(0.52, 1.18, 0.86);
+    ear.rotation.z = s * -0.10;
+    ear.castShadow = true; head.add(ear);
+    const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), skinMat);
+    lobe.position.set(s * 0.298, -0.062, -0.012);
+    lobe.scale.set(0.46, 0.85, 0.82);
+    head.add(lobe);
+  });
+  // brow ridge and chin: a break in the profile silhouette at the brow and at the jaw, nothing on the surface
+  const browRidge = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 12), skinMat);
+  browRidge.position.set(0, 0.088, 0.268);
+  browRidge.scale.set(2.5, 0.55, 0.62);
+  browRidge.castShadow = true; head.add(browRidge);
+  const chin = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 14), skinMat);
+  chin.position.set(0, -0.212, 0.256);
+  chin.scale.set(1.7, 0.80, 0.72);
+  chin.castShadow = true; head.add(chin);
 
   build3DFace(head, data);
 

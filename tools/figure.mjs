@@ -52,7 +52,7 @@ const info=await page.evaluate(async(a)=>{
   const look=S.cam.position.clone().addScaledVector(dir,Math.min(tGround,7.5));
   const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
   const Fp=look.clone().addScaledVector(right,-0.32).addScaledVector(dir,0.55);
-  const Bp=look.clone().addScaledVector(right, 0.56).addScaledVector(dir,-0.10);
+  const Bp=look.clone().addScaledVector(right, 0.62).addScaledVector(dir,0.50);
   const fx=Fp.x, fz=Fp.z, bx=Bp.x, bz=Bp.z;
   const gyF=sp.y, gyB=sp.y;
   feet(F.root,fx,fz); feet(B.root,bx,bz);
@@ -74,11 +74,14 @@ const info=await page.evaluate(async(a)=>{
   // head: sign of yaw and pitch read off the head's own forward vector, not assumed
   // aim the head by measuring the result, not by assuming a sign: four candidates, keep the one
   // whose forward vector points most at the target (and, for him, most downward)
+  // the head's own face axis is local +Z (the mouth is at z +0.324 in head space) even though the
+  // root's facing axis is -Z, so the head is measured on its own axis, not the root's
+  const hfwd=(o)=>{ o.getWorldQuaternion(q); return new THREE.Vector3(0,0,1).applyQuaternion(q); };
   const headAim=(rig,toward,pitchMag,share,up)=>{
     const h=rig.head, nk=rig.neck;
-    const put=(y,p)=>{ h.rotation.set(p*0.62,y,0); if(nk) nk.rotation.x=p*0.38; rig.root.updateMatrixWorld(true); return fwdQ(h); };
+    const put=(y,p)=>{ h.rotation.set(p*0.62,y,0); if(nk) nk.rotation.set(p*0.38, y*0.30, 0); rig.root.updateMatrixWorld(true); return hfwd(h); };
     h.rotation.set(0,0,0); if(nk) nk.rotation.x=0; rig.root.updateMatrixWorld(true);
-    const f0=fwdQ(h).clone();
+    const f0=hfwd(h).clone();
     let best=null,bs=-1e9;
     [[share,pitchMag],[-share,pitchMag],[share,-pitchMag],[-share,-pitchMag]].forEach(([y,p])=>{
       const f=put(y,p); const s=f.dot(toward)+(up?1:(f.y-f0.y)*1.6);
@@ -87,7 +90,7 @@ const info=await page.evaluate(async(a)=>{
     const f=put(best[0],best[1]);
     return {yaw:+best[0].toFixed(3),pitch:+best[1].toFixed(3),aim:+f.dot(toward).toFixed(3),fy:+f.y.toFixed(3)};
   };
-  const hF=headAim(F,toBoy,0.42,0.80,false);        // down at his son
+  const hF=headAim(F,toBoy,0.42,1.25,false);        // down at his son
   const hB=headAim(B,toFat,0.22,0.40,true);        // up at his father
   window.__AIM={hF,hB};
   const zAxis=(o)=>{ o.getWorldQuaternion(q); return new THREE.Vector3(0,0,1).applyQuaternion(q); };
