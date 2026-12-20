@@ -222,7 +222,7 @@ export function quayWall(opts = {}) {
 export function strokeRibbon(opts = {}) {
   const {
     lengthM = 1.5, thicknessM = 0.05, seed = 3, shade = 1,
-    wobbleM = 0.004, angleDeg = null, samples = null,
+    wobbleM = 0.004, angleDeg = null, samples = null, bluntEntry = true,
   } = opts;
 
   const r = rng(seed);
@@ -247,9 +247,13 @@ export function strokeRibbon(opts = {}) {
     const body = 0.82 + 0.18 * Math.exp(-Math.pow((u - heaviest) / 0.32, 2));
     // the brush runs out: the last few per cent of a stroke narrows to a feather instead of being cut
     // straight across its width, which at arm's length is the thing that reads as a decal
-    const tail = Math.min(u, 1 - u);
-    const raggedEnd = tail < 0.07 ? Math.pow(tail / 0.07, 0.75) * (0.55 + 0.45 * r()) + 0.04 : 1;
-    const h = (thicknessM * 0.5) * ends * body * raggedEnd
+    // A loaded brush goes down BLUNT - full width within the first couple of per cent - and lifts to a
+    // feather at the other end. Tapering both ends is the one shape a loaded brush cannot make, and it
+    // was what every stroke on this wall did.
+    const entry = bluntEntry ? 1 : Math.min(1, u / 0.07);
+    const tail = 1 - u;
+    const raggedEnd = tail < 0.09 ? Math.pow(tail / 0.09, 0.75) * (0.55 + 0.45 * r()) + 0.04 : 1;
+    const h = (thicknessM * 0.5) * ends * body * raggedEnd * entry
       * (1 + 0.12 * Math.sin(p2 + u * 9.1)) * (0.9 + 0.2 * r());
     const yTop = wob + h, yBot = wob - h;
     // rotate the whole stroke about its own centre: a painted line is never level
@@ -770,13 +774,34 @@ export function whitewashBand(opts = {}) {
     const th = thicknessM * (0.85 + r() * 0.4) * (1.55 - 0.75 * t);
     // each stroke is its own run of wall, broken and uneven; at the top of the band the marks are
     // short, because a mark that survives on its own was never painted over
-    const len = lengthM * (0.18 + r() * 0.70) * (1 - 0.78 * t);
-    const x = xMetres + (r() - 0.5) * (lengthM - len);
+    // two hundred years is not one hand doing the same thing: a share of the marks run up and down and
+    // diagonally, lengths run from a hand's width to wider than the wall, and the later coats lie over
+    // the earlier ones in patches rather than beside them
+    const dirRoll = r();
+    const dir = dirRoll < 0.20 ? 90 + (r() - 0.5) * 30
+      : dirRoll < 0.52 ? (r() < 0.5 ? 1 : -1) * (16 + r() * 40)
+        : (r() - 0.5) * 8;
+    // long enough to cross a close frame, never longer than the wall itself: a mark that ran past the
+    // end of the wall would be a mark in the air
+    const len = Math.min(lengthM * 0.97, lengthM * (0.10 + Math.pow(r(), 1.6) * 1.25) * (1 - 0.55 * t));
+    // keep every mark inside the wall's own length once it is turned: a diagonal or upright stroke
+    // reaches further across the wall than its length
+    const rad = Math.abs(dir) * Math.PI / 180;
+    // an upright stroke is as long as the band is tall and no longer: its length is its height
+    // and it fits where it stands: an upright mark at the top of the band cannot be taller than the
+    // room above it, or it paints the sky
+    const room2 = 2 * Math.min(Math.max(y - bottomM, 0.02), Math.max(topM - y, 0.02));
+    const lenFit = Math.abs(Math.sin(rad)) > 0.05
+      ? Math.min(len, (span * 0.92) / Math.abs(Math.sin(rad)), Math.max(0.06, room2 / Math.abs(Math.sin(rad))))
+      : len;
+    const ext = Math.abs(lenFit * Math.cos(rad)) + Math.abs(th * Math.sin(rad));
+    const room = Math.max(0, lengthM - Math.min(ext, lengthM * 0.98));
+    const x = xMetres + (r() - 0.5) * room;
     // some strokes hold their paint and some have weathered back to the stone
     const shade = 0.66 + r() * 0.34;
     const ribbon = strokeRibbon({
-      lengthM: len, thicknessM: th, seed: 500 + i * 13, shade,
-      wobbleM: th * 0.16, angleDeg: (r() - 0.5) * 1.4,
+      lengthM: lenFit, thicknessM: th, seed: 500 + i * 13, shade,
+      wobbleM: th * 0.16, angleDeg: dir,
     });
     geos.push(ribbonGeometry(ribbon, { xMetres: x, yMetres: y, faceZ: faceZ + 0.0015 }));
     for (const b of bristleRibbons({ lengthM: len, thicknessM: th, seed: 900 + i * 31, shade, count: 2 })) {
