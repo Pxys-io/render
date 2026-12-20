@@ -127,6 +127,11 @@
    "at": "2026-12-20T10:52:12.154Z",
    "head": "1689aaa",
    "reason": "the paint's edge cut moved to noise the frame resolves and the film gained a mid-scale tooth, so every paint pixel changed; stones, ledge and mortar are unchanged"
+  },
+  {
+   "at": "2026-12-20T11:03:00.904Z",
+   "head": "fa4de87",
+   "reason": "the paint is lime-white and every painted line now carries run-off staining, so paint and wall pixels both changed; stone geometry and the ledge are unchanged"
   }
  ]
 }
