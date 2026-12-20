@@ -279,13 +279,22 @@ Every judgement before this one was made on a day key the film does not use. The
 the text are at night and in the morning: the bucket set down on the quay at night, the wall in the
 morning with the clean patch paler than the rest, the man at the wall at night with a lamp.
 
-`SHOT({light:'night'})` is the first pass at that: the key is gone (`keyScale` 0), a warm lamp
-(`PointLight` 0xffb070 at 1.15, 1.62, 1.55) does the work with the near light at 1.6x, the sky comes
-down to `backgroundIntensity` 0.05 and the environment to 0.04, and everything self-lit comes down
-with it - the coping haze to 0.30, the water contact to 0.45, the water's emissive to 35%.
+`SHOT({light:'night'})`: the key is gone (`keyScale` 0) and **the lamp is the only thing lighting the
+wall** - a `PointLight` 0xffb070 at 1.15, 1.62, 1.55, intensity 26, decay 2. The near light is 0 at
+night; it was what flattened the wall. The environment is 0.04 and the fill 0.02. Everything self-lit
+comes down with the light: the coping haze to 0.30, the water contact to 0.45, the water's emissive
+to 35%.
 
-At the hold, night: upper third 94 against lower 139 (**+45**), across the wall **+15**. The paint
-reads and the years read. What is wrong: the sky is still a pale grey-blue, so the frame reads as
-overcast afternoon rather than night, and the lamp throws a bright pool into the bottom right corner
-that reads as a light source just off frame. The waterline is a hard contrast at the foot because the
-water goes dark and the wall's foot does not. Morning is not built yet.
+The sky is built, not dimmed. Dimming the sunset HDRI gave a pale grey-blue that read as overcast
+afternoon; night is a sky dome, dark blue at the horizon going to near-black overhead, shown only at
+night.
+
+At the hold, night: upper third 91 against lower 120 (**+29**), and **across the wall 71 near against
+141 far, -71**, which is the wall falling away from the lamp - the lamp sits right of centre, so the
+left end goes dark. Sky luminance 40. The paint lines and the years read better here than they did in
+daylight, because the light is close and raking.
+
+Still wrong at night: the lamp's reflection in the water is a round pool in the bottom right corner
+where it should be a vertical streak broken by the ripple; the waterline is still where lit stone
+meets water that is not carrying the same light; the coping haze is still sky-coloured when at night
+it should be warm and dense only where the lamp is. Morning is not built.

@@ -139,6 +139,29 @@ scene.add(water); // it was built and never added: the dead black bar at the foo
   uv.needsUpdate = true;
 }
 
+// ---------------------------------------------------------------- the night sky
+// Dimming a sunset HDRI does not make night: it makes overcast afternoon. Night is a dark blue going
+// to near-black overhead, so it is built as a sky dome and shown only at night.
+const nightSky = (() => {
+  const c = document.createElement('canvas'); c.width = 8; c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 256, 0, 0);
+  grad.addColorStop(0.00, 'rgb(12,17,25)');
+  grad.addColorStop(0.35, 'rgb(10,15,24)');
+  grad.addColorStop(0.70, 'rgb(6,9,15)');
+  grad.addColorStop(1.00, 'rgb(3,4,7)');
+  g.fillStyle = grad; g.fillRect(0, 0, 8, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(
+    new THREE.SphereGeometry(200, 32, 16),
+    new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, depthWrite: false, fog: false })
+  );
+  m.visible = false;
+  scene.add(m);
+  return m;
+})();
+
 // ---------------------------------------------------------------- atmosphere
 // Two edges that read as cut paper: the coping against a flat sky, and the waterline against the
 // wall. Neither belongs in a lift/gamma/gain grade, which has no idea where either edge is. They are
@@ -388,8 +411,9 @@ window.SHOT = (opts = {}) => {
   // the work. Everything self-lit in the scene has to come down with it or it glows in the dark.
   const mode = opts.light ?? 'day';
   const night = mode === 'night';
-  lamp.intensity = night ? 14 : 0;
-  fill.intensity = night ? 0.10 : 0.35;
+  lamp.intensity = night ? 26 : 0;
+  nightSky.visible = night;
+  fill.intensity = night ? 0.02 : 0.35;
   scene.backgroundIntensity = night ? 0.05 : 0.20;
   scene.environmentIntensity = night ? 0.04 : 0.15;
   if (copeHaze) copeHaze.material.opacity = night ? 0.30 : 1.0;
@@ -405,7 +429,8 @@ window.SHOT = (opts = {}) => {
   // the reflection is the sky's, so it dims with the light but never goes out
   water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * ks) * (night ? 0.35 : 1);
   key.intensity = KEY_I * ks;
-  nearLight.intensity = NEAR_I * (night ? 1.6 : ks) * (opts.nearScale ?? 1);
+  // at night the lamp is the only thing lighting the wall: the near light is what flattened it
+  nearLight.intensity = night ? 0 : NEAR_I * ks * (opts.nearScale ?? 1);
   if (opts.post === false) renderer.render(scene, cam); else composer.render();
   return { ok: true, skyReady, lines: wall.heights.length, hero: wall.hero.heightMetres };
 };
