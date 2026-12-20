@@ -338,7 +338,7 @@ export function wallOfYears(opts = {}) {
 // lines are close enough together to read as the top of the band.
 export function whitewashBand(opts = {}) {
   const {
-    bottomM = 0.18, topM = 1.62, lengthM = 9.0, xMetres = 0,
+    bottomM = 0.0, topM = 1.62, lengthM = 9.0, xMetres = 0,
     strokes = 64, thicknessM = 0.045, seed = 31, colour = 0xf2efe6, faceZ = 0.31,
   } = opts;
 
@@ -389,14 +389,18 @@ export function whitewashBand(opts = {}) {
     const positions = [], colours = [], indices = [];
     const shadeBase = 0.78;
     const nr = rows.length;
+    // the wash does not stop at one edge: it ends in tongues, so high up it is fragments with bare
+    // stone between them and it only becomes continuous lower down. The one unbroken line across
+    // the whole wall is the 2019 mark.
     for (let i = 0; i <= segs; i++) {
       const u = i / segs;
       const x = xMetres - lengthM / 2 + u * lengthM;
       const tooth = 0.945 + r() * 0.11;           // the stone's grain along the wall
+      const wander = span * (0.13 * Math.sin(u * 5.7 + 1.1) + 0.07 * Math.sin(u * 12.3 + 3.4) + 0.04 * (r() - 0.5));
       for (let k = 0; k < nr; k++) {
         const row = rows[k];
         let y = row.y;
-        if (row.ragged) y += (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
+        if (row.ragged) y += wander + (r() - 0.5) * thicknessM * 3.2 * (0.5 + 0.5 * Math.sin(u * 9.1 + r()));
         positions.push(x, y, 0);
         const sh = shadeBase * row.k * tooth * (0.84 + 0.16 * Math.sin(u * 7.3 + 1.7)) * (0.94 + r() * 0.12);
         colours.push(sh * 0.9, sh * 0.9, sh * 0.9);
@@ -435,7 +439,7 @@ export function whitewashBand(opts = {}) {
     const th = thicknessM * (0.85 + r() * 0.4) * (1.55 - 0.75 * t);
     // each stroke is its own run of wall, broken and uneven; at the top of the band the marks are
     // short, because a mark that survives on its own was never painted over
-    const len = lengthM * (0.25 + r() * 0.75) * (1 - 0.5 * t);
+    const len = lengthM * (0.18 + r() * 0.70) * (1 - 0.78 * t);
     const x = xMetres + (r() - 0.5) * (lengthM - len);
     // some strokes hold their paint and some have weathered back to the stone
     const shade = 0.66 + r() * 0.34;
@@ -505,7 +509,7 @@ export function agedWall(opts = {}) {
     wall: wallOpts = {},
     years = 200,
     individual = 8,
-    bandBottomM = 0.18, bandTopM = 1.62,
+    bandBottomM = 0.0, bandTopM = 1.62,
     lineTopM = 2.86,
     hero = { year: 2019, heightMetres: 3.12, lengthMetres: 5.6, thicknessM: 0.11 },
     lineThicknessM = 0.032, lineLengthM = 1.6, firstGapM = null,

@@ -11,9 +11,10 @@ lines: the marks at the base have been painted over so many times that they are 
 each year that survives as a line is a year somebody still remembers. So the wall is built as three
 things in one vertical run, and the change between them is a falloff, not an edge:
 
-- **the band**, 0.15 m to 2.05 m: 64 strokes on a ladder whose steps grow upward, plus a continuous
-  wash under the solid zone. At the base the strokes overlap into solid paint; by the top they are
-  separate broken marks with bare stone between them.
+- **the band**, the foot of the wall to 2.05 m: 64 strokes on a ladder whose steps grow upward, plus
+  a wash under the solid zone. The paint runs to the ground, the way two hundred years of the same
+  hand going over the same surface does. At the base the strokes overlap into solid paint; by the top
+  they are separate broken marks with bare stone between them.
 - **the remembered lines**, 2.12 m to 2.90 m: 8 separate strokes whose spacing opens geometrically
   from 74 mm to 107 mm, each with bare stone under it (the gap is at least twice its thickness).
 - **the hero**, 3.12 m: longer, heavier, with 220 mm of bare wall under it.
@@ -39,6 +40,10 @@ stone's tooth comes through. A joint is a recess, so it stays a faint dark line 
 joints are drawn through the band as thin ribbons in front of the strokes, and the coursing reads at
 1:1 without the band losing its density.
 
+The wash's top edge ends in tongues rather than at one line: high up it is fragments with bare stone
+between them, and it only becomes continuous lower down. The one unbroken line across the whole wall
+is the 2019 mark, which is the only line the film is allowed to have running the full width.
+
 This has only been looked at in the harness, at 1080, in the harness key. Whether the coursing reads
 in the film's own light is still open, and it is the check the wall has to pass before it is dressed.
 
@@ -52,8 +57,8 @@ third, in 8-bit levels.
 
 | lighting | wall at 50 px | upper third | lower third | contrast |
 | --- | --- | --- | --- | --- |
-| key at full (2.6) | 52 px | 80 | 124 | 45 levels |
-| key at 55% (dusk) | 48 px | 65 | 102 | 37 levels |
+| key at full (2.6) | 52 px | 80 | 123 | 43 levels |
+| key at 55% (dusk) | 48 px | 65 | 103 | 38 levels |
 
 The band separates in both. A dimmer key lowers the contrast but does not remove the band, which is
 the case that matters, because the hold at the end of the film is a dusk shot.
