@@ -348,17 +348,21 @@ function yearTexture(year) {
   if (cutCache.has(year)) return cutCache.get(year);
   if (typeof document === 'undefined') { cutCache.set(year, null); return null; }
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 160;
+  c.width = 768; c.height = 224;
   const g = c.getContext('2d');
   g.clearRect(0, 0, c.width, c.height);
   const txt = String(year);
-  g.font = '700 128px "Times New Roman", Georgia, serif';
+  g.font = '700 186px "Times New Roman", Georgia, serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   // the lit lip sits a hair below the recess: that is what makes it a cut and not a stain
-  g.fillStyle = 'rgba(242,234,216,0.55)';
-  g.fillText(txt, 259, 86);
-  g.fillStyle = 'rgba(9,8,7,0.95)';
-  g.fillText(txt, 256, 80);
+  // a lit lip below and to the right of the recess, then the recess itself, near black: the number
+  // has to read as cut into the stone at 1080, where it is under thirty pixels tall
+  g.fillStyle = 'rgba(228,221,203,0.62)';
+  g.fillText(txt, 390, 122);
+  g.fillStyle = 'rgba(236,230,214,0.42)';
+  g.fillText(txt, 384, 116);
+  g.fillStyle = 'rgba(4,4,4,1.0)';
+  g.fillText(txt, 384, 112);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -370,8 +374,8 @@ export function yearCut({ year = 1962, xMetres = 0, yMetres = 2.0, heightM = 0.0
   const group = new THREE.Group();
   group.name = `yearCut_${year}`;
   const tex = yearTexture(year);
-  if (!tex) return { group, year, heightM, widthM: heightM * 3.2, xMetres, yMetres };
-  const widthM = heightM * (512 / 160);
+  if (!tex) return { group, year, heightM, widthM: heightM * (768 / 224), xMetres, yMetres };
+  const widthM = heightM * (768 / 224);
   const mat = new THREE.MeshStandardMaterial({
     map: tex, transparent: true, roughness: 0.95, metalness: 0,
     depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3,
@@ -654,7 +658,7 @@ export function agedWall(opts = {}) {
     });
     wall.group.add(ln.group);
     if (yearCuts) {
-      const cutH = cutHeightM ?? Math.max(0.048, lineThicknessM * 1.9);
+      const cutH = cutHeightM ?? Math.max(0.070, lineThicknessM * 2.3);
       const cut = yearCut({
         year: ln.year,
         xMetres: ln.xMetres + ln.lengthM * 0.5 + 0.10,
@@ -674,7 +678,7 @@ export function agedWall(opts = {}) {
   });
   wall.group.add(heroLine.group);
   if (yearCuts) {
-    const cutH = cutHeightM ? cutHeightM * 1.8 : 0.10;
+    const cutH = cutHeightM ? cutHeightM * 1.8 : 0.125;
     heroLine.cut = yearCut({
       year: hero.year,
       xMetres: (hero.xMetres ?? 0) + hero.lengthMetres * 0.5 + 0.16,

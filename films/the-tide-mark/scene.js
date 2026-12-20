@@ -46,57 +46,108 @@ water.position.set(0, 0.34, 6.0);
   const p = water.geometry.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i);
-    p.setZ(i, Math.sin(x * 1.7) * 0.012 + Math.sin(y * 2.3 + x * 0.6) * 0.010);
+    p.setZ(i, Math.sin(x * 1.7) * 0.006 + Math.sin(y * 2.3 + x * 0.6) * 0.005);
   }
   water.geometry.computeVertexNormals();
 }
-water.receiveShadow = true;
+water.receiveShadow = false;
 // the water carries the wall: a true reflection under the ripple layer, so the bottom of the frame
 // is the wall's own colour in the water and not a dead bar
-// The wall in the water. A true reflector shimmers into bands at this grazing angle, so the
-// reflection is drawn instead: the wall's own paint colour smeared out from its foot, broken by the
-// reflected course joints, fading to nothing before it reaches the camera.
-function reflectionTexture() {
+// The wall in the water. A true reflector shimmers into bands at this grazing angle, and a second
+// plane over the water fights it in the depth buffer, so the reflection is baked into the water's
+// own material: the wall's paint colour smeared out from its foot, broken by the reflected course
+// joints, fading to the water's dark before it reaches the camera. One surface, so nothing fights.
+function waterTexture() {
   const c = document.createElement('canvas');
-  c.width = 128; c.height = 512;
+  c.width = 256; c.height = 1024;
   const g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0.00, 'rgba(214,206,188,0.62)');
-  grad.addColorStop(0.16, 'rgba(186,178,160,0.34)');
-  grad.addColorStop(0.45, 'rgba(120,116,106,0.14)');
-  grad.addColorStop(1.00, 'rgba(70,70,66,0.00)');
-  g.fillStyle = grad; g.fillRect(0, 0, 128, 512);
-  // the reflected courses: a joint every so often, wandering as the surface moves
-  g.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 26; i++) {
-    const y = 4 + i * 19 + Math.sin(i * 1.7) * 3;
-    g.fillStyle = 'rgba(0,0,0,' + (0.05 + Math.random() * 0.10) + ')';
-    g.fillRect(0, y, 128, 1 + Math.random() * 2);
+  // v = 1 is the wall's foot and v = 0 is nine metres out: pale at the top of the canvas, dark at
+  // the bottom. The uvs are written per-vertex below, so there is no repeat/offset guessing.
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0.00, 'rgb(186,172,148)');
+  grad.addColorStop(0.14, 'rgb(128,124,112)');
+  grad.addColorStop(0.40, 'rgb(56,60,60)');
+  grad.addColorStop(1.00, 'rgb(24,29,31)');
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 1024);
+  // the reflected paint: the wall's pale band, smeared and losing definition as it travels out
+  g.filter = 'blur(5px)';
+  for (let i = 0; i < 46; i++) {
+    const y = 4 + i * 11 + Math.sin(i * 1.9) * 5;
+    const x0 = Math.random() * 120, w = 60 + Math.random() * 170;
+    const a = 0.45 * Math.max(0, 1 - i / 40);
+    g.fillStyle = 'rgba(214,206,188,' + a.toFixed(3) + ')';
+    g.fillRect(x0, y, w, 2 + Math.random() * 5);
   }
+  // the reflected joints: thin, soft, and gone by halfway out
+  for (let i = 0; i < 22; i++) {
+    const y = 2 + i * 21 + Math.sin(i * 1.3) * 4;
+    g.fillStyle = 'rgba(16,18,18,' + (0.22 * Math.max(0, 1 - i / 16)).toFixed(3) + ')';
+    g.fillRect(0, y, 256, 2 + Math.random() * 2);
+  }
+  g.filter = 'none';
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-const reflection = new THREE.Mesh(
-  new THREE.PlaneGeometry(14, 9),
-  new THREE.MeshBasicMaterial({ map: reflectionTexture(), transparent: true, depthWrite: false, toneMapped: false })
-);
-reflection.rotation.x = -Math.PI / 2;
-reflection.position.set(0, 0.345, 4.9);
-scene.add(reflection);
-// the ripple layer is off for now: at a grazing angle it aliases into bands over the reflection,
-// which is worse than still water. The reflector alone carries the wall into the water.
-water.visible = true;
-scene.add(water);
+// the reflection is self-lit: a flat horizontal plane under a low key catches almost no light, so
+// a map alone renders as black no matter how pale it is drawn. The map is also the emissive, which
+// is what a water surface actually does here - it shows the wall, it does not shade it.
+water.material.map = waterTexture();
+water.material.emissiveMap = water.material.map;
+water.material.emissive.set(0xffffff);
+water.material.emissiveIntensity = 0.62;
+water.material.color.set(0x2b2622);
+water.material.roughness = 0.30;
+water.material.metalness = 0.10;
+water.material.needsUpdate = true;
+water.position.y = 0.335;
+scene.add(water); // it was built and never added: the dead black bar at the foot of the frame was the quay's front face, not water at all
+// the map covers the strip from the wall's foot out to nine metres, and nothing else: the uvs are
+// written per vertex from each vertex's own world z, so the wall's foot is exactly v = 1
+{
+  const t = water.material.map;
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.repeat.set(1, 1);
+  t.offset.set(0, 0);
+  water.updateMatrixWorld(true);
+  const pos = water.geometry.attributes.position;
+  const uv = water.geometry.attributes.uv;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+    water.localToWorld(v);
+    uv.setY(i, Math.min(1, Math.max(0, 1 - (v.z - 0.347) / 9.0)));
+  }
+  uv.needsUpdate = true;
+}
 
 // ---------------------------------------------------------------- the dressing
-// The props the film's own set list asks for, at the foot of the wall: a ledge a mason left, a
-// bucket of whitewash, the stiff brush, and a pair of boots that belong to nobody now. They are
-// also the only scale reference in the frame: a bucket is 300 mm and the wall is 3400 mm.
-const stoneMat = new THREE.MeshStandardMaterial({ color: 0x565349, roughness: 0.95 });
-const ledge = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.10, 0.46), stoneMat);
-ledge.position.set(0.74, 0.72, 0.55); ledge.castShadow = true; ledge.receiveShadow = true;
-scene.add(ledge);
+// The props the film's set list asks for, on a projecting course of the wall's own stone: three
+// blocks with joints between them, a front edge with thickness, its top on a course line, and the
+// key throwing its shadow down the face. A bucket of whitewash and the stiff brush. Nothing else.
+const LEDGE_TOP = 0.88, LEDGE_DEPTH = 0.40, LEDGE_H = 0.17;
+const stoneColours = [0x8c8470, 0x827a67, 0x968c77];
+const ledge = new THREE.Group();
+{
+  const widths = [0.42, 0.34, 0.36];
+  let x = 0.74 - (widths.reduce((a, b) => a + b, 0) / 2);
+  widths.forEach((w, i) => {
+    const mat = new THREE.MeshStandardMaterial({ color: stoneColours[i], roughness: 0.95 });
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, LEDGE_H, LEDGE_DEPTH), mat);
+    b.position.set(x + w / 2, LEDGE_TOP - LEDGE_H / 2, 0.347 + LEDGE_DEPTH / 2);
+    b.rotation.y = (i - 1) * 0.006;
+    b.castShadow = true; b.receiveShadow = true;
+    ledge.add(b);
+    // the front edge is a separate, thinner stone: it gives the course a lip and a lit top bevel
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(w - 0.012, LEDGE_H * 0.72, 0.055), mat);
+    lip.position.set(x + w / 2, LEDGE_TOP - LEDGE_H * 0.62, 0.347 + LEDGE_DEPTH + 0.014);
+    lip.rotation.y = (i - 1) * 0.006;
+    lip.castShadow = true; lip.receiveShadow = true;
+    ledge.add(lip);
+    x += w;
+  });
+  scene.add(ledge);
+}
 
 const tinMat = new THREE.MeshStandardMaterial({ color: 0x6b7073, roughness: 0.72, metalness: 0.30 });
 const bucket = new THREE.Group();
@@ -111,7 +162,7 @@ const bucket = new THREE.Group();
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.005, 6, 20, Math.PI), tinMat);
   handle.position.y = 0.30; handle.rotation.x = Math.PI * 0.5; handle.rotation.z = 0.2;
   bucket.add(body, bottom, paint, handle);
-  bucket.position.set(0.44, 0.77, 0.54); bucket.rotation.y = 0.5;
+  bucket.position.set(0.50, LEDGE_TOP + 0.005, 0.55); bucket.rotation.y = 0.5;
   scene.add(bucket);
 }
 
@@ -129,23 +180,8 @@ const brush = new THREE.Group();
   brush.add(handle, head, bristles);
   brush.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   // leaning against the wall beside the bucket, bristles down in the paint
-  brush.position.set(0.80, 0.83, 0.52); brush.rotation.set(0.0, 0.35, -0.22);
+  brush.position.set(0.90, LEDGE_TOP + 0.06, 0.53); brush.rotation.set(0.0, 0.35, -0.22);
   scene.add(brush);
-}
-
-const leatherMat = new THREE.MeshStandardMaterial({ color: 0x3a2f27, roughness: 0.88 });
-const boots = new THREE.Group();
-{
-  for (const dx of [-0.055, 0.055]) {
-    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.26, 0.125), leatherMat);
-    shaft.position.set(dx, 0.155, -0.02);
-    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.07, 0.265), leatherMat);
-    foot.position.set(dx, 0.038, 0.04);
-    boots.add(shaft, foot);
-  }
-  boots.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  boots.position.set(1.06, 0.77, 0.55); boots.rotation.y = -0.28;
-  scene.add(boots);
 }
 
 // ---------------------------------------------------------------- the light
@@ -232,10 +268,13 @@ export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72 } 
   cam.lookAt(0, lookY, 0);
 }
 
-window.SCENE = { THREE, scene, camera: cam, renderer, wall, placeCamera, shotPose, SHOT, key, nearLight, bucket, brush, boots, get skyReady(){return skyReady;} };
+window.SCENE = { THREE, scene, camera: cam, renderer, wall, placeCamera, shotPose, SHOT, key, nearLight, bucket, brush, get skyReady(){return skyReady;} };
 window.READY = true;
 window.SHOT = (opts = {}) => {
   placeCamera({ ...shotPose(opts.t ?? SHOT.holdS), ...opts });
+  if (opts.hideWater) water.visible = false;
+  // the reflection is the sky's, so it dims with the light but never goes out
+  water.material.emissiveIntensity = 0.62 * (0.45 + 0.55 * (opts.keyScale ?? 1));
   key.intensity = KEY_I * (opts.keyScale ?? 1);
   nearLight.intensity = NEAR_I * (opts.keyScale ?? 1) * (opts.nearScale ?? 1);
   renderer.render(scene, cam);

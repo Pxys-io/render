@@ -154,8 +154,11 @@ of the wall's near third against its far third.
 
 | lighting | 1080 upper | 1080 lower | contrast | 50 px upper | 50 px lower | contrast | across the wall |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| key | 79 | 146 | **+68** | 79 | 140 | **+60** | **+47** |
-| key at 55% (dusk) | 63 | 125 | **+62** | 64 | 118 | **+54** | **+35** |
+| key | 79 | 149 | **+70** | 79 | 140 | **+60** | **+43** |
+| key at 55% (dusk) | 63 | 128 | **+65** | 64 | 118 | **+54** | **+32** |
+
+Water strip, same pose: 98 near the wall against 60 far out at the key (**+38**), 86 against 53 at
+dusk (**+33**). It was a flat plane at 41.
 
 ### Correction: the dusk figures in e384102
 
@@ -167,7 +170,39 @@ The dusk numbers in that commit were measured by a still harness that set the ke
 
 - The water's reflection is drawn, not reflected: it carries the wall's colour and the reflected
   joints, but it does not move with the surface and it does not carry the props.
+- The waterline is a hard horizontal edge where the surface meets the wall.
 - The coping meets the sky in a hard line, with no atmosphere above it.
 - The grade is not applied. These stills are the scene before the post chain runs.
-- The dressing is three props on one ledge. The film's set list asks for a bucket and a brush; the
-  boots are an addition and they are not yet good enough at 1:1.
+
+## The four fixes
+
+**The ledge is a projecting course of the wall's own stone.** Three blocks with joints between them,
+a separate thinner lip stone on the front edge giving it thickness, its top on a course line, its
+colour lifted to the wall's tan (`0x8c8470`, `0x827a67`, `0x968c77`) so it reads as the same stone
+projecting and not a plank on the wall. It casts and receives shadow, and the courses run on behind
+it. Top of the course 0.88 m, depth 0.40 m, 0.17 m thick.
+
+**The years are cut, and they read at 1080.** The recess is near-black (`rgba(4,4,4,1.0)`) with a
+lit lip offset down-right of the numeral, and the cut is 0.070 m tall at its minimum (2.3x the paint
+line's thickness) and 0.125 m for the hero year. Judged on a 1080 crop, not magnified: `2013` and
+`2011` read as cut into the stone.
+
+**The water is one surface.** The two stacked transparent planes that produced the hard-edged dark
+polygons are gone; the reflection is baked into the water's own material, a 256x1024 canvas mapped
+per-vertex from each vertex's world z so the wall's foot is exactly v = 1 and nine metres out is
+v = 0. The pale smear loses alpha as it travels out. It is self-lit (`emissiveMap`, 0.62 falling to
+0.47 at dusk) because a flat horizontal plane under a low key catches almost no light and a map
+alone renders black.
+
+The dead black bar was never the water. `water` was built, textured and never added to the scene:
+what filled the bottom fifth of the frame was the quay's front face at z = 0.1, nine metres away,
+unlit. `scene.add(water)` is the fix, and every water measurement before it was measuring the quay.
+
+**The boots are dropped.** The film's set list asks for a bucket and a brush; the boots were an
+addition and at forty pixels they were one dark blob. A bucket and a brush on a course is the story.
+
+## The years: two hundred, not ten
+
+The eight readable years are the most recent eight of two hundred. The film's text: "two hundred
+years of painted lines in whitewash", and the band below the years is the two centuries before them.
+The density is right for a long accumulation, not for ten coats.
