@@ -358,13 +358,39 @@ function yearTexture(year, wear = 0.35) {
   const txt = String(year);
   g.font = '700 186px "Times New Roman", Georgia, serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  // the shadow the paint throws on the stone, a hair below
-  g.fillStyle = 'rgba(30,24,18,0.55)';
-  g.fillText(txt, 386, 120);
-  // the paint itself, in the stroke's pigment
+  // The numerals are paint, so they are not drawn once as type and given a shadow: type has crisp
+  // edges and clean curves, and a crisp edge is what makes a number read as a label. The figure is
+  // laid several times with a wandering hand, so its contour is ragged and the paint skips; it pools
+  // where the brush stopped; and it wears exactly as the stroke it belongs to wears.
+  let seed = 8811 + year;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
   const a = Math.max(0.10, 0.96 - 0.85 * wear);
-  g.fillStyle = `rgba(233,227,211,${a.toFixed(3)})`;
-  g.fillText(txt, 384, 112);
+  // the shadow the paint throws on the stone, a hair below and soft
+  g.save();
+  g.filter = 'blur(2px)';
+  g.fillStyle = 'rgba(30,24,18,0.50)';
+  g.fillText(txt, 387, 121);
+  g.restore();
+  // the paint: five wandering passes, each a little off, so no edge is true
+  for (let pass = 0; pass < 5; pass++) {
+    const dx = (rnd() - 0.5) * 5, dy = (rnd() - 0.5) * 4;
+    const pa = pass === 0 ? a : a * (0.22 + rnd() * 0.22);
+    g.fillStyle = `rgba(233,227,211,${pa.toFixed(3)})`;
+    g.fillText(txt, 384 + dx, 112 + dy);
+  }
+  // pooling where the brush stopped: a slightly fatter, brighter patch at one or two stroke ends
+  for (let k = 0; k < 2; k++) {
+    const px = 384 + (rnd() - 0.5) * 240, py = 112 + (rnd() - 0.5) * 120;
+    g.fillStyle = `rgba(240,235,220,${(a * 0.85).toFixed(3)})`;
+    g.beginPath(); g.ellipse(px, py, 3 + rnd() * 5, 2 + rnd() * 3, rnd() * 3, 0, Math.PI * 2); g.fill();
+  }
+  // the paint skips at the edges: fine speckle taken out of the figure
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 260; i++) {
+    g.fillStyle = `rgba(0,0,0,${(0.15 + rnd() * 0.5).toFixed(2)})`;
+    g.fillRect(rnd() * 768, rnd() * 224, 1 + rnd() * 5, 1 + rnd() * 3);
+  }
+  g.globalCompositeOperation = 'source-over';
   // wear: the paint is scrubbed off in patches, so the numeral is broken rather than faded
   if (wear > 0.15) {
     let seed = 3311 + year;
@@ -635,52 +661,31 @@ export function agedWall(opts = {}) {
   });
   wall.group.add(band.group);
 
-  // the remembered years climb from just above the band to just under the hero, with the spacing
-  // opening up geometrically: the density falls off upward instead of stopping at an edge. The gap
-  // between them is never less than twice a stroke's thickness: a line as thick as its own spacing
-  // is not a line, it is a second band.
+  // the remembered years climb from just above the band to just under the hero. The gap between them
+  // is never less than twice a stroke's thickness: a line as thick as its own spacing is not a line,
+  // it is a second band. The strokes' thicknesses are decided before the spacing for that reason.
   const r = rng(seed + 2);
-  // the strokes' thicknesses are decided before the spacing, because the gap between two strokes has
-  // to clear the thickest of them: a line as thick as its own spacing is a second band, not a line
-  let thickScale = 1.0;
   const passesArr = Array.from({ length: individual }, () => 0.55 + r() * 1.10);
-  const maxThickM = lineThicknessM * Math.max(...passesArr);
-  // thickScale is set by the spacing solve below, which runs before the heights
-  const heights = [];
   const total = lineTopM - bandTopM;
-  let ratio = 1.0;
-  let firstGap = firstGapM ?? maxThickM * 2.6;
+  // Two hundred years of paint is not one line a year: it is bursts. Someone repaints three years
+  // running and then nothing for six. So the gaps come from a pattern of bursts - consecutive years
+  // almost touching, then a stretch of bare wall - and not from a geometric progression, which is
+  // even, and an even rhythm between uneven marks is the clearest tell that a machine placed them.
+  // The pattern is in units of a base gap, so the wall's own span sets the scale.
+  const burstPattern = [1.0, 1.0, 3.6, 1.0, 1.0, 1.0, 3.2];
+  const unitSum = 1.0 + burstPattern.reduce((a, b) => a + b, 0);   // the first gap is a unit too
+  const baseGap = total / unitSum;
+  // the thickest stroke still has to leave bare stone between it and its neighbour
+  const thickScale2 = Math.min(1.0, baseGap / (2 * lineThicknessM * 1.65));
+  let thickScale = thickScale2;
+  const heights = [];
   {
-    // Solve sum(first * r^i) = total for the ratio, given a first gap that clears the thickest
-    // stroke. On a wall with little room above the band, strokes that thick cannot be spaced with
-    // bare stone between them, so the thickness scale comes down until they can: the strokes get
-    // thinner before the wall gets denser, because a line as thick as its own gap is a second band.
-    const sum = (rt, first) => (Math.abs(rt - 1) < 1e-6 ? first * individual : first * (Math.pow(rt, individual) - 1) / (rt - 1));
-    if (firstGapM == null) {
-      for (let scale = 1.0; scale > 0.30; scale -= 0.04) {
-        const f = lineThicknessM * 1.65 * scale * 2.6;
-        if (sum(1.0, f) <= total) { firstGap = f; thickScale = scale; break; }
-        thickScale = scale;
-      }
+    let y = bandTopM;
+    for (let i = 0; i < individual; i++) {
+      y += baseGap * (i === 0 ? 1.0 : burstPattern[(i - 1) % burstPattern.length]);
+      heights.push(y);
     }
-    let lo = 1.0, hi = 1.6;
-    for (let i = 0; i < 60; i++) {
-      const mid = (lo + hi) / 2;
-      if (sum(mid, firstGap) < total) lo = mid; else hi = mid;
-    }
-    ratio = (lo + hi) / 2;
   }
-  let y = bandTopM + firstGap;
-  for (let i = 0; i < individual; i++) {
-    heights.push(y);
-    y = y + firstGap * Math.pow(ratio, i + 1);
-  }
-
-  // Paint laid by hand over two hundred years is uneven in a specific way: one pass is thin, three
-  // passes are thick, some are broken where the stone spalled, some are so far gone they are barely a
-  // change in value. Eight strokes of near-identical thickness at near-identical brightness is a
-  // barcode, not a record. The density climbing toward the bottom stays - that is the one thing on
-  // this wall that says time.
   const lines = heights.map((yM, i) => {
     const worn = 0.25 + r() * 0.7;                 // how far gone this stroke is
     const passes = passesArr[i] * thickScale;      // one coat or three, thinned to fit the wall

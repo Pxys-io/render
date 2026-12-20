@@ -116,9 +116,15 @@ const box = obj => { obj.updateMatrixWorld(true); return new THREE.Box3().setFro
        : (h - a.heights[i - 1]) >= Math.max(a.lines[i].thicknessM, a.lines[i - 1].thicknessM) * 2),
      `thinnest gap ${Math.min(...a.heights.map((h, i) => i === 0 ? h - a.bandTopM : h - a.heights[i - 1])).toFixed(3)} m against a ${Math.max(...a.lines.map(l => l.thicknessM)).toFixed(3)} m stroke`);
   const spacings = a.heights.slice(1).map((h, i) => h - a.heights[i]);
-  ok('the spacing opens up upward, so the density falls away',
-     spacings.every((s, i) => i === 0 || s >= spacings[i - 1] - 1e-9),
-     `${spacings[0].toFixed(3)} m -> ${spacings[spacings.length - 1].toFixed(3)} m`);
+  // The gaps are bursts, not a rhythm: consecutive years almost touching, then bare wall. An even
+  // rhythm between uneven marks reads as a machine's work, so the test asserts the bursts directly
+  // and not merely that the old even spacing is gone.
+  ok('the years come in bursts: at least two gaps are more than three times another',
+     (() => { const lo = Math.min(...spacings), hi = Math.max(...spacings); return hi / lo > 3; })(),
+     `${Math.min(...spacings).toFixed(3)} m to ${Math.max(...spacings).toFixed(3)} m`);
+  ok('at least three years are painted within a stroke-and-a-half of each other',
+     spacings.filter((s) => s < 0.09).length >= 3,
+     `${spacings.filter((s) => s < 0.09).length} gaps under 0.09 m of ${spacings.length}`);
   ok('the hero stands above every remembered line',
      a.hero.yMetres > a.heights[a.heights.length - 1], `${a.hero.yMetres} m vs ${a.heights[a.heights.length - 1].toFixed(3)} m`);
   ok('there is bare wall between the hero and the rest', a.heroGapM >= 0.18,
