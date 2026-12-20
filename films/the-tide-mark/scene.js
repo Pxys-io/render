@@ -280,15 +280,20 @@ const wetBand = (() => {
     const sm = Float32Array.from(edge);
     for (let i = 2; i < 1022; i++) edge[i] = (sm[i - 2] + sm[i - 1] + sm[i] + sm[i + 1] + sm[i + 2]) / 5;
   }
-  // the wash, deepening toward the water
-  const wash = g.createLinearGradient(0, H - 78, 0, H);
-  wash.addColorStop(0.00, 'rgba(11,14,12,0.34)');
-  wash.addColorStop(0.55, 'rgba(9,12,11,0.68)');
-  wash.addColorStop(1.00, 'rgba(6,9,8,0.90)');
-  g.fillStyle = wash;
-  g.beginPath(); g.moveTo(0, H);
-  for (let x = 0; x < 1024; x++) g.lineTo(x, H - edge[x]);
-  g.lineTo(1024, H); g.closePath(); g.fill();
+  // the wash, deepening toward the water - a falloff, not an edge: the top of the wet zone has no
+  // boundary to trace, the darkening leaves the stone gradually, and how far it reaches changes along
+  // the line with the stone.
+  for (let x = 0; x < 1024; x++) {
+    const top = H - edge[x];
+    const reach = 0.26 + 0.30 * Math.abs(Math.sin(x * 0.0071 + 2.2)) + 0.20 * Math.abs(Math.sin(x * 0.031 + 0.4));
+    const grd = g.createLinearGradient(0, top, 0, H);
+    grd.addColorStop(0.00, 'rgba(11,14,12,0)');
+    grd.addColorStop(Math.min(0.8, reach), 'rgba(10,13,12,0.44)');
+    grd.addColorStop(0.93, 'rgba(7,10,9,0.80)');
+    grd.addColorStop(1.00, 'rgba(6,9,8,0.90)');
+    g.fillStyle = grd;
+    g.fillRect(x, top, 1, H - top + 1);
+  }
   // Efflorescence is a change in the stone, not a thing on the stone: no silhouette, no top edge. It
   // is brightest just above the wet edge and fades upward over a few centimetres, patchy at a scale
   // larger than the stone's own texture, and thin enough that the joints and the pitting read through
@@ -348,15 +353,17 @@ const COPE_Y = 3.4;
 // haze gathers at the coping: strongest on the wall's own top edge, thinning 1.2 m either side
 const copeHaze = new THREE.Mesh(
   new THREE.PlaneGeometry(30, 2.4),
+  // It lives above the wall's top and not over its face: a plane that hangs 1.2 m down the wall renders
+  // in front of the stones, and at a close framing that is a grey wash over half the picture with a hard
+  // edge where the plane stops.
   new THREE.MeshBasicMaterial({ map: edgeGradient([
     [0.00, 'rgba(181,188,195,0.00)'],
-    [0.32, 'rgba(198,201,205,0.20)'],
-    [0.50, 'rgba(208,202,192,0.48)'],
-    [0.68, 'rgba(198,201,205,0.20)'],
-    [1.00, 'rgba(181,188,195,0.00)'],
+    [0.45, 'rgba(198,201,205,0.10)'],
+    [0.80, 'rgba(208,202,192,0.30)'],
+    [1.00, 'rgba(208,202,192,0.48)'],
   ]), transparent: true, depthWrite: false })
 );
-copeHaze.position.set(0, COPE_Y + 0.02, 0.365);
+copeHaze.position.set(0, COPE_Y + 1.2, 0.365);
 scene.add(copeHaze);
 // the water darkens where it meets the wall, over the first half metre out
 const waterContact = new THREE.Mesh(

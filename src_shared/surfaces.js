@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const SCALE = 1.0;            // scene units per metre, for this film's sets
 const M = v => v * SCALE;
@@ -134,8 +135,12 @@ export function quayWall(opts = {}) {
         // a joint is not one width along a wall, and two runs that meet at a right angle read as a drawn
         // cross: the joint varies stone to stone and each stone sits a fraction off level and off plane
         const jm = jointM * (0.45 + r() * 1.25);
+        // a stone that has stood in weather has a worn arris: the corner is still a corner in plan, but
+        // the edge is rounded off by two to five millimetres, unevenly, and more on the softer stones and
+        // the wet lower courses
+        const arris = M(0.002 + r() * 0.002 + 0.0012 * (1 - (c + 0.5) / courses));
         const m = new THREE.Mesh(
-          new THREE.BoxGeometry(ww - M(jm), M(courseH) - M(jm) + (r() - 0.5) * M(0.005), M(0.045)),
+          new RoundedBoxGeometry(ww - M(jm), M(courseH) - M(jm) + (r() - 0.5) * M(0.005), M(0.045), 2, arris),
           stoneMatOne
         );
         m.position.set((x0 + x1) / 2 + (r() - 0.5) * M(0.004), y + (r() - 0.5) * M(0.003), faceZ + (r() - 0.5) * 0.0016);
