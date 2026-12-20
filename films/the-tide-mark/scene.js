@@ -274,15 +274,20 @@ const wetBand = (() => {
   g.beginPath(); g.moveTo(0, H);
   for (let x = 0; x < 1024; x++) g.lineTo(x, H - edge[x]);
   g.lineTo(1024, H); g.closePath(); g.fill();
-  // Salt bloom: a sea wall just above the wet line carries salt, pale and patchy, and that bloom is the
-  // brightest thing at the boundary. A 25-level change of value does not read as a shape at any size;
-  // a bright patchy band above a dark wet band does, at 360, in the dark, and without more darkness.
+  // Efflorescence is a change in the stone, not a thing on the stone: no silhouette, no top edge. It
+  // is brightest just above the wet edge and fades upward over a few centimetres, patchy at a scale
+  // larger than the stone's own texture, and thin enough that the joints and the pitting read through
+  // it. If its outline can be traced, it is wrong.
   for (let x = 0; x < 1024; x++) {
     const top = H - edge[x];
-    const bh = 10 + 26 * Math.abs(Math.sin(x * 0.017 + 0.6)) * (0.5 + 0.5 * Math.abs(Math.sin(x * 0.11)));
-    const a = 0.16 + 0.24 * Math.abs(Math.sin(x * 0.041 + 1.1));
-    g.fillStyle = `rgba(226,221,205,${a.toFixed(3)})`;
-    g.fillRect(x, top - bh, 1, bh);
+    const bh = 26 + 26 * Math.abs(Math.sin(x * 0.0125 + 0.6));
+    const a = 0.09 + 0.17 * Math.abs(Math.sin(x * 0.028 + 1.1));
+    const grd = g.createLinearGradient(0, top - bh, 0, top + 3);
+    grd.addColorStop(0.00, 'rgba(226,221,205,0)');
+    grd.addColorStop(0.55, `rgba(226,221,205,${(a * 0.45).toFixed(3)})`);
+    grd.addColorStop(1.00, `rgba(226,221,205,${a.toFixed(3)})`);
+    g.fillStyle = grd;
+    g.fillRect(x, top - bh, 1, bh + 3);
   }
   // the algae line at the water itself: sharp, narrow, continuous
   g.fillStyle = 'rgba(4,7,5,0.92)';
