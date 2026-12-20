@@ -246,11 +246,28 @@ const wetBand = (() => {
   const g = c.getContext('2d');
   let seed = 6151;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
-  // the ragged top edge: three octaves, so it is uneven at more than one scale
+  // The top edge is not a ripple with a dominant scale: wet stone goes up twenty centimetres where a
+  // crack carries water, sits almost flat for a metre, jumps again, and drops to nearly nothing where
+  // the stone is sheltered. So the edge is built in segments whose character changes along the wall,
+  // not one frequency with jitter on top of it.
   const edge = new Float32Array(1024);
-  for (let x = 0; x < 1024; x++) {
-    const u = x / 1024;
-    edge[x] = 34 + 9 * Math.sin(u * 61.0 + 1.7) + 6 * Math.sin(u * 143.0 + 0.4) + 4 * Math.sin(u * 337.0 + 2.1) + (rnd() - 0.5) * 5;
+  {
+    let x = 0;
+    while (x < 1024) {
+      const segLen = 45 + Math.floor(rnd() * 170);        // half a metre to two and a half metres
+      const kind = rnd();
+      const base = kind < 0.22 ? 68 + rnd() * 22        // a crack carries the water high
+        : kind < 0.52 ? 28 + rnd() * 14                 // ordinary stone
+          : kind < 0.80 ? 11 + rnd() * 10               // sheltered
+            : 3 + rnd() * 5;                            // almost dry
+      const slope = (rnd() - 0.5) * 0.22;
+      for (let k = 0; k < segLen && x < 1024; k++, x++) {
+        edge[x] = Math.max(2, base + slope * k + (rnd() - 0.5) * 2.2);
+      }
+    }
+    // one pass of smoothing so the segment joins are not steps, which the stone would not have
+    const sm = Float32Array.from(edge);
+    for (let i = 2; i < 1022; i++) edge[i] = (sm[i - 2] + sm[i - 1] + sm[i] + sm[i + 1] + sm[i + 2]) / 5;
   }
   // the wash, from the bottom of the frame up to the edge, deepening toward the water: dry stone at
   // the ragged top of the band, soaked stone at the waterline, so the step into the water is between
@@ -263,11 +280,14 @@ const wetBand = (() => {
   g.beginPath(); g.moveTo(0, 96);
   for (let x = 0; x < 1024; x++) g.lineTo(x, 96 - edge[x]);
   g.lineTo(1024, 96); g.closePath(); g.fill();
-  // the algae line, exactly where the water reaches: the eye reads this as wet, not as shadow
-  g.strokeStyle = 'rgba(4,8,5,0.85)'; g.lineWidth = 2.2;
-  g.beginPath();
-  for (let x = 0; x < 1024; x++) { const y = 96 - edge[x]; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
-  g.stroke();
+  // the algae line: at the water itself, not at the top of the wash. Sharper and narrower than the wet
+  // zone and continuous along its whole length, because that is where the water actually reaches and
+  // the growth concentrates. It wavers by a pixel, it does not break.
+  g.fillStyle = 'rgba(4,7,5,0.92)';
+  for (let x = 0; x < 1024; x++) {
+    const y = 96 - 4.2 + Math.sin(x * 0.31) * 0.9 + Math.sin(x * 0.07 + 1.2) * 0.7;
+    g.fillRect(x, y, 1, 4.4);
+  }
   // pits and drips
   g.globalCompositeOperation = 'destination-out';
   for (let i = 0; i < 260; i++) g.fillRect(rnd() * 1024, 96 - rnd() * 60, 1 + rnd() * 7, 1 + rnd() * 3);
