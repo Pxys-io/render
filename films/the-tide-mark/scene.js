@@ -111,22 +111,6 @@ function waterTexture() {
   }
   g.filter = 'none';
 
-  // the lamp's reflection, at the lamp's own u: pieces narrow in x and tall in v, brighter and wider
-  // toward the camera. u = (x + 4) / 8, so the column is placed from the light, not from a constant.
-  const lampU = (LAMP_X + 4.0) / 8.0;
-  const cx = lampU * 256;
-  g.filter = 'blur(1.5px)';
-  for (let i = 0; i < 30; i++) {
-    const d = i / 30;
-    const y = 8 + d * 1000;
-    const w = (0.08 + d * 0.42) * PXU;          // 8 cm at the wall to 50 cm at the near end
-    const a = 0.28 + 0.55 * d;
-    const x = cx + (rnd() - 0.5) * (2 + d * 14);
-    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
-    g.fillRect(x - w / 2, y, w, 3 + d * 9);
-  }
-  g.filter = 'none';
-
   // dither: a smooth ramp in 8 bits bands into visible steps, and H.264 makes them worse than the
   // PNG does. Fine noise, +-2 levels, breaks the steps without reading as grain.
   const img = g.getImageData(0, 0, 256, 1024), dd = img.data;
@@ -152,7 +136,50 @@ water.material.roughness = 0.30;
 water.material.metalness = 0.10;
 water.material.needsUpdate = true;
 water.position.y = 0.335;
-scene.add(water); // it was built and never added: the dead black bar at the foot of the frame was the quay's front face, not water at all
+scene.add(water);
+// The lamp's reflection is its own object, not a stripe drawn into the water's map at a u that
+// happens to equal the lamp's: the mesh's position is set from the light every frame, so moving the
+// light moves the reflection by construction. A reflection at a hardcoded u and a reflection at the
+// lamp's u are the same frame and different films.
+const waterColumn = (() => {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 512;
+  const g = c.getContext('2d');
+  let seed = 4093;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >>> 8) / 8388608;
+  g.filter = 'blur(1.2px)';
+  for (let i = 0; i < 34; i++) {
+    const d = i / 34;                       // 0 at the wall, 1 at the near edge
+    const y = 6 + d * 500;
+    const w = 2 + d * 16;                   // pieces widen toward the camera
+    const a = 0.26 + 0.58 * d;
+    const x = 32 + (rnd() - 0.5) * (2 + d * 14);
+    g.fillStyle = 'rgba(255,206,150,' + a.toFixed(3) + ')';
+    g.fillRect(x - w / 2, y, w, 3 + d * 9);
+  }
+  g.filter = 'none';
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.1, 9.0, 1, 32),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, opacity: 0.85 })
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(LAMP_X, 0.3378, 0.347 + 4.5);
+  m.updateMatrixWorld(true);
+  const pos = m.geometry.attributes.position, uv = m.geometry.attributes.uv;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+    m.localToWorld(v);
+    uv.setY(i, Math.min(1, Math.max(0, 1 - (v.z - 0.347) / 9.0)));
+  }
+  uv.needsUpdate = true;
+  m.visible = false;
+  scene.add(m);
+  return m;
+})();
+ // it was built and never added: the dead black bar at the foot of the frame was the quay's front face, not water at all
 // the map covers the strip from the wall's foot out to nine metres, and nothing else: the uvs are
 // written per vertex from each vertex's own world z, so the wall's foot is exactly v = 1
 {
@@ -448,6 +475,9 @@ window.SHOT = (opts = {}) => {
   const mode = opts.light ?? 'day';
   const night = mode === 'night';
   lamp.intensity = night ? 17 : 0;
+  if (opts.lampX !== undefined) lamp.position.x = opts.lampX;
+  waterColumn.position.x = lamp.position.x;
+  waterColumn.visible = night;
   nightSky.visible = night;
   fill.intensity = night ? 0.02 : 0.35;
   scene.backgroundIntensity = night ? 0.05 : 0.20;
