@@ -354,3 +354,17 @@ paint's.
 
 Control: the paint. If the years' hue spread is tighter than the paint's by a wide margin, they are type.
 
+## What a shot costs, measured at 23:00
+
+Shot 84, 1.5 seconds at 24 fps, 36 frames, rendered end to end and encoded:
+
+- 9 frames a session, four sessions appended by index, 67 seconds of rendering each plus a 35-second build
+- 7.4 seconds a frame at 1080x1920 with the full grade chain
+- 1.500 seconds of video, 36/36 in the manifest, consecutive frames differing by a mean of 0.038 with no
+  jump and no duplicate
+- about seven minutes a shot including the builds
+
+The plate is 137 seconds over 91 shots, so a film is roughly seven and a half hours of wall clock at this
+rate - not the one hour forty-five the per-frame figure implies on its own, because the builds do not
+disappear when frames are split across sessions. That is the number for the four-a-day question, and it says
+the renderer is not what stands between here and four films: a film is 91 shots and the judging is the cost.
