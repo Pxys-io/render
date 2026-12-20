@@ -116,9 +116,12 @@ function waterTexture() {
   const PXU = 256 / 8.0;
   const grad = g.createLinearGradient(0, 0, 0, 1024);
   grad.addColorStop(0.00, 'rgb(186,172,148)');
-  grad.addColorStop(0.14, 'rgb(128,124,112)');
-  grad.addColorStop(0.40, 'rgb(56,60,60)');
-  grad.addColorStop(1.00, 'rgb(24,29,31)');
+  // The water is the one large surface in this frame that can be a different temperature from the
+  // stone: near-black with a green-blue in it, so the eye has somewhere to travel from the warm ledge.
+  // Only the lamp's own reflection stays warm, and that is its own object, not this map.
+  grad.addColorStop(0.14, 'rgb(92,108,110)');
+  grad.addColorStop(0.40, 'rgb(28,58,56)');
+  grad.addColorStop(1.00, 'rgb(10,30,28)');
   g.fillStyle = grad; g.fillRect(0, 0, 256, 1024);
 
   // The reflected paint is narrower than the paint. A 12 cm line on the wall is a few pixels of
@@ -740,8 +743,8 @@ window.SHOT = (opts = {}) => {
   // the reflection is the sky's, so it dims with the light but never goes out
   // at night the water away from the reflection should be dark, not warm: the column is its own mesh,
   // so the surface's own glow comes right down and the column is the only light in the water
-  water.material.emissiveIntensity = night ? 0.62 * 0.13 : 0.62 * (0.45 + 0.55 * ks);
-  water.material.color.set(night ? 0x0d1013 : 0x2b2622);
+  water.material.emissiveIntensity = night ? 0.62 * 0.34 : 0.62 * (0.45 + 0.55 * ks);
+  water.material.color.set(night ? 0x061a1c : 0x2b2622);
   // metalness kills the diffuse the lamp lays across the surface; what is left is the specular, which
   // is the reflection. Without it the water is a warm lit floor with a column drawn on it.
   water.material.metalness = night ? 0.85 : 0.10;
