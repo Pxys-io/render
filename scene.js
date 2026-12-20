@@ -2072,7 +2072,9 @@ SH.qh_run_faces=(t,D)=>{
   placeCrowd(true,{spread:0.8}); freezePose();
   showOnlyQH([qh15]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  const z=18.0-k*6.0;
+  // 6.0 units in 1.43 seconds is 4.56 a second against legs carrying 2.93 - the same glide as
+  // qh_run, one shot later. 4.3 units puts him at about 3.0, inside twenty percent of the legs.
+  const z=18.0-k*4.3;
   pose(qh15,-4.0,z,Math.PI);
   qh15.legL.rotation.x=Math.sin(t*12.6)*0.9; qh15.legR.rotation.x=-Math.sin(t*12.6)*0.9;
   qh15.armL.rotation.x=-Math.sin(t*12.6)*0.9; qh15.armR.rotation.x=Math.sin(t*12.6)*0.9;
@@ -2138,14 +2140,18 @@ SH.qh_hall=(t,D)=>{
   hideCrowd(); qhCast.forEach(a=>a.group.visible=false); dog.visible=false;
   rain.visible=false;
   const k=smooth(clamp(t/D,0,1));
-  const z=3.4-k*6.6;
+  // 6.6 units in 1.31 seconds is 5.74 a second - a figure crossing a hall at ten times walking
+  // pace. The walker's own cycle carries 0.58 at the cadence it had, so both ends move: the cadence
+  // comes up to about 1.0 cycles a second (legs carry 1.28) and the distance down to 1.6 units
+  // (body 1.22). Ratio 0.95. He crosses less of the hall; if that loses the far end, main decides.
+  const z=3.4-k*1.6;
   setSky('night'); setFog(0x1a1e2c,0.02);
   hemi.color.setHex(0x5a6a88); hemi.groundColor.setHex(0x2a2620); hemi.intensity=0.85;
   keyL.intensity=0; rimL.color.setHex(0x9ab0d8); rimL.intensity=1.6; rimL.position.set(0.5,3.2,z-4.0); rimL.target.position.set(0,1.2,z); fillL.intensity=0.25;
   walker.group.visible=true;
   walker.group.position.set(HALL_POS.x+0.0,0,HALL_POS.z+z);
   walker.group.rotation.y=Math.PI;
-  walk(walker,t*0.55,0.9,0.35);
+  walk(walker,t*1.1,0.9,0.35);
   camIn(HALL_POS,V(0.15,1.75,5.2), V(0.0,1.55,z-0.6), 44); shake(t,0.003);
 };
 // 17. it stops at his door
@@ -2313,7 +2319,10 @@ SH.qh_pair=(t,D)=>{
   // they walk now: legs and arms cycle, and both drift away from the lens so the last shot has an
   // event in it instead of a caption over a locked frame.
   const k=smooth(clamp(t/D,0,1));
-  const dz=-0.42*t;
+  // the beat walks them on purpose - the comment above says so - but the drift was 0.42 a second
+  // against legs carrying 1.94. The legs are right and the translation was missing: 1.7 a second
+  // puts the pair inside twenty percent of their own stride.
+  const dz=-1.7*t;
   pose(qh40,CITY_POS.x+0.0,CITY_POS.z+3.4+dz,Math.PI*0.94,0);
   walk(qh40,t,1.30,0.40);
   setFace(qh40,'flat',t);

@@ -235,7 +235,9 @@ SH.qh_run_faces=(t,D)=>{
   placeCrowd(true,{spread:0.8}); freezePose();
   showOnlyQH([qh15]); dayRig();
   const k=smooth(clamp(t/D,0,1));
-  const z=18.0-k*6.0;
+  // 6.0 units in 1.43 seconds is 4.56 a second against legs carrying 2.93 - the same glide as
+  // qh_run, one shot later. 4.3 units puts him at about 3.0, inside twenty percent of the legs.
+  const z=18.0-k*4.3;
   pose(qh15,-4.0,z,Math.PI);
   qh15.legL.rotation.x=Math.sin(t*12.6)*0.9; qh15.legR.rotation.x=-Math.sin(t*12.6)*0.9;
   qh15.armL.rotation.x=-Math.sin(t*12.6)*0.9; qh15.armR.rotation.x=Math.sin(t*12.6)*0.9;
