@@ -1,0 +1,74 @@
+<!doctype html><html><head>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import { wallOfYears } from '/src_shared/surfaces.js';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a3138);
+const cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 200);
+
+// the wall of years: two hundred years of lines, one standing above the rest
+let WALL = null, LINES = [];
+function build(opts = {}) {
+  const { count = 34, thickness = 0.022, gap = 0.042, top = 0.022, heroY = 3.10, heroLen = 5.2 } = opts;
+  if (WALL) { scene.remove(WALL.group); }
+  const years = [];
+  let y = 1.10;
+  for (let i = 0; i < count; i++) {
+    years.push({ year: 1798 + i * 6, heightMetres: y, thicknessM: thickness });
+    y += gap + ((i * 37) % 11) * 0.004;
+  }
+  years.push({ year: 2019, heightMetres: heroY, lengthMetres: heroLen, thicknessM: top });
+  const built = wallOfYears({ years, lineLengthM: 1.5, wall: { lengthM: 12, heightM: 3.4 } });
+  WALL = built.wall; LINES = built.lines;
+  scene.add(WALL.group);
+  return built;
+}
+build();
+
+// light: a low sun raking the wall so the stones and the paint both have relief
+const key = new THREE.DirectionalLight(0xffe6c4, 2.6);
+key.position.set(-6, 7, 9); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -8; key.shadow.camera.right = 8;
+key.shadow.camera.top = 8; key.shadow.camera.bottom = -2;
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0x9fb6c8, 0x2a2620, 0.55));
+const fill = new THREE.DirectionalLight(0xbcd4e8, 0.5); fill.position.set(7, 3, 6); scene.add(fill);
+
+// a quay floor so the wall stands on something
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 12),
+  new THREE.MeshStandardMaterial({ color: 0x6e6a63, roughness: 0.95 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// straight on, from the water side, the whole wall in frame with air above and below
+cam.position.set(0, 1.75, 7.2);
+cam.lookAt(0, 1.75, 0);
+
+window.SHOT = (opts = {}) => {
+  const { camZ = 7.2, camY = 1.75, fov = 34, lookY = 1.75 } = opts;
+  if (opts.build) build(opts.build);
+  if (opts.stone || opts.floor) {
+    if (opts.stone) WALL.group.traverse(o => { if (o.material && o.material.color && !o.userData.paint) o.material.color.set(opts.stone); });
+    if (opts.floor) floor.material.color.set(opts.floor);
+  }
+  cam.fov = fov; cam.position.set(0, camY, camZ); cam.lookAt(0, lookY, 0);
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  const g = renderer.getContext();
+  const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+  const px = new Uint8Array(w * h * 4);
+  g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
+  let s = ''; const CH = 0x8000;
+  for (let i = 0; i < px.length; i += CH) s += String.fromCharCode.apply(null, px.subarray(i, i + CH));
+  return { png: btoa(s), w, h, lines: LINES.length };
+};
+window.READY = true;
+</script></body></html>
