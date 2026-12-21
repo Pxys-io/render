@@ -41,3 +41,8 @@ Recorded by the film's owner. Scripts live in `films/<slug>/script.md` and
 ## Facade textures
 - beige_wall_001, beige_wall_002, clay_plaster, brick_wall_001 - Poly Haven, CC0. albedo + normal(GL) + roughness, 1k JPG, in assets/tex/.
 - brick_wall_08, castle_brick_02_white - Poly Haven, CC0. albedo + normal(GL) + roughness, 1k JPG.
+
+## Town buildings
+- building-a .. building-k (11 models) - Kenney, CC0. "City Kit (Commercial)" from kenney.nl, taken from the
+  CC0 mirror at github.com/shorepine/kenney (3d/city-commercial). GLB, 1 atlas material each, colormap.png
+  in the same folder. Measured 22,394 triangles across all eleven, 1,100 to 5,246 each.
