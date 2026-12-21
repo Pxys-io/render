@@ -363,6 +363,7 @@ export function makeActor(key, opts = {}){
 
     // face geometry: a face is a shape, not a decal. Everything is sized from the head's own box.
     const skin = new THREE.MeshStandardMaterial({ color: key === 'ginger_woman' ? 0xa77c6b : 0xefcfb4, roughness: 0.76 });
+    const headMat0 = headMesh.material;   // the vendored material, with its face decal
     headMesh.material = skin;
     const dark = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.55 });
     const white = new THREE.MeshStandardMaterial({ color: 0xf2f0e8, roughness: 0.28 });
@@ -407,6 +408,11 @@ export function makeActor(key, opts = {}){
       m.position.x = hc.x + (m.position.x - hc.x) * FEAT_X;
       m.scale.x *= FEAT_X;
     }
+    if (asGiven) {
+      // the vendored nodes win: the model's own head material and face decal, and no built features
+      if (headMat0) headMesh.material = headMat0;
+      for (const m of parts) m.visible = false;
+    }
 
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
     // down by the same factor about the head's own centre, so proportions inside the face hold.
@@ -415,6 +421,9 @@ export function makeActor(key, opts = {}){
     // in the gap, wide enough at the base to cover the stub the export leaves behind. Reshaping
     // the torso mesh was tried and abandoned: its geometry is not in the frame the face is fitted
     // in, and the clamp landed in the middle of the chest.
+    // asGiven keeps the vendored head material and face decal, but NOT the vendored Neck: rendered
+    // as it shipped (frame cast_asgiven2_84.png) the neck node is a short stub that leaves a gap of
+    // wall between the jaw and the collar. The built neck is a fix, not a substitute - it stays.
     {
       const jawY = hb.min.y, headH = hs.y;
       const old = model.getObjectByName('Neck');
