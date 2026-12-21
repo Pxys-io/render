@@ -574,3 +574,28 @@ plane, so the fall and the garment never meet. Back view at 4.8 units: no speckl
 What is still pale on that back view is not the hair fighting the shirt. Below the fall the shirt's
 own back is visible, which is correct, and the light streaks inside the hair are his texture:
 assets/hair_app/dark_clip.png is 7.8 per cent pixels above mid-grey.
+
+## The first row of the town: 28,034 triangles, 29 ms a frame
+
+Measured on the comparison camera (10.2, 2.5, 14.6 looking at 3.6, 1.15, 6.4, fov 38) at 1080x1920,
+twelve villagers in the square, the town either off or on, same frame, same settings:
+
+| scene | triangles | render time, one frame |
+|---|---|---|
+| control, town off | 252,244 | 496.4 ms |
+| with 14 buildings and 6 props | 280,278 | 525.5 ms |
+
+So the row costs 28,034 triangles (+11.1 per cent of the scene) and 29.1 ms a frame (+5.9 per cent).
+Loading the eighteen GLB files takes 514 ms once, at scene start, not per frame.
+
+The models are Kenney city-commercial, scaled to a target height between 5 and 12 units, placed on an
+arc at radius 21 with up to 2.7 units of depth jitter so the row is not a flat wall, each turned to
+face the square, never the same model next to itself. One atlas material each, which is why the cost
+is this low.
+
+## The demo scene's flower cubes are gone
+
+Sixteen coloured boxes (four patches of four at the four corners of the plaza) were the studio demo's
+placeholders, not props. Removed from buildVillage. Real objects stand at those corners now: a bench,
+a market fruit display, a stack of crates and a chair, with a shopping basket and a till beside the
+table. Seven downloaded models, 2,279 triangles, listed in CREDITS.md.

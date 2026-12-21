@@ -152,6 +152,18 @@ if (QS.get('crowd')) {
   fetch('/__diag?' + encodeURIComponent('CROWD n=' + n));
 }
 
+// THE TOWN: real downloaded buildings and street props behind the square (src_shared/town.js).
+// Measured before and after, so the cost of the row is a number and not a feeling.
+if (QS.get('town') !== 'off') {
+  const T = await import('/src_shared/town.js');
+  const before = T.countScene(scene);
+  const t0 = performance.now();
+  const r = await T.loadTown(scene, { count: Number(QS.get('towncount') || 14), radius: Number(QS.get('townradius') || 26) });
+  const after = T.countScene(scene);
+  fetch('/__diag?' + encodeURIComponent('TOWN placed=' + r.placed + ' files=' + r.files + ' tris=' + r.tris +
+    ' sceneTris ' + before + '->' + after + ' (+' + (after - before) + ') loadMs=' + Math.round(performance.now() - t0)));
+}
+
 if (FIGURE !== 'cast' && QS.get('shoulderK')) {
   const k = Number(QS.get('shoulderK'));
   for (const sh of [actor.armL, actor.armR]) if (sh) sh.position.x *= k;
@@ -380,7 +392,9 @@ window.SHOTNOW = (o = {}) => {
   cam.position.set(o.camX ?? 7.5, o.camY ?? 1.9, o.camZ ?? 8.0);
   cam.lookAt(o.lookX ?? -1.0, o.lookY ?? 1.6, o.lookZ ?? -6.0);
   cam.updateProjectionMatrix();
+  const _t0 = performance.now();
   renderer.render(scene, cam);
+  if (QS.get('rendertime') === '1') fetch('/__diag?' + encodeURIComponent('RENDERTIME ms=' + (performance.now() - _t0).toFixed(1)));
   if (QS.get('probe') === '1') {
     const rc = new THREE.Raycaster();
     const pts = (QS.get('probepts') || '300,20;300,40;500,15;150,200;900,20').split(';').map(t => t.split(',').map(Number));

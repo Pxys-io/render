@@ -46,3 +46,9 @@ Recorded by the film's owner. Scripts live in `films/<slug>/script.md` and
 - building-a .. building-k (11 models) - Kenney, CC0. "City Kit (Commercial)" from kenney.nl, taken from the
   CC0 mirror at github.com/shorepine/kenney (3d/city-commercial). GLB, 1 atlas material each, colormap.png
   in the same folder. Measured 22,394 triangles across all eleven, 1,100 to 5,246 each.
+
+## Street props
+- bench, chair (Kenney "Furniture Kit", CC0), shelf-boxes, display-fruit, display-bread, shopping-basket,
+  cash-register (Kenney "Mini Market", CC0). All from the CC0 mirror github.com/shorepine/kenney
+  (3d/furniture, 3d/mini-market), GLB with the kit's colormap beside them in Textures/.
+  Measured 2,279 triangles across all seven.

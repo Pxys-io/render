@@ -326,13 +326,9 @@ export function buildVillage() {
     lampLights.push({ light: pt, bulb });
   });
 
-  // Cute Flower Patches
-  [[-4.8, 7.2], [4.8, 7.2], [-4.8, -7.2], [4.8, -7.2]].forEach(([fx, fz]) => {
-    [0xf43f5e, 0xfacc15, 0xec4899, 0x60a5fa].forEach((c, i) => {
-      addBox(villageGroup, 0.25, 0.3, 0.25, 0x16a34a, fx + (i % 2) * 0.55, 0.15, fz + Math.floor(i / 2) * 0.55);
-      addBox(villageGroup, 0.36, 0.28, 0.36, c, fx + (i % 2) * 0.55, 0.38, fz + Math.floor(i / 2) * 0.55);
-    });
-  });
+  // The demo scene's flower cubes stood here: sixteen coloured boxes at the four corners of the
+  // plaza. They were his studio's placeholder, not props, and a placeholder reads as one - so they
+  // are gone and src_shared/town.js stands real objects there instead.
 
   // Floating blocky clouds
   const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true });
