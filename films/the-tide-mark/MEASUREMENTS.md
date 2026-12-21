@@ -554,3 +554,11 @@ camera a 31.5-degree forward swing projects as a plank across the chest with the
 of the hips. Measured in the arms-down frame: shoulder swing 0.06 rad, splay 0.07 rad, hands at
 x 3.22 and 3.78 against a figure centre of 3.50 and a hip span of 0.43, so each hand sits 0.065
 outside the hip edge, at y 0.75 against a hip height of 0.85. Sleeve geometry untouched.
+
+## The crowd: twelve off the six wardrobes
+
+Placed on the plaza between the fountain's basin (radius 2.3) and the plaza edge (9.6), on the path
+mouths and at the fountain edge, in the +x/+z quadrant the comparison camera sees. Twelve actors,
+six wardrobes, twelve distinct rotations (none repeated), all dressed through the one dressActor
+pass so a crowd villager wears exactly what the single villager wears. Camera (10.2, 2.5, 14.6)
+looking at (3.6, 1.15, 6.4), fov 38.

@@ -45,7 +45,7 @@ const WARDROBE = [
   { topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight',  hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c' },
   { topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'dark_clip', hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
   { topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'twilight',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
-  { topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'princess',  hairColor: '#6b4a2a', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
+  { topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'dark_clip', hairColor: '#5a3a22', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
   { topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight',  hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
 ];
 const WARD = QS.get('wardrobe') ? WARDROBE[Number(QS.get('wardrobe')) % WARDROBE.length] : null;
@@ -120,6 +120,38 @@ actor.group.rotation.y = THREE.MathUtils.degToRad(Number(QS.get('vrot') || -140)
 scene.add(actor.group);
 
 if (FIGURE !== 'cast') dressActor(actor, cfg);
+// THE CROWD - eight to twelve off the six wardrobes, standing where people stand in this village: the
+// plaza between the fountain's basin (radius 2.3) and its edge (9.6), the path mouths, the fountain
+// edge. No two face the same way; most read three-quarters to the camera.
+const CROWD = [
+  { w: 0, x: 4.4, z: 5.0, rot: -18 },
+  { w: 1, x: 6.0, z: 7.2, rot:  24 },
+  { w: 2, x: 2.8, z: 4.2, rot:  48 },
+  { w: 3, x: 7.0, z: 4.0, rot:  72 },
+  { w: 4, x: 1.2, z: 6.4, rot: -40 },
+  { w: 5, x: 5.0, z: 2.8, rot: 105 },
+  { w: 0, x: 8.2, z: 6.0, rot: 160 },
+  { w: 3, x: 3.4, z: 7.6, rot:   6 },
+  { w: 2, x: 0.9, z: 3.6, rot:  88 },
+  { w: 1, x: 7.6, z: 2.4, rot: 132 },
+  { w: 5, x: 2.2, z: 8.6, rot: -64 },
+  { w: 4, x: 5.8, z: 8.2, rot: 178 }
+];
+if (QS.get('crowd')) {
+  const n = Math.min(Number(QS.get('crowd')) || 0, CROWD.length);
+  actor.group.visible = false;
+  for (let i = 0; i < n; i++) {
+    const c = CROWD[i];
+    const cw = Object.assign({}, cfg, WARDROBE[c.w], { x: 0, z: 0, rotY: 0 });
+    const v = BB.makeBlockActor(cw, { height: Number(QS.get('vheight') || 2.0) });
+    dressActor(v, cw);
+    v.group.position.set(c.x, 0, c.z);
+    v.group.rotation.y = THREE.MathUtils.degToRad(c.rot);
+    scene.add(v.group);
+  }
+  fetch('/__diag?' + encodeURIComponent('CROWD n=' + n));
+}
+
 if (FIGURE !== 'cast' && QS.get('shoulderK')) {
   const k = Number(QS.get('shoulderK'));
   for (const sh of [actor.armL, actor.armR]) if (sh) sh.position.x *= k;
