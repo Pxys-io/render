@@ -844,6 +844,11 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
     capM.position.set(hc.x, hc.y + hsz.y * 0.72, hc.z);
     capM.castShadow = true; scene.add(capM);
     if (QS.get('diag') === '1') {
+      fetch('/__diag?' + encodeURIComponent('HEAD ' + JSON.stringify({
+        headBox: [hb.min.x, hb.max.x, hb.min.y, hb.max.y].map(v => +v.toFixed(3)),
+        headSize: [hsz.x, hsz.y, hsz.z].map(v => +v.toFixed(3)),
+        headCentre: [hc.x, hc.y, hc.z].map(v => +v.toFixed(3))
+      })));
       hair.updateMatrixWorld(true);
       const hbx = new THREE.Box3().setFromObject(hair);
       let hm = null;
