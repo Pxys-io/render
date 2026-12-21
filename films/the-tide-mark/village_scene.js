@@ -124,6 +124,24 @@ if (FIGURE !== 'cast') {
     const pw = wig0.parent.getWorldScale(new THREE.Vector3());
     wig0.position.y += dy / (pw.y || 1);
     if (QS.get('wigZ')) wig0.position.z += Number(QS.get('wigZ'));
+    // HIS FRINGE, SHORTENED, not the wig squashed. The fringe is the only thing covering the eyes,
+    // so lift the lower edge of the front strands to the brow line and leave the crown at full height.
+    if (QS.get('fringe') !== 'off') {
+      const eyes = headKids0.filter(m => { const b = bb0(m); const w = b.max.x - b.min.x; const h = b.max.y - b.min.y; return w > skullW * 0.08 && w < skullW * 0.3 && h > 0.04 && h < 0.22; });
+      const browY = eyes.length ? Math.max(...eyes.map(m => bb0(m).max.y)) + skullW * 0.04 : sb.max.y - (sb.max.y - sb.min.y) * 0.3;
+      const headCz = (sb.min.z + sb.max.z) / 2;
+      const geo = wig0.geometry.clone();
+      const pos = geo.attributes.position;
+      const inv = new THREE.Matrix4().copy(wig0.matrixWorld).invert();
+      const v = new THREE.Vector3();
+      let moved = 0, low0 = Infinity;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(wig0.matrixWorld);
+        if (v.z > headCz + 0.04 && v.y < browY) { if (v.y < low0) low0 = v.y; v.y = browY; v.applyMatrix4(inv); pos.setXYZ(i, v.x, v.y, v.z); moved++; }
+      }
+      if (moved) { geo.computeVertexNormals(); wig0.geometry = geo; actor.group.updateMatrixWorld(true); }
+      fetch('/__diag?' + encodeURIComponent('FRINGE eyes=' + eyes.length + ' browY=' + browY.toFixed(3) + ' vertsMoved=' + moved + ' lowestBefore=' + (low0 === Infinity ? '-' : low0.toFixed(3))));
+    }
     // HIS liner cap (blockbody's crownCap: the hair-coloured dome under the wig, "never visible in
     // strand gaps") is built to the app's skull radius 0.312, so on this bigger box head its rim
     // falls inside the skull's edges and a ring of skin shows from behind. Widen it with the wig.
@@ -201,6 +219,27 @@ if (FIGURE !== 'cast') {
     headVsBody: hb ? +((hb.max.y - hb.min.y) / (full.max.y - full.min.y)).toFixed(3) : null
   })));
 }
+// THE PALE WEDGE AT THE SCREEN-LEFT SHOULDER, named: it is the torso mesh's top corner (the shirt,
+// white with the fine grid map, an ExtrudeGeometry 0.44 wide whose top is at 1.46) rising 0.04 above
+// the coat sleeve tops at 1.42 and poking out at the shoulder. Trim the torso to the sleeve line.
+if (QS.get('torsoTrim') !== 'off') {
+  // the shirt sits proud of the coat because it is deeper in z than the sleeve and further forward,
+  // so at the shoulder the pale chest covers the blue sleeve. Pull the shirt inside the coat.
+  actor.group.traverse(o => {
+    if (!(o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry')) return;
+    const b0 = new THREE.Box3().setFromObject(o);
+    o.scale.x *= Number(QS.get('torsoX') || 0.93);
+    o.scale.z *= Number(QS.get('torsoZ') || 0.88);
+    o.position.z += Number(QS.get('torsoBack') || 0.015);
+    actor.group.updateMatrixWorld(true);
+    const b1 = new THREE.Box3().setFromObject(o);
+    fetch('/__diag?' + encodeURIComponent('TORSOTRIM w ' + (b0.max.x - b0.min.x).toFixed(3) + '->' + (b1.max.x - b1.min.x).toFixed(3) + ' z ' + (b0.max.z - b0.min.z).toFixed(3) + '->' + (b1.max.z - b1.min.z).toFixed(3) + ' front ' + b0.max.z.toFixed(3) + '->' + b1.max.z.toFixed(3)));
+  });
+  actor.group.updateMatrixWorld(true);
+}
+if (QS.get('hidebody') === '1') { let n = 0; actor.group.traverse(o => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === 'ffffff' && !o.material.map && o.geometry.type === 'CylinderGeometry') { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDEBODY n=' + n)); }
+if (QS.get('hidetorso') === '1') { actor.group.traverse(o => { if (o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry') o.visible = false; }); }
+if (QS.get('dumpactor') === '1') { const rows = []; actor.group.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); rows.push((o.name || '-') + ' col=' + (o.material && o.material.color ? o.material.color.getHexString() : '-') + ' map=' + !!(o.material && o.material.map) + ' box=[' + [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z].map(v => v.toFixed(2)).join(',') + '] geo=' + o.geometry.type); } }); fetch('/__diag?' + encodeURIComponent('ACTOR\n' + rows.join('\n'))); }
 { // measure the actor rather than trust the height asked for
   actor.group.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(actor.group);
@@ -230,7 +269,7 @@ window.SHOTNOW = (o = {}) => {
   renderer.render(scene, cam);
   if (QS.get('probe') === '1') {
     const rc = new THREE.Raycaster();
-    const pts = [[300, 20], [300, 40], [500, 15], [150, 200], [900, 20]];
+    const pts = (QS.get('probepts') || '300,20;300,40;500,15;150,200;900,20').split(';').map(t => t.split(',').map(Number));
     const out = [];
     for (const [px, py] of pts) {
       rc.setFromCamera(new THREE.Vector2((px / W) * 2 - 1, 1 - (py / H) * 2), cam);

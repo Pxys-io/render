@@ -502,3 +502,20 @@ Hiding the sky dome did not remove it because the sky was never in front of it. 
 **What the 1.02 figure in the brief could not do:** a wig scaled to 1.02 x the head's half-width sits
 inside the corners of a box head. Covering a box needs 1.02 x its corner radius, which is 1.41 x the
 half-width. That is why the first "correct" shell showed skin from behind.
+
+## The hairline and the shoulder wedge (21 Dec, 19:39)
+
+**Main's reading was right: the mushroom was the 0.70, not the liner.** The wig is back at full height
+(1.10) and the fringe itself is shortened - the lower edge of the front strands is lifted to the brow,
+1298 vertices moved, the lowest front vertex 1.262 -> 1.729 (the brow, read off the eye meshes' top plus
+0.04). Crown untouched. Control: at 0.70 the same wig reads as a flat brim with hair hanging off it; at
+1.10 with the fringe lifted both eyes and the mouth are clear and the hair keeps its mass. From behind the
+shell is closed: no skin, no disc.
+
+**The pale wedge at the screen-left shoulder is the shirt's own shoulder corner.** A raycast through it
+returns the torso mesh - white, the fine grid map, an ExtrudeGeometry 0.441 wide and 0.268 deep whose top
+sits 0.038 above the coat sleeve tops and whose inner edge stands outside them, so the pale shirt corner
+shows above and beside the blue sleeve. Two controls: hiding that mesh removes exactly that region of the
+frame (diff bbox 301,746-614,1277) and hiding the white base body cylinder changes nothing at all (diff
+bbox empty - it is not drawn). Fixed by tucking the shirt inside the coat: 0.93 x and 0.88 z about its own
+centre, 0.015 back. Torso 0.441 -> 0.408 wide, 0.268 -> 0.240 deep. The sleeve now covers the shoulder.
