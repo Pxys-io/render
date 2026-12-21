@@ -270,7 +270,29 @@
       // one ring is not enough when a shot's whole neighbourhood is lamp posts and crowd: two more
       // rings at a nearer and a farther radius, same twelve angles, before any fallback.
       if (!chosen) for (const rad2 of [7.2, 9.8]) for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad2, r.h);
-      if (!chosen) chosen = ok(base, rad, r.h) || { cx: PC.x + Math.sin(base) * rad, cz: PC.z + Math.cos(base) * rad };
+      // Nothing in the rings passed. The old fallback took the base angle without measuring it, and
+      // that is how shot 23 ended up with a building wall across the right two fifths of the frame:
+      // the gate rejected every candidate, then the fallback ignored the gate. Choose the least-bad
+      // lens by the same measurement instead, and say which it was.
+      if (!chosen) {
+        let best = null;
+        for (const rad2 of [7.2, 8.6, 9.8]) for (let k = 0; k < 12; k++) {
+          const a2 = base + (k * Math.PI) / 6;
+          const cx2 = PC.x + Math.sin(a2) * rad2, cz2 = PC.z + Math.cos(a2) * rad2;
+          if (Math.hypot(cx2, cz2) > 10.5) continue;
+          if (insideSolid(cx2, r.h, cz2)) continue;
+          let tooClose = false;
+          for (const q of actors) if (Math.hypot(q.x - cx2, q.z - cz2) < 1.3) tooClose = true;
+          if (tooClose) continue;
+          const mx2 = cx2 + (p.x - cx2) * 0.03, my2 = r.h + (p.y - r.h) * 0.1, mz2 = cz2 + (p.z - cz2) * 0.03;
+          const cover2 = propCoverAt(mx2, my2, mz2, 40, p.x, p.y, p.z, props);
+          const mp2 = midProbe(mx2, my2, mz2, 40, p.x, p.y, p.z);
+          const score = cover2 * 2 + mp2.hits * 0.5 + (mp2.centre ? 1 : 0);
+          if (!best || score < best.score) best = { cx: cx2, cz: cz2, score, cover: cover2, hits: mp2.hits };
+        }
+        if (best) { chosen = best; window.__FALLBACKCAM = { i: s.i, cover: +best.cover.toFixed(3), hits: best.hits }; }
+        else chosen = { cx: PC.x + Math.sin(base) * rad, cz: PC.z + Math.cos(base) * rad };
+      }
       shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
     }
 

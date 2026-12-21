@@ -1,0 +1,143 @@
+name: preview-window
+
+# One window of a film, rendered at the film's own frame rate. For review only: nothing here is
+# interpolated and no frame is repeated, because a preview that plays four unique frames a second
+# is a slideshow and says nothing about whether the film moves.
+#
+#   tag:  git tag preview-the-rule && git push origin preview-the-rule
+#   or:   workflow_dispatch
+on:
+  push:
+    tags:
+      - 'preview*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FILM: the-rule
+  START_SEC: '20'
+  SECONDS_WIN: '16'
+  FPS: '24'
+  SHARD_FRAMES: 48
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      first: ${{ steps.n.outputs.first }}
+      total: ${{ steps.n.outputs.total }}
+      page: ${{ steps.f.outputs.page }}
+      timeline: ${{ steps.f.outputs.timeline }}
+      captions: ${{ steps.f.outputs.captions }}
+      voice_mix: ${{ steps.f.outputs.voice_mix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Resolve the film
+        id: f
+        run: |
+          node tools/filmcfg.mjs --slug "$FILM" --json > /tmp/cfg.json
+          cat /tmp/cfg.json
+          for k in page timeline captions voice_mix; do echo "$k=$(jq -r ".$k" /tmp/cfg.json)" >> "$GITHUB_OUTPUT"; done
+      - name: The window in frames
+        id: n
+        run: |
+          FIRST=$(python3 -c "print(int(round(float('$START_SEC') * int('$FPS'))))")
+          TOTAL=$(python3 -c "print(int(round(float('$SECONDS_WIN') * int('$FPS'))))")
+          echo "first=$FIRST" >> "$GITHUB_OUTPUT"
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "window: frames $FIRST..$((FIRST+TOTAL-1)) = ${SECONDS_WIN}s at ${FPS}fps"
+
+  frames:
+    needs: setup
+    name: frames ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Cache puppeteer chrome
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('package.json') }}
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Render shard
+        run: |
+          FIRST=${{ needs.setup.outputs.first }}
+          TOTAL=${{ needs.setup.outputs.total }}
+          LAST=$(( FIRST + TOTAL ))
+          START=$(( FIRST + ${{ matrix.shard }} * $SHARD_FRAMES ))
+          END=$(( START + $SHARD_FRAMES ))
+          if [ "$START" -ge "$LAST" ]; then echo "shard ${{ matrix.shard }}: past the end of the window"; exit 0; fi
+          if [ "$END" -gt "$LAST" ]; then END=$LAST; fi
+          echo "shard ${{ matrix.shard }}: frames $START..$((END-1))"
+          START=$START END=$END FPS=$FPS AA=0 POST=0 STRICT=0 PAGE="${{ needs.setup.outputs.page }}" node render.mjs
+      - name: Assert the shard drew something
+        if: hashFiles('frames/f_*.png') != ''
+        run: python3 tools/notflat.py "$(ls frames/f_*.png | head -1)" "$(ls frames/f_*.png | tail -1)"
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('frames/f_*.png') != ''
+        with:
+          name: frames-${{ matrix.shard }}
+          path: frames/
+          retention-days: 2
+
+  compose:
+    needs: [setup, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Check the window against its own frame count
+        run: |
+          N=$(ls frames/f_*.png | wc -l)
+          echo "collected $N frames, expected ${{ needs.setup.outputs.total }}"
+          if [ "$N" -ne "${{ needs.setup.outputs.total }}" ]; then echo "frame count mismatch"; exit 1; fi
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: Build the caption track
+        run: node tools/make_ass.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.captions }}"
+      - name: Encode the window
+        run: |
+          # the captions are timed to the film, so the picture is moved to film time while they are
+          # burned in and moved back after; the audio is cut at the same offset
+          ffmpeg -y -framerate $FPS -start_number ${{ needs.setup.outputs.first }} -i frames/f_%05d.png \
+            -ss $START_SEC -t $SECONDS_WIN -i "${{ needs.setup.outputs.voice_mix }}" \
+            -vf "setpts=PTS+${START_SEC}/TB,subtitles=${{ needs.setup.outputs.captions }}:fontsdir=fonts,setpts=PTS-${START_SEC}/TB" \
+            -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k \
+            -frames:v ${{ needs.setup.outputs.total }} -shortest -movflags +faststart "$FILM-window.mp4"
+          ls -lh "$FILM-window.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILM }}-window-mp4
+          path: ${{ env.FILM }}-window.mp4
+          retention-days: 14
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('preview-run-{0}', github.run_number) }}
+          name: ${{ env.FILM }} window ${{ env.SECONDS_WIN }}s
+          files: ${{ env.FILM }}-window.mp4
+          fail_on_unmatched_files: true
