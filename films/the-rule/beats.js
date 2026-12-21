@@ -81,8 +81,10 @@ function makeSign() {
     post.position.set(dx, -1.35, 0);
     g.add(post);
   }
-  g.position.set(7.4, 2.3, 9.6);
-  g.rotation.y = Math.atan2(-7.4, -9.6) + Math.PI;  // face the square
+  // the right-hand edge put the board across the wide shot's foreground and it filled the frame;
+  // it belongs at the left edge of the square, clear of the town camera's axis
+  g.position.set(-7.2, 2.3, 8.4);
+  g.rotation.y = Math.atan2(3.4 - (-7.2), 5.6 - 8.4);  // the face's +Z turns toward the square's centre
   scene.add(g);
   sign = g;
   return sign;

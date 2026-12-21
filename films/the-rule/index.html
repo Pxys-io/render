@@ -109,11 +109,11 @@
       };
       let chosen = null;
       if (s.subject === 'sign') {
-        // the board is the only subject outside the plaza ring, so the ring search puts the lens
-        // behind it (frames 20, 52 and 84 came out as the back of the board). Stand on the plaza
-        // side of it instead, far enough that a 3.8-wide board fits at fov 40.
+        // the board sits at the left edge of the square, so the lens stands on the plaza side of it.
+        // 9.5 units at fov 46 puts the whole 3.8-wide board in frame with a margin; the sweep that
+        // tried to dodge the crowd put the lens inside a house, so the distance is fixed instead.
         const dx = PC.x - p.x, dz = PC.z - p.z, L = Math.hypot(dx, dz) || 1;
-        chosen = { cx: p.x + (dx / L) * 8.0, cz: p.z + (dz / L) * 8.0 };
+        chosen = { cx: p.x + (dx / L) * 7.0, cz: p.z + (dz / L) * 7.0 };
         shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
       }
       // the variant decides where the search starts, so six framings stay six framings
@@ -128,7 +128,18 @@
     cx += (p.x - cx) * 0.06 * k;
     cz += (p.z - cz) * 0.06 * k;
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
-    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    // the board's projected box, so a pass can fail on the margin instead of on my eye
+    if (s.subject === 'sign' && window.__SIGN && !window.__SIGNBOX) {
+      const sg = window.__SIGN();
+      const THREE = window.SCENE.THREE, cam2 = window.SCENE.scene.userData.cam;
+      if (sg) {
+        const b = new THREE.Box3().setFromObject(sg);
+        const pts = [];
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z));
+        window.__SIGNBOX = { pts: pts.map(v => v.toArray()) };
+      }
+    }
+    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 52 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
   };
   window.__tl = ready;
 })();

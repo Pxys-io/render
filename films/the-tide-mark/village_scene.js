@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { buildVillage, villageDaylight } from '/src_shared/village.js';
 import * as BB from '/src_shared/blockbody.js';
+import * as HR from '/src_shared/hair_real.js';
 
 const QS = new URLSearchParams(location.search);
 const W = 1080, H = 1920;
@@ -28,6 +29,45 @@ if (QS.get('nosky') === '1' && light.skyDome) light.skyDome.visible = false;
 const village = buildVillage();
 village.group.scale.setScalar(Number(QS.get('vscale') || 1));
 scene.add(village.group);
+
+// REAL MATERIALS ON HIS WALLS. The village's own surfaces are single untextured colours, which is
+// half of why the picture reads cheap at close range. These are the downloaded 1k texture sets in
+// assets/tex (diffuse, normal, roughness) applied by size, so a wall repeats at a human scale
+// instead of stretching one colour across four metres.
+if (QS.get('materials') !== 'off') {
+  const TL = new THREE.TextureLoader();
+  const set = async (name, rep) => {
+    const d = await TL.loadAsync('/assets/tex/' + name + '_diff_1k.jpg').catch(() => null);
+    if (!d) return null;
+    const [n, r] = await Promise.all([
+      TL.loadAsync('/assets/tex/' + name + '_nor_gl_1k.jpg').catch(() => null),
+      TL.loadAsync('/assets/tex/' + name + '_rough_1k.jpg').catch(() => null)
+    ]);
+    for (const t of [d, n, r]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
+    if (n) n.colorSpace = THREE.NoColorSpace;
+    return { d, n, r };
+  };
+  const SETS = (await Promise.all(['beige_wall_002','clay_plaster','concrete_wall_001','brick_wall_001'].map(n => set(n)))).filter(Boolean);
+  let textured = 0;
+  village.group.updateMatrixWorld(true);
+  village.group.traverse(o => {
+    if (!o.isMesh || !o.material || !o.material.isMeshStandardMaterial) return;
+    const b = new THREE.Box3().setFromObject(o);
+    const w = b.max.x - b.min.x, h = b.max.y - b.min.y, d2 = b.max.z - b.min.z;
+    const vertical = h > 1.0 && Math.max(w, d2) > 1.2 && h > Math.min(w, d2) * 0.5;
+    if (!vertical) return;
+    const set2 = SETS[Math.floor((o.id % SETS.length))];
+    const m = o.material.clone();
+    m.map = set2.d.clone(); m.map.needsUpdate = true;
+    m.map.repeat.set(Math.max(1, Math.round(Math.max(w, d2) / 2)), Math.max(1, Math.round(h / 2)));
+    if (set2.n) { m.normalMap = set2.n.clone(); m.normalMap.needsUpdate = true; m.normalMap.repeat.copy(m.map.repeat); }
+    if (set2.r) { m.roughnessMap = set2.r.clone(); m.roughnessMap.needsUpdate = true; m.roughnessMap.repeat.copy(m.map.repeat); }
+    m.color = new THREE.Color(0xffffff).lerp(o.material.color || new THREE.Color(0xffffff), 0.35);
+    o.material = m;
+    textured++;
+  });
+  fetch('/__diag?' + encodeURIComponent('MATERIALS textured=' + textured));
+}
 if (QS.get('novillage') === '1') village.group.visible = false;
 if (QS.get('dumpvillage') === '1') { const rows = village.group.children.map(c => { const b = new THREE.Box3().setFromObject(c); return (c.type[0] + ':' + (c.name || '-')).slice(0, 18) + ' y=' + (c.position ? c.position.y.toFixed(1) : '-') + ' box=[' + [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z].map(v => v.toFixed(1)).join(',') + ']'; }); fetch('/__diag?' + encodeURIComponent('VILLAGE\n' + rows.join('\n'))); }
 if (QS.get('dumpclouds') === '1') { const rows = []; for (const c of village.group.children) if (c.position && c.position.y > 10) { c.traverse(o => rows.push(o.type + ':' + (o.name || '-') + ' mat=' + (o.material ? (o.material.type + '/' + (o.material.color ? o.material.color.getHexString() : '-')) : 'none') + ' vis=' + o.visible + ' geo=' + (o.geometry ? o.geometry.type + ':' + (o.geometry.attributes.position ? o.geometry.attributes.position.count : '-') : '-'))); } fetch('/__diag?' + encodeURIComponent('CLOUDDUMP\n' + rows.join('\n'))); }
@@ -105,6 +145,76 @@ if (FIGURE === 'block') {
   fetch('/__diag?' + encodeURIComponent('WIGS loaded=' + loadedWigs + ' cache=' + BB.realHairKeys().join(',')));
 }
 
+// THE CATALOGUE HAIR: the builder's own wig is a textured slab and it reads as a cap. These are the
+// CC0 GLB styles the cast wears, fitted to the same skulls.
+await HR.loadHairLibrary('/assets/hair/');
+fetch('/__diag?' + encodeURIComponent('HAIR styles=' + HR.hairStyleIds().length + ' ready=' + HR.hairReady()));
+
+// short styles only: a long style's fringe is built for a round head and covers this box face
+// only the styles whose GLB is actually in assets/hair: a missing file leaves the head bald
+const HAIR_ORDER = ['buzzed','short_punk','side_parting','upcomb','buns','ponytail','long_flat',
+  'short_punk','buzzed','side_parting','upcomb','buns'];
+function cfgHairColor(a) { return (a.userData && a.userData.hairColor) || 0x2a1a12; }
+window.__HAIR = { ready: false, applied: 0, last: null };
+function catalogHair(a, i) {
+  window.__HAIR.ready = HR.hairReady();
+  if (!HR.hairReady()) return null;
+  const kids = [];
+  a.head.traverse(o => { if (o.isMesh) kids.push(o); });
+  const slab = kids.find(m => m.material && m.material.map);
+  // the catalogue fits hair to head.userData, which the app sets and this rig does not: measure the
+  // skull here or the hair is fitted to a 0.58 head that does not exist and lands inside the face
+  // the skull is the box, not the dome: his builder caps the head with a SphereGeometry that is
+  // WIDER than the skull, so a widest-mesh test picks the cap and then hides the head
+  const skull = kids.filter(m => !(m.material && m.material.map) && m.geometry.type !== 'SphereGeometry')
+    .sort((x, y) => (new THREE.Box3().setFromObject(y).max.x - new THREE.Box3().setFromObject(y).min.x)
+                  - (new THREE.Box3().setFromObject(x).max.x - new THREE.Box3().setFromObject(x).min.x))[0];
+  if (skull) {
+    const sb = new THREE.Box3().setFromObject(skull);
+    a.head.userData.headSize = sb.max.y - sb.min.y;
+    a.head.userData.headWidth = sb.max.x - sb.min.x;
+    a.head.userData.headDepth = sb.max.z - sb.min.z;
+    a.head.userData.hairColor = new THREE.Color(cfgHairColor(a)).getHex();
+  }
+  // the cap is not always a textured mesh: his builder also makes hair with vertex colours and no
+  // map. Anything in the head group that reaches above the skull's crown is hair, so it goes.
+  if (skull) {
+    const sk = new THREE.Box3().setFromObject(skull);
+    for (const m of kids) {
+      if (m === skull) continue;
+      const mb = new THREE.Box3().setFromObject(m);
+      if (mb.max.y > sk.max.y - (sk.max.y - sk.min.y) * 0.10) m.visible = false;
+    }
+  }
+  const g = HR.applyHair(a.head, HAIR_ORDER[i % HAIR_ORDER.length], i * 7 + 3);
+  if (g) {
+    // fit it here rather than trusting the catalogue's own seat: this rig's head is a box with its
+    // origin at the neck, and a hair shell fitted to a round head lands inside the crown
+    a.group.updateMatrixWorld(true);
+    const sbb = skull ? new THREE.Box3().setFromObject(skull) : null;
+    if (sbb) {
+      const gb0 = new THREE.Box3().setFromObject(g);
+      const targetW = (sbb.max.x - sbb.min.x) * 1.12;
+      const curW = Math.max(gb0.max.x - gb0.min.x, 1e-6);
+      g.scale.multiplyScalar(targetW / curW);
+      a.group.updateMatrixWorld(true);
+      const gb = new THREE.Box3().setFromObject(g);
+      const ps = g.parent.getWorldScale(new THREE.Vector3());
+      const dx = (sbb.min.x + sbb.max.x) / 2 - (gb.min.x + gb.max.x) / 2;
+      const dz = (sbb.min.z + sbb.max.z) / 2 - (gb.min.z + gb.max.z) / 2 - 0.015;
+      const dy = (sbb.max.y - 0.16 * (sbb.max.y - sbb.min.y)) - gb.min.y;
+      g.position.x += dx / (ps.x || 1);
+      g.position.y += dy / (ps.y || 1);
+      g.position.z += dz / (ps.z || 1);
+      a.group.updateMatrixWorld(true);
+    }
+    window.__HAIR.applied++;
+    const b = new THREE.Box3().setFromObject(g);
+    window.__HAIR.last = { style: HAIR_ORDER[i % HAIR_ORDER.length], size: b.getSize(new THREE.Vector3()).toArray().map(v => +v.toFixed(3)), slab: !!slab };
+  }
+  return g;
+}
+
 let actor;
 if (FIGURE === 'cast') {
   // the ten catalog models he gave, at the same 2.0-unit height as the builder's villager
@@ -149,6 +259,7 @@ if (QS.get('crowd')) {
     const cw = Object.assign({}, cfg, WARDROBE[c.w], { x: 0, z: 0, rotY: 0 });
     const v = BB.makeBlockActor(cw, { height: Number(QS.get('vheight') || 2.0) });
     dressActor(v, cw);
+    catalogHair(v, i + 1);
     v.group.position.set(c.x, 0, c.z);
     v.group.rotation.y = THREE.MathUtils.degToRad(c.rot);
     v.home = { x: c.x, z: c.z, rot: THREE.MathUtils.degToRad(c.rot) };
@@ -163,6 +274,7 @@ if (QS.get('crowd')) {
       hair: 'straight', hairColor: '#241a12', shoes: 'shoes', shoeColor: '#1b1b20', skin: '#e0ac69', x: 0, z: 0, rotY: 0 });
     boyActor = BB.makeBlockActor(bcw, { height: Number(QS.get('boyheight') || 1.25) });
     dressActor(boyActor, bcw);
+    catalogHair(boyActor, 4);
     boyActor.group.position.set(6.2, 0, -2.4);
     boyActor.group.userData.actor = true;
     scene.add(boyActor.group);
