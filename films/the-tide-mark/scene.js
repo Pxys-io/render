@@ -835,12 +835,24 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
     // main's spec from the crop: the hair is BIGGER than the skull and comes down past the ears onto
     // the collar, so the head is inside the mass rather than wearing it; the cap then has something
     // to sit on and the float closes by itself
-    hair.scale.set(hsz.x * 0.74, hsz.y * 0.86, hsz.z * 0.72);
-    hair.position.set(hc.x, hc.y - hsz.y * 0.06, hc.z);
+    hair.scale.set(hsz.x * 0.62, hsz.y * 0.62, hsz.z * 0.62);
+    hair.position.set(hc.x, hc.y, hc.z);
     const capMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.6 });
     const capM = new THREE.Mesh(new THREE.CylinderGeometry(hsz.x * 0.46, hsz.x * 0.50, hsz.y * 0.26, 24), capMat);
     capM.position.set(hc.x, hc.y + hsz.y * 0.78, hc.z);
     capM.castShadow = true; scene.add(capM);
+    if (QS.get('diag') === '1') {
+      hair.updateMatrixWorld(true);
+      const hbx = new THREE.Box3().setFromObject(hair);
+      let hm = null;
+      rig.head.traverse(o => { if (o.isMesh && o.visible && !hm) hm = o; });
+      throw new Error('HEADDIAG ' + JSON.stringify({
+        headBox: [hb.min.x, hb.max.x, hb.min.y, hb.max.y, hb.min.z, hb.max.z].map(v => +v.toFixed(3)),
+        hairBox: [hbx.min.x, hbx.max.x, hbx.min.y, hbx.max.y, hbx.min.z, hbx.max.z].map(v => +v.toFixed(3)),
+        headMeshName: hm ? (hm.name || hm.geometry.type) : 'none',
+        headMeshWorld: hm ? (() => { const v = new THREE.Vector3(); hm.getWorldPosition(v); return v.toArray().map(x => +x.toFixed(3)); })() : null
+      }));
+    }
     hair.castShadow = true; hair.receiveShadow = true; scene.add(hair);
     // a short dark neck: the trapezius rises into the head, so the join is in shadow, not a lamp
     const neckMat = new THREE.MeshStandardMaterial({ color: 0x6d4a2e, roughness: 0.8 });
