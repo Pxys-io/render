@@ -347,3 +347,53 @@ export function buildVillage() {
   });
   return { group: villageGroup, fountainDrops, lampLights, windmillSails };
 }
+
+function makeSkyDomeTexture(topHex, midHex, botHex) {
+  const c = document.createElement('canvas');
+  c.width = 16; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0.0, topHex);
+  g.addColorStop(0.55, midHex);
+  g.addColorStop(1.0, botHex);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 16, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.encoding = THREE.sRGBEncoding;
+  return tex;
+}
+
+
+// His daylight, at his own values: the app's sky dome, hemisphere, sun and fill, and its exposure.
+// Nothing here is invented; these are the numbers the file sets at lines 886-925 and 972-978.
+export function villageDaylight(scene, renderer) {
+  scene.background = new THREE.Color(0x9bd6ff);
+  scene.fog = new THREE.Fog(0x9bd6ff, 34, 85);
+  if (renderer) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
+  const hemi = new THREE.HemisphereLight(0xdff4ff, 0x628c4b, 0.82);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff6e0, 1.15);
+  sun.position.set(18, 28, 16);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 1024; sun.shadow.mapSize.height = 1024;
+  sun.shadow.camera.near = 2; sun.shadow.camera.far = 75;
+  const d = 24;
+  sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
+  sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
+  sun.shadow.bias = -0.0008;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x9cc9ff, 0.35);
+  fill.position.set(-16, 12, -14);
+  scene.add(fill);
+  const skyMat = new THREE.MeshBasicMaterial({
+    map: makeSkyDomeTexture('#2f80ed', '#8fd3fe', '#eef9ff'),
+    side: THREE.BackSide, depthWrite: false
+  });
+  const skyDome = new THREE.Mesh(new THREE.SphereGeometry(95, 24, 16), skyMat);
+  scene.add(skyDome);
+  return { hemi, sun, fill, skyDome, skyMat };
+}
