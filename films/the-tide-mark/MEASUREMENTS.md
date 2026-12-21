@@ -432,3 +432,27 @@ shading, so the figure is an outline and cannot read as a lit slab.
 Still open: the head. The skull is in the scene at the head's own centre (1.578 m, radius 0.149 m) and
 the torso's own mesh ends at 1.441 m, but the frame shows a flat top at the head's height, so a mesh
 that is not the head is covering it - the coat's collar is the candidate. Named, not yet confirmed.
+
+## The A/B: the Quiet Hour's cast, stood at this wall (21 Dec, 14:10)
+
+Main's instruction: take the figure that already reads, put it at this wall at this camera, and measure
+the delta rather than guess at it.
+
+The cast does load into this scene - `src_shared/cast.js` + `/assets/cast/`, 59 meshes, head, both arm
+pivots and both legs present, measured 1.76 m tall standing on the slip - but it arrives mis-assembled:
+
+| what the frame shows | why |
+|---|---|
+| the cap floats ~0.2 m above the skull | the head is lofted by `makeActor` and the cap is not re-seated on the new skull |
+| no hair mass at all | `applyHair` runs inside `makeActor` and produces nothing visible here |
+| no arms visible | the arm pivots exist; the sleeve and hand geometry is not where the frame can see it |
+| the body is a stack of boxes | coat, trousers and collar are the model's own painted parts |
+
+So the A/B does not support "copy the figure and the problem goes away". The Quiet Hour's figures read
+because of the whole assembly - hair mass, seated collar, framing, and a figure that is never this large
+against a hard-edged wall - not because of the model on its own. Dropped into this scene at 950 px, the
+same model reads as a coat stand with a head.
+
+The one thing the A/B does confirm is main's prediction about the mechanism: in a 1:1 crop of the finished
+film, the hair mass is the dark band between cap and shoulders that says "head" at any size, and this
+scene's figure has none.

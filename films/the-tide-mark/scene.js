@@ -669,7 +669,43 @@ export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72, c
 // Nothing here is a character pipeline - it is the existing blockbody rig, posed, and blacked out so the
 // only question the frame can answer is whether a silhouette reads as a person doing a thing.
 let castActor = null;
-if (QS.get('actor') === '1') {
+// A/B, main's instruction: the figure that already reads - the Quiet Hour's cast, built by
+// src_shared/cast.js from the vendored glb models - stood at this wall at this camera, so the delta
+// between it and the blockbody test is the diagnosis rather than a guess.
+if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
+  const C = await import('/src_shared/cast.js');
+  const H = await import('/src_shared/hair_real.js');
+  await H.loadHairLibrary('/assets/hair/');
+  await C.loadCast('/assets/cast/');
+  const slipMat = new THREE.MeshStandardMaterial({ color: 0x6f6a60, roughness: 0.95 });
+  const slip = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.52, 1.9), slipMat);
+  slip.position.set(0.35, 0.26, 1.05); slip.receiveShadow = true; slip.castShadow = true;
+  scene.add(slip);
+  const key = QS.get('castkey') || 'flat_cap_man';
+  let a;
+  try { a = C.makeActor(key, { scale: C.METRES_PER_UNIT }); }
+  catch (e) { throw new Error('CASTER ' + (e && e.stack ? e.stack : e)); }
+  a.group.position.set(0.35, 0.52, 1.02);
+  a.group.rotation.y = Math.PI;
+  scene.add(a.group);
+  if (C.seatNecks) C.seatNecks([a]);
+  if (QS.get('diag') === '1') {
+    a.group.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(a.group);
+    let meshes = 0, names = [];
+    a.group.traverse(o => { if (o.isMesh) { meshes++; if (names.length < 14) names.push(o.name || '?'); } });
+    throw new Error('CASTDIAG ' + JSON.stringify({
+      heightMetres: a.userData && a.userData.heightMetres,
+      bbox: [bb.min.y, bb.max.y].map(v => +v.toFixed(2)),
+      width: +(bb.max.x - bb.min.x).toFixed(2),
+      meshes, armL: !!a.armL, armR: !!a.armR, head: !!a.head,
+      names
+    }));
+  }
+  console.log('cast actor ' + key + ' added');
+} catch (e) { throw new Error('CASTBLOCK ' + (e && e.stack ? e.stack : e)); } }
+
+if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
   const BB = await import('/src_shared/blockbody.js');
   const base = { x: 0.35, z: 1.02, rotY: 180, skin: '#e0ac69', bottomColor: '#2b3a55', shoeColor: '#1e1e22',
     shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: (QS.get('nocoat') === '1' ? 'tshirt' : 'coat'),
