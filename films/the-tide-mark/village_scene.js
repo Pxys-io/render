@@ -81,12 +81,12 @@ if (QS.get('noclouds') === '1') { let n = 0; for (const c of village.group.child
 // eyes still covered). It needs a fit of its own; straight, with a dark auburn, takes the sixth slot. - main's wardrobe pass: coat colour, cuff, belt side, hair. No new geometry,
 // no change to the body: the builder's own colour and hair fields do all of it.
 const WARDROBE = [
-  { topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',   hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69' },
-  { topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight',  hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c' },
-  { topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'katrina',   hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
-  { topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'princess',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
-  { topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'straight',  hairColor: '#5a3a22', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
-  { topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight',  hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
+  { top: 'coat',    pattern: 'plaid',   topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',   hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69' },
+  { top: 'jacket',  pattern: 'stripes', topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight',  hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c' },
+  { top: 'hoodie',  pattern: 'dots',    topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'katrina',   hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
+  { top: 'tunic',   pattern: 'buttons', topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'princess',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
+  { top: 'vest',    pattern: 'checker', topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'straight',  hairColor: '#5a3a22', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
+  { top: 'jacket',  pattern: 'plaid',   topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight',  hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
 ];
 const WARD = QS.get('wardrobe') ? WARDROBE[Number(QS.get('wardrobe')) % WARDROBE.length] : null;
 

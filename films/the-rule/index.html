@@ -30,6 +30,36 @@
     { a: 300, d: 3.9, h: 1.75 }
   ];
 
+  // How many of five points across the middle third of the picture a non-actor mesh stands in
+  // front of. Same place and orientation as the shot camera, so the number describes the frame.
+  let scratchCam = null;
+  function midHits(cx, cy, cz, fov, lx, ly, lz) {
+    const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
+    scene.updateMatrixWorld(true);   // BEAT moves the people; the probe reads their current matrices
+    if (!scratchCam) scratchCam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.1, 300);
+    scratchCam.fov = fov;
+    scratchCam.position.set(cx, cy, cz);
+    scratchCam.lookAt(lx, ly, lz);
+    scratchCam.updateProjectionMatrix();
+    scratchCam.updateMatrixWorld(true);
+    const rc = new THREE.Raycaster();
+    // a hit only counts if it is in front of the subject's own depth: the paving under the frame and
+    // the sky behind it are the picture, not something standing in it
+    const D = Math.hypot(lx - cx, ly - cy, lz - cz);
+    let hits = 0;
+    for (const [nx, ny] of [[0, 0], [-1 / 3, 0], [1 / 3, 0], [0, -1 / 3], [0, 1 / 3]]) {
+      rc.setFromCamera(new THREE.Vector2(nx, ny), scratchCam);
+      rc.far = D * 0.85;
+      const h = rc.intersectObjects(scene.children, true).filter(o => {
+        if (o.object.visible === false) return false;
+        let q = o.object; while (q) { if (q.userData && q.userData.actor) return false; q = q.parent; }
+        return true;
+      });
+      if (h.length) hits++;
+    }
+    return hits;
+  }
+
   window.renderAt = function (t) {
     if (!TL) return;
     if (window.BEAT) window.BEAT(t);          // move the people first, then put the lens on them
@@ -44,7 +74,19 @@
       const px = c[0] + (3.6 - c[0]) * 0.12 * k;
       const py = c[1] + (1.15 - c[1]) * 0.06 * k;
       const pz = c[2] + (6.4 - c[2]) * 0.12 * k;
-      window.SHOTNOW({ camX: px, camY: py, camZ: pz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+      // the town's camera is fixed by the timeline, so a lamppost can stand in the middle of a shot
+      // that was designed without one. Slide the lens sideways - same size, same angle - until the
+      // middle third is clear; the biggest slide is 1.4 units and the look point slides with it.
+      const vx = c[3] - px, vz = c[5] - pz, VL = Math.hypot(vx, vz) || 1;
+      const sx = -vz / VL, sz = vx / VL;
+      let bx = px, bz = pz, bmh = 99;
+      for (const lat of [0, 0.7, -0.7, 1.4, -1.4]) {
+        const m = midHits(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5]);
+        if (m < bmh) { bmh = m; bx = px + sx * lat; bz = pz + sz * lat; }
+        if (bmh === 0) break;
+      }
+      window.SHOTNOW({ camX: bx, camY: py, camZ: bz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+      window.__MIDHITS = bmh;
       return;
     }
 
@@ -91,8 +133,34 @@
         });
         return hits.length > 0;
       };
+      const middleBlocked = (cx, cy, cz) => {
+        const dx = p.x - cx, dz = p.z - cz, L = Math.hypot(dx, dz) || 1;
+        const ux = dx / L, uz = dz / L, qx = -uz, qz = ux;
+        const halfW = L * 0.135, halfH = L * 0.121;  // half of the middle third at the subject's depth
+        const pts = [
+          [p.x, p.y, p.z],
+          [p.x + qx * halfW, p.y, p.z + qz * halfW],
+          [p.x - qx * halfW, p.y, p.z - qz * halfW],
+          [p.x, p.y + halfH, p.z],
+          [p.x, p.y - halfH, p.z],
+        ];
+        for (const [tx, ty, tz] of pts) {
+          const dir = new THREE.Vector3(tx - cx, ty - cy, tz - cz);
+          const D = dir.length();
+          if (D < 0.5) continue;
+          rc.set(new THREE.Vector3(cx, cy, cz), dir.normalize());
+          rc.far = D - 0.35;
+          const hits = rc.intersectObjects(scene.children, true).filter(hh => {
+            if (hh.object.visible === false) return false;
+            let o = hh.object; while (o) { if (o.userData && o.userData.actor) return false; o = o.parent; }
+            return true;
+          });
+          if (hits.length) return true;
+        }
+        return false;
+      };
       const ok = (a, rad, h) => {
-        const cx = PC.x + Math.sin(a) * rad, cz = PC.z + Math.cos(a) * rad;
+        const cx = PC.x + Math.sin(a) * rad, cz = PC.z + Math.cos(a) * rad, cy2 = h;
         if (Math.hypot(cx, cz) > 10.5) return null;
         for (const q of actors) if (Math.hypot(q.x - cx, q.z - cz) < 1.3) return null;
         const dx = p.x - cx, dz = p.z - cz, L = Math.hypot(dx, dz) || 1;
@@ -105,15 +173,29 @@
         // the lens's own position, not the line to its subject: six short rays out of the candidate
         // point, and a hit within half a unit means the lens is inside something
         if (insideSolid(cx, h, cz)) return null;
+        // and nothing may stand between the lens and the middle third of the picture: five sample
+        // points around the subject at its own depth, one ray each, every non-actor mesh a blocker.
+        // A lamppost down the middle of the frame is the same fault as a black frame.
+        if (middleBlocked(cx, cy2, cz)) return null;
         return { cx, cz };
       };
       let chosen = null;
       if (s.subject === 'sign') {
-        // the board sits at the left edge of the square, so the lens stands on the plaza side of it.
-        // 9.5 units at fov 46 puts the whole 3.8-wide board in frame with a margin; the sweep that
-        // tried to dodge the crowd put the lens inside a house, so the distance is fixed instead.
+        // The board sits at the left edge of the square, so the lens stands on the plaza side of it.
+        // 8.2 units at fov 54 keeps the 3.8-wide board's projected box 7.1% inside the frame edge
+        // (at 7.0 and fov 52 it overran by 2.9%). Further out and to either side, the first position
+        // with nothing standing in the middle third wins; 8.2 straight on is the fallback.
         const dx = PC.x - p.x, dz = PC.z - p.z, L = Math.hypot(dx, dz) || 1;
-        chosen = { cx: p.x + (dx / L) * 7.0, cz: p.z + (dz / L) * 7.0 };
+        const ux = dx / L, uz = dz / L, qx = -uz, qz = ux;
+        let best = null;
+        for (const dist of [8.2, 9.0, 9.8]) {
+          for (const lat of [0, 0.8, -0.8, 1.6, -1.6]) {
+            if (best) continue;
+            const cx2 = p.x + ux * dist + qx * lat, cz2 = p.z + uz * dist + qz * lat;
+            if (midHits(cx2, r.h, cz2, 54, p.x, p.y, p.z) === 0) best = { cx: cx2, cz: cz2 };
+          }
+        }
+        chosen = best || { cx: p.x + ux * 8.2, cz: p.z + uz * 8.2 };
         shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
       }
       // the variant decides where the search starts, so six framings stay six framings
@@ -129,7 +211,8 @@
     cz += (p.z - cz) * 0.06 * k;
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
-    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 52 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    window.__MIDHITS = midHits(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
       const THREE = window.SCENE.THREE, cam2 = window.SCENE.cam;

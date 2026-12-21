@@ -66,11 +66,16 @@ if ((process.env.MAT || '') === 'lambert') {
 console.log(`rendering frames ${START}..${END - 1} at ${FPS}fps into ${OUT}`);
 const t0 = Date.now();
 const marginBoxes = [];
+const midFrames = [];
 let written = 0;
 for (let i = START; i < END; i++) {
   if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
+  if (process.env.MID === '1') {
+    const mh = await page.evaluate(() => window.__MIDHITS ?? null);
+    if (mh !== null) midFrames.push({ i, t, mh });
+  }
   if (process.env.MARGIN) {
     const sb = await page.evaluate(() => window.__SIGNBOX || null);
     if (sb) marginBoxes.push(sb);
@@ -101,6 +106,10 @@ if (process.env.MARGIN) {
     console.log('sign box margin', edge.toFixed(3), 'worst shot', JSON.stringify(worst), 'shots', marginBoxes.length);
     if (edge < 0.05) { console.error('MARGIN FAIL: board comes within 5% of the frame edge'); process.exitCode = 1; }
   }
+}
+if (process.env.MID === '1') {
+  const blocked = midFrames.filter(m => m.mh > 0);
+  console.log('middle third blocked in', blocked.length, 'of', midFrames.length, 'frames', JSON.stringify(blocked.slice(0, 12)));
 }
 await browser.close();
 server.close();
