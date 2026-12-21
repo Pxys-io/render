@@ -72,9 +72,13 @@ for (let i = START; i < END; i++) {
   if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
-  if (process.env.MID === '1') {
+  if (process.env.MID) {
     const mh = await page.evaluate(() => window.__MIDHITS ?? null);
     if (mh !== null) midFrames.push({ i, t, mh });
+    if (process.env.MID === '2') {
+      const tc = await page.evaluate(() => window.__TOWNCAM ?? null);
+      if (tc) console.log('towncam', JSON.stringify(tc));
+    }
   }
   if (process.env.MARGIN) {
     const sb = await page.evaluate(() => window.__SIGNBOX || null);
@@ -107,9 +111,11 @@ if (process.env.MARGIN) {
     if (edge < 0.05) { console.error('MARGIN FAIL: board comes within 5% of the frame edge'); process.exitCode = 1; }
   }
 }
-if (process.env.MID === '1') {
-  const blocked = midFrames.filter(m => m.mh > 0);
-  console.log('middle third blocked in', blocked.length, 'of', midFrames.length, 'frames', JSON.stringify(blocked.slice(0, 12)));
+if (process.env.MID) {
+  const fails = midFrames.filter(m => m.mh.hits >= 2 || m.mh.centre === 1);
+  const one = midFrames.filter(m => m.mh.hits === 1 && m.mh.centre === 0);
+  console.log('middle-third gate: fails in', fails.length, 'of', midFrames.length, 'frames', JSON.stringify(fails.slice(0, 12)));
+  console.log('one point clipped (not a fail) in', one.length, 'frames');
 }
 await browser.close();
 server.close();

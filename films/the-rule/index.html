@@ -33,7 +33,7 @@
   // How many of five points across the middle third of the picture a non-actor mesh stands in
   // front of. Same place and orientation as the shot camera, so the number describes the frame.
   let scratchCam = null;
-  function midHits(cx, cy, cz, fov, lx, ly, lz) {
+  function midProbe(cx, cy, cz, fov, lx, ly, lz) {
     const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
     scene.updateMatrixWorld(true);   // BEAT moves the people; the probe reads their current matrices
     if (!scratchCam) scratchCam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.1, 300);
@@ -46,7 +46,7 @@
     // a hit only counts if it is in front of the subject's own depth: the paving under the frame and
     // the sky behind it are the picture, not something standing in it
     const D = Math.hypot(lx - cx, ly - cy, lz - cz);
-    let hits = 0;
+    let hits = 0, centre = 0;
     for (const [nx, ny] of [[0, 0], [-1 / 3, 0], [1 / 3, 0], [0, -1 / 3], [0, 1 / 3]]) {
       rc.setFromCamera(new THREE.Vector2(nx, ny), scratchCam);
       rc.far = D * 0.85;
@@ -55,10 +55,12 @@
         let q = o.object; while (q) { if (q.userData && q.userData.actor) return false; q = q.parent; }
         return true;
       });
-      if (h.length) hits++;
+      if (h.length) { hits++; if (nx === 0 && ny === 0) centre = 1; }
     }
-    return hits;
+    return { hits, centre };
   }
+  // the gate main set: two or more of the five points blocked, or the centre point itself
+  const midFails = m => m.hits >= 2 || m.centre === 1;
 
   window.renderAt = function (t) {
     if (!TL) return;
@@ -79,14 +81,16 @@
       // middle third is clear; the biggest slide is 1.4 units and the look point slides with it.
       const vx = c[3] - px, vz = c[5] - pz, VL = Math.hypot(vx, vz) || 1;
       const sx = -vz / VL, sz = vx / VL;
-      let bx = px, bz = pz, bmh = 99;
-      for (const lat of [0, 0.7, -0.7, 1.4, -1.4]) {
-        const m = midHits(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5]);
-        if (m < bmh) { bmh = m; bx = px + sx * lat; bz = pz + sz * lat; }
-        if (bmh === 0) break;
+      let bx = px, bz = pz, bbest = null;
+      const lats = [0, 0.7, -0.7];
+      for (const lat of lats) {
+        const m = midProbe(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5]);
+        if (!bbest || m.hits < bbest.hits || (m.hits === bbest.hits && m.centre < bbest.centre)) { bbest = m; bx = px + sx * lat; bz = pz + sz * lat; }
+        if (!midFails(m)) break;
       }
       window.SHOTNOW({ camX: bx, camY: py, camZ: bz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
-      window.__MIDHITS = bmh;
+      window.__MIDHITS = bbest;
+      window.__TOWNCAM = { i: s.i, camX: bx, camY: py, camZ: bz, mid: bbest };
       return;
     }
 
@@ -176,7 +180,9 @@
         // and nothing may stand between the lens and the middle third of the picture: five sample
         // points around the subject at its own depth, one ray each, every non-actor mesh a blocker.
         // A lamppost down the middle of the frame is the same fault as a black frame.
-        if (middleBlocked(cx, cy2, cz)) return null;
+        // the same measure the pass gates on: the shot camera's own five points, not a proxy
+        const mp = midProbe(cx, cy2, cz, 40, p.x, p.y, p.z);
+        if (midFails(mp)) return null;
         return { cx, cz };
       };
       let chosen = null;
@@ -192,7 +198,8 @@
           for (const lat of [0, 0.8, -0.8, 1.6, -1.6]) {
             if (best) continue;
             const cx2 = p.x + ux * dist + qx * lat, cz2 = p.z + uz * dist + qz * lat;
-            if (midHits(cx2, r.h, cz2, 54, p.x, p.y, p.z) === 0) best = { cx: cx2, cz: cz2 };
+            const m = midProbe(cx2, r.h, cz2, 54, p.x, p.y, p.z);
+            if (m.hits === 0) best = { cx: cx2, cz: cz2 };
           }
         }
         chosen = best || { cx: p.x + ux * 8.2, cz: p.z + uz * 8.2 };
@@ -202,6 +209,9 @@
       const base = (r.a * Math.PI) / 180 + (s.v % 6) * (Math.PI / 6);
       const rad = s.subject === 'sign' ? 10.0 : 8.6;
       for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad, r.h);
+      // one ring is not enough when a shot's whole neighbourhood is lamp posts and crowd: two more
+      // rings at a nearer and a farther radius, same twelve angles, before any fallback.
+      if (!chosen) for (const rad2 of [7.2, 9.8]) for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad2, r.h);
       if (!chosen) chosen = ok(base, rad, r.h) || { cx: PC.x + Math.sin(base) * rad, cz: PC.z + Math.cos(base) * rad };
       shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
     }
@@ -212,7 +222,7 @@
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
     window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
-    window.__MIDHITS = midHits(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
+    window.__MIDHITS = midProbe(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
       const THREE = window.SCENE.THREE, cam2 = window.SCENE.cam;
