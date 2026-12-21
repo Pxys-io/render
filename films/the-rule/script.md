@@ -20,3 +20,10 @@ moving. His daylight, no night palette - the horror is in the ordinary brightnes
 
 The turn is the film: forty-six seconds of ordinary brightness, then eleven people move as one and
 the picture stays exactly as bright as it was.
+
+## Cut rate
+
+Main at 20:20: ten shots over ninety-six seconds is a slideshow with a moving camera, and it
+contradicts his own "faster pace, same duration". The timeline is now thirty-six shots at 2.667
+seconds each, cameras cycling through six framings of the square (wide, mid, low, crowd, far, close)
+with a small per-shot offset, so every cut lands and the lens still drifts inside the shot.

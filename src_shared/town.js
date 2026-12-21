@@ -21,12 +21,12 @@ const SHOP_FILES = ['/assets/town/shopfront/wall-window-wide-square.glb', '/asse
 // little off, which is the register the street already speaks in.
 const SHOP_NAMES = ['HALIM', 'THE KETTLE', 'FINE CLOTH', 'NOOR', 'TIN & TAR', 'BAKER', 'RADIO', 'SALT',
   'COPPER', 'MERCER', 'OYSTER', 'FIG', 'PLAIN DEAL', 'ALMOND', 'ANCHOR', 'SISTERS'];
-function signTexture(name) {
+function signTexture(name, bg, ink) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 128;
   const g = c.getContext('2d');
-  g.fillStyle = '#2f2a24'; g.fillRect(0, 0, 512, 128);
-  g.fillStyle = '#efe7d6';
+  g.fillStyle = bg || '#2f2a24'; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = ink || '#efe7d6';
   g.font = 'bold 62px Anton, Helvetica, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(name, 256, 68);
@@ -117,12 +117,20 @@ export async function loadTown(scene, opts = {}) {
         }
         if (door) at(door, 0, 0, 1.0, a + Math.PI);
         // the painted band, across the grey strip between the glazing and the first floor
+        // MAIN 20:20: one continuous fascia reads as a strip mall. So each band stops short of its
+        // building's edge, leaving the party wall bare, and the colour, height and height above the
+        // pavement vary a little per shop. Fourteen businesses, not one sign.
+        const bg = ['#2f2a24', '#3a2b2b', '#22302c', '#2a2a38', '#3b3226', '#e8e0cf'][placed % 6];
+        const ink = bg === '#e8e0cf' ? '#2f2a24' : '#efe7d6';
+        const bw = Math.min(fw * 0.28, 1.9);
+        const bh = 0.44 + ((placed * 3) % 3) * 0.07;            // 0.44, 0.51, 0.58
+        const by = 2.56 + ((placed * 5) % 3) * 0.06;            // 2.56, 2.62, 2.68
         const band = new THREE.Mesh(
-          new THREE.PlaneGeometry(Math.min(fw * 0.34, 2.0), 0.5),
-          new THREE.MeshStandardMaterial({ map: signTexture(SHOP_NAMES[placed % SHOP_NAMES.length]), roughness: 0.85 })
+          new THREE.PlaneGeometry(bw, bh),
+          new THREE.MeshStandardMaterial({ map: signTexture(SHOP_NAMES[placed % SHOP_NAMES.length], bg, ink), roughness: 0.85 })
         );
         band.rotation.y = a + Math.PI;
-        band.position.set(cx2 + nx * (fd / 2 + 0.12), 2.66, cz2 + nz * (fd / 2 + 0.12));
+        band.position.set(cx2 + nx * (fd / 2 + 0.12), by, cz2 + nz * (fd / 2 + 0.12));
         group.add(band);
       }
       // ONE KIT IS ONE WALL: tint each building from the Poly Haven facade palette already in the

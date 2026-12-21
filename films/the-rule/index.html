@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// THE RULE. The film's page: it reads the timeline, finds the shot the frame belongs to, and drifts
+// the camera through that shot instead of holding it still. The town and the crowd are the village
+// scene's; this page only decides where the lens is at time t.
+(function () {
+  const P = new URLSearchParams(location.search);
+  const town = 'vx=3.5&vz=6.0&vrot=12&figure=block&shoulderK=0.80&wigOuter=1.08&crowd=12';
+  history.replaceState(null, '', location.pathname + '?' + town + (P.toString() ? '&' + P.toString() : ''));
+
+  let TL = null;
+  const ready = fetch('/films/the-rule/timeline.json').then(r => r.json()).then(j => { TL = j; return j; });
+
+  window.renderAt = function (t) {
+    if (!TL) return;
+    const shots = TL.shots;
+    let s = shots[0];
+    for (const sh of shots) if (t >= sh.start && t < sh.end) { s = sh; break; }
+    if (t >= shots[shots.length - 1].end) s = shots[shots.length - 1];
+    const k = Math.max(0, Math.min(1, (t - s.start) / Math.max(0.001, s.end - s.start)));
+    const c = s.cam;                                  // [camX, camY, camZ, lookX, lookY, lookZ]
+    // a slow push: the lens travels 12 per cent of the way from its start to the square's centre over
+    // the shot, which is enough to keep the frame alive without becoming a move anyone notices
+    const px = c[0] + (3.6 - c[0]) * 0.12 * k;
+    const py = c[1] + (1.15 - c[1]) * 0.06 * k;
+    const pz = c[2] + (6.4 - c[2]) * 0.12 * k;
+    window.SHOTNOW({ camX: px, camY: py, camZ: pz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+  };
+  window.__tl = ready;
+})();
+</script>
+<script type="module" src="/films/the-tide-mark/village_scene.js"></script>
+</body></html>
