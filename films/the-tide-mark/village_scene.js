@@ -17,10 +17,18 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 
 const scene = new THREE.Scene();
 const light = villageDaylight(scene, renderer);
+if (QS.get('nosky') === '1' && light.skyDome) light.skyDome.visible = false;
 
 const village = buildVillage();
 village.group.scale.setScalar(Number(QS.get('vscale') || 1));
 scene.add(village.group);
+if (QS.get('novillage') === '1') village.group.visible = false;
+if (QS.get('dumpvillage') === '1') { const rows = village.group.children.map(c => { const b = new THREE.Box3().setFromObject(c); return (c.type[0] + ':' + (c.name || '-')).slice(0, 18) + ' y=' + (c.position ? c.position.y.toFixed(1) : '-') + ' box=[' + [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z].map(v => v.toFixed(1)).join(',') + ']'; }); fetch('/__diag?' + encodeURIComponent('VILLAGE\n' + rows.join('\n'))); }
+if (QS.get('dumpclouds') === '1') { const rows = []; for (const c of village.group.children) if (c.position && c.position.y > 10) { c.traverse(o => rows.push(o.type + ':' + (o.name || '-') + ' mat=' + (o.material ? (o.material.type + '/' + (o.material.color ? o.material.color.getHexString() : '-')) : 'none') + ' vis=' + o.visible + ' geo=' + (o.geometry ? o.geometry.type + ':' + (o.geometry.attributes.position ? o.geometry.attributes.position.count : '-') : '-'))); } fetch('/__diag?' + encodeURIComponent('CLOUDDUMP\n' + rows.join('\n'))); }
+if (QS.get('noshadow') === '1') { for (const c of village.group.children) if (c.position && c.position.y > 10) c.traverse(o => { o.castShadow = false; o.receiveShadow = false; }); }
+if (QS.get('cloudup')) { for (const c of village.group.children) if (c.position && c.position.y > 10) c.position.y += Number(QS.get('cloudup')); }
+if (QS.get('clouds') !== 'off') { const cm = new THREE.MeshBasicMaterial({ color: 0xffffff }); let cn = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) c.traverse(o => { if (o.isMesh) { o.material = cm; cn++; } }); fetch('/__diag?' + encodeURIComponent('CLOUDS meshes=' + cn)); }
+if (QS.get('noclouds') === '1') { let n = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) { c.visible = false; n++; } fetch('/__diag?' + encodeURIComponent('NOCLOUDS hidden=' + n)); }
 
 // one villager, his builder, at the height the app gives a villager against a 4.5-unit house
 const cfg = {
@@ -28,7 +36,7 @@ const cfg = {
   pattern: 'plain', bottom: 'pants', bottomColor: '#3a3f4a', shoes: 'boots', shoeColor: '#1e1e22',
   hat: 'none', hair: (QS.get('hair') || 'katrina'), hairColor: '#2a1a0a', hairTip: '#2a1a0a',
   mouthShape: 'serious', browShape: 'none', noseShape: 'none',
-  bodyShape: 'default', torsoW: 1.0, limbT: 1.0, headShape: 'classicCyl', headS: 1.0,
+  bodyShape: 'default', torsoW: Number(QS.get('torsoW') || 0.85), limbT: 1.0, headShape: 'classicCyl', headS: Number(QS.get('headS') || 1.4),
   // the rig reads its own units off data.height; without it every position is NaN (found by measuring)
   x: 0, z: 0, rotY: 0, height: 1.55
 };
@@ -104,18 +112,43 @@ if (FIGURE !== 'cast') {
   if (skull0 && wig0) {
     const sb = bb0(skull0), wb = bb0(wig0);
     const skullW = sb.max.x - sb.min.x, wigW = wb.max.x - wb.min.x;
-    const f = (skullW * 1.02) / wigW;
+    const skullD = sb.max.z - sb.min.z;
+    const halfDiag = Math.hypot(skullW / 2, skullD / 2);          // the box's corner radius
+    const f = (2 * halfDiag * Number(QS.get('wigOuter') || 1.02)) / wigW;
+    wig0.scale.y *= Number(QS.get('wigY') || 1.10);
     // non-uniform: x and z to the skull, y left alone so the fall of the hair survives the warp
     wig0.scale.x *= f; wig0.scale.z *= f;
     actor.group.updateMatrixWorld(true);
     const wb2 = bb0(wig0);
-    const dy = (sb.max.y + skullW * 0.04) - wb2.max.y;
-    wig0.position.y += dy / (actor.group.scale.y || 1);
+    const dy = (sb.max.y + skullW * (0.012 + Number(QS.get('wigLift') || 0))) - wb2.max.y;
+    const pw = wig0.parent.getWorldScale(new THREE.Vector3());
+    wig0.position.y += dy / (pw.y || 1);
+    if (QS.get('wigZ')) wig0.position.z += Number(QS.get('wigZ'));
+    // HIS liner cap (blockbody's crownCap: the hair-coloured dome under the wig, "never visible in
+    // strand gaps") is built to the app's skull radius 0.312, so on this bigger box head its rim
+    // falls inside the skull's edges and a ring of skin shows from behind. Widen it with the wig.
+    const cap0 = headKids0.filter(m => !(m.material && m.material.map)).map(m => ({ m, b: bb0(m) }))
+      .filter(o => o.b.max.y > sb.max.y - skullW * 0.05 && (o.b.max.y - o.b.min.y) < (sb.max.y - sb.min.y) * 0.6)
+      .sort((a, b) => (b.b.max.x - b.b.min.x) - (a.b.max.x - a.b.min.x))[0];
+    if (cap0) {
+      const capW0 = cap0.b.max.x - cap0.b.min.x;
+      const cf = (2 * halfDiag * 1.06) / capW0;
+      cap0.m.scale.x *= cf; cap0.m.scale.z *= cf;
+      actor.group.updateMatrixWorld(true);
+      const cb = bb0(cap0.m);
+      fetch('/__diag?' + encodeURIComponent('CROWNCAP w ' + (cap0.b.max.x - cap0.b.min.x).toFixed(3) + '->' + (cb.max.x - cb.min.x).toFixed(3) + ' skullW=' + skullW.toFixed(3)));
+    }
     actor.group.updateMatrixWorld(true);
     const wb3 = bb0(wig0);
     fetch('/__diag?' + encodeURIComponent('WIGWARP skullW=' + skullW.toFixed(3) + ' wigW ' + wigW.toFixed(3) + '->' + (wb3.max.x - wb3.min.x).toFixed(3) +
-      ' factor=' + f.toFixed(3) + ' crownGap ' + (wb.max.y - sb.max.y).toFixed(3) + '->' + (wb3.max.y - sb.max.y).toFixed(3)));
+      ' halfDiag=' + halfDiag.toFixed(3) + ' factor=' + f.toFixed(3) + ' crownGap ' + (wb.max.y - sb.max.y).toFixed(3) + '->' + (wb3.max.y - sb.max.y).toFixed(3)));
   }
+}
+
+if (FIGURE !== 'cast' && QS.get('shoulderK')) {
+  const k = Number(QS.get('shoulderK'));
+  for (const sh of [actor.armL, actor.armR]) if (sh) sh.position.x *= k;
+  actor.group.updateMatrixWorld(true);
 }
 
 // MEASUREMENTS for the crowd: the wig shell against the skull, and the builder's own proportions.
@@ -153,6 +186,11 @@ if (FIGURE !== 'cast') {
   const full = bbox(actor.group);
   const hip = actor.legL ? actor.legL.getWorldPosition(new THREE.Vector3()).y : null;
   const armBox = actor.armL ? bbox(actor.armL) : null;
+  const spanBox = new THREE.Box3();
+  for (const sh of [actor.armL, actor.armR]) if (sh) spanBox.union(bbox(sh));
+  const span = spanBox.isEmpty() ? null : (spanBox.max.x - spanBox.min.x);
+  const headW = hb ? (hb.max.x - hb.min.x) : null;
+  fetch('/__diag?' + encodeURIComponent('SHOULDER span=' + (span ? span.toFixed(3) : '-') + ' headW=' + (headW ? headW.toFixed(3) : '-') + ' spanVsHead=' + (span && headW ? (span / headW).toFixed(2) : '-')));
   fetch('/__diag?' + encodeURIComponent('PROP ' + JSON.stringify({
     height: +(full.max.y - full.min.y).toFixed(3),
     hipY: hip !== null ? +hip.toFixed(3) : null,
@@ -190,5 +228,19 @@ window.SHOTNOW = (o = {}) => {
   cam.lookAt(o.lookX ?? -1.0, o.lookY ?? 1.6, o.lookZ ?? -6.0);
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
+  if (QS.get('probe') === '1') {
+    const rc = new THREE.Raycaster();
+    const pts = [[300, 20], [300, 40], [500, 15], [150, 200], [900, 20]];
+    const out = [];
+    for (const [px, py] of pts) {
+      rc.setFromCamera(new THREE.Vector2((px / W) * 2 - 1, 1 - (py / H) * 2), cam);
+      const hits = rc.intersectObjects(scene.children, true).slice(0, 2);
+      out.push(px + ',' + py + ' -> ' + (hits.length ? hits.map(h => {
+        const chain = []; let o = h.object; while (o && chain.length < 4) { chain.push((o.type[0]) + ':' + (o.name || '-') + (o.position ? '@' + o.position.toArray().map(v => +v.toFixed(1)).join(',') : '')); o = o.parent; }
+        return 'd=' + h.distance.toFixed(1) + ' ' + chain.join('<') + ' col=' + (h.object.material && h.object.material.color ? h.object.material.color.getHexString() : '-') + ' geo=' + (h.object.geometry ? h.object.geometry.type : '-');
+      }).join(' | ') : 'nothing'));
+    }
+    fetch('/__diag?' + encodeURIComponent('PROBE cam=' + [cam.position.x, cam.position.y, cam.position.z].map(v => +v.toFixed(2)).join(',') + '\n' + out.join('\n')));
+  }
   return canvas.toDataURL('image/png');
 };

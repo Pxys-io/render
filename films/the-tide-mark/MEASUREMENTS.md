@@ -478,3 +478,27 @@ What that leaves, and it is a much smaller problem:
 The lesson worth keeping: when the same measurement keeps agreeing with itself and the picture keeps
 disagreeing, the measurement is measuring the wrong object. A one-colour frame found in one render what
 four box measurements could not.
+
+## The villager's head and wig (21 Dec, 19:36): three numbers and three controls
+
+Main's order was head to about 20 per cent, shoulders narrowed until the head is not swallowed, then his
+wigs on that head with no bare scalp from behind. Each line below is a measurement with the frame that
+controls it.
+
+| change | number before | number after | control that proves the number is about the thing you can see |
+|---|---|---|---|
+| head height | 0.288 = 14.4 % of figure | 0.372 = 19.8 % of 1.875 (headS 1.4) | PROP reads the skull mesh, not the box around the hair |
+| shoulder span | 0.853 world at shoulderK 1.0 | 0.737 at shoulderK 0.80 (1.9 head widths on the frame, the reference sheet's villagers are 1.78) | the same diag at both settings moved with the pivots |
+| wig width | 0.773 raw, seated at the skull's width 0.479 | 0.731 = 1.08 x the skull's **corner radius** 0.339 | at 1.02 x the half-width 0.24 the box's corners poke through: the back frame showed a tan band 0.06 wide across the skull |
+| hair liner (his crownCap) | 0.473, narrower than the skull | 0.718 = 1.06 x the corner radius | before: tan band across the back of the skull; after: no skin anywhere in the back frame |
+| wig vertical | 1.10 x | 0.70 x | at 1.10 the fringe covers both eyes; at 0.70 both eyes and the mouth are clear |
+
+**The black band at the top of every frame is named: a tree canopy, 1.7 units from the lens.** A raycast
+through the top-left pixel of the shot returns a BoxGeometry coloured #15803d, the underside unlit
+(0,12,0), child of the village group at (6, 0, 14.2) - the tree beside the old camera at (7.2, 1.35, 14.2).
+Hiding the sky dome did not remove it because the sky was never in front of it. The camera moves to
+(7.2, 1.4, 12.8), where the same ray hits the sky dome at 108 units.
+
+**What the 1.02 figure in the brief could not do:** a wig scaled to 1.02 x the head's half-width sits
+inside the corners of a box head. Covering a box needs 1.02 x its corner radius, which is 1.41 x the
+half-width. That is why the first "correct" shell showed skin from behind.
