@@ -274,10 +274,26 @@ if (QS.get('dumpactor') === '1') { const rows = []; actor.group.traverse(o => { 
 
 // a walk, not a stand: the reference is a village with people in it, and a figure standing in a
 // plaza is a mannequin. The rig's shoulders and hips are the pivots the app animates.
+// ARMS DOWN (main, 19:43). The builder already hangs each sleeve under a shoulder pivot, so the walk
+// was this line's 0.55 rad forward swing, and from a 3/4 camera that swing projects as a plank across
+// the chest with the hands out in front of the hips. A few degrees forward, a few out, hands beside
+// the hips. The sleeve is still his own plank; nothing about the geometry changed.
 if (QS.get('pose') !== 'stand') {
-  const s = 0.55;
+  const s = Number(QS.get('armswing') || 0.06);
+  const z = Number(QS.get('armsplay') || 0.07);
   actor.armL.rotation.x = s; actor.armR.rotation.x = -s;
-  actor.legL.rotation.x = -s * 0.85; actor.legR.rotation.x = s * 0.85;
+  actor.armL.rotation.z = -z; actor.armR.rotation.z = z;
+  const l = 0.55;
+  actor.legL.rotation.x = -l * 0.85; actor.legR.rotation.x = l * 0.85;
+  actor.group.updateMatrixWorld(true);
+  const hb = o => { const b = new THREE.Box3().setFromObject(o); return b; };
+  const handOf = el => { let h = null; el.traverse(o => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === (cfg.skin || 'e0ac69').replace('#', '')) h = h || o; }); return h; };
+  const hl = handOf(actor.elbowL || actor.armL), hr = handOf(actor.elbowR || actor.armR);
+  const hipW = actor.legL ? Math.abs(hb(actor.legL).min.x - hb(actor.legR).max.x) : null;
+  fetch('/__diag?' + encodeURIComponent('ARMS swing=' + s + ' splay=' + z +
+    ' handL=' + (hl ? hb(hl).getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)).join(',') : '-') +
+    ' handR=' + (hr ? hb(hr).getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)).join(',') : '-') +
+    ' hips=' + (hipW === null ? '-' : hipW.toFixed(2))));
 }
 
 const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);

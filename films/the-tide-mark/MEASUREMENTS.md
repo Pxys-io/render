@@ -545,3 +545,12 @@ mesh leaves it in place, which is why the wedge hunt did not find it: it was nev
 The fix is placement, not geometry: the figure stands at vx 3.5, vz 6.0 with the column directly
 behind his head from the comparison camera. Camera (8.3, 1.35, 11.5) looking at (3.5, 0.95, 6.0)
 puts the column clear to the right of the head at the same figure size.
+
+## Arms down: the walk's forward swing was what put the sleeves across the chest
+
+The builder hangs each sleeve under a shoulder pivot (blockbody's buildArm: sh at th - 0.16, upper
+sleeve below it). The scene then rotated both shoulders 0.55 rad forward for a walk, and from a 3/4
+camera a 31.5-degree forward swing projects as a plank across the chest with the hands out in front
+of the hips. Measured in the arms-down frame: shoulder swing 0.06 rad, splay 0.07 rad, hands at
+x 3.22 and 3.78 against a figure centre of 3.50 and a hip span of 0.43, so each hand sits 0.065
+outside the hip edge, at y 0.75 against a hip height of 0.85. Sleeve geometry untouched.
