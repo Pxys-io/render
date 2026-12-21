@@ -54,13 +54,23 @@
       const h = rc.intersectObjects(scene.children, true).filter(o => {
         if (o.object.visible === false) return false;
         let q = o.object; while (q) { if (q.userData && q.userData.actor) return false; q = q.parent; }
+        // THE PAVING IS THE PICTURE, NOT A PROP STANDING IN IT. A ray aimed at the lower sample point
+        // runs into the ground slab a few units out, and the gate counted that as a blocked point in
+        // every street shot. Same rule the coverage measure already uses: under 0.6 tall is floor.
+        if (!o.object.geometry.boundingBox) o.object.geometry.computeBoundingBox();
+        const gb = o.object.geometry.boundingBox.clone().applyMatrix4(o.object.matrixWorld);
+        // a floor is wide and flat; a bench backrest is flat and small, and it still blocks a frame
+        const fp = (gb.max.x - gb.min.x) * (gb.max.z - gb.min.z);
+        if ((gb.max.y - gb.min.y) < 0.6 && fp > 4) return false;
+        if (gb.max.y <= 0.5 && fp > 4) return false;
         return true;
       });
       if (h.length) {
         hits++;
         if (nx === 0 && ny === 0) centre = 1;
         const o = h[0].object;
-        names.push({ at: [nx, ny], name: o.name || o.type, parent: (o.parent && o.parent.name) || '', d: +h[0].distance.toFixed(2) });
+        const hp = h[0].point;
+        names.push({ at: [nx, ny], name: o.name || o.type, parent: (o.parent && o.parent.name) || '', d: +h[0].distance.toFixed(2), p: [+hp.x.toFixed(2), +hp.y.toFixed(2), +hp.z.toFixed(2)], sz: (() => { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; return [+(b.max.x - b.min.x).toFixed(2), +(b.max.y - b.min.y).toFixed(2), +(b.max.z - b.min.z).toFixed(2)]; })() });
       }
     }
     return { hits, centre, names };
