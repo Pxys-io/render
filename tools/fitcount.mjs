@@ -12,7 +12,7 @@ const out=await page.evaluate(()=>{
   const S=window.SCENE, T=S.THREE;
   window.renderAt(17.0);
   const c=window.__CLEAR||{};
-  const hairs=[]; S.scene.traverse(o=>{ if(o.isMesh && /^hair$/i.test(o.name||'')) hairs.push({n:o.name, fitted:!!o.userData.hairFitted, y:+o.position.y.toFixed(2), vis:o.visible, par:o.parent&&o.parent.name}); });
+  const hairs=[]; S.scene.traverse(o=>{ if(o.isMesh && /^hair$/i.test(o.name||'')){ const b=new T.Box3().setFromObject(o); hairs.push({n:o.name, vis:o.visible, boxY:[+b.min.y.toFixed(2),+b.max.y.toFixed(2)], boxX:[+b.min.x.toFixed(2),+b.max.x.toFixed(2)], par:o.parent&&o.parent.name}); } });
   return {clear:c, hairs, sceneKids:S.scene.children.length};
 });
 console.log(JSON.stringify(out,null,1));
