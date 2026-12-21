@@ -706,6 +706,29 @@ if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
         ' size=' + [sz.x, sz.y, sz.z].map(v => +v.toFixed(2)).join(',') +
         ' y=' + b.min.y.toFixed(2) + '..' + b.max.y.toFixed(2));
     });
+    {
+      const hm = a.group.getObjectByName('Head');
+      const mapped = [];
+      a.group.traverse(o => {
+        if (!o.isMesh || !o.material) return;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        const hasMap = mats.some(m => m && m.map);
+        if (hasMap) {
+          const b = new THREE.Box3().setFromObject(o);
+          const sz = b.getSize(new THREE.Vector3());
+          mapped.push((o.name || o.geometry.type) + ' size=' + [sz.x, sz.y, sz.z].map(v => +v.toFixed(2)).join(',') +
+            ' uv=' + (o.geometry.attributes.uv ? 'yes' : 'NO') + ' mat=' + mats.map(m => (m.type || '') + (m.map ? '+map' : '')).join('/'));
+        }
+      });
+      const g = hm && hm.geometry;
+      const uvs = g && g.attributes.uv;
+      let ur = 'none';
+      if (uvs) { let a0 = 9, a1 = -9, b0 = 9, b1 = -9;
+        for (let i = 0; i < uvs.count; i++) { const u = uvs.getX(i), v = uvs.getY(i); a0 = Math.min(a0, u); a1 = Math.max(a1, u); b0 = Math.min(b0, v); b1 = Math.max(b1, v); }
+        ur = [a0, a1, b0, b1].map(v => +v.toFixed(2)).join(',');
+      }
+      fetch('/__diag?' + encodeURIComponent('DECAL head=' + (hm ? (hm.name || g.type) : 'none') + ' uv=' + ur + ' verts=' + (g ? g.attributes.position.count : 0) + ' || mapped: ' + mapped.join(' || ')));
+    }
     fetch('/__diag?' + encodeURIComponent('HEADMESH ' + rows.join(' || ')));
   }
   if (QS.get('diag') === '1') {

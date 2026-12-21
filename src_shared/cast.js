@@ -44,6 +44,7 @@ export function makeActor(key, opts = {}){
   // asGiven: render the vendored model as it was delivered - the catalog hair stays visible and
   // no built stand-in is added. Everything else in this function is a substitute for these nodes.
   const asGiven = !!opts.asGiven;
+  let skinPlain = null;   // plain skin material, so a decal texture never wraps onto the limbs
   const model = gltf.scene.clone(true);
   model.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(model);
@@ -412,6 +413,35 @@ export function makeActor(key, opts = {}){
       // the vendored nodes win: the model's own head material and face decal, and no built features
       if (headMat0) headMesh.material = headMat0;
       for (const m of parts) m.visible = false;
+      // The decal is a Roblox face: eyes and a smile on a skin-coloured square, meant for the FRONT
+      // face of the head. The export hands the head material the whole image as a wrap, so the face
+      // tiles over the back and sides as a fine grey grid and moires. Map it to the front face only;
+      // every other vertex samples the image's own background corner, which is the skin colour.
+      // The exported head carries NO uv attribute at all (146 verts, uv=none), so the decal image was
+      // sampled at one texel over the whole head - the fine grey grid is that sampling, not a wrap.
+      // Build the UVs: front-facing vertices project the image across the face, everything else
+      // samples the image's own skin-coloured corner.
+      const g0 = headMesh.geometry, p0 = g0.attributes.position;
+      if (p0) {
+        if (!g0.attributes.normal) g0.computeVertexNormals();
+        const n0 = g0.attributes.normal;
+        let uv0 = g0.attributes.uv;
+        if (!uv0) { uv0 = new THREE.BufferAttribute(new Float32Array(p0.count * 2), 2); g0.setAttribute('uv', uv0); }
+        g0.computeBoundingBox();
+        const bb0 = g0.boundingBox;
+        const sx0 = Math.max(1e-6, bb0.max.x - bb0.min.x), sy0 = Math.max(1e-6, bb0.max.y - bb0.min.y);
+        let front = 0;
+        for (let i = 0; i < p0.count; i++) {
+          const nz = n0 ? n0.getZ(i) : 1;
+          if (nz > 0.30) {
+            uv0.setXY(i, (p0.getX(i) - bb0.min.x) / sx0, (p0.getY(i) - bb0.min.y) / sy0);
+            front++;
+          } else uv0.setXY(i, 0.02, 0.02);
+        }
+        uv0.needsUpdate = true;
+        headMesh.userData.decalFrontVerts = front;
+      }
+      skinPlain = new THREE.MeshStandardMaterial({ color: 0xefcfb4, roughness: 0.86 });
     }
 
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
@@ -550,7 +580,7 @@ export function makeActor(key, opts = {}){
     c.roughness = 0.88; c.metalness = 0.0;
     return c;
   })();
-  const skinMat = (headMesh && headMesh.material) ? headMesh.material : new THREE.MeshStandardMaterial({ color: 0xefcfb4, roughness: 0.76 });
+  const skinMat = skinPlain || ((headMesh && headMesh.material) ? headMesh.material : new THREE.MeshStandardMaterial({ color: 0xefcfb4, roughness: 0.76 }));
   const limb = (rTop, rBot, h, mat, seg = 12) => new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, seg, 1), mat);
   const fitArm = (g, side) => {
     if (!g) return null;
