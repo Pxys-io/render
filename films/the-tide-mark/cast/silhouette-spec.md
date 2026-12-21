@@ -27,3 +27,27 @@ the legs. Every one of those is a narrowing. The rig that failed twice had none 
 
 Source: drawn here, from the person-column proportions, and corrected three times against the eye
 before it read as a person. No photograph was used; the reference routes were all blocked or unusable.
+
+## Status: NOT ACCEPTED
+
+The drawing above does not read as a person. Main's verdict, and it is right: a paper doll, then a
+scarecrow. Six faults, all one family - parts that are separate when they should be joined: the arm
+never touches the torso (a hairline from armpit to hand, three times now), square shoulder corners that
+stick out past the arm, no feet, legs as two uniform posts, hips as a flat bottom with a V notched into
+it, and a neck too long and too thin so the head sits on a stalk.
+
+Two further passes are kept as `silhouette-attempt3-rejected.png`. The first made the arm join at the
+shoulder and part at the armpit; the second merged the arm into the torso entirely and turned the figure
+into a bell. Both are worse than the drawing they replaced.
+
+What that says about the method: patching polygons by eye is not converging. Each fix moves one edge and
+breaks the one next to it, because the outline is being assembled from parts that have to agree with each
+other and nothing makes them. The next attempt draws the whole body as ONE closed contour with bezier
+segments and control points at the landmarks - crown, jaw, trapezius, shoulder point, elbow, wrist, hip,
+crotch, knee, ankle, heel - so the arm's inner edge and the torso's outer edge are the same curve by
+construction and cannot open a gap.
+
+**The habit this run is about:** my verdict on my own picture has been wrong three times, always in the
+same direction - I look at what I just fixed instead of at what I did not think about. Every claim about
+a picture from here gets checked against the six faults above before it is made, and the drawing is put
+inside the real frame beside the rig before anything is called right.
