@@ -15,7 +15,8 @@ const PAGE = process.env.PAGE ?? 'index.html';   // the film's page, not a fixed
 const POST = process.env.POST ?? '1';
 const AA = process.env.AA ?? '1';
 const BUDGET = Number(process.env.BUDGET ?? 0);   // seconds of rendering; stop cleanly before the call is killed
-const W = 1080, H = 1920;
+const SCALE = Number(process.env.SCALE ?? 1);   // preview passes render small; a delivered film is 1
+const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
 const server = http.createServer((req, res) => {

@@ -12,29 +12,83 @@
 // scene's; this page only decides where the lens is at time t.
 (function () {
   const P = new URLSearchParams(location.search);
-  const town = 'vx=3.5&vz=6.0&vrot=12&figure=block&shoulderK=0.80&wigOuter=1.08&crowd=12';
+  const town = 'vx=3.5&vz=6.0&vrot=12&figure=block&shoulderK=0.80&wigOuter=1.08&crowd=12&boy=1';
   history.replaceState(null, '', location.pathname + '?' + town + (P.toString() ? '&' + P.toString() : ''));
 
   let TL = null;
+  let shotCam = { i: -1 };
   const ready = fetch('/films/the-rule/timeline.json').then(r => r.json()).then(j => { TL = j; return j; });
+
+  // six framings of whatever the shot is about. The lens is placed relative to the subject, not to
+  // the square, because the boy runs and a fixed camera loses him.
+  const RIG = [
+    { a:   0, d: 7.4, h: 2.70 },
+    { a:  45, d: 5.6, h: 1.65 },
+    { a:  95, d: 4.4, h: 1.15 },
+    { a: 160, d: 6.6, h: 2.10 },
+    { a: 225, d: 5.2, h: 1.35 },
+    { a: 300, d: 3.9, h: 1.75 }
+  ];
 
   window.renderAt = function (t) {
     if (!TL) return;
+    if (window.BEAT) window.BEAT(t);          // move the people first, then put the lens on them
     const shots = TL.shots;
     let s = shots[0];
     for (const sh of shots) if (t >= sh.start && t < sh.end) { s = sh; break; }
     if (t >= shots[shots.length - 1].end) s = shots[shots.length - 1];
     const k = Math.max(0, Math.min(1, (t - s.start) / Math.max(0.001, s.end - s.start)));
-    const c = s.cam;                                  // [camX, camY, camZ, lookX, lookY, lookZ]
-    // a slow push: the lens travels 12 per cent of the way from its start to the square's centre over
-    // the shot, which is enough to keep the frame alive without becoming a move anyone notices
-    const px = c[0] + (3.6 - c[0]) * 0.12 * k;
-    const py = c[1] + (1.15 - c[1]) * 0.06 * k;
-    const pz = c[2] + (6.4 - c[2]) * 0.12 * k;
-    window.SHOTNOW({ camX: px, camY: py, camZ: pz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+
+    if (s.subject === 'town' || !window.SUBJECTPOS) {
+      const c = s.cam;
+      const px = c[0] + (3.6 - c[0]) * 0.12 * k;
+      const py = c[1] + (1.15 - c[1]) * 0.06 * k;
+      const pz = c[2] + (6.4 - c[2]) * 0.12 * k;
+      window.SHOTNOW({ camX: px, camY: py, camZ: pz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+      return;
+    }
+
+    const p = window.SUBJECTPOS(s.subject);
+    const r = RIG[s.v % RIG.length];
+
+    // The lens stands on the plaza's edge and looks in, rather than standing a fixed distance from
+    // the subject: at four units the crowd itself fills the frame, and twice the lens ended up
+    // inside a body (frames 20, 38, 51 and 52 came out black). Twelve candidate angles, and the
+    // first one with nobody within 1.3 units of the lens and nobody between the lens and the
+    // subject wins. The choice is made once per shot, so the camera does not hop.
+    if (shotCam.i !== s.i) {
+      const actors = (window.ACTORPOS ? window.ACTORPOS() : []);
+      const RAD = 8.6, PC = { x: 3.4, z: 5.6 };
+      const ok = (a) => {
+        const cx = PC.x + Math.sin(a) * RAD, cz = PC.z + Math.cos(a) * RAD;
+        if (Math.hypot(cx, cz) > 10.5) return null;
+        for (const q of actors) if (Math.hypot(q.x - cx, q.z - cz) < 1.3) return null;
+        // nobody between the lens and the subject
+        const dx = p.x - cx, dz = p.z - cz, L = Math.hypot(dx, dz) || 1;
+        for (const q of actors) {
+          const t2 = ((q.x - cx) * dx + (q.z - cz) * dz) / (L * L);
+          if (t2 <= 0.05 || t2 >= 0.95) continue;
+          const px2 = cx + dx * t2, pz2 = cz + dz * t2;
+          if (Math.hypot(q.x - px2, q.z - pz2) < 0.75) return null;
+        }
+        return { cx, cz };
+      };
+      let chosen = null;
+      const base = (r.a * Math.PI) / 180;
+      for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6);
+      if (!chosen) chosen = { cx: PC.x + Math.sin(base) * RAD, cz: PC.z + Math.cos(base) * RAD };
+      shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
+    }
+
+    let cx = shotCam.cx, cz = shotCam.cz;
+    cx += (p.x - cx) * 0.06 * k;
+    cz += (p.z - cz) * 0.06 * k;
+    const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
+    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: 40, lookX: p.x, lookY: p.y, lookZ: p.z });
   };
   window.__tl = ready;
 })();
 </script>
 <script type="module" src="/films/the-tide-mark/village_scene.js"></script>
+<script type="module" src="/films/the-rule/beats.js"></script>
 </body></html>

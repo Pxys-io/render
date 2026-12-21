@@ -137,6 +137,10 @@ const CROWD = [
   { w: 5, x: 2.2, z: 8.6, rot: -64 },
   { w: 4, x: 5.8, z: 8.2, rot: 178 }
 ];
+// the crowd and the boy are kept, because a film moves them: the beats in films/the-rule/beats.js
+// set their roots and their limbs frame by frame
+const crowdActors = [];
+let boyActor = null;
 if (QS.get('crowd')) {
   const n = Math.min(Number(QS.get('crowd')) || 0, CROWD.length);
   actor.group.visible = false;
@@ -147,9 +151,18 @@ if (QS.get('crowd')) {
     dressActor(v, cw);
     v.group.position.set(c.x, 0, c.z);
     v.group.rotation.y = THREE.MathUtils.degToRad(c.rot);
+    v.home = { x: c.x, z: c.z, rot: THREE.MathUtils.degToRad(c.rot) };
     scene.add(v.group);
+    crowdActors.push(v);
   }
-  fetch('/__diag?' + encodeURIComponent('CROWD n=' + n));
+  if (QS.get('boy') !== 'off') {
+    const bcw = Object.assign({}, cfg, WARDROBE[3], { x: 0, z: 0, rotY: 0 });
+    boyActor = BB.makeBlockActor(bcw, { height: Number(QS.get('boyheight') || 1.55) });
+    dressActor(boyActor, bcw);
+    boyActor.group.position.set(6.2, 0, -2.4);
+    scene.add(boyActor.group);
+  }
+  fetch('/__diag?' + encodeURIComponent('CROWD n=' + n + ' boy=' + (boyActor ? 1 : 0)));
 }
 
 // THE TOWN: real downloaded buildings and street props behind the square (src_shared/town.js).
@@ -386,6 +399,7 @@ if (QS.get('pose') !== 'stand') {
 
 window.READY = true;
 window.SCENE = { skyReady: true, renderer, scene, THREE };
+window.ACTORS = { crowd: crowdActors, boy: boyActor };
 
 window.SHOTNOW = (o = {}) => {
   cam.fov = o.fov ?? 38;
