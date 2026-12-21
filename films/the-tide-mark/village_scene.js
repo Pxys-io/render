@@ -515,7 +515,7 @@ if (QS.get('pose') !== 'stand') {
 }
 
 window.READY = true;
-window.SCENE = { skyReady: true, renderer, scene, THREE };
+window.SCENE = { skyReady: true, renderer, scene, THREE, cam };
 window.ACTORS = { crowd: crowdActors, boy: boyActor };
 
 window.SHOTNOW = (o = {}) => {

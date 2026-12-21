@@ -65,11 +65,17 @@ if ((process.env.MAT || '') === 'lambert') {
 
 console.log(`rendering frames ${START}..${END - 1} at ${FPS}fps into ${OUT}`);
 const t0 = Date.now();
+const marginBoxes = [];
 let written = 0;
 for (let i = START; i < END; i++) {
   if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
+  if (process.env.MARGIN) {
+    const sb = await page.evaluate(() => window.__SIGNBOX || null);
+    if (sb) marginBoxes.push(sb);
+    if (process.env.MARGIN === '2') console.log('frame', i, 't', t, 'signbox', JSON.stringify(sb));
+  }
   const name = `f_${String(i).padStart(5, '0')}.png`;
   // read the framebuffer raw and encode the PNG here, not in the page: Chromium's in-page PNG
   // encode costs 3-4 s a frame at 1080x1920 on this box, the same encode in Node costs half a
@@ -86,6 +92,15 @@ for (let i = START; i < END; i++) {
   writePng(path.join(OUT, name), Buffer.from(shot.s, 'base64'), shot.w, shot.h, true);
   written++;
   if (i % 20 === 0) console.log('frame', i, 'of', END - 1);
+}
+if (process.env.MARGIN) {
+  if (!marginBoxes.length) { console.error('MARGIN FAIL: no sign shot recorded a box in this pass'); process.exitCode = 1; }
+  else {
+    const edge = Math.min(...marginBoxes.flatMap(b => [b.x0, b.y0, 1 - b.x1, 1 - b.y1]));
+    const worst = marginBoxes.reduce((a, b) => (Math.min(b.x0, b.y0, 1 - b.x1, 1 - b.y1) < Math.min(a.x0, a.y0, 1 - a.x1, 1 - a.y1) ? b : a));
+    console.log('sign box margin', edge.toFixed(3), 'worst shot', JSON.stringify(worst), 'shots', marginBoxes.length);
+    if (edge < 0.05) { console.error('MARGIN FAIL: board comes within 5% of the frame edge'); process.exitCode = 1; }
+  }
 }
 await browser.close();
 server.close();

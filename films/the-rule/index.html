@@ -129,17 +129,22 @@
     cz += (p.z - cz) * 0.06 * k;
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
-    if (s.subject === 'sign' && window.__SIGN && !window.__SIGNBOX) {
+    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 52 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
-      const THREE = window.SCENE.THREE, cam2 = window.SCENE.scene.userData.cam;
-      if (sg) {
+      const THREE = window.SCENE.THREE, cam2 = window.SCENE.cam;
+      if (sg && cam2) {
+        cam2.updateMatrixWorld(true);
         const b = new THREE.Box3().setFromObject(sg);
-        const pts = [];
-        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z));
-        window.__SIGNBOX = { pts: pts.map(v => v.toArray()) };
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam2);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+          y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        window.__SIGNBOX = { i: s.i, x0: (x0 + 1) / 2, x1: (x1 + 1) / 2, y0: (1 - y1) / 2, y1: (1 - y0) / 2 };
       }
     }
-    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 52 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
   };
   window.__tl = ready;
 })();
