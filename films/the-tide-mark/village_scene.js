@@ -152,14 +152,19 @@ if (QS.get('crowd')) {
     v.group.position.set(c.x, 0, c.z);
     v.group.rotation.y = THREE.MathUtils.degToRad(c.rot);
     v.home = { x: c.x, z: c.z, rot: THREE.MathUtils.degToRad(c.rot) };
+    v.group.userData.actor = true;
     scene.add(v.group);
     crowdActors.push(v);
   }
   if (QS.get('boy') !== 'off') {
-    const bcw = Object.assign({}, cfg, WARDROBE[3], { x: 0, z: 0, rotY: 0 });
-    boyActor = BB.makeBlockActor(bcw, { height: Number(QS.get('boyheight') || 1.55) });
+    // the boy is smaller than the crowd and the only yellow in the square: a boy you cannot pick
+    // out of a crowd carries no beat
+    const bcw = Object.assign({}, cfg, { topColor: '#e8c53a', topAccent: '#f6f1e2', bottomColor: '#33405a',
+      hair: 'straight', hairColor: '#241a12', shoes: 'shoes', shoeColor: '#1b1b20', skin: '#e0ac69', x: 0, z: 0, rotY: 0 });
+    boyActor = BB.makeBlockActor(bcw, { height: Number(QS.get('boyheight') || 1.25) });
     dressActor(boyActor, bcw);
     boyActor.group.position.set(6.2, 0, -2.4);
+    boyActor.group.userData.actor = true;
     scene.add(boyActor.group);
   }
   fetch('/__diag?' + encodeURIComponent('CROWD n=' + n + ' boy=' + (boyActor ? 1 : 0)));
