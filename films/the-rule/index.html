@@ -149,7 +149,9 @@
         // a character whose box runs out of the frame edge: its hair hangs into the picture at the
         // left and reads as a black slab. Edge only - the near-frustum half stayed off because it
         // hid characters whose wigs did not go with them.
-        if (inFrame && (bx0 < 0.04 || bx1 > 0.96 || by0 < 0.10 || by1 > 0.98)) { g.visible = false; cutChars++; }
+        // the group box includes the wig, so a character whose hair alone reaches the edge is hidden
+        // whole - hiding the wig alone leaves a bald head at the edge and reads as a mistake
+        if (inFrame && (bx0 < 0.10 || bx1 > 0.90 || by0 < 0.10 || by1 > 0.98)) { g.visible = false; cutChars++; }
     };
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
