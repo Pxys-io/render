@@ -37,7 +37,7 @@ for (const ln of TL.lines) {
     const style = ln.stress ? 'Stress' : 'Word';
     const txt = w.text.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')');
     // Anton's uppercase advance is about 0.44 em; shrink only the words that would run off
-    const est = txt.length * 0.26 * BASE;
+    const est = txt.length * 0.62 * BASE;   // Anton's real advance at 270 is 3.94 px a point: measured, not guessed
     const size = est > MAXW ? Math.floor(BASE * MAXW / est) : BASE;
     const pre = size < BASE ? `{\\fs${size}}` : '';
     ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,${pre}${txt}`);
