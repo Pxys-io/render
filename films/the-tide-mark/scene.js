@@ -687,6 +687,13 @@ if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
   let a;
   try { a = C.makeActor(key, { scale: C.METRES_PER_UNIT, asGiven: QS.get('asgiven') === '1' }); }
   catch (e) { throw new Error('CASTER ' + (e && e.stack ? e.stack : e)); }
+  if (QS.get('flathead') === '1') {
+    const hm0 = a.group.getObjectByName('Head');
+    if (hm0) hm0.material = new THREE.MeshStandardMaterial({ color: 0xefcfb4, roughness: 0.86 });
+  }
+  if (QS.get('nohair') === '1') {
+    a.group.traverse(o => { if (o.isMesh && /hair/i.test(o.name || '')) o.visible = false; });
+  }
   a.group.position.set(0.35, 0.52, 1.02);
   a.group.rotation.y = Math.PI;
   scene.add(a.group);
