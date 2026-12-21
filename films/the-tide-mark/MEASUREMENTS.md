@@ -456,3 +456,25 @@ same model reads as a coat stand with a head.
 The one thing the A/B does confirm is main's prediction about the mechanism: in a 1:1 crop of the finished
 film, the hair mass is the dark band between cap and shoulders that says "head" at any size, and this
 scene's figure has none.
+
+## The magenta frame (21 Dec, 14:22): what the head actually is
+
+Main's instrument: render the hair in solid magenta, nothing else changed, one frame. It answers three
+questions that box arithmetic cannot - is the mesh there, where is it, how big is it.
+
+**The answer: the hair mass is in the scene, it is exactly the dome, and it is where the head is.**
+`head-magenta-test.png` shows the whole visible head filled magenta and nothing else magenta anywhere in
+the frame. So the "bald skin dome" was never skin. It was the hair mass, lit warm by the lamp, and the
+dark ring around it was the rim where the lamp does not reach. Four renders were spent "covering" a head
+that was already covered.
+
+What that leaves, and it is a much smaller problem:
+1. **The hair reads as skin because of its value under the lamp.** A warm brown at this exposure is the
+   same colour as lit skin. It needs to be dark enough that no lamp makes it skin - near black.
+2. **The cap's transform is wrong, not its coverage.** Parented to the head it disappears from the frame,
+   so its local position is inside or behind the skull. That is a local-space number to measure, not a
+   world-space one to guess.
+
+The lesson worth keeping: when the same measurement keeps agreeing with itself and the picture keeps
+disagreeing, the measurement is measuring the wrong object. A one-colour frame found in one render what
+four box measurements could not.
