@@ -36,6 +36,18 @@ if (QS.get('cloudup')) { for (const c of village.group.children) if (c.position 
 if (QS.get('clouds') !== 'off') { const cm = new THREE.MeshBasicMaterial({ color: 0xffffff }); let cn = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) c.traverse(o => { if (o.isMesh) { o.material = cm; cn++; } }); fetch('/__diag?' + encodeURIComponent('CLOUDS meshes=' + cn)); }
 if (QS.get('noclouds') === '1') { let n = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) { c.visible = false; n++; } fetch('/__diag?' + encodeURIComponent('NOCLOUDS hidden=' + n)); }
 
+// SIX VILLAGERS OFF ONE BODY - main's wardrobe pass: coat colour, cuff, belt side, hair. No new geometry,
+// no change to the body: the builder's own colour and hair fields do all of it.
+const WARDROBE = [
+  { topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',   hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69' },
+  { topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight',  hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c' },
+  { topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'dark_clip', hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
+  { topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'twilight',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
+  { topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'princess',  hairColor: '#6b4a2a', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
+  { topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'sherbet',   hairColor: '#7a4a2a', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
+];
+const WARD = QS.get('wardrobe') ? WARDROBE[Number(QS.get('wardrobe')) % WARDROBE.length] : null;
+
 // one villager, his builder, at the height the app gives a villager against a 4.5-unit house
 const cfg = {
   name: 'villager', skin: '#e0ac69', top: 'coat', topColor: '#3f6d9e', topAccent: '#e8e2d4',
@@ -46,6 +58,7 @@ const cfg = {
   // the rig reads its own units off data.height; without it every position is NaN (found by measuring)
   x: 0, z: 0, rotY: 0, height: 1.55
 };
+if (WARD) Object.assign(cfg, WARD);
 // his real wigs: the app embeds them in REAL_HAIR_ASSETS and fits each one by a table it calls
 // mathematically verified. The port dropped initRealHairWigs, so the villagers were bald; this is
 // that function's wiring, with his fit table and his anchoring (translate to the crown, uniform
@@ -243,6 +256,9 @@ if (QS.get('torsoTrim') !== 'off') {
   });
   actor.group.updateMatrixWorld(true);
 }
+if (QS.get('noactor') === '1') actor.group.visible = false;
+if (QS.get('hidecol')) { const cols = QS.get('hidecol').split(','); let n = 0; actor.group.traverse(o => { if (o.isMesh && o.material && o.material.color && cols.includes(o.material.color.getHexString())) { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDECOL ' + cols.join('+') + ' n=' + n)); }
+if (QS.get('hideidx')) { const idx = QS.get('hideidx').split(',').map(Number); let i = -1, n = 0; actor.group.traverse(o => { if (!o.isMesh) return; i++; if (idx.includes(i)) { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDEIDX ' + idx.join(',') + ' n=' + n)); }
 if (QS.get('hidebody') === '1') { let n = 0; actor.group.traverse(o => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === 'ffffff' && !o.material.map && o.geometry.type === 'CylinderGeometry') { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDEBODY n=' + n)); }
 if (QS.get('hidetorso') === '1') { actor.group.traverse(o => { if (o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry') o.visible = false; }); }
 if (QS.get('dumpactor') === '1') { const rows = []; actor.group.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); rows.push((o.name || '-') + ' col=' + (o.material && o.material.color ? o.material.color.getHexString() : '-') + ' map=' + !!(o.material && o.material.map) + ' box=[' + [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z].map(v => v.toFixed(2)).join(',') + '] geo=' + o.geometry.type); } }); fetch('/__diag?' + encodeURIComponent('ACTOR\n' + rows.join('\n'))); }
@@ -279,7 +295,8 @@ window.SHOTNOW = (o = {}) => {
     const out = [];
     for (const [px, py] of pts) {
       rc.setFromCamera(new THREE.Vector2((px / W) * 2 - 1, 1 - (py / H) * 2), cam);
-      const hits = rc.intersectObjects(scene.children, true).slice(0, 2);
+      const vis = h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+      const hits = rc.intersectObjects(scene.children, true).filter(vis).slice(0, 2);
       out.push(px + ',' + py + ' -> ' + (hits.length ? hits.map(h => {
         const chain = []; let o = h.object; while (o && chain.length < 4) { chain.push((o.type[0]) + ':' + (o.name || '-') + (o.position ? '@' + o.position.toArray().map(v => +v.toFixed(1)).join(',') : '')); o = o.parent; }
         return 'd=' + h.distance.toFixed(1) + ' ' + chain.join('<') + ' col=' + (h.object.material && h.object.material.color ? h.object.material.color.getHexString() : '-') + ' geo=' + (h.object.geometry ? h.object.geometry.type : '-');
