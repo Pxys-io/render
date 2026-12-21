@@ -119,71 +119,7 @@ actor.group.position.set(Number(QS.get('vx') || 1.2), 0, Number(QS.get('vz') || 
 actor.group.rotation.y = THREE.MathUtils.degToRad(Number(QS.get('vrot') || -140));
 scene.add(actor.group);
 
-// WARP THE WIG UNTIL IT MEETS THE HEAD - measured, not eyeballed. His fit table is built for the
-// app's head (r = 0.315, so 0.63 wide); this rig's skull measures 0.339 wide, so the wig arrives
-// 0.548 wide with its crown 0.134 above the skull top: it floats and stands off, which is exactly
-// what he complained about on the 19th. Scale it to 1.02 x the skull and seat the crown on it.
-if (FIGURE !== 'cast') {
-  actor.group.updateMatrixWorld(true);
-  const headKids0 = [];
-  actor.head.traverse(o => { if (o.isMesh) headKids0.push(o); });
-  const bb0 = o => new THREE.Box3().setFromObject(o);
-  const skull0 = headKids0.filter(m => !(m.material && m.material.map)).sort((a, b) => (bb0(b).max.x - bb0(b).min.x) - (bb0(a).max.x - bb0(a).min.x))[0];
-  const wig0 = headKids0.find(m => m.material && m.material.map);
-  if (skull0 && wig0) {
-    const sb = bb0(skull0), wb = bb0(wig0);
-    const skullW = sb.max.x - sb.min.x, wigW = wb.max.x - wb.min.x;
-    const skullD = sb.max.z - sb.min.z;
-    const halfDiag = Math.hypot(skullW / 2, skullD / 2);          // the box's corner radius
-    const f = (2 * halfDiag * Number(QS.get('wigOuter') || 1.02)) / wigW;
-    wig0.scale.y *= Number(QS.get('wigY') || 1.10);
-    // non-uniform: x and z to the skull, y left alone so the fall of the hair survives the warp
-    wig0.scale.x *= f; wig0.scale.z *= f;
-    actor.group.updateMatrixWorld(true);
-    const wb2 = bb0(wig0);
-    const dy = (sb.max.y + skullW * (0.012 + Number(QS.get('wigLift') || 0))) - wb2.max.y;
-    const pw = wig0.parent.getWorldScale(new THREE.Vector3());
-    wig0.position.y += dy / (pw.y || 1);
-    if (QS.get('wigZ')) wig0.position.z += Number(QS.get('wigZ'));
-    // HIS FRINGE, SHORTENED, not the wig squashed. The fringe is the only thing covering the eyes,
-    // so lift the lower edge of the front strands to the brow line and leave the crown at full height.
-    if (QS.get('fringe') !== 'off') {
-      const eyes = headKids0.filter(m => { const b = bb0(m); const w = b.max.x - b.min.x; const h = b.max.y - b.min.y; return w > skullW * 0.08 && w < skullW * 0.3 && h > 0.04 && h < 0.22; });
-      const browY = eyes.length ? Math.max(...eyes.map(m => bb0(m).max.y)) + skullW * 0.04 : sb.max.y - (sb.max.y - sb.min.y) * 0.3;
-      const headCz = (sb.min.z + sb.max.z) / 2;
-      const geo = wig0.geometry.clone();
-      const pos = geo.attributes.position;
-      const inv = new THREE.Matrix4().copy(wig0.matrixWorld).invert();
-      const v = new THREE.Vector3();
-      let moved = 0, low0 = Infinity;
-      for (let i = 0; i < pos.count; i++) {
-        v.fromBufferAttribute(pos, i).applyMatrix4(wig0.matrixWorld);
-        if (v.z > headCz + 0.04 && v.y < browY) { if (v.y < low0) low0 = v.y; v.y = browY; v.applyMatrix4(inv); pos.setXYZ(i, v.x, v.y, v.z); moved++; }
-      }
-      if (moved) { geo.computeVertexNormals(); wig0.geometry = geo; actor.group.updateMatrixWorld(true); }
-      fetch('/__diag?' + encodeURIComponent('FRINGE eyes=' + eyes.length + ' browY=' + browY.toFixed(3) + ' vertsMoved=' + moved + ' lowestBefore=' + (low0 === Infinity ? '-' : low0.toFixed(3))));
-    }
-    // HIS liner cap (blockbody's crownCap: the hair-coloured dome under the wig, "never visible in
-    // strand gaps") is built to the app's skull radius 0.312, so on this bigger box head its rim
-    // falls inside the skull's edges and a ring of skin shows from behind. Widen it with the wig.
-    const cap0 = headKids0.filter(m => !(m.material && m.material.map)).map(m => ({ m, b: bb0(m) }))
-      .filter(o => o.b.max.y > sb.max.y - skullW * 0.05 && (o.b.max.y - o.b.min.y) < (sb.max.y - sb.min.y) * 0.6)
-      .sort((a, b) => (b.b.max.x - b.b.min.x) - (a.b.max.x - a.b.min.x))[0];
-    if (cap0) {
-      const capW0 = cap0.b.max.x - cap0.b.min.x;
-      const cf = (2 * halfDiag * 1.06) / capW0;
-      cap0.m.scale.x *= cf; cap0.m.scale.z *= cf;
-      actor.group.updateMatrixWorld(true);
-      const cb = bb0(cap0.m);
-      fetch('/__diag?' + encodeURIComponent('CROWNCAP w ' + (cap0.b.max.x - cap0.b.min.x).toFixed(3) + '->' + (cb.max.x - cb.min.x).toFixed(3) + ' skullW=' + skullW.toFixed(3)));
-    }
-    actor.group.updateMatrixWorld(true);
-    const wb3 = bb0(wig0);
-    fetch('/__diag?' + encodeURIComponent('WIGWARP skullW=' + skullW.toFixed(3) + ' wigW ' + wigW.toFixed(3) + '->' + (wb3.max.x - wb3.min.x).toFixed(3) +
-      ' halfDiag=' + halfDiag.toFixed(3) + ' factor=' + f.toFixed(3) + ' crownGap ' + (wb.max.y - sb.max.y).toFixed(3) + '->' + (wb3.max.y - sb.max.y).toFixed(3)));
-  }
-}
-
+if (FIGURE !== 'cast') dressActor(actor, cfg);
 if (FIGURE !== 'cast' && QS.get('shoulderK')) {
   const k = Number(QS.get('shoulderK'));
   for (const sh of [actor.armL, actor.armR]) if (sh) sh.position.x *= k;
@@ -243,21 +179,6 @@ if (FIGURE !== 'cast') {
 // THE PALE WEDGE AT THE SCREEN-LEFT SHOULDER, named: it is the torso mesh's top corner (the shirt,
 // white with the fine grid map, an ExtrudeGeometry 0.44 wide whose top is at 1.46) rising 0.04 above
 // the coat sleeve tops at 1.42 and poking out at the shoulder. Trim the torso to the sleeve line.
-if (QS.get('torsoTrim') !== 'off') {
-  // the shirt sits proud of the coat because it is deeper in z than the sleeve and further forward,
-  // so at the shoulder the pale chest covers the blue sleeve. Pull the shirt inside the coat.
-  actor.group.traverse(o => {
-    if (!(o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry')) return;
-    const b0 = new THREE.Box3().setFromObject(o);
-    o.scale.x *= Number(QS.get('torsoX') || 0.93);
-    o.scale.z *= Number(QS.get('torsoZ') || 0.88);
-    o.position.z += Number(QS.get('torsoBack') || 0.015);
-    actor.group.updateMatrixWorld(true);
-    const b1 = new THREE.Box3().setFromObject(o);
-    fetch('/__diag?' + encodeURIComponent('TORSOTRIM w ' + (b0.max.x - b0.min.x).toFixed(3) + '->' + (b1.max.x - b1.min.x).toFixed(3) + ' z ' + (b0.max.z - b0.min.z).toFixed(3) + '->' + (b1.max.z - b1.min.z).toFixed(3) + ' front ' + b0.max.z.toFixed(3) + '->' + b1.max.z.toFixed(3)));
-  });
-  actor.group.updateMatrixWorld(true);
-}
 if (QS.get('noactor') === '1') actor.group.visible = false;
 if (QS.get('hidecol')) { const cols = QS.get('hidecol').split(','); let n = 0; actor.group.traverse(o => { if (o.isMesh && o.material && o.material.color && cols.includes(o.material.color.getHexString())) { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDECOL ' + cols.join('+') + ' n=' + n)); }
 if (QS.get('hideidx')) { const idx = QS.get('hideidx').split(',').map(Number); let i = -1, n = 0; actor.group.traverse(o => { if (!o.isMesh) return; i++; if (idx.includes(i)) { o.visible = false; n++; } }); fetch('/__diag?' + encodeURIComponent('HIDEIDX ' + idx.join(',') + ' n=' + n)); }
@@ -274,6 +195,93 @@ if (QS.get('dumpactor') === '1') { const rows = []; actor.group.traverse(o => { 
 
 // a walk, not a stand: the reference is a village with people in it, and a figure standing in a
 // plaza is a mannequin. The rig's shoulders and hips are the pivots the app animates.
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
+
+
+// ONE DRESSING PASS, FOR ONE VILLAGER OR TWELVE. The wig warp, the shirt tuck and the arm pose are the
+// three things the builder's own villager needs on this rig; they are written once so the crowd wears
+// exactly what the single villager wears.
+function dressActor(a, cfg) {
+// WARP THE WIG UNTIL IT MEETS THE HEAD - measured, not eyeballed. His fit table is built for the
+// app's head (r = 0.315, so 0.63 wide); this rig's skull measures 0.339 wide, so the wig arrives
+// 0.548 wide with its crown 0.134 above the skull top: it floats and stands off, which is exactly
+// what he complained about on the 19th. Scale it to 1.02 x the skull and seat the crown on it.
+if (true) {
+  a.group.updateMatrixWorld(true);
+  const headKids0 = [];
+  a.head.traverse(o => { if (o.isMesh) headKids0.push(o); });
+  const bb0 = o => new THREE.Box3().setFromObject(o);
+  const skull0 = headKids0.filter(m => !(m.material && m.material.map)).sort((a, b) => (bb0(b).max.x - bb0(b).min.x) - (bb0(a).max.x - bb0(a).min.x))[0];
+  const wig0 = headKids0.find(m => m.material && m.material.map);
+  if (skull0 && wig0) {
+    const sb = bb0(skull0), wb = bb0(wig0);
+    const skullW = sb.max.x - sb.min.x, wigW = wb.max.x - wb.min.x;
+    const skullD = sb.max.z - sb.min.z;
+    const halfDiag = Math.hypot(skullW / 2, skullD / 2);          // the box's corner radius
+    const f = (2 * halfDiag * Number(QS.get('wigOuter') || 1.02)) / wigW;
+    wig0.scale.y *= Number(QS.get('wigY') || 1.10);
+    // non-uniform: x and z to the skull, y left alone so the fall of the hair survives the warp
+    wig0.scale.x *= f; wig0.scale.z *= f;
+    a.group.updateMatrixWorld(true);
+    const wb2 = bb0(wig0);
+    const dy = (sb.max.y + skullW * (0.012 + Number(QS.get('wigLift') || 0))) - wb2.max.y;
+    const pw = wig0.parent.getWorldScale(new THREE.Vector3());
+    wig0.position.y += dy / (pw.y || 1);
+    if (QS.get('wigZ')) wig0.position.z += Number(QS.get('wigZ'));
+    // HIS FRINGE, SHORTENED, not the wig squashed. The fringe is the only thing covering the eyes,
+    // so lift the lower edge of the front strands to the brow line and leave the crown at full height.
+    if (QS.get('fringe') !== 'off') {
+      const eyes = headKids0.filter(m => { const b = bb0(m); const w = b.max.x - b.min.x; const h = b.max.y - b.min.y; return w > skullW * 0.08 && w < skullW * 0.3 && h > 0.04 && h < 0.22; });
+      const browY = eyes.length ? Math.max(...eyes.map(m => bb0(m).max.y)) + skullW * 0.04 : sb.max.y - (sb.max.y - sb.min.y) * 0.3;
+      const headCz = (sb.min.z + sb.max.z) / 2;
+      const geo = wig0.geometry.clone();
+      const pos = geo.attributes.position;
+      const inv = new THREE.Matrix4().copy(wig0.matrixWorld).invert();
+      const v = new THREE.Vector3();
+      let moved = 0, low0 = Infinity;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(wig0.matrixWorld);
+        if (v.z > headCz + 0.04 && v.y < browY) { if (v.y < low0) low0 = v.y; v.y = browY; v.applyMatrix4(inv); pos.setXYZ(i, v.x, v.y, v.z); moved++; }
+      }
+      if (moved) { geo.computeVertexNormals(); wig0.geometry = geo; a.group.updateMatrixWorld(true); }
+      fetch('/__diag?' + encodeURIComponent('FRINGE eyes=' + eyes.length + ' browY=' + browY.toFixed(3) + ' vertsMoved=' + moved + ' lowestBefore=' + (low0 === Infinity ? '-' : low0.toFixed(3))));
+    }
+    // HIS liner cap (blockbody's crownCap: the hair-coloured dome under the wig, "never visible in
+    // strand gaps") is built to the app's skull radius 0.312, so on this bigger box head its rim
+    // falls inside the skull's edges and a ring of skin shows from behind. Widen it with the wig.
+    const cap0 = headKids0.filter(m => !(m.material && m.material.map)).map(m => ({ m, b: bb0(m) }))
+      .filter(o => o.b.max.y > sb.max.y - skullW * 0.05 && (o.b.max.y - o.b.min.y) < (sb.max.y - sb.min.y) * 0.6)
+      .sort((a, b) => (b.b.max.x - b.b.min.x) - (a.b.max.x - a.b.min.x))[0];
+    if (cap0) {
+      const capW0 = cap0.b.max.x - cap0.b.min.x;
+      const cf = (2 * halfDiag * 1.06) / capW0;
+      cap0.m.scale.x *= cf; cap0.m.scale.z *= cf;
+      a.group.updateMatrixWorld(true);
+      const cb = bb0(cap0.m);
+      fetch('/__diag?' + encodeURIComponent('CROWNCAP w ' + (cap0.b.max.x - cap0.b.min.x).toFixed(3) + '->' + (cb.max.x - cb.min.x).toFixed(3) + ' skullW=' + skullW.toFixed(3)));
+    }
+    a.group.updateMatrixWorld(true);
+    const wb3 = bb0(wig0);
+    fetch('/__diag?' + encodeURIComponent('WIGWARP skullW=' + skullW.toFixed(3) + ' wigW ' + wigW.toFixed(3) + '->' + (wb3.max.x - wb3.min.x).toFixed(3) +
+      ' halfDiag=' + halfDiag.toFixed(3) + ' factor=' + f.toFixed(3) + ' crownGap ' + (wb.max.y - sb.max.y).toFixed(3) + '->' + (wb3.max.y - sb.max.y).toFixed(3)));
+  }
+}
+
+if (QS.get('torsoTrim') !== 'off') {
+  // the shirt sits proud of the coat because it is deeper in z than the sleeve and further forward,
+  // so at the shoulder the pale chest covers the blue sleeve. Pull the shirt inside the coat.
+  a.group.traverse(o => {
+    if (!(o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry')) return;
+    const b0 = new THREE.Box3().setFromObject(o);
+    o.scale.x *= Number(QS.get('torsoX') || 0.93);
+    o.scale.z *= Number(QS.get('torsoZ') || 0.88);
+    o.position.z += Number(QS.get('torsoBack') || 0.015);
+    a.group.updateMatrixWorld(true);
+    const b1 = new THREE.Box3().setFromObject(o);
+    fetch('/__diag?' + encodeURIComponent('TORSOTRIM w ' + (b0.max.x - b0.min.x).toFixed(3) + '->' + (b1.max.x - b1.min.x).toFixed(3) + ' z ' + (b0.max.z - b0.min.z).toFixed(3) + '->' + (b1.max.z - b1.min.z).toFixed(3) + ' front ' + b0.max.z.toFixed(3) + '->' + b1.max.z.toFixed(3)));
+  });
+  a.group.updateMatrixWorld(true);
+}
 // ARMS DOWN (main, 19:43). The builder already hangs each sleeve under a shoulder pivot, so the walk
 // was this line's 0.55 rad forward swing, and from a 3/4 camera that swing projects as a plank across
 // the chest with the hands out in front of the hips. A few degrees forward, a few out, hands beside
@@ -281,22 +289,22 @@ if (QS.get('dumpactor') === '1') { const rows = []; actor.group.traverse(o => { 
 if (QS.get('pose') !== 'stand') {
   const s = Number(QS.get('armswing') || 0.06);
   const z = Number(QS.get('armsplay') || 0.07);
-  actor.armL.rotation.x = s; actor.armR.rotation.x = -s;
-  actor.armL.rotation.z = -z; actor.armR.rotation.z = z;
+  a.armL.rotation.x = s; a.armR.rotation.x = -s;
+  a.armL.rotation.z = -z; a.armR.rotation.z = z;
   const l = 0.55;
-  actor.legL.rotation.x = -l * 0.85; actor.legR.rotation.x = l * 0.85;
-  actor.group.updateMatrixWorld(true);
+  a.legL.rotation.x = -l * 0.85; a.legR.rotation.x = l * 0.85;
+  a.group.updateMatrixWorld(true);
   const hb = o => { const b = new THREE.Box3().setFromObject(o); return b; };
   const handOf = el => { let h = null; el.traverse(o => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === (cfg.skin || 'e0ac69').replace('#', '')) h = h || o; }); return h; };
-  const hl = handOf(actor.elbowL || actor.armL), hr = handOf(actor.elbowR || actor.armR);
-  const hipW = actor.legL ? Math.abs(hb(actor.legL).min.x - hb(actor.legR).max.x) : null;
+  const hl = handOf(a.elbowL || a.armL), hr = handOf(a.elbowR || a.armR);
+  const hipW = a.legL ? Math.abs(hb(a.legL).min.x - hb(a.legR).max.x) : null;
   fetch('/__diag?' + encodeURIComponent('ARMS swing=' + s + ' splay=' + z +
     ' handL=' + (hl ? hb(hl).getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)).join(',') : '-') +
     ' handR=' + (hr ? hb(hr).getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)).join(',') : '-') +
     ' hips=' + (hipW === null ? '-' : hipW.toFixed(2))));
 }
 
-const cam = new THREE.PerspectiveCamera(38, W / H, 0.1, 300);
+}
 
 window.READY = true;
 window.SCENE = { skyReady: true };
