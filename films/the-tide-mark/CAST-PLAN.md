@@ -73,3 +73,23 @@ better to find out for the price of one frame than a week.
    one the film's own rules support. If a face is required at any point, that is a different build.
 3. Whether the 16 narrator shots are one body seen from behind and in silhouette, which is what the plate
    describes in almost every one of them.
+
+## Standing constraints on all 35 shots (from main's watch of THE QUIET HOUR, 21 Dec)
+
+These apply to every people shot in this film and to the rest of the batch.
+
+1. **No default material on a person.** Arms and hands must carry the same skin treatment as the face and
+   neck. Pale cylinders with white blobs read as an untextured model, not a style. The fix belongs in
+   `src_shared/blockbody.js` once, and it changes every film's frames, so it gets its own commit with a
+   before-and-after number.
+2. **Every shot needs a reason for its camera.** A straight-on eye-level medium of one figure from
+   behind is a default, not a shot. Vary distance, height, off-centre placement, or put something in the
+   near foreground. Holding a picture is not the same as a camera that never moves.
+3. **No empty frames.** One small figure in a large frame with nothing else in it is the ten-second cut
+   in a new costume: nothing is happening between the words. Each shot needs a foreground, a second
+   figure, a detail or a change in the light. The red corridor shots are the standard - something is
+   happening to the light.
+
+The silhouette itself is not yet settled: the test still of 21 Dec failed on measured proportions (head
+0.67 of torso width against a person's 0.35; shoulder span 1.31 m on a 1.72 m body). No rig is built
+until a still passes.
