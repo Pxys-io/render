@@ -146,14 +146,17 @@
         const inFrame = !(bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1);
         // hiding a character leaves its hair floating if the wig is not a child of the group, so this
         // rule is off until the wig is proven to go with it; the scenery rules carry the picture now
-        if (false && (fr5.intersectsBox(b) || (inFrame && (bx0 < 0.04 || bx1 > 0.96 || by0 < 0.10 || by1 > 0.98)))) { g.visible = false; cutChars++; }
+        // a character whose box runs out of the frame edge: its hair hangs into the picture at the
+        // left and reads as a black slab. Edge only - the near-frustum half stayed off because it
+        // hid characters whose wigs did not go with them.
+        if (inFrame && (bx0 < 0.04 || bx1 > 0.96 || by0 < 0.10 || by1 > 0.98)) { g.visible = false; cutChars++; }
     };
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
       const rc5 = new T5.Raycaster();
       const seenM = new Set();
       let cutScenery = 0;
-      for (const sy of [0.04, 0.10, 0.16, 0.24]) for (const sx of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) {
+      for (const sy of [0.04, 0.10, 0.16, 0.24]) for (const sx of [0.03, 0.08, 0.12, 0.2, 0.3, 0.45, 0.6, 0.75, 0.88, 0.94, 0.98]) {
         rc5.setFromCamera(new T5.Vector2(sx * 2 - 1, 1 - sy * 2), cam5);
         rc5.far = 30;
         const hh = rc5.intersectObjects(sc5.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
