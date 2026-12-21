@@ -410,3 +410,25 @@ and reads back as -1.15, but the arm does not swing forward in the frame. The br
 elbow's world position and lands at hand y 0.80 m, which is a hanging arm's hand height, not a raised
 one. So either the shoulder group's rotation is not reaching the limb meshes or the limb is parented
 somewhere that ignores it. Until that is settled the action has not been tested at all.
+
+## The arm question, settled (21 Dec, 09:38)
+
+Main's read was that the arm never swings. It does. The measurement:
+
+| pose | elbow world y | elbow world z |
+|---|---|---|
+| shoulder rotated -1.15 | 1.224 m | 0.725 m |
+| rotation zeroed, same frame | 1.069 m | 1.000 m |
+
+The elbow rises 0.155 m and travels 0.275 m toward the wall when the rotation is set, and seven meshes
+ride the shoulder group. So the rotation reaches the object being rendered and nothing overwrites it.
+The frame read as a hanging arm because from behind a forward-pointing arm foreshortens to a stub, and
+a stub at the shoulder is indistinguishable from a hanging arm. **The action was never visible because
+of the camera, not the pose.** Any test of the action has to be shot from the side.
+
+The silhouette is now flat black (`MeshBasicMaterial`), not a lit standard material: no highlight, no
+shading, so the figure is an outline and cannot read as a lit slab.
+
+Still open: the head. The skull is in the scene at the head's own centre (1.578 m, radius 0.149 m) and
+the torso's own mesh ends at 1.441 m, but the frame shows a flat top at the head's height, so a mesh
+that is not the head is covering it - the coat's collar is the candidate. Named, not yet confirmed.
