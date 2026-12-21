@@ -125,6 +125,8 @@ if (process.env.MID) {
 }
 if (process.env.SUBJ) {
   if (process.env.SUBJ === '2') console.log('subj', JSON.stringify(subjFrames));
+  const cov = subjFrames.filter(b => b.cover >= 0.25).sort((a, b) => b.cover - a.cover);
+  console.log('prop covers 25%+ of the middle third in', cov.length, 'of', subjFrames.length, 'frames', JSON.stringify(cov.slice(0, 8).map(c => ({ t: c.t, cover: c.cover, name: c.coverName }))));
   const out = subjFrames.filter(b => b.visible !== false && (!b.inside || !b.centred || b.bigger));
   const skipped = subjFrames.filter(b => b.visible === false);
   if (skipped.length) console.log('subject gate skipped (subject not in the scene):', skipped.length, 'frames');

@@ -62,8 +62,45 @@
   // the gate main set: two or more of the five points blocked, or the centre point itself
   const midFails = m => m.hits >= 2 || m.centre === 1;
 
+  // The largest share of the middle third that any single prop in front of the subject covers,
+  // measured through a scratch camera at a candidate lens position. A lamp post at close depth is
+  // thin in the world and 35% of the frame on screen, which is the fault the five-point test misses.
+  function propCoverAt(cx, cy, cz, fov, lx, ly, lz, meshes) {
+    const THREE = window.SCENE.THREE;
+    if (!scratchCam) scratchCam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.1, 300);
+    scratchCam.fov = fov;
+    scratchCam.position.set(cx, cy, cz);
+    scratchCam.lookAt(lx, ly, lz);
+    scratchCam.updateProjectionMatrix();
+    scratchCam.updateMatrixWorld(true);
+    const T0 = 1 / 3, T1 = 2 / 3, TAREA = (T1 - T0) * (T1 - T0);
+    const dist = Math.hypot(lx - cx, ly - cy, lz - cz);
+    let worst = 0;
+    const v = new THREE.Vector3();
+    for (const o of meshes) {
+      if (Math.hypot(o.c.x - cx, o.c.y - cy, o.c.z - cz) > dist) continue;
+      let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
+      for (const x of [o.b.min.x, o.b.max.x]) for (const y of [o.b.min.y, o.b.max.y]) for (const z of [o.b.min.z, o.b.max.z]) {
+        v.set(x, y, z).project(scratchCam);
+        if (v.z > 1) continue;
+        any = true;
+        x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+        y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      }
+      if (!any) continue;
+      const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+      if ((bx1 - bx0) > 0.95 && (by1 - by0) > 0.95) continue;
+      const ox = Math.max(0, Math.min(bx1, T1) - Math.max(bx0, T0));
+      const oy = Math.max(0, Math.min(by1, T1) - Math.max(by0, T0));
+      const cover = (ox * oy) / TAREA;
+      if (cover > worst) worst = cover;
+    }
+    return worst;
+  }
+
   window.renderAt = function (t) {
     if (!TL) return;
+    window.__SUBJGATE = null; window.__SIGNBOX = null;   // per-frame, never a stale reading
     if (window.BEAT) window.BEAT(t);          // move the people first, then put the lens on them
     const shots = TL.shots;
     let s = shots[0];
@@ -81,12 +118,26 @@
       // middle third is clear; the biggest slide is 1.4 units and the look point slides with it.
       const vx = c[3] - px, vz = c[5] - pz, VL = Math.hypot(vx, vz) || 1;
       const sx = -vz / VL, sz = vx / VL;
-      let bx = px, bz = pz, bbest = null;
-      const lats = [0, 0.7, -0.7];
-      for (const lat of lats) {
+      let bx = px, bz = pz, bbest = null, bcover = 9;
+      if (!window.__PROPS || window.__PROPSI !== s.i) {
+        const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
+        const list = [];
+        scene.updateMatrixWorld(true);
+        scene.traverse(o => {
+          if (!o.isMesh || !o.geometry) return;
+          let q = o; while (q) { if (q.userData && q.userData.actor) return; q = q.parent; }
+          const bb = new THREE.Box3().setFromObject(o);
+          if (bb.max.y - bb.min.y < 0.6) return;
+          list.push({ b: bb, c: bb.getCenter(new THREE.Vector3()) });
+        });
+        window.__PROPS = list;
+        window.__PROPSI = s.i;
+      }
+      for (const lat of [0, 0.7, -0.7, 1.4, -1.4, 2.1, -2.1]) {
         const m = midProbe(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5]);
-        if (!bbest || m.hits < bbest.hits || (m.hits === bbest.hits && m.centre < bbest.centre)) { bbest = m; bx = px + sx * lat; bz = pz + sz * lat; }
-        if (!midFails(m)) break;
+        const cover = propCoverAt(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5], window.__PROPS);
+        if (!bbest || cover < bcover - 1e-6 || (Math.abs(cover - bcover) < 1e-6 && m.hits < bbest.hits)) { bbest = m; bcover = cover; bx = px + sx * lat; bz = pz + sz * lat; }
+        if (cover < 0.2 && !midFails(m)) break;
       }
       window.SHOTNOW({ camX: bx, camY: py, camZ: bz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
       window.__MIDHITS = bbest;
@@ -112,6 +163,7 @@
       // containment, not raycasting: from inside a box every front face points away, so a ray out of
       // the lens finds nothing and the lens is left inside a wall. Bounding boxes catch it.
       const boxes = [];
+      const props = [];
       scene.updateMatrixWorld(true);
       scene.traverse(o => {
         if (!o.isMesh || !o.geometry) return;
@@ -119,7 +171,9 @@
         while (q) { if (q.userData && q.userData.actor) { isActor = true; break; } q = q.parent; }
         if (isActor) return;
         if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-        boxes.push(new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).expandByScalar(0.35));
+        const bb = new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        boxes.push(bb.clone().expandByScalar(0.35));
+        if (bb.max.y - bb.min.y >= 0.6) props.push({ b: bb, c: bb.getCenter(new THREE.Vector3()) });
       });
       const insideSolid = (cx, cy, cz) => {
         const v = new THREE.Vector3(cx, cy, cz);
@@ -181,8 +235,12 @@
         // points around the subject at its own depth, one ray each, every non-actor mesh a blocker.
         // A lamppost down the middle of the frame is the same fault as a black frame.
         // the same measure the pass gates on: the shot camera's own five points, not a proxy
-        const mp = midProbe(cx, cy2, cz, 40, p.x, p.y, p.z);
+        // the lens drifts toward the subject across a shot (3% in xz, 10% in height), so a candidate
+        // is tested where the frame is actually taken - the middle of the shot - not where it starts
+        const mx2 = cx + (p.x - cx) * 0.03, my2 = cy2 + (p.y - cy2) * 0.1, mz2 = cz + (p.z - cz) * 0.03;
+        const mp = midProbe(mx2, my2, mz2, 40, p.x, p.y, p.z);
         if (midFails(mp)) return null;
+        if (propCoverAt(mx2, my2, mz2, 40, p.x, p.y, p.z, props) >= 0.25) return null;
         return { cx, cz };
       };
       let chosen = null;
@@ -262,17 +320,27 @@
       const sbox = projBox(sb);
       const subjArea = sbox ? (sbox.x1 - sbox.x0) * (sbox.y1 - sbox.y0) : 0;
       const dist = Math.hypot(p.x - cx, p.y - cy, p.z - cz);
-      let maxOther = 0, maxOtherName = '';
+      let maxOther = 0, maxOtherName = '', maxCover = 0, coverName = '';
+      const T0 = 1 / 3, T1 = 2 / 3, TAREA = (T1 - T0) * (T1 - T0);
       scene3.traverse(o => {
         if (!o.isMesh || !o.geometry) return;
         let q = o; while (q) { if (q.userData && q.userData.actor) return; q = q.parent; }
         const ob = new THREE.Box3().setFromObject(o);
         const oc = ob.getCenter(new THREE.Vector3());
         if (Math.hypot(oc.x - cx, oc.y - cy, oc.z - cz) > dist) return;   // behind the subject
+        // the ground, the plaza slab and the sky are the picture, not props standing in it
+        if (ob.max.y - ob.min.y < 0.6) return;
         const pb = projBox(ob);
         if (!pb) return;
+        if ((pb.x1 - pb.x0) > 0.95 && (pb.y1 - pb.y0) > 0.95) return;
         const mx = (pb.x0 + pb.x1) / 2, my = (pb.y0 + pb.y1) / 2;
-        if (mx < 0.333 || mx > 0.667 || my < 0.333 || my > 0.667) return;
+        // how much of the middle third this one object covers: a lamp post at close depth is thin in
+        // the world and wide on screen, and it passes the five-point test while eating the frame
+        const ox = Math.max(0, Math.min(pb.x1, T1) - Math.max(pb.x0, T0));
+        const oy = Math.max(0, Math.min(pb.y1, T1) - Math.max(pb.y0, T0));
+        const cover = (ox * oy) / TAREA;
+        if (cover > maxCover) { maxCover = cover; coverName = o.name || o.type; }
+        if (mx < T0 || mx > T1 || my < T0 || my > T1) return;
         const a2 = (pb.x1 - pb.x0) * (pb.y1 - pb.y0);
         if (a2 > maxOther) { maxOther = a2; maxOtherName = o.name || o.type; }
       });
@@ -286,7 +354,8 @@
       const cxs = sbox ? (sbox.x0 + sbox.x1) / 2 : 0, cys = sbox ? (sbox.y0 + sbox.y1) / 2 : 0;
       const centred = !!sbox && cxs >= 0.333 && cxs <= 0.667 && cys >= 0.333 && cys <= 0.667;
       window.__SUBJGATE = { i: s.i, box: sbox, subjArea: +subjArea.toFixed(3), maxOther: +maxOther.toFixed(3),
-        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName, visible };
+        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName, visible,
+        cover: +maxCover.toFixed(3), coverName };
     }
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
