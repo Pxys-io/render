@@ -2,9 +2,17 @@
   "page": "films/the-rule/index.html",
   "timeline": "films/the-rule/timeline.json",
   "voice_lines": "films/the-rule/voice_lines.wav",
-  "voice_mix": "films/the-rule/voice_mix.wav",
+  "voice_mix": "films/the-rule/mix_master.wav",
   "captions": "the-rule.ass",
   "output": "the-rule.mp4",
   "caption_at": 47.0,
-  "audio": "none"
+  "audio": "none",
+  "music": {
+    "file": "audio/music/escalation.mp3",
+    "src": 24,
+    "bed_gain": -1.5,
+    "duck": 8,
+    "gain": 6.0,
+    "limit": 0.8
+  }
 }
