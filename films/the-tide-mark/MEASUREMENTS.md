@@ -562,3 +562,15 @@ mouths and at the fountain edge, in the +x/+z quadrant the comparison camera see
 six wardrobes, twelve distinct rotations (none repeated), all dressed through the one dressActor
 pass so a crowd villager wears exactly what the single villager wears. Camera (10.2, 2.5, 14.6)
 looking at (3.6, 1.15, 6.4), fov 38.
+
+## The long wigs: the fall shortened to the coat line and set clear at the depth
+
+dark_clip and twilight hang to y 0.724 on this rig, past the coat's back line, and the fall crossed
+the shirt's back plane (z -0.136 in the actor's own frame), which is where the pale grid speckle on a
+long-haired villager came from. Two moves at the wig, both in dressActor: 270 fall vertices lifted to
+y 1.026 (the shirt's hem plus the belt), and 857 fall vertices set 6 mm outside the shirt's back
+plane, so the fall and the garment never meet. Back view at 4.8 units: no speckle.
+
+What is still pale on that back view is not the hair fighting the shirt. Below the fall the shirt's
+own back is visible, which is correct, and the light streaks inside the hair are his texture:
+assets/hair_app/dark_clip.png is 7.8 per cent pixels above mid-grey.

@@ -276,6 +276,40 @@ if (true) {
         if (v.z > headCz + 0.04 && v.y < browY) { if (v.y < low0) low0 = v.y; v.y = browY; v.applyMatrix4(inv); pos.setXYZ(i, v.x, v.y, v.z); moved++; }
       }
       if (moved) { geo.computeVertexNormals(); wig0.geometry = geo; a.group.updateMatrixWorld(true); }
+      // HIS LONG WIGS, SHORTENED AND SET CLEAR AT THE DEPTH. dark_clip and twilight hang to y 0.59,
+      // past the coat's back line, and the fall crosses the shirt's back plane, so a long-haired
+      // villager shows a pale grid speckle down the back of the hair - that is the shirt's map
+      // z-fighting through it, not the hair. Two moves, both at the wig: end the fall above the coat,
+      // and set every fall vertex at least 6 mm outside the shirt's back plane so the two never meet.
+      {
+        const gp = a.group.position;
+        const shirts = [];
+        a.group.traverse(o => { if (o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry') shirts.push(o); });
+        if (shirts.length) {
+          const shb = bb0(shirts[0]);
+          const backRel = shb.min.z - gp.z;                 // the shirt's back plane, actor's own frame
+          const hemRel = shb.min.y - gp.y + 0.29;           // the coat's back line: shirt hem plus the belt
+          const g2 = wig0.geometry;
+          const p2 = g2.attributes.position;
+          const inv2 = new THREE.Matrix4().copy(wig0.matrixWorld).invert();
+          const v2 = new THREE.Vector3();
+          let cut = 0, push = 0, low2 = Infinity;
+          for (let i = 0; i < p2.count; i++) {
+            v2.fromBufferAttribute(p2, i).applyMatrix4(wig0.matrixWorld);
+            const ry = v2.y - gp.y, rz = v2.z - gp.z;
+            if (rz > headCz - gp.z + 0.02) continue;        // front strands belong to the fringe
+            let ch = false;
+            if (ry < hemRel) { if (ry < low2) low2 = ry; v2.y = hemRel + gp.y; cut++; ch = true; }
+            if (rz > backRel - 0.006) { v2.z = backRel - 0.006 + gp.z; push++; ch = true; }
+            if (ch) { v2.applyMatrix4(inv2); p2.setXYZ(i, v2.x, v2.y, v2.z); }
+          }
+          if (cut || push) { g2.computeVertexNormals(); wig0.geometry = g2; a.group.updateMatrixWorld(true); }
+          const wb4 = bb0(wig0);
+          fetch('/__diag?' + encodeURIComponent('FALL cut=' + cut + ' pushed=' + push + ' lowestBefore=' + (low2 === Infinity ? '-' : low2.toFixed(3)) +
+            ' hemRel=' + hemRel.toFixed(3) + ' backRel=' + backRel.toFixed(3) +
+            ' wigBottom ' + (wb4.min.y - gp.y).toFixed(3) + ' wigBackRel ' + (wb4.min.z - gp.z).toFixed(3)));
+        }
+      }
       fetch('/__diag?' + encodeURIComponent('FRINGE eyes=' + eyes.length + ' browY=' + browY.toFixed(3) + ' vertsMoved=' + moved + ' lowestBefore=' + (low0 === Infinity ? '-' : low0.toFixed(3))));
     }
     // HIS liner cap (blockbody's crownCap: the hair-coloured dome under the wig, "never visible in
