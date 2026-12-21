@@ -442,6 +442,47 @@ export function makeActor(key, opts = {}){
         headMesh.userData.decalFrontVerts = front;
       }
       skinPlain = new THREE.MeshStandardMaterial({ color: 0xefcfb4, roughness: 0.86 });
+
+      // WARP THE WIG UNTIL IT MEETS THE HEAD - his instruction, 19 Dec, twice, never done.
+      // Non-uniform fit measured against the head box, then a per-vertex clamp so nothing stands
+      // off the skull and the fringe stops at the brow instead of cutting a line across the forehead.
+      const hw1 = new THREE.Box3().setFromObject(headMesh);
+      const headW1 = hw1.max.x - hw1.min.x, headH1 = hw1.max.y - hw1.min.y, headD1 = hw1.max.z - hw1.min.z;
+      const hcx = (hw1.max.x + hw1.min.x) / 2, hcy = (hw1.max.y + hw1.min.y) / 2, hcz = (hw1.max.z + hw1.min.z) / 2;
+      const browY = hcy + headH1 * 0.19;                 // the brow line the face code already uses
+      const ws1 = model.getWorldScale(new THREE.Vector3());
+      for (const h of hairMeshes) {
+        h.visible = true;
+        h.updateMatrixWorld(true);
+        const b0 = new THREE.Box3().setFromObject(h);
+        const w0 = b0.max.x - b0.min.x, h0 = b0.max.y - b0.min.y, d0 = b0.max.z - b0.min.z;
+        if (!(w0 > 0 && h0 > 0 && d0 > 0)) continue;
+        h.scale.multiply(new THREE.Vector3((headW1 * 1.06) / w0, (headH1 * 1.10) / h0, (headD1 * 1.05) / d0));
+        h.updateMatrixWorld(true);
+        const b1 = new THREE.Box3().setFromObject(h);
+        const c1 = b1.getCenter(new THREE.Vector3());
+        h.position.x += (hcx - c1.x) / ws1.x;
+        h.position.z += (hcz - c1.z) / ws1.z;
+        h.position.y += ((hw1.max.y + headH1 * 0.03) - b1.max.y) / ws1.y;
+        h.updateMatrixWorld(true);
+        const gh = h.geometry, ph = gh.attributes.position;
+        if (ph) {
+          const inv = h.matrixWorld.clone().invert();
+          const v = new THREE.Vector3();
+          const shellX = headW1 * 0.55, shellZ = headD1 * 0.55;
+          for (let i = 0; i < ph.count; i++) {
+            v.fromBufferAttribute(ph, i).applyMatrix4(h.matrixWorld);
+            if (v.x > hcx + shellX) v.x = hcx + shellX; else if (v.x < hcx - shellX) v.x = hcx - shellX;
+            if (v.z > hcz + shellZ) v.z = hcz + shellZ; else if (v.z < hcz - shellZ) v.z = hcz - shellZ;
+            if (v.z > hcz + headD1 * 0.18 && v.y < browY) v.y = browY;
+            v.applyMatrix4(inv);
+            ph.setXYZ(i, v.x, v.y, v.z);
+          }
+          ph.needsUpdate = true;
+          gh.computeVertexNormals();
+          gh.computeBoundingBox(); gh.computeBoundingSphere();
+        }
+      }
     }
 
     // the head was too large for the body - a bobblehead. Bring head and everything fitted to it
