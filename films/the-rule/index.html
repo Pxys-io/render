@@ -321,6 +321,60 @@
     cz += (p.z - cz) * 0.06 * k;
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
+    // EVERYTHING THAT CHANGES THE PICTURE HAPPENS BEFORE THE FRAME IS DRAWN. SHOTNOW renders and
+    // captures in one call, so a visibility change after it never reaches the frame.
+    {
+      const T5 = window.SCENE.THREE, cam5 = window.SCENE.cam, sc5 = window.SCENE.scene;
+      cam5.fov = s.subject === 'sign' ? 54 : 40;
+      cam5.position.set(cx, cy, cz);
+      cam5.lookAt(p.x, p.y, p.z);
+      cam5.updateProjectionMatrix();
+      cam5.updateMatrixWorld(true);
+      sc5.updateMatrixWorld(true);
+      const A5 = window.ACTORS || {};
+      const chars = [];
+      if (A5.crowd) for (const a of A5.crowd) if (a.group) chars.push(a.group);
+      if (A5.boy && A5.boy.group) chars.push(A5.boy.group);
+      if (A5.villager && A5.villager.group) chars.push(A5.villager.group);
+      for (const g of chars) g.visible = true;
+      // 1. a character inside six units of the lens, or hanging over the frame edge
+      const near5 = cam5.clone(); near5.far = 6.0; near5.updateProjectionMatrix(); near5.updateMatrixWorld(true);
+      const fr5 = new T5.Frustum().setFromProjectionMatrix(new T5.Matrix4().multiplyMatrices(near5.projectionMatrix, near5.matrixWorldInverse));
+      let cutChars = 0;
+      for (const g of chars) {
+        if (s.subject === 'boy' && A5.boy && g === A5.boy.group) continue;
+        const b = new T5.Box3().setFromObject(g);
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        const inFrame = !(bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1);
+        if (fr5.intersectsBox(b) || (inFrame && (bx0 < 0.04 || bx1 > 0.96 || by0 < 0.10 || by1 > 0.98))) { g.visible = false; cutChars++; }
+      }
+      // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
+      // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
+      const rc5 = new T5.Raycaster();
+      const seenM = new Set();
+      let cutScenery = 0;
+      for (const sy of [0.04, 0.10, 0.16, 0.24]) for (const sx of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) {
+        rc5.setFromCamera(new T5.Vector2(sx * 2 - 1, 1 - sy * 2), cam5);
+        rc5.far = 30;
+        const hh = rc5.intersectObjects(sc5.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
+        if (!hh.length) continue;
+        const m = hh[0].object;
+        if (seenM.has(m)) continue;
+        seenM.add(m);
+        const b = new T5.Box3().setFromObject(m);
+        const hgt = b.max.y - b.min.y, fp = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+        // only a head-sized thing: a building's upper storey crosses the top edge legitimately, and
+        // hiding it cut the clock tower in half on the first try at this
+        if (hgt > 1.5 || fp > 4) continue;
+        m.visible = false; cutScenery++;
+      }
+      window.__CLEAR = { i: s.i, cutChars, cutScenery };
+    }
     window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
     // NEAR-FRUSTUM CLEARANCE. A character close to the lens, or behind and above it with a long
     // ponytail reaching forward, puts a black slab of hair in the sky. Distance in front of the lens
