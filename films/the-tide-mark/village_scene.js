@@ -83,10 +83,75 @@ if (FIGURE === 'cast') {
   await C.loadCast('/assets/cast/');
   const key = QS.get('castkey') || 'ginger_woman';
   actor = C.makeActor(key, { scale: C.CAST_SCALE, asGiven: QS.get('asgiven') === '1' });
-  // the catalog rig rests in a T-pose; the builder's villager walks. Bring the arms down so the two
-  // frames are compared as figures, not as one posed and one not.
-  if (actor.armL) actor.armL.rotation.x = 1.35;
-  if (actor.armR) actor.armR.rotation.x = 1.35;
+  // The catalog asset has no skeleton: measured, zero SkinnedMeshes and the Shoulder_L/R nodes carry
+  // no meshes at all. The arm meshes are siblings inside a group named AuxScene, so the arm is
+  // lowered the only way rigid meshes allow - the arm's own meshes are re-parented onto a pivot at
+  // the shoulder's position, one arm at a time, and the pivot is rotated. The lowering axis is
+  // measured: sweep each local axis and sign, keep the one that puts the arm's lowest point lowest.
+  {
+    const report = [];
+    actor.group.updateMatrixWorld(true);
+    const centre = new THREE.Box3().setFromObject(actor.group).getCenter(new THREE.Vector3());
+    const centreX = centre.x, centreY = centre.y;
+    const tmp = new THREE.Vector3();
+    for (const nm of ['Shoulder_L', 'Shoulder_R']) {
+      const sh = actor.group.getObjectByName(nm);
+      if (!sh) { report.push(nm + ':missing'); continue; }
+      const P = sh.getWorldPosition(new THREE.Vector3());
+      const sideSign = Math.sign(P.x - centreX) || 1;
+      const mine = [];
+      actor.group.traverse(o => {
+        if (!o.isMesh) return;
+        o.getWorldPosition(tmp);
+        // arm meshes sit OUTBOARD of the shoulder joint and in the upper half of the figure; the
+        // torso and legs are inboard of it, which is what the first filter (21 meshes) caught
+        if (tmp.distanceTo(P) > 0.85) return;
+        if (Math.sign(tmp.x - centreX) !== sideSign) return;
+        if (Math.abs(tmp.x - centreX) < Math.abs(P.x - centreX) * 0.92) return;
+        if (tmp.y < centreY) return;
+        mine.push(o);
+      });
+      if (!mine.length) { report.push(nm + ':no-meshes'); continue; }
+      const pivot = new THREE.Group();
+      actor.group.add(pivot);
+      pivot.position.copy(actor.group.worldToLocal(P.clone()));
+      pivot.updateMatrixWorld(true);
+      pivot.matrixAutoUpdate = true;
+      for (const m of mine) {
+        pivot.attach(m);
+        m.matrixAutoUpdate = true;      // the glb may ship baked matrices; force a rebuild
+        m.matrixWorldAutoUpdate = true; // and its world matrix is not being rebuilt from the parent
+        m.updateMatrix();
+        m.updateMatrixWorld(true);
+      }
+      pivot.updateMatrixWorld(true);
+      fetch('/__diag?' + encodeURIComponent('PIVOT ' + nm + ' kids=' + pivot.children.length + ' parentFixed=' + (pivot.parent && !pivot.parent.matrixAutoUpdate)));
+      const measure = () => { actor.group.updateMatrixWorld(true); return new THREE.Box3().setFromObject(pivot).min.y; };
+      { // instrument: what does one arm mesh do when the pivot turns?
+        const m0 = mine[0];
+        const chain = []; let q = m0; while (q && chain.length < 6) { chain.push((q.type || '?') + ':' + (q.name || '-')); q = q.parent; }
+        const w0 = m0.getWorldPosition(new THREE.Vector3());
+        pivot.rotation.z = 1.35; actor.group.updateMatrixWorld(true);
+        const w1 = m0.getWorldPosition(new THREE.Vector3());
+        pivot.rotation.z = 0; actor.group.updateMatrixWorld(true);
+        report.push('probe ' + chain.join('<') + ' world ' + w0.toArray().map(v => +v.toFixed(2)).join(',') + ' -> ' + w1.toArray().map(v => +v.toFixed(2)).join(','));
+      }
+      const y0 = measure();
+      let best = null;
+      for (const ax of ['x', 'y', 'z']) for (const sgn of [1, -1]) {
+        const save = pivot.rotation[ax];
+        pivot.rotation[ax] = sgn * 1.35;
+        const y = measure();
+        pivot.rotation[ax] = save;
+        if (!best || y < best.y) best = { ax, sgn, y };
+      }
+      if (best) {
+        pivot.rotation[best.ax] = best.sgn * 1.35;
+        report.push(nm + ' meshes=' + mine.length + ' axis=' + best.ax + ' sign=' + best.sgn + ' y ' + y0.toFixed(3) + '->' + best.y.toFixed(3));
+      }
+    }
+    fetch('/__diag?' + encodeURIComponent('ARMS ' + report.join(' | ')));
+  }
 } else {
   actor = BB.makeBlockActor(cfg, { height: Number(QS.get('vheight') || 2.0) });
 }
