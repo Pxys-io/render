@@ -51,3 +51,18 @@ construction and cannot open a gap.
 same direction - I look at what I just fixed instead of at what I did not think about. Every claim about
 a picture from here gets checked against the six faults above before it is made, and the drawing is put
 inside the real frame beside the rig before anything is called right.
+
+## The instruction that caused the loop
+
+Main, 09:48: the figure was made flat black on request, and that was the wrong call. THE QUIET HOUR's
+figures read at 800 px in a 960 frame because they are lit and they have internal edges - hair mass,
+collar, tunic edge, sleeve, skin against cloth. Those edges say "person" without the outline doing any
+work. Flatten the same body to one black fill and every edge disappears, so the outline has to carry the
+whole reading by itself, which a blocky body's outline cannot.
+
+**Acceptance test, revised:** not "does the black shape read as a person", but "does the lit figure read
+as a person in the frame beside the film's existing figures". `raw=1` on the render switch leaves the
+rig's own materials in place so the lit figure can be judged; the first frame in that mode shows the
+shirt, belt and trousers carrying the reading immediately, and shows two faults still to undo: the
+silhouette substitute skull is still in the scene (a black disc where the head should be) and the arms
+are the default pale material that main flagged in the Quiet Hour.

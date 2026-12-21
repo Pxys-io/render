@@ -741,7 +741,8 @@ if (QS.get('actor') === '1') {
   // black it out: the question is the outline, not the clothing
   const ink = new THREE.MeshBasicMaterial({ color: 0x050505 });
   const inkStd = new THREE.MeshStandardMaterial({ color: 0x090807, roughness: 0.92, metalness: 0.0 });
-  rig.root.traverse(o => { if (o.isMesh) { o.material = (QS.get('lit') === '1') ? inkStd : ink; o.castShadow = true; o.receiveShadow = true; } });
+  const keepMaterials = QS.get('raw') === '1';
+  rig.root.traverse(o => { if (o.isMesh && !keepMaterials) { o.material = (QS.get('lit') === '1') ? inkStd : ink; o.castShadow = true; o.receiveShadow = true; } });
   (window.__castSilhouette || []).forEach(m => { m.material = (QS.get('lit') === '1') ? inkStd : ink; });
   // the brush: a shaft from the hand to the wall, held level. In world metres, not rig units - the rig
   // root carries a scale, and anything parented to it inherits that scale.
