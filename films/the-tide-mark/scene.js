@@ -66,6 +66,22 @@ const quay = new THREE.Mesh(
 quay.position.set(0, -0.45, -4.4);
 quay.receiveShadow = true; scene.add(quay);
 
+// ---------------------------------------------------------------- his village (village=1)
+// BlockVillage Studio's buildVillage(), ported to src_shared/village.js, in place of the
+// hand-built wall and quay. The paint system is NOT touched in this pass: the wall is hidden,
+// not changed. Scale and position are query parameters so the fit is measured, not guessed.
+if (QS.get('village') === '1') {
+  const V = await import('/src_shared/village.js');
+  const v = V.buildVillage();
+  const vs = Number(QS.get('vscale') || 1.0);
+  v.group.scale.setScalar(vs);
+  v.group.position.set(Number(QS.get('vx') || 0), Number(QS.get('vy') || 0), Number(QS.get('vz') || -14));
+  scene.add(v.group);
+  wall.wall.group.visible = false;
+  quay.visible = false;
+  fetch('/__diag?' + encodeURIComponent('VILLAGE scale=' + vs + ' children=' + v.group.children.length));
+}
+
 const LAMP_X = 0.55;
 // the water, from the wall out to the camera: the hold is from the water side
 const water = new THREE.Mesh(
