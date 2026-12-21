@@ -368,3 +368,45 @@ The plate is 137 seconds over 91 shots, so a film is roughly seven and a half ho
 rate - not the one hour forty-five the per-frame figure implies on its own, because the builds do not
 disappear when frames are split across sessions. That is the number for the four-a-day question, and it says
 the renderer is not what stands between here and four films: a film is 91 shots and the judging is the cost.
+
+## The cast test still, measured (21 Dec, 09:00-09:35 run)
+
+The test: one figure at the height it will be seen, drawing a brush level, to answer main's acceptance
+question - does a silhouette read as a person doing a thing.
+
+**Verdict: it does not pass, and the reason is measured rather than argued.**
+
+| quantity | measured | a person |
+|---|---|---|
+| figure height in frame | 950 px of 1920 | - |
+| torso mesh (own geometry) | y 0.72-1.44 m, 0.425 m wide | - |
+| head (own geometry) | y 1.44-1.72 m, 0.286 m wide | ~0.155 m |
+| head width / body height | 0.166 | ~0.090 |
+| head width / torso width | 0.67 | ~0.35 |
+| shoulder joint from centre | 0.657 m (span 1.31 m) | ~0.45 m span |
+
+Control: the same rig at the same camera with the head hidden reads no worse as a bottle, so the head
+is not what is failing; the ratio of head width to torso width is. At 950 px the figure is a body with
+a head two-thirds the width of its torso, a torso of constant width from shoulder to hip, and a
+shoulder span 76 per cent of its height. That is a toy proportion, and at this size a toy proportion
+reads as an object. The rig is correct for the other films, where the figure is a fraction of this
+size in frame.
+
+**Faults found and fixed on the way, each one real:**
+1. No ground. The wall set is a wall standing in water; the figure's legs were under the water plane
+   and it read as a torso floating. A slip now stands at the wall foot (test-only geometry, behind
+   `actor=1`). Every one of the 35 people shots needs this to exist as a set item.
+2. The rig is built in 4.215 local units and was being placed at 4.215 m: the figure filled the frame.
+   Scaled from its own measured bounding box to 1.72 m, the same way `makeBlockActor` does it.
+3. `worldBox(rig.torso)` returned a box containing the head and both arms, because the rig parents the
+   neck and head under the torso. Measured from the torso's own mesh it is 0.425 m wide, not 0.798 m.
+   Any proportion measured off a group in this rig has to name its own meshes.
+4. The head was hidden and replaced by a rounded skull at the head's own centre (r 0.149 m) with a neck
+   from 1.411 to 1.488 m. It is in the scene at the right place; against a dark wall at night a black
+   head does not separate from the wall, which is the second half of why the outline stayed a bottle.
+
+**Not done, and named rather than guessed at:** the arm pose. `rightArm.sh.rotation.x = -1.15` is set
+and reads back as -1.15, but the arm does not swing forward in the frame. The brush was placed from the
+elbow's world position and lands at hand y 0.80 m, which is a hanging arm's hand height, not a raised
+one. So either the shoulder group's rotation is not reaching the limb meshes or the limb is parented
+somewhere that ignores it. Until that is settled the action has not been tested at all.

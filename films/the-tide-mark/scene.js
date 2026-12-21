@@ -663,6 +663,120 @@ export function placeCamera({ camZ = 9.2, camY = 1.72, fov = 30, lookY = 1.72, c
   cam.lookAt(lookX, lookY, 0);
 }
 
+// ---------------------------------------------------------------- the cast test
+// One silhouette, at the height it will be seen, drawing the brush level: the hardest of the six actions
+// the film needs, because it is the only one where a hand has to stay on a thing while the body moves.
+// Nothing here is a character pipeline - it is the existing blockbody rig, posed, and blacked out so the
+// only question the frame can answer is whether a silhouette reads as a person doing a thing.
+let castActor = null;
+if (QS.get('actor') === '1') {
+  const BB = await import('/src_shared/blockbody.js');
+  const base = { x: 0.35, z: 1.02, rotY: 180, skin: '#e0ac69', bottomColor: '#2b3a55', shoeColor: '#1e1e22',
+    shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: 'coat',
+    bodyShape: 'default', torsoW: 1.0, limbT: 1.0, bottom: 'pants', headShape: 'classicCyl',
+    hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: 'none', hatColor: '#2b2b30',
+    hatAccent: '#191919', accessory: 'none', mouthShape: 'serious', browShape: 'none', noseShape: 'none',
+    height: 1.72, headS: 1.0 };
+  const rig = BB.buildCharacterRig(base);
+  rig.root.updateMatrixWorld(true);
+  // the rig is built in the previous films' units, not metres: measure what came out and scale it to the
+  // height it will be seen at, the same way makeBlockActor does
+  let builtH = 0;
+  {
+    let lo = Infinity, hi = -Infinity;
+    rig.root.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+      lo = Math.min(lo, b.min.y); hi = Math.max(hi, b.max.y); } });
+    builtH = hi - lo;
+    if (builtH > 1e-6) rig.root.scale.multiplyScalar(1.72 / builtH);
+    rig.root.updateMatrixWorld(true);
+  }
+  // Main's three outline faults, fixed on the built rig: arms detached from the torso (a gap of wall
+  // between limb and body reads as a jug handle), a head that is a cylinder with a lip (the cap), and a
+  // flat shoulder line with no slope from neck to shoulder. All three are outline, so they are fixed on
+  // the outline: the arm blocks are pulled in until they overlap the torso, the head is replaced by a
+  // rounded crown with a neck under it, and the shoulder corners are bevelled down toward the neck.
+  // measure each part from its OWN meshes: the rig parents the neck and head under the torso, so a
+  // naive traverse of rig.torso returns a box that already contains the head and both arms
+  const worldBox = (group, ownOnly) => { const b = new THREE.Box3(); group.updateMatrixWorld(true);
+    group.traverse(o => { if (o.isMesh && o.visible && (!ownOnly || o.parent === group)) { o.geometry.computeBoundingBox();
+      b.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); return b; };
+  const torsoBox = worldBox(rig.torso, true);
+  const headBox = worldBox(rig.head);
+  // 1. arms in against the torso: shift each shoulder toward the body by 30 per cent of the arm width
+  [rig.leftArm, rig.rightArm].forEach(arm => {
+    const armBox = worldBox(arm.sh);
+    const armW = armBox.max.x - armBox.min.x;
+    const dir = Math.sign(arm.sh.position.x) || 1;
+    arm.sh.position.x -= dir * armW * 0.30;
+  });
+  // 2. a head that reads as a head: hide the cylinder, put a rounded crown with a neck under it
+  rig.head.traverse(o => { if (o.isMesh) o.visible = false; });
+  const headC = headBox.getCenter(new THREE.Vector3());
+  const headH = headBox.max.y - headBox.min.y, headW = Math.min(headBox.max.x - headBox.min.x, headBox.max.z - headBox.min.z);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(headW * 0.52, 24, 18), null);
+  skull.scale.set(1.0, headH / (headW * 1.04), 1.04);
+  skull.position.copy(headC);
+  const neckTop = headBox.min.y + headH * 0.18, neckBot = torsoBox.max.y - 0.03;
+  const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(headW * 0.34, headW * 0.40, Math.max(0.06, neckTop - neckBot), 18), null);
+  neckMesh.position.set(headC.x, (neckTop + neckBot) / 2, headC.z);
+  // 3. the shoulder line: bevel the two corners down toward the neck instead of a flat top
+  const shW = (torsoBox.max.x - torsoBox.min.x) * 0.30, shH = 0.10, shD = (torsoBox.max.z - torsoBox.min.z) * 0.94;
+  const shY = torsoBox.max.y - shH * 0.5;
+  const shoulders = [-1, 1].map(sd => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(shW, shH, shD), null);
+    m.position.set((torsoBox.min.x + torsoBox.max.x) / 2 + sd * (torsoBox.max.x - torsoBox.min.x) * 0.30, shY, headC.z);
+    m.rotation.z = sd * -0.30;
+    return m;
+  });
+  [skull, neckMesh, ...shoulders].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
+  window.__castSilhouette = [skull, neckMesh, ...shoulders];
+  // the arm up and forward, the elbow carrying the shaft, the body leaning in a little
+  rig.rightArm.sh.rotation.x = -1.15;
+  rig.rightArm.elbow.rotation.x = -0.55;
+  rig.leftArm.sh.rotation.x = -0.35;
+  rig.leftArm.elbow.rotation.x = -0.25;
+  rig.hips.rotation.x = 0.06;
+  rig.head.rotation.x = 0.12;
+  // black it out: the question is the outline, not the clothing
+  const ink = new THREE.MeshStandardMaterial({ color: 0x090807, roughness: 0.92, metalness: 0.0 });
+  rig.root.traverse(o => { if (o.isMesh) { o.material = ink; o.castShadow = true; o.receiveShadow = true; } });
+  (window.__castSilhouette || []).forEach(m => { m.material = ink; });
+  // the brush: a shaft from the hand to the wall, held level. In world metres, not rig units - the rig
+  // root carries a scale, and anything parented to it inherits that scale.
+  rig.root.updateMatrixWorld(true);
+  const hand = new THREE.Vector3();
+  rig.rightArm.elbow.getWorldPosition(hand);
+  hand.y -= 0.42; // down the forearm to the hand
+  const wallZ = 0.40;
+  const brushLen = Math.abs(hand.z - wallZ) + 0.10;
+  const brush = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.010, brushLen, 10), ink);
+  brush.rotation.x = Math.PI / 2;
+  brush.position.set(hand.x, hand.y, (hand.z + wallZ) / 2);
+  brush.castShadow = true;
+  scene.add(brush);
+  if (QS.get('diag') === '1') throw new Error('CASTDIAG ' + JSON.stringify({
+    builtH: +builtH.toFixed(3), scale: +rig.root.scale.x.toFixed(3), rootPos: rig.root.position.toArray().map(v => +v.toFixed(2)),
+    torso: [torsoBox.min.y, torsoBox.max.y, torsoBox.max.x - torsoBox.min.x].map(v => +v.toFixed(3)),
+    head: [headBox.min.y, headBox.max.y, headBox.max.x - headBox.min.x].map(v => +v.toFixed(3)),
+    headCentre: [headC.x, headC.y, headC.z].map(v => +v.toFixed(3)),
+    skullR: +(headW * 0.52).toFixed(3), neck: [+neckBot.toFixed(3), +neckTop.toFixed(3)],
+    hand: hand.toArray().map(v => +v.toFixed(2)), shoulderRotX: rig.rightArm.sh.rotation.x,
+    shPos: rig.rightArm.sh.position.toArray().map(v => +v.toFixed(3))
+  }));
+  // A slip for the figure to stand on. The wall set is a wall standing in water - there is no ground
+  // anywhere in it - so this is test-only geometry, added behind the same switch, to answer whether a
+  // person can stand at this wall at all. If the cast shots go ahead, the slip becomes a set item.
+  const slipMat = new THREE.MeshStandardMaterial({ color: 0x6f6a60, roughness: 0.95 });
+  const slip = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.52, 1.9), slipMat);
+  slip.position.set(0.35, 0.26, 1.05);
+  slip.receiveShadow = true; slip.castShadow = true;
+  scene.add(slip);
+  rig.root.position.y = 0.52;
+  scene.add(rig.root);
+  castActor = rig;
+}
+
 // ---------------------------------------------------------------- post
 // The grade the other films carry, on this film's own scene: a restrained bloom, a lift/gamma/gain
 // grade with a saturation trim, and SMAA last. This film had no chain at all, so these stills were
