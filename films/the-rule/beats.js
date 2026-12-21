@@ -62,7 +62,7 @@ function makeSign() {
   c.fillStyle = '#efe7d2'; c.fillRect(0, 0, 1024, 512);
   c.strokeStyle = '#2b2b2b'; c.lineWidth = 18; c.strokeRect(40, 40, 944, 432);
   c.fillStyle = '#242424';
-  c.font = 'bold 120px system-ui, sans-serif';
+  c.font = 'bold 96px system-ui, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText('NO RUNNING', 512, 256);
   const tex = new THREE.CanvasTexture(cv);
