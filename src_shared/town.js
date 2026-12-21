@@ -12,9 +12,28 @@ const BUILDING_FILES = [
   ...['a','b','c','d','e','f','g','h','i','j','k','l'].map(k => `/assets/town/city-suburban/building-type-${k}.glb`)
 ];
 const PROP_FILES = ['bench','chair','shelf-boxes','display-fruit','display-bread','shopping-basket','cash-register'].map(n => `/assets/town/props/${n}.glb`);
-// ground-floor shop fronts, from Kenney's building kit (glazing and door) and fantasy-town (banners)
+// ground-floor shop fronts, from Kenney's building kit: wide glazing and a door
 const SHOP_FILES = ['/assets/town/shopfront/wall-window-wide-square.glb', '/assets/town/shopfront/door-rotate-square-a.glb'];
-const BANNER_FILES = ['/assets/town/banner/banner-red.glb', '/assets/town/banner/banner-green.glb'];
+
+// A SHOP SIGN, painted, in the band between the glazing and the first floor. The hanging pennants that
+// stood here before were medieval festival flags and the loudest colour in the frame; a painted band
+// with an invented name is what this street would actually carry. Names are short, ordinary and a
+// little off, which is the register the street already speaks in.
+const SHOP_NAMES = ['HALIM', 'THE KETTLE', 'FINE CLOTH', 'NOOR', 'TIN & TAR', 'BAKER', 'RADIO', 'SALT',
+  'COPPER', 'MERCER', 'OYSTER', 'FIG', 'PLAIN DEAL', 'ALMOND', 'ANCHOR', 'SISTERS'];
+function signTexture(name) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#2f2a24'; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = '#efe7d6';
+  g.font = 'bold 62px Anton, Helvetica, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(name, 256, 68);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 4;
+  return t;
+}
 
 // the wall colours of the Poly Haven facades in assets/tex, as tints: beige, clay, brick, concrete, white
 const TINTS = [0xe6ddcf, 0xd9c7a7, 0xc8a98d, 0xb08a72, 0xcfd3d6, 0xe8dcc8, 0xa8a29a];
@@ -40,7 +59,7 @@ async function loadAll(loader, files) {
 // row. The camera looks in from +x/+z, so the arc covers the far side and both flanks.
 export async function loadTown(scene, opts = {}) {
   const loader = new GLTFLoader();
-  const [buildings, props, shop, banners] = await Promise.all([loadAll(loader, BUILDING_FILES), loadAll(loader, PROP_FILES), loadAll(loader, SHOP_FILES), loadAll(loader, BANNER_FILES)]);
+  const [buildings, props, shop] = await Promise.all([loadAll(loader, BUILDING_FILES), loadAll(loader, PROP_FILES), loadAll(loader, SHOP_FILES)]);
   const group = new THREE.Group();
   group.name = 'town';
   // Two rows: the inner row gives the square a wall of buildings, the outer row gives it a skyline
@@ -80,7 +99,7 @@ export async function loadTown(scene, opts = {}) {
       // Scaled against the villager (1.87 units): shopfront 2.4 tall, door 2.1, window 1.6.
       if (row.shop) {
         const win = shop[0] && shop[0].gltf.scene, door = shop[1] && shop[1].gltf.scene;
-        const ban = banners.length ? banners[placed % banners.length].gltf.scene : null;
+
         const fw = bb2.max.x - bb2.min.x, fd = bb2.max.z - bb2.min.z;
         const cx2 = (bb2.min.x + bb2.max.x) / 2, cz2 = (bb2.min.z + bb2.max.z) / 2;
         const nx = Math.sin(a), nz = Math.cos(a);              // the direction the front faces (to the square)
@@ -97,7 +116,14 @@ export async function loadTown(scene, opts = {}) {
           at(win, fw * 0.22, 0, 1.0, a + Math.PI);
         }
         if (door) at(door, 0, 0, 1.0, a + Math.PI);
-        if (ban) at(ban, 0, 2.9, 1.0, a + Math.PI);
+        // the painted band, across the grey strip between the glazing and the first floor
+        const band = new THREE.Mesh(
+          new THREE.PlaneGeometry(Math.min(fw * 0.34, 2.0), 0.5),
+          new THREE.MeshStandardMaterial({ map: signTexture(SHOP_NAMES[placed % SHOP_NAMES.length]), roughness: 0.85 })
+        );
+        band.rotation.y = a + Math.PI;
+        band.position.set(cx2 + nx * (fd / 2 + 0.12), 2.66, cz2 + nz * (fd / 2 + 0.12));
+        group.add(band);
       }
       // ONE KIT IS ONE WALL: tint each building from the Poly Haven facade palette already in the
       // repo, so the row is not one grey. The atlas stays; the colour multiplies it.

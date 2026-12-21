@@ -642,3 +642,26 @@ Final cost of the town as it stands: 252,104 triangles and 496.2 ms a frame with
 581.8 ms with it - 44,689 triangles (+17.7 per cent) and 85.6 ms a frame (+17.3 per cent) for 23
 buildings, 13 shop fronts and 6 props. Noted, not optimised: main's call at 20:16 is that the town is
 good enough to put a story in.
+
+## Painted sign bands, not pennants
+
+Main at 20:18: the red, green and yellow hanging flags above the shop fronts read as a medieval
+festival and were the loudest colour in the frame. They are out, and the banners are gone from the
+assets folder with them.
+
+In their place, a painted sign band across the grey strip between the glazing and the first floor:
+2.0 x 0.5 units, a canvas texture with an invented name in the register this street already speaks in
+- HALIM, THE KETTLE, FINE CLOTH, NOOR, TIN & TAR, BAKER, RADIO, SALT, COPPER, MERCER, OYSTER, FIG,
+PLAIN DEAL, ALMOND, ANCHOR, SISTERS. One band and one name per building on the inner row.
+
+The frame cost, measured three times each on the same frame, because one sample on this box is noise:
+
+| scene | runs | median |
+|---|---|---|
+| control, town off | 485.4, 461.5, 453.3 ms | 461.5 ms |
+| town, signs in | 678.3, 619.9, 615.5 ms | 619.9 ms |
+
+So 158.4 ms a frame (+34.3 per cent) for 23 buildings, 13 shop fronts with sign bands, and 6 props,
+43,417 triangles on top of the scene's 252,104. Earlier single samples read 496.2 and 581.8 ms for the
+same comparison, which is why the three-run median is the number to quote. Not optimised: main's call
+is that the town is good enough to put a story in.
