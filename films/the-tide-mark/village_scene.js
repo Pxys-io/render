@@ -36,7 +36,9 @@ if (QS.get('cloudup')) { for (const c of village.group.children) if (c.position 
 if (QS.get('clouds') !== 'off') { const cm = new THREE.MeshBasicMaterial({ color: 0xffffff }); let cn = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) c.traverse(o => { if (o.isMesh) { o.material = cm; cn++; } }); fetch('/__diag?' + encodeURIComponent('CLOUDS meshes=' + cn)); }
 if (QS.get('noclouds') === '1') { let n = 0; for (const c of village.group.children) if (c.position && c.position.y > 10) { c.visible = false; n++; } fetch('/__diag?' + encodeURIComponent('NOCLOUDS hidden=' + n)); }
 
-// SIX VILLAGERS OFF ONE BODY - main's wardrobe pass: coat colour, cuff, belt side, hair. No new geometry,
+// SIX VILLAGERS OFF ONE BODY. His sherbet wig is out of the six: its fit entry seats its crown at
+// 1.24 and on this head it hangs over the eyes (diag: browY 1.420, 2207 front verts lifted, and the
+// eyes still covered). It needs a fit of its own; straight, with a dark auburn, takes the sixth slot. - main's wardrobe pass: coat colour, cuff, belt side, hair. No new geometry,
 // no change to the body: the builder's own colour and hair fields do all of it.
 const WARDROBE = [
   { topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',   hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69' },
@@ -44,7 +46,7 @@ const WARDROBE = [
   { topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'dark_clip', hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
   { topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'twilight',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
   { topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'princess',  hairColor: '#6b4a2a', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
-  { topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'sherbet',   hairColor: '#7a4a2a', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
+  { topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight',  hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
 ];
 const WARD = QS.get('wardrobe') ? WARDROBE[Number(QS.get('wardrobe')) % WARDROBE.length] : null;
 
