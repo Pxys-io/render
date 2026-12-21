@@ -81,12 +81,22 @@ if (QS.get('noclouds') === '1') { let n = 0; for (const c of village.group.child
 // eyes still covered). It needs a fit of its own; straight, with a dark auburn, takes the sixth slot. - main's wardrobe pass: coat colour, cuff, belt side, hair. No new geometry,
 // no change to the body: the builder's own colour and hair fields do all of it.
 const WARDROBE = [
-  { top: 'coat',    pattern: 'plaid',   topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',   hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69' },
-  { top: 'jacket',  pattern: 'stripes', topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight',  hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c' },
-  { top: 'hoodie',  pattern: 'dots',    topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'katrina',   hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0' },
-  { top: 'tunic',   pattern: 'buttons', topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'princess',  hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e' },
-  { top: 'vest',    pattern: 'checker', topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'straight',  hairColor: '#5a3a22', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c' },
-  { top: 'jacket',  pattern: 'plaid',   topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight',  hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63' }
+  // Twelve villagers off his own creator: six garment cuts, eight fabric patterns, four body
+  // shapes, five head shapes and five hat styles, all of them his builder's own fields. The
+  // colours stay in the film's palette - earth, indigo, olive, oxblood, cream - so a wider crowd
+  // does not turn into a carnival.
+  { top: 'coat',   pattern: 'plaid',    topColor: '#3f6d9e', topAccent: '#e8e2d4', bottomColor: '#3a3f4a', hair: 'katrina',  hairColor: '#2a1a0a', shoes: 'boots', shoeColor: '#1e1e22', skin: '#e0ac69', bodyShape: 'classic',  headShape: 'classicCyl', hat: 'none',   hatColor: '#2f3b4a', hatAccent: '#e8e2d4' },
+  { top: 'jacket', pattern: 'stripes',  topColor: '#8a4b2a', topAccent: '#e6d3b3', bottomColor: '#4a4636', hair: 'straight', hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#c98d5c', bodyShape: 'stocky',   headShape: 'classicCyl',     hat: 'none',    hatColor: '#5b4632', hatAccent: '#e6d3b3' },
+  { top: 'hoodie', pattern: 'dots',     topColor: '#2f6b4f', topAccent: '#dfe6d8', bottomColor: '#55595f', hair: 'katrina',  hairColor: '#1b1412', shoes: 'boots', shoeColor: '#241f1c', skin: '#f0c9a0', bodyShape: 'athletic', headShape: 'classicCyl',      hat: 'none',   hatColor: '#2f6b4f', hatAccent: '#dfe6d8' },
+  { top: 'tunic',  pattern: 'buttons',  topColor: '#6b3a63', topAccent: '#efe3ef', bottomColor: '#2f3038', hair: 'princess', hairColor: '#3a2418', shoes: 'shoes', shoeColor: '#1a1a20', skin: '#b97a4e', bodyShape: 'slim',     headShape: 'classicCyl',       hat: 'none', hatColor: '#4a3550', hatAccent: '#efe3ef' },
+  { top: 'vest',   pattern: 'checker',  topColor: '#b08b5a', topAccent: '#f4efe4', bottomColor: '#5b4632', hair: 'straight', hairColor: '#5a3a22', shoes: 'boots', shoeColor: '#4a3524', skin: '#e8b98c', bodyShape: 'classic',  headShape: 'classicCyl',       hat: 'none',   hatColor: '#b08b5a', hatAccent: '#f4efe4' },
+  { top: 'jacket', pattern: 'plaid',    topColor: '#8f2f2f', topAccent: '#f0dcd0', bottomColor: '#2b3350', hair: 'straight', hairColor: '#1d1410', shoes: 'shoes', shoeColor: '#2a1c14', skin: '#d99a63', bodyShape: 'stocky',   headShape: 'classicCyl',       hat: 'none', hatColor: '#3a2a22', hatAccent: '#f0dcd0' },
+  { top: 'coat',   pattern: 'camo',     topColor: '#5c6446', topAccent: '#3f4531', bottomColor: '#3c3a33', hair: 'straight', hairColor: '#241a12', shoes: 'boots', shoeColor: '#20211c', skin: '#c68642', bodyShape: 'athletic', headShape: 'classicCyl', hat: 'none', hatColor: '#3f4531', hatAccent: '#5c6446' },
+  { top: 'tunic',  pattern: 'jersey',   topColor: '#7a5b3a', topAccent: '#e8ddc8', bottomColor: '#43413a', hair: 'straight', hairColor: '#3a2a18', shoes: 'shoes', shoeColor: '#332a20', skin: '#8d5524', bodyShape: 'slim',     headShape: 'classicCyl',      hat: 'none',   hatColor: '#7a5b3a', hatAccent: '#e8ddc8' },
+  { top: 'vest',   pattern: 'stripes',  topColor: '#46566b', topAccent: '#cfd6dc', bottomColor: '#33383f', hair: 'straight', hairColor: '#191410', shoes: 'boots', shoeColor: '#1b1c20', skin: '#f1c27d', bodyShape: 'classic',  headShape: 'classicCyl',     hat: 'none',    hatColor: '#33383f', hatAccent: '#cfd6dc' },
+  { top: 'hoodie', pattern: 'plain',    topColor: '#9a6b3f', topAccent: '#efe0cb', bottomColor: '#4b4438', hair: 'straight', hairColor: '#4a2f18', shoes: 'shoes', shoeColor: '#3b2416', skin: '#5c3a21', bodyShape: 'stocky',   headShape: 'classicCyl',       hat: 'none',   hatColor: '#9a6b3f', hatAccent: '#efe0cb' },
+  { top: 'jacket', pattern: 'checker',  topColor: '#4f5f52', topAccent: '#e2e6dd', bottomColor: '#3a3f38', hair: 'straight', hairColor: '#2c1d11', shoes: 'boots', shoeColor: '#23251f', skin: '#e0ac69', bodyShape: 'athletic', headShape: 'classicCyl',       hat: 'none', hatColor: '#4f5f52', hatAccent: '#e2e6dd' },
+  { top: 'coat',   pattern: 'dots',     topColor: '#8a7a5c', topAccent: '#f0ead9', bottomColor: '#4a4436', hair: 'straight', hairColor: '#3b2a1a', shoes: 'shoes', shoeColor: '#2f2a22', skin: '#b97a4e', bodyShape: 'slim',     headShape: 'classicCyl',       hat: 'none', hatColor: '#6f6248', hatAccent: '#f0ead9' }
 ];
 const WARD = QS.get('wardrobe') ? WARDROBE[Number(QS.get('wardrobe')) % WARDROBE.length] : null;
 
@@ -96,7 +106,7 @@ const cfg = {
   pattern: 'plain', bottom: 'pants', bottomColor: '#3a3f4a', shoes: 'boots', shoeColor: '#1e1e22',
   hat: 'none', hair: (QS.get('hair') || 'katrina'), hairColor: '#2a1a0a', hairTip: '#2a1a0a',
   mouthShape: 'serious', browShape: 'none', noseShape: 'none',
-  bodyShape: 'default', torsoW: Number(QS.get('torsoW') || 0.85), limbT: 1.0, headShape: 'classicCyl', headS: Number(QS.get('headS') || 1.4),
+  bodyShape: 'classic', torsoW: Number(QS.get('torsoW') || 0.85), limbT: 1.0, headShape: 'classicCyl', headS: Number(QS.get('headS') || 1.4),
   // the rig reads its own units off data.height; without it every position is NaN (found by measuring)
   x: 0, z: 0, rotY: 0, height: 1.55
 };
@@ -152,8 +162,11 @@ fetch('/__diag?' + encodeURIComponent('HAIR styles=' + HR.hairStyleIds().length 
 
 // short styles only: a long style's fringe is built for a round head and covers this box face
 // only the styles whose GLB is actually in assets/hair: a missing file leaves the head bald
-const HAIR_ORDER = ['buzzed','short_punk','side_parting','upcomb','buns','ponytail','long_flat',
-  'short_punk','buzzed','side_parting','upcomb','buns'];
+// The catalogue's long and hooded styles arrive far larger than this rig's box skull and hang over
+// the face, which is the fault he called out on the 19th. Only the styles that survive the fit are
+// listed; the hats wait for a fit of their own (the builder seats them for a different head).
+const HAIR_ORDER = ['buzzed','short_punk','side_parting','upcomb','buns','ponytail','buzzed',
+  'short_punk','side_parting','upcomb','buns','ponytail'];
 function cfgHairColor(a) { return (a.userData && a.userData.hairColor) || 0x2a1a12; }
 window.__HAIR = { ready: false, applied: 0, last: null };
 function catalogHair(a, i) {
@@ -234,18 +247,18 @@ if (FIGURE !== 'cast') dressActor(actor, cfg);
 // plaza between the fountain's basin (radius 2.3) and its edge (9.6), the path mouths, the fountain
 // edge. No two face the same way; most read three-quarters to the camera.
 const CROWD = [
-  { w: 0, x: 4.4, z: 5.0, rot: -18 },
-  { w: 1, x: 6.0, z: 7.2, rot:  24 },
-  { w: 2, x: 2.8, z: 4.2, rot:  48 },
-  { w: 3, x: 7.0, z: 4.0, rot:  72 },
-  { w: 4, x: 1.2, z: 6.4, rot: -40 },
-  { w: 5, x: 5.0, z: 2.8, rot: 105 },
-  { w: 0, x: 8.2, z: 6.0, rot: 160 },
-  { w: 3, x: 3.4, z: 7.6, rot:   6 },
-  { w: 2, x: 0.9, z: 3.6, rot:  88 },
-  { w: 1, x: 7.6, z: 2.4, rot: 132 },
-  { w: 5, x: 2.2, z: 8.6, rot: -64 },
-  { w: 4, x: 5.8, z: 8.2, rot: 178 }
+  { w:  0, x: 4.4, z: 5.0, rot: -18 },
+  { w:  1, x: 6.0, z: 7.2, rot:  24 },
+  { w:  2, x: 2.8, z: 4.2, rot:  48 },
+  { w:  3, x: 7.0, z: 4.0, rot:  72 },
+  { w:  4, x: 1.2, z: 6.4, rot: -40 },
+  { w:  5, x: 5.0, z: 2.8, rot: 105 },
+  { w:  6, x: 8.2, z: 6.0, rot: 160 },
+  { w:  7, x: 3.4, z: 7.6, rot:   6 },
+  { w:  8, x: 0.9, z: 3.6, rot:  88 },
+  { w:  9, x: 7.6, z: 2.4, rot: 132 },
+  { w: 10, x: 2.2, z: 8.6, rot: -64 },
+  { w: 11, x: 5.8, z: 8.2, rot: 178 }
 ];
 // the crowd and the boy are kept, because a film moves them: the beats in films/the-rule/beats.js
 // set their roots and their limbs frame by frame

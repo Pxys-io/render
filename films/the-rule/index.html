@@ -276,11 +276,17 @@
         const a2 = (pb.x1 - pb.x0) * (pb.y1 - pb.y0);
         if (a2 > maxOther) { maxOther = a2; maxOtherName = o.name || o.type; }
       });
+      // a subject that is not in the scene cannot be out of frame: the empty-square beat hides the
+      // crowd, and measuring a hidden actor's box failed the shot for a body nobody can see
+      let visible = true;
+      if (s.subject === 'boy' && A.boy) visible = A.boy.group.visible !== false;
+      else if (s.subject === 'crowd' && A.crowd) visible = A.crowd.some(a => a.group.visible !== false);
+      window.__SUBJVIS = visible;
       const inside = !!sbox && sbox.x0 >= 0.05 && sbox.x1 <= 0.95 && sbox.y0 >= 0.05 && sbox.y1 <= 0.95;
       const cxs = sbox ? (sbox.x0 + sbox.x1) / 2 : 0, cys = sbox ? (sbox.y0 + sbox.y1) / 2 : 0;
       const centred = !!sbox && cxs >= 0.333 && cxs <= 0.667 && cys >= 0.333 && cys <= 0.667;
       window.__SUBJGATE = { i: s.i, box: sbox, subjArea: +subjArea.toFixed(3), maxOther: +maxOther.toFixed(3),
-        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName };
+        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName, visible };
     }
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();

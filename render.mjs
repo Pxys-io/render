@@ -37,6 +37,7 @@ const browser = await puppeteer.launch({
          '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', '--hide-scrollbars']
 });
 const page = await browser.newPage();
+await page.setCacheEnabled(false);
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}`, { waitUntil: 'domcontentloaded' });
@@ -124,7 +125,9 @@ if (process.env.MID) {
 }
 if (process.env.SUBJ) {
   if (process.env.SUBJ === '2') console.log('subj', JSON.stringify(subjFrames));
-  const out = subjFrames.filter(b => !b.inside || !b.centred || b.bigger);
+  const out = subjFrames.filter(b => b.visible !== false && (!b.inside || !b.centred || b.bigger));
+  const skipped = subjFrames.filter(b => b.visible === false);
+  if (skipped.length) console.log('subject gate skipped (subject not in the scene):', skipped.length, 'frames');
   console.log('subject gate: fails in', out.length, 'of', subjFrames.length, 'frames', JSON.stringify(out.slice(0, 8)));
 }
 await browser.close();
