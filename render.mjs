@@ -123,6 +123,7 @@ if (process.env.MID) {
   console.log('one point clipped (not a fail) in', one.length, 'frames');
 }
 if (process.env.SUBJ) {
+  if (process.env.SUBJ === '2') console.log('subj', JSON.stringify(subjFrames));
   const out = subjFrames.filter(b => !b.inside || !b.centred || b.bigger);
   console.log('subject gate: fails in', out.length, 'of', subjFrames.length, 'frames', JSON.stringify(out.slice(0, 8)));
 }

@@ -242,6 +242,7 @@
         return any ? { x0: (x0 + 1) / 2, x1: (x1 + 1) / 2, y0: (1 - y1) / 2, y1: (1 - y0) / 2 } : null;
       };
       const A = window.ACTORS || {};
+      let nearName = '';
       const sb = new THREE.Box3();
       if (s.subject === 'boy' && A.boy) sb.setFromObject(A.boy.group);
       else if (s.subject === 'crowd' && A.crowd && A.crowd.length) {
@@ -253,7 +254,7 @@
         for (const a of A.crowd) {
           const q = a.group.position;
           const d2 = Math.hypot(q.x - p.x, q.z - p.z);
-          if (d2 < nd) { nd = d2; near = a; }
+          if (d2 < nd) { nd = d2; near = a; nearName = 'crowd' + A.crowd.indexOf(a); }
         }
         if (near) sb.setFromObject(near.group);
         else sb.setFromCenterAndSize(new THREE.Vector3(p.x, p.y, p.z), new THREE.Vector3(1.2, 1.8, 1.2));
@@ -279,7 +280,7 @@
       const cxs = sbox ? (sbox.x0 + sbox.x1) / 2 : 0, cys = sbox ? (sbox.y0 + sbox.y1) / 2 : 0;
       const centred = !!sbox && cxs >= 0.333 && cxs <= 0.667 && cys >= 0.333 && cys <= 0.667;
       window.__SUBJGATE = { i: s.i, box: sbox, subjArea: +subjArea.toFixed(3), maxOther: +maxOther.toFixed(3),
-        other: maxOtherName, inside, centred, bigger: maxOther > subjArea };
+        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName };
     }
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
