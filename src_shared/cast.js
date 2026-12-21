@@ -41,6 +41,9 @@ export async function loadCast(base = 'assets/cast/'){
 export function makeActor(key, opts = {}){
   const gltf = cache.get(key);
   if(!gltf) return null;
+  // asGiven: render the vendored model as it was delivered - the catalog hair stays visible and
+  // no built stand-in is added. Everything else in this function is a substitute for these nodes.
+  const asGiven = !!opts.asGiven;
   const model = gltf.scene.clone(true);
   model.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(model);
@@ -221,8 +224,10 @@ export function makeActor(key, opts = {}){
     })();
     const hoodMesh = new THREE.Mesh(hoodGeo, new THREE.MeshStandardMaterial({ color: 0x241812, roughness: 0.8, metalness: 0.02 }));
     hoodMesh.castShadow = true; hoodMesh.receiveShadow = true; hoodMesh.name = 'HairHood';
-    model.add(hoodMesh);
-    model.traverse(o => { if (o.isMesh && o !== hoodMesh && /hair/i.test(o.name || '')) o.visible = false; });
+    if (!asGiven) {
+      model.add(hoodMesh);
+      model.traverse(o => { if (o.isMesh && o !== hoodMesh && /hair/i.test(o.name || '')) o.visible = false; });
+    }
 
     // Hair has to be a distinctly darker value than the skin or it does not read as hair at all:
     // a shade of the face colour reads as a bald head with a band across it. Grey stays grey.
@@ -346,6 +351,12 @@ export function makeActor(key, opts = {}){
         o.geometry.computeVertexNormals();
         o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
       }
+    }
+    if (asGiven) {
+      // the vendored nodes win: drop the built hood and put the catalog hair back on
+      const hood0 = model.getObjectByName('HairHood');
+      if (hood0) hood0.visible = false;
+      model.traverse(o => { if (o.isMesh && /hair/i.test(o.name || '')) o.visible = true; });
     }
     const hairParts = [];
     const cap = null, fringeA = null, templeL = null, templeR = null, nape = null;

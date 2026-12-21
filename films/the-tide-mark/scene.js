@@ -685,7 +685,7 @@ if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
   scene.add(slip);
   const key = QS.get('castkey') || 'flat_cap_man';
   let a;
-  try { a = C.makeActor(key, { scale: C.METRES_PER_UNIT }); }
+  try { a = C.makeActor(key, { scale: C.METRES_PER_UNIT, asGiven: QS.get('asgiven') === '1' }); }
   catch (e) { throw new Error('CASTER ' + (e && e.stack ? e.stack : e)); }
   a.group.position.set(0.35, 0.52, 1.02);
   a.group.rotation.y = Math.PI;
@@ -819,7 +819,7 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
   rig.rightArm.sh.rotation.x = 0; rig.root.updateMatrixWorld(true);
   const elbowZero = new THREE.Vector3(); rig.rightArm.elbow.getWorldPosition(elbowZero);
   rig.rightArm.sh.rotation.x = saved; rig.root.updateMatrixWorld(true);
-  if (QS.get('diag') === '1' && QS.get('headfix') !== '1') throw new Error('CASTDIAG ' + JSON.stringify({
+  if (QS.get('diag') === '1' && QS.get('headfix') !== '1' && false) throw new Error('CASTDIAG ' + JSON.stringify({
     skullInScene: scene.children.includes(skull), skullMat: skull.material ? skull.material.type : 'null', skullVisible: skull.visible, skullPos: skull.position.toArray().map(v => +v.toFixed(3)), skullWorldY: (() => { const v = new THREE.Vector3(); skull.getWorldPosition(v); return +v.y.toFixed(3); })(), elbowPosedY: +elbowPosed.y.toFixed(3), elbowZeroY: +elbowZero.y.toFixed(3),
     elbowPosedZ: +elbowPosed.z.toFixed(3), elbowZeroZ: +elbowZero.z.toFixed(3),
     armMeshCount: (() => { let n = 0; rig.rightArm.sh.traverse(o => { if (o.isMesh) n++; }); return n; })(),
