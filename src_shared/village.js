@@ -187,12 +187,22 @@ export function buildVillage() {
       // Window cross mullions
       addBox(g, 0.84, 0.06, 0.21, trim || 0xf8fafc, wx, wy, d / 2 + 0.07);
       addBox(g, 0.06, 0.84, 0.21, trim || 0xf8fafc, wx, wy, d / 2 + 0.07);
-      // Window flower box
+      // Window flower box, on a sill that stands proud of the wall
+      addBox(g, 1.22, 0.09, 0.3, trim || 0xf8fafc, wx, wy - 0.5, d / 2 + 0.1);
       addBox(g, 1.06, 0.22, 0.34, 0x78350f, wx, wy - 0.62, d / 2 + 0.16);
       [-0.3, 0, 0.3].forEach((fx, fi) => {
         addSphere(g, 0.11, [0xf43f5e, 0xfacc15, 0xa855f7][fi], wx + fx, wy - 0.44, d / 2 + 0.18);
       });
     });
+    // HIS HOUSE, GIVEN DEPTH (main, 20:15): next to modelled buildings it read as cardboard. It keeps
+    // his own construction - the same stepped roof, the same window with its flower box - and gains
+    // the things that make a facade read at eye level: eaves that overhang the wall, a sill band under
+    // the windows, a canopy over the door and two steps up to it.
+    addBox(g, w + 1.1, 0.16, d + 1.1, roof, 0, 0.35 + h + 0.05, 0);            // eaves
+    addBox(g, w + 0.5, 0.12, d + 0.5, trim || 0xf8fafc, 0, 0.35 + h - 0.04, 0); // cornice
+    addBox(g, 1.9, 0.14, 0.8, roof, 0, 0.35 + 2.42, d / 2 + 0.34);              // door canopy
+    addBox(g, 1.75, 0.16, 0.55, 0x94a3b8, 0, 0.08, d / 2 + 0.42);               // step
+    addBox(g, 1.95, 0.16, 0.35, 0x94a3b8, 0, 0.24, d / 2 + 0.32);               // upper step
     // Stepped Lego Roof
     const layers = 4;
     for (let i = 0; i < layers; i++) {

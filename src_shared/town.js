@@ -5,8 +5,16 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const BUILDING_FILES = ['a','b','c','d','e','f','g','h','i','j','k'].map(k => `/assets/town/city-commercial/building-${k}.glb`);
+// Two kits, so the skyline is not one facade: commercial blocks with window grids, and the smaller
+// suburban houses. Both Kenney, CC0, credited.
+const BUILDING_FILES = [
+  ...['a','b','c','d','e','f','g','h','i','j','k'].map(k => `/assets/town/city-commercial/building-${k}.glb`),
+  ...['a','b','c','d','e','f','g','h','i','j','k','l'].map(k => `/assets/town/city-suburban/building-type-${k}.glb`)
+];
 const PROP_FILES = ['bench','chair','shelf-boxes','display-fruit','display-bread','shopping-basket','cash-register'].map(n => `/assets/town/props/${n}.glb`);
+
+// the wall colours of the Poly Haven facades in assets/tex, as tints: beige, clay, brick, concrete, white
+const TINTS = [0xffffff, 0xd9c7a7, 0xc8a98d, 0xb08a72, 0xcfd3d6, 0xe8dcc8, 0xa8a29a];
 
 const tris = (o) => {
   let n = 0;
@@ -32,35 +40,50 @@ export async function loadTown(scene, opts = {}) {
   const [buildings, props] = await Promise.all([loadAll(loader, BUILDING_FILES), loadAll(loader, PROP_FILES)]);
   const group = new THREE.Group();
   group.name = 'town';
-  const R = opts.radius ?? 21;
-  const from = THREE.MathUtils.degToRad(opts.from ?? 55);
-  const to = THREE.MathUtils.degToRad(opts.to ?? 305);
-  const n = opts.count ?? 14;   // repeats are allowed: a town has more than eleven buildings
+  // Two rows: the inner row gives the square a wall of buildings, the outer row gives it a skyline
+  // behind that. Each row has its own height band and its own depth jitter, and no building is the
+  // same model as the one placed before it, across both rows.
+  const rows = opts.rows ?? [
+    { radius: 21, count: 14, hMin: 5, hMax: 12, from: 55, to: 305 },
+    { radius: 31, count: 10, hMin: 9, hMax: 17, from: 40, to: 320 },
+  ];
   let placed = 0, last = -1;
-  for (let i = 0; i < n; i++) {
-    const jitter = ((i * 37) % 7 - 3) * 0.9;                   // -2.7..+2.7 units of depth, so the row is not a wall
-    const a = from + (to - from) * (i + 0.5) / n;
-    let pick = i % buildings.length;
-    if (pick === last) pick = (pick + 3) % buildings.length;   // no two of the same model side by side
-    last = pick;
-    const src = buildings[pick].gltf.scene;
-    const b = src.clone(true);
-    b.updateMatrixWorld(true);
-    const bb = box(b);
-    const h = bb.max.y - bb.min.y;
-    const target = 5 + ((i * 5) % 8);                          // 5..12, varied but deterministic
-    const s = h > 0.001 ? target / h : 1;
-    b.scale.setScalar(s);
-    b.updateMatrixWorld(true);
-    const bb2 = box(b);
-    b.position.set(
-      Math.sin(a) * (R + jitter) - (bb2.min.x + bb2.max.x) / 2,
-      -(bb2.min.y),
-      Math.cos(a) * (R + jitter) - (bb2.min.z + bb2.max.z) / 2
-    );
-    b.rotation.y = a + Math.PI;                                 // face the square
-    group.add(b);
-    placed++;
+  for (const row of rows) {
+    const R = row.radius, n = row.count;
+    const from = THREE.MathUtils.degToRad(row.from), to = THREE.MathUtils.degToRad(row.to);
+    for (let i = 0; i < n; i++) {
+      const jitter = ((i * 37) % 7 - 3) * 0.9;
+      const a = from + (to - from) * (i + 0.5) / n;
+      let pick = (placed * 5 + i) % buildings.length;
+      if (pick === last) pick = (pick + 3) % buildings.length;
+      last = pick;
+      const src = buildings[pick].gltf.scene;
+      const b = src.clone(true);
+      b.updateMatrixWorld(true);
+      const bb = box(b);
+      const h = bb.max.y - bb.min.y;
+      const target = row.hMin + ((i * 5) % Math.max(1, row.hMax - row.hMin + 1));
+      const s = h > 0.001 ? target / h : 1;
+      b.scale.setScalar(s);
+      b.updateMatrixWorld(true);
+      const bb2 = box(b);
+      b.position.set(
+        Math.sin(a) * (R + jitter) - (bb2.min.x + bb2.max.x) / 2,
+        -(bb2.min.y),
+        Math.cos(a) * (R + jitter) - (bb2.min.z + bb2.max.z) / 2
+      );
+      b.rotation.y = a + Math.PI;
+      // ONE KIT IS ONE WALL: tint each building from the Poly Haven facade palette already in the
+      // repo, so the row is not one grey. The atlas stays; the colour multiplies it.
+      const tint = TINTS[(placed * 3 + i) % TINTS.length];
+      b.traverse(m => {
+        if (!m.isMesh || !m.material) return;
+        m.material = m.material.clone();
+        if (m.material.color) m.material.color.multiply(new THREE.Color(tint));
+      });
+      group.add(b);
+      placed++;
+    }
   }
 
   // The four corners of the plaza, where his demo scene left flower cubes: a bench, a market table,
@@ -77,12 +100,12 @@ export async function loadTown(scene, opts = {}) {
     group.add(o);
     return o;
   };
-  put(prop('bench'), -4.8, 7.2, THREE.MathUtils.degToRad(18), 1.6);
-  put(prop('display-fruit'), 4.8, 7.2, THREE.MathUtils.degToRad(-24), 1.7);
-  put(prop('shelf-boxes'), 4.8, -7.2, THREE.MathUtils.degToRad(140), 1.5);
-  put(prop('chair'), -4.8, -7.2, THREE.MathUtils.degToRad(-120), 1.6);
-  put(prop('shopping-basket'), 3.4, 6.4, THREE.MathUtils.degToRad(40), 1.6);
-  put(prop('cash-register'), 5.6, 6.6, THREE.MathUtils.degToRad(-10), 1.6);
+  put(prop('bench'), -4.8, 7.2, THREE.MathUtils.degToRad(18), 0.85);
+  put(prop('display-fruit'), 4.8, 7.2, THREE.MathUtils.degToRad(-24), 0.95);
+  put(prop('shelf-boxes'), 4.8, -7.2, THREE.MathUtils.degToRad(140), 0.75);
+  put(prop('chair'), -4.8, -7.2, THREE.MathUtils.degToRad(-120), 0.85);
+  put(prop('shopping-basket'), 3.4, 6.4, THREE.MathUtils.degToRad(40), 0.8);
+  put(prop('cash-register'), 5.6, 6.6, THREE.MathUtils.degToRad(-10), 0.8);
 
   scene.add(group);
   const total = tris(group);

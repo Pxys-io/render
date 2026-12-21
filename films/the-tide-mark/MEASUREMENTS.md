@@ -599,3 +599,29 @@ Sixteen coloured boxes (four patches of four at the four corners of the plaza) w
 placeholders, not props. Removed from buildVillage. Real objects stand at those corners now: a bench,
 a market fruit display, a stack of crates and a chair, with a shopping basket and a till beside the
 table. Seven downloaded models, 2,279 triangles, listed in CREDITS.md.
+
+## Two rows, two kits, tinted: 43,365 triangles, 103.6 ms a frame
+
+Main's four faults at 20:15, and what each cost.
+
+The crowd came off the long wigs. dark_clip and twilight are out of the wardrobe table until their
+shell is right; the twelve villagers now wear katrina, straight and princess. A short-hair crowd reads
+better than eleven villagers and one black smear.
+
+One kit was one wall. A second kit (Kenney city-suburban, twelve models, 15,403 triangles) and a second
+row at radius 31 behind the inner row at 21, heights 5-12 inside and 9-17 outside, with depth jitter in
+both. Every building is tinted from the Poly Haven facade palette already in assets/tex - beige, clay,
+brick, concrete, white - which multiplies its atlas and breaks the grey.
+
+The props were the wrong scale. Bench 1.6 to 0.85, fruit display 1.7 to 0.95, crates 1.5 to 0.75, chair
+1.6 to 0.85, basket and till 1.6 to 0.8, against a villager 1.87 units tall.
+
+His house was flat. buildHouse now adds eaves that overhang the wall, a cornice, a sill under each
+window, a canopy over the door and two steps up to it. Same roof, same window, same flower box.
+
+| scene | triangles | render time, one frame |
+|---|---|---|
+| control, town off | 252,104 | 496.2 ms |
+| two rows, 24 buildings, 6 props | 295,469 | 599.8 ms |
+
+24 buildings and 6 props: 43,365 triangles (+17.2 per cent) and 103.6 ms a frame (+20.9 per cent).
