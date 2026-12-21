@@ -675,8 +675,10 @@ let castActor = null;
 if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
   const C = await import('/src_shared/cast.js');
   const H = await import('/src_shared/hair_real.js');
-  await H.loadHairLibrary('/assets/hair/');
-  await C.loadCast('/assets/cast/');
+  const hairN = await H.loadHairLibrary('/assets/hair/');
+  const castN = await C.loadCast('/assets/cast/');
+  // the numbers go to a file, not into a throw: a line either exists or it does not
+  fetch('/__diag?' + encodeURIComponent('CAST hairLibrary=' + hairN + ' castLoaded=' + castN));
   const slipMat = new THREE.MeshStandardMaterial({ color: 0x6f6a60, roughness: 0.95 });
   const slip = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.52, 1.9), slipMat);
   slip.position.set(0.35, 0.26, 1.05); slip.receiveShadow = true; slip.castShadow = true;
@@ -689,6 +691,23 @@ if (QS.get('actor') === '1' && QS.get('cast') === '1') { try {
   a.group.rotation.y = Math.PI;
   scene.add(a.group);
   if (C.seatNecks) C.seatNecks([a]);
+  {
+    a.group.updateMatrixWorld(true);
+    const rows = [];
+    a.group.traverse(o => {
+      if (!o.isMesh) return;
+      const n = (o.name || '').toLowerCase();
+      const bx = new THREE.Box3().setFromObject(o);
+      const floats = bx.min.y > 2.15;
+      if (!n.includes('hair') && !n.includes('hood') && !n.includes('head') && !floats) return;
+      const b = new THREE.Box3().setFromObject(o);
+      const sz = b.getSize(new THREE.Vector3());
+      rows.push(o.name + ' vis=' + o.visible + ' sc=' + o.scale.toArray().map(v => +v.toFixed(2)).join(',') +
+        ' size=' + [sz.x, sz.y, sz.z].map(v => +v.toFixed(2)).join(',') +
+        ' y=' + b.min.y.toFixed(2) + '..' + b.max.y.toFixed(2));
+    });
+    fetch('/__diag?' + encodeURIComponent('HEADMESH ' + rows.join(' || ')));
+  }
   if (QS.get('diag') === '1') {
     a.group.updateMatrixWorld(true);
     const bb = new THREE.Box3().setFromObject(a.group);
@@ -800,7 +819,7 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
   rig.rightArm.sh.rotation.x = 0; rig.root.updateMatrixWorld(true);
   const elbowZero = new THREE.Vector3(); rig.rightArm.elbow.getWorldPosition(elbowZero);
   rig.rightArm.sh.rotation.x = saved; rig.root.updateMatrixWorld(true);
-  if (QS.get('diag') === '1') throw new Error('CASTDIAG ' + JSON.stringify({
+  if (QS.get('diag') === '1' && QS.get('headfix') !== '1') throw new Error('CASTDIAG ' + JSON.stringify({
     skullInScene: scene.children.includes(skull), skullMat: skull.material ? skull.material.type : 'null', skullVisible: skull.visible, skullPos: skull.position.toArray().map(v => +v.toFixed(3)), skullWorldY: (() => { const v = new THREE.Vector3(); skull.getWorldPosition(v); return +v.y.toFixed(3); })(), elbowPosedY: +elbowPosed.y.toFixed(3), elbowZeroY: +elbowZero.y.toFixed(3),
     elbowPosedZ: +elbowPosed.z.toFixed(3), elbowZeroZ: +elbowZero.z.toFixed(3),
     armMeshCount: (() => { let n = 0; rig.rightArm.sh.traverse(o => { if (o.isMesh) n++; }); return n; })(),
