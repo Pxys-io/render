@@ -529,7 +529,7 @@ if (QS.get('pose') !== 'stand') {
 
 window.READY = true;
 window.SCENE = { skyReady: true, renderer, scene, THREE, cam };
-window.ACTORS = { crowd: crowdActors, boy: boyActor };
+window.ACTORS = { crowd: crowdActors, boy: boyActor, villager: actor };   // the single static villager is a character too, and it was the one standing in the lens
 
 window.SHOTNOW = (o = {}) => {
   cam.fov = o.fov ?? 38;

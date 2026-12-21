@@ -322,43 +322,35 @@
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
     window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
-    // CROWD CLEARANCE. A crowd member standing close to the lens hangs its hair into the top of the
-    // frame, and a member crossing the frame edge puts a slab of hair in the sky. That is placed,
-    // not framed, so no lens candidate clears it: cull the member per shot. Restore first, so a
-    // member culled for one shot is back for the next.
-    const A4 = window.ACTORS || {};
-    if (A4.crowd && A4.crowd.length) {
+    // NEAR-FRUSTUM CLEARANCE. A character close to the lens, or behind and above it with a long
+    // ponytail reaching forward, puts a black slab of hair in the sky. Distance in front of the lens
+    // does not catch that one, so the test is the box against the camera's own near frustum. The set
+    // is handed to BEAT, which runs on every animation frame: setting visible here alone does not
+    // survive the next frame, which is why an earlier version of this cull changed no picture.
+    {
       const THREE = window.SCENE.THREE, cam4 = window.SCENE.cam;
+      const A4 = window.ACTORS || {};
+      const chars = [];
+      if (A4.crowd) for (const a of A4.crowd) if (a.group) chars.push(a);
+      if (A4.boy && A4.boy.group) chars.push(A4.boy);
+      if (A4.villager && A4.villager.group) chars.push(A4.villager);
       cam4.updateMatrixWorld(true);
-      for (const a of A4.crowd) if (a.group) a.group.visible = true;
-      const dir4 = new THREE.Vector3(); cam4.getWorldDirection(dir4);
-      const drop = [];
-      let seen = 0;
-      for (const a of A4.crowd) {
-        if (!a.group) continue;
-        seen++;
+      const near4 = cam4.clone();
+      near4.far = 6.0;
+      near4.updateProjectionMatrix();
+      near4.updateMatrixWorld(true);
+      const fr = new THREE.Frustum().setFromProjectionMatrix(
+        new THREE.Matrix4().multiplyMatrices(near4.projectionMatrix, near4.matrixWorldInverse));
+      const cut = [];
+      for (const a of chars) {
+        if (s.subject === 'boy' && A4.boy === a) continue;      // never the shot's own subject
         const b = new THREE.Box3().setFromObject(a.group);
-        const c4 = b.getCenter(new THREE.Vector3());
-        const to = c4.clone().sub(cam4.position);
-        const along = to.dot(dir4);
-        if (along <= 0) continue;
-        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
-        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
-          const v = new THREE.Vector3(x, y, z).project(cam4);
-          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
-        }
-        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
-        if (bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1) continue;    // not in the picture at all
-        const edge = bx0 < 0.03 || bx1 > 0.97 || by0 < 0.03 || by1 > 0.97;
-        const lateral = to.clone().sub(dir4.clone().multiplyScalar(along)).length();
-        if (edge || (along < 3.2 && lateral < 1.6)) drop.push({ a, edge, along });
+        if (fr.intersectsBox(b)) cut.push(a);
       }
-      // never empty the crowd to save a frame: half of them stay whatever the measurement says
-      drop.sort((p, q) => (p.edge === q.edge) ? p.along - q.along : (p.edge ? -1 : 1));
-      let left = seen;
-      const floor = Math.ceil(seen * 0.5);
-      for (const d of drop) { if (left <= floor) break; d.a.group.visible = false; left--; }
-      window.__CULL = { i: s.i, seen, hidden: seen - left };
+      // never empty a crowd shot: keep at least half of them whatever the measurement says
+      if (s.subject === 'crowd' && cut.length > Math.floor(chars.length / 2)) cut.length = Math.floor(chars.length / 2);
+      window.__CULLSET = cut;
+      window.__CULL = { i: s.i, seen: chars.length, hidden: cut.length };
     }
     window.__MIDHITS = midProbe(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
     // WHERE THE SUBJECT ITSELF LANDS, and what else is bigger than it in the middle of the frame.

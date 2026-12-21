@@ -173,6 +173,9 @@ window.ACTORPOS = function () {
   const out = [];
   const b = boyOf(); if (b) out.push({ x: b.group.position.x, z: b.group.position.z });
   for (const a of crowdOf()) if (a.group.visible) out.push({ x: a.group.position.x, z: a.group.position.z });
+  // the clearance set from the last frame is re-applied here, because this runs on every animation
+  // frame and a visibility set anywhere else is undone by the next one
+  if (window.__CULLSET) for (const a of window.__CULLSET) if (a.group) a.group.visible = false;
   return out;
 };
 

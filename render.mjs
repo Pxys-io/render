@@ -40,7 +40,8 @@ const page = await browser.newPage();
 await page.setCacheEnabled(false);
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}`, { waitUntil: 'domcontentloaded' });
+await page.setCacheEnabled(false);
+await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}&cb=${Date.now()}`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout: 120000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
