@@ -266,10 +266,14 @@
       // the variant decides where the search starts, so six framings stay six framings
       const base = (r.a * Math.PI) / 180 + (s.v % 6) * (Math.PI / 6);
       const rad = s.subject === 'sign' ? 10.0 : 8.6;
-      for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad, r.h);
-      // one ring is not enough when a shot's whole neighbourhood is lamp posts and crowd: two more
-      // rings at a nearer and a farther radius, same twelve angles, before any fallback.
-      if (!chosen) for (const rad2 of [7.2, 9.8]) for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad2, r.h);
+      // The ring search used to try one lens height, and a post that crosses the middle third at
+      // head height is exactly what a single height cannot see past. Radii and heights both widen:
+      // a lower or higher lens is still the same shot, and the gate decides.
+      for (const rad2 of [rad, 7.2, 9.8, 6.4, 11.2]) {
+        for (const h2 of [r.h, r.h + 0.45, r.h - 0.35]) {
+          for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad2, h2);
+        }
+      }
       // Nothing in the rings passed. The old fallback took the base angle without measuring it, and
       // that is how shot 23 ended up with a building wall across the right two fifths of the frame:
       // the gate rejected every candidate, then the fallback ignored the gate. Choose the least-bad
