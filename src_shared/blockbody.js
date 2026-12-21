@@ -986,6 +986,10 @@ function buildCharacterRig(data) {
   return { root, hips, torso, neck, head, leftArm, rightArm, leftLeg, rightLeg, markers, baseHipsY: 1.05 * data.height };
 }
 
+// The app fills this cache in initRealHairWigs(), which the port dropped. Same class as the cast's
+// missing lines: the wigs exist and never arrive. setRealHair is that wiring, nothing more.
+export function setRealHair(key, wig) { realHairCache[key] = wig; }
+export function realHairKeys() { return Object.keys(realHairCache); }
 export { buildCharacterRig, makeHeadGeo, makeBevelBoxGeo, makeFabricTexture, makeFaceTexture, buildHairMesh, buildHatMesh };
 
 // ---------------------------------------------------------------------------------------------

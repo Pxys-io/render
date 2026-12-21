@@ -26,13 +26,70 @@ scene.add(village.group);
 const cfg = {
   name: 'villager', skin: '#e0ac69', top: 'coat', topColor: '#3f6d9e', topAccent: '#e8e2d4',
   pattern: 'plain', bottom: 'pants', bottomColor: '#3a3f4a', shoes: 'boots', shoeColor: '#1e1e22',
-  hat: 'none', hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a',
+  hat: 'none', hair: (QS.get('hair') || 'katrina'), hairColor: '#2a1a0a', hairTip: '#2a1a0a',
   mouthShape: 'serious', browShape: 'none', noseShape: 'none',
   bodyShape: 'default', torsoW: 1.0, limbT: 1.0, headShape: 'classicCyl', headS: 1.0,
   // the rig reads its own units off data.height; without it every position is NaN (found by measuring)
   x: 0, z: 0, rotY: 0, height: 1.55
 };
-const actor = BB.makeBlockActor(cfg, { height: Number(QS.get('vheight') || 2.0) });
+// his real wigs: the app embeds them in REAL_HAIR_ASSETS and fits each one by a table it calls
+// mathematically verified. The port dropped initRealHairWigs, so the villagers were bald; this is
+// that function's wiring, with his fit table and his anchoring (translate to the crown, uniform
+// scale, no vertex warp).
+const FIGURE = QS.get('figure') || 'block';
+if (FIGURE === 'block') {
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const gl = new GLTFLoader();
+  const WIG_FITS = {
+    katrina:   { targetW: 1.02, crownY: 0.56, zOff: 0.06, xOff:  0.00 },
+    dark_clip: { targetW: 1.00, crownY: 0.52, zOff: 0.06, xOff:  0.00 },
+    twilight:  { targetW: 1.02, crownY: 0.58, zOff: 0.10, xOff:  0.00 },
+    straight:  { targetW: 1.02, crownY: 0.58, zOff: 0.08, xOff:  0.00 },
+    sherbet:   { targetW: 1.02, crownY: 1.24, zOff: 0.10, xOff: -0.06 },
+    princess:  { targetW: 1.06, crownY: 0.70, zOff: 0.05, xOff:  0.00 }
+  };
+  let loadedWigs = 0;
+  await Promise.all(Object.entries(WIG_FITS).map(async ([key, fit]) => {
+    try {
+      const g = await gl.loadAsync('/assets/hair_app/' + key + '.glb');
+      let mesh = null;
+      g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
+      if (!mesh) return;
+      const tex = await new THREE.TextureLoader().loadAsync('/assets/hair_app/' + key + '.png');
+      tex.flipY = false;
+      if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      const geo = mesh.geometry.clone();
+      geo.computeBoundingBox();
+      const bb = geo.boundingBox;
+      const sx = Math.max(0.001, bb.max.x - bb.min.x);
+      const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+      const sc = fit.targetW / sx;
+      geo.translate(-cx, -bb.max.y, -cz);
+      geo.scale(sc, sc, sc);
+      geo.translate(fit.xOff || 0, fit.crownY, fit.zOff);
+      geo.computeVertexNormals();
+      BB.setRealHair(key, { geo, tex, scale: 1.0, yOff: 0.0, zOff: 0.0 });
+      loadedWigs++;
+    } catch (e) { console.warn('wig ' + key + ' failed', e.message); }
+  }));
+  fetch('/__diag?' + encodeURIComponent('WIGS loaded=' + loadedWigs + ' cache=' + BB.realHairKeys().join(',')));
+}
+
+let actor;
+if (FIGURE === 'cast') {
+  // the ten catalog models he gave, at the same 2.0-unit height as the builder's villager
+  const C = await import('/src_shared/cast.js');
+  await C.loadCast('/assets/cast/');
+  const key = QS.get('castkey') || 'ginger_woman';
+  actor = C.makeActor(key, { scale: C.CAST_SCALE, asGiven: QS.get('asgiven') === '1' });
+  // the catalog rig rests in a T-pose; the builder's villager walks. Bring the arms down so the two
+  // frames are compared as figures, not as one posed and one not.
+  if (actor.armL) actor.armL.rotation.x = 1.35;
+  if (actor.armR) actor.armR.rotation.x = 1.35;
+} else {
+  actor = BB.makeBlockActor(cfg, { height: Number(QS.get('vheight') || 2.0) });
+}
 actor.group.position.set(Number(QS.get('vx') || 1.2), 0, Number(QS.get('vz') || 3.2));
 actor.group.rotation.y = THREE.MathUtils.degToRad(Number(QS.get('vrot') || -140));
 scene.add(actor.group);
