@@ -60,22 +60,22 @@ function makeSign() {
   cv.width = 1024; cv.height = 512;
   const c = cv.getContext('2d');
   c.fillStyle = '#efe7d2'; c.fillRect(0, 0, 1024, 512);
-  c.strokeStyle = '#2b2b2b'; c.lineWidth = 18; c.strokeRect(24, 24, 976, 464);
+  c.strokeStyle = '#2b2b2b'; c.lineWidth = 18; c.strokeRect(40, 40, 944, 432);
   c.fillStyle = '#242424';
-  c.font = 'bold 168px system-ui, sans-serif';
+  c.font = 'bold 120px system-ui, sans-serif';
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText('NO RUNNING', 512, 256);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   const g = new THREE.Group();
-  const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 0.09),
+  const board = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.6, 0.09),
     [0, 0, 0, 0, 0, 0].map(() => new THREE.MeshStandardMaterial({ color: 0xd9cfb6, roughness: 0.9 })));
   g.add(board);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3),
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.6),
     new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }));
   face.position.z = 0.05;
   g.add(face);
-  for (const dx of [-0.9, 0.9]) {
+  for (const dx of [-1.4, 1.4]) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.9, 8),
       new THREE.MeshStandardMaterial({ color: 0x6b543c, roughness: 0.95 }));
     post.position.set(dx, -1.35, 0);

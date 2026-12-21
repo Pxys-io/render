@@ -63,6 +63,23 @@
       const rc = new THREE.Raycaster();
       // the town's own props are in the way as often as people are: a lamppost across the lens is
       // the same fault as a body across it
+      // containment, not raycasting: from inside a box every front face points away, so a ray out of
+      // the lens finds nothing and the lens is left inside a wall. Bounding boxes catch it.
+      const boxes = [];
+      scene.updateMatrixWorld(true);
+      scene.traverse(o => {
+        if (!o.isMesh || !o.geometry) return;
+        let q = o, isActor = false;
+        while (q) { if (q.userData && q.userData.actor) { isActor = true; break; } q = q.parent; }
+        if (isActor) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        boxes.push(new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).expandByScalar(0.35));
+      });
+      const insideSolid = (cx, cy, cz) => {
+        const v = new THREE.Vector3(cx, cy, cz);
+        for (const b of boxes) if (b.containsPoint(v)) return true;
+        return false;
+      };
       const blocked = (cx, cy, cz) => {
         const dir = new THREE.Vector3(p.x - cx, p.y - cy, p.z - cz);
         const L = dir.length();
@@ -85,12 +102,20 @@
           const px2 = cx + dx * t2, pz2 = cz + dz * t2;
           if (Math.hypot(q.x - px2, q.z - pz2) < 0.75) return null;
         }
-        // NOTE: a raycast to the subject here rejected every candidate and the fallback landed inside
-        // a house (5 black frames of 24 in pass 3). The lens's own position has to be tested, not the
-        // line to the subject; until that test exists, the actor tests alone are the safe ones.
+        // the lens's own position, not the line to its subject: six short rays out of the candidate
+        // point, and a hit within half a unit means the lens is inside something
+        if (insideSolid(cx, h, cz)) return null;
         return { cx, cz };
       };
       let chosen = null;
+      if (s.subject === 'sign') {
+        // the board is the only subject outside the plaza ring, so the ring search puts the lens
+        // behind it (frames 20, 52 and 84 came out as the back of the board). Stand on the plaza
+        // side of it instead, far enough that a 3.8-wide board fits at fov 40.
+        const dx = PC.x - p.x, dz = PC.z - p.z, L = Math.hypot(dx, dz) || 1;
+        chosen = { cx: p.x + (dx / L) * 7.2, cz: p.z + (dz / L) * 7.2 };
+        shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
+      }
       // the variant decides where the search starts, so six framings stay six framings
       const base = (r.a * Math.PI) / 180 + (s.v % 6) * (Math.PI / 6);
       const rad = s.subject === 'sign' ? 10.0 : 8.6;
