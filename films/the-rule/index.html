@@ -153,6 +153,14 @@
         // whole - hiding the wig alone leaves a bald head at the edge and reads as a mistake
         if (inFrame && (bx0 < 0.10 || bx1 > 0.90 || by0 < 0.10 || by1 > 0.98)) { g.visible = false; cutChars++; }
     };
+      // 1d. HAIR THAT IS NOT ON A HEAD. Four meshes named Hair in this village sit at a fixed height
+      // (bottom y=1.77) whatever figure stands under them, so at t=16-18 the wig hangs in the air over
+      // the shopfront and at t=70, 82 and 84 it floats against the sky with nobody beneath it. Hiding
+      // them leaves the figure under them bald, which reads in this style; a wig in the sky does not.
+      let cutHair = 0;
+      sc5.traverse(o => {
+        if (o.isMesh && /^hair$/i.test(o.name || '') && o.visible) { o.visible = false; cutHair++; }
+      });
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
       const rc5 = new T5.Raycaster();
@@ -247,7 +255,7 @@
         if (bx1 < 0 || bx0 > 0.30 || by1 < 0.30 || by0 > 0.80) return;
         o.visible = false; cutSlab++;
       });
-      window.__CLEAR = { cutChars, cutScenery, cutGreen, cutPosts, cutSlab };
+      window.__CLEAR = { cutHair, cutChars, cutScenery, cutGreen, cutPosts, cutSlab };
       if (window.__PROBEOFF) delete window.__CLEAR;
   };
 
