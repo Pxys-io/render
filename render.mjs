@@ -11,6 +11,7 @@ const START = Number(process.env.START ?? 0);
 const END = Number(process.env.END ?? 3072);
 const FPS = Number(process.env.FPS ?? 24);
 const OUT = path.resolve(ROOT, process.env.OUT ?? 'frames');
+const PAGE = process.env.PAGE ?? 'index.html';   // the film's page, not a fixed one
 const POST = process.env.POST ?? '1';
 const AA = process.env.AA ?? '1';
 const BUDGET = Number(process.env.BUDGET ?? 0);   // seconds of rendering; stop cleanly before the call is killed
@@ -37,7 +38,7 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/index.html?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}`, { waitUntil: 'domcontentloaded' });
+await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout: 120000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }

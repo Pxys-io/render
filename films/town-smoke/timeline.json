@@ -1,0 +1,10 @@
+{
+  "fps": 24,
+  "total": 4,
+  "shots": [
+    { "i": 0, "name": "town#0", "base": "town", "v": 0, "start": 0, "end": 4, "dur": 4, "subject": "town", "note": "pipeline smoke test: four seconds of the town, camera moving" }
+  ],
+  "lines": [
+    { "stress": false, "words": [ { "text": "TOWN", "start": 1.0, "end": 2.4 } ] }
+  ]
+}

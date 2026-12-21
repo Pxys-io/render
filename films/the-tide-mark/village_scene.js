@@ -373,7 +373,7 @@ if (QS.get('pose') !== 'stand') {
 }
 
 window.READY = true;
-window.SCENE = { skyReady: true };
+window.SCENE = { skyReady: true, renderer, scene, THREE };
 
 window.SHOTNOW = (o = {}) => {
   cam.fov = o.fov ?? 38;

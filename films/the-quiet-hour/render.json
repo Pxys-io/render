@@ -1,0 +1,10 @@
+{
+  "page": "index.html",
+  "timeline": "timeline.json",
+  "voice_lines": "films/the-quiet-hour/voice_lines.wav",
+  "voice_mix": "films/the-quiet-hour/voice_mix.wav",
+  "captions": "quiet-hour.ass",
+  "output": "the-quiet-hour.mp4",
+  "caption_at": 19.5,
+  "audio": "master"
+}

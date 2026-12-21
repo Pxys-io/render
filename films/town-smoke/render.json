@@ -1,0 +1,10 @@
+{
+  "page": "films/town-smoke/index.html",
+  "timeline": "films/town-smoke/timeline.json",
+  "voice_lines": "",
+  "voice_mix": "",
+  "captions": "town-smoke.ass",
+  "output": "town-smoke.mp4",
+  "caption_at": 1.6,
+  "audio": "none"
+}

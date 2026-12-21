@@ -1,10 +1,26 @@
 name: render
 
+# ONE WORKFLOW, ANY FILM. A film is a folder: films/<slug>/render.json names its page, timeline,
+# voice, captions and output. Nothing about a particular film lives in this file, so a new film is a
+# config change and not a code change - which is the only way four films a day is possible.
+#
+#   tag:  git tag render-town-smoke && git push origin render-town-smoke   (slug = the tag's tail)
+#   or:   workflow_dispatch with film=<slug>, and any path overridden by an input
 on:
   push:
     tags:
       - 'render*'
   workflow_dispatch:
+    inputs:
+      film:       { description: 'film slug under films/ (blank = read from the tag)', required: false, default: '' }
+      page:       { description: 'page to render (blank = the film config)', required: false, default: '' }
+      timeline:   { description: 'timeline path (blank = the film config)', required: false, default: '' }
+      voice_lines: { description: 'voice lines wav (blank = the film config)', required: false, default: '' }
+      voice_mix:  { description: 'voice mix wav (blank = the film config)', required: false, default: '' }
+      captions:   { description: 'ass file (blank = the film config)', required: false, default: '' }
+      output:     { description: 'mp4 name (blank = the film config)', required: false, default: '' }
+      caption_at: { description: 'second of the film where the caption gate looks (blank = config)', required: false, default: '' }
+      audio:      { description: 'master | none (blank = the film config)', required: false, default: '' }
 
 permissions:
   contents: write
@@ -13,10 +29,19 @@ env:
   SHARD_FRAMES: 48
 
 jobs:
-  # the expected length lives in timeline.json and nowhere else
+  # the film's own config, and the expected length, both resolved once
   setup:
     runs-on: ubuntu-latest
     outputs:
+      slug: ${{ steps.f.outputs.slug }}
+      page: ${{ steps.f.outputs.page }}
+      timeline: ${{ steps.f.outputs.timeline }}
+      voice_lines: ${{ steps.f.outputs.voice_lines }}
+      voice_mix: ${{ steps.f.outputs.voice_mix }}
+      captions: ${{ steps.f.outputs.captions }}
+      output: ${{ steps.f.outputs.output }}
+      caption_at: ${{ steps.f.outputs.caption_at }}
+      audio: ${{ steps.f.outputs.audio }}
       frames: ${{ steps.t.outputs.frames }}
       seconds: ${{ steps.t.outputs.seconds }}
     steps:
@@ -24,13 +49,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Resolve the film
+        id: f
+        run: |
+          # a dispatch input wins; otherwise a render-<slug> tag names the film; otherwise the default
+          SLUG="${{ github.event.inputs.film }}"
+          if [ -z "$SLUG" ]; then
+            case "${{ github.ref_name }}" in
+              render-*) C="${GITHUB_REF_NAME#render-}"; if [ -d "films/$C" ]; then SLUG="$C"; fi ;;
+            esac
+          fi
+          [ -z "$SLUG" ] && SLUG="the-quiet-hour"
+          echo "film: $SLUG"
+          node tools/filmcfg.mjs --slug "$SLUG" \
+            --page "${{ github.event.inputs.page }}" \
+            --timeline "${{ github.event.inputs.timeline }}" \
+            --voice_lines "${{ github.event.inputs.voice_lines }}" \
+            --voice_mix "${{ github.event.inputs.voice_mix }}" \
+            --captions "${{ github.event.inputs.captions }}" \
+            --output "${{ github.event.inputs.output }}" \
+            --caption_at "${{ github.event.inputs.caption_at }}" \
+            --audio "${{ github.event.inputs.audio }}" >> "$GITHUB_OUTPUT"
+
       # SECONDS is a bash builtin that counts this shell's own uptime: `eval` sets its base and
       # $SECONDS then reads elapsed time, so "seconds=$SECONDS" published 0 and the compose job
       # mastered a zero-second film. Read the numbers from the timeline as data instead.
       - name: Read the length from the timeline
         id: t
         run: |
-          J=$(node tools/expected.mjs --json)
+          J=$(node tools/expected.mjs --timeline "${{ steps.f.outputs.timeline }}" --film "${{ steps.f.outputs.slug }}" --json)
           FRAMES=$(printf '%s' "$J" | jq -r .frames)
           FPS=$(printf '%s' "$J" | jq -r .fps)
           # the audio must be exactly as long as the picture: a shorter track gets padded with
@@ -75,7 +123,7 @@ jobs:
           if [ "$START" -ge "$TOTAL" ]; then echo "shard ${{ matrix.shard }}: past the end of the film, nothing to render"; exit 0; fi
           if [ "$END" -gt "$TOTAL" ]; then END=$TOTAL; fi
           echo "shard ${{ matrix.shard }}: frames $START..$((END-1)) of $TOTAL"
-          START=$START END=$END FPS=24 AA=0 POST=0 STRICT=0 node render.mjs
+          START=$START END=$END FPS=24 AA=0 POST=0 STRICT=0 PAGE="${{ needs.setup.outputs.page }}" node render.mjs
 
       # a page that throws still screenshots: black, white and one-colour frames all
       # fail here, so a green shard cannot hide a film made of blank frames
@@ -127,30 +175,37 @@ jobs:
 
       - name: Master the audio
         run: |
-          pip install --quiet numpy
           # FILM_SECONDS, not SECONDS: SECONDS is a bash builtin that counts this shell's own
           # uptime, so "$SECONDS" in a run step is a small integer and not the film's length
-          # the end card's start comes from the timeline, not from "total minus four": the audio is built
-          # half a second past the picture, so subtracting four put the bell half a second late
-          ENDCARD=$(node tools/expected.mjs --json | jq -r .endcard)
-          bash tools/master_audio.sh films/the-quiet-hour/voice_lines.wav films/the-quiet-hour/voice_mix.wav "$FILM_SECONDS" "$ENDCARD"
+          if [ "${{ needs.setup.outputs.audio }}" = "none" ]; then
+            # a film with no narration still needs a track the length of the picture, or the
+            # audio-duration gate has nothing to measure
+            ffmpeg -y -v error -f lavfi -i anullsrc=r=48000:cl=stereo -t "$FILM_SECONDS" "${{ needs.setup.outputs.voice_mix }}"
+            echo "no narration: a silent track of $FILM_SECONDS s"
+          else
+            # the end card's start comes from the timeline, not from "total minus four": the audio is
+            # built half a second past the picture, so subtracting four put the bell half a second late
+            ENDCARD=$(node tools/expected.mjs --timeline "${{ needs.setup.outputs.timeline }}" --film "${{ needs.setup.outputs.slug }}" --json | jq -r .endcard)
+            bash tools/master_audio.sh "${{ needs.setup.outputs.voice_lines }}" "${{ needs.setup.outputs.voice_mix }}" "$FILM_SECONDS" "$ENDCARD"
+          fi
 
       - name: Build the caption track
-        run: node tools/make_ass.mjs timeline.json quiet-hour.ass
+        run: node tools/make_ass.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.captions }}"
 
       - name: Encode with the captions burned in
         run: |
-          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i films/the-quiet-hour/voice_mix.wav \
-            -vf "subtitles=quiet-hour.ass:fontsdir=fonts" \
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i "${{ needs.setup.outputs.voice_mix }}" \
+            -vf "subtitles=${{ needs.setup.outputs.captions }}:fontsdir=fonts" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest the-quiet-hour.mp4
-          ls -lh the-quiet-hour.mp4
+            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest "${{ needs.setup.outputs.output }}"
+          ls -lh "${{ needs.setup.outputs.output }}"
 
       # a gate that never fires is not a gate: pull a frame where a word is on screen and prove
       # the caption is in the picture, not just in the DOM where it used to live
       - name: Prove a caption is burned in
         run: |
-          ffmpeg -v error -y -ss 19.5 -i the-quiet-hour.mp4 -frames:v 1 /tmp/capcheck.png
+          AT="${{ needs.setup.outputs.caption_at }}"
+          ffmpeg -v error -y -ss "$AT" -i "${{ needs.setup.outputs.output }}" -frames:v 1 /tmp/capcheck.png
           node -e '
             const fs=require("fs");
             const {execSync}=require("child_process");
@@ -169,7 +224,10 @@ jobs:
 
       # the cut has to describe itself before it can be called encoded
       - name: Verify the cut against the timeline
-        run: node tools/verify_mp4.mjs the-quiet-hour.mp4
+        run: |
+          STARTS="films/${{ needs.setup.outputs.slug }}/line_starts.json"
+          [ -f "$STARTS" ] || STARTS="/nonexistent.json"
+          node tools/verify_mp4.mjs "${{ needs.setup.outputs.output }}" --timeline "${{ needs.setup.outputs.timeline }}" --starts "$STARTS"
 
       - name: Set release tag
         id: rel
@@ -184,13 +242,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
-          name: THE QUIET HOUR ${{ steps.rel.outputs.tag }}
-          files: the-quiet-hour.mp4
+          name: ${{ needs.setup.outputs.slug }} ${{ steps.rel.outputs.tag }}
+          files: ${{ needs.setup.outputs.output }}
           fail_on_unmatched_files: true
 
       - name: Upload mp4 as artifact too
         uses: actions/upload-artifact@v4
         with:
-          name: quiet-hour-mp4
-          path: the-quiet-hour.mp4
+          name: ${{ needs.setup.outputs.slug }}-mp4
+          path: ${{ needs.setup.outputs.output }}
           retention-days: 14

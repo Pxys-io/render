@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// THE TOWN'S PAGE. The village scene reads its parameters off the query string, and render.mjs owns
+// that string (scale, post, aa, strict), so the town's own parameters are added here before the
+// scene module loads. renderAt(t) is what the pipeline calls for every frame: a camera that moves
+// over four seconds, which is the whole point of the smoke test - a still would not exercise it.
+(function () {
+  const P = new URLSearchParams(location.search);
+  const town = 'vx=3.5&vz=6.0&vrot=12&figure=block&shoulderK=0.80&wigOuter=1.08&crowd=12';
+  history.replaceState(null, '', location.pathname + '?' + town + (P.toString() ? '&' + P.toString() : ''));
+  window.renderAt = function (t) {
+    const k = Math.max(0, Math.min(1, t / 4));
+    window.SHOTNOW({
+      camX: 11.4 - 2.4 * k, camY: 2.5 - 0.7 * k, camZ: 15.8 - 2.6 * k,
+      fov: 38, lookX: 3.6 + 0.5 * k, lookY: 1.15, lookZ: 6.4
+    });
+  };
+})();
+</script>
+<script type="module" src="/films/the-tide-mark/village_scene.js"></script>
+</body></html>
