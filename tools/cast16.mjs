@@ -6,7 +6,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURICompo
 await new Promise(r=>server.listen(8131,r));
 const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
 const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
-await page.goto('http://127.0.0.1:8131/index.html?scale=1&post=0&strict=0&cb='+Date.now(),{waitUntil:'domcontentloaded'});
+await page.goto('http://127.0.0.1:8131/films/the-rule/index.html?scale=1&post=0&strict=0&cb='+Date.now(),{waitUntil:'domcontentloaded'});
 await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
 const out=await page.evaluate(()=>{
   const S=window.SCENE, T=S.THREE;

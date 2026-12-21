@@ -1,0 +1,25 @@
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.glb':'model/gltf-binary'};
+const server=http.createServer((req,res)=>{const p=path.join(ROOT,decodeURIComponent(req.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);res.end('nf');return;}res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});res.end(b);});});
+await new Promise(r=>server.listen(8181,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+await page.goto('http://127.0.0.1:8181/films/the-rule/index.html?scale=1&post=0&strict=0&cb='+Date.now(),{waitUntil:'domcontentloaded'});
+await page.waitForFunction('window.READY===true||window.ERR',{timeout:120000});
+const shot = async (hide) => await page.evaluate((hide)=>{
+  const S=window.SCENE;
+  window.renderAt(17.0);
+  const hoods=[]; S.scene.traverse(o=>{ if(o.isMesh && /^hair$|hairhood/i.test(o.name||'')) hoods.push(o); });
+  if(hide) for(const h of hoods) h.visible=false; else for(const h of hoods) h.visible=true;
+  S.renderer.render(S.scene,S.cam);
+  return S.renderer.domElement.toDataURL('image/png');
+}, hide);
+const a = await shot(false);
+const b = await shot(true);
+fs.writeFileSync('/downloads/hooddiff_before.png', Buffer.from(a.split(',')[1],'base64'));
+fs.writeFileSync('/downloads/hooddiff_after.png', Buffer.from(b.split(',')[1],'base64'));
+const count = await page.evaluate(()=>{ const S=window.SCENE; let n=0; S.scene.traverse(o=>{ if(o.isMesh && /^hair$|hairhood/i.test(o.name||'')) n++; }); return n; });
+console.log('hood meshes in scene:', count);
+await browser.close(); server.close();
