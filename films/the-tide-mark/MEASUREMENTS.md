@@ -625,3 +625,20 @@ window, a canopy over the door and two steps up to it. Same roof, same window, s
 | two rows, 24 buildings, 6 props | 295,469 | 599.8 ms |
 
 24 buildings and 6 props: 43,365 triangles (+17.2 per cent) and 103.6 ms a frame (+20.9 per cent).
+
+## Shop fronts, and the last environment increment
+
+Ground-floor shop fronts on the inner row, from Kenney's building kit (wide glazing and a door) and
+fantasy-town (banners as hanging signs): a glazed band and a door across each base, a banner above.
+Scaled against the villager at 1.87 units.
+
+Two more of main's faults closed. The near blank wall: the inner arc ran from 55 degrees, which put a
+building's blank side square in the camera's face; the arc now starts at 100 degrees at radius 24, so
+no building presents a side to the lens. His blue house: the tree that hid the new eaves moved from
+(-8.8, -8.5) to (-5.6, -13.4), so the overhang, cornice, sills, canopy and steps are all visible, and
+his blue stays.
+
+Final cost of the town as it stands: 252,104 triangles and 496.2 ms a frame without it, 296,793 and
+581.8 ms with it - 44,689 triangles (+17.7 per cent) and 85.6 ms a frame (+17.3 per cent) for 23
+buildings, 13 shop fronts and 6 props. Noted, not optimised: main's call at 20:16 is that the town is
+good enough to put a story in.

@@ -288,7 +288,7 @@ export function buildVillage() {
 
   // Blocky Lego Trees
   const treeCoords = [
-    [-8.8, -8.5, 'pine'], [-18.5, -5.5, 'oak'], [-17.5, 8.8, 'pine'],
+    [-5.6, -13.4, 'pine'], [-18.5, -5.5, 'oak'], [-17.5, 8.8, 'pine'],
     [8.8, -9.2, 'oak'], [18.5, 4.2, 'pine'], [17.0, 13.5, 'oak'],
     [-5.2, 14.5, 'oak'], [6.0, 14.2, 'pine'], [-15.2, -16.2, 'pine'],
     [16.8, -16.0, 'oak'], [-6.5, -17.5, 'pine'], [6.5, -17.0, 'oak']

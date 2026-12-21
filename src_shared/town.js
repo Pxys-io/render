@@ -12,9 +12,12 @@ const BUILDING_FILES = [
   ...['a','b','c','d','e','f','g','h','i','j','k','l'].map(k => `/assets/town/city-suburban/building-type-${k}.glb`)
 ];
 const PROP_FILES = ['bench','chair','shelf-boxes','display-fruit','display-bread','shopping-basket','cash-register'].map(n => `/assets/town/props/${n}.glb`);
+// ground-floor shop fronts, from Kenney's building kit (glazing and door) and fantasy-town (banners)
+const SHOP_FILES = ['/assets/town/shopfront/wall-window-wide-square.glb', '/assets/town/shopfront/door-rotate-square-a.glb'];
+const BANNER_FILES = ['/assets/town/banner/banner-red.glb', '/assets/town/banner/banner-green.glb'];
 
 // the wall colours of the Poly Haven facades in assets/tex, as tints: beige, clay, brick, concrete, white
-const TINTS = [0xffffff, 0xd9c7a7, 0xc8a98d, 0xb08a72, 0xcfd3d6, 0xe8dcc8, 0xa8a29a];
+const TINTS = [0xe6ddcf, 0xd9c7a7, 0xc8a98d, 0xb08a72, 0xcfd3d6, 0xe8dcc8, 0xa8a29a];
 
 const tris = (o) => {
   let n = 0;
@@ -37,15 +40,15 @@ async function loadAll(loader, files) {
 // row. The camera looks in from +x/+z, so the arc covers the far side and both flanks.
 export async function loadTown(scene, opts = {}) {
   const loader = new GLTFLoader();
-  const [buildings, props] = await Promise.all([loadAll(loader, BUILDING_FILES), loadAll(loader, PROP_FILES)]);
+  const [buildings, props, shop, banners] = await Promise.all([loadAll(loader, BUILDING_FILES), loadAll(loader, PROP_FILES), loadAll(loader, SHOP_FILES), loadAll(loader, BANNER_FILES)]);
   const group = new THREE.Group();
   group.name = 'town';
   // Two rows: the inner row gives the square a wall of buildings, the outer row gives it a skyline
   // behind that. Each row has its own height band and its own depth jitter, and no building is the
   // same model as the one placed before it, across both rows.
   const rows = opts.rows ?? [
-    { radius: 21, count: 14, hMin: 5, hMax: 12, from: 55, to: 305 },
-    { radius: 31, count: 10, hMin: 9, hMax: 17, from: 40, to: 320 },
+    { radius: 24, count: 13, hMin: 5, hMax: 12, from: 100, to: 285, shop: true },
+    { radius: 33, count: 10, hMin: 9, hMax: 17, from: 65, to: 300 },
   ];
   let placed = 0, last = -1;
   for (const row of rows) {
@@ -73,6 +76,29 @@ export async function loadTown(scene, opts = {}) {
         Math.cos(a) * (R + jitter) - (bb2.min.z + bb2.max.z) / 2
       );
       b.rotation.y = a + Math.PI;
+      // SHOP FRONTS AT GROUND LEVEL: a glazed band and a door across the base, a banner over the door.
+      // Scaled against the villager (1.87 units): shopfront 2.4 tall, door 2.1, window 1.6.
+      if (row.shop) {
+        const win = shop[0] && shop[0].gltf.scene, door = shop[1] && shop[1].gltf.scene;
+        const ban = banners.length ? banners[placed % banners.length].gltf.scene : null;
+        const fw = bb2.max.x - bb2.min.x, fd = bb2.max.z - bb2.min.z;
+        const cx2 = (bb2.min.x + bb2.max.x) / 2, cz2 = (bb2.min.z + bb2.max.z) / 2;
+        const nx = Math.sin(a), nz = Math.cos(a);              // the direction the front faces (to the square)
+        const at = (obj, off, y, sc, ry) => {
+          if (!obj) return;
+          const o = obj.clone(true);
+          o.scale.setScalar(sc);
+          o.rotation.y = ry;
+          o.position.set(cx2 + nx * (fd / 2 + 0.06) + Math.cos(a) * off, y, cz2 + nz * (fd / 2 + 0.06) - Math.sin(a) * off);
+          group.add(o);
+        };
+        if (win) {
+          at(win, -fw * 0.22, 0, 1.0, a + Math.PI);
+          at(win, fw * 0.22, 0, 1.0, a + Math.PI);
+        }
+        if (door) at(door, 0, 0, 1.0, a + Math.PI);
+        if (ban) at(ban, 0, 2.9, 1.0, a + Math.PI);
+      }
       // ONE KIT IS ONE WALL: tint each building from the Poly Haven facade palette already in the
       // repo, so the row is not one grey. The atlas stays; the colour multiplies it.
       const tint = TINTS[(placed * 3 + i) % TINTS.length];
