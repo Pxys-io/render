@@ -223,6 +223,64 @@
     // the board's projected box, so a pass can fail on the margin instead of on my eye
     window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
     window.__MIDHITS = midProbe(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
+    // WHERE THE SUBJECT ITSELF LANDS, and what else is bigger than it in the middle of the frame.
+    // A shot that passes the occlusion gate by looking past its subject is worse than a blocked one:
+    // it looks composed and it is empty.
+    if (s.subject !== 'sign' && s.subject !== 'town') {
+      const THREE = window.SCENE.THREE, cam3 = window.SCENE.cam, scene3 = window.SCENE.scene;
+      cam3.updateMatrixWorld(true);
+      scene3.updateMatrixWorld(true);
+      const projBox = b => {
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam3);
+          if (v.z > 1) continue;
+          any = true;
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+          y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        return any ? { x0: (x0 + 1) / 2, x1: (x1 + 1) / 2, y0: (1 - y1) / 2, y1: (1 - y0) / 2 } : null;
+      };
+      const A = window.ACTORS || {};
+      const sb = new THREE.Box3();
+      if (s.subject === 'boy' && A.boy) sb.setFromObject(A.boy.group);
+      else if (s.subject === 'crowd' && A.crowd && A.crowd.length) {
+        // the crowd is twelve people spread over the square, so the subject is the cluster the lens
+        // is on, not the union of all twelve: actors within four units of the crowd's centre point
+        // the nearest member of the crowd is the subject's stand-in: a union of twelve people spread
+        // over the square is a box around the whole plaza, which no framing can keep inside a third
+        let near = null, nd = 1e9;
+        for (const a of A.crowd) {
+          const q = a.group.position;
+          const d2 = Math.hypot(q.x - p.x, q.z - p.z);
+          if (d2 < nd) { nd = d2; near = a; }
+        }
+        if (near) sb.setFromObject(near.group);
+        else sb.setFromCenterAndSize(new THREE.Vector3(p.x, p.y, p.z), new THREE.Vector3(1.2, 1.8, 1.2));
+      } else sb.setFromCenterAndSize(new THREE.Vector3(p.x, p.y, p.z), new THREE.Vector3(1.2, 1.8, 1.2));
+      const sbox = projBox(sb);
+      const subjArea = sbox ? (sbox.x1 - sbox.x0) * (sbox.y1 - sbox.y0) : 0;
+      const dist = Math.hypot(p.x - cx, p.y - cy, p.z - cz);
+      let maxOther = 0, maxOtherName = '';
+      scene3.traverse(o => {
+        if (!o.isMesh || !o.geometry) return;
+        let q = o; while (q) { if (q.userData && q.userData.actor) return; q = q.parent; }
+        const ob = new THREE.Box3().setFromObject(o);
+        const oc = ob.getCenter(new THREE.Vector3());
+        if (Math.hypot(oc.x - cx, oc.y - cy, oc.z - cz) > dist) return;   // behind the subject
+        const pb = projBox(ob);
+        if (!pb) return;
+        const mx = (pb.x0 + pb.x1) / 2, my = (pb.y0 + pb.y1) / 2;
+        if (mx < 0.333 || mx > 0.667 || my < 0.333 || my > 0.667) return;
+        const a2 = (pb.x1 - pb.x0) * (pb.y1 - pb.y0);
+        if (a2 > maxOther) { maxOther = a2; maxOtherName = o.name || o.type; }
+      });
+      const inside = !!sbox && sbox.x0 >= 0.05 && sbox.x1 <= 0.95 && sbox.y0 >= 0.05 && sbox.y1 <= 0.95;
+      const cxs = sbox ? (sbox.x0 + sbox.x1) / 2 : 0, cys = sbox ? (sbox.y0 + sbox.y1) / 2 : 0;
+      const centred = !!sbox && cxs >= 0.333 && cxs <= 0.667 && cys >= 0.333 && cys <= 0.667;
+      window.__SUBJGATE = { i: s.i, box: sbox, subjArea: +subjArea.toFixed(3), maxOther: +maxOther.toFixed(3),
+        other: maxOtherName, inside, centred, bigger: maxOther > subjArea };
+    }
     if (s.subject === 'sign' && window.__SIGN) {
       const sg = window.__SIGN();
       const THREE = window.SCENE.THREE, cam2 = window.SCENE.cam;

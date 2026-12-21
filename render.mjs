@@ -67,11 +67,16 @@ console.log(`rendering frames ${START}..${END - 1} at ${FPS}fps into ${OUT}`);
 const t0 = Date.now();
 const marginBoxes = [];
 const midFrames = [];
+const subjFrames = [];
 let written = 0;
 for (let i = START; i < END; i++) {
   if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
   await page.evaluate(tt => window.renderAt(tt), t);
+  if (process.env.SUBJ) {
+    const sb = await page.evaluate(() => window.__SUBJGATE ?? null);
+    if (sb) subjFrames.push({ i, t, ...sb });
+  }
   if (process.env.MID) {
     const mh = await page.evaluate(() => window.__MIDHITS ?? null);
     if (mh !== null) midFrames.push({ i, t, mh });
@@ -116,6 +121,10 @@ if (process.env.MID) {
   const one = midFrames.filter(m => m.mh.hits === 1 && m.mh.centre === 0);
   console.log('middle-third gate: fails in', fails.length, 'of', midFrames.length, 'frames', JSON.stringify(fails.slice(0, 12)));
   console.log('one point clipped (not a fail) in', one.length, 'frames');
+}
+if (process.env.SUBJ) {
+  const out = subjFrames.filter(b => !b.inside || !b.centred || b.bigger);
+  console.log('subject gate: fails in', out.length, 'of', subjFrames.length, 'frames', JSON.stringify(out.slice(0, 8)));
 }
 await browser.close();
 server.close();
