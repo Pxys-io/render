@@ -739,9 +739,10 @@ if (QS.get('actor') === '1') {
   rig.hips.rotation.x = 0.06;
   rig.head.rotation.x = 0.12;
   // black it out: the question is the outline, not the clothing
-  const ink = new THREE.MeshStandardMaterial({ color: 0x090807, roughness: 0.92, metalness: 0.0 });
-  rig.root.traverse(o => { if (o.isMesh) { o.material = ink; o.castShadow = true; o.receiveShadow = true; } });
-  (window.__castSilhouette || []).forEach(m => { m.material = ink; });
+  const ink = new THREE.MeshBasicMaterial({ color: 0x050505 });
+  const inkStd = new THREE.MeshStandardMaterial({ color: 0x090807, roughness: 0.92, metalness: 0.0 });
+  rig.root.traverse(o => { if (o.isMesh) { o.material = (QS.get('lit') === '1') ? inkStd : ink; o.castShadow = true; o.receiveShadow = true; } });
+  (window.__castSilhouette || []).forEach(m => { m.material = (QS.get('lit') === '1') ? inkStd : ink; });
   // the brush: a shaft from the hand to the wall, held level. In world metres, not rig units - the rig
   // root carries a scale, and anything parented to it inherits that scale.
   rig.root.updateMatrixWorld(true);
@@ -750,12 +751,21 @@ if (QS.get('actor') === '1') {
   hand.y -= 0.42; // down the forearm to the hand
   const wallZ = 0.40;
   const brushLen = Math.abs(hand.z - wallZ) + 0.10;
-  const brush = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.010, brushLen, 10), ink);
+  const brush = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.010, brushLen, 10), (QS.get('lit') === '1') ? inkStd : ink);
   brush.rotation.x = Math.PI / 2;
   brush.position.set(hand.x, hand.y, (hand.z + wallZ) / 2);
   brush.castShadow = true;
   scene.add(brush);
+  rig.root.updateMatrixWorld(true);
+  const elbowPosed = new THREE.Vector3(); rig.rightArm.elbow.getWorldPosition(elbowPosed);
+  const saved = rig.rightArm.sh.rotation.x;
+  rig.rightArm.sh.rotation.x = 0; rig.root.updateMatrixWorld(true);
+  const elbowZero = new THREE.Vector3(); rig.rightArm.elbow.getWorldPosition(elbowZero);
+  rig.rightArm.sh.rotation.x = saved; rig.root.updateMatrixWorld(true);
   if (QS.get('diag') === '1') throw new Error('CASTDIAG ' + JSON.stringify({
+    elbowPosedY: +elbowPosed.y.toFixed(3), elbowZeroY: +elbowZero.y.toFixed(3),
+    elbowPosedZ: +elbowPosed.z.toFixed(3), elbowZeroZ: +elbowZero.z.toFixed(3),
+    armMeshCount: (() => { let n = 0; rig.rightArm.sh.traverse(o => { if (o.isMesh) n++; }); return n; })(),
     builtH: +builtH.toFixed(3), scale: +rig.root.scale.x.toFixed(3), rootPos: rig.root.position.toArray().map(v => +v.toFixed(2)),
     torso: [torsoBox.min.y, torsoBox.max.y, torsoBox.max.x - torsoBox.min.x].map(v => +v.toFixed(3)),
     head: [headBox.min.y, headBox.max.y, headBox.max.x - headBox.min.x].map(v => +v.toFixed(3)),
