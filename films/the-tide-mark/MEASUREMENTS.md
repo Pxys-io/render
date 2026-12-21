@@ -519,3 +519,29 @@ shows above and beside the blue sleeve. Two controls: hiding that mesh removes e
 frame (diff bbox 301,746-614,1277) and hiding the white base body cylinder changes nothing at all (diff
 bbox empty - it is not drawn). Fixed by tucking the shirt inside the coat: 0.93 x and 0.88 z about its own
 centre, 0.015 back. Torso 0.441 -> 0.408 wide, 0.268 -> 0.240 deep. The sleeve now covers the shoulder.
+
+## The fine grid on the face is shadow acne, not a texture
+
+Measured before the fix, on the cheek under the right eye (a 54x37 px box at 533,670 in the
+1080x1920 frame), against the frame main was sent at 19:39:
+
+| frame | mean | sd | pixels more than 3 off the box median |
+|---|---|---|---|
+| control, shadow map 1024, bias -0.0008 | 116.25 | 5.05 | 904 of 1998 |
+| normalBias 0.06, shadow map 2048 | 120.41 | 2.75 | 186 of 1998 |
+
+The hatch drops 79 per cent and the skin goes flat. Cause: the sun's shadow map is 1024 over a
+24-unit box, so one shadow texel is 0.047 units, a tenth of the head's 0.48-unit width; a box head
+then self-shadows in a grid. Depth bias does not fix acne at that texel size, normalBias does.
+Both values are now the scene's defaults, not flags.
+
+## The pale slab behind the hair is the fountain's column, not the villager
+
+Named by hiding the actor: with `noactor=1` the slab pixels become village, and the object the probe
+hits at that pixel is a `#cbd5e1` CylinderGeometry at 14.4 units. It is the fountain's central
+column, and the fountain's water ring is in the same crop, at screen-left. Hiding every white actor
+mesh leaves it in place, which is why the wedge hunt did not find it: it was never the actor.
+
+The fix is placement, not geometry: the figure stands at vx 3.5, vz 6.0 with the column directly
+behind his head from the comparison camera. Camera (8.3, 1.35, 11.5) looking at (3.5, 0.95, 6.0)
+puts the column clear to the right of the head at the same figure size.

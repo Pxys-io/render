@@ -17,6 +17,12 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 
 const scene = new THREE.Scene();
 const light = villageDaylight(scene, renderer);
+// THE FINE GRID ON THE FACE: the sun's shadow map is 1024 over a 24-unit box, so one shadow texel is
+// 0.047 units - a tenth of the head's width - and a curved head self-shadows in a grid. Bias is not the
+// fix for acne at this texel size; normalBias is.
+light.sun.shadow.normalBias = Number(QS.get('normalbias') || 0.06);
+light.sun.shadow.mapSize.width = light.sun.shadow.mapSize.height = Number(QS.get('shadowmap') || 2048);
+light.sun.shadow.map && light.sun.shadow.map.dispose(); light.sun.shadow.map = null;
 if (QS.get('nosky') === '1' && light.skyDome) light.skyDome.visible = false;
 
 const village = buildVillage();
