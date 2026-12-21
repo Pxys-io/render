@@ -121,6 +121,7 @@ if (process.env.MID) {
   const fails = midFrames.filter(m => m.mh.hits >= 2 || m.mh.centre === 1);
   const one = midFrames.filter(m => m.mh.hits === 1 && m.mh.centre === 0);
   console.log('middle-third gate: fails in', fails.length, 'of', midFrames.length, 'frames', JSON.stringify(fails.slice(0, 12)));
+  if (process.env.MID === '2') for (const f of fails.slice(0, 12)) console.log('  blocked t', f.t, JSON.stringify(f.mh.names || []));
   console.log('one point clipped (not a fail) in', one.length, 'frames');
 }
 if (process.env.SUBJ) {

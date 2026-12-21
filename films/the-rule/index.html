@@ -47,6 +47,7 @@
     // the sky behind it are the picture, not something standing in it
     const D = Math.hypot(lx - cx, ly - cy, lz - cz);
     let hits = 0, centre = 0;
+    const names = [];   // WHICH object blocks, not just how many: a count cannot be restaged
     for (const [nx, ny] of [[0, 0], [-1 / 3, 0], [1 / 3, 0], [0, -1 / 3], [0, 1 / 3]]) {
       rc.setFromCamera(new THREE.Vector2(nx, ny), scratchCam);
       rc.far = D * 0.85;
@@ -55,9 +56,14 @@
         let q = o.object; while (q) { if (q.userData && q.userData.actor) return false; q = q.parent; }
         return true;
       });
-      if (h.length) { hits++; if (nx === 0 && ny === 0) centre = 1; }
+      if (h.length) {
+        hits++;
+        if (nx === 0 && ny === 0) centre = 1;
+        const o = h[0].object;
+        names.push({ at: [nx, ny], name: o.name || o.type, parent: (o.parent && o.parent.name) || '', d: +h[0].distance.toFixed(2) });
+      }
     }
-    return { hits, centre };
+    return { hits, centre, names };
   }
   // the gate main set: two or more of the five points blocked, or the centre point itself
   const midFails = m => m.hits >= 2 || m.centre === 1;
@@ -306,6 +312,44 @@
     const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
     // the board's projected box, so a pass can fail on the margin instead of on my eye
     window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    // CROWD CLEARANCE. A crowd member standing close to the lens hangs its hair into the top of the
+    // frame, and a member crossing the frame edge puts a slab of hair in the sky. That is placed,
+    // not framed, so no lens candidate clears it: cull the member per shot. Restore first, so a
+    // member culled for one shot is back for the next.
+    const A4 = window.ACTORS || {};
+    if (A4.crowd && A4.crowd.length) {
+      const THREE = window.SCENE.THREE, cam4 = window.SCENE.cam;
+      cam4.updateMatrixWorld(true);
+      for (const a of A4.crowd) if (a.group) a.group.visible = true;
+      const dir4 = new THREE.Vector3(); cam4.getWorldDirection(dir4);
+      const drop = [];
+      let seen = 0;
+      for (const a of A4.crowd) {
+        if (!a.group) continue;
+        seen++;
+        const b = new THREE.Box3().setFromObject(a.group);
+        const c4 = b.getCenter(new THREE.Vector3());
+        const to = c4.clone().sub(cam4.position);
+        const along = to.dot(dir4);
+        if (along <= 0) continue;
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam4);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        if (bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1) continue;    // not in the picture at all
+        const edge = bx0 < 0.03 || bx1 > 0.97 || by0 < 0.03 || by1 > 0.97;
+        const lateral = to.clone().sub(dir4.clone().multiplyScalar(along)).length();
+        if (edge || (along < 3.2 && lateral < 1.6)) drop.push({ a, edge, along });
+      }
+      // never empty the crowd to save a frame: half of them stay whatever the measurement says
+      drop.sort((p, q) => (p.edge === q.edge) ? p.along - q.along : (p.edge ? -1 : 1));
+      let left = seen;
+      const floor = Math.ceil(seen * 0.5);
+      for (const d of drop) { if (left <= floor) break; d.a.group.visible = false; left--; }
+      window.__CULL = { i: s.i, seen, hidden: seen - left };
+    }
     window.__MIDHITS = midProbe(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
     // WHERE THE SUBJECT ITSELF LANDS, and what else is bigger than it in the middle of the frame.
     // A shot that passes the occlusion gate by looking past its subject is worse than a blocked one:
