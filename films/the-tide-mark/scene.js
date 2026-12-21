@@ -830,7 +830,8 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
     const hb = worldBox(rig.head);
     const hc = hb.getCenter(new THREE.Vector3());
     const hsz = hb.getSize(new THREE.Vector3());
-    const hairMat = (QS.get('magenta') === '1') ? new THREE.MeshBasicMaterial({ color: 0xff00ff }) : new THREE.MeshStandardMaterial({ color: 0x1c1109, roughness: 0.82 });
+    const hairMat = (QS.get('magenta') === '1') ? new THREE.MeshBasicMaterial({ color: 0xff00ff }) : new THREE.MeshStandardMaterial({ color: 0x120b06, roughness: 1.0, metalness: 0.0 });
+    hairMat.envMapIntensity = 0;   // matte: a specular hotspot on a rounded form is a lit forehead
     const hair = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), hairMat);
     // main's spec from the crop: the hair is BIGGER than the skull and comes down past the ears onto
     // the collar, so the head is inside the mass rather than wearing it; the cap then has something
@@ -839,10 +840,9 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
     hair.position.set(hc.x, hc.y, hc.z);
     const capMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.6 });
     // the cap is a CHILD OF THE HEAD, so it cannot float whatever else is wrong with the boxes
-    const capM = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.14, 24), capMat);
-    capM.position.set(0, 0.30, 0);
-    capM.castShadow = true;
-    rig.head.add(capM);
+    const capM = new THREE.Mesh(new THREE.CylinderGeometry(hsz.x * 0.50, hsz.x * 0.56, hsz.y * 0.20, 24), capMat);
+    capM.position.set(hc.x, hc.y + hsz.y * 0.72, hc.z);
+    capM.castShadow = true; scene.add(capM);
     if (QS.get('diag') === '1') {
       hair.updateMatrixWorld(true);
       const hbx = new THREE.Box3().setFromObject(hair);
