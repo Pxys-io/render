@@ -560,7 +560,7 @@ export function makeActor(key, opts = {}){
   }
 
   // hands: an arm that ends in a cut plane reads as a white box, so each forearm gets a block
-  for (const side of ['L', 'R']) {
+  for (const side of (asGiven ? [] : ['L', 'R'])) {
     const armGroup = model.getObjectByName('Shoulder_' + side);
     if (!armGroup) continue;
     const limb = [];
@@ -663,6 +663,46 @@ export function makeActor(key, opts = {}){
     return g;
   };
 
+
+  // asGiven arms. The export is a T-pose: the limb's long axis is horizontal, so fitArm's L = sz.y
+  // is the arm's THICKNESS and the rebuilt limb comes out a stub. Measure the long axis, then build
+  // one tapered arm hanging from the shoulder, hand joined to its own wrist.
+  const buildArmAsGiven = (g, side) => {
+    if (!g) return null;
+    g.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+    const bb = new THREE.Box3();
+    g.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); bb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld.clone().premultiply(inv))); } });
+    const sz = bb.getSize(new THREE.Vector3());
+    const L = Math.max(sz.x, sz.y, sz.z);
+    if (!(L > 0.1)) return g;
+    const thickness = Math.min(sz.x, sz.y, sz.z) || L * 0.18;
+    g.traverse(o => { if (o.isMesh) o.visible = false; });
+    const r0 = Math.max(thickness * 0.55, L * 0.085);
+    const upper = L * 0.44, fore = L * 0.36, handH = L * 0.14;
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(r0 * 1.05, 16, 12), sleeveMat);
+    shoulder.position.y = -r0 * 0.2; g.add(shoulder);
+    const up = limb(r0 * 0.98, r0 * 0.78, upper, sleeveMat);
+    up.position.y = -r0 * 0.2 - upper * 0.5; g.add(up);
+    const elbow = new THREE.Group();
+    elbow.position.y = -r0 * 0.2 - upper;
+    g.add(elbow);
+    const elb = new THREE.Mesh(new THREE.SphereGeometry(r0 * 0.78, 12, 9), skinMat);
+    elbow.add(elb);
+    const fo = limb(r0 * 0.74, r0 * 0.55, fore, skinMat);
+    fo.position.y = -fore * 0.5; elbow.add(fo);
+    const wrist = limb(r0 * 0.52, r0 * 0.48, L * 0.04, skinMat);
+    wrist.position.y = -fore - L * 0.02; elbow.add(wrist);
+    const hand = new THREE.Mesh(new RoundedBoxGeometry(r0 * 1.25, handH, r0 * 1.35, 2, handH * 0.34), skinMat);
+    hand.position.y = wrist.position.y - handH * 0.55; hand.name = 'HandMesh' + side; elbow.add(hand);
+    const thumb = new THREE.Mesh(new RoundedBoxGeometry(r0 * 0.44, handH * 0.62, r0 * 0.46, 2, handH * 0.16), skinMat);
+    thumb.position.set(-r0 * 0.66, hand.position.y + handH * 0.12, r0 * 0.30); thumb.rotation.z = 0.35; elbow.add(thumb);
+    // at rest, with a slight outward angle
+    g.rotation.z = (side === 'L' ? 1 : -1) * 0.13;
+    g.userData.limbJoints = { shoulder, up, elbow, elb, fo, wrist, hand, thumb, L, upper, fore };
+    return g;
+  };
+
   const group = new THREE.Group();
   group.add(model);
   group.rotation.y = opts.yaw ?? 0;                // front is +Z, so no correction is applied
@@ -687,10 +727,23 @@ export function makeActor(key, opts = {}){
     g.attach(node);                                        // preserves node's world transform
     return g;
   };
+  if (asGiven && headMesh) {
+    // a head sitting straight on the torso with no neck reads as a head dropped on a box
+    const hb2 = new THREE.Box3().setFromObject(headMesh);
+    const jawW = hb2.max.x - hb2.min.x;
+    const torso2 = find('UpperTorso');
+    const topTorso = torso2 ? new THREE.Box3().setFromObject(torso2).max.y : hb2.min.y - jawW * 0.5;
+    const neckH = Math.max(0.02, hb2.min.y - topTorso + jawW * 0.18);
+    const neck2 = new THREE.Mesh(new THREE.CylinderGeometry(jawW * 0.30, jawW * 0.34, neckH, 16, 1), skinMat);
+    const c2 = new THREE.Vector3((hb2.max.x + hb2.min.x) / 2, topTorso + neckH * 0.5, (hb2.max.z + hb2.min.z) / 2);
+    neck2.position.copy(model.worldToLocal(c2.clone()));
+    neck2.castShadow = true; neck2.receiveShadow = true; neck2.name = 'NeckAsGiven';
+    model.add(neck2);
+  }
   const actor = {
     group, model,
     head: find('Head') || find('head') || null,
-    armL: fitArm(repivot('Shoulder_L','arm'), 'L'), armR: fitArm(repivot('Shoulder_R','arm'), 'R'),
+    armL: (asGiven ? buildArmAsGiven : fitArm)(repivot('Shoulder_L','arm'), 'L'), armR: (asGiven ? buildArmAsGiven : fitArm)(repivot('Shoulder_R','arm'), 'R'),
     legL: repivot('Hip_L','leg'),     legR: repivot('Hip_R','leg'),
     userData: { cast: key, heightUnits, heightMetres: heightUnits * s * METRES_PER_UNIT, bakedFace: true },
   };

@@ -83,36 +83,6 @@ if (FIGURE === 'cast') {
   await C.loadCast('/assets/cast/');
   const key = QS.get('castkey') || 'ginger_woman';
   actor = C.makeActor(key, { scale: C.CAST_SCALE, asGiven: QS.get('asgiven') === '1' });
-  // The visible arms are NOT the exported ArmPart meshes: cast.js hides those and rebuilds the limb
-  // as new geometry inside the Shoulder groups. Proven by hiding the five exported arm meshes - the
-  // rendered arms did not change at all. So the thing to pose is the Shoulder group itself, and the
-  // rotation is computed rather than guessed: measure the arm's world direction from the shoulder to
-  // its furthest mesh, then rotate the group about the world axis that takes that direction to down.
-  {
-    const report = [];
-    const want = new THREE.Vector3(0, -1, 0);
-    for (const side of ['armL', 'armR']) {
-      const g = actor[side];
-      if (!g) { report.push(side + ':missing'); continue; }
-      actor.group.updateMatrixWorld(true);
-      const p0 = g.getWorldPosition(new THREE.Vector3());
-      let far = null, farD = -1;
-      g.traverse(o => {
-        if (!o.isMesh) return;
-        const d = o.getWorldPosition(new THREE.Vector3()).distanceTo(p0);
-        if (d > farD) { farD = d; far = o; }
-      });
-      if (!far) { report.push(side + ':no-mesh'); continue; }
-      const dir = far.getWorldPosition(new THREE.Vector3()).sub(p0).normalize();
-      const axis = new THREE.Vector3().crossVectors(dir, want);
-      const ang = dir.angleTo(want);
-      if (axis.lengthSq() > 1e-6) g.rotateOnWorldAxis(axis.normalize(), ang);
-      actor.group.updateMatrixWorld(true);
-      const dir2 = far.getWorldPosition(new THREE.Vector3()).sub(g.getWorldPosition(new THREE.Vector3())).normalize();
-      report.push(side + ' dir ' + dir.toArray().map(v => +v.toFixed(2)).join(',') + ' -> ' + dir2.toArray().map(v => +v.toFixed(2)).join(',') + ' angle=' + ang.toFixed(2) + ' meshes=' + (() => { let n = 0; g.traverse(o => { if (o.isMesh) n++; }); return n; })());
-    }
-    fetch('/__diag?' + encodeURIComponent('ARMS ' + report.join(' | ')));
-  }
 } else {
   actor = BB.makeBlockActor(cfg, { height: Number(QS.get('vheight') || 2.0) });
 }
