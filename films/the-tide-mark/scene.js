@@ -674,7 +674,7 @@ if (QS.get('actor') === '1') {
   const base = { x: 0.35, z: 1.02, rotY: 180, skin: '#e0ac69', bottomColor: '#2b3a55', shoeColor: '#1e1e22',
     shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: (QS.get('nocoat') === '1' ? 'tshirt' : 'coat'),
     bodyShape: 'default', torsoW: 1.0, limbT: 1.0, bottom: 'pants', headShape: 'classicCyl',
-    hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: 'none', hatColor: '#2b2b30',
+    hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: (QS.get('nocap') === '1' ? 'none' : 'cap'), hatColor: '#2b2b30',
     hatAccent: '#191919', accessory: 'none', mouthShape: 'serious', browShape: 'none', noseShape: 'none',
     height: 1.72, headS: 1.0 };
   const rig = BB.buildCharacterRig(base);
@@ -711,7 +711,8 @@ if (QS.get('actor') === '1') {
     arm.sh.position.x -= dir * armW * 0.30;
   });
   // 2. a head that reads as a head: hide the cylinder, put a rounded crown with a neck under it
-  rig.head.traverse(o => { if (o.isMesh) o.visible = false; });
+  const keepHead = QS.get('raw') === '1';
+  if (!keepHead) rig.head.traverse(o => { if (o.isMesh) o.visible = false; });
   const headC = headBox.getCenter(new THREE.Vector3());
   const headH = headBox.max.y - headBox.min.y, headW = Math.min(headBox.max.x - headBox.min.x, headBox.max.z - headBox.min.z);
   const skull = new THREE.Mesh(new THREE.SphereGeometry(headW * 0.52, 24, 18), null);
@@ -729,8 +730,8 @@ if (QS.get('actor') === '1') {
     m.rotation.z = sd * -0.30;
     return m;
   });
-  [skull, neckMesh, ...shoulders].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
-  window.__castSilhouette = [skull, neckMesh, ...shoulders];
+  if (!keepHead) { [skull, neckMesh, ...shoulders].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
+    window.__castSilhouette = [skull, neckMesh, ...shoulders]; }
   // the arm up and forward, the elbow carrying the shaft, the body leaning in a little
   rig.rightArm.sh.rotation.x = -1.15;
   rig.rightArm.elbow.rotation.x = -0.55;
