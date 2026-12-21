@@ -94,6 +94,79 @@ actor.group.position.set(Number(QS.get('vx') || 1.2), 0, Number(QS.get('vz') || 
 actor.group.rotation.y = THREE.MathUtils.degToRad(Number(QS.get('vrot') || -140));
 scene.add(actor.group);
 
+// WARP THE WIG UNTIL IT MEETS THE HEAD - measured, not eyeballed. His fit table is built for the
+// app's head (r = 0.315, so 0.63 wide); this rig's skull measures 0.339 wide, so the wig arrives
+// 0.548 wide with its crown 0.134 above the skull top: it floats and stands off, which is exactly
+// what he complained about on the 19th. Scale it to 1.02 x the skull and seat the crown on it.
+if (FIGURE !== 'cast') {
+  actor.group.updateMatrixWorld(true);
+  const headKids0 = [];
+  actor.head.traverse(o => { if (o.isMesh) headKids0.push(o); });
+  const bb0 = o => new THREE.Box3().setFromObject(o);
+  const skull0 = headKids0.filter(m => !(m.material && m.material.map)).sort((a, b) => (bb0(b).max.x - bb0(b).min.x) - (bb0(a).max.x - bb0(a).min.x))[0];
+  const wig0 = headKids0.find(m => m.material && m.material.map);
+  if (skull0 && wig0) {
+    const sb = bb0(skull0), wb = bb0(wig0);
+    const skullW = sb.max.x - sb.min.x, wigW = wb.max.x - wb.min.x;
+    const f = (skullW * 1.02) / wigW;
+    // non-uniform: x and z to the skull, y left alone so the fall of the hair survives the warp
+    wig0.scale.x *= f; wig0.scale.z *= f;
+    actor.group.updateMatrixWorld(true);
+    const wb2 = bb0(wig0);
+    const dy = (sb.max.y + skullW * 0.04) - wb2.max.y;
+    wig0.position.y += dy / (actor.group.scale.y || 1);
+    actor.group.updateMatrixWorld(true);
+    const wb3 = bb0(wig0);
+    fetch('/__diag?' + encodeURIComponent('WIGWARP skullW=' + skullW.toFixed(3) + ' wigW ' + wigW.toFixed(3) + '->' + (wb3.max.x - wb3.min.x).toFixed(3) +
+      ' factor=' + f.toFixed(3) + ' crownGap ' + (wb.max.y - sb.max.y).toFixed(3) + '->' + (wb3.max.y - sb.max.y).toFixed(3)));
+  }
+}
+
+// MEASUREMENTS for the crowd: the wig shell against the skull, and the builder's own proportions.
+if (FIGURE !== 'cast') {
+  actor.group.updateMatrixWorld(true);
+  const hd = actor.head;   // the head group the rig parents hair to
+  const bbox = o => new THREE.Box3().setFromObject(o);
+  const headKids = [];
+  hd.traverse(o => { if (o.isMesh) headKids.push(o); });
+  // the skull is the mesh built by makeHeadGeo: the one whose material is the skin
+  let skull = null, wig = null;
+  for (const m of headKids) {
+    const n = (m.name || '').toLowerCase();
+    if (n.includes('hair') && !wig) wig = m;
+  }
+  // fall back: the wig is the child group of the head that is not the skull
+  const skullMesh = headKids.find(m => !(m.name || '').toLowerCase().includes('hair'));
+  const hb = skullMesh ? bbox(skullMesh) : null;
+  const wb = wig ? bbox(wig) : null;
+  const sz = o => o ? [o.max.x - o.min.x, o.max.y - o.min.y, o.max.z - o.min.z].map(v => +v.toFixed(3)) : null;
+  const parts = headKids.map(m => {
+    const b = bbox(m);
+    return { map: !!(m.material && m.material.map), w: +(b.max.x - b.min.x).toFixed(3), h: +(b.max.y - b.min.y).toFixed(3),
+             d: +(b.max.z - b.min.z).toFixed(3), top: +b.max.y.toFixed(3), bot: +b.min.y.toFixed(3) };
+  }).sort((a, b) => b.w - a.w).slice(0, 6);
+  fetch('/__diag?' + encodeURIComponent('HEADPARTS ' + JSON.stringify(parts)));
+  const row = {
+    headCount: headKids.length,
+    skull: sz(hb), skullTop: hb ? +hb.max.y.toFixed(3) : null,
+    wigMeshFound: !!wig, wig: sz(wb), wigBottom: wb ? +wb.min.y.toFixed(3) : null,
+    hairGroup: hd.children.map(c => c.type + ':' + (c.name || '-')).slice(0, 8).join('/')
+  };
+  fetch('/__diag?' + encodeURIComponent('WIGGAP ' + JSON.stringify(row)));
+  // proportions: arm length, torso height, head height, all in the actor's own units
+  const full = bbox(actor.group);
+  const hip = actor.legL ? actor.legL.getWorldPosition(new THREE.Vector3()).y : null;
+  const armBox = actor.armL ? bbox(actor.armL) : null;
+  fetch('/__diag?' + encodeURIComponent('PROP ' + JSON.stringify({
+    height: +(full.max.y - full.min.y).toFixed(3),
+    hipY: hip !== null ? +hip.toFixed(3) : null,
+    hipRatio: hip !== null ? +(hip / (full.max.y - full.min.y)).toFixed(3) : null,
+    armLen: armBox ? +(armBox.max.y - armBox.min.y).toFixed(3) : null,
+    armVsHip: (armBox && hip !== null) ? +((armBox.min.y - full.min.y) / hip).toFixed(3) : null,
+    headH: hb ? +(hb.max.y - hb.min.y).toFixed(3) : null,
+    headVsBody: hb ? +((hb.max.y - hb.min.y) / (full.max.y - full.min.y)).toFixed(3) : null
+  })));
+}
 { // measure the actor rather than trust the height asked for
   actor.group.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(actor.group);
