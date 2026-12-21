@@ -121,3 +121,25 @@ head because it is nearly as wide as the body under it.
 camera height, cut to a flat black silhouette; the rig matched to that outline until the two overlay at
 950 px; the overlay kept and shown. Numbers come out of the trace, not out of a written table. Every
 test run so far passes when the body is wrong; this one cannot.
+
+## Recorded from the A/B, not to be worked on until the head reads
+
+Three faults in the cast test that are not the head, written here so they are not lost when the head
+starts to read:
+
+1. **The torso is a kite.** Wide at the shoulders, tapering to a point at the waist. A torso goes wide
+   shoulders, narrow waist, then slightly wider again at the hips. It must never come to a point.
+2. **The mint is wrong.** Mint is reserved for badges and arrows in this film's grammar and must never
+   be a garment or a surface. This is a rule from the reference measurement and is already written down.
+3. **The legs are one brown column split at the ankle.** They have to separate at the crotch.
+
+## The head, from the Quiet Hour's 1:1 crop
+
+The crop is the spec, and three things in it are not what you would guess:
+
+- **The hair is bigger than the skull.** A mass wider than the head, covering the whole skull and coming
+  down past the ears onto the collar. Not a cap of hair on top of a head: a shape the head is inside.
+- **There is no neck in this view.** Not short, not dark - absent. The hair runs straight down into the
+  collar. The glowing ribbed neck in the test was a shape that should not exist at all.
+- **The cap sits on the hair, not on the skull.** The float was a symptom: with nothing under the cap
+  there was a gap; once the mass exists the gap closes by itself.

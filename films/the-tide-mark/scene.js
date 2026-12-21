@@ -710,7 +710,7 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
   const base = { x: 0.35, z: 1.02, rotY: 180, skin: '#e0ac69', bottomColor: '#2b3a55', shoeColor: '#1e1e22',
     shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: (QS.get('nocoat') === '1' ? 'tshirt' : 'coat'),
     bodyShape: 'default', torsoW: 1.0, limbT: 1.0, bottom: 'pants', headShape: 'classicCyl',
-    hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: (QS.get('nocap') === '1' ? 'none' : 'cap'), hatColor: '#2b2b30',
+    hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: ((QS.get('nocap') === '1' || QS.get('headfix') === '1') ? 'none' : 'cap'), hatColor: '#2b2b30',
     hatAccent: '#191919', accessory: 'none', mouthShape: 'serious', browShape: 'none', noseShape: 'none',
     height: 1.72, headS: 1.0 };
   const rig = BB.buildCharacterRig(base);
@@ -822,6 +822,35 @@ if (QS.get('actor') === '1' && QS.get('cast') !== '1') {
   scene.add(slip);
   rig.root.position.y = 0.52;
   scene.add(rig.root);
+  // HEAD FIRST, from the Quiet Hour's 1:1 crop: the reading is the dark hair mass between the cap
+  // and the shoulders, a different value from the neck, with the head bigger than the rig makes it.
+  if (QS.get('headfix') === '1') {
+    rig.head.scale.multiplyScalar(1.18);
+    rig.root.updateMatrixWorld(true);
+    const hb = worldBox(rig.head);
+    const hc = hb.getCenter(new THREE.Vector3());
+    const hsz = hb.getSize(new THREE.Vector3());
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x2b1a10, roughness: 0.72 });
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), hairMat);
+    // main's spec from the crop: the hair is BIGGER than the skull and comes down past the ears onto
+    // the collar, so the head is inside the mass rather than wearing it; the cap then has something
+    // to sit on and the float closes by itself
+    hair.scale.set(hsz.x * 0.74, hsz.y * 0.86, hsz.z * 0.72);
+    hair.position.set(hc.x, hc.y - hsz.y * 0.06, hc.z);
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.6 });
+    const capM = new THREE.Mesh(new THREE.CylinderGeometry(hsz.x * 0.46, hsz.x * 0.50, hsz.y * 0.26, 24), capMat);
+    capM.position.set(hc.x, hc.y + hsz.y * 0.78, hc.z);
+    capM.castShadow = true; scene.add(capM);
+    hair.castShadow = true; hair.receiveShadow = true; scene.add(hair);
+    // a short dark neck: the trapezius rises into the head, so the join is in shadow, not a lamp
+    const neckMat = new THREE.MeshStandardMaterial({ color: 0x6d4a2e, roughness: 0.8 });
+    const tb = worldBox(rig.torso, true);
+    const neckH = Math.max(0.05, hb.min.y - tb.max.y + 0.03);
+    const neckC = new THREE.Mesh(new THREE.CylinderGeometry(hsz.x * 0.30, hsz.x * 0.36, neckH, 18), neckMat);
+    neckC.position.set(hc.x, tb.max.y + neckH / 2 - 0.02, hc.z);
+    neckC.castShadow = true; scene.add(neckC);
+  }
+
   castActor = rig;
 }
 
