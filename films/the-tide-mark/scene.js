@@ -672,7 +672,7 @@ let castActor = null;
 if (QS.get('actor') === '1') {
   const BB = await import('/src_shared/blockbody.js');
   const base = { x: 0.35, z: 1.02, rotY: 180, skin: '#e0ac69', bottomColor: '#2b3a55', shoeColor: '#1e1e22',
-    shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: 'coat',
+    shoes: 'boots', topColor: '#3a3a42', topAccent: '#d8d2c4', pattern: 'plain', top: (QS.get('nocoat') === '1' ? 'tshirt' : 'coat'),
     bodyShape: 'default', torsoW: 1.0, limbT: 1.0, bottom: 'pants', headShape: 'classicCyl',
     hair: 'short', hairColor: '#2a1a0a', hairTip: '#2a1a0a', hat: 'none', hatColor: '#2b2b30',
     hatAccent: '#191919', accessory: 'none', mouthShape: 'serious', browShape: 'none', noseShape: 'none',
@@ -763,7 +763,7 @@ if (QS.get('actor') === '1') {
   const elbowZero = new THREE.Vector3(); rig.rightArm.elbow.getWorldPosition(elbowZero);
   rig.rightArm.sh.rotation.x = saved; rig.root.updateMatrixWorld(true);
   if (QS.get('diag') === '1') throw new Error('CASTDIAG ' + JSON.stringify({
-    elbowPosedY: +elbowPosed.y.toFixed(3), elbowZeroY: +elbowZero.y.toFixed(3),
+    skullInScene: scene.children.includes(skull), skullMat: skull.material ? skull.material.type : 'null', skullVisible: skull.visible, skullPos: skull.position.toArray().map(v => +v.toFixed(3)), skullWorldY: (() => { const v = new THREE.Vector3(); skull.getWorldPosition(v); return +v.y.toFixed(3); })(), elbowPosedY: +elbowPosed.y.toFixed(3), elbowZeroY: +elbowZero.y.toFixed(3),
     elbowPosedZ: +elbowPosed.z.toFixed(3), elbowZeroZ: +elbowZero.z.toFixed(3),
     armMeshCount: (() => { let n = 0; rig.rightArm.sh.traverse(o => { if (o.isMesh) n++; }); return n; })(),
     builtH: +builtH.toFixed(3), scale: +rig.root.scale.x.toFixed(3), rootPos: rig.root.position.toArray().map(v => +v.toFixed(2)),

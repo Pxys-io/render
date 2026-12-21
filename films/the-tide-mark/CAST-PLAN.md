@@ -93,3 +93,31 @@ These apply to every people shot in this film and to the rest of the batch.
 The silhouette itself is not yet settled: the test still of 21 Dec failed on measured proportions (head
 0.67 of torso width against a person's 0.35; shoulder span 1.31 m on a 1.72 m body). No rig is built
 until a still passes.
+
+## The camera for a people shot, settled by measurement
+
+The arm pose was never broken. The elbow rises 0.155 m and travels 0.275 m toward the wall when the
+shoulder rotates, and the frame still read as a hanging arm, because **from directly behind, a forward
+arm foreshortens into a stub at the shoulder and a stub is indistinguishable from a hanging arm.**
+
+So a people shot cannot be shot straight behind the figure. It is shot **three-quarter back, 30-45
+degrees off the figure's axis**, so the drawing arm travels ACROSS the frame instead of into it. That
+keeps the face hidden, which is what "from behind" was for, and shows the action, which is what the shot
+is for. This applies to all 35 people shots.
+
+## The outline is the work: what the trace has to supply
+
+The silhouette failed twice - a bottle, then a monolith - and both were the same failure: **no narrowing
+anywhere.** No neck, no waist, no gap under the arm, no split between the legs. A body reads as a body
+because of what its outline takes away. A shape with no narrowing is a slab whatever sits on top of it,
+which is why replacing the head did not save it.
+
+Measured on the current rig at 950 px: head 0.30 m wide, torso 0.425 m wide, so the head is inset only
+35 px each side and adds no narrowing at all. The head is in the frame - confirmed in the scene, visible,
+at world y 1.578 with radius 0.149, and the rounded top of the mass IS it - it simply cannot be seen as a
+head because it is nearly as wide as the body under it.
+
+**The acceptance test, from here on:** a photograph of a person standing, from behind, at about this
+camera height, cut to a flat black silhouette; the rig matched to that outline until the two overlay at
+950 px; the overlay kept and shown. Numbers come out of the trace, not out of a written table. Every
+test run so far passes when the body is wrong; this one cannot.
