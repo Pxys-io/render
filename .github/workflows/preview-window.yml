@@ -16,9 +16,9 @@ permissions:
   contents: write
 
 env:
-  FILM: the-rule
-  START_SEC: '20'
-  SECONDS_WIN: '16'
+  FILM: the-sixth-plate
+  START_SEC: '0'
+  SECONDS_WIN: '30'
   FPS: '24'
   SHARD_FRAMES: 48
 

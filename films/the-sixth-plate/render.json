@@ -1,0 +1,18 @@
+{
+  "page": "films/the-sixth-plate/index.html",
+  "timeline": "films/the-sixth-plate/timeline.json",
+  "voice_lines": "films/the-sixth-plate/voice_lines.wav",
+  "voice_mix": "films/the-sixth-plate/voice_mix.wav",
+  "captions": "the-sixth-plate.ass",
+  "output": "the-sixth-plate.mp4",
+  "caption_at": 0.0,
+  "audio": "none",
+  "music": {
+    "file": "audio/music/escalation.mp3",
+    "src": 0,
+    "bed_gain": -20,
+    "duck": 8,
+    "gain": 3.0,
+    "limit": 0.8
+  }
+}
