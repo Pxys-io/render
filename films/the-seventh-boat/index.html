@@ -61,6 +61,17 @@ const skyTex = tex(64, 512, (g, w, h) => {
 const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 24),
   new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, depthWrite: false }));
 scene.add(sky);
+// the same sky, prefiltered, is the environment: this is what makes the water read as water and
+// puts a horizon line on a wet hull. Without it every surface in this scene is a matte card.
+{
+  const pm = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  const envSphere = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide }));
+  envScene.add(envSphere);
+  scene.environment = pm.fromScene(envScene, 0.04).texture;
+  pm.dispose();
+}
 
 // ---------------------------------------------------------------- water
 const waterTex = tex(512, 512, (g, w, h) => {
@@ -73,10 +84,25 @@ const waterTex = tex(512, 512, (g, w, h) => {
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (Math.random() - 0.5) * 3); g.stroke();
   }
 }, 12, 12);
-const waterGeo = new THREE.PlaneGeometry(400, 400, 120, 120);
-const water = new THREE.Mesh(waterGeo, new THREE.MeshStandardMaterial({
-  map: waterTex, color: 0x22303c, roughness: 0.18, metalness: 0.35
-}));
+const rippleNormal = tex(256, 256, (g, w, h) => {
+  // a normal map built from sine ripples: flat blue, with the x and y slopes written into r and g
+  const img = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = (y * w + x) * 4;
+    const nx = Math.sin(x * 0.20) * 0.5 + Math.sin((x + y) * 0.11) * 0.5;
+    const ny = Math.sin(y * 0.17) * 0.5 + Math.sin((x - y) * 0.09) * 0.5;
+    img.data[k] = 128 + nx * 46; img.data[k + 1] = 128 + ny * 46; img.data[k + 2] = 255; img.data[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}, 40, 40);
+rippleNormal.colorSpace = THREE.NoColorSpace;
+const waterGeo = new THREE.PlaneGeometry(400, 400, 160, 160);
+const waterMat = new THREE.MeshStandardMaterial({
+  map: waterTex, normalMap: rippleNormal, color: 0x1b2836, roughness: 0.09, metalness: 0.55,
+  envMapIntensity: 1.15
+});
+waterMat.normalScale.set(0.35, 0.35);
+const water = new THREE.Mesh(waterGeo, waterMat);
 water.rotation.x = -Math.PI / 2; water.position.y = 0; water.receiveShadow = true;
 scene.add(water);
 const WATER0 = waterGeo.attributes.position.array.slice();
@@ -130,20 +156,73 @@ for (let i = 0; i < 9; i++) {
 const BOATS = [];
 function boat(len, beam) {
   const g = new THREE.Group();
-  const hull = new THREE.Mesh(new THREE.BoxGeometry(beam, 0.5, len), wood);
-  hull.position.y = 0.18; hull.castShadow = true; g.add(hull);
-  const bow = new THREE.Mesh(new THREE.CylinderGeometry(beam * 0.5, beam * 0.5, 0.5, 4, 1, false, 0, Math.PI), wood);
-  bow.rotation.set(Math.PI / 2, 0, Math.PI / 2); bow.position.set(0, 0.18, len / 2); bow.scale.set(1, 1, 1);
-  g.add(bow);
-  const th = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.86, 0.34, len * 0.5), dark);
-  th.position.set(0, 0.24, -len * 0.12); g.add(th);
+  // the hull is a lofted shape: five stations from stern to bow, each narrower and higher, so the
+  // silhouette is a boat and not a crate. Two skins, outside and inside, with a gunwale between.
+  const stations = [
+    { z: -0.50, w: 0.94, y: 0.30, h: 0.46 },
+    { z: -0.25, w: 1.00, y: 0.26, h: 0.44 },
+    { z:  0.00, w: 0.98, y: 0.24, h: 0.42 },
+    { z:  0.28, w: 0.80, y: 0.26, h: 0.44 },
+    { z:  0.48, w: 0.46, y: 0.30, h: 0.46 },
+    { z:  0.56, w: 0.10, y: 0.34, h: 0.48 }
+  ];
+  const pos = [];
+  const push = (x, y, z) => pos.push(x, y, z);
+  for (let i = 0; i < stations.length - 1; i++) {
+    const a = stations[i], b = stations[i + 1];
+    const az = a.z * len, bz = b.z * len;
+    const aw = a.w * beam * 0.5, bw = b.w * beam * 0.5;
+    // side panels, both sides
+    for (const sgn of [-1, 1]) {
+      const y0a = a.y, y1a = a.y + a.h, y0b = b.y, y1b = b.y + b.h;
+      // outer face
+      push(sgn * aw, y0a, az); push(sgn * aw, y1a, az); push(sgn * bw, y0b, bz);
+      push(sgn * aw, y1a, az); push(sgn * bw, y1b, bz); push(sgn * bw, y0b, bz);
+    }
+    // bottom
+    push(-aw, a.y, az); push(aw, a.y, az); push(bw, b.y, bz);
+    push(-aw, a.y, az); push(bw, b.y, bz); push(-bw, b.y, bz);
+    // gunwale, a dark rail along the top edge
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  const hullMat = new THREE.MeshStandardMaterial({ color: 0x6b5136, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+  const hull = new THREE.Mesh(geo, hullMat);
+  hull.castShadow = true; hull.receiveShadow = true; g.add(hull);
+  // gunwale rails and thwarts
+  for (const sgn of [-1, 1]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, len * 0.96), dark);
+    rail.position.set(sgn * beam * 0.47, 0.30 + 0.44, 0); g.add(rail);
+  }
+  for (const zf of [-0.22, 0.06]) {
+    const t = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.9, 0.05, 0.16), wood);
+    t.position.set(0, 0.44, zf * len); g.add(t);
+  }
+  // an oar shipped along the gunwale, which is what says "rowed out" rather than "moored"
+  const oar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, len * 0.9, 6), wood);
+  oar.rotation.z = Math.PI / 2; oar.rotation.y = 0.04;
+  oar.position.set(beam * 0.12, 0.50, -len * 0.04); g.add(oar);
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.02, 0.55), wood);
+  blade.position.set(beam * 0.12 + len * 0.42, 0.50, -len * 0.04); g.add(blade);
+  const th = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.6, 0.24, len * 0.2), dark);
+  th.position.set(0, 0.34, -len * 0.34); g.add(th);
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.2, 8), wood);
   mast.position.set(0, 1.35, -len * 0.05); g.add(mast);
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10),
     new THREE.MeshBasicMaterial({ color: 0xffd79a }));
   lamp.position.set(0, 0.95, -len * 0.42); g.add(lamp);
-  const l = new THREE.PointLight(0xffc07a, 2.2, 7, 2);
+  const l = new THREE.PointLight(0xffc07a, 3.4, 9, 2);
   l.position.copy(lamp.position); g.add(l);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: tex(64, 64, (c, w, h) => {
+      const rad = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      rad.addColorStop(0, 'rgba(255,226,180,0.95)'); rad.addColorStop(0.35, 'rgba(255,196,128,0.35)');
+      rad.addColorStop(1, 'rgba(255,180,110,0)');
+      c.fillStyle = rad; c.fillRect(0, 0, w, h);
+    }), color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  halo.scale.set(1.5, 1.5, 1); halo.position.copy(lamp.position); g.add(halo);
   g.userData.lamp = lamp;
   scene.add(g); BOATS.push(g);
   return g;
@@ -157,9 +236,26 @@ for (let i = 0; i < 7; i++) {
   b.userData.seed = i;
 }
 
+// a lamp on the quay, on a post: it is what lights the stone and the nearest hull, and it is why the
+// foreground is warm while everything past it is the last of the day
+{
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.2, 10), dark);
+  post.position.set(-1.4, 1.6 + 2.1, 2.5); post.castShadow = true; scene.add(post);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.30, 12, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.6, side: THREE.DoubleSide }));
+  head.position.set(-1.4, 5.85, 2.5); scene.add(head);
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffdca8 }));
+  glass.position.set(-1.4, 5.70, 2.5); scene.add(glass);
+  const lampLight = new THREE.PointLight(0xffc07a, 26, 16, 2);
+  lampLight.position.set(-1.4, 5.60, 2.5); lampLight.castShadow = true;
+  lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.002;
+  scene.add(lampLight);
+}
+
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0x5b7ea8, 0x241d18, 0.35));
-const dusk = new THREE.DirectionalLight(0xffb27a, 0.75);
+scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.22));
+const dusk = new THREE.DirectionalLight(0xffa968, 1.35);
 dusk.position.set(-28, 6, -34); dusk.target.position.set(0, 0, 0);
 dusk.castShadow = true; dusk.shadow.mapSize.set(2048, 2048);
 dusk.shadow.camera.left = -30; dusk.shadow.camera.right = 30;
@@ -169,9 +265,9 @@ scene.add(dusk); scene.add(dusk.target);
 
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
-  { name: 'harbourWide', subj: 'boats',  p: [ 0.00, 3.60, -34.0], look: [ 0.00, 0.80, 2.0], fov: 40 },
-  { name: 'boatLine',    subj: 'line',   p: [-2.60, 1.90,  3.5], look: [ 1.20, 0.55, -14.0], fov: 30 },
-  { name: 'quayEdge',    subj: 'quay',   p: [ 6.40, 2.10,  9.0], look: [-3.00, 0.70, -2.0], fov: 36 }
+  { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
+  { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
+  { name: 'quayLamp',    subj: 'lamp',   p: [-1.40, 0.85, -3.20], look: [-1.40, 5.30,  2.50], fov: 34 }
 ];
 
 function renderAt(t) {
