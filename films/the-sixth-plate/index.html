@@ -26,7 +26,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.92;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2b3a46);
@@ -120,8 +120,8 @@ const M = {
   floor:  new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.72 }),
   wood:   new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.58 }),
   woodDk: new THREE.MeshStandardMaterial({ map: woodTex, color: 0xb98f6d, roughness: 0.62 }),
-  plate:  new THREE.MeshStandardMaterial({ color: 0xf6f4ee, roughness: 0.62 }),
-  plateUsed: new THREE.MeshStandardMaterial({ color: 0xd8d2c2, roughness: 0.55 }),
+  plate:  new THREE.MeshStandardMaterial({ color: 0xe4ddcd, roughness: 0.74 }),
+  plateUsed: new THREE.MeshStandardMaterial({ color: 0xc9c2b1, roughness: 0.68 }),
   food:   new THREE.MeshStandardMaterial({ color: 0x8d3b22, roughness: 0.8 }),
   steel:  new THREE.MeshStandardMaterial({ color: 0xc8ccd2, roughness: 0.22, metalness: 0.85 }),
   glass:  new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 0.05, transparent: true, opacity: 0.10 }),
@@ -140,11 +140,14 @@ function box(w, h, d, mat, x, y, z, ry = 0) {
 
 // ---------------------------------------------------------------- the room
 const RW = 4.6, RD = 4.2, RH = 2.7;
-box(RW, 0.1, RD, M.floor, 0, -0.05, 0);                      // floor
-box(RW, RH, 0.1, M.wall, 0, RH / 2, -RD / 2);                // back wall
-box(0.1, RH, RD, M.wall, -RW / 2, RH / 2, 0);                // left wall
-box(0.1, RH, RD, M.wall, RW / 2, RH / 2, 0);                 // right wall
-box(RW, 0.1, RD, M.wallLo, 0, RH, 0);                        // ceiling
+box(RW, 0.1, RD, M.floor, 0, -0.05, 0).name = 'floor';       // floor
+box(RW, RH, 0.1, M.wall, 0, RH / 2, -RD / 2).name = 'backWall';
+box(0.1, RH, RD, M.wall, -RW / 2, RH / 2, 0).name = 'leftWall';
+// right wall, built in three pieces around the doorway opening (z 0.875..1.825, up to 2.05)
+box(0.1, RH, 2.975, M.wall, RW / 2, RH / 2, -0.6125).name = 'rightWall';
+box(0.1, RH, 0.275, M.wall, RW / 2, RH / 2, 1.9625);
+box(0.1, RH - 2.05, 0.95, M.wall, RW / 2, 2.05 + (RH - 2.05) / 2, 1.35);
+box(RW, 0.1, RD, M.wallLo, 0, RH, 0).name = 'ceiling';
 // dado rail, so the wall is not one flat colour
 box(RW, 0.06, 0.02, M.wallLo, 0, 1.0, -RD / 2 + 0.06);
 
@@ -159,12 +162,12 @@ box(0.34, 0.46, 0.02, new THREE.MeshStandardMaterial({ map: pictureTex, roughnes
 // window over the sink, back wall
 const winFrame = box(1.5, 1.1, 0.06, M.wallLo, -0.9, 1.72, -RD / 2 + 0.06);
 const view = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 1.06), new THREE.MeshBasicMaterial({ map: windowView }));
-view.position.set(-0.9, 1.72, -RD / 2 + 0.09); scene.add(view);
+view.position.set(-0.9, 1.72, -RD / 2 + 0.09); view.name = 'windowView'; scene.add(view);
 box(0.05, 0.94, 0.05, M.wallLo, -0.9, 1.72, -RD / 2 + 0.12);  // mullion
 box(1.34, 0.05, 0.05, M.wallLo, -0.9, 1.72, -RD / 2 + 0.12);
 
 // sink under the window: a cabinet, a top with a basin in it, a tap
-box(1.16, 0.86, 0.60, M.woodDk, -0.9, 0.43, -RD / 2 + 0.34);
+box(1.16, 0.86, 0.60, M.woodDk, -0.9, 0.43, -RD / 2 + 0.34).name = 'sinkCabinet';
 box(1.20, 0.06, 0.64, M.steel, -0.9, 0.89, -RD / 2 + 0.34);
 box(0.78, 0.16, 0.42, new THREE.MeshStandardMaterial({ color: 0xa8adb2, roughness: 0.35, metalness: 0.35 }), -0.9, 0.86, -RD / 2 + 0.34);
 box(1.22, 0.22, 0.03, M.steel, -0.9, 1.02, -RD / 2 + 0.055);   // splashback, closes the seam
@@ -177,30 +180,41 @@ box(0.05, 1.16, 0.14, M.wallLo, -0.9 - 0.78, 1.72, -RD / 2 + 0.09);
 box(0.05, 1.16, 0.14, M.wallLo, -0.9 + 0.78, 1.72, -RD / 2 + 0.09);
 
 // dresser on the left wall, plates stacked on it
-box(1.5, 1.0, 0.5, M.woodDk, -RW / 2 + 0.3, 0.5, 0.2, Math.PI / 2);
+box(1.5, 1.0, 0.5, M.woodDk, -RW / 2 + 0.3, 0.5, 0.2, Math.PI / 2).name = 'dresser';
 for (let i = 0; i < 5; i++) {
   const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.012, 28), M.plate);
-  p.position.set(-RW / 2 + 0.3 + (i % 2) * 0.004, 1.02 + i * 0.019, 0.2); p.castShadow = true; p.receiveShadow = true; scene.add(p);
+  p.position.set(-RW / 2 + 0.3 + (i % 2) * 0.004, 1.02 + i * 0.019, 0.2); p.name = 'dresserPlate'; p.castShadow = true; p.receiveShadow = true; scene.add(p);
 }
 
 // doorway on the right wall (the door the chair turns toward)
-box(0.1, 2.05, 0.95, M.dark, RW / 2 - 0.03, 1.02, 1.35);
 box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 0.85);
+box(0.12, 2.05, 0.04, M.wallLo, RW / 2, 1.02, 0.875);
+box(0.12, 2.05, 0.04, M.wallLo, RW / 2, 1.02, 1.825);
+box(0.12, 0.05, 0.95, M.wallLo, RW / 2, 2.05, 1.35);
 { // the door stands ajar, so the opening is lit rather than a flat slab
   const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.02, 0.92), M.door);
-  doorPanel.position.set(RW / 2 - 0.30, 1.01, 1.05); doorPanel.rotation.y = -0.42;
-  doorPanel.castShadow = true; doorPanel.receiveShadow = true; scene.add(doorPanel);
+  doorPanel.position.set(RW / 2 + 0.30, 1.01, 1.33); doorPanel.rotation.y = 1.42;
+  doorPanel.name = 'doorPanel'; doorPanel.castShadow = true; doorPanel.receiveShadow = true; scene.add(doorPanel);
   const spill = new THREE.PointLight(0xffb877, 6.5, 4.2, 2);
-  spill.position.set(RW / 2 - 0.55, 1.25, 1.35); scene.add(spill);
+  spill.position.set(RW / 2 + 0.30, 1.30, 1.42); scene.add(spill);
   const edge = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 2.0),
     new THREE.MeshBasicMaterial({ color: 0xffd9a0 }));
-  edge.position.set(RW / 2 - 0.10, 1.02, 0.92); edge.rotation.y = -0.15; scene.add(edge);
+  edge.position.set(RW / 2 - 0.02, 1.02, 0.90); edge.rotation.y = -0.15; scene.add(edge);
 }
 box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 1.85);
+// the hall beyond the doorway: a floor, a far wall and a strip of skirting, dimly lit, so the opening
+// reads as a way out of the room rather than a dark rectangle with a frame round it
+box(1.30, 0.06, 1.10, M.floor, RW / 2 + 0.62, 0.02, 1.35);
+box(0.08, 2.4, 1.10, M.wallLo, RW / 2 + 1.24, 1.20, 1.35);
+box(1.30, 2.4, 0.08, M.wallLo, RW / 2 + 0.62, 1.20, 1.90);
+box(1.30, 2.4, 0.08, M.wallLo, RW / 2 + 0.62, 1.20, 0.80);
+box(1.30, 0.08, 1.10, M.wallLo, RW / 2 + 0.62, 2.40, 1.35);
+{ const hallLight = new THREE.PointLight(0xffb877, 0.5, 2.4, 2);
+  hallLight.position.set(RW / 2 + 0.75, 2.05, 1.35); scene.add(hallLight); }
 
 // ---------------------------------------------------------------- the table
 const TX = 0.15, TZ = 0.25, TW = 1.5, TD = 0.92, TH = 0.76;
-box(TW, 0.06, TD, M.wood, TX, TH, TZ);                       // top
+box(TW, 0.06, TD, M.wood, TX, TH, TZ).name = 'tableTop';      // top
 box(TW - 0.1, 0.05, TD - 0.1, M.woodDk, TX, TH - 0.055, TZ);
 for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
   box(0.07, TH - 0.06, 0.07, M.woodDk, TX + sx * (TW / 2 - 0.09), (TH - 0.06) / 2, TZ + sz * (TD / 2 - 0.09));
@@ -217,7 +231,7 @@ for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
   }
   cg.computeVertexNormals();
   const clothM = new THREE.MeshStandardMaterial({ color: 0xd9c9a8, roughness: 0.92 });
-  const cloth = new THREE.Mesh(cg, clothM);
+  const cloth = new THREE.Mesh(cg, clothM); cloth.name = 'cloth';
   cloth.rotation.x = -Math.PI / 2; cloth.position.set(TX, TH + 0.034, TZ);
   cloth.castShadow = true; cloth.receiveShadow = true; scene.add(cloth);
 }
@@ -237,7 +251,7 @@ function chair(x, z, ry) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     add(0.045, seatY, 0.045, M.woodDk, sx * 0.17, seatY / 2, sz * 0.17);
   }
-  g.position.set(x, 0, z); g.rotation.y = ry;
+  g.position.set(x, 0, z); g.rotation.y = ry; g.name = 'chair' + CHAIRS.length;
   scene.add(g);
   CHAIRS.push(g);
   return g;
@@ -266,7 +280,7 @@ function plate(x, z, used) {
     const f = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.008, 22), M.food);
     f.position.y = 0.014; g.add(f);
   }
-  g.position.set(x, TH + 0.04, z); scene.add(g); PLATES.push(g); return g;
+  g.position.set(x, TH + 0.04, z); g.name = 'plate' + PLATES.length; scene.add(g); PLATES.push(g); return g;
 }
 function fork(x, z, ry) {
   const g = new THREE.Group();
@@ -292,35 +306,47 @@ fork(TX + 0.60, TZ + 0.30, Math.PI / 2);
 fork(TX - 0.30, TZ - 0.30, Math.PI / 2);
 
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0xbcd0e2, 0x3a2f26, 0.16));
-scene.add(new THREE.AmbientLight(0x6a7788, 0.22));
-const sun = new THREE.DirectionalLight(0xa9c9e6, 1.7);
+scene.add(new THREE.HemisphereLight(0xbcd0e2, 0x3a2f26, 0.045));
+scene.add(new THREE.AmbientLight(0x6a7788, 0.055));
+// a bounce off the floor: the room has to fall dark at the corners, not go to holes under the furniture
+const bounce = new THREE.PointLight(0xffc9a0, 1.1, 4.5, 2);
+bounce.position.set(0.40, 0.24, 0.95); scene.add(bounce);
+// and one off the near wall, which is what keeps a chair back from being a black shape in the foreground
+const bounce2 = new THREE.PointLight(0xffc39a, 1.3, 4.0, 2);
+bounce2.position.set(0.70, 0.55, 1.80); scene.add(bounce2);
+const sun = new THREE.DirectionalLight(0xa9c9e6, 0.55);
 sun.position.set(-3.2, 4.4, -1.2); sun.target.position.set(0.2, 0.7, 0.4);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 14;
 sun.shadow.camera.left = -4; sun.shadow.camera.right = 4;
 sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2;
 scene.add(sun); scene.add(sun.target);
-const fill = new THREE.PointLight(0xffcf9a, 3.2, 5, 2);
+const fill = new THREE.PointLight(0xffcf9a, 0.9, 5, 2);
 fill.position.set(1.9, 1.9, 2.2); scene.add(fill);
 
 // ---------------------------------------------------------------- the pendant
 const pend = new THREE.Group();
-const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.20, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x2f3a36, roughness: 0.6, side: THREE.DoubleSide }));
-shade.position.y = 1.62; shade.castShadow = true; pend.add(shade);
+// The shade is two surfaces, not one: the outside is dark metal, the inside is the lit enamel that
+// throws the light down. One surface with BackSide gave a black cone with a bright rim - an umbrella.
+const shadeOut = new THREE.Mesh(new THREE.ConeGeometry(0.275, 0.20, 40, 1, true),
+  new THREE.MeshStandardMaterial({ color: 0x39423c, roughness: 0.45, metalness: 0.3, side: THREE.FrontSide }));
+shadeOut.position.y = 1.62; shadeOut.castShadow = true; pend.add(shadeOut);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(0.262, 0.195, 40, 1, true),
+  new THREE.MeshStandardMaterial({ color: 0xffe2b8, emissive: 0xffb96b, emissiveIntensity: 1.35, roughness: 0.7, side: THREE.BackSide }));
+shade.position.y = 1.62; pend.add(shade);
 const shadeIn = new THREE.Mesh(new THREE.CircleGeometry(0.255, 32),
-  new THREE.MeshStandardMaterial({ color: 0xffd9a8, emissive: 0xffb96b, emissiveIntensity: 1.6, side: THREE.DoubleSide }));
-shadeIn.rotation.x = Math.PI / 2; shadeIn.position.y = 1.535; pend.add(shadeIn);
+  new THREE.MeshStandardMaterial({ color: 0xffd9a8, emissive: 0xffb96b, emissiveIntensity: 1.7, side: THREE.DoubleSide }));
+shadeIn.rotation.x = Math.PI / 2; shadeIn.position.y = 1.548; pend.add(shadeIn);
 const glow = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12),
-  new THREE.MeshBasicMaterial({ color: 0xffe6c0, transparent: true, opacity: 0.55 }));
+  new THREE.MeshBasicMaterial({ color: 0xffe6c0, transparent: true, opacity: 0.30 }));
 glow.position.y = 1.545; pend.add(glow);
 const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 1.06, 10), M.dark);
 cord.position.y = 2.17; pend.add(cord);
 const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 16), M.wallLo);
 rose.position.y = 2.68; pend.add(rose);
-const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffd9a0, emissiveIntensity: 2.2 }));
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffd9a0, emissiveIntensity: 1.7 }));
 bulb.position.y = 1.56; pend.add(bulb);
-const pendLight = new THREE.PointLight(0xffc287, 26, 6.5, 2);
+const pendLight = new THREE.PointLight(0xffc287, 13, 5.5, 2);
 pendLight.position.set(0, 1.55, 0); pendLight.castShadow = true;
 pendLight.shadow.mapSize.set(1024, 1024); pendLight.shadow.bias = -0.0015;
 pend.add(pendLight);
@@ -341,15 +367,16 @@ function stateAt(t) {
 }
 
 const RIGS = [
-  { name: 'wide',      p: [1.30, 2.16, 3.20], look: [0.00, 0.82, 0.30], fov: 34 },
-  { name: 'window',    p: [1.55, 1.60, 1.05], look: [-0.90, 1.48, -1.95], fov: 40 },
-  { name: 'table',     p: [1.30, 1.52, 2.55], look: [0.00, 0.80, 0.25], fov: 38 },
-  { name: 'lowtable',  p: [1.42, 0.74, 1.48], look: [0.05, 0.80, 0.02], fov: 30 },
-  { name: 'sink',      p: [0.05, 1.45, 0.95], look: [-0.90, 0.95, -1.70], fov: 38 },
-  { name: 'overchair', p: [-0.30, 1.28, 1.62], look: [0.45, 0.80, 0.30], fov: 36 },
-  { name: 'sixthclose',p: [1.62, 0.98, 0.92], look: [0.95, 0.83, 0.24], fov: 32 },
-  { name: 'sixthlow',  p: [1.95, 1.12, 0.62], look: [0.95, 0.84, 0.25], fov: 30 },
-  { name: 'high',      p: [0.15, 2.10, 1.95], look: [0.15, 0.78, 0.25], fov: 36 }
+  { name: 'wide',       subj: 'room',    p: [ 1.95, 1.60,  1.95], look: [-0.30, 0.95,  0.10], fov: 40 },
+  { name: 'plateTight', subj: 'plate',   p: [ 0.95, 1.55,  0.95], look: [ 0.60, 0.80,  0.55], fov: 30 },
+  { name: 'platesRow',  subj: 'row',     p: [-0.85, 1.10,  0.85], look: [ 1.05, 0.76,  0.10], fov: 38 },
+  { name: 'dresser',    subj: 'dresser', p: [-1.10, 1.22,  0.95], look: [-2.00, 1.04,  0.20], fov: 30 },
+  { name: 'windowTown', subj: 'window',  p: [ 0.85, 1.55,  0.95], look: [-0.90, 1.55, -2.05], fov: 40 },
+  { name: 'chairBack',  subj: 'chair',   p: [ 0.60, 1.55,  2.00], look: [ 0.45, 0.72,  0.45], fov: 34 },
+  { name: 'doorway',    subj: 'door',    p: [ 0.95, 1.40,  0.35], look: [ 2.30, 1.05,  1.35], fov: 40 },
+  { name: 'tabletop',   subj: 'top',     p: [ 0.15, 2.30,  1.25], look: [ 0.15, 0.76,  0.25], fov: 34 },
+  { name: 'floorUp',    subj: 'floor',   p: [ 1.55, 0.18,  1.45], look: [ 0.15, 1.30,  0.10], fov: 46 },
+  { name: 'sixth',      subj: 'sixth',   p: [ 1.60, 1.10,  0.80], look: [ 0.92, 0.80,  0.25], fov: 30 }
 ];
 
 let TL = null;
@@ -390,7 +417,7 @@ function renderAt(t) {
   return rig.name;
 }
 
-window.SCENE = { THREE, scene, cam, renderer };
+window.SCENE = { THREE, scene, cam, renderer, RIGS };
 window.renderAt = renderAt;
 window.READY = true;
 renderAt(0);
