@@ -1,0 +1,149 @@
+[
+ {
+  "line": 1,
+  "start": 0.0,
+  "dur": 5.29,
+  "words": 12,
+  "rate": 0.441
+ },
+ {
+  "line": 2,
+  "start": 5.29,
+  "dur": 8.03,
+  "words": 24,
+  "rate": 0.335
+ },
+ {
+  "line": 3,
+  "start": 13.32,
+  "dur": 2.83,
+  "words": 6,
+  "rate": 0.471
+ },
+ {
+  "line": 4,
+  "start": 16.15,
+  "dur": 16.69,
+  "words": 48,
+  "rate": 0.348
+ },
+ {
+  "line": 5,
+  "start": 32.84,
+  "dur": 6.04,
+  "words": 16,
+  "rate": 0.377
+ },
+ {
+  "line": 6,
+  "start": 38.87,
+  "dur": 6.4,
+  "words": 21,
+  "rate": 0.305
+ },
+ {
+  "line": 7,
+  "start": 45.27,
+  "dur": 5.28,
+  "words": 16,
+  "rate": 0.33
+ },
+ {
+  "line": 8,
+  "start": 50.55,
+  "dur": 12.22,
+  "words": 35,
+  "rate": 0.349
+ },
+ {
+  "line": 9,
+  "start": 62.78,
+  "dur": 3.85,
+  "words": 13,
+  "rate": 0.296
+ },
+ {
+  "line": 10,
+  "start": 66.62,
+  "dur": 3.52,
+  "words": 11,
+  "rate": 0.32
+ },
+ {
+  "line": 11,
+  "start": 70.14,
+  "dur": 8.28,
+  "words": 27,
+  "rate": 0.307
+ },
+ {
+  "line": 12,
+  "start": 78.42,
+  "dur": 2.54,
+  "words": 13,
+  "rate": 0.195
+ },
+ {
+  "line": 13,
+  "start": 80.95,
+  "dur": 7.82,
+  "words": 24,
+  "rate": 0.326
+ },
+ {
+  "line": 14,
+  "start": 88.77,
+  "dur": 3.66,
+  "words": 7,
+  "rate": 0.522
+ },
+ {
+  "line": 15,
+  "start": 92.43,
+  "dur": 10.78,
+  "words": 31,
+  "rate": 0.348
+ },
+ {
+  "line": 16,
+  "start": 103.21,
+  "dur": 2.12,
+  "words": 6,
+  "rate": 0.354
+ },
+ {
+  "line": 17,
+  "start": 105.33,
+  "dur": 5.76,
+  "words": 19,
+  "rate": 0.303
+ },
+ {
+  "line": 18,
+  "start": 111.09,
+  "dur": 8.02,
+  "words": 25,
+  "rate": 0.321
+ },
+ {
+  "line": 19,
+  "start": 119.11,
+  "dur": 7.02,
+  "words": 19,
+  "rate": 0.369
+ },
+ {
+  "line": 20,
+  "start": 126.12,
+  "dur": 6.72,
+  "words": 18,
+  "rate": 0.373
+ },
+ {
+  "line": 21,
+  "start": 132.84,
+  "dur": 2.0,
+  "words": 4,
+  "rate": 0.499
+ }
+]

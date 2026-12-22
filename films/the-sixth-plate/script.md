@@ -41,3 +41,17 @@ stranger who has just arrived in town. No performance on the frightening lines.
 | 15 | the table at night, four people, five chairs | the count |
 | 16 | the doorway, the kitchen behind him | he is telling this from the doorway |
 | 17 | the fifth chair, not empty | the last line, held |
+
+## Voice and timing (measured, 2026-12-22)
+
+Narration: Zubenelgenubi, one continuous read, **134.840 s**. Delivered at 0.0 dBFS / +0.1 dBTP
+peak, so it is trimmed -3.5 dB into headroom before the film chain: voice_mix.wav is -22.2 LUFS
+integrated, true peak -3.4 dBFS.
+
+The tool gives no line timings, so line_starts.json is measured from the file itself: silence gaps
+at -40 dB, minimum 0.20 s (69 gaps), boundaries snapped to the expected word rate (395 words over
+134.84 s = 0.341 s/word) and then relaxed by coordinate descent to minimise the squared error of
+each line's duration against its word count. Result: mean 0.357 s/word, 18 of 21 lines between
+0.30 and 0.44. The two outliers are line 12 (0.195) and line 14 (0.522); the read pauses after
+"So I went back to six plates", which is the turn, so the two are treated as one long beat either
+side of it and the caption track will be checked against the encoded frame.
