@@ -55,3 +55,15 @@ each line's duration against its word count. Result: mean 0.357 s/word, 18 of 21
 0.30 and 0.44. The two outliers are line 12 (0.195) and line 14 (0.522); the read pauses after
 "So I went back to six plates", which is the turn, so the two are treated as one long beat either
 side of it and the caption track will be checked against the encoded frame.
+
+## Set, first pass (2026-12-22)
+
+Told on objects: the narrator is never seen. One kitchen, one table, six chairs, six plates. No
+figures at all, which is what the story wants and also means this film has none of the hair fault
+the town films fought with.
+
+films/the-sixth-plate/index.html builds the set in Three.js and renders any time t on its own
+(window.READY, window.SCENE, window.renderAt, the same contract as the-rule). State is a function
+of time, so a frame can be rendered alone: the sixth plate turns used at 52.0 s and the sixth chair
+turns toward the door between 96 and 128 s. Nine framings cycle through the film; the timeline and
+the cut rate are not written yet.

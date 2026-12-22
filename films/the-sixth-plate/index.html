@@ -1,0 +1,239 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// THE SIXTH PLATE. The film's page: one kitchen, one table, six chairs and the plates on it.
+//
+// Told entirely on objects. The narrator is never seen, which is also what the story wants: the
+// film is about a table that keeps being laid for someone who is arriving. No figures, so nothing
+// here can have the hair fault the town films fought with.
+//
+// Contract with render.mjs: window.READY, window.SCENE {THREE, scene, cam, renderer}, window.renderAt(t).
+import * as THREE from 'three';
+
+const P = new URLSearchParams(location.search);
+const SCALE = Number(P.get('scale') || 1);
+const cv = document.getElementById('c');
+cv.width = Math.round(1080 * SCALE); cv.height = Math.round(1920 * SCALE);
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(cv.width, cv.height, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd8e6f2);
+const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 60);
+
+// ---------------------------------------------------------------- materials
+const M = {
+  wall:   new THREE.MeshStandardMaterial({ color: 0xe7e0d2, roughness: 0.95 }),
+  wallLo: new THREE.MeshStandardMaterial({ color: 0xcfd8d2, roughness: 0.95 }),
+  floor:  new THREE.MeshStandardMaterial({ color: 0x9b6b43, roughness: 0.85 }),
+  wood:   new THREE.MeshStandardMaterial({ color: 0x8a5a34, roughness: 0.7 }),
+  woodDk: new THREE.MeshStandardMaterial({ color: 0x6d452a, roughness: 0.7 }),
+  plate:  new THREE.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.45 }),
+  plateUsed: new THREE.MeshStandardMaterial({ color: 0xd8d2c2, roughness: 0.55 }),
+  food:   new THREE.MeshStandardMaterial({ color: 0x8d3b22, roughness: 0.8 }),
+  steel:  new THREE.MeshStandardMaterial({ color: 0xd3d7da, roughness: 0.45, metalness: 0.25 }),
+  glass:  new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 0.05, emissive: 0xdfefff, emissiveIntensity: 1.35 }),
+  cloth:  new THREE.MeshStandardMaterial({ color: 0xd9c9a8, roughness: 0.9 }),
+  door:   new THREE.MeshStandardMaterial({ color: 0x7a5137, roughness: 0.8 }),
+  dark:   new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.9 })
+};
+
+function box(w, h, d, mat, x, y, z, ry = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.rotation.y = ry;
+  m.castShadow = true; m.receiveShadow = true;
+  scene.add(m); return m;
+}
+
+// ---------------------------------------------------------------- the room
+const RW = 4.6, RD = 4.2, RH = 2.7;
+box(RW, 0.1, RD, M.floor, 0, -0.05, 0);                      // floor
+box(RW, RH, 0.1, M.wall, 0, RH / 2, -RD / 2);                // back wall
+box(0.1, RH, RD, M.wall, -RW / 2, RH / 2, 0);                // left wall
+box(0.1, RH, RD, M.wall, RW / 2, RH / 2, 0);                 // right wall
+box(RW, 0.1, RD, M.wallLo, 0, RH, 0);                        // ceiling
+// dado rail, so the wall is not one flat colour
+box(RW, 0.06, 0.02, M.wallLo, 0, 1.0, -RD / 2 + 0.06);
+
+box(RW, 0.12, 0.04, M.wallLo, 0, 0.06, -RD / 2 + 0.06);       // skirting
+box(0.04, 0.12, RD, M.wallLo, -RW / 2 + 0.06, 0.06, 0);
+box(0.34, 0.34, 0.04, M.wood, 1.15, 1.72, -RD / 2 + 0.06);    // clock
+const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 26), M.plate);
+clockFace.rotation.x = Math.PI / 2; clockFace.position.set(1.15, 1.72, -RD / 2 + 0.10); scene.add(clockFace);
+box(0.42, 0.54, 0.04, M.woodDk, 0.55, 1.75, -RD / 2 + 0.06);  // picture
+box(0.34, 0.46, 0.02, M.cloth, 0.55, 1.75, -RD / 2 + 0.09);
+
+// window over the sink, back wall
+const winFrame = box(1.5, 1.1, 0.06, M.wallLo, -0.9, 1.72, -RD / 2 + 0.06);
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.34, 0.94), M.glass);
+glass.position.set(-0.9, 1.72, -RD / 2 + 0.1); scene.add(glass);
+box(0.05, 0.94, 0.05, M.wallLo, -0.9, 1.72, -RD / 2 + 0.12);  // mullion
+box(1.34, 0.05, 0.05, M.wallLo, -0.9, 1.72, -RD / 2 + 0.12);
+
+// sink under the window
+box(1.1, 0.1, 0.62, M.steel, -0.9, 0.92, -RD / 2 + 0.42);
+box(0.94, 0.26, 0.5, M.steel, -0.9, 0.80, -RD / 2 + 0.42);
+box(0.05, 0.24, 0.05, M.steel, -0.9, 1.08, -RD / 2 + 0.2);
+
+// dresser on the left wall, plates stacked on it
+box(1.5, 1.0, 0.5, M.woodDk, -RW / 2 + 0.3, 0.5, 0.2, Math.PI / 2);
+for (let i = 0; i < 5; i++) {
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.012, 28), M.plate);
+  p.position.set(-RW / 2 + 0.3, 1.02 + i * 0.014, 0.2); p.castShadow = true; scene.add(p);
+}
+
+// doorway on the right wall (the door the chair turns toward)
+box(0.1, 2.05, 0.95, M.dark, RW / 2 - 0.03, 1.02, 1.35);
+box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 0.85);
+box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 1.85);
+
+// ---------------------------------------------------------------- the table
+const TX = 0.15, TZ = 0.25, TW = 1.5, TD = 0.92, TH = 0.76;
+box(TW, 0.06, TD, M.wood, TX, TH, TZ);                       // top
+box(TW - 0.1, 0.05, TD - 0.1, M.woodDk, TX, TH - 0.055, TZ);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+  box(0.07, TH - 0.06, 0.07, M.woodDk, TX + sx * (TW / 2 - 0.09), (TH - 0.06) / 2, TZ + sz * (TD / 2 - 0.09));
+}
+// a cloth runner
+box(TW * 0.62, 0.008, TD * 0.5, M.cloth, TX, TH + 0.035, TZ);
+
+// ---------------------------------------------------------------- chairs
+const CHAIRS = [];
+function chair(x, z, ry) {
+  const g = new THREE.Group();
+  const seatY = 0.45;
+  const add = (w, h, d, mat, px, py, pz) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(px, py, pz); m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+  };
+  add(0.42, 0.05, 0.42, M.wood, 0, seatY, 0);
+  add(0.42, 0.5, 0.05, M.wood, 0, seatY + 0.27, -0.185);          // back
+  add(0.36, 0.28, 0.03, M.woodDk, 0, seatY + 0.30, -0.16);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    add(0.045, seatY, 0.045, M.woodDk, sx * 0.17, seatY / 2, sz * 0.17);
+  }
+  g.position.set(x, 0, z); g.rotation.y = ry;
+  scene.add(g);
+  CHAIRS.push(g);
+  return g;
+}
+// five around the table, the sixth at the far end, the one that is not empty
+chair(TX - 0.45, TZ + TD / 2 + 0.30, Math.PI);
+chair(TX + 0.45, TZ + TD / 2 + 0.30, Math.PI);
+chair(TX - 0.45, TZ - TD / 2 - 0.30, 0);
+chair(TX + 0.45, TZ - TD / 2 - 0.30, 0);
+chair(TX - TW / 2 - 0.34, TZ, Math.PI / 2);
+const sixth = chair(TX + TW / 2 + 0.34, TZ, -Math.PI / 2);
+
+// ---------------------------------------------------------------- plates and cutlery
+const PLATES = [];
+function plate(x, z, used) {
+  const g = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.115, 0.016, 30), used ? M.plateUsed : M.plate);
+  disc.castShadow = true; disc.receiveShadow = true; g.add(disc);
+  if (used) {
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.008, 22), M.food);
+    f.position.y = 0.011; g.add(f);
+  }
+  g.position.set(x, TH + 0.04, z); scene.add(g); PLATES.push(g); return g;
+}
+function fork(x, z, ry) {
+  const g = new THREE.Group();
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.006, 0.16), M.steel);
+  handle.castShadow = true; g.add(handle);
+  for (let i = -1; i <= 1; i++) {
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.006, 0.05), M.steel);
+    t.position.set(i * 0.008, 0, 0.10); g.add(t);
+  }
+  g.position.set(x, TH + 0.035, z); g.rotation.y = ry; scene.add(g); return g;
+}
+// five for the family, one more than there are people
+plate(TX - 0.45, TZ + 0.30, false);
+plate(TX + 0.45, TZ + 0.30, false);
+plate(TX - 0.45, TZ - 0.30, false);
+plate(TX + 0.45, TZ - 0.30, false);
+plate(TX, TZ + 0.02, false);
+const sixthPlate = plate(TX + TW / 2 + 0.02, TZ, false);
+fork(TX - 0.30, TZ + 0.30, Math.PI / 2);
+fork(TX + 0.60, TZ + 0.30, Math.PI / 2);
+fork(TX - 0.30, TZ - 0.30, Math.PI / 2);
+
+// ---------------------------------------------------------------- light
+scene.add(new THREE.HemisphereLight(0xeaf2ff, 0xb08a63, 0.85));
+const sun = new THREE.DirectionalLight(0xfff2dc, 2.4);
+sun.position.set(-3.2, 4.4, -1.2); sun.target.position.set(0.2, 0.7, 0.4);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 14;
+sun.shadow.camera.left = -4; sun.shadow.camera.right = 4;
+sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2;
+scene.add(sun); scene.add(sun.target);
+const fill = new THREE.PointLight(0xffe9c9, 12, 9, 2);
+fill.position.set(1.6, 2.3, 1.4); scene.add(fill);
+
+// ---------------------------------------------------------------- the film
+// Every plate and chair state is a function of time, so a frame can be rendered on its own.
+// Story states: 0-16 the rule, 16-36 the year, 36-58 the night he laid five, 58-88 the plate is
+// used, 88-112 the chair turns, 112-134 the count and the doorway.
+function stateAt(t) {
+  const usedFrom = 52.0;                 // the morning the sixth plate is found used
+  const turnStart = 96.0, turnEnd = 128.0;
+  return {
+    sixthUsed: t >= usedFrom,
+    sixthTurn: THREE.MathUtils.clamp((t - turnStart) / (turnEnd - turnStart), 0, 1),
+    forkTinesDown: t >= usedFrom
+  };
+}
+
+const RIGS = [
+  { name: 'wide',   p: [0.15, 1.85, 3.95], look: [0.15, 0.78, 0.20], fov: 42 },
+  { name: 'table',  p: [1.05, 1.45, 2.35], look: [0.05, 0.78, 0.25], fov: 38 },
+  { name: 'plates', p: [0.40, 1.62, 2.55], look: [0.25, 0.79, 0.20], fov: 36 },
+  { name: 'sixth',  p: [2.05, 1.42, 1.30], look: [1.15, 0.82, 0.25], fov: 36 },
+  { name: 'chair',  p: [2.15, 1.05, 1.35], look: [1.10, 0.60, 0.30], fov: 32 },
+  { name: 'window', p: [0.50, 1.70, 1.20], look: [-0.90, 1.55, -2.00], fov: 42 },
+  { name: 'sink',   p: [0.05, 1.45, 0.95], look: [-0.90, 0.95, -1.70], fov: 38 },
+  { name: 'door',   p: [-0.20, 1.50, 0.60], look: [2.20, 1.05, 1.35], fov: 42 },
+  { name: 'low',    p: [1.60, 0.70, 2.20], look: [0.30, 0.80, 0.20], fov: 40 }
+];
+
+function renderAt(t) {
+  const st = stateAt(t);
+  // the sixth plate: clean until it is used, then food and the fork laid tines down
+  const disc = sixthPlate.children[0];
+  disc.material = st.sixthUsed ? M.plateUsed : M.plate;
+  if (st.sixthUsed && sixthPlate.children.length === 1) {
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.008, 22), M.food);
+    f.position.y = 0.011; sixthPlate.add(f);
+  } else if (!st.sixthUsed && sixthPlate.children.length > 1) {
+    sixthPlate.remove(sixthPlate.children[1]);
+  }
+  // the chair turns toward the door, a little each night
+  sixth.rotation.y = -Math.PI / 2 + st.sixthTurn * (Math.PI / 2) * 0.92;
+  sixth.position.z = TZ + st.sixthTurn * 0.55;
+
+  const rig = RIGS[Math.floor(t / 4) % RIGS.length];
+  cam.fov = rig.fov;
+  cam.position.set(rig.p[0], rig.p[1], rig.p[2]);
+  cam.lookAt(rig.look[0], rig.look[1], rig.look[2]);
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  return rig.name;
+}
+
+window.SCENE = { THREE, scene, cam, renderer };
+window.renderAt = renderAt;
+window.READY = true;
+renderAt(0);
+</script>
+</body></html>
