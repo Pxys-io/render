@@ -46,7 +46,7 @@
    "start": 5.333,
    "end": 8,
    "dur": 2.667,
-   "subject": "crowd",
+   "subject": "sign",
    "cam": [
     7.9,
     1.35,
@@ -262,7 +262,7 @@
    "start": 37.333,
    "end": 40,
    "dur": 2.667,
-   "subject": "crowd",
+   "subject": "town",
    "cam": [
     7.55,
     1.35,
@@ -370,7 +370,7 @@
    "start": 53.333,
    "end": 56,
    "dur": 2.667,
-   "subject": "town",
+   "subject": "sign",
    "cam": [
     6.5,
     1.35,
@@ -388,7 +388,7 @@
    "start": 56,
    "end": 58.667,
    "dur": 2.667,
-   "subject": "crowd",
+   "subject": "town",
    "cam": [
     5.6,
     1.6,
@@ -478,7 +478,7 @@
    "start": 69.333,
    "end": 72,
    "dur": 2.667,
-   "subject": "crowd",
+   "subject": "town",
    "cam": [
     7.2,
     1.35,

@@ -157,12 +157,20 @@
       // (bottom y=1.77) whatever figure stands under them, so at t=16-18 the wig hangs in the air over
       // the shopfront and at t=70, 82 and 84 it floats against the sky with nobody beneath it. Hiding
       // them leaves the figure under them bald, which reads in this style; a wig in the sky does not.
+      // Every shot, not one shot: the same hide, on the whole film. The village hair is not one hex -
+      // measured 0x2a1a12 on some figures and 0x2a1a0a on others - so the test is the colour's neighbourhood,
+      // not an equality, or the mass survives wherever a wardrobe picked the other value.
       let cutHair = 0;
+      const isVillageHair = (hex) => {
+        if (hex < 0) return false;
+        const r = (hex >> 16) & 255, g = (hex >> 8) & 255, b = hex & 255;
+        return Math.abs(r - 0x2a) <= 8 && Math.abs(g - 0x1a) <= 8 && Math.abs(b - 0x12) <= 10;
+      };
       sc5.traverse(o => {
         if (!o.isMesh || !o.visible) return;
         const col = o.material && o.material.color ? o.material.color.getHex() : -1;
         const named = /^hair/i.test(o.name || '') || /^Mesh\d+$/.test(o.name || '');
-        if (named && col === 0x2a1a12) { o.visible = false; cutHair++; }
+        if (named && isVillageHair(col)) { o.visible = false; cutHair++; }
       });
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
