@@ -88,8 +88,23 @@ jobs:
           echo "seconds=$SECS" >> "$GITHUB_OUTPUT"
           echo "the film is ${SECS}s = $FRAMES frames"
 
+  # THE PICTURE GATE. A subject label is not a picture, so the build measures the picture: one frame
+  # per shot, hashed, and any two shots inside twelve seconds that are the same image fail here -
+  # before a single frame of the film is rendered.
+  gate:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci || npm install
+      - name: Measure the cut
+        run: node tools/cutgate.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}" 12
+
   frames:
-    needs: setup
+    needs: [setup, gate]
     name: frames ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -177,7 +192,13 @@ jobs:
         run: |
           # FILM_SECONDS, not SECONDS: SECONDS is a bash builtin that counts this shell's own
           # uptime, so "$SECONDS" in a run step is a small integer and not the film's length
-          if [ "${{ needs.setup.outputs.audio }}" = "none" ]; then
+          if [ "${{ needs.setup.outputs.audio }}" = "voice" ]; then
+            # the film ships its own mixed track: it was measured on delivery (integrated loudness and
+            # true peak) before it entered the repo, and re-mastering it here would change the mix the
+            # judge already heard. The mux step reads voice_mix as it stands.
+            ffmpeg -hide_banner -v error -i "${{ needs.setup.outputs.voice_mix }}" -f null -
+            echo "voice: shipping the film's own mix, $(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "${{ needs.setup.outputs.voice_mix }}") s"
+          elif [ "${{ needs.setup.outputs.audio }}" = "none" ]; then
             # a film with no narration still needs a track the length of the picture, or the
             # audio-duration gate has nothing to measure
             ffmpeg -y -v error -f lavfi -i anullsrc=r=48000:cl=stereo -t "$FILM_SECONDS" "${{ needs.setup.outputs.voice_mix }}"

@@ -371,17 +371,28 @@ function stateAt(t) {
   };
 }
 
+// Each subject has more than one framing, because a subject is not a picture: the same table from
+// the same height twice in a minute reads as one shot. The cut gate measures that and fails on it.
 const RIGS = [
-  { name: 'wide',       subj: 'room',    p: [ 1.95, 1.60,  1.95], look: [-0.30, 0.95,  0.10], fov: 40 },
-  { name: 'plateTight', subj: 'plate',   p: [ 0.95, 1.55,  0.95], look: [ 0.60, 0.80,  0.55], fov: 30 },
-  { name: 'platesRow',  subj: 'row',     p: [-0.85, 1.10,  0.85], look: [ 1.05, 0.76,  0.10], fov: 38 },
-  { name: 'dresser',    subj: 'dresser', p: [-1.10, 1.22,  0.95], look: [-2.00, 1.04,  0.20], fov: 30 },
-  { name: 'windowTown', subj: 'window',  p: [ 0.85, 1.55,  0.95], look: [-0.90, 1.55, -2.05], fov: 40 },
-  { name: 'chairBack',  subj: 'chair',   p: [ 0.60, 1.72,  2.00], look: [ 0.45, 0.86,  0.45], fov: 34 },
-  { name: 'doorway',    subj: 'door',    p: [ 0.10, 1.55, -0.25], look: [ 2.30, 1.15,  1.25], fov: 42 },
-  { name: 'tabletop',   subj: 'top',     p: [ 0.15, 2.30,  1.25], look: [ 0.15, 0.76,  0.25], fov: 34 },
-  { name: 'pendantSide', subj: 'pend',   p: [ 1.30, 1.02,  1.60], look: [ 0.15, 1.62,  0.47], fov: 34 },
-  { name: 'sixth',      subj: 'sixth',   p: [ 1.60, 1.10,  0.80], look: [ 0.92, 0.80,  0.25], fov: 30 }
+  { name: 'room_a',    subj: 'room',    p: [ 1.95, 1.60,  1.95], look: [-0.30, 0.95,  0.10], fov: 40 },
+  { name: 'room_b',    subj: 'room',    p: [-1.60, 1.45,  1.70], look: [ 0.60, 0.95,  0.30], fov: 42 },
+  { name: 'plate_a',   subj: 'plate',   p: [ 0.95, 1.55,  0.95], look: [ 0.60, 0.80,  0.55], fov: 30 },
+  { name: 'plate_b',   subj: 'plate',   p: [ 0.30, 1.35,  1.15], look: [ 0.15, 0.79,  0.27], fov: 26 },
+  { name: 'row_a',     subj: 'row',     p: [-0.85, 1.10,  0.85], look: [ 1.05, 0.76,  0.10], fov: 38 },
+  { name: 'row_b',     subj: 'row',     p: [ 1.05, 1.02, -0.30], look: [-0.75, 0.78,  0.55], fov: 36 },
+  { name: 'dresser_a', subj: 'dresser', p: [-1.10, 1.22,  0.95], look: [-2.00, 1.04,  0.20], fov: 30 },
+  { name: 'dresser_b', subj: 'dresser', p: [-0.95, 1.60,  1.05], look: [-2.05, 0.95,  0.15], fov: 34 },
+  { name: 'window_a',  subj: 'window',  p: [ 0.85, 1.55,  0.95], look: [-0.90, 1.55, -2.05], fov: 40 },
+  { name: 'window_b',  subj: 'window',  p: [-0.10, 1.30,  1.15], look: [-0.90, 1.62, -2.05], fov: 34 },
+  { name: 'chair_a',   subj: 'chair',   p: [ 0.60, 1.72,  2.00], look: [ 0.45, 0.86,  0.45], fov: 34 },
+  { name: 'chair_b',   subj: 'chair',   p: [ 1.55, 1.30,  1.35], look: [ 0.30, 0.88,  0.60], fov: 30 },
+  { name: 'door_a',    subj: 'door',    p: [ 0.10, 1.55, -0.25], look: [ 2.30, 1.15,  1.25], fov: 42 },
+  { name: 'door_b',    subj: 'door',    p: [ 1.20, 1.20,  0.55], look: [ 2.30, 1.05,  1.45], fov: 36 },
+  { name: 'top_a',     subj: 'top',     p: [ 0.15, 2.30,  1.25], look: [ 0.15, 0.76,  0.25], fov: 34 },
+  { name: 'top_b',     subj: 'top',     p: [-0.30, 2.20,  0.85], look: [ 0.40, 0.76,  0.20], fov: 30 },
+  { name: 'sixth_a',   subj: 'sixth',   p: [ 1.60, 1.10,  0.80], look: [ 0.92, 0.80,  0.25], fov: 30 },
+  { name: 'sixth_b',   subj: 'sixth',   p: [ 0.55, 1.35, -0.60], look: [ 0.92, 0.80,  0.25], fov: 32 },
+  { name: 'pend_a',    subj: 'pend',    p: [ 1.30, 1.02,  1.60], look: [ 0.15, 1.62,  0.47], fov: 34 }
 ];
 
 let TL = null;

@@ -6,7 +6,7 @@
   "captions": "the-sixth-plate.ass",
   "output": "the-sixth-plate.mp4",
   "caption_at": 0.0,
-  "audio": "none",
+  "audio": "voice",
   "music": {
     "file": "audio/music/escalation.mp3",
     "src": 0,

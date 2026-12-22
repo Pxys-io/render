@@ -34,29 +34,52 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 // ONE SIZE FOR THE FILM, AND TWO LINES AT MOST PER CAPTION. A caption that shrinks to fit a long
 // line ends up unreadable, so a caption longer than 26 characters is broken at its middle space and
 // drawn on two lines; the size is then set once, from the longest single line in the film.
-const WRAP = 18;
-function wrap(text) {
-  const words = text.split(' ');
-  const lines = []; let cur = '';
+const WRAP = 20;
+// A caption is broken at a comma, a full stop or a colon, never mid-clause. A clause that will not
+// fit three lines is allowed a fourth rather than being split through its middle, and no words are
+// ever dropped: the old version sliced to three lines and silently lost the end of a long caption.
+function clauses(text) {
+  const out = []; let cur = '';
+  const parts = text.split(/(?<=[,.:;])\s+/);
+  for (const part of parts) { if (!part) continue; out.push(part.trim()); }
+  return out.length ? out : [text];
+}
+function wrapClause(text) {
+  const words = text.split(' '); const lines = []; let cur = '';
   for (const w of words) {
     const cand = cur ? cur + ' ' + w : w;
     if (cand.length <= WRAP) cur = cand;
     else { if (cur) lines.push(cur); cur = w; }
   }
   if (cur) lines.push(cur);
-  return lines.slice(0, 3);
+  return lines;
+}
+function wrap(text) {
+  const lines = [];
+  for (const cl of clauses(text)) {
+    const wl = wrapClause(cl);
+    // keep a clause whole on its own lines; allow a fourth line rather than break it
+    for (const l of wl) lines.push(l);
+  }
+  return lines;
 }
 let maxChars = 1;
 for (const ln of TL.lines) for (const w of ln.words) for (const l of wrap(w.text)) maxChars = Math.max(maxChars, l.length);
 const SIZE = Math.max(84, Math.min(BASE, Math.floor(MAXW / (0.62 * maxChars))));
+const over4 = [];
 const ev = [];
 for (const ln of TL.lines) {
   for (const w of ln.words) {
     const style = ln.stress ? 'Stress' : 'Word';
-    const txt = wrap(w.text).map(t => t.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')')).join('\\N');
+    const ls = wrap(w.text);
+    if (ls.length > 4) over4.push({ text: w.text, lines: ls.length });
+    const txt = ls.map(t => t.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')')).join('\\N');
     ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,{\\fs${SIZE}}${txt}`);
   }
 }
 console.log(`caption size ${SIZE} for the longest caption line (${maxChars} chars)`);
+if (over4.length) { console.log(`captions over four lines: ${over4.length}`, JSON.stringify(over4.slice(0, 6))); }
+else console.log('captions over four lines: 0');
+for (const ln of TL.lines.slice(0, 6)) console.log('  | ' + wrap(ln.words[0].text).join(' / '));
 fs.writeFileSync(OUT, head + ev.join('\n') + '\n');
 console.log(`wrote ${OUT} with ${ev.length} words`);

@@ -8,7 +8,7 @@
    "end": 2.645,
    "dur": 2.645,
    "line": 1,
-   "rig": 1,
+   "rig": 2,
    "subject": "plate"
   },
   {
@@ -17,7 +17,7 @@
    "end": 5.29,
    "dur": 2.645,
    "line": 1,
-   "rig": 2,
+   "rig": 4,
    "subject": "row"
   },
   {
@@ -26,7 +26,7 @@
    "end": 9.305,
    "dur": 4.015,
    "line": 2,
-   "rig": 4,
+   "rig": 8,
    "subject": "window"
   },
   {
@@ -35,7 +35,7 @@
    "end": 13.32,
    "dur": 4.015,
    "line": 2,
-   "rig": 5,
+   "rig": 10,
    "subject": "chair"
   },
   {
@@ -44,7 +44,7 @@
    "end": 14.735,
    "dur": 1.415,
    "line": 3,
-   "rig": 7,
+   "rig": 14,
    "subject": "top"
   },
   {
@@ -53,7 +53,7 @@
    "end": 16.15,
    "dur": 1.415,
    "line": 3,
-   "rig": 3,
+   "rig": 6,
    "subject": "dresser"
   },
   {
@@ -62,7 +62,7 @@
    "end": 24.495,
    "dur": 8.345,
    "line": 4,
-   "rig": 9,
+   "rig": 16,
    "subject": "sixth"
   },
   {
@@ -71,7 +71,7 @@
    "end": 32.84,
    "dur": 8.345,
    "line": 4,
-   "rig": 6,
+   "rig": 12,
    "subject": "door"
   },
   {
@@ -89,7 +89,7 @@
    "end": 38.88,
    "dur": 3.02,
    "line": 5,
-   "rig": 1,
+   "rig": 3,
    "subject": "plate"
   },
   {
@@ -98,7 +98,7 @@
    "end": 42.07,
    "dur": 3.2,
    "line": 6,
-   "rig": 2,
+   "rig": 5,
    "subject": "row"
   },
   {
@@ -107,7 +107,7 @@
    "end": 45.27,
    "dur": 3.2,
    "line": 6,
-   "rig": 4,
+   "rig": 9,
    "subject": "window"
   },
   {
@@ -116,7 +116,7 @@
    "end": 47.91,
    "dur": 2.64,
    "line": 7,
-   "rig": 8,
+   "rig": 18,
    "subject": "pend"
   },
   {
@@ -125,7 +125,7 @@
    "end": 50.55,
    "dur": 2.64,
    "line": 7,
-   "rig": 7,
+   "rig": 15,
    "subject": "top"
   },
   {
@@ -134,7 +134,7 @@
    "end": 56.66,
    "dur": 6.11,
    "line": 8,
-   "rig": 3,
+   "rig": 7,
    "subject": "dresser"
   },
   {
@@ -143,7 +143,7 @@
    "end": 62.77,
    "dur": 6.11,
    "line": 8,
-   "rig": 9,
+   "rig": 17,
    "subject": "sixth"
   },
   {
@@ -152,7 +152,7 @@
    "end": 64.705,
    "dur": 1.925,
    "line": 9,
-   "rig": 6,
+   "rig": 13,
    "subject": "door"
   },
   {
@@ -161,7 +161,7 @@
    "end": 66.63,
    "dur": 1.925,
    "line": 9,
-   "rig": 0,
+   "rig": 1,
    "subject": "room"
   },
   {
@@ -170,7 +170,7 @@
    "end": 68.38,
    "dur": 1.76,
    "line": 10,
-   "rig": 1,
+   "rig": 2,
    "subject": "plate"
   },
   {
@@ -179,7 +179,7 @@
    "end": 70.14,
    "dur": 1.76,
    "line": 10,
-   "rig": 2,
+   "rig": 4,
    "subject": "row"
   },
   {
@@ -188,7 +188,7 @@
    "end": 74.28,
    "dur": 4.14,
    "line": 11,
-   "rig": 4,
+   "rig": 8,
    "subject": "window"
   },
   {
@@ -197,7 +197,7 @@
    "end": 78.42,
    "dur": 4.14,
    "line": 11,
-   "rig": 5,
+   "rig": 10,
    "subject": "chair"
   },
   {
@@ -206,7 +206,7 @@
    "end": 79.69,
    "dur": 1.27,
    "line": 12,
-   "rig": 7,
+   "rig": 14,
    "subject": "top"
   },
   {
@@ -215,7 +215,7 @@
    "end": 80.96,
    "dur": 1.27,
    "line": 12,
-   "rig": 3,
+   "rig": 6,
    "subject": "dresser"
   },
   {
@@ -224,7 +224,7 @@
    "end": 84.86,
    "dur": 3.91,
    "line": 13,
-   "rig": 9,
+   "rig": 16,
    "subject": "sixth"
   },
   {
@@ -233,7 +233,7 @@
    "end": 88.77,
    "dur": 3.91,
    "line": 13,
-   "rig": 6,
+   "rig": 12,
    "subject": "door"
   },
   {
@@ -251,7 +251,7 @@
    "end": 92.43,
    "dur": 1.83,
    "line": 14,
-   "rig": 1,
+   "rig": 3,
    "subject": "plate"
   },
   {
@@ -260,7 +260,7 @@
    "end": 97.82,
    "dur": 5.39,
    "line": 15,
-   "rig": 2,
+   "rig": 5,
    "subject": "row"
   },
   {
@@ -269,7 +269,7 @@
    "end": 103.21,
    "dur": 5.39,
    "line": 15,
-   "rig": 4,
+   "rig": 9,
    "subject": "window"
   },
   {
@@ -278,7 +278,7 @@
    "end": 104.27,
    "dur": 1.06,
    "line": 16,
-   "rig": 5,
+   "rig": 11,
    "subject": "chair"
   },
   {
@@ -287,7 +287,7 @@
    "end": 105.33,
    "dur": 1.06,
    "line": 16,
-   "rig": 7,
+   "rig": 15,
    "subject": "top"
   },
   {
@@ -296,7 +296,7 @@
    "end": 108.21,
    "dur": 2.88,
    "line": 17,
-   "rig": 3,
+   "rig": 7,
    "subject": "dresser"
   },
   {
@@ -305,7 +305,7 @@
    "end": 111.09,
    "dur": 2.88,
    "line": 17,
-   "rig": 9,
+   "rig": 17,
    "subject": "sixth"
   },
   {
@@ -314,7 +314,7 @@
    "end": 115.1,
    "dur": 4.01,
    "line": 18,
-   "rig": 6,
+   "rig": 13,
    "subject": "door"
   },
   {
@@ -323,7 +323,7 @@
    "end": 119.11,
    "dur": 4.01,
    "line": 18,
-   "rig": 0,
+   "rig": 1,
    "subject": "room"
   },
   {
@@ -332,7 +332,7 @@
    "end": 122.62,
    "dur": 3.51,
    "line": 19,
-   "rig": 1,
+   "rig": 2,
    "subject": "plate"
   },
   {
@@ -341,7 +341,7 @@
    "end": 126.13,
    "dur": 3.51,
    "line": 19,
-   "rig": 2,
+   "rig": 4,
    "subject": "row"
   },
   {
@@ -350,7 +350,7 @@
    "end": 129.48,
    "dur": 3.36,
    "line": 20,
-   "rig": 4,
+   "rig": 8,
    "subject": "window"
   },
   {
@@ -359,7 +359,7 @@
    "end": 132.84,
    "dur": 3.36,
    "line": 20,
-   "rig": 5,
+   "rig": 10,
    "subject": "chair"
   },
   {
@@ -368,7 +368,7 @@
    "end": 133.84,
    "dur": 1.0,
    "line": 21,
-   "rig": 7,
+   "rig": 14,
    "subject": "top"
   },
   {
@@ -377,7 +377,7 @@
    "end": 134.84,
    "dur": 1.0,
    "line": 21,
-   "rig": 3,
+   "rig": 6,
    "subject": "dresser"
   }
  ],
