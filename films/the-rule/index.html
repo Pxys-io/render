@@ -172,6 +172,43 @@
         const named = /^hair/i.test(o.name || '') || /^Mesh\d+$/.test(o.name || '');
         if (named && isVillageHair(col)) { o.visible = false; cutHair++; }
       });
+      // 1e. A WIG WITH NOBODY UNDER IT. The village's wigs do not all share one name or one hex, so the
+      // test above misses some of them: a wig standing on a post at t=38, one over the pool wall at t=66
+      // and one beside a head at t=68 all survive it. What they have in common is shape and position, not
+      // colour: a small dark mesh sitting above the ground with no figure's box beneath it. Figure hair
+      // has a head under it, so it cannot be caught here.
+      let cutGeo = 0;
+      window.__GEOHID = [];
+      const actorBoxes5 = [];
+      if (window.SCENE && window.SCENE.scene) {
+        window.SCENE.scene.updateMatrixWorld(true);
+        window.SCENE.scene.traverse(o => {
+          if (!o.userData || !o.userData.actor || !o.visible) return;
+          const b = new T5.Box3().setFromObject(o);
+          if (b.max.y - b.min.y > 0.4) actorBoxes5.push(b);
+        });
+        sc5.traverse(o => {
+          if (!o.isMesh || !o.visible) return;
+          const c = o.material && o.material.color;
+          if (!c) return;
+          const r = Math.round(c.r * 255), g = Math.round(c.g * 255), b = Math.round(c.b * 255);
+          if (!(r <= 0x48 && g <= 0x48 && b <= 0x48 && r >= b - 8)) return;      // dark hair, not a blue window
+          const bb = new T5.Box3().setFromObject(o);
+          const sx = bb.max.x - bb.min.x, sy = bb.max.y - bb.min.y, sz = bb.max.z - bb.min.z;
+          if (sx > 1.5 || sy > 1.5 || sz > 1.5) return;                          // small
+          if (bb.min.y < 0.5) return;                                            // above the ground, not a bin
+          const under = actorBoxes5.some(ab => {
+            const ox = Math.min(ab.max.x, bb.max.x) - Math.max(ab.min.x, bb.min.x);
+            const oz = Math.min(ab.max.z, bb.max.z) - Math.max(ab.min.z, bb.min.z);
+            if (ox <= 0 || oz <= 0) return false;                                // no overlap in plan
+            return ab.max.y > bb.min.y - 1.0 && ab.max.y < bb.min.y + 0.35;      // a head just below it
+          });
+          if (under) return;
+          o.visible = false; cutGeo++;
+          window.__GEOHID.push({ name: o.name || '(unnamed)', hex: '#' + c.getHexString(),
+            box: { x: [+bb.min.x.toFixed(2), +bb.max.x.toFixed(2)], y: [+bb.min.y.toFixed(2), +bb.max.y.toFixed(2)], z: [+bb.min.z.toFixed(2), +bb.max.z.toFixed(2)] } });
+        });
+      }
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
       const rc5 = new T5.Raycaster();
@@ -266,7 +303,7 @@
         if (bx1 < 0 || bx0 > 0.30 || by1 < 0.30 || by0 > 0.80) return;
         o.visible = false; cutSlab++;
       });
-      window.__CLEAR = { cutHair, cutChars, cutScenery, cutGreen, cutPosts, cutSlab };
+      window.__CLEAR = { cutHair, cutGeo, cutChars, cutScenery, cutGreen, cutPosts, cutSlab };
       if (window.__PROBEOFF) delete window.__CLEAR;
   };
 
