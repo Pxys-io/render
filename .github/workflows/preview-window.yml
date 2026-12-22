@@ -20,7 +20,7 @@ env:
   START_SEC: '0'
   SECONDS_WIN: '30'
   FPS: '24'
-  SHARD_FRAMES: 48
+  SHARD_FRAMES: 60
 
 jobs:
   setup:
