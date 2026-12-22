@@ -159,7 +159,10 @@
       // them leaves the figure under them bald, which reads in this style; a wig in the sky does not.
       let cutHair = 0;
       sc5.traverse(o => {
-        if (o.isMesh && /^hair$/i.test(o.name || '') && o.visible) { o.visible = false; cutHair++; }
+        if (!o.isMesh || !o.visible) return;
+        const col = o.material && o.material.color ? o.material.color.getHex() : -1;
+        const named = /^hair/i.test(o.name || '') || /^Mesh\d+$/.test(o.name || '');
+        if (named && col === 0x2a1a12) { o.visible = false; cutHair++; }
       });
       // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
       // that reads as hair in the sky is a mesh in the scene, not a wig on a head.

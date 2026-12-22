@@ -1,3 +1,10 @@
+// THE LONG WAY - NOT WRITTEN YET.
+//
+// !!! THIS FILE IS A COPY OF films/the-rule/beats.js AND CARRIES THE RULE'S STORY, NOT THIS FILM'S.
+// !!! It is here only so the page loads and renders. Nothing in it knows about the-long-way's script,
+// !!! narration or timeline. The next run must write this film's beats from films/the-long-way/script.md
+// !!! and shots.json, and must not mistake the copy for a script.
+//
 // THE RULE - the story, as a function of time.
 //
 // The town and the crowd are the village scene's; this file only moves people and takes the sign
