@@ -29,7 +29,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x2b3a46);
+scene.background = new THREE.Color(0x100e0c);
 const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 60);
 
 
@@ -193,7 +193,7 @@ box(0.12, 2.05, 0.04, M.wallLo, RW / 2, 1.02, 1.825);
 box(0.12, 0.05, 0.95, M.wallLo, RW / 2, 2.05, 1.35);
 { // the door stands ajar, so the opening is lit rather than a flat slab
   const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.02, 0.92), M.door);
-  doorPanel.position.set(RW / 2 + 0.30, 1.01, 1.33); doorPanel.rotation.y = 1.42;
+  doorPanel.position.set(RW / 2 + 0.55, 1.01, 1.86); doorPanel.rotation.y = 1.54;
   doorPanel.name = 'doorPanel'; doorPanel.castShadow = true; doorPanel.receiveShadow = true; scene.add(doorPanel);
   const spill = new THREE.PointLight(0xffb877, 6.5, 4.2, 2);
   spill.position.set(RW / 2 + 0.30, 1.30, 1.42); scene.add(spill);
@@ -205,15 +205,15 @@ box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 1.85);
 // the hall beyond the doorway: a floor, a far wall and a strip of skirting, dimly lit, so the opening
 // reads as a way out of the room rather than a dark rectangle with a frame round it
 box(1.30, 0.06, 1.10, M.floor, RW / 2 + 0.62, 0.02, 1.35);
-box(0.08, 2.4, 1.10, M.wallLo, RW / 2 + 1.24, 1.20, 1.35);
+box(0.08, 2.75, 1.10, M.wallLo, RW / 2 + 1.24, 1.375, 1.35);
 box(0.03, 0.40, 0.30, M.woodDk, RW / 2 + 1.19, 1.45, 1.20);          // a picture in the hall
 box(0.02, 0.32, 0.22, new THREE.MeshStandardMaterial({ map: pictureTex, roughness: 0.85 }), RW / 2 + 1.17, 1.45, 1.20);
 box(0.06, 0.04, 0.70, new THREE.MeshBasicMaterial({ color: 0xffcf9a }), RW / 2 + 1.19, 0.05, 1.62); // light under a door
 { const hallFill = new THREE.PointLight(0xffb877, 0.9, 2.0, 2);
   hallFill.position.set(RW / 2 + 0.95, 0.35, 1.62); scene.add(hallFill); }
-box(1.30, 2.4, 0.08, M.wallLo, RW / 2 + 0.62, 1.20, 1.90);
-box(1.30, 2.4, 0.08, M.wallLo, RW / 2 + 0.62, 1.20, 0.80);
-box(1.30, 0.08, 1.10, M.wallLo, RW / 2 + 0.62, 2.40, 1.35);
+box(1.30, 2.75, 0.08, M.wallLo, RW / 2 + 0.62, 1.375, 1.90);
+box(1.30, 2.75, 0.08, M.wallLo, RW / 2 + 0.62, 1.375, 0.80);
+box(1.30, 0.08, 1.10, M.wallLo, RW / 2 + 0.62, 2.72, 1.35);
 { const hallLight = new THREE.PointLight(0xffb877, 0.5, 2.4, 2);
   hallLight.position.set(RW / 2 + 0.75, 2.05, 1.35); scene.add(hallLight); }
 
@@ -387,11 +387,11 @@ const RIGS = [
   { name: 'chair_a',   subj: 'chair',   p: [ 0.60, 1.72,  2.00], look: [ 0.45, 0.86,  0.45], fov: 34 },
   { name: 'chair_b',   subj: 'chair',   p: [ 1.55, 1.30,  1.35], look: [ 0.30, 0.88,  0.60], fov: 30 },
   { name: 'door_a',    subj: 'door',    p: [ 0.10, 1.55, -0.25], look: [ 2.30, 1.15,  1.25], fov: 42 },
-  { name: 'door_b',    subj: 'door',    p: [ 1.20, 1.20,  0.55], look: [ 2.30, 1.05,  1.45], fov: 36 },
-  { name: 'top_a',     subj: 'top',     p: [ 0.15, 2.30,  1.25], look: [ 0.15, 0.76,  0.25], fov: 34 },
-  { name: 'top_b',     subj: 'top',     p: [-0.30, 2.20,  0.85], look: [ 0.40, 0.76,  0.20], fov: 30 },
+  { name: 'door_b',    subj: 'door',    p: [-0.60, 1.50, -0.60], look: [ 2.30, 1.10,  1.40], fov: 46 },
+  { name: 'top_a',     subj: 'top',     p: [ 1.55, 2.15,  1.55], look: [ 0.20, 0.76,  0.25], fov: 30 },
+  { name: 'top_b',     subj: 'top',     p: [-0.85, 1.38,  0.95], look: [ 0.60, 0.78,  0.15], fov: 32 },
   { name: 'sixth_a',   subj: 'sixth',   p: [ 1.60, 1.10,  0.80], look: [ 0.92, 0.80,  0.25], fov: 30 },
-  { name: 'sixth_b',   subj: 'sixth',   p: [ 0.55, 1.35, -0.60], look: [ 0.92, 0.80,  0.25], fov: 32 },
+  { name: 'sixth_b',   subj: 'sixth',   p: [ 0.55, 1.55, -0.45], look: [ 0.92, 0.78,  0.30], fov: 30 },
   { name: 'pend_a',    subj: 'pend',    p: [ 1.30, 1.02,  1.60], look: [ 0.15, 1.62,  0.47], fov: 34 }
 ];
 
