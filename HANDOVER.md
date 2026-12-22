@@ -81,3 +81,32 @@ in three-quarter view.
 - **A compose-only run is not the cost of a film.** A release built by `compose-qh` took 5m12s from
   tag to release, but it reused frames a full run had already rendered in twelve minutes. Report
   both numbers, never the flattering one.
+
+## 5. The village's hair and a figure's hair are the same object
+
+**Symptom.** A black mass with no head under it in the picture (a wig standing on a post at t=38,
+one over the pool wall at t=66, one beside a head at t=68), and, in the same film, a figure with
+no hair at all. Hiding the first produced the second.
+
+**What it was.** In this scene the village ships hair meshes in the same names and the same two
+dark colours the figures' hair uses (0x2a1a12 and 0x2a1a0a). Every villager mesh carries
+`userData.villagerId`, so a tag cannot separate a village wig from a standing villager's hair:
+excluding villagers leaves the three wigs in the film, including them takes a real head's hair.
+
+Measured, on the film's own renderer:
+- colour+name hide, every shot: catches the wigs it was widened for, and a villager's own hair
+  with them. A/B of frame 0 at SCALE 0.5, the same frame with the hide on and off: hair on the
+  middle villager with it off, bald with it on.
+- a geometric test (small dark mesh, above the ground, no figure's box under it): 160 meshes
+  hidden in the first frame of a pass, because the page's actor records do not exist yet when the
+  clearance runs and the figure is rebuilt afterwards. It looked clean only because of the rebuild.
+- the same test narrowed to displayed sRGB values: 10 meshes in the first frame, 0 after, and the
+  bare head above still there - the fault is not the colour.
+- excluding villager meshes by tag: 0 meshes hidden anywhere, so all three wigs come back.
+- hiding only meshes whose ancestor box floats above the ground: 100 villager hair meshes hidden
+  in frame 0 and none of the three wigs caught.
+
+**What to do in the next build.** The figures should carry their own hair from the catalogue, and
+the village should ship no hair meshes at all. Then a hair mesh in a frame is always a head's hair,
+and there is nothing to disambiguate. Until that is true, do not add a hide rule for hair: restage
+the shot instead, which is what this film did for all 18 shots that had the fault.
