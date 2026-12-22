@@ -67,3 +67,18 @@ films/the-sixth-plate/index.html builds the set in Three.js and renders any time
 of time, so a frame can be rendered alone: the sixth plate turns used at 52.0 s and the sixth chair
 turns toward the door between 96 and 128 s. Nine framings cycle through the film; the timeline and
 the cut rate are not written yet.
+
+## Detail pass (2026-12-22, second)
+
+Surfaces are drawn, not flat: wallpaper with a stripe and paper grain, floorboards with grain,
+staggered joints and seams, wood grain on the table and chair backs, an abstract landscape in the
+frame, and a view out of the window - rooftops, a street and a lit sky - set into a reveal with a
+sill, so the room has a world beyond it.
+
+The plates are lathed with a foot, a well and a rim rather than cylinders, the cloth is a
+subdivided plane with two low folds and casts a shadow under its edge, the sink is a cabinet with
+a steel top, a basin and a tap instead of a floating box, and the dresser's five plates are spaced
+so they can be counted, which is what the story is about.
+
+One light with a reason: a pendant over the table (shade, cord, bulb, point light with shadows)
+plus daylight through the window. Chair legs land on the floor.
