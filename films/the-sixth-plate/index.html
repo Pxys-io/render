@@ -186,6 +186,16 @@ for (let i = 0; i < 5; i++) {
 // doorway on the right wall (the door the chair turns toward)
 box(0.1, 2.05, 0.95, M.dark, RW / 2 - 0.03, 1.02, 1.35);
 box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 0.85);
+{ // the door stands ajar, so the opening is lit rather than a flat slab
+  const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.02, 0.92), M.door);
+  doorPanel.position.set(RW / 2 - 0.30, 1.01, 1.05); doorPanel.rotation.y = -0.42;
+  doorPanel.castShadow = true; doorPanel.receiveShadow = true; scene.add(doorPanel);
+  const spill = new THREE.PointLight(0xffb877, 6.5, 4.2, 2);
+  spill.position.set(RW / 2 - 0.55, 1.25, 1.35); scene.add(spill);
+  const edge = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 2.0),
+    new THREE.MeshBasicMaterial({ color: 0xffd9a0 }));
+  edge.position.set(RW / 2 - 0.10, 1.02, 0.92); edge.rotation.y = -0.15; scene.add(edge);
+}
 box(0.06, 2.1, 0.12, M.wood, RW / 2 - 0.08, 1.05, 1.85);
 
 // ---------------------------------------------------------------- the table
@@ -298,6 +308,12 @@ fill.position.set(1.9, 1.9, 2.2); scene.add(fill);
 const pend = new THREE.Group();
 const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.20, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x2f3a36, roughness: 0.6, side: THREE.DoubleSide }));
 shade.position.y = 1.62; shade.castShadow = true; pend.add(shade);
+const shadeIn = new THREE.Mesh(new THREE.CircleGeometry(0.255, 32),
+  new THREE.MeshStandardMaterial({ color: 0xffd9a8, emissive: 0xffb96b, emissiveIntensity: 1.6, side: THREE.DoubleSide }));
+shadeIn.rotation.x = Math.PI / 2; shadeIn.position.y = 1.535; pend.add(shadeIn);
+const glow = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12),
+  new THREE.MeshBasicMaterial({ color: 0xffe6c0, transparent: true, opacity: 0.55 }));
+glow.position.y = 1.545; pend.add(glow);
 const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 1.06, 10), M.dark);
 cord.position.y = 2.17; pend.add(cord);
 const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 16), M.wallLo);
@@ -325,15 +341,15 @@ function stateAt(t) {
 }
 
 const RIGS = [
-  { name: 'wide',   p: [1.30, 2.16, 3.20], look: [0.00, 0.82, 0.30], fov: 34 },
-  { name: 'table',  p: [1.30, 1.52, 2.55], look: [0.00, 0.80, 0.25], fov: 38 },
-  { name: 'plates', p: [0.60, 1.80, 2.55], look: [0.22, 0.76, 0.15], fov: 34 },
-  { name: 'sixth',  p: [2.28, 1.38, 1.62], look: [1.10, 0.84, 0.28], fov: 34 },
-  { name: 'chair',  p: [2.02, 1.30, 1.78], look: [1.10, 0.62, 0.35], fov: 32 },
-  { name: 'window', p: [1.55, 1.60, 1.05], look: [-0.90, 1.48, -1.95], fov: 40 },
-  { name: 'sink',   p: [0.05, 1.45, 0.95], look: [-0.90, 0.95, -1.70], fov: 38 },
-  { name: 'door',   p: [-1.55, 1.52, 1.95], look: [2.05, 1.00, 1.20], fov: 38 },
-  { name: 'low',    p: [1.92, 0.62, 1.92], look: [0.35, 0.78, 0.15], fov: 40 }
+  { name: 'wide',      p: [1.30, 2.16, 3.20], look: [0.00, 0.82, 0.30], fov: 34 },
+  { name: 'window',    p: [1.55, 1.60, 1.05], look: [-0.90, 1.48, -1.95], fov: 40 },
+  { name: 'table',     p: [1.30, 1.52, 2.55], look: [0.00, 0.80, 0.25], fov: 38 },
+  { name: 'lowtable',  p: [-0.80, 0.95, 1.85], look: [0.55, 0.80, 0.05], fov: 32 },
+  { name: 'sink',      p: [0.05, 1.45, 0.95], look: [-0.90, 0.95, -1.70], fov: 38 },
+  { name: 'overchair', p: [-0.30, 1.28, 1.62], look: [0.45, 0.80, 0.30], fov: 36 },
+  { name: 'sixthclose',p: [1.62, 0.98, 0.92], look: [0.95, 0.83, 0.24], fov: 32 },
+  { name: 'doorin',    p: [1.72, 1.46, 1.55], look: [-0.60, 1.05, 0.60], fov: 42 },
+  { name: 'high',      p: [0.15, 2.10, 1.95], look: [0.15, 0.78, 0.25], fov: 36 }
 ];
 
 let TL = null;

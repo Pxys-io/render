@@ -31,20 +31,32 @@ Style: Stress,Anton,${BASE},&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 `;
-// ONE SIZE FOR THE FILM. A track that shrinks each caption to fit jumps in size from one caption to
-// the next, which is worse than being smaller throughout: the size is set once, from the longest
-// caption in the film, and every caption uses it.
+// ONE SIZE FOR THE FILM, AND TWO LINES AT MOST PER CAPTION. A caption that shrinks to fit a long
+// line ends up unreadable, so a caption longer than 26 characters is broken at its middle space and
+// drawn on two lines; the size is then set once, from the longest single line in the film.
+const WRAP = 24;
+function wrap(text) {
+  const words = text.split(' ');
+  const lines = []; let cur = '';
+  for (const w of words) {
+    const cand = cur ? cur + ' ' + w : w;
+    if (cand.length <= WRAP) cur = cand;
+    else { if (cur) lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
+}
 let maxChars = 1;
-for (const ln of TL.lines) for (const w of ln.words) maxChars = Math.max(maxChars, w.text.length);
+for (const ln of TL.lines) for (const w of ln.words) for (const l of wrap(w.text)) maxChars = Math.max(maxChars, l.length);
 const SIZE = Math.min(BASE, Math.floor(MAXW / (0.62 * maxChars)));
 const ev = [];
 for (const ln of TL.lines) {
   for (const w of ln.words) {
     const style = ln.stress ? 'Stress' : 'Word';
-    const txt = w.text.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')');
+    const txt = wrap(w.text).map(t => t.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')')).join('\\N');
     ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,{\\fs${SIZE}}${txt}`);
   }
 }
-console.log(`caption size ${SIZE} for the longest caption (${maxChars} chars)`);
+console.log(`caption size ${SIZE} for the longest caption line (${maxChars} chars)`);
 fs.writeFileSync(OUT, head + ev.join('\n') + '\n');
 console.log(`wrote ${OUT} with ${ev.length} words`);
