@@ -26,10 +26,10 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xd8e6f2);
+scene.background = new THREE.Color(0x2b3a46);
 const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 60);
 
 
@@ -120,14 +120,15 @@ const M = {
   floor:  new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.72 }),
   wood:   new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.58 }),
   woodDk: new THREE.MeshStandardMaterial({ map: woodTex, color: 0xb98f6d, roughness: 0.62 }),
-  plate:  new THREE.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.45 }),
+  plate:  new THREE.MeshStandardMaterial({ color: 0xf6f4ee, roughness: 0.62 }),
   plateUsed: new THREE.MeshStandardMaterial({ color: 0xd8d2c2, roughness: 0.55 }),
   food:   new THREE.MeshStandardMaterial({ color: 0x8d3b22, roughness: 0.8 }),
-  steel:  new THREE.MeshStandardMaterial({ color: 0xd3d7da, roughness: 0.45, metalness: 0.25 }),
+  steel:  new THREE.MeshStandardMaterial({ color: 0xc8ccd2, roughness: 0.22, metalness: 0.85 }),
   glass:  new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 0.05, transparent: true, opacity: 0.10 }),
   cloth:  new THREE.MeshStandardMaterial({ color: 0xd9c9a8, roughness: 0.9 }),
   door:   new THREE.MeshStandardMaterial({ color: 0x7a5137, roughness: 0.8 }),
-  dark:   new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.9 })
+  dark:   new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.9 }),
+  steelBevel: new THREE.MeshStandardMaterial({ color: 0xf2f5f8, roughness: 0.08, metalness: 0.95 })
 };
 
 function box(w, h, d, mat, x, y, z, ry = 0) {
@@ -166,6 +167,7 @@ box(1.34, 0.05, 0.05, M.wallLo, -0.9, 1.72, -RD / 2 + 0.12);
 box(1.16, 0.86, 0.60, M.woodDk, -0.9, 0.43, -RD / 2 + 0.34);
 box(1.20, 0.06, 0.64, M.steel, -0.9, 0.89, -RD / 2 + 0.34);
 box(0.78, 0.16, 0.42, new THREE.MeshStandardMaterial({ color: 0xa8adb2, roughness: 0.35, metalness: 0.35 }), -0.9, 0.86, -RD / 2 + 0.34);
+box(1.22, 0.22, 0.03, M.steel, -0.9, 1.02, -RD / 2 + 0.055);   // splashback, closes the seam
 box(0.06, 0.20, 0.06, M.steel, -0.9, 1.02, -RD / 2 + 0.16);
 const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.26, 12), M.steel);
 spout.rotation.x = Math.PI / 2; spout.position.set(-0.9, 1.10, -RD / 2 + 0.28); spout.castShadow = true; scene.add(spout);
@@ -242,15 +244,17 @@ const sixth = chair(TX + TW / 2 + 0.34, TZ, -Math.PI / 2);
 const PLATES = [];
 function plate(x, z, used) {
   const g = new THREE.Group();
-  // a plate, not a disc: a foot, a well, a rim that catches light
-  const prof = [[0.0, 0.000], [0.055, 0.000], [0.062, 0.006], [0.098, 0.004], [0.108, 0.013],
-                [0.128, 0.020], [0.132, 0.015], [0.118, 0.006], [0.112, 0.002], [0.0, 0.002]]
-    .map(([x, y]) => new THREE.Vector2(x, y));
-  const disc = new THREE.Mesh(new THREE.LatheGeometry(prof, 44), used ? M.plateUsed : M.plate);
-  disc.castShadow = true; disc.receiveShadow = true; g.add(disc);
+  // a plate: a shallow disc with a rolled rim, and a well the food sits in. A lathe profile read as
+  // a second black ring inside the first under a single warm light, so the rim is a torus instead.
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.126, 0.116, 0.012, 40), used ? M.plateUsed : M.plate);
+  disc.castShadow = false; disc.receiveShadow = true; g.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.122, 0.0085, 10, 44), used ? M.plateUsed : M.plate);
+  rim.rotation.x = Math.PI / 2; rim.position.y = 0.006; rim.receiveShadow = true; g.add(rim);
+  const well = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.002, 32), used ? M.plateUsed : M.plate);
+  well.position.y = 0.0075; well.receiveShadow = true; g.add(well);
   if (used) {
     const f = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.008, 22), M.food);
-    f.position.y = 0.011; g.add(f);
+    f.position.y = 0.014; g.add(f);
   }
   g.position.set(x, TH + 0.04, z); scene.add(g); PLATES.push(g); return g;
 }
@@ -258,6 +262,8 @@ function fork(x, z, ry) {
   const g = new THREE.Group();
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.006, 0.16), M.steel);
   handle.castShadow = true; g.add(handle);
+  const bevel = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.004, 0.15), M.steelBevel);
+  bevel.position.y = 0.004; g.add(bevel);
   for (let i = -1; i <= 1; i++) {
     const t = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.006, 0.05), M.steel);
     t.position.set(i * 0.008, 0, 0.10); g.add(t);
@@ -276,30 +282,33 @@ fork(TX + 0.60, TZ + 0.30, Math.PI / 2);
 fork(TX - 0.30, TZ - 0.30, Math.PI / 2);
 
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0xeaf2ff, 0xb08a63, 0.85));
-const sun = new THREE.DirectionalLight(0xfff2dc, 2.4);
+scene.add(new THREE.HemisphereLight(0xbcd0e2, 0x3a2f26, 0.16));
+scene.add(new THREE.AmbientLight(0x6a7788, 0.22));
+const sun = new THREE.DirectionalLight(0xa9c9e6, 1.7);
 sun.position.set(-3.2, 4.4, -1.2); sun.target.position.set(0.2, 0.7, 0.4);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 14;
 sun.shadow.camera.left = -4; sun.shadow.camera.right = 4;
 sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2;
 scene.add(sun); scene.add(sun.target);
-const fill = new THREE.PointLight(0xffe9c9, 12, 9, 2);
-fill.position.set(1.6, 2.3, 1.4); scene.add(fill);
+const fill = new THREE.PointLight(0xffcf9a, 3.2, 5, 2);
+fill.position.set(1.9, 1.9, 2.2); scene.add(fill);
 
 // ---------------------------------------------------------------- the pendant
 const pend = new THREE.Group();
 const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.20, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x2f3a36, roughness: 0.6, side: THREE.DoubleSide }));
-shade.position.y = 2.02; shade.castShadow = true; pend.add(shade);
-const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.62, 8), M.dark);
-cord.position.y = 2.42; pend.add(cord);
+shade.position.y = 1.62; shade.castShadow = true; pend.add(shade);
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 1.06, 10), M.dark);
+cord.position.y = 2.17; pend.add(cord);
+const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 16), M.wallLo);
+rose.position.y = 2.68; pend.add(rose);
 const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffd9a0, emissiveIntensity: 2.2 }));
-bulb.position.y = 1.96; pend.add(bulb);
-const pendLight = new THREE.PointLight(0xffdca8, 9, 7, 2);
-pendLight.position.set(0, 1.95, 0); pendLight.castShadow = true;
+bulb.position.y = 1.56; pend.add(bulb);
+const pendLight = new THREE.PointLight(0xffc287, 26, 6.5, 2);
+pendLight.position.set(0, 1.55, 0); pendLight.castShadow = true;
 pendLight.shadow.mapSize.set(1024, 1024); pendLight.shadow.bias = -0.0015;
 pend.add(pendLight);
-pend.position.set(TX, 0, TZ); scene.add(pend);
+pend.position.set(TX, 0, TZ + 0.22); scene.add(pend);
 
 // ---------------------------------------------------------------- the film
 // Every plate and chair state is a function of time, so a frame can be rendered on its own.
@@ -316,7 +325,7 @@ function stateAt(t) {
 }
 
 const RIGS = [
-  { name: 'wide',   p: [1.55, 1.98, 3.55], look: [0.05, 0.86, 0.25], fov: 40 },
+  { name: 'wide',   p: [1.30, 2.16, 3.20], look: [0.00, 0.82, 0.30], fov: 34 },
   { name: 'table',  p: [1.30, 1.52, 2.55], look: [0.00, 0.80, 0.25], fov: 38 },
   { name: 'plates', p: [0.55, 1.74, 2.30], look: [0.22, 0.76, 0.15], fov: 34 },
   { name: 'sixth',  p: [2.05, 1.42, 1.30], look: [1.15, 0.82, 0.25], fov: 36 },
@@ -326,6 +335,15 @@ const RIGS = [
   { name: 'door',   p: [-0.20, 1.50, 0.60], look: [2.20, 1.05, 1.35], fov: 42 },
   { name: 'low',    p: [1.60, 0.70, 2.20], look: [0.30, 0.80, 0.20], fov: 40 }
 ];
+
+let TL = null;
+fetch('/films/the-sixth-plate/timeline.json').then(r => r.json()).then(j => { TL = j; });
+
+function shotAt(t) {
+  if (!TL) return null;
+  for (const sh of TL.shots) if (t >= sh.start && t < sh.end) return sh;
+  return TL.shots[TL.shots.length - 1];
+}
 
 function renderAt(t) {
   const st = stateAt(t);
@@ -342,9 +360,14 @@ function renderAt(t) {
   sixth.rotation.y = -Math.PI / 2 + st.sixthTurn * (Math.PI / 2) * 0.92;
   sixth.position.z = TZ + st.sixthTurn * 0.55;
 
-  const rig = RIGS[Math.floor(t / 4) % RIGS.length];
+  const sh = shotAt(t);
+  const rig = RIGS[(sh ? sh.rig : Math.floor(t / 4)) % RIGS.length];
+  const pr = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
   cam.fov = rig.fov;
-  cam.position.set(rig.p[0], rig.p[1], rig.p[2]);
+  // the lens drifts inside the shot instead of holding still
+  cam.position.set(rig.p[0] + (rig.look[0] - rig.p[0]) * 0.05 * pr,
+                   rig.p[1] + (rig.look[1] - rig.p[1]) * 0.06 * pr,
+                   rig.p[2] + (rig.look[2] - rig.p[2]) * 0.05 * pr);
   cam.lookAt(rig.look[0], rig.look[1], rig.look[2]);
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
