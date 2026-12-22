@@ -31,17 +31,20 @@ Style: Stress,Anton,${BASE},&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,0,0,0,0,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 `;
+// ONE SIZE FOR THE FILM. A track that shrinks each caption to fit jumps in size from one caption to
+// the next, which is worse than being smaller throughout: the size is set once, from the longest
+// caption in the film, and every caption uses it.
+let maxChars = 1;
+for (const ln of TL.lines) for (const w of ln.words) maxChars = Math.max(maxChars, w.text.length);
+const SIZE = Math.min(BASE, Math.floor(MAXW / (0.62 * maxChars)));
 const ev = [];
 for (const ln of TL.lines) {
   for (const w of ln.words) {
     const style = ln.stress ? 'Stress' : 'Word';
     const txt = w.text.toUpperCase().replace(/\{/g, '(').replace(/\}/g, ')');
-    // Anton's uppercase advance is about 0.44 em; shrink only the words that would run off
-    const est = txt.length * 0.62 * BASE;   // Anton's real advance at 270 is 3.94 px a point: measured, not guessed
-    const size = est > MAXW ? Math.floor(BASE * MAXW / est) : BASE;
-    const pre = size < BASE ? `{\\fs${size}}` : '';
-    ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,${pre}${txt}`);
+    ev.push(`Dialogue: 0,${ts(w.start)},${ts(w.end)},${style},,0,0,0,,{\\fs${SIZE}}${txt}`);
   }
 }
+console.log(`caption size ${SIZE} for the longest caption (${maxChars} chars)`);
 fs.writeFileSync(OUT, head + ev.join('\n') + '\n');
 console.log(`wrote ${OUT} with ${ev.length} words`);
