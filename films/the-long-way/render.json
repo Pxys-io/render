@@ -1,0 +1,10 @@
+{
+  "page": "films/the-long-way/index.html",
+  "timeline": "films/the-long-way/timeline.json",
+  "voice_lines": "films/the-long-way/voice_lines.wav",
+  "voice_mix": "films/the-long-way/voice_mix.wav",
+  "captions": "the-long-way.ass",
+  "output": "the-long-way.mp4",
+  "caption_at": 47.0,
+  "audio": "none"
+}

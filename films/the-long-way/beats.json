@@ -1,0 +1,12 @@
+[
+ {"beat":"square","dur":8,"subject":"town","note":"the crowd drifting round one paving stone"},
+ {"beat":"stone","dur":8,"subject":"sign","note":"the board at the edge: KEEP OFF THE STONE"},
+ {"beat":"round","dur":10,"subject":"crowd","note":"the crowd curving round it, nobody looking down"},
+ {"beat":"steps","dur":10,"subject":"boy","note":"the boy walks straight at it"},
+ {"beat":"stops","dur":10,"subject":"crowd","note":"the crowd stops, all at once, mid-step"},
+ {"beat":"feet","dur":10,"subject":"villager","note":"a man looks down at his own feet"},
+ {"beat":"across","dur":10,"subject":"boy","note":"the boy crosses the square, stone by stone"},
+ {"beat":"follow","dur":10,"subject":"crowd","note":"the crowd follows him, one at a time"},
+ {"beat":"path","dur":10,"subject":"town","note":"the square, the stone worn into a path"},
+ {"beat":"blank","dur":10,"subject":"sign","note":"the board, blank"}
+]

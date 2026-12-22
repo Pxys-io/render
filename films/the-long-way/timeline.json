@@ -1,0 +1,756 @@
+{
+ "fps": 24,
+ "total": 96,
+ "shots": [
+  {
+   "i": 0,
+   "name": "longway#0",
+   "base": "longway",
+   "v": 0,
+   "start": 0.0,
+   "end": 2.667,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.2,
+    2.8,
+    17.4,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 1,
+   "name": "longway#1",
+   "base": "longway",
+   "v": 1,
+   "start": 2.667,
+   "end": 5.333,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.45,
+    2.8,
+    17.55,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 2,
+   "name": "longway#2",
+   "base": "longway",
+   "v": 2,
+   "start": 5.333,
+   "end": 8.0,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.7,
+    2.8,
+    17.7,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 3,
+   "name": "longway#3",
+   "base": "longway",
+   "v": 3,
+   "start": 8.0,
+   "end": 10.667,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    5.5,
+    1.6,
+    10.9,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 4,
+   "name": "longway#4",
+   "base": "longway",
+   "v": 4,
+   "start": 10.667,
+   "end": 13.333,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    5.75,
+    1.6,
+    11.05,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 5,
+   "name": "longway#5",
+   "base": "longway",
+   "v": 5,
+   "start": 13.333,
+   "end": 16.0,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    4.75,
+    1.6,
+    10.45,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 6,
+   "name": "longway#6",
+   "base": "longway",
+   "v": 0,
+   "start": 16.0,
+   "end": 18.667,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.35,
+    2,
+    13.05,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 7,
+   "name": "longway#7",
+   "base": "longway",
+   "v": 1,
+   "start": 18.667,
+   "end": 21.333,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.6,
+    2,
+    13.2,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 8,
+   "name": "longway#8",
+   "base": "longway",
+   "v": 2,
+   "start": 21.333,
+   "end": 24.0,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.85,
+    2,
+    13.35,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 9,
+   "name": "longway#9",
+   "base": "longway",
+   "v": 3,
+   "start": 24.0,
+   "end": 26.667,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    10.1,
+    2,
+    13.5,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 10,
+   "name": "longway#10",
+   "base": "longway",
+   "v": 4,
+   "start": 26.667,
+   "end": 29.333,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    7.4,
+    1.35,
+    10.0,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 11,
+   "name": "longway#11",
+   "base": "longway",
+   "v": 5,
+   "start": 29.333,
+   "end": 32.0,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    7.65,
+    1.35,
+    10.15,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 12,
+   "name": "longway#12",
+   "base": "longway",
+   "v": 0,
+   "start": 32.0,
+   "end": 34.667,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    7.9,
+    1.35,
+    10.3,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 13,
+   "name": "longway#13",
+   "base": "longway",
+   "v": 1,
+   "start": 34.667,
+   "end": 37.333,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.85,
+    2,
+    13.35,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 14,
+   "name": "longway#14",
+   "base": "longway",
+   "v": 2,
+   "start": 37.333,
+   "end": 40.0,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    10.1,
+    2,
+    13.5,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 15,
+   "name": "longway#15",
+   "base": "longway",
+   "v": 3,
+   "start": 40.0,
+   "end": 42.667,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.1,
+    2,
+    12.9,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 16,
+   "name": "longway#16",
+   "base": "longway",
+   "v": 4,
+   "start": 42.667,
+   "end": 45.333,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.35,
+    2,
+    13.05,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 17,
+   "name": "longway#17",
+   "base": "longway",
+   "v": 5,
+   "start": 45.333,
+   "end": 48.0,
+   "dur": 2.667,
+   "subject": "villager",
+   "cam": [
+    14.95,
+    3.4,
+    18.65,
+    2.4,
+    1.1,
+    5
+   ]
+  },
+  {
+   "i": 18,
+   "name": "longway#18",
+   "base": "longway",
+   "v": 0,
+   "start": 48.0,
+   "end": 50.667,
+   "dur": 2.667,
+   "subject": "villager",
+   "cam": [
+    15.2,
+    3.4,
+    18.8,
+    2.4,
+    1.1,
+    5
+   ]
+  },
+  {
+   "i": 19,
+   "name": "longway#19",
+   "base": "longway",
+   "v": 1,
+   "start": 50.667,
+   "end": 53.333,
+   "dur": 2.667,
+   "subject": "villager",
+   "cam": [
+    15.45,
+    3.4,
+    18.95,
+    2.4,
+    1.1,
+    5
+   ]
+  },
+  {
+   "i": 20,
+   "name": "longway#20",
+   "base": "longway",
+   "v": 2,
+   "start": 53.333,
+   "end": 56.0,
+   "dur": 2.667,
+   "subject": "villager",
+   "cam": [
+    14.45,
+    3.4,
+    18.35,
+    2.4,
+    1.1,
+    5
+   ]
+  },
+  {
+   "i": 21,
+   "name": "longway#21",
+   "base": "longway",
+   "v": 3,
+   "start": 56.0,
+   "end": 58.667,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    7.65,
+    1.35,
+    10.15,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 22,
+   "name": "longway#22",
+   "base": "longway",
+   "v": 4,
+   "start": 58.667,
+   "end": 61.333,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    7.9,
+    1.35,
+    10.3,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 23,
+   "name": "longway#23",
+   "base": "longway",
+   "v": 5,
+   "start": 61.333,
+   "end": 64.0,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    8.15,
+    1.35,
+    10.45,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 24,
+   "name": "longway#24",
+   "base": "longway",
+   "v": 0,
+   "start": 64.0,
+   "end": 66.667,
+   "dur": 2.667,
+   "subject": "boy",
+   "cam": [
+    8.4,
+    1.35,
+    10.6,
+    3.2,
+    1.05,
+    6
+   ]
+  },
+  {
+   "i": 25,
+   "name": "longway#25",
+   "base": "longway",
+   "v": 1,
+   "start": 66.667,
+   "end": 69.333,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.1,
+    2,
+    12.9,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 26,
+   "name": "longway#26",
+   "base": "longway",
+   "v": 2,
+   "start": 69.333,
+   "end": 72.0,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.35,
+    2,
+    13.05,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 27,
+   "name": "longway#27",
+   "base": "longway",
+   "v": 3,
+   "start": 72.0,
+   "end": 74.667,
+   "dur": 2.667,
+   "subject": "crowd",
+   "cam": [
+    9.6,
+    2,
+    13.2,
+    3.8,
+    1.2,
+    6.4
+   ]
+  },
+  {
+   "i": 28,
+   "name": "longway#28",
+   "base": "longway",
+   "v": 4,
+   "start": 74.667,
+   "end": 77.333,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.95,
+    2.8,
+    17.85,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 29,
+   "name": "longway#29",
+   "base": "longway",
+   "v": 5,
+   "start": 77.333,
+   "end": 80.0,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    12.2,
+    2.8,
+    18.0,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 30,
+   "name": "longway#30",
+   "base": "longway",
+   "v": 0,
+   "start": 80.0,
+   "end": 82.667,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.2,
+    2.8,
+    17.4,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 31,
+   "name": "longway#31",
+   "base": "longway",
+   "v": 1,
+   "start": 82.667,
+   "end": 85.333,
+   "dur": 2.667,
+   "subject": "town",
+   "cam": [
+    11.45,
+    2.8,
+    17.55,
+    2.8,
+    1.2,
+    5.6
+   ]
+  },
+  {
+   "i": 32,
+   "name": "longway#32",
+   "base": "longway",
+   "v": 2,
+   "start": 85.333,
+   "end": 88.0,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    5.25,
+    1.6,
+    10.75,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 33,
+   "name": "longway#33",
+   "base": "longway",
+   "v": 3,
+   "start": 88.0,
+   "end": 90.667,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    5.5,
+    1.6,
+    10.9,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 34,
+   "name": "longway#34",
+   "base": "longway",
+   "v": 4,
+   "start": 90.667,
+   "end": 93.333,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    5.75,
+    1.6,
+    11.05,
+    4.4,
+    1.15,
+    6.6
+   ]
+  },
+  {
+   "i": 35,
+   "name": "longway#35",
+   "base": "longway",
+   "v": 5,
+   "start": 93.333,
+   "end": 96.0,
+   "dur": 2.667,
+   "subject": "sign",
+   "cam": [
+    4.75,
+    1.6,
+    10.45,
+    4.4,
+    1.15,
+    6.6
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "stress": false,
+   "words": [
+    {
+     "text": "SQUARE",
+     "start": 2.0,
+     "end": 6.0
+    }
+   ]
+  },
+  {
+   "stress": true,
+   "words": [
+    {
+     "text": "STONE",
+     "start": 10.0,
+     "end": 15.0
+    }
+   ]
+  },
+  {
+   "stress": false,
+   "words": [
+    {
+     "text": "ROUND",
+     "start": 18.0,
+     "end": 22.0
+    }
+   ]
+  },
+  {
+   "stress": true,
+   "words": [
+    {
+     "text": "STEPS",
+     "start": 28.0,
+     "end": 34.0
+    }
+   ]
+  },
+  {
+   "stress": false,
+   "words": [
+    {
+     "text": "STOPS",
+     "start": 38.0,
+     "end": 42.0
+    }
+   ]
+  },
+  {
+   "stress": true,
+   "words": [
+    {
+     "text": "FEET",
+     "start": 48.0,
+     "end": 54.0
+    }
+   ]
+  },
+  {
+   "stress": false,
+   "words": [
+    {
+     "text": "ACROSS",
+     "start": 58.0,
+     "end": 62.0
+    }
+   ]
+  },
+  {
+   "stress": true,
+   "words": [
+    {
+     "text": "FOLLOW",
+     "start": 68.0,
+     "end": 74.0
+    }
+   ]
+  },
+  {
+   "stress": false,
+   "words": [
+    {
+     "text": "PATH",
+     "start": 78.0,
+     "end": 82.0
+    }
+   ]
+  },
+  {
+   "stress": true,
+   "words": [
+    {
+     "text": "BLANK",
+     "start": 88.0,
+     "end": 94.0
+    }
+   ]
+  }
+ ]
+}

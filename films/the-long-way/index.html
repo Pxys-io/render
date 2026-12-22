@@ -1,0 +1,600 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// THE LONG WAY. The film's page: it reads the timeline, finds the shot the frame belongs to, and drifts
+// the camera through that shot instead of holding it still. The town and the crowd are the village
+// scene's; this page only decides where the lens is at time t.
+(function () {
+  const P = new URLSearchParams(location.search);
+  const town = 'vx=3.5&vz=6.0&vrot=12&figure=block&shoulderK=0.80&wigOuter=1.08&crowd=12&boy=1';
+  history.replaceState(null, '', location.pathname + '?' + town + (P.toString() ? '&' + P.toString() : ''));
+
+  let TL = null;
+  let shotCam = { i: -1 };
+  const ready = fetch('/films/the-long-way/timeline.json').then(r => r.json()).then(j => { TL = j; return j; });
+
+  // six framings of whatever the shot is about. The lens is placed relative to the subject, not to
+  // the square, because the boy runs and a fixed camera loses him.
+  const RIG = [
+    { a:   0, d: 7.4, h: 2.70 },
+    { a:  45, d: 5.6, h: 1.65 },
+    { a:  95, d: 4.4, h: 1.15 },
+    { a: 160, d: 6.6, h: 2.10 },
+    { a: 225, d: 5.2, h: 1.35 },
+    { a: 300, d: 3.9, h: 1.75 }
+  ];
+
+  // How many of five points across the middle third of the picture a non-actor mesh stands in
+  // front of. Same place and orientation as the shot camera, so the number describes the frame.
+  let scratchCam = null;
+  function midProbe(cx, cy, cz, fov, lx, ly, lz) {
+    const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
+    scene.updateMatrixWorld(true);   // BEAT moves the people; the probe reads their current matrices
+    if (!scratchCam) scratchCam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.1, 300);
+    scratchCam.fov = fov;
+    scratchCam.position.set(cx, cy, cz);
+    scratchCam.lookAt(lx, ly, lz);
+    scratchCam.updateProjectionMatrix();
+    scratchCam.updateMatrixWorld(true);
+    const rc = new THREE.Raycaster();
+    // a hit only counts if it is in front of the subject's own depth: the paving under the frame and
+    // the sky behind it are the picture, not something standing in it
+    const D = Math.hypot(lx - cx, ly - cy, lz - cz);
+    let hits = 0, centre = 0;
+    const names = [];   // WHICH object blocks, not just how many: a count cannot be restaged
+    for (const [nx, ny] of [[0, 0], [-1 / 3, 0], [1 / 3, 0], [0, -1 / 3], [0, 1 / 3]]) {
+      rc.setFromCamera(new THREE.Vector2(nx, ny), scratchCam);
+      rc.far = D * 0.85;
+      const h = rc.intersectObjects(scene.children, true).filter(o => {
+        if (o.object.visible === false) return false;
+        let q = o.object; while (q) { if (q.userData && q.userData.actor) return false; q = q.parent; }
+        // THE PAVING IS THE PICTURE, NOT A PROP STANDING IN IT. A ray aimed at the lower sample point
+        // runs into the ground slab a few units out, and the gate counted that as a blocked point in
+        // every street shot. Same rule the coverage measure already uses: under 0.6 tall is floor.
+        if (!o.object.geometry.boundingBox) o.object.geometry.computeBoundingBox();
+        const gb = o.object.geometry.boundingBox.clone().applyMatrix4(o.object.matrixWorld);
+        // a floor is wide and flat; a bench backrest is flat and small, and it still blocks a frame
+        const fp = (gb.max.x - gb.min.x) * (gb.max.z - gb.min.z);
+        if ((gb.max.y - gb.min.y) < 0.6 && fp > 4) return false;
+        if (gb.max.y <= 0.5 && fp > 4) return false;
+        return true;
+      });
+      if (h.length) {
+        hits++;
+        if (nx === 0 && ny === 0) centre = 1;
+        const o = h[0].object;
+        const hp = h[0].point;
+        names.push({ at: [nx, ny], name: o.name || o.type, parent: (o.parent && o.parent.name) || '', d: +h[0].distance.toFixed(2), p: [+hp.x.toFixed(2), +hp.y.toFixed(2), +hp.z.toFixed(2)], sz: (() => { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; return [+(b.max.x - b.min.x).toFixed(2), +(b.max.y - b.min.y).toFixed(2), +(b.max.z - b.min.z).toFixed(2)]; })() });
+      }
+    }
+    return { hits, centre, names };
+  }
+  // the gate main set: two or more of the five points blocked, or the centre point itself
+  const midFails = m => m.hits >= 2 || m.centre === 1;
+
+  // The largest share of the middle third that any single prop in front of the subject covers,
+  // measured through a scratch camera at a candidate lens position. A lamp post at close depth is
+  // thin in the world and 35% of the frame on screen, which is the fault the five-point test misses.
+  function propCoverAt(cx, cy, cz, fov, lx, ly, lz, meshes) {
+    const THREE = window.SCENE.THREE;
+    if (!scratchCam) scratchCam = new THREE.PerspectiveCamera(fov, 9 / 16, 0.1, 300);
+    scratchCam.fov = fov;
+    scratchCam.position.set(cx, cy, cz);
+    scratchCam.lookAt(lx, ly, lz);
+    scratchCam.updateProjectionMatrix();
+    scratchCam.updateMatrixWorld(true);
+    const T0 = 1 / 3, T1 = 2 / 3, TAREA = (T1 - T0) * (T1 - T0);
+    const dist = Math.hypot(lx - cx, ly - cy, lz - cz);
+    let worst = 0;
+    const v = new THREE.Vector3();
+    for (const o of meshes) {
+      if (Math.hypot(o.c.x - cx, o.c.y - cy, o.c.z - cz) > dist) continue;
+      let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
+      for (const x of [o.b.min.x, o.b.max.x]) for (const y of [o.b.min.y, o.b.max.y]) for (const z of [o.b.min.z, o.b.max.z]) {
+        v.set(x, y, z).project(scratchCam);
+        if (v.z > 1) continue;
+        any = true;
+        x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+        y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      }
+      if (!any) continue;
+      const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+      if ((bx1 - bx0) > 0.95 && (by1 - by0) > 0.95) continue;
+      const ox = Math.max(0, Math.min(bx1, T1) - Math.max(bx0, T0));
+      const oy = Math.max(0, Math.min(by1, T1) - Math.max(by0, T0));
+      const cover = (ox * oy) / TAREA;
+      if (cover > worst) worst = cover;
+    }
+    return worst;
+  }
+
+  // EVERYTHING THAT CHANGES THE PICTURE HAPPENS BEFORE THE FRAME IS DRAWN. SHOTNOW renders and
+    // captures in one call, so a visibility change after it never reaches the frame.
+  window.__CLEARANCE = function (cx, cy, cz, fov, lx, ly, lz, subject) {
+      const T5 = window.SCENE.THREE, cam5 = window.SCENE.cam, sc5 = window.SCENE.scene;
+      cam5.fov = fov;
+      cam5.position.set(cx, cy, cz);
+      cam5.lookAt(lx, ly, lz);
+      cam5.updateProjectionMatrix();
+      cam5.updateMatrixWorld(true);
+      sc5.updateMatrixWorld(true);
+      const A5 = window.ACTORS || {};
+      const chars = [];
+      if (A5.crowd) for (const a of A5.crowd) if (a.group) chars.push(a.group);
+      if (A5.boy && A5.boy.group) chars.push(A5.boy.group);
+      if (A5.villager && A5.villager.group) chars.push(A5.villager.group);
+      for (const g of chars) g.visible = true;
+      // 1. a character inside six units of the lens, or hanging over the frame edge
+      const near5 = cam5.clone(); near5.far = 6.0; near5.updateProjectionMatrix(); near5.updateMatrixWorld(true);
+      const fr5 = new T5.Frustum().setFromProjectionMatrix(new T5.Matrix4().multiplyMatrices(near5.projectionMatrix, near5.matrixWorldInverse));
+      let cutChars = 0;
+      for (const g of chars) {
+        if (subject === 'boy' && A5.boy && g === A5.boy.group) continue;
+        const b = new T5.Box3().setFromObject(g);
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      };
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        const inFrame = !(bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1);
+        // hiding a character leaves its hair floating if the wig is not a child of the group, so this
+        // rule is off until the wig is proven to go with it; the scenery rules carry the picture now
+        // a character whose box runs out of the frame edge: its hair hangs into the picture at the
+        // left and reads as a black slab. Edge only - the near-frustum half stayed off because it
+        // hid characters whose wigs did not go with them.
+        // the group box includes the wig, so a character whose hair alone reaches the edge is hidden
+        // whole - hiding the wig alone leaves a bald head at the edge and reads as a mistake
+        if (inFrame && (bx0 < 0.10 || bx1 > 0.90 || by0 < 0.10 || by1 > 0.98)) { g.visible = false; cutChars++; }
+    };
+      // 1d. HAIR THAT IS NOT ON A HEAD. Four meshes named Hair in this village sit at a fixed height
+      // (bottom y=1.77) whatever figure stands under them, so at t=16-18 the wig hangs in the air over
+      // the shopfront and at t=70, 82 and 84 it floats against the sky with nobody beneath it. Hiding
+      // them leaves the figure under them bald, which reads in this style; a wig in the sky does not.
+      let cutHair = 0;
+      sc5.traverse(o => {
+        if (o.isMesh && /^hair$/i.test(o.name || '') && o.visible) { o.visible = false; cutHair++; }
+      });
+      // 2. scenery that crosses the top of the frame, found by casting from the set camera: the slab
+      // that reads as hair in the sky is a mesh in the scene, not a wig on a head.
+      const rc5 = new T5.Raycaster();
+      const seenM = new Set();
+      let cutScenery = 0;
+      for (const sy of [0.04, 0.10, 0.16, 0.24]) for (const sx of [0.03, 0.08, 0.12, 0.2, 0.3, 0.45, 0.6, 0.75, 0.88, 0.94, 0.98]) {
+        rc5.setFromCamera(new T5.Vector2(sx * 2 - 1, 1 - sy * 2), cam5);
+        rc5.far = 30;
+        const hh = rc5.intersectObjects(sc5.children, true).filter(h => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
+        if (!hh.length) continue;
+        const m = hh[0].object;
+        if (seenM.has(m)) continue;
+        seenM.add(m);
+        const b = new T5.Box3().setFromObject(m);
+        const hgt = b.max.y - b.min.y, fp = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+        // only a head-sized thing: a building's upper storey crosses the top edge legitimately, and
+        // hiding it cut the clock tower in half on the first try at this
+        if (hgt > 1.5 || fp > 4) continue;
+        m.visible = false; cutScenery++;
+    };
+      // 3. GREEN SCENERY AT THE FRAME EDGE. The canopy slab at film t=32-34 is a single-sided plane,
+      // so a ray from the lens goes straight through it and the cast above finds nothing. Find it by
+      // where it lands on screen and by its colour instead: a green mesh crossing an edge band, small
+      // enough not to be the ground.
+      let cutGreen = 0;
+      sc5.traverse(o => {
+        if (!o.isMesh || !o.material || !o.material.color) return;
+        if (o.visible === false) return;
+        const col = o.material.color;
+        if (!(col.g > col.r * 1.15 && col.g > col.b * 1.15)) return;
+        const b = new T5.Box3().setFromObject(o);
+        if ((b.max.x - b.min.x) > 15 || (b.max.z - b.min.z) > 15) return;   // the grass, not a canopy
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      };
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        if (bx1 < 0 || bx0 > 1 || by1 < 0 || by0 > 1) return;
+        const cover = (Math.min(bx1, 0.34) - Math.max(bx0, 0)) > 0 ? (Math.min(bx1, 0.34) - Math.max(bx0, 0)) * (Math.min(by1, 1) - Math.max(by0, 0)) : 0;
+        if (bx0 < 0.06 && cover > 0.06) { o.visible = false; cutGreen++; }
+      });
+      const cands = [];
+      sc5.traverse(o => {
+        if (!o.isMesh) return;
+        const b = new T5.Box3().setFromObject(o);
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+      };
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        if (bx1 < 0 || bx0 > 0.34 || by1 < 0 || by0 > 1) return;
+        const cover = (Math.min(bx1, 0.34) - Math.max(bx0, 0)) * (Math.min(by1, 1) - Math.max(by0, 0));
+        if (cover < 0.05) return;
+        const c = b.getCenter(new T5.Vector3());
+        const col = o.material && o.material.color ? o.material.color.getHexString() : '-';
+        cands.push({ cover: +cover.toFixed(2), size: [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z].map(v => +v.toFixed(1)), at: [c.x, c.y, c.z].map(v => +v.toFixed(1)), col, tex: !!(o.material && o.material.map), vis: o.visible });
+      });
+      cands.sort((a, b) => b.cover - a.cover);
+      // 4. THIN VERTICAL SCENERY crossing the left or right third: a lamp post standing at the edge
+      // of the frame is the same fault as one down the middle, only smaller.
+      let cutPosts = 0;
+      sc5.traverse(o => {
+        if (!o.isMesh || o.visible === false) return;
+        const b = new T5.Box3().setFromObject(o);
+        const hgt = b.max.y - b.min.y, fp = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+        if (hgt < 2 || hgt > 7 || fp > 1.2) return;
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2;
+        if (bx1 < 0 || bx0 > 1) return;
+        if (bx0 < 0.28 || bx1 > 0.72) { o.visible = false; cutPosts++; }
+      });
+      // 5. A LOW HORIZONTAL SLAB crossing the left edge at waist height: the bench backrest that runs
+      // into the picture at film t=27.
+      let cutSlab = 0;
+      sc5.traverse(o => {
+        if (!o.isMesh || o.visible === false) return;
+        const b = new T5.Box3().setFromObject(o);
+        const hgt = b.max.y - b.min.y, fp = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+        if (hgt > 1.0 || fp > 6) return;
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new T5.Vector3(x, y, z).project(cam5);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        const bx0 = (x0 + 1) / 2, bx1 = (x1 + 1) / 2, by0 = (1 - y1) / 2, by1 = (1 - y0) / 2;
+        if (bx1 < 0 || bx0 > 0.30 || by1 < 0.30 || by0 > 0.80) return;
+        o.visible = false; cutSlab++;
+      });
+      window.__CLEAR = { cutHair, cutChars, cutScenery, cutGreen, cutPosts, cutSlab };
+      if (window.__PROBEOFF) delete window.__CLEAR;
+  };
+
+  window.renderAt = function (t) {
+    if (!TL) return;
+    window.__SUBJGATE = null; window.__SIGNBOX = null;   // per-frame, never a stale reading
+    if (window.BEAT) window.BEAT(t);          // move the people first, then put the lens on them
+    const shots = TL.shots;
+    let s = shots[0];
+    for (const sh of shots) if (t >= sh.start && t < sh.end) { s = sh; break; }
+    if (t >= shots[shots.length - 1].end) s = shots[shots.length - 1];
+    const k = Math.max(0, Math.min(1, (t - s.start) / Math.max(0.001, s.end - s.start)));
+
+    if (s.subject === 'town' || !window.SUBJECTPOS) {
+      const c = s.cam;
+      const px = c[0] + (3.6 - c[0]) * 0.12 * k;
+      const py = c[1] + (1.15 - c[1]) * 0.06 * k;
+      const pz = c[2] + (6.4 - c[2]) * 0.12 * k;
+      // the town's camera is fixed by the timeline, so a lamppost can stand in the middle of a shot
+      // that was designed without one. Slide the lens sideways - same size, same angle - until the
+      // middle third is clear; the biggest slide is 1.4 units and the look point slides with it.
+      const vx = c[3] - px, vz = c[5] - pz, VL = Math.hypot(vx, vz) || 1;
+      const sx = -vz / VL, sz = vx / VL;
+      let bx = px, bz = pz, bbest = null, bcover = 9;
+      if (!window.__PROPS || window.__PROPSI !== s.i) {
+        const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
+        const list = [];
+        scene.updateMatrixWorld(true);
+        scene.traverse(o => {
+          if (!o.isMesh || !o.geometry) return;
+          let q = o; while (q) { if (q.userData && q.userData.actor) return; q = q.parent; }
+          const bb = new THREE.Box3().setFromObject(o);
+          if (bb.max.y - bb.min.y < 0.6) return;
+          list.push({ b: bb, c: bb.getCenter(new THREE.Vector3()) });
+        });
+        window.__PROPS = list;
+        window.__PROPSI = s.i;
+      }
+      for (const lat of [0, 0.7, -0.7, 1.4, -1.4, 2.1, -2.1]) {
+        const m = midProbe(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5]);
+        const cover = propCoverAt(px + sx * lat, py, pz + sz * lat, 38, c[3], c[4], c[5], window.__PROPS);
+        if (!bbest || cover < bcover - 1e-6 || (Math.abs(cover - bcover) < 1e-6 && m.hits < bbest.hits)) { bbest = m; bcover = cover; bx = px + sx * lat; bz = pz + sz * lat; }
+        if (cover < 0.2 && !midFails(m)) break;
+      }
+      window.__CLEARANCE(bx, py, bz, 38, c[3], c[4], c[5], s.subject);
+      window.SHOTNOW({ camX: bx, camY: py, camZ: bz, fov: 38, lookX: c[3], lookY: c[4], lookZ: c[5] });
+      window.__MIDHITS = bbest;
+      window.__TOWNCAM = { i: s.i, camX: bx, camY: py, camZ: bz, mid: bbest };
+      return;
+    }
+
+    const p = window.SUBJECTPOS(s.subject);
+    const r = RIG[s.v % RIG.length];
+
+    // The lens stands on the plaza's edge and looks in, rather than standing a fixed distance from
+    // the subject: at four units the crowd itself fills the frame, and twice the lens ended up
+    // inside a body (frames 20, 38, 51 and 52 came out black). Twelve candidate angles, and the
+    // first one with nobody within 1.3 units of the lens and nobody between the lens and the
+    // subject wins. The choice is made once per shot, so the camera does not hop.
+    if (shotCam.i !== s.i) {
+      const actors = (window.ACTORPOS ? window.ACTORPOS() : []);
+      const PC = { x: 3.4, z: 5.6 };
+      const THREE = window.SCENE.THREE, scene = window.SCENE.scene;
+      const rc = new THREE.Raycaster();
+      // the town's own props are in the way as often as people are: a lamppost across the lens is
+      // the same fault as a body across it
+      // containment, not raycasting: from inside a box every front face points away, so a ray out of
+      // the lens finds nothing and the lens is left inside a wall. Bounding boxes catch it.
+      const boxes = [];
+      const props = [];
+      scene.updateMatrixWorld(true);
+      scene.traverse(o => {
+        if (!o.isMesh || !o.geometry) return;
+        let q = o, isActor = false;
+        while (q) { if (q.userData && q.userData.actor) { isActor = true; break; } q = q.parent; }
+        if (isActor) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        boxes.push(bb.clone().expandByScalar(0.35));
+        if (bb.max.y - bb.min.y >= 0.6) props.push({ b: bb, c: bb.getCenter(new THREE.Vector3()) });
+      });
+      const insideSolid = (cx, cy, cz) => {
+        const v = new THREE.Vector3(cx, cy, cz);
+        for (const b of boxes) if (b.containsPoint(v)) return true;
+        return false;
+      };
+      const blocked = (cx, cy, cz) => {
+        const dir = new THREE.Vector3(p.x - cx, p.y - cy, p.z - cz);
+        const L = dir.length();
+        rc.set(new THREE.Vector3(cx, cy, cz), dir.normalize());
+        rc.far = L - 0.6;
+        const hits = rc.intersectObjects(scene.children, true).filter(h => {
+          let o = h.object; while (o) { if (o.userData && o.userData.actor) return false; o = o.parent; }
+          return h.object.visible !== false;
+        });
+        return hits.length > 0;
+      };
+      const middleBlocked = (cx, cy, cz) => {
+        const dx = p.x - cx, dz = p.z - cz, L = Math.hypot(dx, dz) || 1;
+        const ux = dx / L, uz = dz / L, qx = -uz, qz = ux;
+        const halfW = L * 0.135, halfH = L * 0.121;  // half of the middle third at the subject's depth
+        const pts = [
+          [p.x, p.y, p.z],
+          [p.x + qx * halfW, p.y, p.z + qz * halfW],
+          [p.x - qx * halfW, p.y, p.z - qz * halfW],
+          [p.x, p.y + halfH, p.z],
+          [p.x, p.y - halfH, p.z],
+        ];
+        for (const [tx, ty, tz] of pts) {
+          const dir = new THREE.Vector3(tx - cx, ty - cy, tz - cz);
+          const D = dir.length();
+          if (D < 0.5) continue;
+          rc.set(new THREE.Vector3(cx, cy, cz), dir.normalize());
+          rc.far = D - 0.35;
+          const hits = rc.intersectObjects(scene.children, true).filter(hh => {
+            if (hh.object.visible === false) return false;
+            let o = hh.object; while (o) { if (o.userData && o.userData.actor) return false; o = o.parent; }
+            return true;
+          });
+          if (hits.length) return true;
+        }
+        return false;
+      };
+      const ok = (a, rad, h) => {
+        const cx = PC.x + Math.sin(a) * rad, cz = PC.z + Math.cos(a) * rad, cy2 = h;
+        if (Math.hypot(cx, cz) > 10.5) return null;
+        for (const q of actors) if (Math.hypot(q.x - cx, q.z - cz) < 1.3) return null;
+        const dx = p.x - cx, dz = p.z - cz, L = Math.hypot(dx, dz) || 1;
+        for (const q of actors) {
+          const t2 = ((q.x - cx) * dx + (q.z - cz) * dz) / (L * L);
+          if (t2 <= 0.05 || t2 >= 0.95) continue;
+          const px2 = cx + dx * t2, pz2 = cz + dz * t2;
+          if (Math.hypot(q.x - px2, q.z - pz2) < 0.75) return null;
+        }
+        // the lens's own position, not the line to its subject: six short rays out of the candidate
+        // point, and a hit within half a unit means the lens is inside something
+        if (insideSolid(cx, h, cz)) return null;
+        // and nothing may stand between the lens and the middle third of the picture: five sample
+        // points around the subject at its own depth, one ray each, every non-actor mesh a blocker.
+        // A lamppost down the middle of the frame is the same fault as a black frame.
+        // the same measure the pass gates on: the shot camera's own five points, not a proxy
+        // the lens drifts toward the subject across a shot (3% in xz, 10% in height), so a candidate
+        // is tested where the frame is actually taken - the middle of the shot - not where it starts
+        const mx2 = cx + (p.x - cx) * 0.03, my2 = cy2 + (p.y - cy2) * 0.1, mz2 = cz + (p.z - cz) * 0.03;
+        const mp = midProbe(mx2, my2, mz2, 40, p.x, p.y, p.z);
+        if (midFails(mp)) return null;
+        if (propCoverAt(mx2, my2, mz2, 40, p.x, p.y, p.z, props) >= 0.25) return null;
+        return { cx, cz };
+      };
+      let chosen = null;
+      if (s.subject === 'sign') {
+        // The board sits at the left edge of the square, so the lens stands on the plaza side of it.
+        // 8.2 units at fov 54 keeps the 3.8-wide board's projected box 7.1% inside the frame edge
+        // (at 7.0 and fov 52 it overran by 2.9%). Further out and to either side, the first position
+        // with nothing standing in the middle third wins; 8.2 straight on is the fallback.
+        const dx = PC.x - p.x, dz = PC.z - p.z, L = Math.hypot(dx, dz) || 1;
+        const ux = dx / L, uz = dz / L, qx = -uz, qz = ux;
+        let best = null;
+        for (const dist of [8.2, 9.0, 9.8]) {
+          for (const lat of [0, 0.8, -0.8, 1.6, -1.6]) {
+            if (best) continue;
+            const cx2 = p.x + ux * dist + qx * lat, cz2 = p.z + uz * dist + qz * lat;
+            const m = midProbe(cx2, r.h, cz2, 54, p.x, p.y, p.z);
+            if (m.hits === 0) best = { cx: cx2, cz: cz2 };
+          }
+        }
+        chosen = best || { cx: p.x + ux * 8.2, cz: p.z + uz * 8.2 };
+        shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
+      }
+      // the variant decides where the search starts, so six framings stay six framings
+      const base = (r.a * Math.PI) / 180 + (s.v % 6) * (Math.PI / 6);
+      const rad = s.subject === 'sign' ? 10.0 : 8.6;
+      // The ring search used to try one lens height, and a post that crosses the middle third at
+      // head height is exactly what a single height cannot see past. Radii and heights both widen:
+      // a lower or higher lens is still the same shot, and the gate decides.
+      for (const rad2 of [rad, 7.2, 9.8, 6.4, 11.2]) {
+        for (const h2 of [r.h, r.h + 0.45, r.h - 0.35]) {
+          for (let k = 0; k < 12 && !chosen; k++) chosen = ok(base + (k * Math.PI) / 6, rad2, h2);
+        }
+      }
+      // Nothing in the rings passed. The old fallback took the base angle without measuring it, and
+      // that is how shot 23 ended up with a building wall across the right two fifths of the frame:
+      // the gate rejected every candidate, then the fallback ignored the gate. Choose the least-bad
+      // lens by the same measurement instead, and say which it was.
+      if (!chosen) {
+        let best = null;
+        for (const rad2 of [7.2, 8.6, 9.8]) for (let k = 0; k < 12; k++) {
+          const a2 = base + (k * Math.PI) / 6;
+          const cx2 = PC.x + Math.sin(a2) * rad2, cz2 = PC.z + Math.cos(a2) * rad2;
+          if (Math.hypot(cx2, cz2) > 10.5) continue;
+          if (insideSolid(cx2, r.h, cz2)) continue;
+          let tooClose = false;
+          for (const q of actors) if (Math.hypot(q.x - cx2, q.z - cz2) < 1.3) tooClose = true;
+          if (tooClose) continue;
+          const mx2 = cx2 + (p.x - cx2) * 0.03, my2 = r.h + (p.y - r.h) * 0.1, mz2 = cz2 + (p.z - cz2) * 0.03;
+          const cover2 = propCoverAt(mx2, my2, mz2, 40, p.x, p.y, p.z, props);
+          const mp2 = midProbe(mx2, my2, mz2, 40, p.x, p.y, p.z);
+          const score = cover2 * 2 + mp2.hits * 0.5 + (mp2.centre ? 1 : 0);
+          if (!best || score < best.score) best = { cx: cx2, cz: cz2, score, cover: cover2, hits: mp2.hits };
+        }
+        if (best) { chosen = best; window.__FALLBACKCAM = { i: s.i, cover: +best.cover.toFixed(3), hits: best.hits }; }
+        else chosen = { cx: PC.x + Math.sin(base) * rad, cz: PC.z + Math.cos(base) * rad };
+      }
+      shotCam = { i: s.i, cx: chosen.cx, cz: chosen.cz, h: r.h };
+    }
+
+    let cx = shotCam.cx, cz = shotCam.cz;
+    cx += (p.x - cx) * 0.06 * k;
+    cz += (p.z - cz) * 0.06 * k;
+    const cy = shotCam.h + (p.y - shotCam.h) * 0.2 * k;
+    // the board's projected box, so a pass can fail on the margin instead of on my eye
+    window.__CLEARANCE(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z, s.subject);
+    window.SHOTNOW({ camX: cx, camY: cy, camZ: cz, fov: s.subject === 'sign' ? 54 : 40, lookX: p.x, lookY: p.y, lookZ: p.z });
+    // NEAR-FRUSTUM CLEARANCE. A character close to the lens, or behind and above it with a long
+    // ponytail reaching forward, puts a black slab of hair in the sky. Distance in front of the lens
+    // does not catch that one, so the test is the box against the camera's own near frustum. The set
+    // is handed to BEAT, which runs on every animation frame: setting visible here alone does not
+    // survive the next frame, which is why an earlier version of this cull changed no picture.
+    {
+      const THREE = window.SCENE.THREE, cam4 = window.SCENE.cam;
+      const A4 = window.ACTORS || {};
+      const chars = [];
+      if (A4.crowd) for (const a of A4.crowd) if (a.group) chars.push(a);
+      if (A4.boy && A4.boy.group) chars.push(A4.boy);
+      if (A4.villager && A4.villager.group) chars.push(A4.villager);
+      cam4.updateMatrixWorld(true);
+      const near4 = cam4.clone();
+      near4.far = 6.0;
+      near4.updateProjectionMatrix();
+      near4.updateMatrixWorld(true);
+      const fr = new THREE.Frustum().setFromProjectionMatrix(
+        new THREE.Matrix4().multiplyMatrices(near4.projectionMatrix, near4.matrixWorldInverse));
+      const cut = [];
+      for (const a of chars) {
+        if (s.subject === 'boy' && A4.boy === a) continue;      // never the shot's own subject
+        const b = new THREE.Box3().setFromObject(a.group);
+        if (fr.intersectsBox(b)) cut.push(a);
+      }
+      // never empty a crowd shot: keep at least half of them whatever the measurement says
+      if (s.subject === 'crowd' && cut.length > Math.floor(chars.length / 2)) cut.length = Math.floor(chars.length / 2);
+      window.__CULLSET = cut;
+      window.__CULL = { i: s.i, seen: chars.length, hidden: cut.length };
+    }
+    window.__MIDHITS = midProbe(cx, cy, cz, s.subject === 'sign' ? 54 : 40, p.x, p.y, p.z);
+    // WHERE THE SUBJECT ITSELF LANDS, and what else is bigger than it in the middle of the frame.
+    // A shot that passes the occlusion gate by looking past its subject is worse than a blocked one:
+    // it looks composed and it is empty.
+    if (s.subject !== 'sign' && s.subject !== 'town') {
+      const THREE = window.SCENE.THREE, cam3 = window.SCENE.cam, scene3 = window.SCENE.scene;
+      cam3.updateMatrixWorld(true);
+      scene3.updateMatrixWorld(true);
+      const projBox = b => {
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9, any = false;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam3);
+          if (v.z > 1) continue;
+          any = true;
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+          y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        return any ? { x0: (x0 + 1) / 2, x1: (x1 + 1) / 2, y0: (1 - y1) / 2, y1: (1 - y0) / 2 } : null;
+      };
+      const A = window.ACTORS || {};
+      let nearName = '';
+      const sb = new THREE.Box3();
+      if (s.subject === 'boy' && A.boy) sb.setFromObject(A.boy.group);
+      else if (s.subject === 'crowd' && A.crowd && A.crowd.length) {
+        // the crowd is twelve people spread over the square, so the subject is the cluster the lens
+        // is on, not the union of all twelve: actors within four units of the crowd's centre point
+        // the nearest member of the crowd is the subject's stand-in: a union of twelve people spread
+        // over the square is a box around the whole plaza, which no framing can keep inside a third
+        let near = null, nd = 1e9;
+        for (const a of A.crowd) {
+          const q = a.group.position;
+          const d2 = Math.hypot(q.x - p.x, q.z - p.z);
+          if (d2 < nd) { nd = d2; near = a; nearName = 'crowd' + A.crowd.indexOf(a); }
+        }
+        if (near) sb.setFromObject(near.group);
+        else sb.setFromCenterAndSize(new THREE.Vector3(p.x, p.y, p.z), new THREE.Vector3(1.2, 1.8, 1.2));
+      } else sb.setFromCenterAndSize(new THREE.Vector3(p.x, p.y, p.z), new THREE.Vector3(1.2, 1.8, 1.2));
+      const sbox = projBox(sb);
+      const subjArea = sbox ? (sbox.x1 - sbox.x0) * (sbox.y1 - sbox.y0) : 0;
+      const dist = Math.hypot(p.x - cx, p.y - cy, p.z - cz);
+      let maxOther = 0, maxOtherName = '', maxCover = 0, coverName = '';
+      const T0 = 1 / 3, T1 = 2 / 3, TAREA = (T1 - T0) * (T1 - T0);
+      scene3.traverse(o => {
+        if (!o.isMesh || !o.geometry) return;
+        let q = o; while (q) { if (q.userData && q.userData.actor) return; q = q.parent; }
+        const ob = new THREE.Box3().setFromObject(o);
+        const oc = ob.getCenter(new THREE.Vector3());
+        if (Math.hypot(oc.x - cx, oc.y - cy, oc.z - cz) > dist) return;   // behind the subject
+        // the ground, the plaza slab and the sky are the picture, not props standing in it
+        if (ob.max.y - ob.min.y < 0.6) return;
+        const pb = projBox(ob);
+        if (!pb) return;
+        if ((pb.x1 - pb.x0) > 0.95 && (pb.y1 - pb.y0) > 0.95) return;
+        const mx = (pb.x0 + pb.x1) / 2, my = (pb.y0 + pb.y1) / 2;
+        // how much of the middle third this one object covers: a lamp post at close depth is thin in
+        // the world and wide on screen, and it passes the five-point test while eating the frame
+        const ox = Math.max(0, Math.min(pb.x1, T1) - Math.max(pb.x0, T0));
+        const oy = Math.max(0, Math.min(pb.y1, T1) - Math.max(pb.y0, T0));
+        const cover = (ox * oy) / TAREA;
+        if (cover > maxCover) { maxCover = cover; coverName = o.name || o.type; }
+        if (mx < T0 || mx > T1 || my < T0 || my > T1) return;
+        const a2 = (pb.x1 - pb.x0) * (pb.y1 - pb.y0);
+        if (a2 > maxOther) { maxOther = a2; maxOtherName = o.name || o.type; }
+      });
+      // a subject that is not in the scene cannot be out of frame: the empty-square beat hides the
+      // crowd, and measuring a hidden actor's box failed the shot for a body nobody can see
+      let visible = true;
+      if (s.subject === 'boy' && A.boy) visible = A.boy.group.visible !== false;
+      else if (s.subject === 'crowd' && A.crowd) visible = A.crowd.some(a => a.group.visible !== false);
+      window.__SUBJVIS = visible;
+      const inside = !!sbox && sbox.x0 >= 0.05 && sbox.x1 <= 0.95 && sbox.y0 >= 0.05 && sbox.y1 <= 0.95;
+      const cxs = sbox ? (sbox.x0 + sbox.x1) / 2 : 0, cys = sbox ? (sbox.y0 + sbox.y1) / 2 : 0;
+      const centred = !!sbox && cxs >= 0.333 && cxs <= 0.667 && cys >= 0.333 && cys <= 0.667;
+      window.__SUBJGATE = { i: s.i, box: sbox, subjArea: +subjArea.toFixed(3), maxOther: +maxOther.toFixed(3),
+        other: maxOtherName, inside, centred, bigger: maxOther > subjArea * 1.15, near: nearName, visible,
+        cover: +maxCover.toFixed(3), coverName };
+    }
+    if (s.subject === 'sign' && window.__SIGN) {
+      const sg = window.__SIGN();
+      const THREE = window.SCENE.THREE, cam2 = window.SCENE.cam;
+      if (sg && cam2) {
+        cam2.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(sg);
+        let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam2);
+          x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x);
+          y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+        }
+        window.__SIGNBOX = { i: s.i, x0: (x0 + 1) / 2, x1: (x1 + 1) / 2, y0: (1 - y1) / 2, y1: (1 - y0) / 2 };
+      }
+    }
+  };
+  window.__tl = ready;
+})();
+</script>
+<script type="module" src="/films/the-tide-mark/village_scene.js"></script>
+<script type="module" src="/films/the-rule/beats.js"></script>
+</body></html>
