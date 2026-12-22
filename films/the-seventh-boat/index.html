@@ -1,0 +1,209 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// THE SEVENTH BOAT. First pass at the set: the harbour on the last night of summer, the quay wall,
+// seven boats pulling out with a lamp in each stern, and the water they are pulling across.
+//
+// Contract with render.mjs: window.READY, window.SCENE {THREE, scene, cam, renderer, RIGS},
+// window.renderAt(t). Everything that moves is a function of t, so any frame renders on its own.
+import * as THREE from 'three';
+
+const P = new URLSearchParams(location.search);
+const SCALE = Number(P.get('scale') || 1);
+const cv = document.getElementById('c');
+cv.width = Math.round(1080 * SCALE); cv.height = Math.round(1920 * SCALE);
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(cv.width, cv.height, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a2230);
+const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 400);
+
+function tex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function noise(g, w, h, n, a) {
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = 'rgba(' + (Math.random() * 255 | 0) + ',' + (Math.random() * 255 | 0) + ',' + (Math.random() * 255 | 0) + ',' + a + ')';
+    g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+}
+
+// ---------------------------------------------------------------- sky
+// A dusk gradient with the last light still on the water's edge. Drawn as a texture on a big sphere
+// so every rig looks at the same sky, whichever way it faces.
+const skyTex = tex(64, 512, (g, w, h) => {
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0.00, '#0b1526');
+  grad.addColorStop(0.42, '#1d3350');
+  grad.addColorStop(0.62, '#4a5a6b');
+  grad.addColorStop(0.74, '#8d7a68');
+  grad.addColorStop(0.82, '#c79a72');
+  grad.addColorStop(1.00, '#2a2a2e');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 24),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, depthWrite: false }));
+scene.add(sky);
+
+// ---------------------------------------------------------------- water
+const waterTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#16222e'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) {
+    const y = Math.random() * h, x = Math.random() * w;
+    const len = 8 + Math.random() * 46;
+    g.strokeStyle = 'rgba(' + (150 + Math.random() * 80 | 0) + ',' + (170 + Math.random() * 60 | 0) + ',' + (190 + Math.random() * 50 | 0) + ',' + (0.02 + Math.random() * 0.06) + ')';
+    g.lineWidth = 0.6 + Math.random() * 1.4;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (Math.random() - 0.5) * 3); g.stroke();
+  }
+}, 12, 12);
+const waterGeo = new THREE.PlaneGeometry(400, 400, 120, 120);
+const water = new THREE.Mesh(waterGeo, new THREE.MeshStandardMaterial({
+  map: waterTex, color: 0x22303c, roughness: 0.18, metalness: 0.35
+}));
+water.rotation.x = -Math.PI / 2; water.position.y = 0; water.receiveShadow = true;
+scene.add(water);
+const WATER0 = waterGeo.attributes.position.array.slice();
+
+// ---------------------------------------------------------------- the quay
+const stoneTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#5b5a55'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 32) {
+    for (let x = 0; x < w; x += 48) {
+      const off = (y / 32) % 2 ? 24 : 0;
+      g.fillStyle = 'rgb(' + (86 + Math.random() * 26 | 0) + ',' + (84 + Math.random() * 24 | 0) + ',' + (78 + Math.random() * 22 | 0) + ')';
+      g.fillRect(x + off + 1, y + 1, 46, 30);
+    }
+  }
+  noise(g, w, h, 4000, 0.08);
+}, 6, 2);
+function box(w, h, d, mat, x, y, z, ry = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true;
+  scene.add(m); return m;
+}
+const stone = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.92 });
+const wood = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.8 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.9 });
+
+// the quay runs along +x, its face to the water at z = 0
+box(60, 2.2, 3.0, stone, 0, 0.5, 3.6).name = 'quay';
+box(60, 0.25, 0.4, stone, 0, 1.72, 2.2).name = 'quayCopings';
+for (let i = -6; i <= 6; i++) {
+  box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
+}
+
+// a few harbour buildings on the land side, so the quay has a town behind it
+const houseMat = [0x6d5b4e, 0x7a6a58, 0x5f5348, 0x86715c];
+for (let i = 0; i < 9; i++) {
+  const w = 3 + Math.random() * 3, h = 4 + Math.random() * 4, d = 3 + Math.random() * 2;
+  const m = box(w, h, d, new THREE.MeshStandardMaterial({ color: houseMat[i % 4], roughness: 0.95 }),
+    -18 + i * 4.6, h / 2 + 1.6, 8 + Math.random() * 4);
+  m.name = 'house';
+  // one lit window each, so the town is awake
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9),
+    new THREE.MeshBasicMaterial({ color: 0xffca86 }));
+  win.position.set(-18 + i * 4.6 + (Math.random() - 0.5) * w * 0.5, h * 0.55 + 1.6, 8 + Math.random() * 4 - d / 2 - 0.02);
+  win.name = 'window';
+  scene.add(win);
+}
+
+// ---------------------------------------------------------------- the boats
+// A hull is a box with a raked bow and a lamp in the stern; at dusk the lamps are what the eye
+// follows, and seven of them in a line is the whole story of the first beat.
+const BOATS = [];
+function boat(len, beam) {
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(beam, 0.5, len), wood);
+  hull.position.y = 0.18; hull.castShadow = true; g.add(hull);
+  const bow = new THREE.Mesh(new THREE.CylinderGeometry(beam * 0.5, beam * 0.5, 0.5, 4, 1, false, 0, Math.PI), wood);
+  bow.rotation.set(Math.PI / 2, 0, Math.PI / 2); bow.position.set(0, 0.18, len / 2); bow.scale.set(1, 1, 1);
+  g.add(bow);
+  const th = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.86, 0.34, len * 0.5), dark);
+  th.position.set(0, 0.24, -len * 0.12); g.add(th);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.2, 8), wood);
+  mast.position.set(0, 1.35, -len * 0.05); g.add(mast);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffd79a }));
+  lamp.position.set(0, 0.95, -len * 0.42); g.add(lamp);
+  const l = new THREE.PointLight(0xffc07a, 2.2, 7, 2);
+  l.position.copy(lamp.position); g.add(l);
+  g.userData.lamp = lamp;
+  scene.add(g); BOATS.push(g);
+  return g;
+}
+// six come back; the seventh is further out and its lamp is the last one you can see
+for (let i = 0; i < 7; i++) {
+  const b = boat(3.4, 1.1);
+  b.name = 'boat' + i;
+  b.position.set(-6 + i * 1.55, 0, -6 - i * 3.1);
+  b.rotation.y = (i % 2 ? 1 : -1) * 0.06;
+  b.userData.seed = i;
+}
+
+// ---------------------------------------------------------------- light
+scene.add(new THREE.HemisphereLight(0x5b7ea8, 0x241d18, 0.35));
+const dusk = new THREE.DirectionalLight(0xffb27a, 0.75);
+dusk.position.set(-28, 6, -34); dusk.target.position.set(0, 0, 0);
+dusk.castShadow = true; dusk.shadow.mapSize.set(2048, 2048);
+dusk.shadow.camera.left = -30; dusk.shadow.camera.right = 30;
+dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
+dusk.shadow.camera.far = 120;
+scene.add(dusk); scene.add(dusk.target);
+
+// ---------------------------------------------------------------- the rigs
+const RIGS = [
+  { name: 'harbourWide', subj: 'boats',  p: [ 0.00, 3.60, -34.0], look: [ 0.00, 0.80, 2.0], fov: 40 },
+  { name: 'boatLine',    subj: 'line',   p: [-2.60, 1.90,  3.5], look: [ 1.20, 0.55, -14.0], fov: 30 },
+  { name: 'quayEdge',    subj: 'quay',   p: [ 6.40, 2.10,  9.0], look: [-3.00, 0.70, -2.0], fov: 36 }
+];
+
+function renderAt(t) {
+  // the swell: a slow, low displacement, so the lamps move a little against the sky
+  const pos = waterGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = WATER0[i * 3], y = WATER0[i * 3 + 1];
+    pos.setZ(i, Math.sin(x * 0.18 + t * 0.9) * 0.10 + Math.sin(y * 0.23 - t * 0.7) * 0.07);
+  }
+  pos.needsUpdate = true; waterGeo.computeVertexNormals();
+  // the boats pull away from the quay over the first beat
+  const drift = Math.min(1, Math.max(0, (t - 1.0) / 30));
+  for (const b of BOATS) {
+    const s = b.userData.seed;
+    b.position.z = (-6 - s * 3.1) - drift * (1.2 + s * 0.25);
+    b.position.y = Math.sin(t * 0.8 + s) * 0.035;
+    b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
+  }
+  const sh = TL ? shotAt(t) : null;
+  const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
+  cam.fov = rig.fov; cam.position.set(...rig.p); cam.lookAt(new THREE.Vector3(...rig.look));
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  return rig.name;
+}
+let TL = null;
+fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; }).catch(() => { TL = null; });
+function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
+
+window.SCENE = { THREE, scene, cam, renderer, RIGS };
+window.renderAt = renderAt;
+window.READY = true;
+renderAt(0);
+</script>
+</body></html>
