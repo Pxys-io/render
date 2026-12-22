@@ -71,6 +71,7 @@ const marginBoxes = [];
 const midFrames = [];
 const subjFrames = [];
 let written = 0;
+const blank = [];
 for (let i = START; i < END; i++) {
   if (BUDGET && (Date.now() - t0) / 1000 > BUDGET) { console.log(`budget reached after ${written} frames`); break; }
   const t = i / FPS;
@@ -102,11 +103,20 @@ for (let i = START; i < END; i++) {
     const px = new Uint8Array(w * h * 4);
     g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
     let s = ''; const CH = 0x8000;
+    // A SHARD THAT DRAWS NOTHING MUST FAIL. The buffer is already here, so the statistics are free:
+    // a frame that came out black reached the encode once, and the shard reported success.
+    let sum = 0, sum2 = 0, n = 0, mx = 0;
+    for (let k = 0; k < px.length; k += 4 * 13) {
+      const v = (px[k] + px[k + 1] + px[k + 2]) / 3;
+      sum += v; sum2 += v * v; n++; if (v > mx) mx = v;
+    }
+    const mean = sum / n, sd = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
     for (let k = 0; k < px.length; k += CH) s += String.fromCharCode.apply(null, px.subarray(k, k + CH));
-    return { s: btoa(s), w, h };
+    return { s: btoa(s), w, h, mean: +mean.toFixed(2), sd: +sd.toFixed(2), mx };
   });
   writePng(path.join(OUT, name), Buffer.from(shot.s, 'base64'), shot.w, shot.h, true);
   written++;
+  if (shot.mx < 40 || shot.sd < 2.0) blank.push({ i, t: +t.toFixed(2), mean: shot.mean, sd: shot.sd, mx: shot.mx });
   if (i % 20 === 0) console.log('frame', i, 'of', END - 1);
 }
 if (process.env.MARGIN) {
@@ -137,3 +147,9 @@ if (process.env.SUBJ) {
 await browser.close();
 server.close();
 console.log('done', written, 'frames, last', START + written - 1);
+if (blank.length) {
+  console.error('BLANK FRAME FAIL:', blank.length, 'frame(s) drew nothing', JSON.stringify(blank.slice(0, 8)));
+  process.exitCode = 3;
+} else {
+  console.log('blank-frame check: 0 of', written, 'frames drew nothing');
+}

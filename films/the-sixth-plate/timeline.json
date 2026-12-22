@@ -389,8 +389,14 @@
    "stress": false,
    "words": [
     {
-     "text": "In this town, every table is set with one plate too many.",
+     "text": "In this town,",
      "start": 0.0,
+     "end": 1.228,
+     "stress": false
+    },
+    {
+     "text": "every table is set with one plate too many.",
+     "start": 1.228,
      "end": 5.29,
      "stress": false
     }
@@ -443,32 +449,44 @@
    "stress": false,
    "words": [
     {
-     "text": "My grandmother laid six plates every night of her life,",
+     "text": "My grandmother laid six plates",
      "start": 16.15,
-     "end": 20.159,
+     "end": 18.356,
      "stress": false
     },
     {
-     "text": "for five of us. When I asked her who the sixth was for,",
-     "start": 20.159,
-     "end": 24.167,
+     "text": "every night of her life,",
+     "start": 18.356,
+     "end": 20.12,
      "stress": false
     },
     {
-     "text": "she said: for whoever is on their way. They will be tired.",
-     "start": 24.167,
-     "end": 28.394,
+     "text": "for five of us.",
+     "start": 20.12,
+     "end": 21.223,
+     "stress": false
+    },
+    {
+     "text": "When I asked her who the sixth was for, she said:",
+     "start": 21.223,
+     "end": 24.826,
+     "stress": false
+    },
+    {
+     "text": "for whoever is on their way. They will be tired.",
+     "start": 24.826,
+     "end": 28.355,
      "stress": false
     },
     {
      "text": "Do not let them come to",
-     "start": 28.394,
-     "end": 30.07,
+     "start": 28.355,
+     "end": 30.046,
      "stress": false
     },
     {
      "text": "a table that has already been cleared.",
-     "start": 30.07,
+     "start": 30.046,
      "end": 32.84,
      "stress": false
     }
@@ -659,20 +677,26 @@
    "stress": false,
    "words": [
     {
-     "text": "I heard nothing. Every morning the plate was there, used,",
+     "text": "I heard nothing. Every morning the plate was there,",
      "start": 80.95,
-     "end": 84.574,
+     "end": 84.219,
+     "stress": false
+    },
+    {
+     "text": "used,",
+     "start": 84.219,
+     "end": 84.54,
      "stress": false
     },
     {
      "text": "and every morning the chair was pushed",
-     "start": 84.574,
-     "end": 86.99,
+     "start": 84.54,
+     "end": 86.975,
      "stress": false
     },
     {
      "text": "in the way she pushed it in.",
-     "start": 86.99,
+     "start": 86.975,
      "end": 88.77,
      "stress": false
     }

@@ -34,7 +34,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 // ONE SIZE FOR THE FILM, AND TWO LINES AT MOST PER CAPTION. A caption that shrinks to fit a long
 // line ends up unreadable, so a caption longer than 26 characters is broken at its middle space and
 // drawn on two lines; the size is then set once, from the longest single line in the film.
-const WRAP = 24;
+const WRAP = 18;
 function wrap(text) {
   const words = text.split(' ');
   const lines = []; let cur = '';
@@ -48,7 +48,7 @@ function wrap(text) {
 }
 let maxChars = 1;
 for (const ln of TL.lines) for (const w of ln.words) for (const l of wrap(w.text)) maxChars = Math.max(maxChars, l.length);
-const SIZE = Math.min(BASE, Math.floor(MAXW / (0.62 * maxChars)));
+const SIZE = Math.max(84, Math.min(BASE, Math.floor(MAXW / (0.62 * maxChars))));
 const ev = [];
 for (const ln of TL.lines) {
   for (const w of ln.words) {
