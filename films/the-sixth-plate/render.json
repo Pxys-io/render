@@ -10,9 +10,10 @@
   "music": {
     "file": "audio/music/escalation.mp3",
     "src": 0,
-    "bed_gain": -20,
+    "bed_gain": -13,
     "duck": 8,
-    "gain": 3.0,
-    "limit": 0.8
+    "compress": 4,
+    "target_lufs": -16.0,
+    "true_peak": -1.0
   }
 }
