@@ -389,74 +389,32 @@
    "stress": false,
    "words": [
     {
-     "text": "In",
+     "text": "In this town,",
      "start": 0.0,
-     "end": 0.23,
-     "stress": false
-    },
-    {
-     "text": "this",
-     "start": 0.23,
-     "end": 0.69,
-     "stress": false
-    },
-    {
-     "text": "town,",
-     "start": 0.69,
      "end": 1.265,
      "stress": false
     },
     {
-     "text": "every",
+     "text": "every table is",
      "start": 1.265,
-     "end": 1.84,
-     "stress": false
-    },
-    {
-     "text": "table",
-     "start": 1.84,
-     "end": 2.415,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 2.415,
      "end": 2.645,
      "stress": false
     },
     {
-     "text": "set",
+     "text": "set with",
      "start": 2.645,
-     "end": 2.99,
-     "stress": false
-    },
-    {
-     "text": "with",
-     "start": 2.99,
      "end": 3.45,
      "stress": false
     },
     {
-     "text": "one",
+     "text": "one plate",
      "start": 3.45,
-     "end": 3.795,
-     "stress": false
-    },
-    {
-     "text": "plate",
-     "start": 3.795,
      "end": 4.37,
      "stress": false
     },
     {
-     "text": "too",
+     "text": "too many.",
      "start": 4.37,
-     "end": 4.715,
-     "stress": false
-    },
-    {
-     "text": "many.",
-     "start": 4.715,
      "end": 5.29,
      "stress": false
     }
@@ -469,146 +427,62 @@
    "stress": false,
    "words": [
     {
-     "text": "Nobody",
+     "text": "Nobody explains it.",
      "start": 5.29,
-     "end": 5.792,
+     "end": 6.712,
      "stress": true
     },
     {
-     "text": "explains",
-     "start": 5.792,
-     "end": 6.461,
-     "stress": false
-    },
-    {
-     "text": "it.",
-     "start": 6.461,
-     "end": 6.712,
-     "stress": false
-    },
-    {
-     "text": "You",
+     "text": "You lay",
      "start": 6.712,
-     "end": 6.963,
-     "stress": false
-    },
-    {
-     "text": "lay",
-     "start": 6.963,
      "end": 7.214,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the table,",
      "start": 7.214,
-     "end": 7.465,
-     "stress": false
-    },
-    {
-     "text": "table,",
-     "start": 7.465,
      "end": 7.967,
      "stress": false
     },
     {
-     "text": "you",
+     "text": "you put out",
      "start": 7.967,
-     "end": 8.218,
-     "stress": false
-    },
-    {
-     "text": "put",
-     "start": 8.218,
-     "end": 8.469,
-     "stress": false
-    },
-    {
-     "text": "out",
-     "start": 8.469,
      "end": 8.719,
      "stress": false
     },
     {
-     "text": "one",
+     "text": "one more plate",
      "start": 8.719,
-     "end": 8.97,
-     "stress": false
-    },
-    {
-     "text": "more",
-     "start": 8.97,
-     "end": 9.305,
-     "stress": false
-    },
-    {
-     "text": "plate",
-     "start": 9.305,
      "end": 9.723,
      "stress": false
     },
     {
-     "text": "than",
+     "text": "than there",
      "start": 9.723,
-     "end": 10.058,
-     "stress": false
-    },
-    {
-     "text": "there",
-     "start": 10.058,
      "end": 10.476,
      "stress": false
     },
     {
-     "text": "are",
+     "text": "are people,",
      "start": 10.476,
-     "end": 10.727,
-     "stress": false
-    },
-    {
-     "text": "people,",
-     "start": 10.727,
      "end": 11.312,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and then you",
      "start": 11.312,
-     "end": 11.563,
-     "stress": false
-    },
-    {
-     "text": "then",
-     "start": 11.563,
-     "end": 11.898,
-     "stress": false
-    },
-    {
-     "text": "you",
-     "start": 11.898,
      "end": 12.149,
      "stress": false
     },
     {
-     "text": "sit",
+     "text": "sit down",
      "start": 12.149,
-     "end": 12.4,
-     "stress": false
-    },
-    {
-     "text": "down",
-     "start": 12.4,
      "end": 12.734,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and eat.",
      "start": 12.734,
-     "end": 12.985,
-     "stress": false
-    },
-    {
-     "text": "eat.",
-     "start": 12.985,
      "end": 13.32,
      "stress": false
     }
@@ -621,38 +495,14 @@
    "stress": false,
    "words": [
     {
-     "text": "It",
+     "text": "It is for",
      "start": 13.32,
-     "end": 13.556,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 13.556,
-     "end": 13.792,
-     "stress": false
-    },
-    {
-     "text": "for",
-     "start": 13.792,
      "end": 14.145,
      "stress": false
     },
     {
-     "text": "whoever",
+     "text": "whoever is walking.",
      "start": 14.145,
-     "end": 14.971,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 14.971,
-     "end": 15.207,
-     "stress": false
-    },
-    {
-     "text": "walking.",
-     "start": 15.207,
      "end": 16.15,
      "stress": false
     }
@@ -665,290 +515,122 @@
    "stress": false,
    "words": [
     {
-     "text": "My",
+     "text": "My grandmother laid",
      "start": 16.15,
-     "end": 16.329,
-     "stress": false
-    },
-    {
-     "text": "grandmother",
-     "start": 16.329,
-     "end": 17.317,
-     "stress": false
-    },
-    {
-     "text": "laid",
-     "start": 17.317,
      "end": 17.675,
      "stress": false
     },
     {
-     "text": "six",
+     "text": "six plates every",
      "start": 17.675,
-     "end": 17.945,
+     "end": 18.932,
      "stress": true
     },
     {
-     "text": "plates",
-     "start": 17.945,
-     "end": 18.483,
-     "stress": false
-    },
-    {
-     "text": "every",
-     "start": 18.483,
-     "end": 18.932,
-     "stress": false
-    },
-    {
-     "text": "night",
+     "text": "night of",
      "start": 18.932,
-     "end": 19.38,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 19.38,
      "end": 19.56,
      "stress": false
     },
     {
-     "text": "her",
+     "text": "her life,",
      "start": 19.56,
-     "end": 19.829,
-     "stress": false
-    },
-    {
-     "text": "life,",
-     "start": 19.829,
      "end": 20.278,
      "stress": false
     },
     {
-     "text": "for",
+     "text": "for five",
      "start": 20.278,
-     "end": 20.547,
-     "stress": false
-    },
-    {
-     "text": "five",
-     "start": 20.547,
      "end": 20.906,
      "stress": true
     },
     {
-     "text": "of",
+     "text": "of us.",
      "start": 20.906,
-     "end": 21.085,
-     "stress": false
-    },
-    {
-     "text": "us.",
-     "start": 21.085,
      "end": 21.354,
      "stress": false
     },
     {
-     "text": "When",
+     "text": "When I asked",
      "start": 21.354,
-     "end": 21.713,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 21.713,
-     "end": 21.833,
-     "stress": false
-    },
-    {
-     "text": "asked",
-     "start": 21.833,
      "end": 22.282,
      "stress": false
     },
     {
-     "text": "her",
+     "text": "her who",
      "start": 22.282,
-     "end": 22.551,
-     "stress": false
-    },
-    {
-     "text": "who",
-     "start": 22.551,
      "end": 22.82,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the sixth",
      "start": 22.82,
-     "end": 23.09,
-     "stress": false
-    },
-    {
-     "text": "sixth",
-     "start": 23.09,
      "end": 23.538,
      "stress": true
     },
     {
-     "text": "was",
+     "text": "was for,",
      "start": 23.538,
-     "end": 23.807,
-     "stress": false
-    },
-    {
-     "text": "for,",
-     "start": 23.807,
      "end": 24.166,
      "stress": false
     },
     {
-     "text": "she",
+     "text": "she said:",
      "start": 24.166,
-     "end": 24.436,
-     "stress": false
-    },
-    {
-     "text": "said:",
-     "start": 24.436,
      "end": 24.884,
      "stress": false
     },
     {
-     "text": "for",
+     "text": "for whoever is",
      "start": 24.884,
-     "end": 25.153,
-     "stress": false
-    },
-    {
-     "text": "whoever",
-     "start": 25.153,
-     "end": 25.782,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 25.782,
      "end": 25.961,
      "stress": false
     },
     {
-     "text": "on",
+     "text": "on their way.",
      "start": 25.961,
-     "end": 26.14,
-     "stress": false
-    },
-    {
-     "text": "their",
-     "start": 26.14,
-     "end": 26.589,
-     "stress": false
-    },
-    {
-     "text": "way.",
-     "start": 26.589,
      "end": 26.948,
      "stress": false
     },
     {
-     "text": "They",
+     "text": "They will",
      "start": 26.948,
-     "end": 27.307,
-     "stress": false
-    },
-    {
-     "text": "will",
-     "start": 27.307,
      "end": 27.666,
      "stress": false
     },
     {
-     "text": "be",
+     "text": "be tired.",
      "start": 27.666,
-     "end": 27.845,
-     "stress": false
-    },
-    {
-     "text": "tired.",
-     "start": 27.845,
      "end": 28.384,
      "stress": false
     },
     {
-     "text": "Do",
+     "text": "Do not let",
      "start": 28.384,
-     "end": 28.563,
-     "stress": false
-    },
-    {
-     "text": "not",
-     "start": 28.563,
-     "end": 28.832,
-     "stress": false
-    },
-    {
-     "text": "let",
-     "start": 28.832,
      "end": 29.102,
      "stress": false
     },
     {
-     "text": "them",
+     "text": "them come to",
      "start": 29.102,
-     "end": 29.46,
-     "stress": false
-    },
-    {
-     "text": "come",
-     "start": 29.46,
-     "end": 29.819,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 29.819,
      "end": 29.999,
      "stress": false
     },
     {
-     "text": "a",
+     "text": "a table that",
      "start": 29.999,
-     "end": 30.119,
-     "stress": false
-    },
-    {
-     "text": "table",
-     "start": 30.119,
-     "end": 30.568,
-     "stress": false
-    },
-    {
-     "text": "that",
-     "start": 30.568,
      "end": 30.926,
      "stress": false
     },
     {
-     "text": "has",
+     "text": "has already",
      "start": 30.926,
-     "end": 31.196,
-     "stress": false
-    },
-    {
-     "text": "already",
-     "start": 31.196,
      "end": 31.824,
      "stress": false
     },
     {
-     "text": "been",
+     "text": "been cleared.",
      "start": 31.824,
-     "end": 32.183,
-     "stress": false
-    },
-    {
-     "text": "cleared.",
-     "start": 32.183,
      "end": 32.901,
      "stress": true
     }
@@ -961,98 +643,38 @@
    "stress": false,
    "words": [
     {
-     "text": "She",
+     "text": "She died in",
      "start": 32.84,
-     "end": 33.11,
-     "stress": false
-    },
-    {
-     "text": "died",
-     "start": 33.11,
-     "end": 33.471,
-     "stress": false
-    },
-    {
-     "text": "in",
-     "start": 33.471,
      "end": 33.651,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the spring,",
      "start": 33.651,
-     "end": 33.922,
-     "stress": false
-    },
-    {
-     "text": "spring,",
-     "start": 33.922,
      "end": 34.553,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and the house",
      "start": 34.553,
-     "end": 34.823,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 34.823,
-     "end": 35.094,
-     "stress": false
-    },
-    {
-     "text": "house",
-     "start": 35.094,
      "end": 35.544,
      "stress": false
     },
     {
-     "text": "got",
+     "text": "got quiet,",
      "start": 35.544,
-     "end": 35.815,
-     "stress": false
-    },
-    {
-     "text": "quiet,",
-     "start": 35.815,
      "end": 36.356,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and laying the",
      "start": 36.356,
-     "end": 36.626,
-     "stress": false
-    },
-    {
-     "text": "laying",
-     "start": 36.626,
-     "end": 37.167,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 37.167,
      "end": 37.438,
      "stress": false
     },
     {
-     "text": "table",
+     "text": "table became mine.",
      "start": 37.438,
-     "end": 37.888,
-     "stress": false
-    },
-    {
-     "text": "became",
-     "start": 37.888,
-     "end": 38.429,
-     "stress": false
-    },
-    {
-     "text": "mine.",
-     "start": 38.429,
      "end": 38.88,
      "stress": false
     }
@@ -1065,128 +687,56 @@
    "stress": false,
    "words": [
     {
-     "text": "I",
+     "text": "I did it",
      "start": 38.87,
-     "end": 38.99,
-     "stress": false
-    },
-    {
-     "text": "did",
-     "start": 38.99,
-     "end": 39.23,
-     "stress": false
-    },
-    {
-     "text": "it",
-     "start": 39.23,
      "end": 39.39,
      "stress": false
     },
     {
-     "text": "properly",
+     "text": "properly for",
      "start": 39.39,
-     "end": 40.03,
-     "stress": false
-    },
-    {
-     "text": "for",
-     "start": 40.03,
      "end": 40.27,
      "stress": false
     },
     {
-     "text": "a",
+     "text": "a year.",
      "start": 40.27,
-     "end": 40.39,
-     "stress": false
-    },
-    {
-     "text": "year.",
-     "start": 40.39,
      "end": 40.79,
      "stress": false
     },
     {
-     "text": "Six",
+     "text": "Six plates.",
      "start": 40.79,
-     "end": 41.03,
-     "stress": true
-    },
-    {
-     "text": "plates.",
-     "start": 41.03,
      "end": 41.59,
-     "stress": false
+     "stress": true
     },
     {
-     "text": "Five",
+     "text": "Five of us.",
      "start": 41.59,
-     "end": 41.91,
-     "stress": true
-    },
-    {
-     "text": "of",
-     "start": 41.91,
-     "end": 42.07,
-     "stress": false
-    },
-    {
-     "text": "us.",
-     "start": 42.07,
      "end": 42.31,
-     "stress": false
-    },
-    {
-     "text": "The",
-     "start": 42.31,
-     "end": 42.55,
-     "stress": false
-    },
-    {
-     "text": "sixth",
-     "start": 42.55,
-     "end": 42.95,
      "stress": true
     },
     {
-     "text": "stayed",
-     "start": 42.95,
+     "text": "The sixth stayed",
+     "start": 42.31,
      "end": 43.43,
-     "stress": false
+     "stress": true
     },
     {
-     "text": "clean",
+     "text": "clean and",
      "start": 43.43,
-     "end": 43.83,
-     "stress": false
-    },
-    {
-     "text": "and",
-     "start": 43.83,
      "end": 44.07,
      "stress": false
     },
     {
-     "text": "we",
+     "text": "we stacked",
      "start": 44.07,
-     "end": 44.23,
-     "stress": false
-    },
-    {
-     "text": "stacked",
-     "start": 44.23,
      "end": 44.79,
      "stress": false
     },
     {
-     "text": "it",
+     "text": "it last.",
      "start": 44.79,
-     "end": 44.95,
-     "stress": false
-    },
-    {
-     "text": "last.",
-     "start": 44.95,
      "end": 45.35,
      "stress": false
     }
@@ -1199,98 +749,38 @@
    "stress": false,
    "words": [
     {
-     "text": "Then",
+     "text": "Then one night",
      "start": 45.27,
-     "end": 45.654,
-     "stress": false
-    },
-    {
-     "text": "one",
-     "start": 45.654,
-     "end": 45.942,
-     "stress": false
-    },
-    {
-     "text": "night",
-     "start": 45.942,
      "end": 46.422,
      "stress": false
     },
     {
-     "text": "I",
+     "text": "I was tired,",
      "start": 46.422,
-     "end": 46.542,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 46.542,
-     "end": 46.83,
-     "stress": false
-    },
-    {
-     "text": "tired,",
-     "start": 46.83,
      "end": 47.406,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and there were",
      "start": 47.406,
-     "end": 47.694,
-     "stress": false
-    },
-    {
-     "text": "there",
-     "start": 47.694,
-     "end": 48.174,
-     "stress": false
-    },
-    {
-     "text": "were",
-     "start": 48.174,
      "end": 48.558,
      "stress": false
     },
     {
-     "text": "five",
+     "text": "five of us,",
      "start": 48.558,
-     "end": 48.942,
+     "end": 49.422,
      "stress": true
     },
     {
-     "text": "of",
-     "start": 48.942,
-     "end": 49.134,
-     "stress": false
-    },
-    {
-     "text": "us,",
-     "start": 49.134,
-     "end": 49.422,
-     "stress": false
-    },
-    {
-     "text": "and",
+     "text": "and I",
      "start": 49.422,
-     "end": 49.71,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 49.71,
      "end": 49.83,
      "stress": false
     },
     {
-     "text": "set",
+     "text": "set five.",
      "start": 49.83,
-     "end": 50.118,
-     "stress": false
-    },
-    {
-     "text": "five.",
-     "start": 50.118,
      "end": 50.598,
      "stress": true
     }
@@ -1303,206 +793,80 @@
    "stress": false,
    "words": [
     {
-     "text": "Nobody",
+     "text": "Nobody said anything.",
      "start": 50.55,
-     "end": 51.077,
+     "end": 52.22,
      "stress": true
     },
     {
-     "text": "said",
-     "start": 51.077,
-     "end": 51.429,
-     "stress": false
-    },
-    {
-     "text": "anything.",
-     "start": 51.429,
-     "end": 52.22,
-     "stress": false
-    },
-    {
-     "text": "We",
+     "text": "We ate.",
      "start": 52.22,
-     "end": 52.396,
-     "stress": false
-    },
-    {
-     "text": "ate.",
-     "start": 52.396,
      "end": 52.748,
      "stress": false
     },
     {
-     "text": "I",
+     "text": "I washed up,",
      "start": 52.748,
-     "end": 52.868,
-     "stress": false
-    },
-    {
-     "text": "washed",
-     "start": 52.868,
-     "end": 53.395,
-     "stress": false
-    },
-    {
-     "text": "up,",
-     "start": 53.395,
      "end": 53.659,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and I put",
      "start": 53.659,
-     "end": 53.923,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 53.923,
-     "end": 54.043,
-     "stress": false
-    },
-    {
-     "text": "put",
-     "start": 54.043,
      "end": 54.307,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the plates away,",
      "start": 54.307,
-     "end": 54.57,
-     "stress": false
-    },
-    {
-     "text": "plates",
-     "start": 54.57,
-     "end": 55.098,
-     "stress": false
-    },
-    {
-     "text": "away,",
-     "start": 55.098,
      "end": 55.537,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and I did",
      "start": 55.537,
-     "end": 55.801,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 55.801,
-     "end": 55.921,
-     "stress": false
-    },
-    {
-     "text": "did",
-     "start": 55.921,
      "end": 56.185,
      "stress": false
     },
     {
-     "text": "not",
+     "text": "not think about",
      "start": 56.185,
-     "end": 56.449,
-     "stress": false
-    },
-    {
-     "text": "think",
-     "start": 56.449,
-     "end": 56.888,
-     "stress": false
-    },
-    {
-     "text": "about",
-     "start": 56.888,
      "end": 57.328,
      "stress": false
     },
     {
-     "text": "it",
+     "text": "it again until",
      "start": 57.328,
-     "end": 57.504,
-     "stress": false
-    },
-    {
-     "text": "again",
-     "start": 57.504,
-     "end": 57.943,
-     "stress": false
-    },
-    {
-     "text": "until",
-     "start": 57.943,
      "end": 58.383,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the morning,",
      "start": 58.383,
-     "end": 58.646,
-     "stress": false
-    },
-    {
-     "text": "morning,",
-     "start": 58.646,
      "end": 59.35,
      "stress": false
     },
     {
-     "text": "when",
+     "text": "when I found",
      "start": 59.35,
-     "end": 59.701,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 59.701,
-     "end": 59.821,
-     "stress": false
-    },
-    {
-     "text": "found",
-     "start": 59.821,
      "end": 60.261,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the sixth",
      "start": 60.261,
-     "end": 60.525,
-     "stress": false
-    },
-    {
-     "text": "sixth",
-     "start": 60.525,
      "end": 60.964,
      "stress": true
     },
     {
-     "text": "plate",
+     "text": "plate on",
      "start": 60.964,
-     "end": 61.404,
-     "stress": false
-    },
-    {
-     "text": "on",
-     "start": 61.404,
      "end": 61.58,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the table,",
      "start": 61.58,
-     "end": 61.843,
-     "stress": false
-    },
-    {
-     "text": "table,",
-     "start": 61.843,
      "end": 62.371,
      "stress": false
     },
@@ -1521,80 +885,38 @@
    "stress": false,
    "words": [
     {
-     "text": "I",
+     "text": "I asked",
      "start": 62.78,
-     "end": 62.9,
-     "stress": false
-    },
-    {
-     "text": "asked",
-     "start": 62.9,
      "end": 63.285,
      "stress": false
     },
     {
-     "text": "my",
+     "text": "my mother.",
      "start": 63.285,
-     "end": 63.439,
-     "stress": false
-    },
-    {
-     "text": "mother.",
-     "start": 63.439,
      "end": 63.978,
      "stress": false
     },
     {
-     "text": "She",
+     "text": "She said I",
      "start": 63.978,
-     "end": 64.209,
-     "stress": false
-    },
-    {
-     "text": "said",
-     "start": 64.209,
-     "end": 64.517,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 64.517,
      "end": 64.637,
      "stress": false
     },
     {
-     "text": "must",
+     "text": "must have",
      "start": 64.637,
-     "end": 64.945,
-     "stress": false
-    },
-    {
-     "text": "have",
-     "start": 64.945,
      "end": 65.253,
      "stress": false
     },
     {
-     "text": "used",
+     "text": "used it",
      "start": 65.253,
-     "end": 65.561,
+     "end": 65.715,
      "stress": true
     },
     {
-     "text": "it",
-     "start": 65.561,
-     "end": 65.715,
-     "stress": false
-    },
-    {
-     "text": "and",
+     "text": "and forgotten.",
      "start": 65.715,
-     "end": 65.946,
-     "stress": false
-    },
-    {
-     "text": "forgotten.",
-     "start": 65.946,
      "end": 66.716,
      "stress": false
     }
@@ -1607,70 +929,28 @@
    "stress": false,
    "words": [
     {
-     "text": "The",
+     "text": "The next night",
      "start": 66.62,
-     "end": 66.831,
-     "stress": false
-    },
-    {
-     "text": "next",
-     "start": 66.831,
-     "end": 67.113,
-     "stress": false
-    },
-    {
-     "text": "night",
-     "start": 67.113,
      "end": 67.465,
      "stress": false
     },
     {
-     "text": "I",
+     "text": "I counted carefully.",
      "start": 67.465,
-     "end": 67.585,
-     "stress": false
-    },
-    {
-     "text": "counted",
-     "start": 67.585,
-     "end": 68.078,
-     "stress": true
-    },
-    {
-     "text": "carefully.",
-     "start": 68.078,
      "end": 68.782,
-     "stress": false
+     "stress": true
     },
     {
-     "text": "Five",
+     "text": "Five plates,",
      "start": 68.782,
-     "end": 69.063,
-     "stress": true
-    },
-    {
-     "text": "plates,",
-     "start": 69.063,
      "end": 69.556,
-     "stress": false
-    },
-    {
-     "text": "five",
-     "start": 69.556,
-     "end": 69.838,
      "stress": true
     },
     {
-     "text": "of",
-     "start": 69.838,
-     "end": 69.978,
-     "stress": false
-    },
-    {
-     "text": "us.",
-     "start": 69.978,
+     "text": "five of us.",
+     "start": 69.556,
      "end": 70.19,
-     "stress": false
+     "stress": true
     }
    ]
   },
@@ -1681,134 +961,56 @@
    "stress": false,
    "words": [
     {
-     "text": "In",
+     "text": "In the morning:",
      "start": 70.14,
-     "end": 70.289,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 70.289,
-     "end": 70.513,
-     "stress": false
-    },
-    {
-     "text": "morning:",
-     "start": 70.513,
      "end": 71.11,
      "stress": false
     },
     {
-     "text": "six",
+     "text": "six on",
      "start": 71.11,
-     "end": 71.334,
+     "end": 71.483,
      "stress": true
     },
     {
-     "text": "on",
-     "start": 71.334,
-     "end": 71.483,
-     "stress": false
-    },
-    {
-     "text": "the",
+     "text": "the table,",
      "start": 71.483,
-     "end": 71.706,
-     "stress": false
-    },
-    {
-     "text": "table,",
-     "start": 71.706,
      "end": 72.154,
      "stress": false
     },
     {
-     "text": "one",
+     "text": "one of",
      "start": 72.154,
-     "end": 72.378,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 72.378,
      "end": 72.527,
      "stress": false
     },
     {
-     "text": "them",
+     "text": "them used,",
      "start": 72.527,
-     "end": 72.825,
-     "stress": false
-    },
-    {
-     "text": "used,",
-     "start": 72.825,
      "end": 73.198,
      "stress": true
     },
     {
-     "text": "and",
+     "text": "and the fork",
      "start": 73.198,
-     "end": 73.422,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 73.422,
-     "end": 73.646,
-     "stress": false
-    },
-    {
-     "text": "fork",
-     "start": 73.646,
      "end": 73.944,
      "stress": false
     },
     {
-     "text": "laid",
+     "text": "laid down the",
      "start": 73.944,
-     "end": 74.243,
-     "stress": false
-    },
-    {
-     "text": "down",
-     "start": 74.243,
-     "end": 74.541,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 74.541,
      "end": 74.765,
      "stress": false
     },
     {
-     "text": "way",
+     "text": "way my grandmother",
      "start": 74.765,
-     "end": 74.989,
-     "stress": false
-    },
-    {
-     "text": "my",
-     "start": 74.989,
-     "end": 75.138,
-     "stress": false
-    },
-    {
-     "text": "grandmother",
-     "start": 75.138,
      "end": 75.958,
      "stress": false
     },
     {
-     "text": "laid",
+     "text": "laid it,",
      "start": 75.958,
-     "end": 76.257,
-     "stress": false
-    },
-    {
-     "text": "it,",
-     "start": 76.257,
      "end": 76.481,
      "stress": false
     },
@@ -1819,26 +1021,14 @@
      "stress": false
     },
     {
-     "text": "with",
+     "text": "with the",
      "start": 77.152,
-     "end": 77.45,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 77.45,
      "end": 77.674,
      "stress": false
     },
     {
-     "text": "tines",
+     "text": "tines down.",
      "start": 77.674,
-     "end": 78.047,
-     "stress": false
-    },
-    {
-     "text": "down.",
-     "start": 78.047,
      "end": 78.42,
      "stress": false
     }
@@ -1851,80 +1041,32 @@
    "stress": false,
    "words": [
     {
-     "text": "I",
+     "text": "I started sleeping",
      "start": 78.42,
-     "end": 78.54,
-     "stress": false
-    },
-    {
-     "text": "started",
-     "start": 78.54,
-     "end": 78.875,
-     "stress": false
-    },
-    {
-     "text": "sleeping",
-     "start": 78.875,
      "end": 79.259,
      "stress": false
     },
     {
-     "text": "with",
+     "text": "with my door",
      "start": 79.259,
-     "end": 79.451,
-     "stress": false
-    },
-    {
-     "text": "my",
-     "start": 79.451,
-     "end": 79.571,
-     "stress": false
-    },
-    {
-     "text": "door",
-     "start": 79.571,
      "end": 79.762,
      "stress": false
     },
     {
-     "text": "open",
+     "text": "open so I",
      "start": 79.762,
-     "end": 79.954,
-     "stress": false
-    },
-    {
-     "text": "so",
-     "start": 79.954,
-     "end": 80.074,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 80.074,
      "end": 80.194,
      "stress": false
     },
     {
-     "text": "would",
+     "text": "would hear",
      "start": 80.194,
-     "end": 80.434,
-     "stress": false
-    },
-    {
-     "text": "hear",
-     "start": 80.434,
      "end": 80.625,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the kitchen.",
      "start": 80.625,
-     "end": 80.769,
-     "stress": false
-    },
-    {
-     "text": "kitchen.",
-     "start": 80.769,
      "end": 81.152,
      "stress": false
     }
@@ -1937,56 +1079,20 @@
    "stress": false,
    "words": [
     {
-     "text": "I",
+     "text": "I heard nothing.",
      "start": 80.95,
-     "end": 81.07,
-     "stress": false
-    },
-    {
-     "text": "heard",
-     "start": 81.07,
-     "end": 81.453,
-     "stress": false
-    },
-    {
-     "text": "nothing.",
-     "start": 81.453,
      "end": 82.067,
      "stress": true
     },
     {
-     "text": "Every",
+     "text": "Every morning the",
      "start": 82.067,
-     "end": 82.45,
-     "stress": false
-    },
-    {
-     "text": "morning",
-     "start": 82.45,
-     "end": 82.987,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 82.987,
      "end": 83.217,
      "stress": false
     },
     {
-     "text": "plate",
+     "text": "plate was there,",
      "start": 83.217,
-     "end": 83.6,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 83.6,
-     "end": 83.83,
-     "stress": false
-    },
-    {
-     "text": "there,",
-     "start": 83.83,
      "end": 84.29,
      "stress": false
     },
@@ -1997,86 +1103,38 @@
      "stress": true
     },
     {
-     "text": "and",
+     "text": "and every morning",
      "start": 84.673,
-     "end": 84.903,
-     "stress": false
-    },
-    {
-     "text": "every",
-     "start": 84.903,
-     "end": 85.287,
-     "stress": false
-    },
-    {
-     "text": "morning",
-     "start": 85.287,
      "end": 85.823,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the chair was",
      "start": 85.823,
-     "end": 86.053,
-     "stress": false
-    },
-    {
-     "text": "chair",
-     "start": 86.053,
-     "end": 86.437,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 86.437,
      "end": 86.667,
      "stress": false
     },
     {
-     "text": "pushed",
+     "text": "pushed in",
      "start": 86.667,
-     "end": 87.127,
-     "stress": false
-    },
-    {
-     "text": "in",
-     "start": 87.127,
      "end": 87.28,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the way",
      "start": 87.28,
-     "end": 87.51,
-     "stress": false
-    },
-    {
-     "text": "way",
-     "start": 87.51,
      "end": 87.74,
      "stress": false
     },
     {
-     "text": "she",
+     "text": "she pushed",
      "start": 87.74,
-     "end": 87.97,
-     "stress": false
-    },
-    {
-     "text": "pushed",
-     "start": 87.97,
      "end": 88.43,
      "stress": false
     },
     {
-     "text": "it",
+     "text": "it in.",
      "start": 88.43,
-     "end": 88.583,
-     "stress": false
-    },
-    {
-     "text": "in.",
-     "start": 88.583,
      "end": 88.813,
      "stress": false
     }
@@ -2089,46 +1147,22 @@
    "stress": false,
    "words": [
     {
-     "text": "So",
+     "text": "So I went",
      "start": 88.77,
-     "end": 89.088,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 89.088,
-     "end": 89.247,
-     "stress": false
-    },
-    {
-     "text": "went",
-     "start": 89.247,
      "end": 89.884,
      "stress": false
     },
     {
-     "text": "back",
+     "text": "back to",
      "start": 89.884,
-     "end": 90.52,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 90.52,
      "end": 90.839,
      "stress": false
     },
     {
-     "text": "six",
+     "text": "six plates.",
      "start": 90.839,
-     "end": 91.316,
-     "stress": true
-    },
-    {
-     "text": "plates.",
-     "start": 91.316,
      "end": 92.43,
-     "stress": false
+     "stress": true
     }
    ]
   },
@@ -2139,188 +1173,74 @@
    "stress": false,
    "words": [
     {
-     "text": "It",
+     "text": "It did",
      "start": 92.43,
-     "end": 92.613,
-     "stress": false
-    },
-    {
-     "text": "did",
-     "start": 92.613,
      "end": 92.887,
      "stress": false
     },
     {
-     "text": "not",
+     "text": "not help.",
      "start": 92.887,
-     "end": 93.161,
-     "stress": false
-    },
-    {
-     "text": "help.",
-     "start": 93.161,
      "end": 93.618,
      "stress": false
     },
     {
-     "text": "The",
+     "text": "The plate was",
      "start": 93.618,
-     "end": 93.892,
-     "stress": false
-    },
-    {
-     "text": "plate",
-     "start": 93.892,
-     "end": 94.348,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 94.348,
      "end": 94.623,
      "stress": false
     },
     {
-     "text": "used",
+     "text": "used anyway,",
      "start": 94.623,
-     "end": 94.988,
+     "end": 95.627,
      "stress": true
     },
     {
-     "text": "anyway,",
-     "start": 94.988,
-     "end": 95.627,
-     "stress": false
-    },
-    {
-     "text": "and",
+     "text": "and the chair",
      "start": 95.627,
-     "end": 95.902,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 95.902,
-     "end": 96.176,
-     "stress": false
-    },
-    {
-     "text": "chair",
-     "start": 96.176,
      "end": 96.632,
      "stress": false
     },
     {
-     "text": "was",
+     "text": "was pulled out,",
      "start": 96.632,
-     "end": 96.906,
-     "stress": false
-    },
-    {
-     "text": "pulled",
-     "start": 96.906,
-     "end": 97.455,
-     "stress": false
-    },
-    {
-     "text": "out,",
-     "start": 97.455,
      "end": 97.82,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and by the",
      "start": 97.82,
-     "end": 98.094,
-     "stress": false
-    },
-    {
-     "text": "by",
-     "start": 98.094,
-     "end": 98.277,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 98.277,
      "end": 98.551,
      "stress": false
     },
     {
-     "text": "end",
+     "text": "end of the",
      "start": 98.551,
-     "end": 98.825,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 98.825,
-     "end": 99.008,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 99.008,
      "end": 99.282,
      "stress": false
     },
     {
-     "text": "month",
+     "text": "month the chair",
      "start": 99.282,
-     "end": 99.738,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 99.738,
-     "end": 100.013,
-     "stress": false
-    },
-    {
-     "text": "chair",
-     "start": 100.013,
      "end": 100.469,
      "stress": false
     },
     {
-     "text": "was",
+     "text": "was turned a",
      "start": 100.469,
-     "end": 100.743,
-     "stress": false
-    },
-    {
-     "text": "turned",
-     "start": 100.743,
-     "end": 101.292,
-     "stress": false
-    },
-    {
-     "text": "a",
-     "start": 101.292,
      "end": 101.412,
      "stress": false
     },
     {
-     "text": "little",
+     "text": "little toward",
      "start": 101.412,
-     "end": 101.96,
-     "stress": false
-    },
-    {
-     "text": "toward",
-     "start": 101.96,
      "end": 102.508,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the door.",
      "start": 102.508,
-     "end": 102.782,
-     "stress": false
-    },
-    {
-     "text": "door.",
-     "start": 102.782,
      "end": 103.239,
      "stress": false
     }
@@ -2333,38 +1253,14 @@
    "stress": false,
    "words": [
     {
-     "text": "My",
+     "text": "My mother stopped",
      "start": 103.21,
-     "end": 103.361,
-     "stress": false
-    },
-    {
-     "text": "mother",
-     "start": 103.361,
-     "end": 103.816,
-     "stress": false
-    },
-    {
-     "text": "stopped",
-     "start": 103.816,
      "end": 104.346,
      "stress": false
     },
     {
-     "text": "eating",
+     "text": "eating with us.",
      "start": 104.346,
-     "end": 104.8,
-     "stress": false
-    },
-    {
-     "text": "with",
-     "start": 104.8,
-     "end": 105.103,
-     "stress": false
-    },
-    {
-     "text": "us.",
-     "start": 105.103,
      "end": 105.33,
      "stress": false
     }
@@ -2377,116 +1273,50 @@
    "stress": false,
    "words": [
     {
-     "text": "Last",
+     "text": "Last night I",
      "start": 105.33,
-     "end": 105.674,
-     "stress": false
-    },
-    {
-     "text": "night",
-     "start": 105.674,
-     "end": 106.104,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 106.104,
      "end": 106.224,
      "stress": false
     },
     {
-     "text": "laid",
+     "text": "laid six plates,",
      "start": 106.224,
-     "end": 106.568,
-     "stress": false
-    },
-    {
-     "text": "six",
-     "start": 106.568,
-     "end": 106.826,
+     "end": 107.427,
      "stress": true
     },
     {
-     "text": "plates,",
-     "start": 106.826,
-     "end": 107.427,
-     "stress": false
-    },
-    {
-     "text": "and",
+     "text": "and I",
      "start": 107.427,
-     "end": 107.685,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 107.685,
      "end": 107.805,
      "stress": false
     },
     {
-     "text": "sat",
+     "text": "sat down,",
      "start": 107.805,
-     "end": 108.063,
-     "stress": false
-    },
-    {
-     "text": "down,",
-     "start": 108.063,
      "end": 108.493,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and there were",
      "start": 108.493,
-     "end": 108.751,
-     "stress": false
-    },
-    {
-     "text": "there",
-     "start": 108.751,
-     "end": 109.181,
-     "stress": false
-    },
-    {
-     "text": "were",
-     "start": 109.181,
      "end": 109.525,
      "stress": false
     },
     {
-     "text": "four",
+     "text": "four of",
      "start": 109.525,
-     "end": 109.869,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 109.869,
      "end": 110.04,
      "stress": false
     },
     {
-     "text": "us",
+     "text": "us at",
      "start": 110.04,
-     "end": 110.212,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 110.212,
      "end": 110.384,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the table.",
      "start": 110.384,
-     "end": 110.642,
-     "stress": false
-    },
-    {
-     "text": "table.",
-     "start": 110.642,
      "end": 111.158,
      "stress": false
     }
@@ -2499,152 +1329,62 @@
    "stress": false,
    "words": [
     {
-     "text": "I",
+     "text": "I am telling",
      "start": 111.09,
-     "end": 111.21,
-     "stress": false
-    },
-    {
-     "text": "am",
-     "start": 111.21,
-     "end": 111.367,
-     "stress": false
-    },
-    {
-     "text": "telling",
-     "start": 111.367,
      "end": 111.918,
      "stress": false
     },
     {
-     "text": "you",
+     "text": "you this from",
      "start": 111.918,
-     "end": 112.154,
-     "stress": false
-    },
-    {
-     "text": "this",
-     "start": 112.154,
-     "end": 112.468,
-     "stress": false
-    },
-    {
-     "text": "from",
-     "start": 112.468,
      "end": 112.783,
      "stress": false
     },
     {
-     "text": "the",
+     "text": "the doorway,",
      "start": 112.783,
-     "end": 113.018,
-     "stress": false
-    },
-    {
-     "text": "doorway,",
-     "start": 113.018,
      "end": 113.647,
      "stress": false
     },
     {
-     "text": "because",
+     "text": "because I have",
      "start": 113.647,
-     "end": 114.198,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 114.198,
-     "end": 114.318,
-     "stress": false
-    },
-    {
-     "text": "have",
-     "start": 114.318,
      "end": 114.632,
      "stress": false
     },
     {
-     "text": "counted",
+     "text": "counted the chairs,",
      "start": 114.632,
-     "end": 115.183,
+     "end": 115.969,
      "stress": true
     },
     {
-     "text": "the",
-     "start": 115.183,
-     "end": 115.419,
-     "stress": false
-    },
-    {
-     "text": "chairs,",
-     "start": 115.419,
-     "end": 115.969,
-     "stress": false
-    },
-    {
-     "text": "and",
+     "text": "and there",
      "start": 115.969,
-     "end": 116.205,
-     "stress": false
-    },
-    {
-     "text": "there",
-     "start": 116.205,
      "end": 116.598,
      "stress": false
     },
     {
-     "text": "are",
+     "text": "are five,",
      "start": 116.598,
-     "end": 116.834,
-     "stress": false
-    },
-    {
-     "text": "five,",
-     "start": 116.834,
      "end": 117.227,
      "stress": true
     },
     {
-     "text": "and",
+     "text": "and the fifth",
      "start": 117.227,
-     "end": 117.463,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 117.463,
-     "end": 117.699,
-     "stress": false
-    },
-    {
-     "text": "fifth",
-     "start": 117.699,
      "end": 118.092,
      "stress": false
     },
     {
-     "text": "one",
+     "text": "one is",
      "start": 118.092,
-     "end": 118.328,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 118.328,
      "end": 118.485,
      "stress": false
     },
     {
-     "text": "not",
+     "text": "not empty.",
      "start": 118.485,
-     "end": 118.721,
-     "stress": false
-    },
-    {
-     "text": "empty.",
-     "start": 118.721,
      "end": 119.193,
      "stress": true
     }
@@ -2657,116 +1397,44 @@
    "stress": false,
    "words": [
     {
-     "text": "If",
+     "text": "If you come",
      "start": 119.11,
-     "end": 119.313,
-     "stress": false
-    },
-    {
-     "text": "you",
-     "start": 119.313,
-     "end": 119.619,
-     "stress": false
-    },
-    {
-     "text": "come",
-     "start": 119.619,
      "end": 120.026,
      "stress": false
     },
     {
-     "text": "to",
+     "text": "to this town,",
      "start": 120.026,
-     "end": 120.229,
-     "stress": false
-    },
-    {
-     "text": "this",
-     "start": 120.229,
-     "end": 120.636,
-     "stress": false
-    },
-    {
-     "text": "town,",
-     "start": 120.636,
      "end": 121.145,
      "stress": false
     },
     {
-     "text": "eat",
+     "text": "eat what you",
      "start": 121.145,
-     "end": 121.45,
-     "stress": false
-    },
-    {
-     "text": "what",
-     "start": 121.45,
-     "end": 121.857,
-     "stress": false
-    },
-    {
-     "text": "you",
-     "start": 121.857,
      "end": 122.162,
      "stress": false
     },
     {
-     "text": "are",
+     "text": "are given,",
      "start": 122.162,
-     "end": 122.467,
-     "stress": false
-    },
-    {
-     "text": "given,",
-     "start": 122.467,
      "end": 123.078,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and lay one",
      "start": 123.078,
-     "end": 123.383,
-     "stress": false
-    },
-    {
-     "text": "lay",
-     "start": 123.383,
-     "end": 123.688,
-     "stress": false
-    },
-    {
-     "text": "one",
-     "start": 123.688,
      "end": 123.993,
      "stress": false
     },
     {
-     "text": "plate",
+     "text": "plate more than",
      "start": 123.993,
-     "end": 124.502,
-     "stress": false
-    },
-    {
-     "text": "more",
-     "start": 124.502,
-     "end": 124.909,
-     "stress": false
-    },
-    {
-     "text": "than",
-     "start": 124.909,
      "end": 125.316,
      "stress": false
     },
     {
-     "text": "you",
+     "text": "you need.",
      "start": 125.316,
-     "end": 125.621,
-     "stress": false
-    },
-    {
-     "text": "need.",
-     "start": 125.621,
      "end": 126.13,
      "stress": false
     }
@@ -2779,112 +1447,46 @@
    "stress": false,
    "words": [
     {
-     "text": "And",
+     "text": "And if the",
      "start": 126.12,
-     "end": 126.44,
-     "stress": false
-    },
-    {
-     "text": "if",
-     "start": 126.44,
-     "end": 126.653,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 126.653,
      "end": 126.973,
      "stress": false
     },
     {
-     "text": "plate",
+     "text": "plate is already",
      "start": 126.973,
-     "end": 127.507,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 127.507,
-     "end": 127.72,
-     "stress": false
-    },
-    {
-     "text": "already",
-     "start": 127.72,
      "end": 128.467,
      "stress": false
     },
     {
-     "text": "used",
+     "text": "used when you",
      "start": 128.467,
-     "end": 128.893,
+     "end": 129.64,
      "stress": true
     },
     {
-     "text": "when",
-     "start": 128.893,
-     "end": 129.32,
-     "stress": false
-    },
-    {
-     "text": "you",
-     "start": 129.32,
-     "end": 129.64,
-     "stress": false
-    },
-    {
-     "text": "sit",
+     "text": "sit down,",
      "start": 129.64,
-     "end": 129.96,
-     "stress": false
-    },
-    {
-     "text": "down,",
-     "start": 129.96,
      "end": 130.493,
      "stress": false
     },
     {
-     "text": "do",
+     "text": "do not look",
      "start": 130.493,
-     "end": 130.707,
-     "stress": false
-    },
-    {
-     "text": "not",
-     "start": 130.707,
-     "end": 131.027,
-     "stress": false
-    },
-    {
-     "text": "look",
-     "start": 131.027,
      "end": 131.453,
      "stress": false
     },
     {
-     "text": "for",
+     "text": "for who",
      "start": 131.453,
-     "end": 131.773,
-     "stress": false
-    },
-    {
-     "text": "who",
-     "start": 131.773,
      "end": 132.093,
      "stress": false
     },
     {
-     "text": "used",
+     "text": "used it.",
      "start": 132.093,
-     "end": 132.52,
-     "stress": true
-    },
-    {
-     "text": "it.",
-     "start": 132.52,
      "end": 132.84,
-     "stress": false
+     "stress": true
     }
    ]
   },
@@ -2895,26 +1497,14 @@
    "stress": false,
    "words": [
     {
-     "text": "Get",
+     "text": "Get up,",
      "start": 132.84,
-     "end": 133.269,
-     "stress": false
-    },
-    {
-     "text": "up,",
-     "start": 133.269,
      "end": 133.697,
      "stress": false
     },
     {
-     "text": "and",
+     "text": "and walk.",
      "start": 133.697,
-     "end": 134.126,
-     "stress": false
-    },
-    {
-     "text": "walk.",
-     "start": 134.126,
      "end": 134.84,
      "stress": true
     }
