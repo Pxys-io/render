@@ -1,0 +1,33 @@
+# the eight lines with no set, and what each actually needs
+
+Main's order: no new families unless a line cannot be carried any other way. Costs are hands-on set
+time, cut work excluded.
+
+| line | what the line is about | the picture | cost |
+|---|---|---|---|
+| 6 | she closed the curtains on the harbour side | the room, closed | built; 2 passes (15 min) |
+| 20 | he keeps them open | the same room, other state | 0, it is the parameter |
+| 7 | seventeen, his name read at the boathouse | a doorway with light coming out and a boy outside it in the dark | 30-60 min, interior template |
+| 8 | the tin, the oldest fisherman draws | an insert: tin on a table, a hand, one lamp | 20-30 min on top of 7; the tin is the one prop to find or name missing |
+| 11 | the fog came in, then six lamps | fog on the harbour, one lamp hidden | 30 min, a state |
+| 14 | something said his father's name under the hull | waterline rig, camera at the water looking up at a hull | 20-30 min |
+| 15 | the town below, lit | the town that exists, mirrored under the water plane, dimmed, bent by the water's own normal map, shot from just above the surface with the gunwale in frame | 1-2 h, no new family |
+| 21 | the wall at night, counting the lamps out | night state on the harbour, wall rig, lamps going out | 30 min, shared with 11 |
+
+Total 3-4.5 h, no new family. Three of them (fog, night, six lamps) are states every later film inherits.
+
+Line 15 is the one that could be wrong: if the mirrored town reads as a reflection rather than a place,
+the fallback is a shallow sea floor (hull's shadow on weed, a glow from below), 30 min, honest but
+weaker. Show the first frame of the mirror before building anything on it.
+
+## Order of work
+
+1. Curtain's three fixes, in this order: light from the room side, bow the panel so its silhouette is a
+   curve, overlap the closed pair by 6 cm. Do not touch the material until the light is right.
+2. Beat sheet with a reason per beat, then the cut off it. The rig rule is automatic but a beat can
+   override it; the reason column is written by hand. Build the template against this film's own 23
+   beats, so the template and the film are one pass.
+3. Wire align_words.py into buildcut and make the pipeline refuse to encode when words land on silence.
+   Measure the aligner on the continuous read before trusting it; if it is worse than on per-line clips,
+   say so and go back to per-line clips with a 160 s film.
+4. The eight lines above, cheapest first.
