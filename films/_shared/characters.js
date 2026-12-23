@@ -29,7 +29,7 @@ const DEFAULTS = {
   build: 1.0,                 // 0.85 slim, 1.15 heavy
   skin: 0xd9b48c,
   hair: { style: 'cropped', color: 0x2a211c },
-  clothes: { type: 'jumper', color: 0x4a5560, color2: 0x2f363d },
+  clothes: { type: 'jumper', color: 0x4a5560, color2: 0x2f363d, legs: 0x2b2d33 },
   face: { state: 'neutral', variant: 0 },
   pose: 'idle'
 };
@@ -61,6 +61,7 @@ export function createCharacter(THREE, cfg = {}) {
   const skinMat = mat(c.skin, 0.95);
   const clothMat = mat(c.clothes.color, 0.95);
   const cloth2Mat = mat(c.clothes.color2, 0.95);
+  const legMat = mat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
   const hairMat = mat(c.hair.color, 0.95);
 
   // ---- legs, pivoted at the hip so a walk is a rotation and not a re-model
@@ -69,7 +70,7 @@ export function createCharacter(THREE, cfg = {}) {
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
     pivot.position.set(sgn * LEG_W * 0.52, hipY, 0);
-    pivot.add(box(LEG_W, LEG_H, LEG_D, cloth2Mat, 0, -LEG_H / 2, 0));
+    pivot.add(box(LEG_W, LEG_H, LEG_D, legMat, 0, -LEG_H / 2, 0));
     pivot.add(box(LEG_W * 1.02, 0.10 * k, LEG_D * 1.12, mat(0x1d1a17, 0.9), 0, -LEG_H + 0.05 * k, 0.01 * k)); // boot
     group.add(pivot); legs.push(pivot);
   }
@@ -90,21 +91,41 @@ export function createCharacter(THREE, cfg = {}) {
     collar.rotation.x = Math.PI / 2; collar.position.set(0, TORSO_H * 0.99, 0);
     collar.castShadow = true; torso.add(collar);
   } else if (cloth.type === 'coat') {
-    // a coat is longer than the body: it hangs to the knee and it has a front edge
-    torso.add(box(TORSO_W * 1.14, TORSO_H * 1.55, TORSO_D * 1.16, clothMat, 0, TORSO_H * 0.30, 0));
-    torso.add(box(TORSO_W * 0.14, TORSO_H * 1.30, 0.02 * k, cloth2Mat, 0, TORSO_H * 0.35, TORSO_D * 0.60));
-    for (const sgn of [-1, 1]) {   // lapels
-      const lap = box(TORSO_W * 0.26, TORSO_H * 0.42, 0.02 * k, cloth2Mat, sgn * TORSO_W * 0.18, TORSO_H * 0.86, TORSO_D * 0.58);
-      lap.rotation.z = sgn * 0.28; torso.add(lap);
+    // a coat hangs to the knee. It is a garment you can name: a shirt showing in the opening, two
+    // front panels with a gap between them, a collar, a hem, and cuffs. A single dark strip down the
+    // middle of a dark slab reads as a necktie, which is what the first pass looked like.
+    const coatH = TORSO_H * 1.55, coatMid = TORSO_H * 0.30;
+    torso.add(box(TORSO_W * 1.14, coatH, TORSO_D * 1.16, clothMat, 0, coatMid, 0));
+    torso.add(box(TORSO_W * 0.22, TORSO_H * 0.62, 0.02 * k, cloth2Mat, 0, TORSO_H * 0.72, TORSO_D * 0.585)); // shirt
+    for (const sgn of [-1, 1]) {   // the coat's own front, standing proud of the shirt with a gap
+      torso.add(box(TORSO_W * 0.40, coatH * 0.98, 0.035 * k, clothMat, sgn * TORSO_W * 0.36, coatMid, TORSO_D * 0.60));
     }
+    torso.add(box(TORSO_W * 0.88, TORSO_H * 0.15, TORSO_D * 1.04, cloth2Mat, 0, TORSO_H * 1.00, 0));       // collar
+    torso.add(box(TORSO_W * 1.16, 0.05 * k, TORSO_D * 1.18, cloth2Mat, 0, coatMid - coatH / 2 + 0.025 * k, 0)); // hem
   } else if (cloth.type === 'apron') {
-    // a dress under a work apron: the apron is a flat panel with two straps over the shoulders
+    // a dress under a work apron. The apron is a garment, not a tint: it is lighter than the dress,
+    // it stands off it, and it has a hem, a pocket and two straps you can see against the cloth
     torso.add(box(TORSO_W * 1.06, TORSO_H * 1.05, TORSO_D * 1.08, clothMat, 0, TORSO_H * 0.52, 0));
-    torso.add(box(TORSO_W * 0.70, TORSO_H * 1.10, 0.02 * k, cloth2Mat, 0, TORSO_H * 0.42, TORSO_D * 0.56));
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.66, TORSO_W * 0.98, LEG_H * 0.70, 4, 1), clothMat);
+    skirt.rotation.y = Math.PI / 4; skirt.position.set(0, -LEG_H * 0.28, 0);
+    skirt.castShadow = true; skirt.receiveShadow = true; torso.add(skirt);
+    // the apron's skirt: a pale panel over the front of the dress skirt, flaring with it, so the
+    // apron is a garment over the skirt and not a bib that stops at the waist
+    const sTop = TORSO_W * 0.66 * Math.SQRT1_2, sBot = TORSO_W * 0.98 * Math.SQRT1_2;
+    const sH = LEG_H * 0.72, dD = sBot - sTop;
+    const apronSkirt = box(TORSO_W * 0.64, Math.hypot(sH, dD) * 0.88, 0.03 * k,
+      mat(c.clothes.color2, 0.95), 0, -LEG_H * 0.26, (sTop + sBot) / 2 + 0.03 * k);
+    apronSkirt.rotation.x = -Math.atan2(dD, sH);
+    torso.add(apronSkirt);
+    const panelW = TORSO_W * 0.66, panelH = TORSO_H * 1.02;
+    torso.add(box(panelW, panelH, 0.03 * k, cloth2Mat, 0, TORSO_H * 0.40, TORSO_D * 0.56));
+    torso.add(box(panelW * 1.06, 0.035 * k, 0.035 * k, mat(c.clothes.color2, 0.95), 0, TORSO_H * 0.40 - panelH / 2, TORSO_D * 0.565)); // hem
+    torso.add(box(panelW * 0.46, 0.16 * k, 0.035 * k, mat(c.clothes.color2, 0.95), 0, TORSO_H * 0.62, TORSO_D * 0.575));               // pocket
     for (const sgn of [-1, 1]) {
-      const strap = box(0.05 * k, TORSO_H * 0.72, 0.02 * k, cloth2Mat, sgn * TORSO_W * 0.24, TORSO_H * 0.72, TORSO_D * 0.52);
-      strap.rotation.x = -0.10; torso.add(strap);
+      const strap = box(0.055 * k, TORSO_H * 0.66, 0.02 * k, mat(c.clothes.color2, 0.95), sgn * TORSO_W * 0.22, TORSO_H * 0.74, TORSO_D * 0.585);
+      strap.rotation.x = -0.08; torso.add(strap);
     }
+    torso.add(box(TORSO_W * 0.34, 0.045 * k, 0.02 * k, mat(c.clothes.color2, 0.95), 0, TORSO_H * 0.94, TORSO_D * 0.585)); // neck strap
   } else if (cloth.type === 'dress') {
     // a skirt that widens from the waist: four-sided, so it stays blocky
     const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.62, TORSO_W * 0.95, LEG_H * 0.72, 4, 1), clothMat);
@@ -119,10 +140,17 @@ export function createCharacter(THREE, cfg = {}) {
   const arms = [];
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
-    pivot.position.set(sgn * (TORSO_W / 2 + ARM_W * 0.55), shoulderY, 0);
-    const sleeveH = ARM_H * 0.62;
+    const stand = (cloth.type === 'coat' ? TORSO_W * 0.10 : 0);
+    pivot.position.set(sgn * (TORSO_W / 2 + ARM_W * 0.55 + stand), shoulderY, 0);
+    // the sleeve runs to the wrist and the hand continues out of it: no pale box hanging in air
+    const handH = ARM_H * 0.13, sleeveH = ARM_H - handH;
+    // a coat's sleeve is a different value from its body, or the arm disappears into the coat and
+    // the hand looks like a box hanging in the air
     pivot.add(box(ARM_W, sleeveH, ARM_D, clothMat, 0, -sleeveH / 2, 0));
-    pivot.add(box(ARM_W * 0.94, ARM_H - sleeveH, ARM_D * 0.94, skinMat, 0, -sleeveH - (ARM_H - sleeveH) / 2, 0));
+    pivot.add(box(ARM_W * 0.88, handH, ARM_D * 0.88, skinMat, 0, -sleeveH - handH / 2 + 0.004, 0));
+    if (cloth.type === 'coat') {   // a cuff, so the sleeve ends at the wrist and the hand continues out of it
+      pivot.add(box(ARM_W * 1.08, 0.05 * k, ARM_D * 1.08, cloth2Mat, 0, -sleeveH + 0.02 * k, 0));
+    }
     group.add(pivot); arms.push(pivot);
   }
 
@@ -141,15 +169,27 @@ export function createCharacter(THREE, cfg = {}) {
     head.add(box(HEAD_W * 1.02, HEAD_H * 0.30, 0.045 * k, hairMat, 0, HEAD_H * 0.20, -HEAD_D * 0.50));
     head.add(box(HEAD_W * 0.90, 0.045 * k, 0.03 * k, hairMat, 0, HEAD_H * 0.365, HEAD_D * 0.505));
   } else if (hairStyle === 'long') {
-    head.add(box(HEAD_W * 1.08, 0.11 * k, HEAD_D * 1.08, hairMat, 0, HEAD_H * 0.44, 0));
-    head.add(box(HEAD_W * 1.10, HEAD_H * 0.95, 0.07 * k, hairMat, 0, -HEAD_H * 0.20, -HEAD_D * 0.53));
+    // long hair falls PAST the shoulder line, in front of it, so it reads against the dress:
+    // a crown low enough not to be a cap, a back panel to mid-back, and a strand each side that
+    // hangs clear of the shoulder
+    head.add(box(HEAD_W * 1.01, 0.035 * k, HEAD_D * 1.01, hairMat, 0, HEAD_H * 0.49, 0));
+    head.add(box(HEAD_W * 1.02, HEAD_H * 0.62, 0.05 * k, hairMat, 0, HEAD_H * 0.16, -HEAD_D * 0.505));
+    // the parting: two side panels that come forward over the temples, so the front of the head is
+    // a hairline and not a band
     for (const sgn of [-1, 1]) {
-      head.add(box(0.06 * k, HEAD_H * 1.25, HEAD_D * 0.85, hairMat, sgn * HEAD_W * 0.53, -HEAD_H * 0.32, -0.02 * k));
+      const side = box(0.045 * k, HEAD_H * 0.72, HEAD_D * 0.98, hairMat, sgn * HEAD_W * 0.485, HEAD_H * 0.10, 0);
+      side.rotation.z = sgn * 0.05; head.add(side);
     }
-    head.add(box(HEAD_W * 0.92, 0.05 * k, 0.04 * k, hairMat, 0, HEAD_H * 0.36, HEAD_D * 0.50));
+    head.add(box(HEAD_W * 0.98, 0.86 * k, 0.06 * k, hairMat, 0, -0.30 * k, -HEAD_D * 0.54));  // back, to mid-back
+    for (const sgn of [-1, 1]) {
+      // the strand: starts at the temple, crosses the shoulder line, ends at the chest
+      head.add(box(0.042 * k, 0.80 * k, HEAD_D * 0.26, hairMat, sgn * HEAD_W * 0.56, -0.25 * k, HEAD_D * 0.16));
+      head.add(box(0.055 * k, 0.34 * k, 0.05 * k, hairMat, sgn * HEAD_W * 0.52, HEAD_H * 0.18, -HEAD_D * 0.38));
+    }
+    head.add(box(HEAD_W * 0.94, 0.045 * k, 0.035 * k, hairMat, 0, HEAD_H * 0.40, HEAD_D * 0.50));  // fringe
   } else if (hairStyle === 'tied') {
-    head.add(box(HEAD_W * 1.06, 0.10 * k, HEAD_D * 1.06, hairMat, 0, HEAD_H * 0.44, 0));
-    head.add(box(HEAD_W * 1.04, HEAD_H * 0.30, 0.06 * k, hairMat, 0, HEAD_H * 0.20, -HEAD_D * 0.52));
+    head.add(box(HEAD_W * 1.03, 0.05 * k, HEAD_D * 1.03, hairMat, 0, HEAD_H * 0.47, 0));
+    head.add(box(HEAD_W * 1.04, HEAD_H * 0.45, 0.06 * k, hairMat, 0, HEAD_H * 0.18, -HEAD_D * 0.52));
     const bun = new THREE.Mesh(new THREE.SphereGeometry(0.075 * k, 10, 8), hairMat);
     bun.position.set(0, HEAD_H * 0.10, -HEAD_D * 0.62); bun.castShadow = true; head.add(bun);
     head.add(box(HEAD_W * 0.90, 0.05 * k, 0.04 * k, hairMat, 0, HEAD_H * 0.36, HEAD_D * 0.50));
@@ -164,8 +204,10 @@ export function createCharacter(THREE, cfg = {}) {
   const faceGroup = new THREE.Group();
   faceGroup.position.set(0, 0, HEAD_D / 2 + 0.003);
   head.add(faceGroup);
-  const eyeWhite = new THREE.MeshBasicMaterial({ color: 0xeae6de });
-  const dark = new THREE.MeshBasicMaterial({ color: 0x161a20 });
+  // lit materials, not unlit ones: an unlit eye is brighter than the head it sits on, which is
+  // exactly what makes a face read as a plate stuck onto a box
+  const eyeWhite = new THREE.MeshStandardMaterial({ color: 0xeae6de, roughness: 0.85, metalness: 0.0 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x161a20, roughness: 0.85, metalness: 0.0 });
   const plane = (w, h, m, x, y, z = 0) => {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
     p.position.set(x, y, z); return p;
@@ -187,7 +229,7 @@ export function createCharacter(THREE, cfg = {}) {
     if (state === 'afraid') {
       browTilt = -0.42; browY = ey + eh * 1.15; mouthW = 0.055 * k; mouthH = 0.050 * k; mouthY = -0.115 * k;
     } else if (state === 'grieving') {
-      browTilt = 0.34; browY = ey + eh * 0.80; mouthW = 0.080 * k; mouthH = 0.016 * k; mouthY = -0.120 * k;
+      browTilt = -0.22; browY = ey + eh * 0.82; mouthW = 0.080 * k; mouthH = 0.016 * k; mouthY = -0.120 * k;
     }
     for (const sgn of [-1, 1]) {
       const eyeH = state === 'grieving' ? eh * 0.55 : (state === 'afraid' ? eh * 1.25 : eh);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// THE CAST, under a plain light. The film's dusk lighting is a different test: this page exists so
+// that a garment, a hair silhouette or a face can be judged for what it is before it is judged in
+// a shot. Same module as the film, same characters, studio light.
+import * as THREE from 'three';
+import { createCharacter } from '/films/_shared/characters.js';
+
+const P = new URLSearchParams(location.search);
+const SCALE = Number(P.get('scale') || 1);
+const WHICH = P.get('cast') || 'two';
+const cv = document.getElementById('c');
+cv.width = Math.round(1080 * SCALE); cv.height = Math.round(1920 * SCALE);
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(cv.width, cv.height, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x33373c);
+const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 200);
+
+// a floor and a back wall, mid grey: a garment has to be judged against something neutral
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x4a4e54, roughness: 0.95 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20),
+  new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: 0.95 }));
+wall.position.set(0, 10, -6); wall.receiveShadow = true; scene.add(wall);
+
+// three-point: a warm key from front left, a cool fill from front right, a rim from behind
+const key = new THREE.DirectionalLight(0xfff2e0, 2.6);
+key.position.set(-3.2, 4.2, 4.4); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+key.shadow.camera.top = 6; key.shadow.camera.bottom = -3;
+key.shadow.camera.far = 20; key.shadow.bias = -0.0005;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xbfd2e8, 0.85);
+fill.position.set(4.0, 2.4, 3.0); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+rim.position.set(0.5, 3.0, -5.0); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xcfd8e4, 0x30343a, 0.55));
+
+// ---- the cast of the-seventh-boat. Six people, assembled from parts.
+export const CAST = {
+  father: {
+    height: 1.84, build: 1.08, skin: 0xcf9f76,
+    hair: { style: 'cap', color: 0x2b2119 },
+    clothes: { type: 'jumper', color: 0x3d4852, color2: 0x262e36, legs: 0x24262b },
+    face: { state: 'neutral', variant: 1 }, pose: 'idle'
+  },
+  mother: {
+    height: 1.63, build: 0.90, skin: 0xe2c09a,
+    hair: { style: 'long', color: 0x3a2b22 },
+    clothes: { type: 'apron', color: 0x4a4038, color2: 0xc9c0b0, legs: 0x2b2622 },
+    face: { state: 'grieving', variant: 3 }, pose: 'idle'
+  },
+  narrator9: {
+    height: 1.28, build: 0.86, skin: 0xd8ab84,
+    hair: { style: 'cropped', color: 0x35271e },
+    clothes: { type: 'jumper', color: 0x5a5348, color2: 0x3a352d },
+    face: { state: 'afraid', variant: 0 }, pose: 'idle'
+  },
+  narrator17: {
+    height: 1.76, build: 0.96, skin: 0xd8ab84,
+    hair: { style: 'cropped', color: 0x35271e },
+    clothes: { type: 'coat', color: 0x4d5866, color2: 0x8f9aa8 },
+    face: { state: 'neutral', variant: 2 }, pose: 'idle'
+  },
+  amos: {
+    height: 1.72, build: 1.02, skin: 0xc99a72,
+    hair: { style: 'bald', color: 0x2a211c },
+    clothes: { type: 'coat', color: 0x6b5c48, color2: 0xa8987e },
+    face: { state: 'grieving', variant: 4 }, pose: 'idle'
+  },
+  fisherman: {
+    height: 1.80, build: 1.14, skin: 0xc79b74,
+    hair: { style: 'tied', color: 0x241c16 },
+    clothes: { type: 'jumper', color: 0x6a5a44, color2: 0x3e3428 },
+    face: { state: 'neutral', variant: 5 }, pose: 'idle'
+  }
+};
+
+const people = [];
+function place(key, x, ry, z = 0) {
+  const p = createCharacter(THREE, CAST[key]);
+  p.group.position.set(x, 0, z);
+  p.group.rotation.y = ry || 0;
+  scene.add(p.group);
+  people.push({ key, p });
+  return p;
+}
+
+if (WHICH === 'six') {
+  const keys = ['father', 'mother', 'narrator9', 'narrator17', 'amos', 'fisherman'];
+  // one line. Two rows hid the back three behind the front three at this width, and a tighter line
+  // cropped at both edges; a line that fits the frame is the version where every character can be
+  // judged, which is what this page is for.
+  keys.forEach((k, i) => place(k, -1.70 + i * 0.68, (i % 2 ? -0.05 : 0.05), 0));
+} else {
+  place('father', 0.62, -0.10);
+  place('mother', -0.55, 0.12);
+}
+
+const RIGS = WHICH === 'six'
+  ? [{ name: 'castSix', p: [0, 1.26, 14.7], look: [0, 1.02, 0], fov: 32 }]
+  : [{ name: 'castTwo', p: [0.05, 1.20, 3.5], look: [0.05, 0.95, 0], fov: 36 }];
+
+function renderAt(t) {
+  const rig = RIGS[0];
+  cam.fov = rig.fov; cam.position.set(...rig.p); cam.lookAt(new THREE.Vector3(...rig.look));
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  return rig.name;
+}
+
+window.SCENE = { THREE, scene, cam, renderer, RIGS };
+window.renderAt = renderAt;
+window.READY = true;
+renderAt(0);
+</script>
+</body></html>
