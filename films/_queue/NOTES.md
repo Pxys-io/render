@@ -1,7 +1,7 @@
 # the queue: what each film needs from the set
 
-Eight films, three lighting states (dusk, dark, day) and one dressing no new location family in any of them. The set is
-the only thing between the boat film and a queue that could run for a week.
+Eight films, three lighting states (dusk, dark, day) and one dressing. No new location family in any of
+them: the set is the only thing between the boat film and a queue that could run for a week.
 
 Kept here because downloads are temporary and the queue is not. Specs are the .txt files beside this.
 Nothing here moves ahead of the-seventh-boat.
