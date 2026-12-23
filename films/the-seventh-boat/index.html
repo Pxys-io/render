@@ -13,6 +13,7 @@
 // Contract with render.mjs: window.READY, window.SCENE {THREE, scene, cam, renderer, RIGS},
 // window.renderAt(t). Everything that moves is a function of t, so any frame renders on its own.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const P = new URLSearchParams(location.search);
 const SCALE = Number(P.get('scale') || 1);
@@ -326,9 +327,15 @@ function boat(len, beam) {
 for (let i = 0; i < 7; i++) {
   const b = boat(3.4, 1.1);
   b.name = 'boat' + i;
-  b.position.set(-6 + i * 1.55, 0, -6 - i * 3.1);
-  b.rotation.y = (i % 2 ? 1 : -1) * 0.06;
+  if (i === 0) {                       // the one still at the wall, under the lantern
+    b.position.set(-2.30, 0, 0.85);
+    b.rotation.y = 0.10;
+  } else {
+    b.position.set(-6 + i * 1.55, 0, -6 - i * 3.1);
+    b.rotation.y = (i % 2 ? 1 : -1) * 0.06;
+  }
   b.userData.seed = i;
+  b.userData.moored = (i === 0);
 }
 
 // a lamp on the quay, on a post: it is what lights the stone and the nearest hull, and it is why the
@@ -347,6 +354,27 @@ for (let i = 0; i < 7; i++) {
   lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.002;
   scene.add(lampLight);
 }
+
+// ---------------------------------------------------------------- assets
+// Hand-modelled props stop here. This is a CC0 model from Poly Haven, loaded as gltf with its own
+// textures and normal map, lit by the same lamps as everything else in the set.
+const ASSETS = {};
+const assetReady = new Promise((resolve) => {
+  new GLTFLoader().load('/films/the-seventh-boat/assets/lantern/Lantern_01_1k.gltf', (g) => {
+    const m = g.scene;
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const bb = new THREE.Box3().setFromObject(m);
+    const size = bb.getSize(new THREE.Vector3());
+    const scale = 0.62 / Math.max(size.x, size.y, size.z);   // a harbour lantern is about 60 cm tall
+    m.scale.setScalar(scale);
+    bb.setFromObject(m);
+    m.position.set(-2.20, 1.72 - bb.min.y, 2.10);            // on the quay coping
+    m.name = 'lantern_asset';
+    scene.add(m);
+    ASSETS.lantern = m;
+    resolve(true);
+  }, undefined, (e) => { console.error('ASSET LOAD FAILED', e); window.ASSET_ERROR = String(e); resolve(false); });
+});
 
 // ---------------------------------------------------------------- light
 scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.22));
@@ -377,6 +405,11 @@ function renderAt(t) {
   const drift = Math.min(1, Math.max(0, (t - 1.0) / 30));
   for (const b of BOATS) {
     const s = b.userData.seed;
+    if (b.userData.moored) {
+      b.position.y = Math.sin(t * 0.9) * 0.04;
+      b.rotation.z = Math.sin(t * 0.7) * 0.014;
+      continue;
+    }
     b.position.z = (-6 - s * 3.1) - drift * (1.2 + s * 0.25);
     b.position.y = Math.sin(t * 0.8 + s) * 0.035;
     b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
@@ -392,9 +425,8 @@ let TL = null;
 fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
 
-window.SCENE = { THREE, scene, cam, renderer, RIGS };
+window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 window.renderAt = renderAt;
-window.READY = true;
-renderAt(0);
+assetReady.then((ok) => { window.ASSET_OK = ok; window.READY = true; renderAt(0); });
 </script>
 </body></html>

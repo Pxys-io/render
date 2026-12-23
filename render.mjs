@@ -18,7 +18,7 @@ const BUDGET = Number(process.env.BUDGET ?? 0);   // seconds of rendering; stop 
 const SCALE = Number(process.env.SCALE ?? 1);   // preview passes render small; a delivered film is 1
 const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   fs.readFile(p, (e, b) => {
