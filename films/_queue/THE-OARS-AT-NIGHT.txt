@@ -1,0 +1,259 @@
+THE OARS AT NIGHT
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: a boat at the quay with one lamp lit and nobody in her, and no oars in her either.
+CAPTIONS: 32 lines, longest 78 characters, every one inside three lines at the shipped size.
+Narration: 357 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A harbour where you do not go down to the quay when you hear oars after dark, because the
+boat that comes at night takes whoever comes down to meet it and takes them as crew. A boy of
+sixteen, whose brother went down at seventeen, hears the sound stop at his own family's berth and
+goes down, because he wants it to be his brother.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the quay at night, the berths, the head of the quay
+(EXISTS); the boat at the berth with one lamp lit (EXISTS); the harbour water and the far side with
+the moored boats (EXISTS); the house interior at night, the door, the boots (EXISTS); the mother
+asleep in the room (EXISTS). NEW: the dark state, shared with The Curtain, built once and used by
+both. No new location. Cost: 30 to 90 minutes of location work plus the cut, once the dark state
+exists.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: when you hear oars
+after dark, you do not go down to the quay.
+
+THE REAL RULE (withheld until beat 15, and arrived at by something he sees for himself): the boat is
+not arriving. She has no oars in her and never has - not shipped, not stowed, none. The sound is what
+a boat sounds like when she is asking to be rowed. So the oars are the invitation and not the
+approach, and going down to the quay is not going to look at something. It is saying yes.
+
+THE SOUND, DECIDED, BECAUSE THE MOTHER HAS TO BE BELIEVABLE: for the first half of the film the
+sound must genuinely be a rope. It is a halyard tapping a mast on a moored boat across the harbour,
+slow and regular, and a fender knocking against a hull, and water slapping under a pontoon - three
+ordinary harbour sounds at the same tempo, none of them oars. The audience should be able to hear
+the mother's explanation and accept it. The turn is not the sound getting louder. It is the sound
+coming nearer: the same tapping, moving from the far side of the harbour to the third berth and then
+stopping there, night after night, and then one night not stopping there. By the time he is on the
+quay the sound is unmistakably oars - and that is the moment the audience has been let in on the
+same trick the mother uses on herself.
+
+STRUCTURE: the rule (1-3) / the brother, and the boots on the stones (4-6) / the mother's
+explanation, which is plausible (7-12) / the sound coming in, and the third berth (13-16) / the
+night it does not turn (17-20) / the boat, the lamp, and no oars (21-24) / what the sound is (25-28)
+/ the life after, and the boots by the door (29-32).
+
+NOTE: the boat is never seen from the shore as a shape with anyone in it. She is seen from above and
+from the side, lamp lit, thwarts empty, rowlocks empty, and the water moving under her. Nothing is
+shown of what happens to the brother beyond a pair of boots on the stones. The last third of the
+film has no boat in it at all except that one, and the film never shows the sound's source.
+
+--- narration.txt (this is the read, one line = one caption) ---
+When you hear oars after dark, you do not go down to the quay.
+The boat that comes at night takes whoever comes down to meet it.
+And it takes them as crew.
+My brother went down at seventeen.
+They found his boots on the stones in the morning, side by side.
+After that my mother would not have the subject in the house.
+She said it was the tide. She said it was a rope against a mast.
+And some nights it was. That is the thing nobody tells you.
+There is a halyard across the harbour that taps all night.
+Slow, and regular, and it is only a rope.
+The town does not talk about it. They say the harbour is a noisy place.
+So when I heard it, I could believe her. I was sixteen.
+It started at the harbour mouth and came in, stroke by stroke.
+Every night it came as far as the third berth, and turned, and went out again.
+Then one night it did not turn at the third berth.
+It came on, and it stopped abreast of ours.
+I sat at the door with my boots in my hand.
+My mother was asleep, and I did not wake her. I knew what she would say.
+I wanted it to be my brother. That is the whole of it.
+So I put my boots on and I went down.
+There was a boat at our berth with a lamp lit in her bows.
+There was nobody in her.
+And there were no oars in her. Not shipped, not stowed. None.
+The sound went on. Stroke, and stroke, and stroke.
+It was not the boat coming in.
+It was the boat asking to be rowed.
+I stood at the head of the quay and went no further.
+Then it stopped, and the lamp went out, and the water was empty.
+My mother died without ever saying his name again.
+I have not gone down since. I am fifty-one.
+I sit by the door with my boots on until the sound has gone past.
+And it goes past more slowly every year.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  on_rule        8.0s  subject: street        the quay at night, empty, the water black
+  on_brother     6.0s  subject: pt:0,0.05,0    two boots on the stones, side by side, morning
+  on_mother      6.0s  subject: mother        she will not have the subject in the house
+  on_rope        7.0s  subject: pt:0,0.6,0     THE SOUND, AND IT IS A ROPE: a halyard tapping a mast
+                                               across the harbour, a fender knocking a hull, water
+                                               slapping under a pontoon - all at the same slow tempo.
+                                               Nothing in this beat is oars. The audience must be able to
+                                               believe the mother.
+  on_nights      7.0s  subject: narrator      the boy in bed listening, the room dark, the window
+  on_approach    7.0s  subject: pt:0,0.6,0     the same sound, nearer: the tapping moving from the far
+                                               side to the middle of the harbour, night after night
+  on_thirdberth  6.0s  subject: pt:0,0.6,0     the third berth from the shore, the sound stopping there
+  on_past        6.0s  subject: pt:0,0.6,0     a night when it does not stop there, and comes on
+  on_abreast     7.0s  subject: pt:0,0.6,0     his family's berth, the sound stopped on it, the water empty
+  on_door        6.0s  subject: narrator      he sits at the door with his boots in his hand
+  on_motherbed   5.0s  subject: mother        she is asleep, the room behind him, the door open
+  on_down        6.0s  subject: narrator      he puts his boots on and goes down the quay
+  on_boat        8.0s  subject: pt:0,0.6,0     the boat at the berth, one lamp lit in her bows, nobody in her
+  on_nooars      7.0s  subject: pt:0,0.8,0     the rowlocks, close: empty, no oars shipped, none stowed,
+                                               the thwarts bare, the lamp burning
+  on_sound       7.0s  subject: pt:0,0.6,0     the sound going on over the still boat: stroke, and stroke,
+                                               and stroke, and nothing in the frame moving but the lamp
+  on_understand  6.0s  subject: narrator      he stands at the head of the quay, and does not go further
+  on_stop        6.0s  subject: pt:0,0.6,0     the sound stops, the lamp goes out, the water empty
+  on_years       6.0s  subject: narrator      the man at fifty-one, at the same door
+  on_boots       7.0s  subject: pt:0,0.05,0    boots by the door, laced, waiting, the hall dark
+  on_pass        7.0s  subject: pt:0,0.6,0     the sound going past the berth, slower than it used to
+  on_last        6.0s  subject: narrator      the last line, the door, the man, the boots on
+
+  Total: 21 beats, 137.0s of beat time (2:17).
+
+--- shots.json: 94 shots, 1.25-1.60s each, cut from the beats above ---
+Beat 1  on_rule        8.0s  subject: street
+  001  1.60  street     the quay at night from the shore end, empty, one lamp at the head
+  002  1.60  street     the berths, the boats dark, the water black between them
+  003  1.60  street     the head of the quay, the bollard, the steps down to the water
+  004  1.60  street     the harbour mouth, a gap of grey between the piers
+  005  1.60  street     the whole quay, nobody on it, the town behind it dark
+
+Beat 2  on_brother     6.0s  subject: pt:0,0.05,0
+  006  1.50  pt         two boots on the wet stones, side by side, morning light
+  007  1.50  pt         the boots from above, laces tied, nobody in them
+  008  1.50  pt         the stones around them, empty, the water beyond
+  009  1.50  pt         a hand picking one boot up and setting it down again
+
+Beat 3  on_mother      6.0s  subject: mother
+  010  1.50  mother     she stands at the sink with her back to the room
+  011  1.50  mother     she shakes her head once, not turning
+  012  1.50  mother     her hands in the water, still
+  013  1.50  mother     she reaches up and takes his coat off the hook and puts it away
+
+Beat 4  on_rope        7.0s  subject: pt:0,0.6,0
+  014  1.40  pt         a halyard on a mast across the harbour, tapping, the rope visible
+  015  1.40  pt         a fender between two hulls, knocking, the rope and the rubber
+  016  1.40  pt         water slapping under a pontoon, the boards, the reflection
+  017  1.40  pt         the mast, the halyard, the dark, the rope moving a little
+  018  1.40  pt         the far side of the harbour, boats at moorings, nothing else
+
+Beat 5  on_nights      7.0s  subject: narrator
+  019  1.40  narrator   the boy in bed, the blanket, the window grey
+  020  1.40  narrator   he turns his head on the pillow towards the window
+  021  1.40  narrator   his hand on the blanket, still
+  022  1.40  narrator   the room from the door, the bed, the window, the dark
+  023  1.40  narrator   he sits up, and the sound goes on
+
+Beat 6  on_approach    7.0s  subject: pt:0,0.6,0
+  024  1.40  pt         the harbour from the quay, the far side, the sound there
+  025  1.40  pt         the middle of the harbour, the water, the boats, the sound nearer
+  026  1.40  pt         the near berths, the sound at the second berth
+  027  1.40  pt         the third berth from the shore, the water, the sound on it
+  028  1.40  pt         the quay stones, the sound, nothing on them
+
+Beat 7  on_thirdberth  6.0s  subject: pt:0,0.6,0
+  029  1.50  pt         the third berth, the water, the sound stopping
+  030  1.50  pt         the berth from the quay, the ring, the rope, nothing
+  031  1.50  pt         the water settling, the sound gone
+  032  1.50  pt         the harbour, quiet, the boats dark
+
+Beat 8  on_past        6.0s  subject: pt:0,0.6,0
+  033  1.50  pt         the third berth, and the sound not stopping there
+  034  1.50  pt         the water between the berths, the sound moving along it
+  035  1.50  pt         the second berth passed, the water moving
+  036  1.50  pt         his family's berth, ahead, the water coming to it
+
+Beat 9  on_abreast     7.0s  subject: pt:0,0.6,0
+  037  1.40  pt         his berth, the ring, the rope, the water flat
+  038  1.40  pt         the water at the berth, the sound stopped on it
+  039  1.40  pt         the quay stones above the berth, empty
+  040  1.40  pt         the gap between the boat and the stones, nothing in it
+  041  1.40  pt         the harbour behind, silent, the boats dark
+
+Beat 10 on_door        6.0s  subject: narrator
+  042  1.50  narrator   the boy at the door with his boots in his hand
+  043  1.50  narrator   he looks down at the boots, then at the door
+  044  1.50  narrator   he sets one boot down and puts his foot in it
+  045  1.50  narrator   the door open, the dark outside, the boy in the frame
+
+Beat 11 on_motherbed   5.0s  subject: mother
+  046  1.25  mother     she is asleep in the bed, the blanket over her shoulder
+  047  1.25  mother     the doorway from inside, the boy's shape in it
+  048  1.25  mother     she does not move
+  049  1.25  mother     the room, the bed, the door, the dark
+
+Beat 12 on_down        6.0s  subject: narrator
+  050  1.50  narrator   the boy coming down the steps to the quay, boots on stone
+  051  1.50  narrator   he stops at the bottom and looks along the berths
+  052  1.50  narrator   he walks, the lamps along the quay going past him
+  053  1.50  narrator   he stops, his family's berth ahead of him
+
+Beat 13 on_boat        8.0s  subject: pt:0,0.6,0
+  054  1.60  pt         the boat at the berth, lamp lit in her bows, from the quay above
+  055  1.60  pt         her gunwale, the lamp, the water, nobody in her
+  056  1.60  pt         her thwarts, bare, the seats empty in rows
+  057  1.60  pt         the lamp, close, burning steady, no hand near it
+  058  1.60  pt         the boat from the side, her length, empty, the rope not made fast
+
+Beat 14 on_nooars      7.0s  subject: pt:0,0.8,0
+  059  1.40  pt         a rowlock, close: empty, the wood worn smooth
+  060  1.40  pt         the other rowlock, the same, nothing in it
+  061  1.40  pt         along the gunwale, no oars shipped, none stowed
+  062  1.40  pt         the thwart boards, bare, a little water in the bilge
+  063  1.40  pt         the whole boat, the lamp, and no oars anywhere in her
+
+Beat 15 on_sound       7.0s  subject: pt:0,0.6,0
+  064  1.40  pt         the boat, still, the lamp burning, the sound going on
+  065  1.40  pt         the water under her, moving, nothing else in frame moving
+  066  1.40  pt         the lamp, and the sound, and the boat not moving
+  067  1.40  pt         the quay stones, the ring, the rope, the sound
+  068  1.40  pt         the boat from the bow, empty, the sound around her
+
+Beat 16 on_understand  6.0s  subject: narrator
+  069  1.50  narrator   the boy at the head of the quay, not moving
+  070  1.50  narrator   his hand on the bollard beside him
+  071  1.50  narrator   his boots on the stones, and the water beyond them
+  072  1.50  narrator   he takes one step back, and then another
+
+Beat 17 on_stop        6.0s  subject: pt:0,0.6,0
+  073  1.50  pt         the lamp, and the sound stopping
+  074  1.50  pt         the lamp going out, the boat going dark
+  075  1.50  pt         the water where the boat was, empty
+  076  1.50  pt         the berth, the ring, the rope, nothing
+
+Beat 18 on_years       6.0s  subject: narrator
+  077  1.50  narrator   the man at fifty-one at the same door, the hall behind him
+  078  1.50  narrator   he sits down on the step with his back to the door frame
+  079  1.50  narrator   his hands on his knees, the quay below, the water
+  080  1.50  narrator   the doorway, the man, the night
+
+Beat 19 on_boots       7.0s  subject: pt:0,0.05,0
+  081  1.40  pt         boots by the door, laced, side by side, the hall dark
+  082  1.40  pt         the boots from above, the toes towards the door
+  083  1.40  pt         a hand setting them straight
+  084  1.40  pt         the boots, the threshold, the dark beyond
+  085  1.40  pt         the hall, the door, the boots waiting
+
+Beat 20 on_pass        7.0s  subject: pt:0,0.6,0
+  086  1.40  pt         the berth, the water, the sound coming to it
+  087  1.40  pt         the sound passing the berth, slow, the water barely moving
+  088  1.40  pt         the berth behind, the sound going on down the quay
+  089  1.40  pt         the harbour, the sound getting further, the boats dark
+  090  1.40  pt         the water at the berth, flat again, the sound gone
+
+Beat 21 on_last        6.0s  subject: narrator
+  091  1.50  narrator   the man on the step, the boots beside him
+  092  1.50  narrator   he looks down the quay
+  093  1.50  narrator   he looks at the boots and does not put them on
+  094  1.50  narrator   the door, the man, the boots, the quay beyond
+
+  Shots: 94. Total 137.0s of shot time (2:17), every shot inside 1.25-1.60s. Narration is 357
+  words, 2:17 at the house pace, so picture and voice end together. No camera move in this film.
+  The sound is never given a source in frame: every shot in beats 4 to 9 shows something that could
+  be making it, and nothing that is.
