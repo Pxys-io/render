@@ -1,0 +1,253 @@
+THE LOAF
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: a loaf of bread on a windowsill at dawn, still warm, and nobody in the room.
+CAPTIONS: 34 lines, longest 75 characters, every one inside three lines at the shipped size.
+Narration: 354 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A town where the first loaf out of the oven on a Monday goes to whoever is on the harbour
+watch, and goes while it is still warm. A boy of fifteen carries it down the quay before school and
+resents it, and understands at fifty-three what he was carrying, when a girl his age knocks on the
+hut door with a loaf and will not take it back.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the house interior and the kitchen with the oven (EXISTS); the
+quay at night and at four in the morning (EXISTS); the watch hut - a small dressing on the quay, a
+stove, a window, a table (NEW, and small: it is a dressing on the existing quay, not a new family);
+the harbour and the water seen from the hut window (EXISTS). NEW: the hut dressing and the dark
+state. Cost: 30 to 90 minutes of location work plus the cut.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: the first loaf out of
+the oven on a Monday goes to whoever is on the watch, and it goes while it is still warm.
+
+WHAT IS WITHHELD, AND WHAT IT TURNS OUT TO BE: there is no hidden rule and nothing supernatural. What
+the film withholds is what the loaf is for, and the answer is nothing - it is not an offering, it
+does not keep anything out, it does not feed the sea. It is the town telling one man at four in the
+morning that somebody knows he is there. The men who ate it never said so, and neither did the boy,
+and that is the whole mechanism.
+
+THREE MONDAYS, NOT A MONTAGE, AND ONE OF THEM IS DIFFERENT: the first Monday is Perrin, who takes the
+loaf, puts it on the stove, goes back to his window and says nothing at all. The second Monday is
+cold and the hut is empty, and the boy finds the man at the end of the quay with his back to him, and
+the man breaks the loaf in two and gives him half back, and they eat it standing up in the dark and
+neither of them speaks - that is the one that is different, and it is the only time anybody gives
+something back. The third Monday the boy does not go, because he is fifteen and tired and ashamed of
+the whole business of it, and nobody comes to the house and nobody mentions it. Three Mondays, each
+one a separate scene with its own weather, and no fourth.
+
+STRUCTURE: the rule (1-3) / the boy, and the quay at four in the morning (4-7) / the first Monday
+(8-10) / the second Monday, and the half loaf (11-14) / the third Monday, and the boy not going
+(15-18) / fifty-three, and the hut (19-23) / the girl, and the loaf he cannot give back (24-26) /
+what he was carrying (27-33).
+
+NOTE: nobody in this film is cruel and nothing bad happens. The men are gruff because they are cold
+and it is four in the morning, not because they are unkind, and the film must not make them villains
+or saints. The loaf is ordinary bread and is shot like bread: warm, floury, a split in the crust. The
+last line is the film and everything before it is the walk to it, so the last three shots are still
+and slow and the narration is allowed to stop talking.
+
+--- narration.txt (this is the read, one line = one caption) ---
+The first loaf out of the oven on a Monday goes to whoever is on the watch.
+It goes while it is still warm, and before school.
+That is the whole of the rule. Nobody explained it.
+I was fifteen and it was my job, because my mother baked.
+Four in the morning, down the quay, the loaf under my coat.
+The men did not want to talk to a boy.
+They took it and said nothing, or they said, all right.
+The first Monday was Perrin, and it was raining.
+He took it, put it on the stove, and went back to his window.
+He did not say anything at all.
+The second Monday was cold, and the hut was empty.
+I found him at the end of the quay with his back to me.
+He broke it in two and gave me the half back.
+We ate it standing up in the dark, and neither of us spoke.
+The third Monday I did not go.
+I was fifteen, tired, and ashamed of the whole business of it.
+Nobody came to the house. Nobody mentioned it.
+That is the end of that, except it is not.
+I am fifty-three now and I am the man on the watch.
+I sit in the hut at three in the morning with the harbour ahead.
+There is a knock, and a girl with a loaf under her coat.
+She is fifteen and does not want to be there.
+She puts it on the table and turns to go.
+I tell her to take it back. She will not.
+She says what I said, which is nothing.
+So I eat it. It is warm, and it is Monday.
+And I understand, at fifty-three, what I carried down that quay.
+It was not bread.
+It was the town, coming down the quay at four in the morning.
+To a man who could not leave his post.
+To say that somebody knew he was there.
+I did not know it then. The men who ate it never said.
+That is how it works.
+Somebody has to be the boy.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  lf_rule        7.0s  subject: pt:0,0.05,0     the loaf on the windowsill at dawn, warm, the room empty
+  lf_boy         6.0s  subject: narrator      the boy at fifteen with the loaf under his coat, the door
+  lf_quay        6.0s  subject: street        the quay at four in the morning, dark, cold, one lamp
+  lf_men         6.0s  subject: pt:0,0.9,0     the hut, the stove, the men, the window on the harbour
+  lf_perrin      8.0s  subject: pt:0,0.9,0     FIRST MONDAY: Perrin takes the loaf, puts it on the stove,
+                                               goes back to his window, and says nothing at all
+  lf_silence     6.0s  subject: pt:0,0.9,0     his back, the window, the loaf steaming on the stove
+  lf_walk        6.0s  subject: narrator      the boy walking back up the quay in the rain
+  lf_cold        6.0s  subject: street        SECOND MONDAY: colder, the hut empty, the door open
+  lf_end         8.0s  subject: pt:0,0.6,0     the man at the end of the quay with his back to him, the water
+  lf_break       7.0s  subject: pt:0,0.05,0    THE DIFFERENT ONE: the loaf broken in two, half handed back
+  lf_eat         7.0s  subject: pt:0,0.05,0    the two of them eating standing up in the dark, not speaking
+  lf_third       6.0s  subject: narrator      THIRD MONDAY: the boy does not go, the coat on the hook
+  lf_house       6.0s  subject: pt:0,0.9,0     the kitchen, the oven, the loaf on the table going cold
+  lf_nobody      5.0s  subject: narrator      nobody comes to the house, nobody mentions it
+  lf_years       6.0s  subject: narrator      the man at fifty-three, the quay, the walk down
+  lf_hut2        8.0s  subject: pt:0,0.9,0     the hut at three in the morning, the harbour in the window
+  lf_knock       6.0s  subject: pt:0,0.9,0     a knock, the door, a girl with a loaf under her coat
+  lf_refuse      7.0s  subject: pt:0,0.9,0     he tells her to take it back, and she will not
+  lf_eat2        6.0s  subject: pt:0,0.05,0    he eats it, warm, Monday, the crumbs on the table
+  lf_understand  8.0s  subject: narrator      what he was carrying down that quay, and the men who never said
+  lf_last        6.0s  subject: narrator      the last line, the hut, the window, the harbour
+
+  Total: 21 beats, 137.0s of beat time (2:17). Three Mondays and no fourth: beats 5, 8 and 12 are
+  the three, each with its own weather, and beat 9 is the one that is different.
+
+--- shots.json: 94 shots, 1.25-1.60s each, cut from the beats above ---
+Beat 1  lf_rule        7.0s  subject: pt:0,0.05,0
+  001  1.40  pt         a loaf on the windowsill at dawn, still warm, the split in the crust
+  002  1.40  pt         the flour on it, the light on it, the room behind empty
+  003  1.40  pt         the window, the sill, the loaf, the quay beyond the glass
+  004  1.40  pt         a hand coming into frame and lifting it
+  005  1.40  pt         the sill, empty, the flour mark where it stood
+
+Beat 2  lf_boy         6.0s  subject: narrator
+  006  1.50  narrator   the boy at fifteen buttoning his coat in the passage
+  007  1.50  narrator   the loaf going under his coat, against his chest
+  008  1.50  narrator   he opens the door on the dark and the cold
+  009  1.50  narrator   he goes out, the coat held closed over the loaf
+
+Beat 3  lf_quay        6.0s  subject: street
+  010  1.50  street     the quay at four in the morning, dark, one lamp at the head
+  011  1.50  street     the stones wet, the water black beyond them
+  012  1.50  street     the hut at the end, one window lit
+  013  1.50  street     the boy walking down the quay, small, the lamp going past him
+
+Beat 4  lf_men         6.0s  subject: pt:0,0.9,0
+  014  1.50  pt         the hut inside, the stove, the bench, the window
+  015  1.50  pt         two men in coats, one at the window, one at the stove
+  016  1.50  pt         the table, a cup, a tin, the door
+  017  1.50  pt         the window, the harbour out of it, the dark
+
+Beat 5  lf_perrin      8.0s  subject: pt:0,0.9,0
+  018  1.60  pt         the door, the boy, the loaf held out
+  019  1.60  pt         Perrin's hand taking it, not looking at him
+  020  1.60  pt         the loaf set down on the stove lid
+  021  1.60  pt         Perrin turning back to his window
+  022  1.60  pt         the boy in the doorway, the man's back, the room
+
+Beat 6  lf_silence     6.0s  subject: pt:0,0.9,0
+  023  1.50  pt         Perrin's back, the coat, the window
+  024  1.50  pt         the loaf steaming gently on the stove lid
+  025  1.50  pt         the boy still in the doorway
+  026  1.50  pt         the man not turning round
+
+Beat 7  lf_walk        6.0s  subject: narrator
+  027  1.50  narrator   the boy walking back up the quay in the rain
+  028  1.50  narrator   his coat open now, his hands in his pockets
+  029  1.50  narrator   the lamp at the head of the quay, the rain in it
+  030  1.50  narrator   him going in at his own door, the rain behind him
+
+Beat 8  lf_cold        6.0s  subject: street
+  031  1.50  street     the quay, colder, the stones white with frost
+  032  1.50  street     the hut with no light in the window
+  033  1.50  street     the hut door standing open, nobody inside
+  034  1.50  street     the quay beyond, one figure at the far end
+
+Beat 9  lf_end         8.0s  subject: pt:0,0.6,0
+  035  1.60  pt         the man at the end of the quay, his back to the camera
+  036  1.60  pt         the water in front of him, flat, grey
+  037  1.60  pt         the boy coming along the stones towards him
+  038  1.60  pt         the two of them, one behind the other, the water beyond
+  039  1.60  pt         the man's shoulders, not turning
+
+Beat 10 lf_break       7.0s  subject: pt:0,0.05,0
+  040  1.40  pt         the loaf in the man's hands
+  041  1.40  pt         his thumbs in the middle of it, breaking it
+  042  1.40  pt         the two halves, the steam coming out
+  043  1.40  pt         one half held out to the boy
+  044  1.40  pt         the boy's hand taking it
+
+Beat 11 lf_eat         7.0s  subject: pt:0,0.05,0
+  045  1.40  pt         the two of them standing at the end of the quay, eating
+  046  1.40  pt         a bite taken out of the half loaf
+  047  1.40  pt         the crumbs on the coat, the water below
+  048  1.40  pt         the man's boots and the boy's boots, side by side, facing the water
+  049  1.40  pt         the two of them, not speaking, the harbour in front
+
+Beat 12 lf_third       6.0s  subject: narrator
+  050  1.50  narrator   the third Monday, the passage, the coat on the hook
+  051  1.50  narrator   the boy sitting on the stairs in the dark
+  052  1.50  narrator   the loaf on the table behind him, going cold
+  053  1.50  narrator   he does not get up
+
+Beat 13 lf_house       6.0s  subject: pt:0,0.9,0
+  054  1.50  pt         the kitchen, the oven door open, the light of it
+  055  1.50  pt         the loaf on the table, the cloth round it
+  056  1.50  pt         the window, the quay out of it, the hut's light on
+  057  1.50  pt         the table, the loaf, the empty room
+
+Beat 14 lf_nobody      5.0s  subject: narrator
+  058  1.25  narrator   the boy at the window, looking down at the quay
+  059  1.25  narrator   the hut, its light, nobody coming up
+  060  1.25  narrator   the door of the house, shut
+  061  1.25  narrator   the passage, the coat, the stairs, the dark
+
+Beat 15 lf_years       6.0s  subject: narrator
+  062  1.50  narrator   the man at fifty-three, coming down the same quay
+  063  1.50  narrator   the lamp at the head of it, lit
+  064  1.50  narrator   the hut ahead, its window lit
+  065  1.50  narrator   he opens the hut door
+
+Beat 16 lf_hut2        8.0s  subject: pt:0,0.9,0
+  066  1.60  pt         the hut inside at three in the morning, the stove, the table
+  067  1.60  pt         the window, the harbour out of it, the water black
+  068  1.60  pt         the chair, the coat on it, the cup
+  069  1.60  pt         the window again, the harbour, the boats at their berths
+  070  1.60  pt         the room, the man's back, the lit window
+
+Beat 17 lf_knock       6.0s  subject: pt:0,0.9,0
+  071  1.50  pt         the door, a knock, the man turning
+  072  1.50  pt         the door open, a girl on the step
+  073  1.50  pt         the loaf under her coat, her hands on it
+  074  1.50  pt         her boots on the step, the quay behind her
+
+Beat 18 lf_refuse      7.0s  subject: pt:0,0.9,0
+  075  1.40  pt         she puts the loaf on the table
+  076  1.40  pt         the man's hand out, pushing it back towards her
+  077  1.40  pt         her hands going behind her back
+  078  1.40  pt         the two of them either side of the table, the loaf between
+  079  1.40  pt         she turns and goes, the door closing after her
+
+Beat 19 lf_eat2        6.0s  subject: pt:0,0.05,0
+  080  1.50  pt         the loaf on the table, warm, the split in the crust
+  081  1.50  pt         his hands breaking it
+  082  1.50  pt         a bite taken, the steam
+  083  1.50  pt         the crumbs on the table, the empty room
+
+Beat 20 lf_understand  8.0s  subject: narrator
+  084  1.60  narrator   the man at the hut window, the harbour in front of him
+  085  1.60  narrator   his hands on the sill, the loaf beside them
+  086  1.60  narrator   the quay below, the stones, the lamp
+  087  1.60  narrator   the boy he was, down there, walking away
+  088  1.60  narrator   the window, the man, the harbour, the light
+
+Beat 21 lf_last        6.0s  subject: narrator
+  089  1.50  narrator   the hut, the man in it, the window lit
+  090  1.50  narrator   the quay, empty, the lamp at the head
+  091  1.50  narrator   the harbour, the boats, the water
+  092  1.50  narrator   the window from outside, the man's back, the loaf on the sill
+
+  Shots: 92. Total 137.0s of shot time (2:17), every shot inside 1.25-1.60s. Narration is 354
+  words, 2:15 at the house pace, so the last two shots hold about two seconds between them. No
+  camera move. Nobody is cruel in this film and nothing bad happens in it.
