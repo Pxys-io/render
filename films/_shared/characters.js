@@ -69,9 +69,12 @@ export function createCharacter(THREE, cfg = {}) {
   const legs = [];
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
-    pivot.position.set(sgn * LEG_W * 0.52, hipY, 0);
+    pivot.position.set(sgn * LEG_W * 0.62, hipY, 0);
     pivot.add(box(LEG_W, LEG_H, LEG_D, legMat, 0, -LEG_H / 2, 0));
-    pivot.add(box(LEG_W * 1.02, 0.10 * k, LEG_D * 1.12, mat(0x1d1a17, 0.9), 0, -LEG_H + 0.05 * k, 0.01 * k)); // boot
+    // a boot in leather, not a darker trouser: waist-to-floor was one column, and a figure needs a
+    // stance. It is taller than an ankle and it stands proud of the trouser leg.
+    pivot.add(box(LEG_W * 1.12, 0.17 * k, LEG_D * 1.20, mat(0x3b2b1e, 0.85), 0, -LEG_H + 0.085 * k, 0.012 * k));
+    pivot.add(box(LEG_W * 1.16, 0.035 * k, LEG_D * 1.24, mat(0x120f0d, 0.9), 0, -LEG_H + 0.017 * k, 0.012 * k)); // sole
     group.add(pivot); legs.push(pivot);
   }
 
@@ -140,8 +143,11 @@ export function createCharacter(THREE, cfg = {}) {
   const arms = [];
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
-    const stand = (cloth.type === 'coat' ? TORSO_W * 0.10 : 0);
-    pivot.position.set(sgn * (TORSO_W / 2 + ARM_W * 0.55 + stand), shoulderY, 0);
+    // the garment's own half-width decides where the shoulder is: an arm inside the garment is not
+    // an arm, it is a hand hanging under a slab
+    const GIRTH = { jumper: 0.55, coat: 0.57, apron: 0.53, dress: 0.52 };
+    const halfG = TORSO_W * (GIRTH[cloth.type] || 0.52);
+    pivot.position.set(sgn * (halfG + ARM_W * 0.46), shoulderY, 0);
     // the sleeve runs to the wrist and the hand continues out of it: no pale box hanging in air
     const handH = ARM_H * 0.13, sleeveH = ARM_H - handH;
     // a coat's sleeve is a different value from its body, or the arm disappears into the coat and
@@ -216,16 +222,19 @@ export function createCharacter(THREE, cfg = {}) {
   // per-character variation: eye spacing, eye size, mouth width and brow height all differ, so two
   // characters with the same face state are still two different faces
   const v = c.face.variant | 0;
-  const vEye = [1.00, 0.92, 1.10, 0.96, 1.06][v % 5];
-  const vSpace = [1.00, 1.14, 0.88, 1.08, 0.94][v % 5];
-  const vMouth = [1.00, 0.86, 1.18, 0.92, 1.10][v % 5];
-  const vBrow = [1.00, 0.80, 1.25, 0.90, 1.15][v % 5];
+  const vEye = [1.00, 0.78, 1.34, 0.88, 1.18, 0.94][v % 6];
+  const vEyeH = [1.00, 0.78, 1.30, 0.90, 1.12, 0.86][v % 6];
+  const vSpace = [1.00, 0.80, 1.34, 0.90, 1.16, 1.06][v % 6];
+  const vMouth = [1.00, 0.66, 1.42, 0.80, 1.18, 0.90][v % 6];
+  const vMouthY = [0.000, 0.018, -0.020, 0.010, -0.014, 0.006][v % 6] * k;
+  const vBrow = [1.00, 0.60, 1.50, 0.72, 1.24, 0.88][v % 6];
+  const vBrowW = [1.00, 0.80, 1.10, 0.85, 2.10, 1.00][v % 6];   // Amos gets the heavy brows
 
   function drawFace(state) {
     while (faceGroup.children.length) faceGroup.remove(faceGroup.children[0]);
     const ex = 0.085 * k * vSpace, ey = 0.045 * k;
-    const ew = 0.085 * k * vEye, eh = 0.075 * k * vEye;
-    let browTilt = 0, browY = ey + eh * 0.85, mouthW = 0.095 * k * vMouth, mouthH = 0.018 * k, mouthY = -0.105 * k;
+    const ew = 0.085 * k * vEye, eh = 0.075 * k * vEyeH;
+    let browTilt = 0, browY = ey + eh * 0.85, mouthW = 0.095 * k * vMouth, mouthH = 0.018 * k, mouthY = -0.105 * k + vMouthY;
     if (state === 'afraid') {
       browTilt = -0.42; browY = ey + eh * 1.15; mouthW = 0.055 * k; mouthH = 0.050 * k; mouthY = -0.115 * k;
     } else if (state === 'grieving') {
@@ -236,7 +245,7 @@ export function createCharacter(THREE, cfg = {}) {
       faceGroup.add(plane(ew, eyeH, eyeWhite, sgn * ex, ey));
       const pw = ew * (state === 'afraid' ? 0.34 : 0.46), ph = eyeH * 0.55;
       faceGroup.add(plane(pw, ph, dark, sgn * ex, ey, 0.002));
-      const brow = plane(ew * 1.15, 0.020 * k * vBrow, dark, sgn * ex, browY, 0.002);
+      const brow = plane(ew * 1.15, 0.020 * k * vBrow * vBrowW, dark, sgn * ex, browY, 0.002);
       brow.rotation.z = sgn * browTilt;
       faceGroup.add(brow);
     }
@@ -244,7 +253,7 @@ export function createCharacter(THREE, cfg = {}) {
       // a mouth turned down: two short bars meeting at the middle
       for (const sgn of [-1, 1]) {
         const half = plane(mouthW * 0.52, mouthH, dark, sgn * mouthW * 0.26, mouthY + 0.004 * k, 0.002);
-        half.rotation.z = sgn * 0.30; faceGroup.add(half);
+        half.rotation.z = -sgn * 0.34; faceGroup.add(half);   // corners DOWN: it was inverted and read as a smile
       }
     } else if (state === 'afraid') {
       const o = new THREE.Mesh(new THREE.CircleGeometry(mouthW * 0.55, 12), dark);

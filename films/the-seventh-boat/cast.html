@@ -17,7 +17,10 @@ const P = new URLSearchParams(location.search);
 const SCALE = Number(P.get('scale') || 1);
 const WHICH = P.get('cast') || 'two';
 const cv = document.getElementById('c');
-cv.width = Math.round(1080 * SCALE); cv.height = Math.round(1920 * SCALE);
+// the film is vertical; the cast sheet does not have to be. Six across a 9:16 frame were 17.6% of
+// frame height, which is too small to judge a face, so the six-up is landscape.
+const LAND = WHICH === 'six';
+cv.width = Math.round((LAND ? 1920 : 1080) * SCALE); cv.height = Math.round((LAND ? 1080 : 1920) * SCALE);
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(cv.width, cv.height, false);
 renderer.shadowMap.enabled = true;
@@ -28,7 +31,7 @@ renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x33373c);
-const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 200);
+const cam = new THREE.PerspectiveCamera(38, cv.width / cv.height, 0.05, 200);
 
 // a floor and a back wall, mid grey: a garment has to be judged against something neutral
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40),
@@ -107,14 +110,14 @@ if (WHICH === 'six') {
   // one line. Two rows hid the back three behind the front three at this width, and a tighter line
   // cropped at both edges; a line that fits the frame is the version where every character can be
   // judged, which is what this page is for.
-  keys.forEach((k, i) => place(k, -1.70 + i * 0.68, (i % 2 ? -0.05 : 0.05), 0));
+  keys.forEach((k, i) => place(k, -2.38 + i * 0.95, (i % 2 ? -0.05 : 0.05), 0));
 } else {
   place('father', 0.62, -0.10);
   place('mother', -0.55, 0.12);
 }
 
 const RIGS = WHICH === 'six'
-  ? [{ name: 'castSix', p: [0, 1.26, 14.7], look: [0, 1.02, 0], fov: 32 }]
+  ? [{ name: 'castSix', p: [0, 1.06, 7.2], look: [0, 1.00, 0], fov: 32 }]
   : [{ name: 'castTwo', p: [0.05, 1.20, 3.5], look: [0.05, 0.95, 0], fov: 36 }];
 
 function renderAt(t) {
