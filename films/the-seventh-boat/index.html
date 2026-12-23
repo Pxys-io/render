@@ -547,11 +547,14 @@ setInterval(updatePeople, 100);
 // the room is sized to fit inside the kit building that is already standing at (9.6, 9.8), which is
 // 2.45 m square: a room bigger than its own house would have the house's outside wall across the
 // window. Measured from the building's own bounding box, not guessed.
-const HOUSE = { x: 2.4, z: 9.6, w: 2.15, d: 2.15, h: 2.35, floorY: 1.60,
-                winW: 1.10, winSill: 0.95, winH: 1.05 };
+// a real room, not a footprint: 4.0 x 3.5 m, the window in the long wall. The kit building that stood
+// here is hidden and the room's own walls are the house, because an interior that inherits a 2.45 m
+// footprint is a cupboard and every shot in it is a close-up.
+const HOUSE = { x: 2.4, z: 9.6, w: 4.0, d: 3.5, h: 2.50, floorY: 1.60,
+                winW: 1.30, winSill: 0.95, winH: 1.10 };
 const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
 
-const houseReady = Promise.all([assetReady]).then(() => {
+const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
   const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
   const matFor = (d, n, a, w, h, color, rough) => {
     const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
@@ -664,13 +667,13 @@ const houseReady = Promise.all([assetReady]).then(() => {
     L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
     scene.add(L);
   }
-  const lampLight = new THREE.PointLight(0xffb066, 0.95, 4.2, 2);
+  const lampLight = new THREE.PointLight(0xffb066, 3.0, 7.0, 2);
   lampLight.position.set(lampAt.x, lampAt.y + 0.26, lampAt.z - 0.02);
   scene.add(lampLight);
-  const lampGlow = glowSprite(0.26);
+  const lampGlow = glowSprite(0.34);
   lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
   // a low warm bounce off the floor so the far wall is a room and not a void
-  const bounce = new THREE.PointLight(0xffc98f, 0.30, 6, 2);
+  const bounce = new THREE.PointLight(0xffc98f, 0.90, 7, 2);
   bounce.position.set(H.x - 0.6, y0 + 0.35, H.z + 0.9); scene.add(bounce);
 
   // a figure at the window, because the question about a 2.15 m room is not its size but whether a
@@ -684,7 +687,18 @@ const houseReady = Promise.all([assetReady]).then(() => {
   dad.group.rotation.y = Math.PI;
   dad.group.visible = !/nofather/.test(location.search);
   scene.add(dad.group);
-  window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad };
+  const mum = createCharacter(THREE, {
+    height: 1.63, build: 0.90, skin: 0xe2c09a, hair: { style: 'long', color: 0x3a2b22 },
+    clothes: { type: 'apron', color: 0x4a4038, color2: 0x8a8274, legs: 0x2b2622 },
+    face: { state: 'grieving', variant: 3 }, pose: 'idle'
+  });
+  mum.group.position.set(H.x + 0.42, H.floorY, z0 + 0.62);
+  mum.group.rotation.y = Math.PI;
+  mum.group.visible = !/nofather/.test(location.search);
+  scene.add(mum.group);
+  dad.group.position.set(H.x - 0.30, H.floorY, z0 + 0.55);
+  if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
+  window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad, mum };
   return true;
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
 
@@ -694,7 +708,7 @@ const RIGS = [
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
-  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.30, 10.45], look: [ 2.30, 2.85,  8.00], fov: 58 }
+  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.25, 11.15], look: [ 2.40, 2.70,  8.40], fov: 50 }
 ];
 
 function renderAt(t) {
