@@ -25,10 +25,10 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.95;
+renderer.toneMappingExposure = 1.06;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1a2230);
+scene.background = new THREE.Color(0x22304a);
 const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 400);
 
 function tex(w, h, draw, rx = 1, ry = 1) {
@@ -51,8 +51,8 @@ function noise(g, w, h, n, a) {
 // so every rig looks at the same sky, whichever way it faces.
 const skyTex = tex(64, 512, (g, w, h) => {
   const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0.00, '#0b1526');
-  grad.addColorStop(0.42, '#1d3350');
+  grad.addColorStop(0.00, '#16243c');
+  grad.addColorStop(0.42, '#26405f');
   grad.addColorStop(0.62, '#4a5a6b');
   grad.addColorStop(0.74, '#8d7a68');
   grad.addColorStop(0.82, '#c79a72');
@@ -72,6 +72,24 @@ scene.add(sky);
   envScene.add(envSphere);
   scene.environment = pm.fromScene(envScene, 0.04).texture;
   pm.dispose();
+}
+
+// a glow with no boundary: a radial falloff sprite, never a lit sphere with an edge
+function glowSprite(size, tint) {
+  const t = tex(128, 128, (c, w, h) => {
+    const rad = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rad.addColorStop(0.00, 'rgba(255,236,200,0.95)');
+    rad.addColorStop(0.18, 'rgba(255,214,150,0.55)');
+    rad.addColorStop(0.45, 'rgba(255,190,120,0.18)');
+    rad.addColorStop(1.00, 'rgba(255,180,110,0.00)');
+    c.fillStyle = rad; c.fillRect(0, 0, w, h);
+  });
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: t, color: tint || 0xffffff, transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending
+  }));
+  sp.scale.set(size, size, 1);
+  return sp;
 }
 
 // ---------------------------------------------------------------- water
@@ -99,8 +117,8 @@ const rippleNormal = tex(256, 256, (g, w, h) => {
 rippleNormal.colorSpace = THREE.NoColorSpace;
 const waterGeo = new THREE.PlaneGeometry(400, 400, 160, 160);
 const waterMat = new THREE.MeshStandardMaterial({
-  map: waterTex, normalMap: rippleNormal, color: 0x1b2836, roughness: 0.09, metalness: 0.55,
-  envMapIntensity: 1.15
+  map: waterTex, normalMap: rippleNormal, color: 0x1b2836, roughness: 0.20, metalness: 0.34,
+  envMapIntensity: 1.05
 });
 waterMat.normalScale.set(0.35, 0.35);
 const water = new THREE.Mesh(waterGeo, waterMat);
@@ -146,6 +164,9 @@ const quayDiff = loadTex('/films/the-seventh-boat/assets/quay/Diffuse.jpg', true
 const quayNor = loadTex('/films/the-seventh-boat/assets/quay/nor_gl.jpg', false);
 const quayArm = loadTex('/films/the-seventh-boat/assets/quay/arm.jpg', false);
 quayDiff.repeat.set(18, 2); quayNor.repeat.set(18, 2); quayArm.repeat.set(18, 2);
+// roof tiles from the same library, for the one plane the kit does not ship
+const roofDiff = loadTex('/films/the-seventh-boat/assets/roof/clay_roof_tiles_diff.jpg', true);
+const roofNor = loadTex('/films/the-seventh-boat/assets/roof/clay_roof_tiles_nor_gl.jpg', false);
 const stone = new THREE.MeshStandardMaterial({
   map: quayDiff, normalMap: quayNor, roughnessMap: quayArm, roughness: 0.95
 });
@@ -177,8 +198,9 @@ const STERN = [];
     new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.6, side: THREE.DoubleSide }));
   head.position.set(-1.4, 5.85, 2.5); scene.add(head);
   const glass = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffdca8 }));
+    new THREE.MeshBasicMaterial({ color: 0xffe6bf }));
   glass.position.set(-1.4, 5.70, 2.5); scene.add(glass);
+  const glow = glowSprite(1.6); glow.position.set(-1.4, 5.70, 2.5); scene.add(glow);
   // A downward cone, not a bare omni. An omni at 26 candela put a white hole in any sail within
   // three metres of it; a harbour lamp throws its light at the stone, and a sail above it keeps
   // its weave. Measured after the change: the sail's brightest pixel drops from 255 (clipped) to
@@ -284,7 +306,48 @@ const buildingsReady = Promise.all([
   // a brick is a brick on every face: the repeat comes from the face's real size in metres, per
   // mesh, after the building is scaled and placed. One tile stretched over a whole wall is what
   // made the last frame read as a brick crate.
-  const BRICK_M = 0.95, ROOF_M = 1.5;
+  const BRICK_M = 0.95, ROOF_M = 0.6;
+  // A gabled roof: two planes, and the UVs are in metres, so a tile is the same size on every roof
+  // whatever the building's footprint. This is the one volume the kit does not ship.
+  const gableRoof = (bb) => {
+    const sz = bb.getSize(new THREE.Vector3());
+    const w = sz.x * 1.06, d = sz.z * 1.16;
+    const rise = Math.min(1.6, d * 0.40);
+    const top = bb.max.y;
+    const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    const slope = Math.hypot(d / 2, rise);
+    const P = [], UV = [], N = [];
+    const quad = (a, b, c, e, ua, ub, uc, ue) => {
+      const tri = [[a, ua], [b, ub], [c, uc], [a, ua], [c, uc], [e, ue]];
+      for (const [v, uv] of tri) { P.push(v[0], v[1], v[2]); UV.push(uv[0], uv[1]); }
+    };
+    const uW = w / ROOF_M, uS = slope / ROOF_M;
+    // +z slope, eave to ridge
+    quad([-w/2, top,  d/2], [ w/2, top,  d/2], [ w/2, top+rise, 0], [-w/2, top+rise, 0],
+         [0,0], [uW,0], [uW,uS], [0,uS]);
+    // -z slope
+    quad([ w/2, top, -d/2], [-w/2, top, -d/2], [-w/2, top+rise, 0], [ w/2, top+rise, 0],
+         [0,0], [uW,0], [uW,uS], [0,uS]);
+    // normals are set by hand: a gable is two planes and the winding of a hand-built quad is
+    // exactly where a roof ends up lit from underneath and reads as a black plane
+    const ny = d / 2, nz = rise, ln = Math.hypot(ny, nz);
+    const NRM = [];
+    for (let i = 0; i < P.length / 3; i++) {
+      const front = i < P.length / 6;                     // first quad is the +z slope
+      NRM.push(0, ny / ln, (front ? nz : -nz) / ln);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(NRM, 3));
+    const mat = new THREE.MeshStandardMaterial({
+      map: roofDiff, normalMap: roofNor, color: 0x9c8b80, roughness: 0.92, side: THREE.DoubleSide
+    });
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(cx, 0, cz);
+    m.castShadow = true; m.receiveShadow = true; m.name = 'roof';
+    scene.add(m); return m;
+  };
   const place = (g, x, z, ry, k) => {
     const m = g.scene.clone(true);
     m.scale.setScalar(k); m.rotation.y = ry; m.position.set(x, 0, z);
@@ -304,7 +367,9 @@ const buildingsReady = Promise.all([
       o.material.map.needsUpdate = true;
       o.material.color = new THREE.Color(isRoof ? 0x4a3b34 : 0xb8a894);
     });
-    scene.add(m); return m;
+    scene.add(m);
+    gableRoof(new THREE.Box3().setFromObject(m));
+    return m;
   };
   // the kit buildings stand on the quay front, where the camera actually sees them, and the
   // hand-built row behind them is pushed back so it is a backdrop and not the subject
@@ -330,6 +395,7 @@ const buildingsReady = Promise.all([
 // A Kenney blocky character from the Starter-Kit-3D-Platformer GitHub mirror: legs, torso and arms
 // as separate parts, one colormap, no rig needed for two people standing on a quay. 1.70 m tall,
 // which is what makes the ships and the bollards read at their real size.
+const PEOPLE = new THREE.Group(); PEOPLE.visible = false; scene.add(PEOPLE);
 const peopleReady = loadGLTF('/films/the-seventh-boat/assets/character/character.glb').then((g) => {
   // the kit character carries an antenna; a harbour town at dusk wants a hood, not an aerial, so
   // that part is dropped and the height is measured on what is left
@@ -351,10 +417,11 @@ const peopleReady = loadGLTF('/films/the-seventh-boat/assets/character/character
     m.scale.setScalar(kk);
     const bb = new THREE.Box3().setFromObject(m);
     m.position.set(x, 1.60 - bb.min.y, z); m.rotation.y = ry;
-    scene.add(m); return m;
+    PEOPLE.add(m); return m;
   };
-  ASSETS.personA = put(-3.15, 3.05, Math.PI * 0.94, k, 0x4e5a66);          // at the edge, facing the water
-  ASSETS.personB = put(-2.05, 4.15, Math.PI * 0.18, k * 0.97, 0x6b5641);   // behind him, turned
+  // in the gap between two buildings, where the quay is open and the lantern reaches them
+  ASSETS.personA = put(-1.70, 3.05, Math.PI * 0.96, k, 0x4e5a66);          // at the edge, facing the water
+  ASSETS.personB = put(-0.75, 3.95, Math.PI * 0.16, k * 0.97, 0x6b5641);   // behind him, turned
   return true;
 }).catch(e => { console.error('PEOPLE LOAD FAILED', e); return false; });
 
@@ -378,11 +445,19 @@ dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
 dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
 
+// the rule as a distance: past this the figures are lumps behind rigging and they stay out
+const PEOPLE_FOCUS = new THREE.Vector3(-1.20, 1.80, 3.40);
+function updatePeople() {
+  PEOPLE.visible = cam.position.distanceTo(PEOPLE_FOCUS) < 11;
+}
+setInterval(updatePeople, 100);
+
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
-  { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 }
+  { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
+  { name: 'quayMedium',  subj: 'people', p: [-4.70, 3.20,  2.30], look: [-1.10, 2.30,  3.50], fov: 34 }
 ];
 
 function renderAt(t) {
@@ -413,9 +488,13 @@ function renderAt(t) {
     const p = st.ship.localToWorld(st.ship.userData.sternLocal.clone());
     st.obj.position.copy(p); st.obj.position.y += st.lift;
     st.light.position.copy(p); st.light.position.y += st.lift + 0.10;
+    st.glow.position.copy(p); st.glow.position.y += st.lift + 0.16;
   }
   const sh = TL ? shotAt(t) : null;
   const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
+  // a figure that does not read as a person at the size it appears does not go in the frame, so
+  // the people exist only inside the distance at which a person is a person
+  updatePeople();
   cam.fov = rig.fov; cam.position.set(...rig.p); cam.lookAt(new THREE.Vector3(...rig.look));
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
@@ -440,7 +519,9 @@ function buildSternLamps() {
     const bb2 = new THREE.Box3().setFromObject(L);
     const light = new THREE.PointLight(0xffc07a, ship.userData.moored ? 2.4 : 1.2, 6, 2);
     scene.add(L); scene.add(light);
-    STERN.push({ ship, obj: L, light, lift: -bb2.min.y });
+    const glow = glowSprite(ship.userData.moored ? 1.15 : 0.75);
+    scene.add(glow);
+    STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y });
   }
 }
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady]).then((r) => {
