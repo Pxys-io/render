@@ -45,25 +45,30 @@ once: whether the harbour reads from inside a room at all, and whether a lit int
 exterior looks like a film rather than a render. If it does, this room is the template for every
 interior after it.
 
-## State, 23 Dec
+## State, 23 Dec, late
 
-Built and rendering: the room (2.15 x 2.15 x 2.35 m inside the kit building at (2.4, 9.6)), surfaces
-with real textures, a real hole for the window, the curtain as one rig with `?curtains=open|closed`,
-the kit lantern lit on the sill. The room was first put in the building at (9.6, 9.8) and that window
-pointed at open water with the boat line off to its left; moved to (2.4, 9.6), which faces the hulls.
+The room is **4.0 x 3.5 m**, window in the long wall, floor at y = 1.60 (the quay top), ceiling at 4.10.
+It started at 2.15 m because it was sized to fit inside the kit building at (2.4, 9.6); that was an
+inherited footprint, not a constraint, and a room that inherits one is a cupboard. The kit building that
+stood there is now hidden and the room's own walls (double sided, real textures) are the house.
 
-Props fetched and in the repo, not yet placed: `house/props/WoodenTable_01`, `WoodenChair_01`,
-`Shelf_01`, `vintage_oil_lamp` (Poly Haven CC0, 1k, 4.2 MB).
+Passed: two people fit. Father and mother at the window, both full length, camera at the far wall
+2.75 m back at 50 degrees.
 
-Open, and these are decisions and not polish:
-- A standing figure does not fit. The father at the window with the camera 1.35 m behind him fills the
-  frame and clips. Either the camera goes outside and shoots in through the window, or the beats are
-  close shots of him with the window behind his shoulder.
-- The curtain still reads as two dark slabs rather than cloth; the folds need a harder edge and the
-  closed state needs the two panels to meet on a fold.
-- The lamp is too weak now: the blowout is gone and the room's light went with it. The fixture has to
-  read without the sill blowing out.
-- Furniture not placed.
+Open, in the order main set:
+1. The figures are silhouettes: the lamp lights the wall and the floor and does not reach the people.
+   Warm and low does not mean dim. Second source on the faces, or the lamp moved back into the room to
+   rake across them.
+2. The curtain still reads as two dark strips at the window edges; the folds need a harder edge and
+   the closed state has to meet on a fold.
+3. Furniture fetched, not placed: `house/props/` WoodenTable_01, WoodenChair_01, Shelf_01,
+   vintage_oil_lamp.
+4. The house has no roof of its own now the kit shell is hidden: from outside it is a plaster box in the
+   town row. Either give it a gable from the same material as the others, or keep the shell visible and
+   accept that the interior is bigger than the exterior (nobody stands in the exterior mesh and measures
+   it, but a wide shot shows the box).
 
-The frame bars and the curtain occupied the same plane in the first pair, which is what put thin sticks
-through the cloth. Bars are in the wall plane, curtain 0.30 m into the room.
+Then the marginal-location number, with the passes in it, cut work excluded.
+
+Query flags on the page: `?curtains=open|closed`, `?nofather=1` hides both figures.
+Rig: `houseIn`.
