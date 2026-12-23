@@ -56,17 +56,17 @@ Passed: two people fit. Father and mother at the window, both full length, camer
 2.75 m back at 50 degrees.
 
 Open, in the order main set:
-1. The figures are silhouettes: the lamp lights the wall and the floor and does not reach the people.
-   Warm and low does not mean dim. Second source on the faces, or the lamp moved back into the room to
-   rake across them.
+1. The figures are silhouettes, and that is physics, not a lighting fault: two people at a window at
+   night with the light behind them are dark shapes. The fix is the source, not the level. The lamp comes
+   off the sill onto a table to one side of the window at about 45 degrees, so it rakes across whoever
+   stands there and lights the side of a face when they turn. Count the sources the shot depends on: a
+   shot that needs three lights costs three lights in every room in the library.
 2. The curtain still reads as two dark strips at the window edges; the folds need a harder edge and
    the closed state has to meet on a fold.
 3. Furniture fetched, not placed: `house/props/` WoodenTable_01, WoodenChair_01, Shelf_01,
    vintage_oil_lamp.
-4. The house has no roof of its own now the kit shell is hidden: from outside it is a plaster box in the
-   town row. Either give it a gable from the same material as the others, or keep the shell visible and
-   accept that the interior is bigger than the exterior (nobody stands in the exterior mesh and measures
-   it, but a wide shot shows the box).
+4. Roof: not needed. The house does not appear in a wide, so the box the town row would show is not a
+   shot. Left as it is, by main's call.
 
 Then the marginal-location number, with the passes in it, cut work excluded.
 
