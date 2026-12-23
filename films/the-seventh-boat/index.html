@@ -538,12 +538,151 @@ function updatePeople() {
 }
 setInterval(updatePeople, 100);
 
+// ---------------------------------------------------------------- the house interior
+// Lines 6 and 20: she closes the curtains on the harbour side, he keeps them open. One location,
+// two states, one rig. The kit building at (9.6, 9.8) is a closed shell - one mesh, one material,
+// no interior and no window hole - so the room is inward-facing surfaces with real textures built
+// inside it, the same pattern the quay set. The shell's material is single sided, so from inside
+// the room its walls are not drawn and the window looks out at the real harbour.
+// the room is sized to fit inside the kit building that is already standing at (9.6, 9.8), which is
+// 2.45 m square: a room bigger than its own house would have the house's outside wall across the
+// window. Measured from the building's own bounding box, not guessed.
+const HOUSE = { x: 9.6, z: 9.8, w: 2.15, d: 2.15, h: 2.35, floorY: 1.60,
+                winW: 1.10, winSill: 0.95, winH: 1.05 };
+const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
+
+const houseReady = Promise.all([assetReady]).then(() => {
+  const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
+  const matFor = (d, n, a, w, h, color, rough) => {
+    const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
+    const nor = n.clone(); nor.repeat.copy(map.repeat); nor.needsUpdate = true;
+    const arm = a.clone(); arm.repeat.copy(map.repeat); arm.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map, normalMap: nor, roughnessMap: arm, color, roughness: rough });
+  };
+  const plasterD = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_diff_1k.jpg', true);
+  const plasterN = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_nor_gl_1k.jpg', false);
+  const plasterA = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_arm_1k.jpg', false);
+  const floorD   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_diff_1k.jpg', true);
+  const floorN   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_nor_gl_1k.jpg', false);
+  const floorA   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_arm_1k.jpg', false);
+  const linenD   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_diff_2k.jpg', true);
+  const linenN   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_nor_gl_2k.jpg', false);
+  const linenP   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_disp_2k.jpg', false);
+
+  const H = HOUSE, x0 = H.x - H.w / 2, x1 = H.x + H.w / 2, z0 = H.z - H.d / 2, z1 = H.z + H.d / 2;
+  const y0 = H.floorY, y1 = H.floorY + H.h;
+  const surface = (w, h, mat, px, py, pz, ry) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(px, py, pz); m.rotation.y = ry; m.receiveShadow = true;
+    scene.add(m); return m;
+  };
+  // floor and ceiling: a plane is a surface, and the texture is a metre-sized tile on both
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(H.w, H.d),
+    matFor(floorD, floorN, floorA, H.w, H.d, 0xa89684, 0.82));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(H.x, y0 + 0.001, H.z); fl.receiveShadow = true; scene.add(fl);
+  const ce = new THREE.Mesh(new THREE.PlaneGeometry(H.w, H.d),
+    matFor(plasterD, plasterN, plasterA, H.w, H.d, 0x8f8577, 0.98));
+  ce.rotation.x = Math.PI / 2; ce.position.set(H.x, y1, H.z); ce.receiveShadow = true; scene.add(ce);
+  // back and side walls
+  surface(H.w, H.h, matFor(plasterD, plasterN, plasterA, H.w, H.h, 0xd2c7b2, 0.96), H.x, y0 + H.h / 2, z1, Math.PI);
+  surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xcabfab, 0.96), x0, y0 + H.h / 2, H.z, Math.PI / 2);
+  surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96), x1, y0 + H.h / 2, H.z, -Math.PI / 2);
+  // the window wall, four pieces around a real hole: the hole is what the harbour comes through
+  const sillY = y0 + H.winSill, headY = sillY + H.winH, side = (H.w - H.winW) / 2;
+  surface(H.w, H.winSill, matFor(plasterD, plasterN, plasterA, H.w, H.winSill, 0xcfc4af, 0.96),
+          H.x, y0 + H.winSill / 2, z0, 0);
+  surface(H.w, y1 - headY, matFor(plasterD, plasterN, plasterA, H.w, y1 - headY, 0xcfc4af, 0.96),
+          H.x, headY + (y1 - headY) / 2, z0, 0);
+  surface(side, H.winH, matFor(plasterD, plasterN, plasterA, side, H.winH, 0xcfc4af, 0.96),
+          x0 + side / 2, sillY + H.winH / 2, z0, 0);
+  surface(side, H.winH, matFor(plasterD, plasterN, plasterA, side, H.winH, 0xcfc4af, 0.96),
+          x1 - side / 2, sillY + H.winH / 2, z0, 0);
+  // the frame and the sill board: timber, not plaster, and the sill is where the lamp stands
+  const timber = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.85 });
+  const bar = (w, h, d, px, py, pz) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), timber);
+    m.position.set(px, py, pz); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+  };
+  bar(H.winW + 0.10, 0.07, 0.16, H.x, sillY - 0.02, z0 + 0.04);      // sill
+  bar(H.winW + 0.10, 0.07, 0.10, H.x, headY + 0.02, z0 + 0.02);      // head
+  bar(0.07, H.winH, 0.10, H.x - H.winW / 2, sillY + H.winH / 2, z0 + 0.02);
+  bar(0.07, H.winH, 0.10, H.x + H.winW / 2, sillY + H.winH / 2, z0 + 0.02);
+  bar(0.05, H.winH, 0.05, H.x, sillY + H.winH / 2, z0 + 0.02);       // centre mullion
+  // a wide sill board the lamp can stand on
+  bar(H.winW + 0.34, 0.06, 0.34, H.x, sillY - 0.02, z0 + 0.14);
+
+  // ---- the curtain: cloth, not a card. Fold geometry gives the silhouette, the linen's own normal
+  // and displacement maps give the creases, and open/closed is one rig with a parameter, never two
+  // models, because the pair of lines is the whole point.
+  const linenMat = new THREE.MeshStandardMaterial({
+    map: linenD, normalMap: linenN, displacementMap: linenP, displacementScale: 0.006,
+    color: 0xb9ab93, roughness: 0.94, side: THREE.DoubleSide
+  });
+  linenD.repeat.set(2.2, 2.0); linenN.repeat.set(2.2, 2.0); linenP.repeat.set(2.2, 2.0);
+  const panelW = H.winW / 2 + 0.10, panelH = H.winH + 0.16;
+  const foldGeo = (w, h) => {
+    const g = new THREE.PlaneGeometry(w, h, 34, 8);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const u = (p.getX(i) / w + 0.5) * Math.PI * 4.0;
+      const v = (p.getY(i) / h + 0.5);
+      // folds are deeper at the hem than at the heading, the way a hanging curtain actually falls
+      p.setZ(i, Math.sin(u) * 0.045 * (0.45 + 0.55 * (1 - v)));
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const panels = [];
+  for (let i = 0; i < 2; i++) {
+    const m = new THREE.Mesh(foldGeo(panelW, panelH), linenMat);
+    m.position.set(H.x, sillY + H.winH / 2 + 0.02, z0 + 0.12);
+    m.castShadow = true; m.receiveShadow = true; m.name = 'curtain' + i;
+    scene.add(m); panels.push(m);
+  }
+  const setCurtains = (state) => {
+    const closed = state !== 'open';
+    const k = closed ? 1.0 : 0.42;                 // how much of its width the panel keeps when gathered
+    panels.forEach((p, i) => {
+      const s = i === 0 ? -1 : 1;
+      p.scale.x = k;
+      p.position.x = H.x + s * (closed ? panelW / 2 - 0.04 : H.winW / 2 - panelW * k / 2 + 0.01);
+    });
+  };
+  setCurtains(HOUSE_STATE);
+
+  // ---- the lamp: the existing kit lantern, lit, warm and low, close enough that the linen catches
+  // it. Without it the room is a black box with a bright rectangle and the curtain is a silhouette
+  // against nothing.
+  const lampAt = new THREE.Vector3(H.x + H.winW / 2 - 0.16, sillY + 0.01, z0 + 0.16);
+  if (ASSETS.lantern) {
+    const L = ASSETS.lantern.clone(true);
+    const bb = new THREE.Box3().setFromObject(L);
+    const sz = bb.getSize(new THREE.Vector3());
+    L.scale.multiplyScalar(0.30 / Math.max(sz.x, sz.y, sz.z));
+    const bb2 = new THREE.Box3().setFromObject(L);
+    L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
+    scene.add(L);
+  }
+  const lampLight = new THREE.PointLight(0xffb066, 2.2, 5.5, 2);
+  lampLight.position.set(lampAt.x, lampAt.y + 0.26, lampAt.z - 0.02);
+  scene.add(lampLight);
+  const lampGlow = glowSprite(0.55);
+  lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
+  // a low warm bounce off the floor so the far wall is a room and not a void
+  const bounce = new THREE.PointLight(0xffc98f, 0.45, 6, 2);
+  bounce.position.set(H.x - 0.6, y0 + 0.35, H.z + 0.9); scene.add(bounce);
+
+  window.HOUSE = { HOUSE, setCurtains, lampAt, panels };
+  return true;
+}).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
+
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
-  { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 }
+  { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
+  { name: 'houseIn',     subj: 'window', p: [ 9.60, 3.35, 10.60], look: [ 9.60, 2.95,  8.05], fov: 52 }
 ];
 
 function renderAt(t) {
@@ -621,7 +760,7 @@ function buildSternLamps() {
     STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y });
   }
 }
-Promise.all([assetReady, shipReady, buildingsReady, peopleReady]).then((r) => {
+Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
 });
