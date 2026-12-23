@@ -133,6 +133,15 @@ function loadTex(url, srgb) {
   t.anisotropy = 8;
   return t;
 }
+// a real water normal map, tiled and scrolled, so the surface the reflections sit on is a moving
+// surface and not a painted band. three.js ships this one in its examples (MIT).
+const waterNorTex = loadTex('/films/the-seventh-boat/assets/water/waternormals.jpg', false);
+waterNorTex.repeat.set(26, 26);
+waterMat.normalMap = waterNorTex;
+waterMat.normalScale.set(0.85, 0.85);
+waterMat.color = new THREE.Color(0x243544);
+waterMat.needsUpdate = true;
+
 const quayDiff = loadTex('/films/the-seventh-boat/assets/quay/Diffuse.jpg', true);
 const quayNor = loadTex('/films/the-seventh-boat/assets/quay/nor_gl.jpg', false);
 const quayArm = loadTex('/films/the-seventh-boat/assets/quay/arm.jpg', false);
@@ -150,207 +159,14 @@ for (let i = -6; i <= 6; i++) {
   box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
 }
 
-// the harbour town: gable roofs, chimneys and a grid of windows, some lit. A block with one window
-// reads as a block; a roof and four windows read as a house even at dusk.
-const WALLS = [0x6d5b4e, 0x7a6a58, 0x5f5348, 0x86715c, 0x71604f];
-const ROOFS = [0x3a3230, 0x453a34, 0x33302e];
-const litWin = new THREE.MeshBasicMaterial({ color: 0xffca86 });
-const darkWin = new THREE.MeshStandardMaterial({ color: 0x1d222a, roughness: 0.35, metalness: 0.2 });
-function house(x, z, w, h, d, seed) {
-  const g = new THREE.Group();
-  const wallMat = new THREE.MeshStandardMaterial({ color: WALLS[seed % WALLS.length], roughness: 0.94 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-  body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
-  // gable roof: a prism the length of the house, ridge along x
-  const roofMat = new THREE.MeshStandardMaterial({ color: ROOFS[seed % ROOFS.length], roughness: 0.9 });
-  const rh = 1.0 + (seed % 3) * 0.35;
-  const shape = new THREE.Shape();
-  shape.moveTo(-d / 2 - 0.18, 0); shape.lineTo(d / 2 + 0.18, 0); shape.lineTo(0, rh); shape.lineTo(-d / 2 - 0.18, 0);
-  const roofGeo = new THREE.ExtrudeGeometry(shape, { depth: w + 0.3, bevelEnabled: false });
-  const roof = new THREE.Mesh(roofGeo, roofMat);
-  roof.rotation.y = Math.PI / 2; roof.position.set(-(w + 0.3) / 2, h, 0);
-  roof.castShadow = true; g.add(roof);
-  // chimney, offset so the roofs do not look stamped
-  const chim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.9 + (seed % 2) * 0.4, 0.34), roofMat);
-  chim.position.set(w * 0.28, h + rh * 0.55, d * 0.18); chim.castShadow = true; g.add(chim);
-  // windows: two rows of three on the face that looks at the water
-  const rows = h > 5 ? 3 : 2;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < 3; c++) {
-    const lit = ((seed * 7 + r * 3 + c * 5) % 4) === 0;
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.86), lit ? litWin : darkWin);
-    win.position.set(-w / 2 + 0.9 + c * (w - 1.8) / 2, 1.6 + r * 1.5, -d / 2 - 0.02);
-    g.add(win);
-    if (lit) { const l = new THREE.PointLight(0xffca86, 0.9, 3.2, 2);
-      l.position.set(win.position.x, win.position.y, win.position.z - 0.25); g.add(l); }
-  }
-  // ground floor: a door with a step, and a barrel or a crate beside it, so the wall meets the quay
-  const door = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 2.0),
-    new THREE.MeshStandardMaterial({ color: 0x2e2a26, roughness: 0.85 }));
-  door.position.set(w * 0.12, 1.0, -d / 2 - 0.015); g.add(door);
-  const step = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.16, 0.34), stone);
-  step.position.set(w * 0.12, 0.08, -d / 2 - 0.18); step.castShadow = true; g.add(step);
-  const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.28), dark);
-  bracket.position.set(w * 0.12 + 0.78, 2.35, -d / 2 - 0.14); g.add(bracket);
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8),
-    new THREE.MeshBasicMaterial({ color: 0xffd9a6 }));
-  bulb.position.set(w * 0.12 + 0.78, 2.28, -d / 2 - 0.28); g.add(bulb);
-  const dl = new THREE.PointLight(0xffc98c, 1.6, 3.4, 2);
-  dl.position.set(w * 0.12 + 0.78, 2.22, -d / 2 - 0.34); g.add(dl);
-  if (seed % 2 === 0) {
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.28, 0.78, 14), wood);
-    barrel.position.set(-w * 0.30, 0.39, -d / 2 - 0.42); barrel.castShadow = true; g.add(barrel);
-  } else {
-    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.52, 0.55), wood);
-    crate.position.set(-w * 0.30, 0.26, -d / 2 - 0.40); crate.castShadow = true; g.add(crate);
-  }
-  g.position.set(x, 0, z); g.name = 'house' + seed;
-  scene.add(g); return g;
-}
-for (let i = 0; i < 9; i++) {
-  const w = 3.4 + (i % 3) * 0.9, h = 4.2 + ((i * 5) % 4) * 0.9, d = 3.4 + (i % 2) * 1.1;
-  house(-18 + i * 4.7, 8.5 + (i % 3) * 1.6, w, h, d, i);
-}
+// The harbour town is the kit's now. The hand-built row of boxes with drawn windows is gone:
+// main's call, and right, because next to a kit building a hand-built house is the mock-up showing.
 
 // ---------------------------------------------------------------- the boats
-// A hull is a box with a raked bow and a lamp in the stern; at dusk the lamps are what the eye
-// follows, and seven of them in a line is the whole story of the first beat.
+// Seven boats pulling out, and the lamp in each stern is what the eye follows. The hulls are the
+// kit model (below, once it has loaded); nothing here is built out of primitives.
 const BOATS = [];
-function boat(len, beam) {
-  const g = new THREE.Group();
-  // the hull is a lofted shape: five stations from stern to bow, each narrower and higher, so the
-  // silhouette is a boat and not a crate. Two skins, outside and inside, with a gunwale between.
-  const stations = [
-    { z: -0.50, w: 0.94, y: 0.30, h: 0.46 },
-    { z: -0.25, w: 1.00, y: 0.26, h: 0.44 },
-    { z:  0.00, w: 0.98, y: 0.24, h: 0.42 },
-    { z:  0.28, w: 0.80, y: 0.26, h: 0.44 },
-    { z:  0.48, w: 0.46, y: 0.30, h: 0.46 },
-    { z:  0.56, w: 0.10, y: 0.34, h: 0.48 }
-  ];
-  const pos = [];
-  const push = (x, y, z) => pos.push(x, y, z);
-  for (let i = 0; i < stations.length - 1; i++) {
-    const a = stations[i], b = stations[i + 1];
-    const az = a.z * len, bz = b.z * len;
-    const aw = a.w * beam * 0.5, bw = b.w * beam * 0.5;
-    // side panels, both sides
-    for (const sgn of [-1, 1]) {
-      const y0a = a.y, y1a = a.y + a.h, y0b = b.y, y1b = b.y + b.h;
-      // outer face
-      push(sgn * aw, y0a, az); push(sgn * aw, y1a, az); push(sgn * bw, y0b, bz);
-      push(sgn * aw, y1a, az); push(sgn * bw, y1b, bz); push(sgn * bw, y0b, bz);
-    }
-    // bottom
-    push(-aw, a.y, az); push(aw, a.y, az); push(bw, b.y, bz);
-    push(-aw, a.y, az); push(bw, b.y, bz); push(-bw, b.y, bz);
-    // gunwale, a dark rail along the top edge
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.computeVertexNormals();
-  const hullMat = new THREE.MeshStandardMaterial({ color: 0x6b5136, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
-  const hull = new THREE.Mesh(geo, hullMat);
-  hull.castShadow = true; hull.receiveShadow = true; g.add(hull);
-  // an inner skin, slightly smaller, and a cap rail on top of the join: without these the hull is a
-  // surface with no thickness and from any distance it reads as a tray
-  const innerPos = [];
-  for (let i = 0; i < pos.length; i += 9) {
-    for (let v = 0; v < 3; v++) {
-      const x = pos[i + v * 3], y = pos[i + v * 3 + 1], z = pos[i + v * 3 + 2];
-      innerPos.push(x * 0.90, y + 0.02, z * 0.985);
-    }
-  }
-  const innerGeo = new THREE.BufferGeometry();
-  innerGeo.setAttribute('position', new THREE.Float32BufferAttribute(innerPos, 3));
-  innerGeo.computeVertexNormals();
-  const inner = new THREE.Mesh(innerGeo, new THREE.MeshStandardMaterial({
-    color: 0x4a3a28, roughness: 0.8, side: THREE.DoubleSide }));
-  inner.receiveShadow = true; g.add(inner);
-  // the cap rail follows the sheer line as a strip of dark wood on both sides
-  for (const sgn of [-1, 1]) {
-    const capPts = [];
-    for (let i = 0; i < stations.length - 1; i++) {
-      const a = stations[i], b = stations[i + 1];
-      const ax = sgn * a.w * beam * 0.5, bx = sgn * b.w * beam * 0.5;
-      const ay = a.y + a.h, by = b.y + b.h, az = a.z * len, bz = b.z * len;
-      capPts.push(ax, ay, az, ax, ay + 0.07, az, bx, by + 0.07, bz);
-      capPts.push(ax, ay, az, bx, by + 0.07, bz, bx, by, bz);
-    }
-    const capGeo = new THREE.BufferGeometry();
-    capGeo.setAttribute('position', new THREE.Float32BufferAttribute(capPts, 3));
-    capGeo.computeVertexNormals();
-    const cap = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({
-      color: 0x3a2f22, roughness: 0.7, side: THREE.DoubleSide }));
-    cap.castShadow = true; g.add(cap);
-  }
-  // gunwale rails and thwarts
-  for (const sgn of [-1, 1]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, len * 0.96), dark);
-    rail.position.set(sgn * beam * 0.47, 0.30 + 0.44, 0); g.add(rail);
-  }
-  for (const zf of [-0.22, 0.06]) {
-    const t = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.9, 0.05, 0.16), wood);
-    t.position.set(0, 0.44, zf * len); g.add(t);
-  }
-  // an oar shipped along the gunwale, which is what says "rowed out" rather than "moored"
-  const oar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, len * 0.9, 6), wood);
-  oar.rotation.z = Math.PI / 2; oar.rotation.y = 0.04;
-  oar.position.set(beam * 0.12, 0.50, -len * 0.04); g.add(oar);
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.02, 0.55), wood);
-  blade.position.set(beam * 0.12 + len * 0.42, 0.50, -len * 0.04); g.add(blade);
-  const th = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.6, 0.24, len * 0.2), dark);
-  th.position.set(0, 0.34, -len * 0.34); g.add(th);
-  // floorboards, laid across the hull
-  for (let k = -3; k <= 3; k++) {
-    const bd = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.72, 0.03, 0.16), wood);
-    bd.position.set(0, 0.34, k * len * 0.11); bd.receiveShadow = true; g.add(bd);
-  }
-  // a rope coil in the bow and a bucket by the stern thwart: two objects that say someone works here
-  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.045, 8, 18),
-    new THREE.MeshStandardMaterial({ color: 0x8a7a5c, roughness: 0.95 }));
-  coil.rotation.x = Math.PI / 2; coil.position.set(0.04, 0.38, len * 0.30); coil.castShadow = true; g.add(coil);
-  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.10, 0.20, 12), dark);
-  bucket.position.set(-beam * 0.16, 0.44, -len * 0.20); bucket.castShadow = true; g.add(bucket);
-  // a short mast with the sail furled along the boom, which is what a boat at dusk actually shows
-  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len * 0.55, 8), wood);
-  boom.rotation.z = Math.PI / 2; boom.position.set(0, 1.05, -len * 0.10); g.add(boom);
-  const furl = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, len * 0.5, 10),
-    new THREE.MeshStandardMaterial({ color: 0x6b6152, roughness: 0.98 }));
-  furl.rotation.z = Math.PI / 2; furl.position.set(0, 1.12, -len * 0.10); furl.castShadow = true; g.add(furl);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.2, 8), wood);
-  mast.position.set(0, 1.35, -len * 0.05); g.add(mast);
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffd79a }));
-  lamp.position.set(0, 0.95, -len * 0.42); g.add(lamp);
-  const l = new THREE.PointLight(0xffc07a, 3.4, 9, 2);
-  l.position.copy(lamp.position); g.add(l);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: tex(64, 64, (c, w, h) => {
-      const rad = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-      rad.addColorStop(0, 'rgba(255,226,180,0.95)'); rad.addColorStop(0.35, 'rgba(255,196,128,0.35)');
-      rad.addColorStop(1, 'rgba(255,180,110,0)');
-      c.fillStyle = rad; c.fillRect(0, 0, w, h);
-    }), color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-  }));
-  halo.scale.set(1.5, 1.5, 1); halo.position.copy(lamp.position); g.add(halo);
-  g.userData.lamp = lamp;
-  scene.add(g); BOATS.push(g);
-  return g;
-}
-// six come back; the seventh is further out and its lamp is the last one you can see
-for (let i = 0; i < 7; i++) {
-  const b = boat(3.4, 1.1);
-  b.name = 'boat' + i;
-  if (i === 0) {                       // the one still at the wall, under the lantern
-    b.position.set(-2.30, 0, 0.85);
-    b.rotation.y = 0.10;
-  } else {
-    b.position.set(-6 + i * 1.55, 0, -6 - i * 3.1);
-    b.rotation.y = (i % 2 ? 1 : -1) * 0.06;
-  }
-  b.userData.seed = i;
-  b.userData.moored = (i === 0);
-}
+const STERN = [];
 
 // a lamp on the quay, on a post: it is what lights the stone and the nearest hull, and it is why the
 // foreground is warm while everything past it is the last of the day
@@ -363,8 +179,15 @@ for (let i = 0; i < 7; i++) {
   const glass = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10),
     new THREE.MeshBasicMaterial({ color: 0xffdca8 }));
   glass.position.set(-1.4, 5.70, 2.5); scene.add(glass);
-  const lampLight = new THREE.PointLight(0xffc07a, 26, 16, 2);
-  lampLight.position.set(-1.4, 5.60, 2.5); lampLight.castShadow = true;
+  // A downward cone, not a bare omni. An omni at 26 candela put a white hole in any sail within
+  // three metres of it; a harbour lamp throws its light at the stone, and a sail above it keeps
+  // its weave. Measured after the change: the sail's brightest pixel drops from 255 (clipped) to
+  // a value the tone map can still shade.
+  const lampLight = new THREE.SpotLight(0xffc07a, 58, 26, 0.78, 0.55, 2);
+  lampLight.position.set(-1.4, 5.60, 2.5);
+  lampLight.target.position.set(-2.0, 0.0, 1.4);
+  scene.add(lampLight.target);
+  lampLight.castShadow = true;
   lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.002;
   scene.add(lampLight);
 }
@@ -397,9 +220,24 @@ const assetReady = new Promise((resolve) => {
 // the boat is a kit model: a pinnace from Poly Haven, with its hull, deck, sails, rigging and
 // interior materials as delivered. One load, then clones along the line, because seven hand-built
 // hulls were seven boxes and this is one real boat.
+const SAILS = [];
 const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then((g) => {
   const src = g.scene;
   src.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  // cloth is not a painted surface: a sail takes the sky, so it is rougher and darker than the
+  // kit ships it with, and it does not take the environment at full strength. (Layers cannot do
+  // this in three.js - a light's layer is tested against the camera, not against the object - so
+  // the lamp is a cone aimed at the stone instead, and the sail material is set here.)
+  src.traverse(o => {
+    if (!o.isMesh || !/sail/i.test((o.material && o.material.name || '') + ' ' + (o.name || ''))) return;
+    o.material = o.material.clone();
+    o.material.roughness = 0.98; o.material.metalness = 0.0;
+    o.material.envMapIntensity = 0.22;
+    o.material.side = THREE.DoubleSide;
+    o.material.color = new THREE.Color(0xa89c85);
+    o.material.needsUpdate = true;
+    SAILS.push(o);
+  });
   const bb = new THREE.Box3().setFromObject(src);
   const size = bb.getSize(new THREE.Vector3());
   const k = 7.4 / Math.max(size.x, size.z);
@@ -411,6 +249,10 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
   moored.name = 'ship_moored';
   scene.add(moored);
   ASSETS.ship = moored;
+  moored.userData.seed = 0; moored.userData.moored = true;
+  moored.userData.baseY = moored.position.y; moored.userData.baseZ = moored.position.z;
+  moored.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
+  BOATS.push(moored);
   // the line of boats pulling out: the same model, smaller, receding
   for (let i = 1; i < 7; i++) {
     const c = src.clone(true);
@@ -418,12 +260,13 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
     c.rotation.y = (i % 2 ? 1 : -1) * 0.08;
     c.position.set(-6 + i * 1.55, -0.10, -6 - i * 3.1);
     c.name = 'ship' + i;
-    scene.add(c);
-    BOATS_KIT.push(c);
+    c.userData.seed = i; c.userData.moored = false;
+    c.userData.baseY = c.position.y; c.userData.baseZ = c.position.z;
+    c.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
+    scene.add(c); BOATS.push(c);
   }
   return true;
 }).catch(e => { console.error('SHIP LOAD FAILED', e); window.ASSET_ERROR = String(e); return false; });
-const BOATS_KIT = [];
 
 // the buildings: Kenney's city kit, which is a real model with a roof, windows and a door
 const buildingsReady = Promise.all([
@@ -438,34 +281,52 @@ const buildingsReady = Promise.all([
   const roofMat = new THREE.MeshStandardMaterial({
     map: quayDiff, normalMap: quayNor, color: 0x4a3b34, roughness: 0.9
   });
+  // a brick is a brick on every face: the repeat comes from the face's real size in metres, per
+  // mesh, after the building is scaled and placed. One tile stretched over a whole wall is what
+  // made the last frame read as a brick crate.
+  const BRICK_M = 0.95, ROOF_M = 1.5;
   const place = (g, x, z, ry, k) => {
     const m = g.scene.clone(true);
+    m.scale.setScalar(k); m.rotation.y = ry; m.position.set(x, 0, z);
+    m.updateMatrixWorld(true);
     m.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       const n = (o.name || '').toLowerCase();
       const isRoof = /roof|top|chimney/.test(n);
-      const src = o.material;
       o.material = (isRoof ? roofMat : wallMat).clone();
-      o.material.map = (isRoof ? quayDiff : quayDiff).clone();
+      const bb = new THREE.Box3().setFromObject(o);
+      const sz = bb.getSize(new THREE.Vector3());
+      const tx = Math.max(1, Math.round(Math.max(sz.x, sz.z) / (isRoof ? ROOF_M : BRICK_M)));
+      const ty = Math.max(1, Math.round(sz.y / (isRoof ? ROOF_M : BRICK_M)));
+      o.material.map = quayDiff.clone();
+      o.material.map.repeat.set(tx, ty);
       o.material.map.needsUpdate = true;
-      o.material.map.repeat.set(isRoof ? 2 : 3, isRoof ? 1 : 2);
       o.material.color = new THREE.Color(isRoof ? 0x4a3b34 : 0xb8a894);
     });
-    m.scale.setScalar(k); m.rotation.y = ry; m.position.set(x, 0, z);
     scene.add(m); return m;
   };
   // the kit buildings stand on the quay front, where the camera actually sees them, and the
   // hand-built row behind them is pushed back so it is a backdrop and not the subject
-  ASSETS.bldA = place(a, -5.6, 5.4, Math.PI, 2.30);
-  ASSETS.bldC = place(c, 3.6, 5.6, Math.PI, 2.10);
-  ASSETS.bldA2 = place(a, -13.5, 6.2, Math.PI, 2.05);
-  ASSETS.bldC2 = place(c, 11.0, 6.0, Math.PI, 1.95);
+  // the row along the quay, front to back, so the town has depth instead of one crate on a wall
+  ASSETS.bldA  = place(a,  -6.2, 4.9,  Math.PI, 2.60);
+  ASSETS.bldC  = place(c,   2.4, 5.1,  Math.PI, 2.45);
+  ASSETS.bldA2 = place(a, -13.0, 5.4,  Math.PI, 2.30);
+  ASSETS.bldC2 = place(c,   9.6, 5.3,  Math.PI, 2.20);
+  ASSETS.bldA3 = place(a,  16.0, 5.6,  Math.PI, 2.10);
+  ASSETS.bldC3 = place(c,  -1.6, 10.6, Math.PI, 2.20);
+  ASSETS.bldA4 = place(a,   6.8, 10.9, Math.PI, 2.35);
+
   return true;
 }).catch(e => { console.error('BUILDING LOAD FAILED', e); return false; });
 
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.22));
+scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
+// the last of the day is behind the camera's left, so the town face keeps a little of it: without
+// this the brick row is a silhouette and reads as untextured boxes again
+const townFill = new THREE.DirectionalLight(0x9fb6d4, 0.75);
+townFill.position.set(9, 10, -18); townFill.target.position.set(-2, 2.5, 5);
+scene.add(townFill); scene.add(townFill.target);
 const dusk = new THREE.DirectionalLight(0xffa968, 1.35);
 dusk.position.set(-28, 6, -34); dusk.target.position.set(0, 0, 0);
 dusk.castShadow = true; dusk.shadow.mapSize.set(2048, 2048);
@@ -489,18 +350,26 @@ function renderAt(t) {
     pos.setZ(i, Math.sin(x * 0.18 + t * 0.9) * 0.10 + Math.sin(y * 0.23 - t * 0.7) * 0.07);
   }
   pos.needsUpdate = true; waterGeo.computeVertexNormals();
+  if (waterMat.normalMap) waterMat.normalMap.offset.set(t * 0.006, t * 0.009);
   // the boats pull away from the quay over the first beat
   const drift = Math.min(1, Math.max(0, (t - 1.0) / 30));
   for (const b of BOATS) {
     const s = b.userData.seed;
     if (b.userData.moored) {
-      b.position.y = Math.sin(t * 0.9) * 0.04;
+      b.position.y = b.userData.baseY + Math.sin(t * 0.9) * 0.04;
       b.rotation.z = Math.sin(t * 0.7) * 0.014;
-      continue;
+    } else {
+      b.position.z = b.userData.baseZ - drift * (1.2 + s * 0.25);
+      b.position.y = b.userData.baseY + Math.sin(t * 0.8 + s) * 0.035;
+      b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
     }
-    b.position.z = (-6 - s * 3.1) - drift * (1.2 + s * 0.25);
-    b.position.y = Math.sin(t * 0.8 + s) * 0.035;
-    b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
+    b.updateMatrixWorld(true);
+  }
+  // every glow on the water has a lamp under it: the kit lantern, hung on the stern of each boat
+  for (const st of STERN) {
+    const p = st.ship.localToWorld(st.ship.userData.sternLocal.clone());
+    st.obj.position.copy(p); st.obj.position.y += st.lift;
+    st.light.position.copy(p); st.light.position.y += st.lift + 0.10;
   }
   const sh = TL ? shotAt(t) : null;
   const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
@@ -515,7 +384,24 @@ function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.
 
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 window.renderAt = renderAt;
+// one lantern model, cloned into every stern: the glow on the water always has the thing that
+// makes it, and it is the same CC0 lantern that stands on the quay
+function buildSternLamps() {
+  if (!ASSETS.lantern || !BOATS.length) return;
+  for (const ship of BOATS) {
+    const L = ASSETS.lantern.clone(true);
+    const bb = new THREE.Box3().setFromObject(L);
+    const sz = bb.getSize(new THREE.Vector3());
+    const want = ship.userData.moored ? 0.42 : 0.26;          // metres tall
+    L.scale.multiplyScalar(want / Math.max(sz.x, sz.y, sz.z));
+    const bb2 = new THREE.Box3().setFromObject(L);
+    const light = new THREE.PointLight(0xffc07a, ship.userData.moored ? 2.4 : 1.2, 6, 2);
+    scene.add(L); scene.add(light);
+    STERN.push({ ship, obj: L, light, lift: -bb2.min.y });
+  }
+}
 Promise.all([assetReady, shipReady, buildingsReady]).then((r) => {
+  buildSternLamps();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
 });
 </script>
