@@ -168,6 +168,26 @@ function house(x, z, w, h, d, seed) {
     if (lit) { const l = new THREE.PointLight(0xffca86, 0.9, 3.2, 2);
       l.position.set(win.position.x, win.position.y, win.position.z - 0.25); g.add(l); }
   }
+  // ground floor: a door with a step, and a barrel or a crate beside it, so the wall meets the quay
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 2.0),
+    new THREE.MeshStandardMaterial({ color: 0x2e2a26, roughness: 0.85 }));
+  door.position.set(w * 0.12, 1.0, -d / 2 - 0.015); g.add(door);
+  const step = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.16, 0.34), stone);
+  step.position.set(w * 0.12, 0.08, -d / 2 - 0.18); step.castShadow = true; g.add(step);
+  const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.28), dark);
+  bracket.position.set(w * 0.12 + 0.78, 2.35, -d / 2 - 0.14); g.add(bracket);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffd9a6 }));
+  bulb.position.set(w * 0.12 + 0.78, 2.28, -d / 2 - 0.28); g.add(bulb);
+  const dl = new THREE.PointLight(0xffc98c, 1.6, 3.4, 2);
+  dl.position.set(w * 0.12 + 0.78, 2.22, -d / 2 - 0.34); g.add(dl);
+  if (seed % 2 === 0) {
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.28, 0.78, 14), wood);
+    barrel.position.set(-w * 0.30, 0.39, -d / 2 - 0.42); barrel.castShadow = true; g.add(barrel);
+  } else {
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.52, 0.55), wood);
+    crate.position.set(-w * 0.30, 0.26, -d / 2 - 0.40); crate.castShadow = true; g.add(crate);
+  }
   g.position.set(x, 0, z); g.name = 'house' + seed;
   scene.add(g); return g;
 }
@@ -216,6 +236,38 @@ function boat(len, beam) {
   const hullMat = new THREE.MeshStandardMaterial({ color: 0x6b5136, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
   const hull = new THREE.Mesh(geo, hullMat);
   hull.castShadow = true; hull.receiveShadow = true; g.add(hull);
+  // an inner skin, slightly smaller, and a cap rail on top of the join: without these the hull is a
+  // surface with no thickness and from any distance it reads as a tray
+  const innerPos = [];
+  for (let i = 0; i < pos.length; i += 9) {
+    for (let v = 0; v < 3; v++) {
+      const x = pos[i + v * 3], y = pos[i + v * 3 + 1], z = pos[i + v * 3 + 2];
+      innerPos.push(x * 0.90, y + 0.02, z * 0.985);
+    }
+  }
+  const innerGeo = new THREE.BufferGeometry();
+  innerGeo.setAttribute('position', new THREE.Float32BufferAttribute(innerPos, 3));
+  innerGeo.computeVertexNormals();
+  const inner = new THREE.Mesh(innerGeo, new THREE.MeshStandardMaterial({
+    color: 0x4a3a28, roughness: 0.8, side: THREE.DoubleSide }));
+  inner.receiveShadow = true; g.add(inner);
+  // the cap rail follows the sheer line as a strip of dark wood on both sides
+  for (const sgn of [-1, 1]) {
+    const capPts = [];
+    for (let i = 0; i < stations.length - 1; i++) {
+      const a = stations[i], b = stations[i + 1];
+      const ax = sgn * a.w * beam * 0.5, bx = sgn * b.w * beam * 0.5;
+      const ay = a.y + a.h, by = b.y + b.h, az = a.z * len, bz = b.z * len;
+      capPts.push(ax, ay, az, ax, ay + 0.07, az, bx, by + 0.07, bz);
+      capPts.push(ax, ay, az, bx, by + 0.07, bz, bx, by, bz);
+    }
+    const capGeo = new THREE.BufferGeometry();
+    capGeo.setAttribute('position', new THREE.Float32BufferAttribute(capPts, 3));
+    capGeo.computeVertexNormals();
+    const cap = new THREE.Mesh(capGeo, new THREE.MeshStandardMaterial({
+      color: 0x3a2f22, roughness: 0.7, side: THREE.DoubleSide }));
+    cap.castShadow = true; g.add(cap);
+  }
   // gunwale rails and thwarts
   for (const sgn of [-1, 1]) {
     const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, len * 0.96), dark);
