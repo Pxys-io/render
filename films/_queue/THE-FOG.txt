@@ -1,0 +1,250 @@
+THE FOG
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: a boat coming out of the fog with one man standing in her, and the man is young.
+CAPTIONS: 32 lines, longest 79 characters, every one inside three lines at the shipped size.
+Narration: 361 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A harbour where no boat leaves when the fog comes down, because the fog is not weather - it
+is a place, and it keeps what goes into it. A man takes a boat out into the fog to fetch a doctor,
+and comes back when his son is fifty, the same age he was when he left.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the quay, the harbour mouth, the water (EXISTS); a boat in
+the fog, seen from the quay and from the water (EXISTS); the house interior, the kitchen, the fire
+(EXISTS); the quay in the years between (EXISTS). NEW: the fog state - and the engine is building fog
+for the boat film now, so this film inherits it and pays nothing for it. No new location at all.
+Cost: 30 to 90 minutes of location work plus the cut, once the fog state exists.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: when the fog comes
+down, no boat leaves the harbour.
+
+THE REAL RULE (withheld until beat 13, and arrived at by watching, not by a voice): the fog does not
+keep time, it keeps people. Men go in and come out the same age they went in, at intervals the fog
+chooses; one boat in the narrator's lifetime went in and never came out at all. So the rule was never
+about visibility. It is that a harbour which loses a night to the fog loses whatever the fog decides
+that night is worth, and no man who goes in can know what he is spending.
+
+THE FOG, DECIDED: it is a wall, not a swirl. It sits at the harbour mouth with a clean edge, flat
+grey, and does not move for days at a time, and the film never goes inside it - the camera stays on
+the near side of the edge, or on a boat that is already out and cannot see the shore. There is no
+shot of the inside of the fog, no ghost, nothing moving in it. The horror is entirely in the edge
+sitting there and in what comes out of it.
+
+STRUCTURE: the rule (1-2) / the father goes out (3-6) / the fog sits, and goes, and the boat is found
+(7-10) / the years, and what the narrator learns about the fog's arithmetic of people (11-17) / the
+return (18-23) / the life after, and the breakfast (24-33).
+
+NOTE: the father is the same man in the return as he was in the opening - same coat, same boots, same
+age - and the film must show that plainly and without a line of narration pointing at it. The
+audience should see a young man standing in a boat before the narrator says he was thirty. Nobody
+speaks on screen; the father's question about his son is reported, not performed. Nothing is shown of
+the woman up the coast, the doctor, or the child.
+
+--- narration.txt (this is the read, one line = one caption) ---
+When the fog comes down, no boat leaves our harbour.
+The fog is not weather. It is a place, and it keeps what goes into it.
+My father went into it the year I was nine.
+A woman up the coast was having a child, and the doctor was a day away.
+He said he would be back by morning.
+I sat on the quay till light, and the fog sat at the mouth like a wall.
+It did not move for three days.
+Then it went, and the water was empty.
+They found the boat a week later, tied up the coast.
+The doctor's bag was still in her.
+No one spoke about him after that. There was nothing to say.
+I grew up, took the boats out, and had a son of my own.
+And every year, once or twice, the fog came down.
+The fog does not keep time. I learned that slowly.
+A man called Thomas went into it the same year, and came out nine years later.
+He thought he had been gone an hour. He was the same age.
+Another boat went in and never came out at all.
+I was fifty when my father came back.
+It was a Tuesday in March. The fog came down, and a boat came out of it.
+He was standing in her, and he was thirty.
+He asked me where his son was.
+I told him I was his son.
+He laughed, and then he looked at my hands, and stopped.
+He has been home eleven years, and has not aged a day.
+He does not know what year it is.
+Every morning he asks me when the boy is coming back.
+And every morning I decide again not to tell him.
+I could show him the town, and the graves, and my grey hair.
+But a man who knows what he has lost will go out to look for it.
+So I make his breakfast, and he calls me by my name, and I say nothing.
+And when the fog comes down, I do not go out.
+I sit with him by the fire until it lifts.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  fg_rule        8.0s  subject: pt:0,0.6,0     the harbour mouth with the fog standing in it, a wall
+  fg_go          7.0s  subject: pt:0,0.6,0     the father's boat going out and into the edge of it
+  fg_sit         8.0s  subject: narrator      the boy on the quay until light, the fog not moving
+  fg_wall        7.0s  subject: pt:0,0.6,0     three days of it: the same edge, the same place, the water
+  fg_gone        6.0s  subject: pt:0,0.6,0     the fog gone, the water empty, the harbour ordinary
+  fg_found       6.0s  subject: pt:0,0.6,0     the boat tied up the coast, the doctor's bag still in her
+  fg_years       7.0s  subject: narrator      the boy grown, taking boats out, a son of his own
+  fg_thomas      6.0s  subject: pt:0,0.6,0     Thomas coming out of the fog nine years on, the same age
+  fg_never       5.0s  subject: pt:0,0.6,0     the boat that went in and never came out: an empty berth
+  fg_return      9.0s  subject: pt:0,0.6,0     the fog down at the mouth, and a boat coming out of it with
+                                               one man standing in her, and the man is young
+  fg_ask         6.0s  subject: narrator      the father on the quay, asking where his son is
+  fg_hands       6.0s  subject: narrator      the son's hands on the rail, and the father stopping
+  fg_home        6.0s  subject: pt:0,0.9,0     the two of them in the kitchen, one old, one thirty
+  fg_year        5.0s  subject: pt:0,0.9,0     a newspaper on the table, a date on it, his hand over it
+  fg_morning1    8.0s  subject: pt:0,0.9,0     THE MORNING, first time: breakfast on the table, the father
+                                               asking his question, the son's hands deciding
+  fg_morning2    6.0s  subject: pt:0,0.9,0     THE MORNING again, later, the same table, the same
+                                               question, the same pause before the answer
+  fg_morning3    6.0s  subject: pt:0,0.9,0     THE MORNING again, years on, the same, and the audience
+                                               now knows what the pause is for
+  fg_could       6.0s  subject: narrator      the son at the door with the town and the graves beyond it
+  fg_fire        7.0s  subject: pt:0,0.9,0     the two of them by the fire, the fog at the window
+  fg_fog2        6.0s  subject: pt:0,0.6,0     the fog down at the mouth again, and nobody going out
+  fg_last        6.0s  subject: narrator      the last line, the fire, the father, the son
+
+  Total: 21 beats, 137.0s of beat time (2:17). Beats 15, 16 and 17 are the same beat three times -
+  the same table, the same question, the same pause - and that repetition is the film's argument, not
+  a shortcut: the audience learns the decision by watching it made again.
+
+--- shots.json: 92 shots, 1.25-1.80s each, cut from the beats above ---
+Beat 1  fg_rule        8.0s  subject: pt:0,0.6,0
+  001  1.60  pt         the harbour mouth from the quay, the fog standing in it, flat grey
+  002  1.60  pt         the edge of it, clean, a straight line across the water
+  003  1.60  pt         the quay in front of it, the bollards, the ring, the wet stones
+  004  1.60  pt         the water between the quay and the edge, ordinary, unbothered
+  005  1.60  pt         the edge again, and the town behind the camera, out of frame
+
+Beat 2  fg_go          7.0s  subject: pt:0,0.6,0
+  006  1.40  pt         a boat pulling away from the quay, one man at the oars
+  007  1.40  pt         the boat's stern, the wake, the quay going back
+  008  1.40  pt         the man from behind, the oars, the fog ahead of him
+  009  1.40  pt         the bow reaching the edge of it
+  010  1.40  pt         the edge, and no boat in front of it any more
+
+Beat 3  fg_sit         8.0s  subject: narrator
+  011  1.60  narrator   the boy on the quay with his knees up, the fog in front of him
+  012  1.60  narrator   he has a coat round him that is too big
+  013  1.60  narrator   the light going from grey to grey, the fog unchanged
+  014  1.60  narrator   he stands up and walks a few steps and stops
+  015  1.60  narrator   the boy small at the end of the quay, the wall of fog beyond
+
+Beat 4  fg_wall        7.0s  subject: pt:0,0.6,0
+  016  1.40  pt         the fog edge at dawn, the same place, the water flat
+  017  1.40  pt         the same edge at midday, the light up, the fog the same
+  018  1.40  pt         the edge at dusk, the water, a gull on a post in front of it
+  019  1.40  pt         the edge from further back, the whole mouth of the harbour
+  020  1.40  pt         the edge, nothing moving in it, nothing coming out
+
+Beat 5  fg_gone        6.0s  subject: pt:0,0.6,0
+  021  1.50  pt         the harbour mouth with the fog gone, the far shore visible
+  022  1.50  pt         the water, empty, ordinary, the light on it
+  023  1.50  pt         the quay, the bollards, a rope end on the stones
+  024  1.50  pt         the mouth from the water, the town behind, nothing else
+
+Beat 6  fg_found       6.0s  subject: pt:0,0.6,0
+  025  1.50  pt         a boat tied up at a strange quay, her stern to the camera
+  026  1.50  pt         her gunwale, weed, the paint a different colour
+  027  1.50  pt         a doctor's bag on the thwart, buckled, untouched
+  028  1.50  pt         the boat from above, empty, the bag the only thing in her
+
+Beat 7  fg_years       7.0s  subject: narrator
+  029  1.40  narrator   the boy older, on the quay, a boat's rope in his hands
+  030  1.40  narrator   the man he became, taking a boat out
+  031  1.40  narrator   a small boy on the quay beside him, holding the rope
+  032  1.40  narrator   the two of them at the berth, the water, the harbour
+  033  1.40  narrator   the man alone on the quay, years on, the same view
+
+Beat 8  fg_thomas      6.0s  subject: pt:0,0.6,0
+  034  1.50  pt         a boat coming out of the fog edge, one man in her
+  035  1.50  pt         the man standing, young, his coat, the oars shipped
+  036  1.50  pt         the boat touching the quay, the man stepping up
+  037  1.50  pt         the quay stones, the man's boots, the fog behind him
+
+Beat 9  fg_never       5.0s  subject: pt:0,0.6,0
+  038  1.25  pt         an empty berth, the ring, the rope coiled on the stones
+  039  1.25  pt         the berth from the water side, nothing tied to it
+  040  1.25  pt         the name on the berth post, weathered
+  041  1.25  pt         the water where the boat would be, empty, flat
+
+Beat 10 fg_return      9.0s  subject: pt:0,0.6,0
+  042  1.80  pt         the fog standing at the mouth, the edge clean and flat
+  043  1.80  pt         a shape at the edge, a bow coming through
+  044  1.80  pt         the boat coming out, her bow, her gunwale, the water
+  045  1.80  pt         the man standing in her, young, the coat, the oars shipped
+  046  1.80  pt         the whole boat out of the fog, the man upright in it, the quay waiting
+
+Beat 11 fg_ask        6.0s  subject: narrator
+  047  1.50  narrator   the older man on the quay, the boat arriving at him
+  048  1.50  narrator   the father stepping up onto the stones
+  049  1.50  narrator   the father's hand out, his mouth moving, the question
+  050  1.50  narrator   the older man standing still, the two of them on the quay
+
+Beat 12 fg_hands       6.0s  subject: narrator
+  051  1.50  narrator   the older man's hands on the rail, lined, wet
+  052  1.50  narrator   the father looking at them
+  053  1.50  narrator   the father's laugh, his head coming back
+  054  1.50  narrator   the laugh stopping, the father's face turned away
+
+Beat 13 fg_home        6.0s  subject: pt:0,0.9,0
+  055  1.50  pt         the kitchen, two chairs, one old man and one young one
+  056  1.50  pt         the young man's coat on the back of a chair, the old man's hands
+  057  1.50  pt         the table between them, a pot, two cups
+  058  1.50  pt         the room from the door, the fire, the two of them
+
+Beat 14 fg_year        5.0s  subject: pt:0,0.9,0
+  059  1.25  pt         a newspaper on the table, a date printed on it
+  060  1.25  pt         the old man's hand moving across the table and covering it
+  061  1.25  pt         the paper folded and set down out of reach
+  062  1.25  pt         the table, the cups, the paper turned over
+
+Beat 15 fg_morning1    8.0s  subject: pt:0,0.9,0
+  063  1.60  pt         morning, the table laid, the young man at it
+  064  1.60  pt         the old man putting a plate down in front of him
+  065  1.60  pt         the young man asking, his hands open on the table
+  066  1.60  pt         the old man standing at the table with his back to him, not answering
+  067  1.60  pt         the old man's hands on the chair back, deciding, and the plate steaming
+
+Beat 16 fg_morning2    6.0s  subject: pt:0,0.9,0
+  068  1.50  pt         the same table, the same two, the light different
+  069  1.50  pt         the same question, the same open hands
+  070  1.50  pt         the same pause, the old man at the chair back
+  071  1.50  pt         the plate put down, the answer given, the room ordinary again
+
+Beat 17 fg_morning3    6.0s  subject: pt:0,0.9,0
+  072  1.50  pt         the same table again, years on, the old man greyer
+  073  1.50  pt         the same open hands, the same question
+  074  1.50  pt         the pause, held a beat longer than before
+  075  1.50  pt         the plate down, the two of them eating, the window behind
+
+Beat 18 fg_could       6.0s  subject: narrator
+  076  1.50  narrator   the old man at the open door, the town beyond it
+  077  1.50  narrator   the street, the churchyard wall, the stones
+  078  1.50  narrator   his own reflection in the window glass, grey hair
+  079  1.50  narrator   he steps back inside and closes the door
+
+Beat 19 fg_fire        7.0s  subject: pt:0,0.9,0
+  080  1.40  pt         the fire, two chairs drawn up to it
+  081  1.40  pt         the young man in one chair, the old man in the other
+  082  1.40  pt         the window, the fog against it, grey, no view
+  083  1.40  pt         the two of them, the fire, the room
+  084  1.40  pt         the old man's hands, the young man's hands, on the arms of the chairs
+
+Beat 20 fg_fog2        6.0s  subject: pt:0,0.6,0
+  085  1.50  pt         the harbour mouth, the fog standing in it again
+  086  1.50  pt         the quay, empty, nobody going down to it
+  087  1.50  pt         a boat tied up, the fog beyond her, the water flat
+  088  1.50  pt         the edge, clean and grey, the town behind the camera
+
+Beat 21 fg_last        6.0s  subject: narrator
+  089  1.50  narrator   the old man in his chair by the fire
+  090  1.50  narrator   the young man asleep in the other chair
+  091  1.50  narrator   the fire, the window, the fog
+  092  1.50  narrator   the room, the two of them, the fog at the glass
+
+  Shots: 92. Total 137.0s of shot time (2:17), every shot inside 1.25-1.80s. Narration is 361
+  words, 2:17 at the house pace, so picture and voice end together. No camera move. The fog is only
+  ever shot as an edge, from the near side of it, and the camera never goes into it.
