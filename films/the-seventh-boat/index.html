@@ -547,7 +547,7 @@ setInterval(updatePeople, 100);
 // the room is sized to fit inside the kit building that is already standing at (9.6, 9.8), which is
 // 2.45 m square: a room bigger than its own house would have the house's outside wall across the
 // window. Measured from the building's own bounding box, not guessed.
-const HOUSE = { x: 9.6, z: 9.8, w: 2.15, d: 2.15, h: 2.35, floorY: 1.60,
+const HOUSE = { x: 2.4, z: 9.6, w: 2.15, d: 2.15, h: 2.35, floorY: 1.60,
                 winW: 1.10, winSill: 0.95, winH: 1.05 };
 const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
 
@@ -603,22 +603,23 @@ const houseReady = Promise.all([assetReady]).then(() => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), timber);
     m.position.set(px, py, pz); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
   };
-  bar(H.winW + 0.10, 0.07, 0.16, H.x, sillY - 0.02, z0 + 0.04);      // sill
-  bar(H.winW + 0.10, 0.07, 0.10, H.x, headY + 0.02, z0 + 0.02);      // head
-  bar(0.07, H.winH, 0.10, H.x - H.winW / 2, sillY + H.winH / 2, z0 + 0.02);
-  bar(0.07, H.winH, 0.10, H.x + H.winW / 2, sillY + H.winH / 2, z0 + 0.02);
-  bar(0.05, H.winH, 0.05, H.x, sillY + H.winH / 2, z0 + 0.02);       // centre mullion
+  bar(H.winW + 0.10, 0.07, 0.10, H.x, sillY - 0.02, z0 - 0.03);      // sill
+  bar(H.winW + 0.10, 0.07, 0.10, H.x, headY + 0.02, z0 - 0.03);      // head
+  bar(0.07, H.winH, 0.10, H.x - H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
+  bar(0.07, H.winH, 0.10, H.x + H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
+  bar(0.05, H.winH, 0.05, H.x, sillY + H.winH / 2, z0 - 0.03);       // centre mullion
   // a wide sill board the lamp can stand on
-  bar(H.winW + 0.34, 0.06, 0.34, H.x, sillY - 0.02, z0 + 0.14);
+  bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.06);
 
   // ---- the curtain: cloth, not a card. Fold geometry gives the silhouette, the linen's own normal
   // and displacement maps give the creases, and open/closed is one rig with a parameter, never two
   // models, because the pair of lines is the whole point.
   const linenMat = new THREE.MeshStandardMaterial({
     map: linenD, normalMap: linenN, displacementMap: linenP, displacementScale: 0.006,
-    color: 0xb9ab93, roughness: 0.94, side: THREE.DoubleSide
+    color: 0x7b7263, roughness: 0.98, side: THREE.DoubleSide
   });
   linenD.repeat.set(2.2, 2.0); linenN.repeat.set(2.2, 2.0); linenP.repeat.set(2.2, 2.0);
+  linenMat.normalScale.set(0.55, 0.55);
   const panelW = H.winW / 2 + 0.10, panelH = H.winH + 0.16;
   const foldGeo = (w, h) => {
     const g = new THREE.PlaneGeometry(w, h, 34, 8);
@@ -627,7 +628,7 @@ const houseReady = Promise.all([assetReady]).then(() => {
       const u = (p.getX(i) / w + 0.5) * Math.PI * 4.0;
       const v = (p.getY(i) / h + 0.5);
       // folds are deeper at the hem than at the heading, the way a hanging curtain actually falls
-      p.setZ(i, Math.sin(u) * 0.045 * (0.45 + 0.55 * (1 - v)));
+      p.setZ(i, Math.sin(u) * 0.075 * (0.40 + 0.60 * (1 - v)));
     }
     g.computeVertexNormals();
     return g;
@@ -635,7 +636,7 @@ const houseReady = Promise.all([assetReady]).then(() => {
   const panels = [];
   for (let i = 0; i < 2; i++) {
     const m = new THREE.Mesh(foldGeo(panelW, panelH), linenMat);
-    m.position.set(H.x, sillY + H.winH / 2 + 0.02, z0 + 0.12);
+    m.position.set(H.x, sillY + H.winH / 2 + 0.02, z0 + 0.30);
     m.castShadow = true; m.receiveShadow = true; m.name = 'curtain' + i;
     scene.add(m); panels.push(m);
   }
@@ -663,16 +664,27 @@ const houseReady = Promise.all([assetReady]).then(() => {
     L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
     scene.add(L);
   }
-  const lampLight = new THREE.PointLight(0xffb066, 2.2, 5.5, 2);
+  const lampLight = new THREE.PointLight(0xffb066, 0.95, 4.2, 2);
   lampLight.position.set(lampAt.x, lampAt.y + 0.26, lampAt.z - 0.02);
   scene.add(lampLight);
-  const lampGlow = glowSprite(0.55);
+  const lampGlow = glowSprite(0.26);
   lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
   // a low warm bounce off the floor so the far wall is a room and not a void
-  const bounce = new THREE.PointLight(0xffc98f, 0.45, 6, 2);
+  const bounce = new THREE.PointLight(0xffc98f, 0.30, 6, 2);
   bounce.position.set(H.x - 0.6, y0 + 0.35, H.z + 0.9); scene.add(bounce);
 
-  window.HOUSE = { HOUSE, setCurtains, lampAt, panels };
+  // a figure at the window, because the question about a 2.15 m room is not its size but whether a
+  // person can stand in it without clipping the camera
+  const dad = createCharacter(THREE, {
+    height: 1.84, build: 1.08, skin: 0xcf9f76, hair: { style: 'cap', color: 0x2b2119 },
+    clothes: { type: 'jumper', color: 0x3d4852, color2: 0x262e36 },
+    face: { state: 'neutral', variant: 1 }, pose: 'idle'
+  });
+  dad.group.position.set(H.x - 0.12, H.floorY, z0 + 0.52);
+  dad.group.rotation.y = Math.PI;
+  dad.group.visible = !/nofather/.test(location.search);
+  scene.add(dad.group);
+  window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad };
   return true;
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
 
@@ -682,7 +694,7 @@ const RIGS = [
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
-  { name: 'houseIn',     subj: 'window', p: [ 9.60, 3.35, 10.60], look: [ 9.60, 2.95,  8.05], fov: 52 }
+  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.30, 10.45], look: [ 2.30, 2.85,  8.00], fov: 58 }
 ];
 
 function renderAt(t) {
