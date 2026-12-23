@@ -174,7 +174,7 @@ const wood = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.8 })
 const dark = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.9 });
 
 // the quay runs along +x, its face to the water at z = 0
-box(60, 2.2, 3.0, stone, 0, 0.5, 3.6).name = 'quay';
+box(60, 2.2, 12.0, stone, 0, 0.5, 6.0).name = 'quay';
 box(60, 0.25, 0.4, stone, 0, 1.72, 2.2).name = 'quayCopings';
 for (let i = -6; i <= 6; i++) {
   box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
@@ -346,7 +346,17 @@ const buildingsReady = Promise.all([
     const m = new THREE.Mesh(g, mat);
     m.position.set(cx, 0, cz);
     m.castShadow = true; m.receiveShadow = true; m.name = 'roof';
-    scene.add(m); return m;
+    scene.add(m);
+    // a chimney or two on the ridge: the silhouette needs something on it that is not a straight line
+    const nCh = sz.x > 4 ? 2 : 1;
+    for (let i = 0; i < nCh; i++) {
+      const chx = cx + (i === 0 ? -w * 0.22 : w * 0.26);
+      const ch = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.25 + i * 0.3, 0.55), wallMat);
+      ch.position.set(chx, top + rise * 0.62, cz);
+      ch.castShadow = true; ch.receiveShadow = true;
+      scene.add(ch);
+    }
+    return m;
   };
   const place = (g, x, z, ry, k) => {
     const m = g.scene.clone(true);
@@ -374,22 +384,48 @@ const buildingsReady = Promise.all([
   // the kit buildings stand on the quay front, where the camera actually sees them, and the
   // hand-built row behind them is pushed back so it is a backdrop and not the subject
   // the row along the quay, front to back, so the town has depth instead of one crate on a wall
-  ASSETS.bldA  = place(a,  -6.2, 4.9,  Math.PI, 2.60);
-  ASSETS.bldC  = place(c,   2.4, 5.1,  Math.PI, 2.45);
-  ASSETS.bldA2 = place(a, -13.0, 5.4,  Math.PI, 2.30);
-  ASSETS.bldC2 = place(c,   9.6, 5.3,  Math.PI, 2.20);
-  ASSETS.bldA3 = place(a,  16.0, 5.6,  Math.PI, 2.10);
-  ASSETS.bldC3 = place(c,  -1.6, 10.6, Math.PI, 2.20);
-  ASSETS.bldA4 = place(a,   6.8, 10.9, Math.PI, 2.35);
-  // the back of the street: without these the camera sees open sea behind the town on the left,
-  // which a harbour front cannot have
-  ASSETS.bldC4 = place(c, -17.0, 11.8, Math.PI, 2.45);
-  ASSETS.bldA5 = place(a, -21.5, 13.4, Math.PI, 2.30);
-  ASSETS.bldC5 = place(c, -10.2, 13.2, Math.PI, 2.35);
-  ASSETS.bldA6 = place(a, -24.0, 9.5,  Math.PI, 2.25);
-
+  // the front rank stands 4.5 m back from the water edge, so there is a working quay in front of it
+  ASSETS.bldA  = place(a,  -6.2,  9.4,  Math.PI, 2.60);
+  ASSETS.bldC  = place(c,   2.4,  9.6,  Math.PI, 2.45);
+  ASSETS.bldA2 = place(a, -13.0,  9.9,  Math.PI, 2.30);
+  ASSETS.bldC2 = place(c,   9.6,  9.8,  Math.PI, 2.20);
+  ASSETS.bldA3 = place(a,  16.0, 10.1,  Math.PI, 2.10);
+  ASSETS.bldA6 = place(a, -24.0, 10.4,  Math.PI, 2.25);
+  // second rank
+  ASSETS.bldC3 = place(c,  -1.6, 14.3,  Math.PI, 2.20);
+  ASSETS.bldA4 = place(a,   6.8, 14.6,  Math.PI, 2.35);
+  ASSETS.bldC4 = place(c, -17.0, 15.5,  Math.PI, 2.45);
+  ASSETS.bldA5 = place(a, -21.5, 17.1,  Math.PI, 2.30);
+  ASSETS.bldC5 = place(c, -10.2, 16.9,  Math.PI, 2.35);
+  // the back rank, tall, so the top of the frame is town and not sky
+  ASSETS.bldC6 = place(c,   0.2, 18.9, Math.PI, 1.75);
+  ASSETS.bldA7 = place(a,  -6.8, 20.1, Math.PI, 1.90);
+  ASSETS.bldTower = (() => { const t = place(c, 2.2, 17.1, Math.PI, 1.55); t.scale.set(1.05, 2.8, 1.05); return t; })();
+  ASSETS.bldB1 = (() => { const t = place(a, -9.5, 19.2, Math.PI, 2.1); t.scale.y = 4.2; return t; })();
+  ASSETS.bldB2 = (() => { const t = place(c, -3.0, 20.7, Math.PI, 2.0); t.scale.y = 3.6; return t; })();
+  ASSETS.bldB3 = (() => { const t = place(a,  7.8, 19.9, Math.PI, 2.0); t.scale.y = 3.9; return t; })();
+  ASSETS.bldB4 = (() => { const t = place(c, -15.0, 21.2, Math.PI, 2.0); t.scale.y = 3.4; return t; })();
   return true;
 }).catch(e => { console.error('BUILDING LOAD FAILED', e); return false; });
+
+// ---------------------------------------------------------------- the yard
+// the silhouette needs one thing that is not a building: a mast yard at the far end of the quay,
+// two spars, a crossbeam and a stay
+{
+  const yardMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 0.85 });
+  const x0 = 8.6, z0 = 12.6;
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 15, 8), yardMat);
+  mast.position.set(x0, 1.6 + 7.5, z0); mast.castShadow = true; scene.add(mast);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 9.5, 8), yardMat);
+  beam.rotation.z = Math.PI / 2; beam.position.set(x0, 1.6 + 11.2, z0); beam.castShadow = true; scene.add(beam);
+  // the stays come off the beam and go down to the quay, not into the sky
+  for (const sgn of [-1, 1]) {
+    const len = 10.2;
+    const stay = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, len, 6), yardMat);
+    stay.position.set(x0 + sgn * len * 0.34, 1.6 + 8.2, z0);
+    stay.rotation.z = sgn * 0.55; scene.add(stay);
+  }
+}
 
 // ---------------------------------------------------------------- people
 // A Kenney blocky character from the Starter-Kit-3D-Platformer GitHub mirror: legs, torso and arms
@@ -420,10 +456,40 @@ const peopleReady = loadGLTF('/films/the-seventh-boat/assets/character/character
     PEOPLE.add(m); return m;
   };
   // in the gap between two buildings, where the quay is open and the lantern reaches them
-  ASSETS.personA = put(-1.70, 3.05, Math.PI * 0.96, k, 0x4e5a66);          // at the edge, facing the water
-  ASSETS.personB = put(-0.75, 3.95, Math.PI * 0.16, k * 0.97, 0x6b5641);   // behind him, turned
+  ASSETS.personA = put(-2.40, 3.90, Math.PI * 0.50, k, 0x4e5a66);          // on the open quay, turned
+  paintFace(ASSETS.personA);
+  ASSETS.personB = put(-1.35, 4.85, Math.PI * 0.12, k * 0.97, 0x6b5641);   // behind him, turned
   return true;
 }).catch(e => { console.error('PEOPLE LOAD FAILED', e); return false; });
+
+// a face that reads at three metres: eyes, brows and a mouth, on the front of the head block.
+// Painted geometry, not a lit surface, so it does not depend on the lamp reaching the face.
+function paintFace(person) {
+  // the face goes on the model's own front, as a child of the head block, so turning the figure
+  // turns the face with it
+  let torso = null;
+  person.traverse(o => { if (o.isMesh && /torso|head/i.test(o.name || '')) torso = o; });
+  if (!torso) return;
+  torso.geometry.computeBoundingBox();
+  const bb = torso.geometry.boundingBox.clone();
+  const sz = bb.getSize(new THREE.Vector3());
+  const cx = (bb.min.x + bb.max.x) / 2;
+  const headY = bb.min.y + sz.y * 0.78;
+  const z = bb.max.z + 0.004;                    // the model's +z side
+  const eye = new THREE.MeshBasicMaterial({ color: 0x14181e });
+  const white = new THREE.MeshBasicMaterial({ color: 0xe8e4dc });
+  const w = sz.x * 0.16, h = sz.y * 0.09;
+  for (const sgn of [-1, 1]) {
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(w, h), white);
+    e.position.set(cx + sgn * sz.x * 0.15, headY, z); torso.add(e);
+    const pu = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.45, h * 0.55), eye);
+    pu.position.set(cx + sgn * sz.x * 0.15, headY, z + 0.003); torso.add(pu);
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.15, h * 0.30), eye);
+    b.position.set(cx + sgn * sz.x * 0.15, headY + h * 1.1, z + 0.001); torso.add(b);
+  }
+  const mouth = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.18, h * 0.32), eye);
+  mouth.position.set(cx, headY - h * 1.8, z + 0.001); torso.add(mouth);
+}
 
 // ---------------------------------------------------------------- light
 scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
@@ -446,7 +512,7 @@ dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
 
 // the rule as a distance: past this the figures are lumps behind rigging and they stay out
-const PEOPLE_FOCUS = new THREE.Vector3(-1.20, 1.80, 3.40);
+const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.30);
 function updatePeople() {
   PEOPLE.visible = cam.position.distanceTo(PEOPLE_FOCUS) < 11;
 }
@@ -457,7 +523,7 @@ const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
-  { name: 'quayMedium',  subj: 'people', p: [-4.70, 3.20,  2.30], look: [-1.10, 2.30,  3.50], fov: 34 }
+  { name: 'quayMedium',  subj: 'people', p: [ 3.20, 3.15,  0.90], look: [-2.40, 2.55,  4.00], fov: 40 }
 ];
 
 function renderAt(t) {
@@ -503,6 +569,11 @@ function renderAt(t) {
 let TL = null;
 fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
+
+// every render decides the people's visibility from the camera that is about to draw them: a
+// figure that does not read as a person at the size it appears does not go in the frame
+const _render = renderer.render.bind(renderer);
+renderer.render = (sc, c) => { updatePeople(); _render(sc, c); };
 
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 window.renderAt = renderAt;
