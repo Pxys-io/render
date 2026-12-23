@@ -316,17 +316,60 @@ const buildingsReady = Promise.all([
   ASSETS.bldA3 = place(a,  16.0, 5.6,  Math.PI, 2.10);
   ASSETS.bldC3 = place(c,  -1.6, 10.6, Math.PI, 2.20);
   ASSETS.bldA4 = place(a,   6.8, 10.9, Math.PI, 2.35);
+  // the back of the street: without these the camera sees open sea behind the town on the left,
+  // which a harbour front cannot have
+  ASSETS.bldC4 = place(c, -17.0, 11.8, Math.PI, 2.45);
+  ASSETS.bldA5 = place(a, -21.5, 13.4, Math.PI, 2.30);
+  ASSETS.bldC5 = place(c, -10.2, 13.2, Math.PI, 2.35);
+  ASSETS.bldA6 = place(a, -24.0, 9.5,  Math.PI, 2.25);
 
   return true;
 }).catch(e => { console.error('BUILDING LOAD FAILED', e); return false; });
+
+// ---------------------------------------------------------------- people
+// A Kenney blocky character from the Starter-Kit-3D-Platformer GitHub mirror: legs, torso and arms
+// as separate parts, one colormap, no rig needed for two people standing on a quay. 1.70 m tall,
+// which is what makes the ships and the bollards read at their real size.
+const peopleReady = loadGLTF('/films/the-seventh-boat/assets/character/character.glb').then((g) => {
+  // the kit character carries an antenna; a harbour town at dusk wants a hood, not an aerial, so
+  // that part is dropped and the height is measured on what is left
+  g.scene.traverse(o => { if (/antenna/i.test(o.name || '')) o.visible = false; });
+  const bb0 = new THREE.Box3().setFromObject(g.scene);
+  const k = 1.78 / bb0.getSize(new THREE.Vector3()).y;
+  const put = (x, z, ry, kk, coat) => {
+    const m = g.scene.clone(true);
+    m.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      if (coat) {
+        o.material = o.material.clone();
+        o.material.color = new THREE.Color(coat);
+        o.material.roughness = 0.92; o.material.metalness = 0.0;
+        o.material.needsUpdate = true;
+      }
+    });
+    m.scale.setScalar(kk);
+    const bb = new THREE.Box3().setFromObject(m);
+    m.position.set(x, 1.60 - bb.min.y, z); m.rotation.y = ry;
+    scene.add(m); return m;
+  };
+  ASSETS.personA = put(-3.15, 3.05, Math.PI * 0.94, k, 0x4e5a66);          // at the edge, facing the water
+  ASSETS.personB = put(-2.05, 4.15, Math.PI * 0.18, k * 0.97, 0x6b5641);   // behind him, turned
+  return true;
+}).catch(e => { console.error('PEOPLE LOAD FAILED', e); return false; });
 
 // ---------------------------------------------------------------- light
 scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
 // the last of the day is behind the camera's left, so the town face keeps a little of it: without
 // this the brick row is a silhouette and reads as untextured boxes again
-const townFill = new THREE.DirectionalLight(0x9fb6d4, 0.75);
+const townFill = new THREE.DirectionalLight(0x9fb6d4, 1.15);
 townFill.position.set(9, 10, -18); townFill.target.position.set(-2, 2.5, 5);
 scene.add(townFill); scene.add(townFill.target);
+// the left edge was going to dead black: a second, weaker sky fill from that side, aimed at the
+// buildings the main fill cannot see
+const edgeFill = new THREE.DirectionalLight(0x8fa8c8, 0.55);
+edgeFill.position.set(-18, 6, -8); edgeFill.target.position.set(-15, 2.5, 7);
+scene.add(edgeFill); scene.add(edgeFill.target);
 const dusk = new THREE.DirectionalLight(0xffa968, 1.35);
 dusk.position.set(-28, 6, -34); dusk.target.position.set(0, 0, 0);
 dusk.castShadow = true; dusk.shadow.mapSize.set(2048, 2048);
@@ -400,7 +443,7 @@ function buildSternLamps() {
     STERN.push({ ship, obj: L, light, lift: -bb2.min.y });
   }
 }
-Promise.all([assetReady, shipReady, buildingsReady]).then((r) => {
+Promise.all([assetReady, shipReady, buildingsReady, peopleReady]).then((r) => {
   buildSternLamps();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
 });
