@@ -1,0 +1,257 @@
+THE TOW
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: two boats on flat water, one towing the other, the tow rope slack between them.
+CAPTIONS: 33 lines, longest 73 characters, every one inside three lines at the shipped size.
+Narration: 361 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A harbour where no boat comes in alone - if yours cannot make it, somebody comes out for you,
+unasked, and says nothing while he does it. A boy of fourteen is towed in and is ashamed of it, and
+works out twenty years later that the silence was the other half of the tow.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the harbour, the mouth and the water (EXISTS); two boats on
+the water, one alongside the other (EXISTS); the quay and the berths (EXISTS); the point outside the
+mouth (EXISTS). NEW: nothing at all - no new location and no new state. It shoots in the existing
+dusk and day states, which makes it the cheapest film on the slate. Cost: 30 to 90 minutes of
+location work plus the cut.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: no boat comes into
+the harbour alone, and if yours cannot make it, somebody comes out for you.
+
+WHAT IS WITHHELD, AND WHEN IT ARRIVES: nothing supernatural and no hidden rule. What is withheld is
+why the man who tows you says nothing, and the answer is that being towed is humiliation, so the
+silence is the kindness - a word from him would have made it worse. The audience must work this out
+before the narrator does: he tows a boat himself in beat 15 and says nothing, and only in beat 17,
+back at his own mooring, does he understand what he was doing.
+
+THE SILENCE, AS BEATS: beat 6 is the man saying nothing, shown as a man coiling a rope with his back
+half turned, and the boy waiting for a word that does not come. Beat 8 is the boy's shame, alone, on
+his own quay, afterwards. Beat 15 is the narrator saying nothing to a stranger, in exactly the same
+posture as beat 6, and it is the same shot recomposed. Beat 17 is him understanding it. The film's
+argument is carried by those four beats and the narration is not allowed to explain any of them
+before beat 17.
+
+STRUCTURE: the rule (1-3) / the engine, the tide, the tow (4-8) / the silence, and the shame (9-13) /
+twenty years (14-17) / he tows a boat himself, and says nothing (18-22) / what the silence was
+(23-26) / the life after, and the wish to be the boy again (27-33).
+
+NOTE: nothing bad happens to anybody in this film and nobody is punished. The engine failure is
+ordinary, the sea is flat, and the only weather is a cold evening. The two tow shots - beat 5 and
+beat 15 - must be the same composition from the same height, so the audience recognises the second
+one as the first one with the men changed. Nobody speaks on screen; every silence is a shot of a man
+not speaking.
+
+--- narration.txt (this is the read, one line = one caption) ---
+No boat comes into our harbour alone.
+If yours cannot make it, somebody comes out for you.
+Nobody asks. It is the way the harbour works.
+I was fourteen, out with my uncle, when the engine went.
+We drifted, and the tide turned, and we began to go out.
+My uncle got the oars out, and it made no difference.
+Then a boat came out of the harbour mouth. I did not know her.
+She came alongside and the man threw us a line and we made it fast.
+He did not say anything.
+He towed us in and put us on our own berth and went back out.
+My uncle did not thank him either.
+I was ashamed. I was fourteen and I was ashamed of being towed.
+That is what being towed is. A man seeing you cannot do a thing.
+I did not understand the rest of it for twenty years.
+I have a boat of my own now, and go out most days.
+Two winters ago I saw a boat in trouble off the point.
+Her engine was going and she was not.
+I went out for her.
+I came alongside and threw them a line and they made it fast.
+I did not say anything.
+I towed them in and put them on a berth and went back out.
+It was not until I was back at my mooring that I knew.
+The man who towed me did not keep quiet because he was a hard man.
+He kept quiet because I was fourteen and ashamed.
+A word from him would have made it worse.
+He gave me the tow and the dignity, and the second one by saying nothing.
+So that is what the silence is. It is the other half of the tow.
+I have towed eleven boats in since.
+I have been thanked for none of them, and did not want to be.
+And I find myself hoping, some mornings, that my engine will go.
+Not because I want help.
+Because I would like to be the boy for an hour.
+And I would like it to be a man who says nothing.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  tw_rule        8.0s  subject: pt:0,0.6,0     two boats on flat water, one towing the other, the rope
+                                               slack between them - the image, and the film opens on it
+  tw_mouth       6.0s  subject: street        the harbour mouth, boats coming and going, ordinary
+  tw_engine      7.0s  subject: pt:0,0.6,0     the uncle's boat, the engine dead, the oars coming out
+  tw_drift       6.0s  subject: pt:0,0.6,0     drifting, the tide turning, the harbour getting further away
+  tw_tow         9.0s  subject: pt:0,0.6,0     a stranger alongside, a line thrown, made fast, the tow
+                                               beginning, the rope coming up out of the water
+  tw_silence     7.0s  subject: pt:0,0.6,0     THE FIRST SILENCE: the man coiling his rope with his back
+                                               half turned, and the boy waiting for a word that does not come
+  tw_berth       6.0s  subject: pt:0,0.6,0     put on their own berth, the stranger going back out
+  tw_shame       6.0s  subject: narrator      THE SHAME: the boy alone on the quay afterwards, hands in
+                                               his pockets, not looking at anybody
+  tw_years       6.0s  subject: narrator      the man he became, his own boat, the mouth, most days
+  tw_point       6.0s  subject: pt:0,0.6,0     a boat in trouble off the point, her engine going nowhere
+  tw_go          6.0s  subject: narrator      he takes his own boat out for her
+  tw_line        7.0s  subject: pt:0,0.6,0     alongside, the line thrown, the stranger making it fast
+  tw_quiet       6.0s  subject: narrator      he says nothing, and his hands go on with the rope
+  tw_back        6.0s  subject: pt:0,0.6,0     towing them in, putting them on a berth, going back out
+  tw_same        7.0s  subject: pt:0,0.6,0     THE SECOND SILENCE: the same composition as tw_silence,
+                                               same height, same lens, the narrator in the other boat
+  tw_mooring     6.0s  subject: narrator      back at his own mooring, the rope in his hands
+  tw_knew        7.0s  subject: narrator      he understands, and the film does not let him say it yet
+  tw_dignity     6.0s  subject: pt:0,0.6,0     the two boats again, the slack rope, the water between
+  tw_eleven      6.0s  subject: narrator      eleven boats since, the quay, the berths, the years
+  tw_hope        7.0s  subject: narrator      a morning on his own boat, the engine, the wish
+  tw_last        6.0s  subject: narrator      the last line, the mouth, the water, the man
+
+  Total: 21 beats, 137.0s of beat time (2:17). Beats tw_silence and tw_same are the same shot: the
+  audience must recognise the second as the first with the men changed, which is how they get the
+  answer before the narration gives it.
+
+--- shots.json: 94 shots, 1.20-1.60s each, cut from the beats above ---
+Beat 1  tw_rule        8.0s  subject: pt:0,0.6,0
+  001  1.60  pt         two boats on flat water, one ahead of the other, from the side
+  002  1.60  pt         the tow rope between them, dipping into the water, slack
+  003  1.60  pt         the rope coming up out of the water and taut again
+  004  1.60  pt         the towing boat's stern, the man's back, the rope over it
+  005  1.60  pt         both boats in one frame, small, the water flat to the horizon
+
+Beat 2  tw_mouth       6.0s  subject: street
+  006  1.50  street     the harbour mouth from the quay, a boat going out
+  007  1.50  street     another boat coming in, the gap between the piers
+  008  1.50  street     the quay, the berths, men working, ordinary
+  009  1.50  street     the mouth again, the sea beyond, grey and calm
+
+Beat 3  tw_engine      7.0s  subject: pt:0,0.6,0
+  010  1.40  pt         the engine box open, the uncle's hands in it
+  011  1.40  pt         the propeller shaft not turning, the water behind
+  012  1.40  pt         the oars coming out of the locks
+  013  1.40  pt         the blades going into the water, the boat barely moving
+  014  1.40  pt         the uncle at the oars, his shoulders, the harbour behind him
+
+Beat 4  tw_drift       6.0s  subject: pt:0,0.6,0
+  015  1.50  pt         the water moving past the hull, the boat sideways to it
+  016  1.50  pt         the harbour getting further away, the town small
+  017  1.50  pt         the oars, the blades, the wash not reaching the shore
+  018  1.50  pt         the mouth behind them, the sea in front
+
+Beat 5  tw_tow         9.0s  subject: pt:0,0.6,0
+  019  1.50  pt         a boat coming out of the mouth towards them
+  020  1.50  pt         her bow, her gunwale, a man standing at the stern
+  021  1.50  pt         she comes alongside, the two hulls close
+  022  1.50  pt         a line thrown across, caught
+  023  1.50  pt         the line made fast on a cleat
+  024  1.50  pt         the rope coming up out of the water, taut, the tow beginning
+
+Beat 6  tw_silence     7.0s  subject: pt:0,0.6,0
+  025  1.40  pt         THE FIRST SILENCE: the man coiling his rope, back half turned
+  026  1.40  pt         his hands on the rope, his head down
+  027  1.40  pt         the boy in frame, waiting, his mouth not opening
+  028  1.40  pt         the man not turning round
+  029  1.40  pt         the two of them in one frame, the water between the boats
+
+Beat 7  tw_berth       6.0s  subject: pt:0,0.6,0
+  030  1.50  pt         the boats coming to the quay, the berth, the bollard
+  031  1.50  pt         the line taken off, thrown back
+  032  1.50  pt         the stranger's boat turning, going back out
+  033  1.50  pt         her stern, her wake, the mouth beyond
+
+Beat 8  tw_shame       6.0s  subject: narrator
+  034  1.50  narrator   the boy alone on the quay, hands in his pockets
+  035  1.50  narrator   he looks at the stones, not at anybody
+  036  1.50  narrator   men passing behind him, not stopping
+  037  1.50  narrator   he walks up the quay on his own
+
+Beat 9  tw_years       6.0s  subject: narrator
+  038  1.50  narrator   the man he became, stepping aboard his own boat
+  039  1.50  narrator   the boat's name on the transom, his hand on the rail
+  040  1.50  narrator   he takes her out through the mouth
+  041  1.50  narrator   the harbour behind him, small, the water ahead
+
+Beat 10 tw_point       6.0s  subject: pt:0,0.6,0
+  042  1.50  pt         a boat off the point, low, not moving
+  043  1.50  pt         her stern, the water behind her still
+  044  1.50  pt         a man on her deck, looking at the engine
+  045  1.50  pt         the point, the swell, the boat drifting
+
+Beat 11 tw_go          6.0s  subject: narrator
+  046  1.50  narrator   the narrator turning his own boat's wheel
+  047  1.50  narrator   the bow coming round towards the point
+  048  1.50  narrator   his hand on the throttle, the water going past
+  049  1.50  narrator   the other boat getting larger in the frame
+
+Beat 12 tw_line        7.0s  subject: pt:0,0.6,0
+  050  1.40  pt         his boat coming alongside, the two hulls close
+  051  1.40  pt         a line thrown across
+  052  1.40  pt         a stranger's hands catching it
+  053  1.40  pt         the line made fast, the rope pulled tight
+  054  1.40  pt         the tow rope coming up out of the water
+
+Beat 13 tw_quiet       6.0s  subject: narrator
+  055  1.50  narrator   the narrator at his own stern, his back half turned
+  056  1.50  narrator   his hands on the rope, his head down
+  057  1.50  narrator   the stranger waiting in the other boat
+  058  1.50  narrator   the narrator not turning round
+
+Beat 14 tw_back        6.0s  subject: pt:0,0.6,0
+  059  1.50  pt         towing her in, the harbour mouth ahead
+  060  1.50  pt         the berth, the bollard, the line taken off
+  061  1.50  pt         the other boat made fast
+  062  1.50  pt         the narrator's boat turning, going back out
+
+Beat 15 tw_same        7.0s  subject: pt:0,0.6,0
+  063  1.40  pt         THE SECOND SILENCE, the same composition as shot 025: the same height, the
+                         same lens, the same half-turned back, the same coiled rope, the narrator
+                         where the stranger was
+  064  1.40  pt         his hands on the rope, his head down
+  065  1.40  pt         the stranger in frame, waiting, his mouth not opening
+  066  1.40  pt         the narrator not turning round
+  067  1.40  pt         the two of them in one frame, the water between the boats
+
+Beat 16 tw_mooring     6.0s  subject: narrator
+  068  1.50  narrator   back at his own mooring, the rope in his hands
+  069  1.50  narrator   he sits on the stern, the harbour round him
+  070  1.50  narrator   the rope coiled at his feet
+  071  1.50  narrator   he looks across at the berth where he put her
+
+Beat 17 tw_knew        7.0s  subject: narrator
+  072  1.40  narrator   he sits still, the water, the boats
+  073  1.40  narrator   he looks at his own hands
+  074  1.40  narrator   he looks back at the berth, then at the mouth
+  075  1.40  narrator   he stands up slowly
+  076  1.40  narrator   the mooring, the man, the harbour at dusk
+
+Beat 18 tw_dignity     6.0s  subject: pt:0,0.6,0
+  077  1.50  pt         two boats on flat water, the rope slack between them
+  078  1.50  pt         the rope dipping into the water
+  079  1.50  pt         the rope coming taut again
+  080  1.50  pt         the water between the hulls, the reflections
+
+Beat 19 tw_eleven      6.0s  subject: narrator
+  081  1.50  narrator   the quay, the berths, the boats, the years
+  082  1.50  narrator   the man walking the quay, the men he passes
+  083  1.50  narrator   a hand raised to him, and his own raised back
+  084  1.50  narrator   the mouth, the water, the ordinary day
+
+Beat 20 tw_hope        7.0s  subject: narrator
+  085  1.40  narrator   a morning on his own boat, the engine cover open
+  086  1.40  narrator   he looks at the engine, then at the mouth
+  087  1.40  narrator   his hand on the throttle, not turning it
+  088  1.40  narrator   the water, the harbour, the boats going out
+  089  1.40  narrator   the man standing in his own boat, waiting
+
+Beat 21 tw_last        6.0s  subject: narrator
+  090  1.20  narrator   the mouth from the water, the two piers
+  091  1.20  narrator   the man at his stern, the rope, the water
+  092  1.20  narrator   a boat going out ahead of him
+  093  1.20  narrator   the mouth, the water, the boat, the man
+  094  1.20  narrator   the tow rope coiled at his feet
+
+  Shots: 94. Total 137.0s of shot time (2:17), every shot inside 1.20-1.60s. Narration is 361
+  words, 2:17 at the house pace, so picture and voice end together. No camera move. Shot 063 is
+  shot 025 recomposed with the men changed, and that is the only place the film explains itself.

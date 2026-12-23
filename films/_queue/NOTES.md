@@ -1,6 +1,6 @@
 # the queue: what each film needs from the set
 
-Six films, two lighting states (dark and day), no new location family in any of them. The set is
+Seven films, two lighting states (dark and day), no new location family in any of them. The set is
 the only thing between the boat film and a queue that could run for a week.
 
 Kept here because downloads are temporary and the queue is not. Specs are the .txt files beside this.
@@ -13,6 +13,7 @@ Nothing here moves ahead of the-seventh-boat.
 | THE OARS AT NIGHT | harbour at night, the boat with one lamp, the quay head, the house at night | the same dark state as THE CURTAIN, built so that every berth in frame has something that could be making an oar sound and nothing that is: a halyard against a mast, a fender between hulls, water under a pontoon | not started |
 | THE WATER IN THE BOOTS | the house and the quay only | a wet-floor and salt-bloom pass on the kitchen, priced with the house and not as its own thing: water as a skin on boards, a joint, a bloom on plaster, always shot low and close, no flood | not started |
 | THE FIRST FISH | the harbour and the quay | the day state only | not started |
+| THE TOW | harbour, mouth, water, two boats alongside, the quay, the point outside the mouth | nothing new: shoots in the dusk and day states that exist. It is the film that could go straight after the boat film with nothing built. | not started |
 | THE FOG | the harbour, the harbour mouth, the water, the boat in fog, the house and kitchen | fog as a **fixed edge, drift off**: a clean straight edge at the harbour mouth that can be placed and held and is the same at the start and the end, camera never inside it; and a **named cast config** for the father so the same man reads as the same man across a fifty year gap (same coat, boots, age) without a line pointing at it | not started |
 
 ## The two that are cast-module work, not set work
@@ -20,3 +21,12 @@ Nothing here moves ahead of the-seventh-boat.
 - A named, reusable character config, so "the same man" is one entry in `films/_shared/characters.js`
   and not a set of values retyped per film. Every story with a return in it needs this.
 - The fog state is an edge parameter, not a volume that drifts.
+
+## A requirement on the beat sheet format, from THE TOW
+
+Shot 063 is written as shot 025 recomposed: same height, same lens, same half-turned back, same coiled
+rope, with the two men swapped. The audience is meant to recognise the second silence as the first one.
+So the beat sheet has to be able to say **"this shot is that shot again"** and the builder has to honour
+it, or the film loses the thing its ending depends on. That is a template requirement, not a note on one
+film: a beat entry needs an optional `again: <shot number>` that copies the rig, the lens and the subject
+placement from the named shot and changes only what the beat names.
