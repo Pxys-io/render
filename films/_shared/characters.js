@@ -88,7 +88,7 @@ export function createCharacter(THREE, cfg = {}) {
   const cloth = c.clothes;
   if (cloth.type === 'jumper') {
     // a heavy knit: a box over the torso, a rolled collar, and a rib at the hem
-    torso.add(box(TORSO_W * 1.10, TORSO_H * 0.94, TORSO_D * 1.14, clothMat, 0, TORSO_H * 0.50, 0));
+    torso.add(box(TORSO_W * 1.02, TORSO_H * 0.94, TORSO_D * 1.10, clothMat, 0, TORSO_H * 0.50, 0));
     torso.add(box(TORSO_W * 1.02, 0.06 * k, TORSO_D * 1.06, cloth2Mat, 0, TORSO_H * 0.06, 0));
     const collar = new THREE.Mesh(new THREE.TorusGeometry(TORSO_W * 0.24, 0.028 * k, 6, 14), cloth2Mat);
     collar.rotation.x = Math.PI / 2; collar.position.set(0, TORSO_H * 0.99, 0);
@@ -99,9 +99,9 @@ export function createCharacter(THREE, cfg = {}) {
     // middle of a dark slab reads as a necktie, which is what the first pass looked like.
     const coatH = TORSO_H * 1.55, coatMid = TORSO_H * 0.30;
     torso.add(box(TORSO_W * 1.14, coatH, TORSO_D * 1.16, clothMat, 0, coatMid, 0));
-    torso.add(box(TORSO_W * 0.22, TORSO_H * 0.62, 0.02 * k, cloth2Mat, 0, TORSO_H * 0.72, TORSO_D * 0.585)); // shirt
+    torso.add(box(TORSO_W * 0.46, TORSO_H * 0.60, 0.02 * k, cloth2Mat, 0, TORSO_H * 0.72, TORSO_D * 0.585)); // shirt
     for (const sgn of [-1, 1]) {   // the coat's own front, standing proud of the shirt with a gap
-      torso.add(box(TORSO_W * 0.40, coatH * 0.98, 0.035 * k, clothMat, sgn * TORSO_W * 0.36, coatMid, TORSO_D * 0.60));
+      torso.add(box(TORSO_W * 0.32, coatH * 0.98, 0.035 * k, clothMat, sgn * TORSO_W * 0.43, coatMid, TORSO_D * 0.60));
     }
     torso.add(box(TORSO_W * 0.88, TORSO_H * 0.15, TORSO_D * 1.04, cloth2Mat, 0, TORSO_H * 1.00, 0));       // collar
     torso.add(box(TORSO_W * 1.16, 0.05 * k, TORSO_D * 1.18, cloth2Mat, 0, coatMid - coatH / 2 + 0.025 * k, 0)); // hem
@@ -145,7 +145,7 @@ export function createCharacter(THREE, cfg = {}) {
     const pivot = new THREE.Group();
     // the garment's own half-width decides where the shoulder is: an arm inside the garment is not
     // an arm, it is a hand hanging under a slab
-    const GIRTH = { jumper: 0.55, coat: 0.57, apron: 0.53, dress: 0.52 };
+    const GIRTH = { jumper: 0.51, coat: 0.57, apron: 0.53, dress: 0.52 };
     const halfG = TORSO_W * (GIRTH[cloth.type] || 0.52);
     pivot.position.set(sgn * (halfG + ARM_W * 0.46), shoulderY, 0);
     // the sleeve runs to the wrist and the hand continues out of it: no pale box hanging in air
@@ -201,9 +201,9 @@ export function createCharacter(THREE, cfg = {}) {
     head.add(box(HEAD_W * 0.90, 0.05 * k, 0.04 * k, hairMat, 0, HEAD_H * 0.36, HEAD_D * 0.50));
   } else if (hairStyle === 'cap') {
     // a flat cap: crown, band and a brim over the eyes
-    head.add(box(HEAD_W * 1.10, 0.09 * k, HEAD_D * 1.10, hairMat, 0, HEAD_H * 0.46, 0));
-    head.add(box(HEAD_W * 1.12, 0.05 * k, HEAD_D * 1.12, mat(0x2a2622, 0.95), 0, HEAD_H * 0.38, 0));
-    head.add(box(HEAD_W * 0.96, 0.02 * k, HEAD_D * 0.34, hairMat, 0, HEAD_H * 0.36, HEAD_D * 0.58));
+    head.add(box(HEAD_W * 1.03, 0.085 * k, HEAD_D * 1.03, hairMat, 0, HEAD_H * 0.46, 0));
+    head.add(box(HEAD_W * 1.05, 0.045 * k, HEAD_D * 1.05, mat(0x2a2622, 0.95), 0, HEAD_H * 0.385, 0));
+    head.add(box(HEAD_W * 0.90, 0.018 * k, HEAD_D * 0.24, hairMat, 0, HEAD_H * 0.372, HEAD_D * 0.56));
   }
 
   // ---- face: a different arrangement per character and per state
