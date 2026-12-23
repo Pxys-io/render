@@ -1,0 +1,29 @@
+# the-seventh-boat narration, voice Zubenelgenubi, 24 kHz mono
+# line NN = one narration line, trimmed of leading and trailing silence, 60 ms pad kept
+
+line	duration_s
+line01.wav	5.132
+line02.wav	1.372
+line03.wav	7.874
+line04.wav	7.821
+line05.wav	11.301
+line06.wav	5.080
+line07.wav	5.825
+line08.wav	8.437
+line09.wav	8.664
+line10.wav	11.697
+line11.wav	6.631
+line12.wav	10.356
+line13.wav	4.745
+line14.wav	6.612
+line15.wav	13.612
+line16.wav	6.154
+line17.wav	4.768
+line18.wav	8.372
+line19.wav	5.599
+line20.wav	4.878
+line21.wav	7.063
+line22.wav	8.267
+
+sum_of_lines	160.262
+continuous_read	136.040
