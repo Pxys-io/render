@@ -135,19 +135,45 @@ for (let i = -6; i <= 6; i++) {
   box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
 }
 
-// a few harbour buildings on the land side, so the quay has a town behind it
-const houseMat = [0x6d5b4e, 0x7a6a58, 0x5f5348, 0x86715c];
+// the harbour town: gable roofs, chimneys and a grid of windows, some lit. A block with one window
+// reads as a block; a roof and four windows read as a house even at dusk.
+const WALLS = [0x6d5b4e, 0x7a6a58, 0x5f5348, 0x86715c, 0x71604f];
+const ROOFS = [0x3a3230, 0x453a34, 0x33302e];
+const litWin = new THREE.MeshBasicMaterial({ color: 0xffca86 });
+const darkWin = new THREE.MeshStandardMaterial({ color: 0x1d222a, roughness: 0.35, metalness: 0.2 });
+function house(x, z, w, h, d, seed) {
+  const g = new THREE.Group();
+  const wallMat = new THREE.MeshStandardMaterial({ color: WALLS[seed % WALLS.length], roughness: 0.94 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+  body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
+  // gable roof: a prism the length of the house, ridge along x
+  const roofMat = new THREE.MeshStandardMaterial({ color: ROOFS[seed % ROOFS.length], roughness: 0.9 });
+  const rh = 1.0 + (seed % 3) * 0.35;
+  const shape = new THREE.Shape();
+  shape.moveTo(-d / 2 - 0.18, 0); shape.lineTo(d / 2 + 0.18, 0); shape.lineTo(0, rh); shape.lineTo(-d / 2 - 0.18, 0);
+  const roofGeo = new THREE.ExtrudeGeometry(shape, { depth: w + 0.3, bevelEnabled: false });
+  const roof = new THREE.Mesh(roofGeo, roofMat);
+  roof.rotation.y = Math.PI / 2; roof.position.set(-(w + 0.3) / 2, h, 0);
+  roof.castShadow = true; g.add(roof);
+  // chimney, offset so the roofs do not look stamped
+  const chim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.9 + (seed % 2) * 0.4, 0.34), roofMat);
+  chim.position.set(w * 0.28, h + rh * 0.55, d * 0.18); chim.castShadow = true; g.add(chim);
+  // windows: two rows of three on the face that looks at the water
+  const rows = h > 5 ? 3 : 2;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < 3; c++) {
+    const lit = ((seed * 7 + r * 3 + c * 5) % 4) === 0;
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.86), lit ? litWin : darkWin);
+    win.position.set(-w / 2 + 0.9 + c * (w - 1.8) / 2, 1.6 + r * 1.5, -d / 2 - 0.02);
+    g.add(win);
+    if (lit) { const l = new THREE.PointLight(0xffca86, 0.9, 3.2, 2);
+      l.position.set(win.position.x, win.position.y, win.position.z - 0.25); g.add(l); }
+  }
+  g.position.set(x, 0, z); g.name = 'house' + seed;
+  scene.add(g); return g;
+}
 for (let i = 0; i < 9; i++) {
-  const w = 3 + Math.random() * 3, h = 4 + Math.random() * 4, d = 3 + Math.random() * 2;
-  const m = box(w, h, d, new THREE.MeshStandardMaterial({ color: houseMat[i % 4], roughness: 0.95 }),
-    -18 + i * 4.6, h / 2 + 1.6, 8 + Math.random() * 4);
-  m.name = 'house';
-  // one lit window each, so the town is awake
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9),
-    new THREE.MeshBasicMaterial({ color: 0xffca86 }));
-  win.position.set(-18 + i * 4.6 + (Math.random() - 0.5) * w * 0.5, h * 0.55 + 1.6, 8 + Math.random() * 4 - d / 2 - 0.02);
-  win.name = 'window';
-  scene.add(win);
+  const w = 3.4 + (i % 3) * 0.9, h = 4.2 + ((i * 5) % 4) * 0.9, d = 3.4 + (i % 2) * 1.1;
+  house(-18 + i * 4.7, 8.5 + (i % 3) * 1.6, w, h, d, i);
 }
 
 // ---------------------------------------------------------------- the boats
@@ -207,6 +233,23 @@ function boat(len, beam) {
   blade.position.set(beam * 0.12 + len * 0.42, 0.50, -len * 0.04); g.add(blade);
   const th = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.6, 0.24, len * 0.2), dark);
   th.position.set(0, 0.34, -len * 0.34); g.add(th);
+  // floorboards, laid across the hull
+  for (let k = -3; k <= 3; k++) {
+    const bd = new THREE.Mesh(new THREE.BoxGeometry(beam * 0.72, 0.03, 0.16), wood);
+    bd.position.set(0, 0.34, k * len * 0.11); bd.receiveShadow = true; g.add(bd);
+  }
+  // a rope coil in the bow and a bucket by the stern thwart: two objects that say someone works here
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.045, 8, 18),
+    new THREE.MeshStandardMaterial({ color: 0x8a7a5c, roughness: 0.95 }));
+  coil.rotation.x = Math.PI / 2; coil.position.set(0.04, 0.38, len * 0.30); coil.castShadow = true; g.add(coil);
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.10, 0.20, 12), dark);
+  bucket.position.set(-beam * 0.16, 0.44, -len * 0.20); bucket.castShadow = true; g.add(bucket);
+  // a short mast with the sail furled along the boom, which is what a boat at dusk actually shows
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len * 0.55, 8), wood);
+  boom.rotation.z = Math.PI / 2; boom.position.set(0, 1.05, -len * 0.10); g.add(boom);
+  const furl = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, len * 0.5, 10),
+    new THREE.MeshStandardMaterial({ color: 0x6b6152, roughness: 0.98 }));
+  furl.rotation.z = Math.PI / 2; furl.position.set(0, 1.12, -len * 0.10); furl.castShadow = true; g.add(furl);
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.2, 8), wood);
   mast.position.set(0, 1.35, -len * 0.05); g.add(mast);
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10),
@@ -267,7 +310,7 @@ scene.add(dusk); scene.add(dusk.target);
 const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
-  { name: 'quayLamp',    subj: 'lamp',   p: [-1.40, 0.85, -3.20], look: [-1.40, 5.30,  2.50], fov: 34 }
+  { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 }
 ];
 
 function renderAt(t) {
