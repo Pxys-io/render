@@ -1,0 +1,242 @@
+THE WATER IN THE BOOTS
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: water running out of a pair of boots on a kitchen floor and spreading, and nobody in the room.
+CAPTIONS: 31 lines, longest 83 characters, every one inside three lines at the shipped size.
+Narration: 362 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A house on the quay where you empty your boots on the step before you come in, because
+whatever the harbour put in them goes back where it came from and whatever you carry in, the house
+keeps. A boy of fifteen comes in with both boots full on the night his mother gets worse, and the
+house never dries out again.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the quay at night and the steps (EXISTS); the house interior,
+the step, the kitchen floor, the wall by the door (EXISTS); the boots (EXISTS, a prop); the quay in
+daylight for the years between (EXISTS). NEW: nothing. It uses the dark state that The Curtain and
+The Oars at Night already need, and nothing else. Cost: 30 to 90 minutes of location work plus the
+cut, and the location work is a wet-floor and salt-bloom pass on the kitchen.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: you empty your boots
+on the step, outside, before you come into the house.
+
+THE REAL RULE (withheld until beat 17, and arrived at by an action he performs without understanding
+it): water finds its level. The harbour does not come into a house. It comes to meet what you carried
+in, and it keeps coming until the house and the harbour are the same thing. That is why the boots go
+out on the step: not to keep the sea out, but to give it back the little of itself you took. A house
+that keeps it is a house the sea has a claim on, and the claim is paid one pair of boots at a time.
+
+STRUCTURE: the rule, and where it comes from (1-5) / the winter, and the night he carried it in (6-9)
+/ the water that will not dry (10-13) / the mother, and the doctor who is confidently wrong (14-17) /
+the years, and the habit he does not understand (18-22) / the salt, and the last line (23-31).
+
+NOTE: the water is never a flood and never a wave. It is a skin of water over a floor, a wet joint in
+a board, a white bloom on plaster at waist height, and it is shot low and close. The house is never
+shown from outside in a storm. The horror is that a kitchen is wet and stays wet, and that a man
+cannot remember taking his own boots off. The doctor is a plain, kind, unremarkable man and the film
+must not make him a fool - he is right about everything except the water, and his son says the same
+thing years later in the same words, which is the joke and the horror at once.
+
+--- narration.txt (this is the read, one line = one caption) ---
+You empty your boots on the step before you come into the house.
+Not on the mat. On the step, outside, and you turn them upside down and knock them.
+Whatever the harbour put in them goes back where it came from.
+Whatever you carry in, the house keeps.
+That is what my grandmother said, and her mother before her.
+I was fifteen the winter my mother was ill.
+I was out before light and back after dark.
+The coal, the doctor's bag, the water for the wash.
+The night she got worse I came in with both boots full and did not stop.
+I put the coal down and went up to her.
+In the morning there was water on the kitchen floor.
+Not a puddle. A skin of it, right to the walls.
+I mopped it up. It was back by the evening.
+It found the line of the boards and it followed it, room by room.
+My mother got worse.
+The doctor came and stood in the kitchen and said it was the damp.
+He said it kindly. He was a plain man and he believed it.
+She died in the spring, and I sold the boat, and I stayed in the house.
+I did not think about the boots. Nobody thinks about the boots.
+But I started emptying them on the step.
+Then I started emptying them twice.
+Then I caught myself on the step with them in my hand, and no memory of it.
+I have not been in the sea since I was fifteen.
+And the water that comes out of them is salt.
+The kitchen floor has lifted. The boards are open at the joints.
+There is a white bloom on the wall by the door, waist high, and it grows.
+The house smells of the harbour on a hot day.
+The doctor's son came to look at it and said it was the damp.
+He said it the way his father said it.
+So I empty my boots on the step every night, and then I empty them again.
+And in the morning there is water on the floor, and it is the sea's.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  wb_rule        8.0s  subject: pt:0,0.05,0    boots on the step, outside, turned upside down
+  wb_why         7.0s  subject: pt:0,0.05,0    the water coming out of them onto the step and running away
+  wb_quay        6.0s  subject: pt:0,0.6,0     the harbour at night, the water, the quay steps
+  wb_winter      6.0s  subject: narrator      the boy at fifteen coming up the steps, coal sack, bag
+  wb_night       7.0s  subject: narrator      the night he does not stop: both boots full, straight in
+  wb_floor       7.0s  subject: pt:0,0.05,0    morning: a skin of water over the kitchen floor, low and close
+  wb_mop         6.0s  subject: narrator      he mops it up, wrings the cloth, the floor wet behind him
+  wb_back        6.0s  subject: pt:0,0.05,0    the evening: the water back, following the line of the boards
+  wb_doctor      7.0s  subject: doctor        he stands in the kitchen and says it is the damp
+  wb_mother      6.0s  subject: mother        she is in the bed, the room, the window, the winter light
+  wb_spring      6.0s  subject: narrator      the spring, the boat sold, the house kept
+  wb_step        7.0s  subject: pt:0,0.05,0    he empties his boots on the step, once, ordinary
+  wb_twice       6.0s  subject: pt:0,0.05,0    he empties them, and then empties them again
+  wb_caught      7.0s  subject: narrator      he is standing on the step with the boots in his hand and
+                                               does not remember taking them off
+  wb_salt        6.0s  subject: pt:0,0.05,0    the water out of the boots, close: it dries white on the stone
+  wb_boards      6.0s  subject: pt:0,0.05,0    the kitchen floor: joints open, boards lifted
+  wb_bloom       6.0s  subject: pt:0,0.9,0     the white bloom on the wall by the door, waist high
+  wb_smell       5.0s  subject: pt:0,0.9,0     the room, the window shut, the harbour light outside
+  wb_son         7.0s  subject: doctor        the doctor's son at the wall, saying what his father said
+  wb_again       7.0s  subject: pt:0,0.05,0    the step at night: the boots emptied, then emptied again
+  wb_last        7.0s  subject: pt:0,0.05,0    morning: water on the floor, the light on it, nobody there
+
+  Total: 21 beats, 136.0s of beat time (2:16).
+
+--- shots.json: 94 shots, 1.25-1.60s each, cut from the beats above ---
+Beat 1  wb_rule        8.0s  subject: pt:0,0.05,0
+  001  1.60  pt         the step outside the door, stone, worn in the middle
+  002  1.60  pt         a pair of boots set down on it, heels to the threshold
+  003  1.60  pt         a hand turning one upside down and knocking it
+  004  1.60  pt         water coming out of the boot onto the stone
+  005  1.60  pt         the boots the right way up again, the wet patch spreading on the step
+
+Beat 2  wb_why         7.0s  subject: pt:0,0.05,0
+  006  1.40  pt         the wet patch on the step, close, running to the edge
+  007  1.40  pt         the water going over the edge and down between the stones
+  008  1.40  pt         the stones below, dark where it has run, lighter where it has dried
+  009  1.40  pt         the step from the door, the boots, the harbour beyond
+  010  1.40  pt         the door mat, dry, inside the threshold
+
+Beat 3  wb_quay        6.0s  subject: pt:0,0.6,0
+  011  1.50  pt         the harbour at night from the steps, black water, one lamp
+  012  1.50  pt         the steps up from the quay, wet, weed at the bottom
+  013  1.50  pt         the water slapping the bottom step
+  014  1.50  pt         the quay, the boats, the town, the light in one window
+
+Beat 4  wb_winter      6.0s  subject: narrator
+  015  1.50  narrator   the boy at fifteen coming up the steps with a coal sack
+  016  1.50  narrator   the doctor's bag in his other hand, his shoulders up
+  017  1.50  narrator   he stops at the top of the steps and looks at the house
+  018  1.50  narrator   he goes in, the sack against the door frame
+
+Beat 5  wb_night       7.0s  subject: narrator
+  019  1.40  narrator   his boots, full, crossing the threshold
+  020  1.40  narrator   the mat under them, darkening
+  021  1.40  narrator   he puts the coal down, the bag on the table
+  022  1.40  narrator   he goes up the stairs, the wet prints behind him
+  023  1.40  narrator   the kitchen empty, the prints drying on the boards
+
+Beat 6  wb_floor       7.0s  subject: pt:0,0.05,0
+  024  1.40  pt         morning light on the kitchen floor, low and close
+  025  1.40  pt         a skin of water over the boards, the light in it
+  026  1.40  pt         the water at the wall, the skirting, the line it has made
+  027  1.40  pt         the floor from the door, the whole of it wet, the table standing in it
+  028  1.40  pt         a chair leg in the water, the ring round it
+
+Beat 7  wb_mop         6.0s  subject: narrator
+  029  1.50  narrator   he mops, both hands, from the far corner in
+  030  1.50  narrator   the cloth wrung out into a bucket
+  031  1.50  narrator   the floor behind him, drying pale
+  032  1.50  narrator   he stands with the bucket, the floor done, the room ordinary
+
+Beat 8  wb_back        6.0s  subject: pt:0,0.05,0
+  033  1.50  pt         the evening, the same floor, the water back
+  034  1.50  pt         the water in the joints of the boards, following a line
+  035  1.50  pt         the line of the boards running under the table and on
+  036  1.50  pt         the floor, wet edge to edge, the light low
+
+Beat 9  wb_doctor      7.0s  subject: doctor
+  037  1.40  doctor     he comes in with his bag and stands in the kitchen
+  038  1.40  doctor     he looks down at the floor and then at the ceiling
+  039  1.40  doctor     he says it, plainly, and puts his bag down
+  040  1.40  doctor     he crouches and puts his hand flat on the boards
+  041  1.40  doctor     he wipes his hand on his coat and goes up the stairs
+
+Beat 10 wb_mother      6.0s  subject: mother
+  042  1.50  mother     she is in the bed, the blanket, the winter light on the wall
+  043  1.50  mother     her hand on the blanket, the window behind
+  044  1.50  mother     the room from the door, the bed, the chair, the basin
+  045  1.50  mother     the window, the harbour out of it, grey
+
+Beat 11 wb_spring      6.0s  subject: narrator
+  046  1.50  narrator   the boat at her berth with a for-sale board on her rail
+  047  1.50  narrator   the man from up the coast handing over money
+  048  1.50  narrator   the boy, taller now, watching her go out
+  049  1.50  narrator   the house from the quay, one window, the door shut
+
+Beat 12 wb_step        7.0s  subject: pt:0,0.05,0
+  050  1.40  pt         boots on the step, the ordinary business of it
+  051  1.40  pt         a hand knocking one against the stone
+  052  1.40  pt         the water out, the step wet, the door open
+  053  1.40  pt         the boots carried in, set by the door
+  054  1.40  pt         the step, drying, the harbour beyond
+
+Beat 13 wb_twice       6.0s  subject: pt:0,0.05,0
+  055  1.50  pt         the same step, later, the same boots
+  056  1.50  pt         he empties them, and turns them, and empties them again
+  057  1.50  pt         nothing comes out the second time, and he does it anyway
+  058  1.50  pt         the boots set down, the step dry, the door
+
+Beat 14 wb_caught      7.0s  subject: narrator
+  059  1.40  narrator   the man on the step, boots in his hand, the door behind him
+  060  1.40  narrator   he looks at the boots, then at the door, then at the step
+  061  1.40  narrator   he stands there, his weight on one foot
+  062  1.40  narrator   he puts the boots down and goes in without them
+  063  1.40  narrator   the boots on the step, the door shut on them
+
+Beat 15 wb_salt        6.0s  subject: pt:0,0.05,0
+  064  1.50  pt         water on the stone, close, the salt in it catching the light
+  065  1.50  pt         the stone drying, a white edge left behind
+  066  1.50  pt         the white line on the step, following the joints
+  067  1.50  pt         the step from above, the salt white on the grey stone
+
+Beat 16 wb_boards      6.0s  subject: pt:0,0.05,0
+  068  1.50  pt         the kitchen floor, the joints open, the boards lifted
+  069  1.50  pt         a gap between two boards, dark underneath, water in it
+  070  1.50  pt         the floor from low down, the boards like a tide on a beach
+  071  1.50  pt         the table leg, the lifted board, the water in the gap
+
+Beat 17 wb_bloom       6.0s  subject: pt:0,0.9,0
+  072  1.50  pt         the wall by the door, plaster, waist high
+  073  1.50  pt         the white bloom, close, crystalline, spreading upward
+  074  1.50  pt         the edge of the bloom, the plaster going grey beneath it
+  075  1.50  pt         the wall, the bloom, the door frame, the step beyond
+
+Beat 18 wb_smell       5.0s  subject: pt:0,0.9,0
+  076  1.25  pt         the room, the window shut, the light on the table
+  077  1.25  pt         the window glass, the harbour out of it, hazy
+  078  1.25  pt         a cup on the table, a chair pushed back
+  079  1.25  pt         the room from the door, nobody in it, the floor wet
+
+Beat 19 wb_son         7.0s  subject: doctor
+  080  1.40  doctor     a younger man at the wall with his hand on the bloom
+  081  1.40  doctor     he scrapes at it with a thumbnail and looks at it
+  082  1.40  doctor     he says it, the same words, his father's words
+  083  1.40  doctor     he wipes his thumb on his coat, the way his father did
+  084  1.40  doctor     he picks up his bag and goes, the bloom still there
+
+Beat 20 wb_again       7.0s  subject: pt:0,0.05,0
+  085  1.40  pt         the step at night, the boots, the door open
+  086  1.40  pt         he empties them, knocks them, sets them down
+  087  1.40  pt         he picks them up and empties them a second time
+  088  1.40  pt         water on the stone, more than the first time
+  089  1.40  pt         the boots set down, the step wet, the salt already showing
+
+Beat 21 wb_last        7.0s  subject: pt:0,0.05,0
+  090  1.40  pt         morning, the kitchen floor, water over the boards
+  091  1.40  pt         the light on the water, the table standing in it
+  092  1.40  pt         the wall, the bloom, the lifted boards, the wet floor
+  093  1.40  pt         the room from the door, empty, the water still
+  094  1.40  pt         the floor, close, the surface of it, nothing moving in it
+
+  Shots: 94. Total 136.0s of shot time (2:16), every shot inside 1.25-1.60s. Narration is 362
+  words, 2:17 at the house pace, so the last shot holds about a second at the end. No camera move. The water is
+  only ever shot low and close: a skin on a floor, a joint in a board, a bloom on plaster.
