@@ -72,3 +72,18 @@ Then the marginal-location number, with the passes in it, cut work excluded.
 
 Query flags on the page: `?curtains=open|closed`, `?nofather=1` hides both figures.
 Rig: `houseIn`.
+
+## What THE CURTAIN adds to this room (read 23 Dec, do not build yet)
+
+The next film is set in this room and puts its ending on the outside face of this window. Three things
+it needs that the room does not have, all of them room work rather than new locations:
+
+1. A real pane. The window is a hole today; there is no glass. It needs glass with a salt-film texture
+   and an alpha for the palm print, reading from both sides.
+2. An outside face. The walls are double-sided planes with the kit shell hidden, so from the quay there
+   is a plaster surface but no window frame, no sill and no pane. The film compares two prints square on
+   from inside and from outside at the same height, so the outside face has to be real and the rig has
+   to repeat to the centimetre from both sides.
+3. The print itself is an authored texture and alpha, not a fetched asset: palm flat, four fingers
+   together and straight, heel of the hand, thumb closed against the index, dry and sharp-edged, the
+   salt haze undisturbed around it. If it reads as spread fingers the film says the opposite sentence.
