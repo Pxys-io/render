@@ -14,6 +14,7 @@
 // window.renderAt(t). Everything that moves is a function of t, so any frame renders on its own.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createCharacter } from '/films/_shared/characters.js';
 
 const P = new URLSearchParams(location.search);
 const SCALE = Number(P.get('scale') || 1);
@@ -174,7 +175,7 @@ const wood = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.8 })
 const dark = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.9 });
 
 // the quay runs along +x, its face to the water at z = 0
-box(60, 2.2, 12.0, stone, 0, 0.5, 6.0).name = 'quay';
+box(60, 2.2, 12.0, stone, 0, 0.5, 8.1).name = 'quay';
 box(60, 0.25, 0.4, stone, 0, 1.72, 2.2).name = 'quayCopings';
 for (let i = -6; i <= 6; i++) {
   box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
@@ -275,6 +276,7 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
   moored.userData.baseY = moored.position.y; moored.userData.baseZ = moored.position.z;
   moored.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
   BOATS.push(moored);
+  SHADOWS.push({ boat: moored, mesh: contactShadow(8.6, 3.6, 1.0, moored.position.x, moored.position.z, moored.rotation.y) });
   // the line of boats pulling out: the same model, smaller, receding
   for (let i = 1; i < 7; i++) {
     const c = src.clone(true);
@@ -286,6 +288,7 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
     c.userData.baseY = c.position.y; c.userData.baseZ = c.position.z;
     c.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
     scene.add(c); BOATS.push(c);
+    SHADOWS.push({ boat: c, mesh: contactShadow(5.4, 2.3, 0.85, c.position.x, c.position.z, c.rotation.y) });
   }
   return true;
 }).catch(e => { console.error('SHIP LOAD FAILED', e); window.ASSET_ERROR = String(e); return false; });
@@ -413,18 +416,48 @@ const buildingsReady = Promise.all([
 // two spars, a crossbeam and a stay
 {
   const yardMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 0.85 });
-  const x0 = 8.6, z0 = 12.6;
+  const x0 = 12.4, z0 = 13.6;
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 15, 8), yardMat);
   mast.position.set(x0, 1.6 + 7.5, z0); mast.castShadow = true; scene.add(mast);
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 9.5, 8), yardMat);
   beam.rotation.z = Math.PI / 2; beam.position.set(x0, 1.6 + 11.2, z0); beam.castShadow = true; scene.add(beam);
   // the stays come off the beam and go down to the quay, not into the sky
+  // the stays go down the mast's own side, not across the frame: a line that crosses the lens owns
+  // the corner and reads as a mistake
   for (const sgn of [-1, 1]) {
-    const len = 10.2;
-    const stay = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, len, 6), yardMat);
-    stay.position.set(x0 + sgn * len * 0.34, 1.6 + 8.2, z0);
-    stay.rotation.z = sgn * 0.55; scene.add(stay);
+    const len = 6.4;
+    const stay = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 6), yardMat);
+    stay.position.set(x0 + sgn * 0.55, 1.6 + 12.6, z0 - 0.4);
+    stay.rotation.z = sgn * 0.16; stay.rotation.x = 0.10; scene.add(stay);
   }
+}
+
+// ---------------------------------------------------------------- contact shadows
+// The sun is low and behind the town, so a hull's cast shadow falls away from camera and the water
+// directly under the boat gets none: measured, the water below the moored hull was 1.6 levels
+// BRIGHTER with the ships in than with them hidden, which is reflection and no occlusion at all.
+// Every game answers this with a soft ellipse under the hull, and so does this one.
+const SHADOWS = [];
+function contactShadow(w, d, strength, x, z, ry) {
+  const t = tex(128, 128, (c, cw, ch) => {
+    const r = c.createRadialGradient(cw / 2, ch / 2, 0, cw / 2, ch / 2, cw / 2);
+    r.addColorStop(0.00, 'rgba(0,0,0,' + (0.62 * strength).toFixed(2) + ')');
+    r.addColorStop(0.45, 'rgba(0,0,0,' + (0.40 * strength).toFixed(2) + ')');
+    r.addColorStop(0.78, 'rgba(0,0,0,' + (0.14 * strength).toFixed(2) + ')');
+    r.addColorStop(1.00, 'rgba(0,0,0,0.00)');
+    c.fillStyle = r; c.fillRect(0, 0, cw, ch);
+  });
+  // a flat decal under a boat that yaws: the yaw has to be on a parent, or the plane tilts out of
+  // the water and the shadow is an invisible vertical card
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 2;
+  g.add(m); g.name = 'contactShadow';
+  g.position.set(x || 0, 0.035, z || 0);
+  g.rotation.y = ry || 0;
+  scene.add(g);
+  return g;
 }
 
 // ---------------------------------------------------------------- people
@@ -432,64 +465,30 @@ const buildingsReady = Promise.all([
 // as separate parts, one colormap, no rig needed for two people standing on a quay. 1.70 m tall,
 // which is what makes the ships and the bollards read at their real size.
 const PEOPLE = new THREE.Group(); PEOPLE.visible = false; scene.add(PEOPLE);
-const peopleReady = loadGLTF('/films/the-seventh-boat/assets/character/character.glb').then((g) => {
-  // the kit character carries an antenna; a harbour town at dusk wants a hood, not an aerial, so
-  // that part is dropped and the height is measured on what is left
-  g.scene.traverse(o => { if (/antenna/i.test(o.name || '')) o.visible = false; });
-  const bb0 = new THREE.Box3().setFromObject(g.scene);
-  const k = 1.78 / bb0.getSize(new THREE.Vector3()).y;
-  const put = (x, z, ry, kk, coat) => {
-    const m = g.scene.clone(true);
-    m.traverse(o => {
-      if (!o.isMesh) return;
-      o.castShadow = true; o.receiveShadow = true;
-      if (coat) {
-        o.material = o.material.clone();
-        o.material.color = new THREE.Color(coat);
-        o.material.roughness = 0.92; o.material.metalness = 0.0;
-        o.material.needsUpdate = true;
-      }
-    });
-    m.scale.setScalar(kk);
-    const bb = new THREE.Box3().setFromObject(m);
-    m.position.set(x, 1.60 - bb.min.y, z); m.rotation.y = ry;
-    PEOPLE.add(m); return m;
-  };
-  // in the gap between two buildings, where the quay is open and the lantern reaches them
-  ASSETS.personA = put(-2.40, 3.90, Math.PI * 0.50, k, 0x4e5a66);          // on the open quay, turned
-  paintFace(ASSETS.personA);
-  ASSETS.personB = put(-1.35, 4.85, Math.PI * 0.12, k * 0.97, 0x6b5641);   // behind him, turned
-  return true;
-}).catch(e => { console.error('PEOPLE LOAD FAILED', e); return false; });
-
-// a face that reads at three metres: eyes, brows and a mouth, on the front of the head block.
-// Painted geometry, not a lit surface, so it does not depend on the lamp reaching the face.
-function paintFace(person) {
-  // the face goes on the model's own front, as a child of the head block, so turning the figure
-  // turns the face with it
-  let torso = null;
-  person.traverse(o => { if (o.isMesh && /torso|head/i.test(o.name || '')) torso = o; });
-  if (!torso) return;
-  torso.geometry.computeBoundingBox();
-  const bb = torso.geometry.boundingBox.clone();
-  const sz = bb.getSize(new THREE.Vector3());
-  const cx = (bb.min.x + bb.max.x) / 2;
-  const headY = bb.min.y + sz.y * 0.78;
-  const z = bb.max.z + 0.004;                    // the model's +z side
-  const eye = new THREE.MeshBasicMaterial({ color: 0x14181e });
-  const white = new THREE.MeshBasicMaterial({ color: 0xe8e4dc });
-  const w = sz.x * 0.16, h = sz.y * 0.09;
-  for (const sgn of [-1, 1]) {
-    const e = new THREE.Mesh(new THREE.PlaneGeometry(w, h), white);
-    e.position.set(cx + sgn * sz.x * 0.15, headY, z); torso.add(e);
-    const pu = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.45, h * 0.55), eye);
-    pu.position.set(cx + sgn * sz.x * 0.15, headY, z + 0.003); torso.add(pu);
-    const b = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.15, h * 0.30), eye);
-    b.position.set(cx + sgn * sz.x * 0.15, headY + h * 1.1, z + 0.001); torso.add(b);
+const peopleReady = (() => {
+  // the cast comes from the shared module: hair, clothing, face and pose are parts, so a new
+  // character is assembly. These two are the father and the mother of the-seventh-boat.
+  const cast = [
+    { key: 'father', x: -2.55, z: 4.35, ry: Math.PI * 0.62, cfg: {
+        height: 1.84, build: 1.08, skin: 0xcf9f76,
+        hair: { style: 'cap', color: 0x2b2119 },
+        clothes: { type: 'jumper', color: 0x3d4852, color2: 0x262e36 },
+        face: { state: 'neutral', variant: 1 }, pose: 'idle' } },
+    { key: 'mother', x: -1.25, z: 4.75, ry: Math.PI * 0.80, cfg: {
+        height: 1.63, build: 0.90, skin: 0xe2c09a,
+        hair: { style: 'long', color: 0x3a2b22 },
+        clothes: { type: 'dress', color: 0x4a4038, color2: 0xa2957f },
+        face: { state: 'grieving', variant: 3 }, pose: 'idle' } }
+  ];
+  for (const p of cast) {
+    const person = createCharacter(THREE, p.cfg);
+    person.group.position.set(p.x, 1.60, p.z);
+    person.group.rotation.y = p.ry;
+    PEOPLE.add(person.group);
+    ASSETS['person_' + p.key] = person;
   }
-  const mouth = new THREE.Mesh(new THREE.PlaneGeometry(sz.x * 0.18, h * 0.32), eye);
-  mouth.position.set(cx, headY - h * 1.8, z + 0.001); torso.add(mouth);
-}
+  return true;
+})();
 
 // ---------------------------------------------------------------- light
 scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
@@ -512,7 +511,7 @@ dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
 
 // the rule as a distance: past this the figures are lumps behind rigging and they stay out
-const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.30);
+const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.55);
 function updatePeople() {
   PEOPLE.visible = cam.position.distanceTo(PEOPLE_FOCUS) < 11;
 }
@@ -523,7 +522,7 @@ const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
-  { name: 'quayMedium',  subj: 'people', p: [ 3.20, 3.15,  0.90], look: [-2.40, 2.55,  4.00], fov: 40 }
+  { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 }
 ];
 
 function renderAt(t) {
@@ -548,6 +547,12 @@ function renderAt(t) {
       b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
     }
     b.updateMatrixWorld(true);
+  }
+  for (const sh of SHADOWS) {
+    const p = new THREE.Vector3();
+    sh.boat.getWorldPosition(p);
+    sh.mesh.position.set(p.x, 0.035, p.z);
+    sh.mesh.rotation.y = sh.boat.rotation.y;
   }
   // every glow on the water has a lamp under it: the kit lantern, hung on the stern of each boat
   for (const st of STERN) {
