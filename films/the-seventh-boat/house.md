@@ -44,3 +44,26 @@ First frame out of this room is from inside, window open onto the harbour. It an
 once: whether the harbour reads from inside a room at all, and whether a lit interior against a cold
 exterior looks like a film rather than a render. If it does, this room is the template for every
 interior after it.
+
+## State, 23 Dec
+
+Built and rendering: the room (2.15 x 2.15 x 2.35 m inside the kit building at (2.4, 9.6)), surfaces
+with real textures, a real hole for the window, the curtain as one rig with `?curtains=open|closed`,
+the kit lantern lit on the sill. The room was first put in the building at (9.6, 9.8) and that window
+pointed at open water with the boat line off to its left; moved to (2.4, 9.6), which faces the hulls.
+
+Props fetched and in the repo, not yet placed: `house/props/WoodenTable_01`, `WoodenChair_01`,
+`Shelf_01`, `vintage_oil_lamp` (Poly Haven CC0, 1k, 4.2 MB).
+
+Open, and these are decisions and not polish:
+- A standing figure does not fit. The father at the window with the camera 1.35 m behind him fills the
+  frame and clips. Either the camera goes outside and shoots in through the window, or the beats are
+  close shots of him with the window behind his shoulder.
+- The curtain still reads as two dark slabs rather than cloth; the folds need a harder edge and the
+  closed state needs the two panels to meet on a fold.
+- The lamp is too weak now: the blowout is gone and the room's light went with it. The fixture has to
+  read without the sill blowing out.
+- Furniture not placed.
+
+The frame bars and the curtain occupied the same plane in the first pair, which is what put thin sticks
+through the cloth. Bars are in the wall plane, curtain 0.30 m into the room.
