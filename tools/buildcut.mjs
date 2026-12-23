@@ -1,0 +1,64 @@
+// buildcut.mjs - a timeline.json from a film's cut map and the measured line starts.
+// Input:  films/<slug>/cutmap.json  (line -> rigs, and whether the set exists)
+//         films/<slug>/line_starts.json (start/end/dur of each line in the narration take)
+//         films/<slug>/narration.txt
+// Output: films/<slug>/timeline.json in the shape the page, cutgate, make_ass and expected read.
+// The rule: a line whose set is not built is written into the timeline with set:"missing" and the
+// rig it falls back to, so the gap is a number in the file and not a note in a message.
+import fs from 'fs';
+import path from 'path';
+
+const DIR = process.argv[2];
+if (!DIR) { console.error('usage: buildcut.mjs films/<slug>'); process.exit(1); }
+const FALLBACK = process.env.FALLBACK_RIG ?? 'harbourWide';
+const FPS = 24;
+
+const map = JSON.parse(fs.readFileSync(path.join(DIR, 'cutmap.json'), 'utf8'));
+const starts = JSON.parse(fs.readFileSync(path.join(DIR, 'line_starts.json'), 'utf8'));
+const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().split('\n').map(s => s.trim()).filter(Boolean);
+const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
+const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
+
+const total = starts.total;
+// word times inside a line: distributed by syllable share, anchored to both ends of the line, so
+// error cannot accumulate across the film (the same method assemble.mjs uses on per-line clips)
+const syl = w => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').match(/[aeiouy]+/g) || []).length);
+
+const lines = [], shots = [];
+for (const L of starts.lines) {
+  const text = script[L.line - 1];
+  if (!text) throw new Error('no narration text for line ' + L.line);
+  const words = text.split(/\s+/);
+  const shares = words.map(syl); const sum = shares.reduce((a, b) => a + b, 0);
+  let t = L.start; const w = [];
+  for (let i = 0; i < words.length; i++) {
+    const d = L.dur * shares[i] / sum;
+    w.push({ text: words[i], start: +t.toFixed(3), end: +(t + d).toFixed(3), stress: false });
+    t += d;
+  }
+  if (w.length) w[w.length - 1].end = L.end;
+  lines.push({ line: L.line, start: L.start, dur: L.dur, stress: false, words: w });
+
+  const m = map.lines.find(x => x.line === L.line);
+  if (!m) throw new Error('cut map has no entry for line ' + L.line);
+  const rigs = m.rigs && m.rigs.length ? m.rigs : [FALLBACK];
+  // 1.2-1.8 s per shot: pick the count whose average sits closest to 1.5 inside the band
+  let n = Math.max(1, Math.round(L.dur / 1.5));
+  while (L.dur / n > 1.8 && n < 20) n++;
+  while (L.dur / n < 1.2 && n > 1) n--;
+  for (let i = 0; i < n; i++) {
+    const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
+    const rig = rigs[i % rigs.length];
+    shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
+                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note });
+  }
+}
+const out = { film: path.basename(DIR), fps: FPS, duration: total, total, lines, shots };
+fs.writeFileSync(path.join(DIR, 'timeline.json'), JSON.stringify(out, null, 1));
+const ds = shots.map(s => s.dur);
+const missing = shots.filter(s => s.set !== 'built');
+const missingSec = missing.reduce((a, s) => a + s.dur, 0);
+console.log(`shots ${shots.length}  avg ${(ds.reduce((a, b) => a + b, 0) / ds.length).toFixed(2)}s  min ${Math.min(...ds).toFixed(2)}  max ${Math.max(...ds).toFixed(2)}`);
+console.log(`outside 1.2-1.8: ${ds.filter(d => d < 1.2 - 1e-9 || d > 1.8 + 1e-9).length}`);
+console.log(`missing set: ${missing.length} shots, ${missingSec.toFixed(1)}s of ${total}s (${(100 * missingSec / total).toFixed(1)}%)`);
+console.log(`frames ${Math.round(total * FPS)}`);

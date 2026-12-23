@@ -1,0 +1,3408 @@
+{
+ "film": "the-seventh-boat",
+ "fps": 24,
+ "duration": 136.04,
+ "total": 136.04,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0,
+   "dur": 5.9,
+   "stress": false,
+   "words": [
+    {
+     "text": "In",
+     "start": 0,
+     "end": 0.347,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 0.347,
+     "end": 0.694,
+     "stress": false
+    },
+    {
+     "text": "town,",
+     "start": 0.694,
+     "end": 1.041,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 1.041,
+     "end": 1.388,
+     "stress": false
+    },
+    {
+     "text": "last",
+     "start": 1.388,
+     "end": 1.735,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 1.735,
+     "end": 2.082,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 2.082,
+     "end": 2.429,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 2.429,
+     "end": 3.471,
+     "stress": false
+    },
+    {
+     "text": "summer,",
+     "start": 3.471,
+     "end": 4.165,
+     "stress": false
+    },
+    {
+     "text": "seven",
+     "start": 4.165,
+     "end": 4.859,
+     "stress": false
+    },
+    {
+     "text": "boats",
+     "start": 4.859,
+     "end": 5.206,
+     "stress": false
+    },
+    {
+     "text": "go",
+     "start": 5.206,
+     "end": 5.553,
+     "stress": false
+    },
+    {
+     "text": "out.",
+     "start": 5.553,
+     "end": 5.9,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "start": 5.9,
+   "dur": 2.25,
+   "stress": false,
+   "words": [
+    {
+     "text": "Six",
+     "start": 5.9,
+     "end": 6.463,
+     "stress": false
+    },
+    {
+     "text": "come",
+     "start": 6.463,
+     "end": 7.588,
+     "stress": false
+    },
+    {
+     "text": "back.",
+     "start": 7.588,
+     "end": 8.15,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "start": 8.15,
+   "dur": 7.32,
+   "stress": false,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 8.15,
+     "end": 9.105,
+     "stress": false
+    },
+    {
+     "text": "says",
+     "start": 9.105,
+     "end": 9.423,
+     "stress": false
+    },
+    {
+     "text": "which",
+     "start": 9.423,
+     "end": 9.741,
+     "stress": false
+    },
+    {
+     "text": "six.",
+     "start": 9.741,
+     "end": 10.06,
+     "stress": false
+    },
+    {
+     "text": "Nobody",
+     "start": 10.06,
+     "end": 11.014,
+     "stress": false
+    },
+    {
+     "text": "has",
+     "start": 11.014,
+     "end": 11.333,
+     "stress": false
+    },
+    {
+     "text": "to.",
+     "start": 11.333,
+     "end": 11.651,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 11.651,
+     "end": 11.969,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 11.969,
+     "end": 12.606,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 12.606,
+     "end": 12.924,
+     "stress": false
+    },
+    {
+     "text": "small",
+     "start": 12.924,
+     "end": 13.242,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 13.242,
+     "end": 13.56,
+     "stress": false
+    },
+    {
+     "text": "everybody",
+     "start": 13.56,
+     "end": 15.152,
+     "stress": false
+    },
+    {
+     "text": "counts.",
+     "start": 15.152,
+     "end": 15.47,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "start": 15.47,
+   "dur": 6.28,
+   "stress": false,
+   "words": [
+    {
+     "text": "They",
+     "start": 15.47,
+     "end": 15.721,
+     "stress": false
+    },
+    {
+     "text": "call",
+     "start": 15.721,
+     "end": 15.972,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 15.972,
+     "end": 16.224,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 16.224,
+     "end": 16.475,
+     "stress": false
+    },
+    {
+     "text": "Tithe.",
+     "start": 16.475,
+     "end": 16.977,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 16.977,
+     "end": 17.228,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 17.228,
+     "end": 17.48,
+     "stress": false
+    },
+    {
+     "text": "takes",
+     "start": 17.48,
+     "end": 17.982,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 17.982,
+     "end": 18.484,
+     "stress": false
+    },
+    {
+     "text": "boat,",
+     "start": 18.484,
+     "end": 18.736,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 18.736,
+     "end": 18.987,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 18.987,
+     "end": 19.238,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 19.238,
+     "end": 19.489,
+     "stress": false
+    },
+    {
+     "text": "year",
+     "start": 19.489,
+     "end": 19.74,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 19.74,
+     "end": 19.992,
+     "stress": false
+    },
+    {
+     "text": "leaves",
+     "start": 19.992,
+     "end": 20.494,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 20.494,
+     "end": 20.745,
+     "stress": false
+    },
+    {
+     "text": "rest",
+     "start": 20.745,
+     "end": 20.996,
+     "stress": false
+    },
+    {
+     "text": "alone.",
+     "start": 20.996,
+     "end": 21.75,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "start": 21.75,
+   "dur": 10.08,
+   "stress": false,
+   "words": [
+    {
+     "text": "My",
+     "start": 21.75,
+     "end": 22.038,
+     "stress": false
+    },
+    {
+     "text": "father",
+     "start": 22.038,
+     "end": 22.614,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 22.614,
+     "end": 22.902,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 22.902,
+     "end": 23.19,
+     "stress": false
+    },
+    {
+     "text": "when",
+     "start": 23.19,
+     "end": 23.478,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 23.478,
+     "end": 23.766,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 23.766,
+     "end": 24.054,
+     "stress": false
+    },
+    {
+     "text": "nine.",
+     "start": 24.054,
+     "end": 24.63,
+     "stress": false
+    },
+    {
+     "text": "His",
+     "start": 24.63,
+     "end": 24.918,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 24.918,
+     "end": 25.206,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 25.206,
+     "end": 25.782,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 25.782,
+     "end": 26.07,
+     "stress": false
+    },
+    {
+     "text": "empty,",
+     "start": 26.07,
+     "end": 26.646,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 26.646,
+     "end": 26.934,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 26.934,
+     "end": 27.222,
+     "stress": false
+    },
+    {
+     "text": "oars",
+     "start": 27.222,
+     "end": 27.51,
+     "stress": false
+    },
+    {
+     "text": "shipped",
+     "start": 27.51,
+     "end": 28.086,
+     "stress": false
+    },
+    {
+     "text": "neat,",
+     "start": 28.086,
+     "end": 28.374,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 28.374,
+     "end": 28.662,
+     "stress": false
+    },
+    {
+     "text": "if",
+     "start": 28.662,
+     "end": 28.95,
+     "stress": false
+    },
+    {
+     "text": "he",
+     "start": 28.95,
+     "end": 29.238,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 29.238,
+     "end": 29.526,
+     "stress": false
+    },
+    {
+     "text": "stepped",
+     "start": 29.526,
+     "end": 30.102,
+     "stress": false
+    },
+    {
+     "text": "off",
+     "start": 30.102,
+     "end": 30.39,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 30.39,
+     "end": 30.678,
+     "stress": false
+    },
+    {
+     "text": "politely.",
+     "start": 30.678,
+     "end": 31.83,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "start": 31.83,
+   "dur": 4.73,
+   "stress": false,
+   "words": [
+    {
+     "text": "After",
+     "start": 31.83,
+     "end": 32.26,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 32.26,
+     "end": 32.475,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 32.475,
+     "end": 32.69,
+     "stress": false
+    },
+    {
+     "text": "mother",
+     "start": 32.69,
+     "end": 33.12,
+     "stress": false
+    },
+    {
+     "text": "kept",
+     "start": 33.12,
+     "end": 33.335,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 33.335,
+     "end": 33.55,
+     "stress": false
+    },
+    {
+     "text": "curtains",
+     "start": 33.55,
+     "end": 33.98,
+     "stress": false
+    },
+    {
+     "text": "closed",
+     "start": 33.98,
+     "end": 34.41,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 34.41,
+     "end": 34.625,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 34.625,
+     "end": 34.84,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 34.84,
+     "end": 35.27,
+     "stress": false
+    },
+    {
+     "text": "side",
+     "start": 35.27,
+     "end": 35.7,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 35.7,
+     "end": 35.915,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 35.915,
+     "end": 36.13,
+     "stress": false
+    },
+    {
+     "text": "house.",
+     "start": 36.13,
+     "end": 36.56,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "start": 36.56,
+   "dur": 5.91,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 36.56,
+     "end": 36.888,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 36.888,
+     "end": 37.217,
+     "stress": false
+    },
+    {
+     "text": "seventeen",
+     "start": 37.217,
+     "end": 38.202,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 38.202,
+     "end": 38.53,
+     "stress": false
+    },
+    {
+     "text": "year",
+     "start": 38.53,
+     "end": 38.858,
+     "stress": false
+    },
+    {
+     "text": "they",
+     "start": 38.858,
+     "end": 39.187,
+     "stress": false
+    },
+    {
+     "text": "read",
+     "start": 39.187,
+     "end": 39.515,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 39.515,
+     "end": 39.843,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 39.843,
+     "end": 40.5,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 40.5,
+     "end": 40.828,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 40.828,
+     "end": 41.157,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 41.157,
+     "end": 41.485,
+     "stress": false
+    },
+    {
+     "text": "boathouse.",
+     "start": 41.485,
+     "end": 42.47,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "start": 42.47,
+   "dur": 5.56,
+   "stress": false,
+   "words": [
+    {
+     "text": "You",
+     "start": 42.47,
+     "end": 42.702,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 42.702,
+     "end": 42.933,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 42.933,
+     "end": 43.165,
+     "stress": false
+    },
+    {
+     "text": "volunteer.",
+     "start": 43.165,
+     "end": 43.86,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 43.86,
+     "end": 44.092,
+     "stress": false
+    },
+    {
+     "text": "names",
+     "start": 44.092,
+     "end": 44.555,
+     "stress": false
+    },
+    {
+     "text": "go",
+     "start": 44.555,
+     "end": 44.787,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 44.787,
+     "end": 45.018,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 45.018,
+     "end": 45.25,
+     "stress": false
+    },
+    {
+     "text": "tin,",
+     "start": 45.25,
+     "end": 45.482,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 45.482,
+     "end": 45.713,
+     "stress": false
+    },
+    {
+     "text": "oldest",
+     "start": 45.713,
+     "end": 46.177,
+     "stress": false
+    },
+    {
+     "text": "fisherman",
+     "start": 46.177,
+     "end": 46.872,
+     "stress": false
+    },
+    {
+     "text": "draws",
+     "start": 46.872,
+     "end": 47.103,
+     "stress": false
+    },
+    {
+     "text": "them,",
+     "start": 47.103,
+     "end": 47.335,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 47.335,
+     "end": 47.567,
+     "stress": false
+    },
+    {
+     "text": "you",
+     "start": 47.567,
+     "end": 47.798,
+     "stress": false
+    },
+    {
+     "text": "go.",
+     "start": 47.798,
+     "end": 48.03,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "start": 48.03,
+   "dur": 6.32,
+   "stress": false,
+   "words": [
+    {
+     "text": "That",
+     "start": 48.03,
+     "end": 48.293,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 48.293,
+     "end": 48.557,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 48.557,
+     "end": 48.82,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 48.82,
+     "end": 49.347,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 49.347,
+     "end": 49.61,
+     "stress": false
+    },
+    {
+     "text": "flat",
+     "start": 49.61,
+     "end": 49.873,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 49.873,
+     "end": 50.137,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 50.137,
+     "end": 50.4,
+     "stress": false
+    },
+    {
+     "text": "table",
+     "start": 50.4,
+     "end": 50.927,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 50.927,
+     "end": 51.19,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 51.19,
+     "end": 51.453,
+     "stress": false
+    },
+    {
+     "text": "sky",
+     "start": 51.453,
+     "end": 51.717,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 51.717,
+     "end": 51.98,
+     "stress": false
+    },
+    {
+     "text": "all",
+     "start": 51.98,
+     "end": 52.243,
+     "stress": false
+    },
+    {
+     "text": "orange",
+     "start": 52.243,
+     "end": 53.033,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 53.033,
+     "end": 53.297,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 53.297,
+     "end": 53.56,
+     "stress": false
+    },
+    {
+     "text": "wind",
+     "start": 53.56,
+     "end": 53.823,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 53.823,
+     "end": 54.087,
+     "stress": false
+    },
+    {
+     "text": "all.",
+     "start": 54.087,
+     "end": 54.35,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "start": 54.35,
+   "dur": 8.69,
+   "stress": false,
+   "words": [
+    {
+     "text": "Seven",
+     "start": 54.35,
+     "end": 54.929,
+     "stress": false
+    },
+    {
+     "text": "boats,",
+     "start": 54.929,
+     "end": 55.219,
+     "stress": false
+    },
+    {
+     "text": "seven",
+     "start": 55.219,
+     "end": 55.798,
+     "stress": false
+    },
+    {
+     "text": "lamps.",
+     "start": 55.798,
+     "end": 56.088,
+     "stress": false
+    },
+    {
+     "text": "We",
+     "start": 56.088,
+     "end": 56.378,
+     "stress": false
+    },
+    {
+     "text": "rowed",
+     "start": 56.378,
+     "end": 56.957,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 56.957,
+     "end": 57.247,
+     "stress": false
+    },
+    {
+     "text": "past",
+     "start": 57.247,
+     "end": 57.536,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 57.536,
+     "end": 57.826,
+     "stress": false
+    },
+    {
+     "text": "wall",
+     "start": 57.826,
+     "end": 58.116,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 58.116,
+     "end": 58.405,
+     "stress": false
+    },
+    {
+     "text": "nobody",
+     "start": 58.405,
+     "end": 59.274,
+     "stress": false
+    },
+    {
+     "text": "spoke,",
+     "start": 59.274,
+     "end": 59.854,
+     "stress": false
+    },
+    {
+     "text": "because",
+     "start": 59.854,
+     "end": 60.723,
+     "stress": false
+    },
+    {
+     "text": "speaking",
+     "start": 60.723,
+     "end": 61.302,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 61.302,
+     "end": 61.592,
+     "stress": false
+    },
+    {
+     "text": "how",
+     "start": 61.592,
+     "end": 61.881,
+     "stress": false
+    },
+    {
+     "text": "you",
+     "start": 61.881,
+     "end": 62.171,
+     "stress": false
+    },
+    {
+     "text": "get",
+     "start": 62.171,
+     "end": 62.461,
+     "stress": false
+    },
+    {
+     "text": "counted.",
+     "start": 62.461,
+     "end": 63.04,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "start": 63.04,
+   "dur": 5.76,
+   "stress": false,
+   "words": [
+    {
+     "text": "At",
+     "start": 63.04,
+     "end": 63.36,
+     "stress": false
+    },
+    {
+     "text": "midnight",
+     "start": 63.36,
+     "end": 64,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 64,
+     "end": 64.32,
+     "stress": false
+    },
+    {
+     "text": "fog",
+     "start": 64.32,
+     "end": 64.64,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 64.64,
+     "end": 65.28,
+     "stress": false
+    },
+    {
+     "text": "in.",
+     "start": 65.28,
+     "end": 65.6,
+     "stress": false
+    },
+    {
+     "text": "When",
+     "start": 65.6,
+     "end": 65.92,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 65.92,
+     "end": 66.24,
+     "stress": false
+    },
+    {
+     "text": "lifted",
+     "start": 66.24,
+     "end": 66.88,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 66.88,
+     "end": 67.52,
+     "stress": false
+    },
+    {
+     "text": "were",
+     "start": 67.52,
+     "end": 68.16,
+     "stress": false
+    },
+    {
+     "text": "six",
+     "start": 68.16,
+     "end": 68.48,
+     "stress": false
+    },
+    {
+     "text": "lamps.",
+     "start": 68.48,
+     "end": 68.8,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "start": 68.8,
+   "dur": 8.97,
+   "stress": false,
+   "words": [
+    {
+     "text": "Mine",
+     "start": 68.8,
+     "end": 69.328,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 69.328,
+     "end": 69.591,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 69.591,
+     "end": 70.119,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 70.119,
+     "end": 70.383,
+     "stress": false
+    },
+    {
+     "text": "them.",
+     "start": 70.383,
+     "end": 70.647,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 70.647,
+     "end": 70.911,
+     "stress": false
+    },
+    {
+     "text": "missing",
+     "start": 70.911,
+     "end": 71.438,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 71.438,
+     "end": 71.702,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 71.702,
+     "end": 71.966,
+     "stress": false
+    },
+    {
+     "text": "old",
+     "start": 71.966,
+     "end": 72.23,
+     "stress": false
+    },
+    {
+     "text": "Amos,",
+     "start": 72.23,
+     "end": 72.757,
+     "stress": false
+    },
+    {
+     "text": "who",
+     "start": 72.757,
+     "end": 73.021,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 73.021,
+     "end": 73.285,
+     "stress": false
+    },
+    {
+     "text": "rowed",
+     "start": 73.285,
+     "end": 73.813,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 73.813,
+     "end": 74.076,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 74.076,
+     "end": 74.604,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 74.604,
+     "end": 74.868,
+     "stress": false
+    },
+    {
+     "text": "fifty",
+     "start": 74.868,
+     "end": 75.396,
+     "stress": false
+    },
+    {
+     "text": "years",
+     "start": 75.396,
+     "end": 75.659,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 75.659,
+     "end": 75.923,
+     "stress": false
+    },
+    {
+     "text": "never",
+     "start": 75.923,
+     "end": 76.451,
+     "stress": false
+    },
+    {
+     "text": "once",
+     "start": 76.451,
+     "end": 76.979,
+     "stress": false
+    },
+    {
+     "text": "lost",
+     "start": 76.979,
+     "end": 77.242,
+     "stress": false
+    },
+    {
+     "text": "an",
+     "start": 77.242,
+     "end": 77.506,
+     "stress": false
+    },
+    {
+     "text": "oar.",
+     "start": 77.506,
+     "end": 77.77,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "start": 77.77,
+   "dur": 3.8,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 77.77,
+     "end": 78.087,
+     "stress": false
+    },
+    {
+     "text": "should",
+     "start": 78.087,
+     "end": 78.403,
+     "stress": false
+    },
+    {
+     "text": "have",
+     "start": 78.403,
+     "end": 79.037,
+     "stress": false
+    },
+    {
+     "text": "rowed",
+     "start": 79.037,
+     "end": 79.67,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 79.67,
+     "end": 79.987,
+     "stress": false
+    },
+    {
+     "text": "home.",
+     "start": 79.987,
+     "end": 80.62,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 80.62,
+     "end": 80.937,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 80.937,
+     "end": 81.253,
+     "stress": false
+    },
+    {
+     "text": "not.",
+     "start": 81.253,
+     "end": 81.57,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "start": 81.57,
+   "dur": 5.36,
+   "stress": false,
+   "words": [
+    {
+     "text": "Because",
+     "start": 81.57,
+     "end": 82.416,
+     "stress": false
+    },
+    {
+     "text": "under",
+     "start": 82.416,
+     "end": 82.981,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 82.981,
+     "end": 83.263,
+     "stress": false
+    },
+    {
+     "text": "hull,",
+     "start": 83.263,
+     "end": 83.545,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 83.545,
+     "end": 83.827,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 83.827,
+     "end": 84.109,
+     "stress": false
+    },
+    {
+     "text": "quiet,",
+     "start": 84.109,
+     "end": 84.391,
+     "stress": false
+    },
+    {
+     "text": "something",
+     "start": 84.391,
+     "end": 85.237,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 85.237,
+     "end": 85.519,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 85.519,
+     "end": 85.802,
+     "stress": false
+    },
+    {
+     "text": "father's",
+     "start": 85.802,
+     "end": 86.366,
+     "stress": false
+    },
+    {
+     "text": "name.",
+     "start": 86.366,
+     "end": 86.93,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "start": 86.93,
+   "dur": 11.25,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 86.93,
+     "end": 87.271,
+     "stress": false
+    },
+    {
+     "text": "looked",
+     "start": 87.271,
+     "end": 87.953,
+     "stress": false
+    },
+    {
+     "text": "over",
+     "start": 87.953,
+     "end": 88.635,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 88.635,
+     "end": 88.975,
+     "stress": false
+    },
+    {
+     "text": "side,",
+     "start": 88.975,
+     "end": 89.657,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 89.657,
+     "end": 89.998,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 89.998,
+     "end": 90.339,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 90.339,
+     "end": 91.021,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 91.021,
+     "end": 91.362,
+     "stress": false
+    },
+    {
+     "text": "clear",
+     "start": 91.362,
+     "end": 91.703,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 91.703,
+     "end": 92.044,
+     "stress": false
+    },
+    {
+     "text": "glass,",
+     "start": 92.044,
+     "end": 92.385,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 92.385,
+     "end": 92.725,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 92.725,
+     "end": 93.407,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 93.407,
+     "end": 93.748,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 93.748,
+     "end": 94.089,
+     "stress": false
+    },
+    {
+     "text": "town",
+     "start": 94.089,
+     "end": 94.43,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 94.43,
+     "end": 94.771,
+     "stress": false
+    },
+    {
+     "text": "there.",
+     "start": 94.771,
+     "end": 95.453,
+     "stress": false
+    },
+    {
+     "text": "Lit.",
+     "start": 95.453,
+     "end": 95.794,
+     "stress": false
+    },
+    {
+     "text": "Streets,",
+     "start": 95.794,
+     "end": 96.135,
+     "stress": false
+    },
+    {
+     "text": "windows,",
+     "start": 96.135,
+     "end": 96.816,
+     "stress": false
+    },
+    {
+     "text": "boats",
+     "start": 96.816,
+     "end": 97.157,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 97.157,
+     "end": 97.498,
+     "stress": false
+    },
+    {
+     "text": "anchor.",
+     "start": 97.498,
+     "end": 98.18,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "start": 98.18,
+   "dur": 4.92,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 98.18,
+     "end": 98.439,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 98.439,
+     "end": 98.698,
+     "stress": false
+    },
+    {
+     "text": "father",
+     "start": 98.698,
+     "end": 99.216,
+     "stress": false
+    },
+    {
+     "text": "standing",
+     "start": 99.216,
+     "end": 99.734,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 99.734,
+     "end": 99.993,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 99.993,
+     "end": 100.252,
+     "stress": false
+    },
+    {
+     "text": "quay,",
+     "start": 100.252,
+     "end": 100.511,
+     "stress": false
+    },
+    {
+     "text": "looking",
+     "start": 100.511,
+     "end": 101.028,
+     "stress": false
+    },
+    {
+     "text": "up",
+     "start": 101.028,
+     "end": 101.287,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 101.287,
+     "end": 101.546,
+     "stress": false
+    },
+    {
+     "text": "me",
+     "start": 101.546,
+     "end": 101.805,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 101.805,
+     "end": 102.064,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 102.064,
+     "end": 102.323,
+     "stress": false
+    },
+    {
+     "text": "hand",
+     "start": 102.323,
+     "end": 102.582,
+     "stress": false
+    },
+    {
+     "text": "raised.",
+     "start": 102.582,
+     "end": 103.1,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "start": 103.1,
+   "dur": 1.53,
+   "stress": false,
+   "words": [
+    {
+     "text": "Not",
+     "start": 103.1,
+     "end": 103.319,
+     "stress": false
+    },
+    {
+     "text": "drowning.",
+     "start": 103.319,
+     "end": 103.756,
+     "stress": false
+    },
+    {
+     "text": "Not",
+     "start": 103.756,
+     "end": 103.974,
+     "stress": false
+    },
+    {
+     "text": "lost.",
+     "start": 103.974,
+     "end": 104.193,
+     "stress": false
+    },
+    {
+     "text": "Waiting.",
+     "start": 104.193,
+     "end": 104.63,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "start": 104.63,
+   "dur": 6.79,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 104.63,
+     "end": 104.969,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 104.969,
+     "end": 105.309,
+     "stress": false
+    },
+    {
+     "text": "does",
+     "start": 105.309,
+     "end": 105.648,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 105.648,
+     "end": 105.988,
+     "stress": false
+    },
+    {
+     "text": "take",
+     "start": 105.988,
+     "end": 106.667,
+     "stress": false
+    },
+    {
+     "text": "them.",
+     "start": 106.667,
+     "end": 107.007,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 107.007,
+     "end": 107.346,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 107.346,
+     "end": 107.686,
+     "stress": false
+    },
+    {
+     "text": "keeps",
+     "start": 107.686,
+     "end": 108.025,
+     "stress": false
+    },
+    {
+     "text": "them.",
+     "start": 108.025,
+     "end": 108.365,
+     "stress": false
+    },
+    {
+     "text": "It",
+     "start": 108.365,
+     "end": 108.704,
+     "stress": false
+    },
+    {
+     "text": "keeps",
+     "start": 108.704,
+     "end": 109.044,
+     "stress": false
+    },
+    {
+     "text": "them",
+     "start": 109.044,
+     "end": 109.383,
+     "stress": false
+    },
+    {
+     "text": "well,",
+     "start": 109.383,
+     "end": 109.723,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 109.723,
+     "end": 110.062,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 110.062,
+     "end": 110.402,
+     "stress": false
+    },
+    {
+     "text": "lets",
+     "start": 110.402,
+     "end": 110.741,
+     "stress": false
+    },
+    {
+     "text": "them",
+     "start": 110.741,
+     "end": 111.081,
+     "stress": false
+    },
+    {
+     "text": "watch.",
+     "start": 111.081,
+     "end": 111.42,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "start": 111.42,
+   "dur": 3.83,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 111.42,
+     "end": 111.633,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 111.633,
+     "end": 112.058,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 112.058,
+     "end": 112.271,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 112.271,
+     "end": 112.484,
+     "stress": false
+    },
+    {
+     "text": "six",
+     "start": 112.484,
+     "end": 112.697,
+     "stress": false
+    },
+    {
+     "text": "boats",
+     "start": 112.697,
+     "end": 112.909,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 112.909,
+     "end": 113.122,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 113.122,
+     "end": 113.335,
+     "stress": false
+    },
+    {
+     "text": "story",
+     "start": 113.335,
+     "end": 113.761,
+     "stress": false
+    },
+    {
+     "text": "nobody",
+     "start": 113.761,
+     "end": 114.399,
+     "stress": false
+    },
+    {
+     "text": "wanted",
+     "start": 114.399,
+     "end": 114.824,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 114.824,
+     "end": 115.037,
+     "stress": false
+    },
+    {
+     "text": "hear.",
+     "start": 115.037,
+     "end": 115.25,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "start": 115.25,
+   "dur": 4.52,
+   "stress": false,
+   "words": [
+    {
+     "text": "Now",
+     "start": 115.25,
+     "end": 115.455,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 115.455,
+     "end": 115.661,
+     "stress": false
+    },
+    {
+     "text": "keep",
+     "start": 115.661,
+     "end": 115.866,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 115.866,
+     "end": 116.072,
+     "stress": false
+    },
+    {
+     "text": "father's",
+     "start": 116.072,
+     "end": 116.483,
+     "stress": false
+    },
+    {
+     "text": "house,",
+     "start": 116.483,
+     "end": 116.894,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 116.894,
+     "end": 117.099,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 117.099,
+     "end": 117.305,
+     "stress": false
+    },
+    {
+     "text": "keep",
+     "start": 117.305,
+     "end": 117.51,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 117.51,
+     "end": 117.715,
+     "stress": false
+    },
+    {
+     "text": "curtains",
+     "start": 117.715,
+     "end": 118.126,
+     "stress": false
+    },
+    {
+     "text": "open",
+     "start": 118.126,
+     "end": 118.537,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 118.537,
+     "end": 118.743,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 118.743,
+     "end": 118.948,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 118.948,
+     "end": 119.359,
+     "stress": false
+    },
+    {
+     "text": "side.",
+     "start": 119.359,
+     "end": 119.77,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "start": 119.77,
+   "dur": 5.03,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 119.77,
+     "end": 120.021,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 120.021,
+     "end": 120.776,
+     "stress": false
+    },
+    {
+     "text": "last",
+     "start": 120.776,
+     "end": 121.027,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 121.027,
+     "end": 121.279,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 121.279,
+     "end": 121.53,
+     "stress": false
+    },
+    {
+     "text": "summer",
+     "start": 121.53,
+     "end": 122.033,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 122.033,
+     "end": 122.285,
+     "stress": false
+    },
+    {
+     "text": "stand",
+     "start": 122.285,
+     "end": 122.536,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 122.536,
+     "end": 122.788,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 122.788,
+     "end": 123.039,
+     "stress": false
+    },
+    {
+     "text": "wall",
+     "start": 123.039,
+     "end": 123.291,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 123.291,
+     "end": 123.542,
+     "stress": false
+    },
+    {
+     "text": "count",
+     "start": 123.542,
+     "end": 123.794,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 123.794,
+     "end": 124.045,
+     "stress": false
+    },
+    {
+     "text": "lamps",
+     "start": 124.045,
+     "end": 124.297,
+     "stress": false
+    },
+    {
+     "text": "going",
+     "start": 124.297,
+     "end": 124.548,
+     "stress": false
+    },
+    {
+     "text": "out.",
+     "start": 124.548,
+     "end": 124.8,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "start": 124.8,
+   "dur": 11.24,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 124.8,
+     "end": 125.188,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 125.188,
+     "end": 125.575,
+     "stress": false
+    },
+    {
+     "text": "still",
+     "start": 125.575,
+     "end": 125.963,
+     "stress": false
+    },
+    {
+     "text": "cannot",
+     "start": 125.963,
+     "end": 126.738,
+     "stress": false
+    },
+    {
+     "text": "tell",
+     "start": 126.738,
+     "end": 127.126,
+     "stress": false
+    },
+    {
+     "text": "you",
+     "start": 127.126,
+     "end": 127.513,
+     "stress": false
+    },
+    {
+     "text": "whether",
+     "start": 127.513,
+     "end": 128.288,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 128.288,
+     "end": 128.676,
+     "stress": false
+    },
+    {
+     "text": "seventh",
+     "start": 128.676,
+     "end": 129.451,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 129.451,
+     "end": 129.839,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 129.839,
+     "end": 130.226,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 130.226,
+     "end": 130.614,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 130.614,
+     "end": 131.389,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 131.389,
+     "end": 131.777,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 131.777,
+     "end": 132.164,
+     "stress": false
+    },
+    {
+     "text": "lost,",
+     "start": 132.164,
+     "end": 132.552,
+     "stress": false
+    },
+    {
+     "text": "or",
+     "start": 132.552,
+     "end": 132.939,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 132.939,
+     "end": 133.327,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 133.327,
+     "end": 134.102,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 134.102,
+     "end": 134.49,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 134.49,
+     "end": 134.877,
+     "stress": false
+    },
+    {
+     "text": "left",
+     "start": 134.877,
+     "end": 135.265,
+     "stress": false
+    },
+    {
+     "text": "behind.",
+     "start": 135.265,
+     "end": 136.04,
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "line": 1,
+   "start": 0,
+   "end": 1.475,
+   "dur": 1.475,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "seven boats go out at dusk"
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "start": 1.475,
+   "end": 2.95,
+   "dur": 1.475,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "seven boats go out at dusk"
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "start": 2.95,
+   "end": 4.425,
+   "dur": 1.475,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "seven boats go out at dusk"
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "start": 4.425,
+   "end": 5.9,
+   "dur": 1.475,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "seven boats go out at dusk"
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "start": 5.9,
+   "end": 8.15,
+   "dur": 2.25,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "six come back"
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "start": 8.15,
+   "end": 9.614,
+   "dur": 1.464,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "nobody says which six"
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "start": 9.614,
+   "end": 11.078,
+   "dur": 1.464,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "nobody says which six"
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "start": 11.078,
+   "end": 12.542,
+   "dur": 1.464,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "nobody says which six"
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "start": 12.542,
+   "end": 14.006,
+   "dur": 1.464,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "nobody says which six"
+  },
+  {
+   "i": 9,
+   "line": 3,
+   "start": 14.006,
+   "end": 15.47,
+   "dur": 1.464,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "nobody says which six"
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "start": 15.47,
+   "end": 17.04,
+   "dur": 1.57,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "the Tithe"
+  },
+  {
+   "i": 11,
+   "line": 4,
+   "start": 17.04,
+   "end": 18.61,
+   "dur": 1.57,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the Tithe"
+  },
+  {
+   "i": 12,
+   "line": 4,
+   "start": 18.61,
+   "end": 20.18,
+   "dur": 1.57,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "the Tithe"
+  },
+  {
+   "i": 13,
+   "line": 4,
+   "start": 20.18,
+   "end": 21.75,
+   "dur": 1.57,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the Tithe"
+  },
+  {
+   "i": 14,
+   "line": 5,
+   "start": 21.75,
+   "end": 23.19,
+   "dur": 1.44,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 15,
+   "line": 5,
+   "start": 23.19,
+   "end": 24.63,
+   "dur": 1.44,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 16,
+   "line": 5,
+   "start": 24.63,
+   "end": 26.07,
+   "dur": 1.44,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 17,
+   "line": 5,
+   "start": 26.07,
+   "end": 27.51,
+   "dur": 1.44,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 18,
+   "line": 5,
+   "start": 27.51,
+   "end": 28.95,
+   "dur": 1.44,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 19,
+   "line": 5,
+   "start": 28.95,
+   "end": 30.39,
+   "dur": 1.44,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 20,
+   "line": 5,
+   "start": 30.39,
+   "end": 31.83,
+   "dur": 1.44,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father went out when I was nine, oars shipped neat"
+  },
+  {
+   "i": 21,
+   "line": 6,
+   "start": 31.83,
+   "end": 33.407,
+   "dur": 1.577,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "she kept the curtains closed - house interior"
+  },
+  {
+   "i": 22,
+   "line": 6,
+   "start": 33.407,
+   "end": 34.983,
+   "dur": 1.577,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "she kept the curtains closed - house interior"
+  },
+  {
+   "i": 23,
+   "line": 6,
+   "start": 34.983,
+   "end": 36.56,
+   "dur": 1.577,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "she kept the curtains closed - house interior"
+  },
+  {
+   "i": 24,
+   "line": 7,
+   "start": 36.56,
+   "end": 38.038,
+   "dur": 1.477,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "seventeen, the name read at the boathouse"
+  },
+  {
+   "i": 25,
+   "line": 7,
+   "start": 38.038,
+   "end": 39.515,
+   "dur": 1.477,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "seventeen, the name read at the boathouse"
+  },
+  {
+   "i": 26,
+   "line": 7,
+   "start": 39.515,
+   "end": 40.992,
+   "dur": 1.477,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "seventeen, the name read at the boathouse"
+  },
+  {
+   "i": 27,
+   "line": 7,
+   "start": 40.992,
+   "end": 42.47,
+   "dur": 1.477,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "seventeen, the name read at the boathouse"
+  },
+  {
+   "i": 28,
+   "line": 8,
+   "start": 42.47,
+   "end": 43.86,
+   "dur": 1.39,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the tin, the oldest fisherman draws"
+  },
+  {
+   "i": 29,
+   "line": 8,
+   "start": 43.86,
+   "end": 45.25,
+   "dur": 1.39,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the tin, the oldest fisherman draws"
+  },
+  {
+   "i": 30,
+   "line": 8,
+   "start": 45.25,
+   "end": 46.64,
+   "dur": 1.39,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the tin, the oldest fisherman draws"
+  },
+  {
+   "i": 31,
+   "line": 8,
+   "start": 46.64,
+   "end": 48.03,
+   "dur": 1.39,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the tin, the oldest fisherman draws"
+  },
+  {
+   "i": 32,
+   "line": 9,
+   "start": 48.03,
+   "end": 49.61,
+   "dur": 1.58,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "water flat as a table, sky orange"
+  },
+  {
+   "i": 33,
+   "line": 9,
+   "start": 49.61,
+   "end": 51.19,
+   "dur": 1.58,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "water flat as a table, sky orange"
+  },
+  {
+   "i": 34,
+   "line": 9,
+   "start": 51.19,
+   "end": 52.77,
+   "dur": 1.58,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "water flat as a table, sky orange"
+  },
+  {
+   "i": 35,
+   "line": 9,
+   "start": 52.77,
+   "end": 54.35,
+   "dur": 1.58,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "water flat as a table, sky orange"
+  },
+  {
+   "i": 36,
+   "line": 10,
+   "start": 54.35,
+   "end": 55.798,
+   "dur": 1.448,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 37,
+   "line": 10,
+   "start": 55.798,
+   "end": 57.247,
+   "dur": 1.448,
+   "rig": 2,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 38,
+   "line": 10,
+   "start": 57.247,
+   "end": 58.695,
+   "dur": 1.448,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 39,
+   "line": 10,
+   "start": 58.695,
+   "end": 60.143,
+   "dur": 1.448,
+   "rig": 2,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 40,
+   "line": 10,
+   "start": 60.143,
+   "end": 61.592,
+   "dur": 1.448,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 41,
+   "line": 10,
+   "start": 61.592,
+   "end": 63.04,
+   "dur": 1.448,
+   "rig": 2,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "note": "seven boats, seven lamps, rowed out past the wall"
+  },
+  {
+   "i": 42,
+   "line": 11,
+   "start": 63.04,
+   "end": 64.48,
+   "dur": 1.44,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the fog came in - a harbour state that is not built"
+  },
+  {
+   "i": 43,
+   "line": 11,
+   "start": 64.48,
+   "end": 65.92,
+   "dur": 1.44,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the fog came in - a harbour state that is not built"
+  },
+  {
+   "i": 44,
+   "line": 11,
+   "start": 65.92,
+   "end": 67.36,
+   "dur": 1.44,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the fog came in - a harbour state that is not built"
+  },
+  {
+   "i": 45,
+   "line": 11,
+   "start": 67.36,
+   "end": 68.8,
+   "dur": 1.44,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the fog came in - a harbour state that is not built"
+  },
+  {
+   "i": 46,
+   "line": 12,
+   "start": 68.8,
+   "end": 70.295,
+   "dur": 1.495,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 47,
+   "line": 12,
+   "start": 70.295,
+   "end": 71.79,
+   "dur": 1.495,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 48,
+   "line": 12,
+   "start": 71.79,
+   "end": 73.285,
+   "dur": 1.495,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 49,
+   "line": 12,
+   "start": 73.285,
+   "end": 74.78,
+   "dur": 1.495,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 50,
+   "line": 12,
+   "start": 74.78,
+   "end": 76.275,
+   "dur": 1.495,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 51,
+   "line": 12,
+   "start": 76.275,
+   "end": 77.77,
+   "dur": 1.495,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "six lamps, one gap"
+  },
+  {
+   "i": 52,
+   "line": 13,
+   "start": 77.77,
+   "end": 79.037,
+   "dur": 1.267,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "I should have rowed for home"
+  },
+  {
+   "i": 53,
+   "line": 13,
+   "start": 79.037,
+   "end": 80.303,
+   "dur": 1.267,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "I should have rowed for home"
+  },
+  {
+   "i": 54,
+   "line": 13,
+   "start": 80.303,
+   "end": 81.57,
+   "dur": 1.267,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "I should have rowed for home"
+  },
+  {
+   "i": 55,
+   "line": 14,
+   "start": 81.57,
+   "end": 82.91,
+   "dur": 1.34,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "under the hull, something said his name"
+  },
+  {
+   "i": 56,
+   "line": 14,
+   "start": 82.91,
+   "end": 84.25,
+   "dur": 1.34,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "under the hull, something said his name"
+  },
+  {
+   "i": 57,
+   "line": 14,
+   "start": 84.25,
+   "end": 85.59,
+   "dur": 1.34,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "under the hull, something said his name"
+  },
+  {
+   "i": 58,
+   "line": 14,
+   "start": 85.59,
+   "end": 86.93,
+   "dur": 1.34,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "under the hull, something said his name"
+  },
+  {
+   "i": 59,
+   "line": 15,
+   "start": 86.93,
+   "end": 88.336,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 60,
+   "line": 15,
+   "start": 88.336,
+   "end": 89.743,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 61,
+   "line": 15,
+   "start": 89.743,
+   "end": 91.149,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 62,
+   "line": 15,
+   "start": 91.149,
+   "end": 92.555,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 63,
+   "line": 15,
+   "start": 92.555,
+   "end": 93.961,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 64,
+   "line": 15,
+   "start": 93.961,
+   "end": 95.368,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 65,
+   "line": 15,
+   "start": 95.368,
+   "end": 96.774,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 66,
+   "line": 15,
+   "start": 96.774,
+   "end": 98.18,
+   "dur": 1.406,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the town below, lit"
+  },
+  {
+   "i": 67,
+   "line": 16,
+   "start": 98.18,
+   "end": 99.82,
+   "dur": 1.64,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father on the quay, hand raised"
+  },
+  {
+   "i": 68,
+   "line": 16,
+   "start": 99.82,
+   "end": 101.46,
+   "dur": 1.64,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father on the quay, hand raised"
+  },
+  {
+   "i": 69,
+   "line": 16,
+   "start": 101.46,
+   "end": 103.1,
+   "dur": 1.64,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "my father on the quay, hand raised"
+  },
+  {
+   "i": 70,
+   "line": 17,
+   "start": 103.1,
+   "end": 104.63,
+   "dur": 1.53,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "note": "not drowning, waiting"
+  },
+  {
+   "i": 71,
+   "line": 18,
+   "start": 104.63,
+   "end": 105.988,
+   "dur": 1.358,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the sea keeps them, lets them watch"
+  },
+  {
+   "i": 72,
+   "line": 18,
+   "start": 105.988,
+   "end": 107.346,
+   "dur": 1.358,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the sea keeps them, lets them watch"
+  },
+  {
+   "i": 73,
+   "line": 18,
+   "start": 107.346,
+   "end": 108.704,
+   "dur": 1.358,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the sea keeps them, lets them watch"
+  },
+  {
+   "i": 74,
+   "line": 18,
+   "start": 108.704,
+   "end": 110.062,
+   "dur": 1.358,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the sea keeps them, lets them watch"
+  },
+  {
+   "i": 75,
+   "line": 18,
+   "start": 110.062,
+   "end": 111.42,
+   "dur": 1.358,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the sea keeps them, lets them watch"
+  },
+  {
+   "i": 76,
+   "line": 19,
+   "start": 111.42,
+   "end": 112.697,
+   "dur": 1.277,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "dawn, six boats back"
+  },
+  {
+   "i": 77,
+   "line": 19,
+   "start": 112.697,
+   "end": 113.973,
+   "dur": 1.277,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "dawn, six boats back"
+  },
+  {
+   "i": 78,
+   "line": 19,
+   "start": 113.973,
+   "end": 115.25,
+   "dur": 1.277,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "dawn, six boats back"
+  },
+  {
+   "i": 79,
+   "line": 20,
+   "start": 115.25,
+   "end": 116.757,
+   "dur": 1.507,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "curtains open on the harbour side - house interior"
+  },
+  {
+   "i": 80,
+   "line": 20,
+   "start": 116.757,
+   "end": 118.263,
+   "dur": 1.507,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "curtains open on the harbour side - house interior"
+  },
+  {
+   "i": 81,
+   "line": 20,
+   "start": 118.263,
+   "end": 119.77,
+   "dur": 1.507,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "curtains open on the harbour side - house interior"
+  },
+  {
+   "i": 82,
+   "line": 21,
+   "start": 119.77,
+   "end": 121.447,
+   "dur": 1.677,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the wall at night, counting lamps"
+  },
+  {
+   "i": 83,
+   "line": 21,
+   "start": 121.447,
+   "end": 123.123,
+   "dur": 1.677,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the wall at night, counting lamps"
+  },
+  {
+   "i": 84,
+   "line": 21,
+   "start": 123.123,
+   "end": 124.8,
+   "dur": 1.677,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing",
+   "note": "the wall at night, counting lamps"
+  },
+  {
+   "i": 85,
+   "line": 22,
+   "start": 124.8,
+   "end": 126.406,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 86,
+   "line": 22,
+   "start": 126.406,
+   "end": 128.011,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 87,
+   "line": 22,
+   "start": 128.011,
+   "end": 129.617,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 88,
+   "line": 22,
+   "start": 129.617,
+   "end": 131.223,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 89,
+   "line": 22,
+   "start": 131.223,
+   "end": 132.829,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 90,
+   "line": 22,
+   "start": 132.829,
+   "end": 134.434,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  },
+  {
+   "i": 91,
+   "line": 22,
+   "start": 134.434,
+   "end": 136.04,
+   "dur": 1.606,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "note": "the seventh boat"
+  }
+ ]
+}

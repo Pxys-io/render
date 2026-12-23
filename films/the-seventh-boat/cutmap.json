@@ -1,0 +1,27 @@
+{
+  "note": "which rig carries which narration line, in film order. A line with no rig has no set built for it yet: it is listed here with null so the gap is in the data and not in somebody's head.",
+  "lines": [
+    {"line": 1,  "rigs": ["harbourWide"], "set": "built",   "note": "seven boats go out at dusk"},
+    {"line": 2,  "rigs": ["harbourWide"], "set": "built",   "note": "six come back"},
+    {"line": 3,  "rigs": ["harbourWide", "boatLine"], "set": "built", "note": "nobody says which six"},
+    {"line": 4,  "rigs": ["boatLine", "harbourWide"], "set": "built", "note": "the Tithe"},
+    {"line": 5,  "rigs": ["quayMedium", "boatLine"], "set": "built", "note": "my father went out when I was nine, oars shipped neat"},
+    {"line": 6,  "rigs": null, "set": "missing", "note": "she kept the curtains closed - house interior"},
+    {"line": 7,  "rigs": null, "set": "missing", "note": "seventeen, the name read at the boathouse"},
+    {"line": 8,  "rigs": null, "set": "missing", "note": "the tin, the oldest fisherman draws"},
+    {"line": 9,  "rigs": ["harbourWide"], "set": "built", "note": "water flat as a table, sky orange"},
+    {"line": 10, "rigs": ["boatLine", "quayLamp"], "set": "built", "note": "seven boats, seven lamps, rowed out past the wall"},
+    {"line": 11, "rigs": null, "set": "missing", "note": "the fog came in - a harbour state that is not built"},
+    {"line": 12, "rigs": ["boatLine", "harbourWide"], "set": "built", "note": "six lamps, one gap"},
+    {"line": 13, "rigs": ["quayMedium"], "set": "built", "note": "I should have rowed for home"},
+    {"line": 14, "rigs": null, "set": "missing", "note": "under the hull, something said his name"},
+    {"line": 15, "rigs": null, "set": "missing", "note": "the town below, lit"},
+    {"line": 16, "rigs": ["quayMedium"], "set": "built", "note": "my father on the quay, hand raised"},
+    {"line": 17, "rigs": ["quayMedium"], "set": "built", "note": "not drowning, waiting"},
+    {"line": 18, "rigs": ["harbourWide"], "set": "built", "note": "the sea keeps them, lets them watch"},
+    {"line": 19, "rigs": ["harbourWide"], "set": "built", "note": "dawn, six boats back"},
+    {"line": 20, "rigs": null, "set": "missing", "note": "curtains open on the harbour side - house interior"},
+    {"line": 21, "rigs": null, "set": "missing", "note": "the wall at night, counting lamps"},
+    {"line": 22, "rigs": ["harbourWide"], "set": "built", "note": "the seventh boat"}
+  ]
+}
