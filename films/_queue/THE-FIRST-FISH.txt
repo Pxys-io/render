@@ -1,0 +1,245 @@
+THE FIRST FISH
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: one fish on the quay stones, silver, and a knife laid beside it.
+CAPTIONS: 35 lines, longest 82 characters, every one inside three lines at the shipped size.
+Narration: 360 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A harbour where the first fish of the season goes back into the water whole and nobody cuts
+it, because the sea cannot see the harbour except through what goes back into it. A boy of fifteen
+keeps the first fish and sells it in two, to pay a debt, and the sea comes in to look for itself.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the quay and the boats coming in (EXISTS); the fish on the
+stones, close (EXISTS, a prop and a close-up pass); the harbour water and the boats out (EXISTS); the
+harbour mouth and the bay beyond (EXISTS, water and a hull); the quay in autumn (EXISTS). NEW: the
+day state, the same one The Name on the Stern needs. No new location. Cost: 30 to 90 minutes of
+location work plus the cut, once day exists.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: the first fish of the
+season goes back into the water whole, and nobody cuts it.
+
+THE REAL RULE (withheld until beat 17, and arrived at by something he sees out on the water): the sea
+cannot see the harbour. It sends one fish in at the start of every season to look, and that fish is
+its eye, and it goes back and reports. A first fish that is cut and sold never reports, so the sea
+does not know the season has begun, and it comes in to look for itself. And what it found when it
+came was a harbour with nothing in it, because it had already emptied it.
+
+STRUCTURE: the rule, and why (1-4) / the boy, the debt, and the sale (5-7) / the empty season (8-10) /
+the water coming in, in October, with no weather in it (11-14) / the years, and the clear water out
+past the mouth (15-20) / what he works out (21-25) / the life after, and the first fish given back
+(26-33).
+
+NOTE: the fish is never monstrous and never magical. It is a good fish, silver, wet, on grey stone,
+and the knife is an ordinary knife. The sea is never shown as a thing with a face or a will - the
+only evidence of it is water that arrives without weather, water that is too clear, and an empty bay.
+Nobody speaks on screen. The boy's mother is never seen; the debt is a number said once and not
+explained.
+
+--- narration.txt (this is the read, one line = one caption) ---
+The first fish of the season goes back into the water whole.
+Nobody cuts it. Not to sell, not to eat, not to look inside it.
+It goes back the way it came in.
+Because the sea cannot see us.
+It sends one fish in to look, and that fish is its eye.
+I was fifteen the year I kept it.
+My mother owed the chandler fourteen shillings, and the first fish was a good one.
+I cut it in two and sold it in the morning, and paid the chandler.
+She never knew.
+That season there were no fish.
+Not a bad season. An empty one. The boats came back with nothing.
+Nobody blamed me. Nobody knew.
+In October the water came into the harbour.
+There was no weather in it. No wind, no tide to speak of.
+It came in flat and quiet and stood in the harbour.
+It stayed a day, and then it went out again.
+The next season was better. Nobody spoke about the October.
+I grew up and went out with the boats.
+And one day, out past the harbour mouth, the water under the hull was clear.
+Clear as a window.
+You could see the sand, and the weed, and the stones, and there was nothing else.
+No fish. Not one, in a bay that had always been full.
+We rowed back and nobody said anything.
+I have thought about it since.
+The first fish goes back, and it tells the sea what it saw.
+The year I kept it, the sea did not hear anything.
+So it came in to look for itself.
+And it found a harbour with nothing in it, and it has not been back since.
+I put the first one back now, every season, with my hands.
+I do not use a knife. I do not let anyone else do it.
+And every autumn, when the water comes in flat and quiet, I stand on the quay.
+I do not go down. There is nothing down there to see.
+It is not looking for me.
+It is looking for itself.
+And it has been looking for thirty years.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  ff_rule        8.0s  subject: pt:0,0.05,0    the first fish on the quay stones, silver, the knife beside it
+  ff_why         7.0s  subject: pt:0,0.6,0     the fish going back over the side, whole, the water taking it
+  ff_boy         6.0s  subject: narrator      the boy at fifteen on the quay, the knife, the fish
+  ff_debt        6.0s  subject: pt:0,0.05,0    coins on a counter, counted out, fourteen shillings
+  ff_cut         7.0s  subject: pt:0,0.05,0    the knife going in, the fish in two, the stones wet
+  ff_sold       6.0s  subject: pt:0,0.05,0     the two halves lifted away, money on the stones
+  ff_empty       7.0s  subject: pt:0,0.6,0     the boats out and coming back, empty, the decks clean
+  ff_nobody      5.0s  subject: narrator      the quay, the men, nobody saying anything
+  ff_october     8.0s  subject: pt:0,0.6,0     October: water coming into the harbour flat and quiet,
+                                               no weather in it, the boats lifting at their ropes
+  ff_stand       6.0s  subject: pt:0,0.6,0     the water standing in the harbour, the quay, the town
+  ff_gone        6.0s  subject: pt:0,0.6,0     the water going out again, the harbour ordinary
+  ff_better      5.0s  subject: pt:0,0.6,0     the next season, boats with fish in them, the decks silver
+  ff_grown       6.0s  subject: narrator      the man grown, going out with the boats
+  ff_clear       8.0s  subject: pt:0,0.6,0     out past the mouth, the water under the hull going clear
+  ff_nothing     7.0s  subject: pt:0,0.6,0     down through the clear water: sand, weed, stones, nothing else
+  ff_row         6.0s  subject: narrator      rowing back, the men not speaking
+  ff_think       7.0s  subject: narrator      the man on the quay at dusk, working it out
+  ff_report      6.0s  subject: pt:0,0.6,0     a first fish going back over the side, whole, the splash
+  ff_look       7.0s  subject: pt:0,0.6,0     October again: the water in the harbour, flat, waiting
+  ff_now         7.0s  subject: narrator      he puts the first one back with his hands, no knife
+  ff_last        6.0s  subject: narrator      the last line, the quay, the water, the man
+
+  Total: 21 beats, 137.0s of beat time (2:17).
+
+--- shots.json: 94 shots, 1.25-1.60s each, cut from the beats above ---
+Beat 1  ff_rule        8.0s  subject: pt:0,0.05,0
+  001  1.60  pt         one fish on the quay stones, silver, wet, from above
+  002  1.60  pt         the knife laid beside it, handle towards the camera
+  003  1.60  pt         the fish's tail, the scales, the water drying on the stone
+  004  1.60  pt         the fish and the knife in one frame, the harbour behind
+  005  1.60  pt         a hand coming into frame and not touching either
+
+Beat 2  ff_why         7.0s  subject: pt:0,0.6,0
+  006  1.40  pt         the fish going over the side, hands holding it
+  007  1.40  pt         it hitting the water and turning
+  008  1.40  pt         the ring on the water where it went in
+  009  1.40  pt         the water settling, the fish gone
+  010  1.40  pt         the harbour, the boats, the water ordinary
+
+Beat 3  ff_boy         6.0s  subject: narrator
+  011  1.50  narrator   the boy at fifteen crouched on the quay, the fish, the knife
+  012  1.50  narrator   he looks along the quay, nobody there
+  013  1.50  narrator   he puts his hand flat on the fish
+  014  1.50  narrator   he picks the knife up
+
+Beat 4  ff_debt         6.0s  subject: pt:0,0.05,0
+  015  1.50  pt         coins on a shop counter, counted out
+  016  1.50  pt         the chandler's hand taking them, a ledger beside it
+  017  1.50  pt         the coins going into a drawer
+  018  1.50  pt         the counter, empty, the ledger closed
+
+Beat 5  ff_cut         7.0s  subject: pt:0,0.05,0
+  019  1.40  pt         the knife against the fish, the first cut
+  020  1.40  pt         the fish opening, the blade going through
+  021  1.40  pt         the two halves on the stones
+  022  1.40  pt         the knife set down, wet
+  023  1.40  pt         the stones, the two halves, the harbour behind
+
+Beat 6  ff_sold        6.0s  subject: pt:0,0.05,0
+  024  1.50  pt         the two halves lifted away in paper
+  025  1.50  pt         money put down on the stones
+  026  1.50  pt         the coins in a boy's hand
+  027  1.50  pt         the stones, wet, empty, the mark of the fish on them
+
+Beat 7  ff_empty       7.0s  subject: pt:0,0.6,0
+  028  1.40  pt         the boats going out, the harbour mouth
+  029  1.40  pt         the boats coming back in the evening, low in the water with nothing
+  030  1.40  pt         the decks, clean, the crates empty
+  031  1.40  pt         the nets over the side, empty, dripping
+  032  1.40  pt         the quay, the boats, the men standing about
+
+Beat 8  ff_nobody      5.0s  subject: narrator
+  033  1.25  narrator   the boy on the quay among the men
+  034  1.25  narrator   nobody looking at him
+  035  1.25  narrator   he looks at his own hands
+  036  1.25  narrator   the men walking away up the quay
+
+Beat 9  ff_october     8.0s  subject: pt:0,0.6,0
+  037  1.60  pt         the harbour in October, flat calm, no wind on the water
+  038  1.60  pt         the water rising up the quay steps, quietly
+  039  1.60  pt         the boats lifting at their ropes, all together
+  040  1.60  pt         the water standing in the harbour, level, still
+  041  1.60  pt         the town behind it, the quay, the water not moving
+
+Beat 10 ff_stand       6.0s  subject: pt:0,0.6,0
+  042  1.50  pt         the water in the harbour, a day later, still standing
+  043  1.50  pt         the reflections of the boats, perfect, unbroken
+  044  1.50  pt         the steps under water, the weed
+  045  1.50  pt         the harbour mouth, the sea beyond it, flat
+
+Beat 11 ff_gone        6.0s  subject: pt:0,0.6,0
+  046  1.50  pt         the water going out, the steps coming back
+  047  1.50  pt         the harbour ordinary again, the boats at their berths
+  048  1.50  pt         the quay, dry, the town going about it
+  049  1.50  pt         the mouth, the sea, nothing to see
+
+Beat 12 ff_better      5.0s  subject: pt:0,0.6,0
+  050  1.25  pt         the next season, boats in, decks silver with fish
+  051  1.25  pt         crates full, men carrying them up the quay
+  052  1.25  pt         a fish sliding off a crate onto the stones
+  053  1.25  pt         the quay busy, nobody talking about October
+
+Beat 13 ff_grown       6.0s  subject: narrator
+  054  1.50  narrator   the man grown, stepping aboard a boat
+  055  1.50  narrator   he takes an oar, the other men taking theirs
+  056  1.50  narrator   the boat pulling out, the quay going back
+  057  1.50  narrator   him at the oar, the harbour mouth ahead
+
+Beat 14 ff_clear       8.0s  subject: pt:0,0.6,0
+  058  1.60  pt         the water alongside the hull, close, going clear
+  059  1.60  pt         the hull's planking under the surface, clean, visible
+  060  1.60  pt         the water from above the gunwale, transparent
+  061  1.60  pt         the bottom coming up through the water
+  062  1.60  pt         the whole surface, glassy, the bottom showing everywhere
+
+Beat 15 ff_nothing     7.0s  subject: pt:0,0.6,0
+  063  1.40  pt         sand, pale, empty
+  064  1.40  pt         weed, standing, not moving
+  065  1.40  pt         stones, a ridge of them, nothing on them
+  066  1.40  pt         the bottom again, further out, still empty
+  067  1.40  pt         the whole bay through the water, and nothing in it anywhere
+
+Beat 16 ff_row         6.0s  subject: narrator
+  068  1.50  narrator   the man at the oar, not rowing, looking down
+  069  1.50  narrator   the other men in the boat, their oars shipped
+  070  1.50  narrator   nobody speaking, the boat drifting
+  071  1.50  narrator   the boat turning back towards the harbour mouth
+
+Beat 17 ff_think       7.0s  subject: narrator
+  072  1.40  narrator   the man on the quay at dusk, alone, looking at the water
+  073  1.40  narrator   he sits on a bollard, his hands together
+  074  1.40  narrator   he looks down at the stones where the fish was
+  075  1.40  narrator   the stones, wet, ordinary
+  076  1.40  narrator   he gets up and walks to the edge
+
+Beat 18 ff_report      6.0s  subject: pt:0,0.6,0
+  077  1.50  pt         a fish in two hands over the water, whole
+  078  1.50  pt         it going in, the hands opening
+  079  1.50  pt         the ring on the water, the tail turning down
+  080  1.50  pt         the water closing over it, the harbour flat
+
+Beat 19 ff_look        7.0s  subject: pt:0,0.6,0
+  081  1.40  pt         October again: the harbour, no wind, the water coming up the steps
+  082  1.40  pt         the water standing, level, the boats lifting
+  083  1.40  pt         the quay, the man on it, the water at his boots
+  084  1.40  pt         the harbour mouth, the sea beyond, flat to the horizon
+  085  1.40  pt         the water, still, and nothing in it
+
+Beat 20 ff_now         7.0s  subject: narrator
+  086  1.40  narrator   the man at the gunwale with a fish in both hands
+  087  1.40  narrator   he does not reach for the knife
+  088  1.40  narrator   he holds it over the water and lets it go
+  089  1.40  narrator   he watches it go down
+  090  1.40  narrator   he stands up and wipes his hands on his coat
+
+Beat 21 ff_last        6.0s  subject: narrator
+  091  1.50  narrator   the man on the quay, the harbour, the water
+  092  1.50  narrator   he looks at the water and does not go down to it
+  093  1.50  narrator   the harbour mouth, the sea beyond, flat
+  094  1.50  narrator   the water, flat, empty, the town behind him
+
+  Shots: 94. Total 137.0s of shot time (2:17), every shot inside 1.25-1.60s. Narration is 360
+  words, 2:17 at the house pace, so picture and voice end together. No camera move. The fish is
+  never monstrous: one good fish, silver, wet, on grey stone, and an ordinary knife.

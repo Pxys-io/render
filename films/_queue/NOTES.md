@@ -1,5 +1,8 @@
 # the queue: what each film needs from the set
 
+Six films, two lighting states (dark and day), no new location family in any of them. The set is
+the only thing between the boat film and a queue that could run for a week.
+
 Kept here because downloads are temporary and the queue is not. Specs are the .txt files beside this.
 Nothing here moves ahead of the-seventh-boat.
 
@@ -9,6 +12,7 @@ Nothing here moves ahead of the-seventh-boat.
 | THE NAME ON THE STERN | harbour, quay, boats, stern and transom close, the boat hauled up on the hard | daylight state (new); a two-layer transom texture: old name cut into the wood, new paint sunk into the cuts, old letters ghosting at the top and bottom of every new stroke, readable inside the new name before anything is scraped | not started |
 | THE OARS AT NIGHT | harbour at night, the boat with one lamp, the quay head, the house at night | the same dark state as THE CURTAIN, built so that every berth in frame has something that could be making an oar sound and nothing that is: a halyard against a mast, a fender between hulls, water under a pontoon | not started |
 | THE WATER IN THE BOOTS | the house and the quay only | a wet-floor and salt-bloom pass on the kitchen, priced with the house and not as its own thing: water as a skin on boards, a joint, a bloom on plaster, always shot low and close, no flood | not started |
+| THE FIRST FISH | the harbour and the quay | the day state only | not started |
 | THE FOG | the harbour, the harbour mouth, the water, the boat in fog, the house and kitchen | fog as a **fixed edge, drift off**: a clean straight edge at the harbour mouth that can be placed and held and is the same at the start and the end, camera never inside it; and a **named cast config** for the father so the same man reads as the same man across a fifty year gap (same coat, boots, age) without a line pointing at it | not started |
 
 ## The two that are cast-module work, not set work
