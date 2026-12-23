@@ -125,7 +125,21 @@ function box(w, h, d, mat, x, y, z, ry = 0) {
   m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true;
   scene.add(m); return m;
 }
-const stone = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.92 });
+const texLoader = new THREE.TextureLoader();
+function loadTex(url, srgb) {
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+const quayDiff = loadTex('/films/the-seventh-boat/assets/quay/Diffuse.jpg', true);
+const quayNor = loadTex('/films/the-seventh-boat/assets/quay/nor_gl.jpg', false);
+const quayArm = loadTex('/films/the-seventh-boat/assets/quay/arm.jpg', false);
+quayDiff.repeat.set(18, 2); quayNor.repeat.set(18, 2); quayArm.repeat.set(18, 2);
+const stone = new THREE.MeshStandardMaterial({
+  map: quayDiff, normalMap: quayNor, roughnessMap: quayArm, roughness: 0.95
+});
 const wood = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.8 });
 const dark = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.9 });
 
@@ -359,6 +373,10 @@ for (let i = 0; i < 7; i++) {
 // Hand-modelled props stop here. This is a CC0 model from Poly Haven, loaded as gltf with its own
 // textures and normal map, lit by the same lamps as everything else in the set.
 const ASSETS = {};
+const gltfLoader = new GLTFLoader();
+function loadGLTF(url) {
+  return new Promise((res, rej) => gltfLoader.load(url, res, undefined, rej));
+}
 const assetReady = new Promise((resolve) => {
   new GLTFLoader().load('/films/the-seventh-boat/assets/lantern/Lantern_01_1k.gltf', (g) => {
     const m = g.scene;
@@ -375,6 +393,76 @@ const assetReady = new Promise((resolve) => {
     resolve(true);
   }, undefined, (e) => { console.error('ASSET LOAD FAILED', e); window.ASSET_ERROR = String(e); resolve(false); });
 });
+
+// the boat is a kit model: a pinnace from Poly Haven, with its hull, deck, sails, rigging and
+// interior materials as delivered. One load, then clones along the line, because seven hand-built
+// hulls were seven boxes and this is one real boat.
+const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then((g) => {
+  const src = g.scene;
+  src.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const bb = new THREE.Box3().setFromObject(src);
+  const size = bb.getSize(new THREE.Vector3());
+  const k = 7.4 / Math.max(size.x, size.z);
+  const moored = src.clone(true);
+  moored.scale.setScalar(k);
+  moored.rotation.y = Math.PI / 2;
+  const bb2 = new THREE.Box3().setFromObject(moored);
+  moored.position.set(-3.20, -bb2.min.y - 0.35, 1.10);
+  moored.name = 'ship_moored';
+  scene.add(moored);
+  ASSETS.ship = moored;
+  // the line of boats pulling out: the same model, smaller, receding
+  for (let i = 1; i < 7; i++) {
+    const c = src.clone(true);
+    c.scale.setScalar(k * 0.62);
+    c.rotation.y = (i % 2 ? 1 : -1) * 0.08;
+    c.position.set(-6 + i * 1.55, -0.10, -6 - i * 3.1);
+    c.name = 'ship' + i;
+    scene.add(c);
+    BOATS_KIT.push(c);
+  }
+  return true;
+}).catch(e => { console.error('SHIP LOAD FAILED', e); window.ASSET_ERROR = String(e); return false; });
+const BOATS_KIT = [];
+
+// the buildings: Kenney's city kit, which is a real model with a roof, windows and a door
+const buildingsReady = Promise.all([
+  loadGLTF('/films/the-seventh-boat/assets/building/building-small-a.glb'),
+  loadGLTF('/films/the-seventh-boat/assets/building/building-small-c.glb')
+]).then(([a, c]) => {
+  // the kit ships flat colours; a real wall and roof need a texture library, so the kit's own
+  // meshes keep their geometry and take a CC0 brick and plaster material with its normal map
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: quayDiff, normalMap: quayNor, roughnessMap: quayArm, color: 0xb8a894, roughness: 0.95
+  });
+  const roofMat = new THREE.MeshStandardMaterial({
+    map: quayDiff, normalMap: quayNor, color: 0x4a3b34, roughness: 0.9
+  });
+  const place = (g, x, z, ry, k) => {
+    const m = g.scene.clone(true);
+    m.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      const n = (o.name || '').toLowerCase();
+      const isRoof = /roof|top|chimney/.test(n);
+      const src = o.material;
+      o.material = (isRoof ? roofMat : wallMat).clone();
+      o.material.map = (isRoof ? quayDiff : quayDiff).clone();
+      o.material.map.needsUpdate = true;
+      o.material.map.repeat.set(isRoof ? 2 : 3, isRoof ? 1 : 2);
+      o.material.color = new THREE.Color(isRoof ? 0x4a3b34 : 0xb8a894);
+    });
+    m.scale.setScalar(k); m.rotation.y = ry; m.position.set(x, 0, z);
+    scene.add(m); return m;
+  };
+  // the kit buildings stand on the quay front, where the camera actually sees them, and the
+  // hand-built row behind them is pushed back so it is a backdrop and not the subject
+  ASSETS.bldA = place(a, -5.6, 5.4, Math.PI, 2.30);
+  ASSETS.bldC = place(c, 3.6, 5.6, Math.PI, 2.10);
+  ASSETS.bldA2 = place(a, -13.5, 6.2, Math.PI, 2.05);
+  ASSETS.bldC2 = place(c, 11.0, 6.0, Math.PI, 1.95);
+  return true;
+}).catch(e => { console.error('BUILDING LOAD FAILED', e); return false; });
 
 // ---------------------------------------------------------------- light
 scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.22));
@@ -427,6 +515,8 @@ function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.
 
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 window.renderAt = renderAt;
-assetReady.then((ok) => { window.ASSET_OK = ok; window.READY = true; renderAt(0); });
+Promise.all([assetReady, shipReady, buildingsReady]).then((r) => {
+  window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
+});
 </script>
 </body></html>
