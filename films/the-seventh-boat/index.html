@@ -830,10 +830,18 @@ function renderAt(t) {
   }
   const sh = TL ? shotAt(t) : null;
   const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
+  // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
+  // and the picture gate refuses a cut made of those
+  if (sh && typeof sh.fov === 'number') rig.fov = sh.fov;
+  let camP = rig.p;
+  if (sh && sh.push) {
+    const dir = new THREE.Vector3(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]).normalize();
+    camP = [rig.p[0] + dir.x * sh.push, rig.p[1] + dir.y * sh.push, rig.p[2] + dir.z * sh.push];
+  }
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
   updatePeople();
-  cam.fov = rig.fov; cam.position.set(...rig.p); cam.lookAt(new THREE.Vector3(...rig.look));
+  cam.fov = rig.fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...rig.look));
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
   return rig.name;
@@ -878,6 +886,11 @@ function applyState() {
   scene.background.setHex(0x060a12);
   dusk.intensity = 0.10; townFill.intensity = 0.30; edgeFill.intensity = 0.14;
   renderer.toneMappingExposure = 1.20;
+  // the water takes its brightness from the environment map, which is still the dusk sky: at night the
+  // harbour turned into a sheet of silver. The env is what has to come down, not the lamps.
+  waterMat.envMapIntensity = 0.28;
+  waterMat.color.setHex(0x0b1622);
+  waterMat.needsUpdate = true;
   for (const st of STERN) { if (st.light) st.light.intensity *= 1.5; }
   // one boat short: the stern lamp out, which is the whole of "six lamps"
   if (/sixlamp/.test(location.search) && STERN.length > 3) {

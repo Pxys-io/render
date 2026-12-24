@@ -40,6 +40,8 @@ if (WORDS) {
 const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().split('\n').map(s => s.trim()).filter(Boolean);
 const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
 const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
+// the rigs' own lenses, so a per-shot variation is a variation around the rig rather than a guess
+const RIG_FOV = { harbourWide: 38, boatLine: 32, quayLamp: 36, quayMedium: 40, houseIn: 55, houseOut: 52, figureTest: 46 };
 
 const total = starts.total;
 // word times inside a line: distributed by syllable share, anchored to both ends of the line, so
