@@ -1,0 +1,36 @@
+name: preflight
+
+# The measurement on its own, before any render is paid for. One frame per shot to prove it draws,
+# two more to prove it moves, at a quarter of the output size. No shards, no frames, no release.
+on:
+  push:
+    tags:
+      - 'preflight*'
+  workflow_dispatch:
+    inputs:
+      film:
+        description: 'film slug under films/'
+        required: false
+        default: 'the-seventh-boat'
+
+env:
+  FILM: 'the-seventh-boat'
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Every shot draws, and every shot moves
+        env:
+          MOTION_MIN: '2.0'
+          MOTION_MEDIAN: '4.0'
+        run: |
+          F="${{ github.event.inputs.film || env.FILM }}"
+          node tools/preflight-blank.mjs "films/$F/timeline.json" "films/$F/index.html"
