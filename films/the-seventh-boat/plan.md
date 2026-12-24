@@ -31,3 +31,25 @@ weaker. Show the first frame of the mirror before building anything on it.
    Measure the aligner on the continuous read before trusting it; if it is worse than on per-line clips,
    say so and go back to per-line clips with a 160 s film.
 4. The eight lines above, cheapest first.
+
+## Owed: the character kit, once, for every film (24 Dec)
+
+A torso is one flat quad, and one flat quad is one value however it is lit: a light two metres away
+falls off almost not at all across half a metre of board. So the values that make a body read have to
+come from the garment and the geometry, not from the light. Measured tonight on the open-state shot:
+raising the material floor flattened the figure (spread across the torso fell to 8.3 of 255), and a
+point fill at the camera landed (+3.8 on the mean) without making any gradient at all (8.3 to 7.9).
+
+Do it once in `films/_shared/characters.js`, so every film gets it:
+
+- a yoke across the shoulders and upper chest, a value lighter than the body
+- a hem band, a value darker than the body, already there on the jumper and too small to read
+- a side panel or a seam, so the silhouette has an edge for light to fall across
+- the sleeve needs a bend or a cuff rather than one box: it is the darkest large shape in a frame and
+  lifting its colour only makes a lighter bar
+
+Check it on the darkest rig in the film, not the brightest, and measure the spread across the figure
+rather than the mean: a handful of values across a body means a box, whatever the average says.
+
+A first attempt at the yoke measured sd 13.1 to 14.2 and range 41 to 44 on that shot. It was reverted
+rather than kept: a third of the job left in the shared kit is a regression risk for the other films.
