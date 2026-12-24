@@ -880,7 +880,7 @@ const RIGS = [
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
-  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55 },
+  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55, room: true },
   { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
   { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 },
   // the four views that take the harbour from four to eight: a view is a camera position and a
@@ -903,7 +903,7 @@ const RIGS = [
   // cloth is what she is reaching for rather than the subject. Close enough to read her face, far
   // enough to hold the room. The same camera serves the pair at lines 6 and 20; the state is the
   // difference between them, and the camera is not.
-  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52 }
+  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52, room: true }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -1091,6 +1091,17 @@ function renderAt(t) {
   }
   if (sh && sh.push && mv !== 'push' && mv !== 'pull') {
     camP = [camP[0] + dir.x * sh.push, camP[1] + dir.y * sh.push, camP[2] + dir.z * sh.push];
+  }
+  // A CAMERA IN A ROOM CANNOT STAND OUTSIDE THE ROOM. Run 51633145612 died on this: the push on
+  // line 12 shot 34 started 0.44 m behind the back wall, and thirteen frames of the film were the
+  // inside face of that wall. The move is not the fault and the room is not the fault; nothing was
+  // checking that the camera the move produced was still in the set. So the set is a box and the
+  // camera is kept inside it, for every move, including moves written later.
+  if (rig.room && window.HOUSE && window.HOUSE.HOUSE) {
+    const R = window.HOUSE.HOUSE, m = 0.12;
+    camP[0] = Math.min(R.x + R.w / 2 - m, Math.max(R.x - R.w / 2 + m, camP[0]));
+    camP[1] = Math.min(R.floorY + R.h - m, Math.max(R.floorY + m, camP[1]));
+    camP[2] = Math.min(R.z + R.d / 2 - m, Math.max(R.z - R.d / 2 + m, camP[2]));
   }
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
