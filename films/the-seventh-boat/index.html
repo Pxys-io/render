@@ -907,6 +907,48 @@ function mirrorCamera(rig) {
 }
 window.mirrorCamera = mirrorCamera;
 
+// ---------------------------------------------------------------- the figures move
+// A camera move on a statue is a moving photograph. The parts were always separate objects - a head
+// group, two arm pivots, two leg pivots - and nothing ever turned them, so every figure was a statue
+// for the whole film. This turns them, driven by the shot's own time, and on the lines where a hand
+// does something the hand does it.
+const figures = () => [ASSETS.person_father, ASSETS.person_mother,
+                       window.HOUSE && window.HOUSE.dad, window.HOUSE && window.HOUSE.mum].filter(Boolean);
+function poseFigures(t, sh) {
+  const u = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
+  figures().forEach((ch, i) => {
+    if (!ch || !ch.group) return;
+    const ph = i * 1.7;
+    const g = ch.group;
+    if (g.userData.baseY === undefined) { g.userData.baseY = g.position.y; g.userData.baseRotY = g.rotation.y; }
+    // breathing: the body rises and falls, and the head leads it
+    const br = Math.sin(t * 1.5 + ph);
+    g.position.y = g.userData.baseY + br * 0.010;
+    if (ch.head) {
+      ch.head.rotation.x = br * 0.04;
+      // a head turn that never repeats exactly, so he is looking rather than scanning
+      ch.head.rotation.y = Math.sin(t * 0.47 + ph * 2.1) * 0.26 + Math.sin(t * 0.19 + ph) * 0.11;
+    }
+    if (ch.arms && ch.arms.length === 2) {
+      ch.arms[0].rotation.z = 0.10 + Math.sin(t * 1.15 + ph) * 0.06;
+      ch.arms[1].rotation.z = -0.10 - Math.sin(t * 1.15 + ph + 0.9) * 0.06;
+    }
+    if (ch.legs && ch.legs.length === 2) {
+      // a step in place: the weight goes from one leg to the other
+      ch.legs[0].rotation.x = Math.sin(t * 0.9 + ph) * 0.05;
+      ch.legs[1].rotation.x = -Math.sin(t * 0.9 + ph) * 0.05;
+    }
+    g.rotation.y = g.userData.baseRotY + Math.sin(t * 0.33 + ph) * 0.05;
+  });
+  // a line where a hand does something specific: she closes the curtain, so her arm travels to it
+  // across the shot instead of the curtain closing by itself
+  if (sh && sh.line === 6 && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
+    const a = window.HOUSE.mum.arms[1];
+    a.rotation.z = -0.10 - 2.05 * (u * u * (3 - 2 * u));
+    a.rotation.x = -0.55 * (u * u * (3 - 2 * u));
+  }
+}
+
 function renderAt(t) {
   // the swell: a slow, low displacement, so the lamps move a little against the sky
   const pos = waterGeo.attributes.position;
@@ -1014,6 +1056,7 @@ function renderAt(t) {
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
   updatePeople();
+  poseFigures(t, sh);
   cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);

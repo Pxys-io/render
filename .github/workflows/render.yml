@@ -112,7 +112,12 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci || npm install
-      - name: Every shot draws
+      # a shot that draws nothing and a shot that does not move are the same fault from the seat: a
+      # still. Both fail here, before a shard starts, with the rig and the move named.
+      - name: Every shot draws, and every shot moves
+        env:
+          MOTION_MIN: '2.0'
+          MOTION_MEDIAN: '4.0'
         run: node tools/preflight-blank.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}"
 
   frames:
