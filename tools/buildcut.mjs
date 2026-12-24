@@ -15,6 +15,16 @@ const FPS = 24;
 
 const map = JSON.parse(fs.readFileSync(path.join(DIR, 'cutmap.json'), 'utf8'));
 const starts = JSON.parse(fs.readFileSync(path.join(DIR, 'line_starts.json'), 'utf8'));
+// measured word times from tools/align_words.py, when the film has them: they land on the audio,
+// where syllable share only guesses. Measured on the-seventh-boat's read: 35 of 353 words with less
+// than 20% audio under them, against 61 by syllable share.
+const WORDS = process.env.WORDS ? JSON.parse(fs.readFileSync(process.env.WORDS, 'utf8')) : null;
+if (WORDS) {
+  // one source for the timeline: the aligner's own line bounds, so a caption cannot land before the
+  // line it belongs to is spoken
+  starts.lines = WORDS.lines.map((L, i) => ({ line: i + 1, start: +L.start.toFixed(3), end: +L.end.toFixed(3), dur: +(L.end - L.start).toFixed(3) }));
+  starts.total = WORDS.duration;
+}
 const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().split('\n').map(s => s.trim()).filter(Boolean);
 const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
 const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
@@ -29,14 +39,19 @@ for (const L of starts.lines) {
   const text = script[L.line - 1];
   if (!text) throw new Error('no narration text for line ' + L.line);
   const words = text.split(/\s+/);
-  const shares = words.map(syl); const sum = shares.reduce((a, b) => a + b, 0);
-  let t = L.start; const w = [];
-  for (let i = 0; i < words.length; i++) {
-    const d = L.dur * shares[i] / sum;
-    w.push({ text: words[i], start: +t.toFixed(3), end: +(t + d).toFixed(3), stress: false });
-    t += d;
+  let w;
+  if (WORDS && WORDS.lines[L.line - 1] && WORDS.lines[L.line - 1].words.length === words.length) {
+    w = WORDS.lines[L.line - 1].words.map(x => ({ text: x.text, start: +x.start.toFixed(3), end: +x.end.toFixed(3), stress: false }));
+  } else {
+    const shares = words.map(syl); const sum = shares.reduce((a, b) => a + b, 0);
+    let t = L.start; w = [];
+    for (let i = 0; i < words.length; i++) {
+      const d = L.dur * shares[i] / sum;
+      w.push({ text: words[i], start: +t.toFixed(3), end: +(t + d).toFixed(3), stress: false });
+      t += d;
+    }
+    if (w.length) w[w.length - 1].end = L.end;
   }
-  if (w.length) w[w.length - 1].end = L.end;
   lines.push({ line: L.line, start: L.start, dur: L.dur, stress: false, words: w });
 
   const m = map.lines.find(x => x.line === L.line);

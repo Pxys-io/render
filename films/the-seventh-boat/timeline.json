@@ -6,2294 +6,2294 @@
  "lines": [
   {
    "line": 1,
-   "start": 0,
-   "dur": 5.9,
+   "start": 0.305,
+   "dur": 2.775,
    "stress": false,
    "words": [
     {
      "text": "In",
-     "start": 0,
-     "end": 0.347,
+     "start": 0.305,
+     "end": 0.423,
      "stress": false
     },
     {
      "text": "my",
-     "start": 0.347,
-     "end": 0.694,
+     "start": 0.423,
+     "end": 0.483,
      "stress": false
     },
     {
      "text": "town,",
-     "start": 0.694,
-     "end": 1.041,
+     "start": 0.483,
+     "end": 0.865,
      "stress": false
     },
     {
      "text": "the",
-     "start": 1.041,
-     "end": 1.388,
+     "start": 0.865,
+     "end": 0.925,
      "stress": false
     },
     {
      "text": "last",
-     "start": 1.388,
-     "end": 1.735,
+     "start": 0.925,
+     "end": 0.985,
      "stress": false
     },
     {
      "text": "night",
-     "start": 1.735,
-     "end": 2.082,
+     "start": 0.985,
+     "end": 1.249,
      "stress": false
     },
     {
      "text": "of",
-     "start": 2.082,
-     "end": 2.429,
+     "start": 1.249,
+     "end": 1.367,
      "stress": false
     },
     {
      "text": "every",
-     "start": 2.429,
-     "end": 3.471,
+     "start": 1.367,
+     "end": 1.952,
      "stress": false
     },
     {
      "text": "summer,",
-     "start": 3.471,
-     "end": 4.165,
+     "start": 1.952,
+     "end": 2.012,
      "stress": false
     },
     {
      "text": "seven",
-     "start": 4.165,
-     "end": 4.859,
+     "start": 2.012,
+     "end": 2.48,
      "stress": false
     },
     {
      "text": "boats",
-     "start": 4.859,
-     "end": 5.206,
+     "start": 2.48,
+     "end": 2.548,
      "stress": false
     },
     {
      "text": "go",
-     "start": 5.206,
-     "end": 5.553,
+     "start": 2.548,
+     "end": 2.666,
      "stress": false
     },
     {
      "text": "out.",
-     "start": 5.553,
-     "end": 5.9,
+     "start": 2.666,
+     "end": 3.08,
      "stress": false
     }
    ]
   },
   {
    "line": 2,
-   "start": 5.9,
-   "dur": 2.25,
+   "start": 3.718,
+   "dur": 0.815,
    "stress": false,
    "words": [
     {
      "text": "Six",
-     "start": 5.9,
-     "end": 6.463,
+     "start": 3.718,
+     "end": 3.866,
      "stress": false
     },
     {
      "text": "come",
-     "start": 6.463,
-     "end": 7.588,
+     "start": 3.866,
+     "end": 3.926,
      "stress": false
     },
     {
      "text": "back.",
-     "start": 7.588,
-     "end": 8.15,
+     "start": 3.926,
+     "end": 4.533,
      "stress": false
     }
    ]
   },
   {
    "line": 3,
-   "start": 8.15,
-   "dur": 7.32,
+   "start": 4.613,
+   "dur": 8.415,
    "stress": false,
    "words": [
     {
      "text": "Nobody",
-     "start": 8.15,
-     "end": 9.105,
+     "start": 4.613,
+     "end": 5.441,
      "stress": false
     },
     {
      "text": "says",
-     "start": 9.105,
-     "end": 9.423,
+     "start": 5.441,
+     "end": 5.921,
      "stress": false
     },
     {
      "text": "which",
-     "start": 9.423,
-     "end": 9.741,
+     "start": 5.921,
+     "end": 6.201,
      "stress": false
     },
     {
      "text": "six.",
-     "start": 9.741,
-     "end": 10.06,
+     "start": 6.201,
+     "end": 6.708,
      "stress": false
     },
     {
      "text": "Nobody",
-     "start": 10.06,
-     "end": 11.014,
+     "start": 6.708,
+     "end": 7.786,
      "stress": false
     },
     {
      "text": "has",
-     "start": 11.014,
-     "end": 11.333,
+     "start": 7.786,
+     "end": 8.306,
      "stress": false
     },
     {
      "text": "to.",
-     "start": 11.333,
-     "end": 11.651,
+     "start": 8.306,
+     "end": 9.237,
      "stress": false
     },
     {
      "text": "The",
-     "start": 11.651,
-     "end": 11.969,
+     "start": 9.237,
+     "end": 9.437,
      "stress": false
     },
     {
      "text": "harbour",
-     "start": 11.969,
-     "end": 12.606,
+     "start": 9.437,
+     "end": 9.805,
      "stress": false
     },
     {
      "text": "is",
-     "start": 12.606,
-     "end": 12.924,
+     "start": 9.805,
+     "end": 10.341,
      "stress": false
     },
     {
      "text": "small",
-     "start": 12.924,
-     "end": 13.242,
+     "start": 10.341,
+     "end": 10.541,
      "stress": false
     },
     {
      "text": "and",
-     "start": 13.242,
-     "end": 13.56,
+     "start": 10.541,
+     "end": 10.601,
      "stress": false
     },
     {
      "text": "everybody",
-     "start": 13.56,
-     "end": 15.152,
+     "start": 10.601,
+     "end": 12.312,
      "stress": false
     },
     {
      "text": "counts.",
-     "start": 15.152,
-     "end": 15.47,
+     "start": 12.312,
+     "end": 13.028,
      "stress": false
     }
    ]
   },
   {
    "line": 4,
-   "start": 15.47,
-   "dur": 6.28,
+   "start": 13.238,
+   "dur": 7,
    "stress": false,
    "words": [
     {
      "text": "They",
-     "start": 15.47,
-     "end": 15.721,
+     "start": 13.238,
+     "end": 13.298,
      "stress": false
     },
     {
      "text": "call",
-     "start": 15.721,
-     "end": 15.972,
+     "start": 13.298,
+     "end": 13.471,
      "stress": false
     },
     {
      "text": "it",
-     "start": 15.972,
-     "end": 16.224,
+     "start": 13.471,
+     "end": 13.712,
      "stress": false
     },
     {
      "text": "the",
-     "start": 16.224,
-     "end": 16.475,
+     "start": 13.712,
+     "end": 13.954,
      "stress": false
     },
     {
      "text": "Tithe.",
-     "start": 16.475,
-     "end": 16.977,
+     "start": 13.954,
+     "end": 15.049,
      "stress": false
     },
     {
      "text": "The",
-     "start": 16.977,
-     "end": 17.228,
+     "start": 15.049,
+     "end": 15.429,
      "stress": false
     },
     {
      "text": "sea",
-     "start": 17.228,
-     "end": 17.48,
+     "start": 15.429,
+     "end": 15.589,
      "stress": false
     },
     {
      "text": "takes",
-     "start": 17.48,
-     "end": 17.982,
+     "start": 15.589,
+     "end": 15.844,
      "stress": false
     },
     {
      "text": "one",
-     "start": 17.982,
-     "end": 18.484,
+     "start": 15.844,
+     "end": 16.005,
      "stress": false
     },
     {
      "text": "boat,",
-     "start": 18.484,
-     "end": 18.736,
+     "start": 16.005,
+     "end": 16.98,
      "stress": false
     },
     {
      "text": "and",
-     "start": 18.736,
-     "end": 18.987,
+     "start": 16.98,
+     "end": 17.4,
      "stress": false
     },
     {
      "text": "for",
-     "start": 18.987,
-     "end": 19.238,
+     "start": 17.4,
+     "end": 17.46,
      "stress": false
     },
     {
      "text": "a",
-     "start": 19.238,
-     "end": 19.489,
+     "start": 17.46,
+     "end": 17.84,
      "stress": false
     },
     {
      "text": "year",
-     "start": 19.489,
-     "end": 19.74,
+     "start": 17.84,
+     "end": 17.96,
      "stress": false
     },
     {
      "text": "it",
-     "start": 19.74,
-     "end": 19.992,
+     "start": 17.96,
+     "end": 18.1,
      "stress": false
     },
     {
      "text": "leaves",
-     "start": 19.992,
-     "end": 20.494,
+     "start": 18.1,
+     "end": 18.539,
      "stress": false
     },
     {
      "text": "the",
-     "start": 20.494,
-     "end": 20.745,
+     "start": 18.539,
+     "end": 18.801,
      "stress": false
     },
     {
      "text": "rest",
-     "start": 20.745,
-     "end": 20.996,
+     "start": 18.801,
+     "end": 19.402,
      "stress": false
     },
     {
      "text": "alone.",
-     "start": 20.996,
-     "end": 21.75,
+     "start": 19.402,
+     "end": 20.238,
      "stress": false
     }
    ]
   },
   {
    "line": 5,
-   "start": 21.75,
-   "dur": 10.08,
+   "start": 20.325,
+   "dur": 7.845,
    "stress": false,
    "words": [
     {
      "text": "My",
-     "start": 21.75,
-     "end": 22.038,
+     "start": 20.325,
+     "end": 20.385,
      "stress": false
     },
     {
      "text": "father",
-     "start": 22.038,
-     "end": 22.614,
+     "start": 20.385,
+     "end": 20.636,
      "stress": false
     },
     {
      "text": "went",
-     "start": 22.614,
-     "end": 22.902,
+     "start": 20.636,
+     "end": 21.072,
      "stress": false
     },
     {
      "text": "out",
-     "start": 22.902,
-     "end": 23.19,
+     "start": 21.072,
+     "end": 21.259,
      "stress": false
     },
     {
      "text": "when",
-     "start": 23.19,
-     "end": 23.478,
+     "start": 21.259,
+     "end": 21.446,
      "stress": false
     },
     {
      "text": "I",
-     "start": 23.478,
-     "end": 23.766,
+     "start": 21.446,
+     "end": 21.633,
      "stress": false
     },
     {
      "text": "was",
-     "start": 23.766,
-     "end": 24.054,
+     "start": 21.633,
+     "end": 21.773,
      "stress": false
     },
     {
      "text": "nine.",
-     "start": 24.054,
-     "end": 24.63,
+     "start": 21.773,
+     "end": 22.583,
      "stress": false
     },
     {
      "text": "His",
-     "start": 24.63,
-     "end": 24.918,
+     "start": 22.583,
+     "end": 22.66,
      "stress": false
     },
     {
      "text": "boat",
-     "start": 24.918,
-     "end": 25.206,
+     "start": 22.66,
+     "end": 22.847,
      "stress": false
     },
     {
      "text": "came",
-     "start": 25.206,
-     "end": 25.782,
+     "start": 22.847,
+     "end": 23.034,
      "stress": false
     },
     {
      "text": "back",
-     "start": 25.782,
-     "end": 26.07,
+     "start": 23.034,
+     "end": 23.094,
      "stress": false
     },
     {
      "text": "empty,",
-     "start": 26.07,
-     "end": 26.646,
+     "start": 23.094,
+     "end": 23.718,
      "stress": false
     },
     {
      "text": "with",
-     "start": 26.646,
-     "end": 26.934,
+     "start": 23.718,
+     "end": 23.904,
      "stress": false
     },
     {
      "text": "the",
-     "start": 26.934,
-     "end": 27.222,
+     "start": 23.904,
+     "end": 24.341,
      "stress": false
     },
     {
      "text": "oars",
-     "start": 27.222,
-     "end": 27.51,
+     "start": 24.341,
+     "end": 24.528,
      "stress": false
     },
     {
      "text": "shipped",
-     "start": 27.51,
-     "end": 28.086,
+     "start": 24.528,
+     "end": 25.151,
      "stress": false
     },
     {
      "text": "neat,",
-     "start": 28.086,
-     "end": 28.374,
+     "start": 25.151,
+     "end": 25.312,
      "stress": false
     },
     {
      "text": "as",
-     "start": 28.374,
-     "end": 28.662,
+     "start": 25.312,
+     "end": 25.479,
      "stress": false
     },
     {
      "text": "if",
-     "start": 28.662,
-     "end": 28.95,
+     "start": 25.479,
+     "end": 25.705,
      "stress": false
     },
     {
      "text": "he",
-     "start": 28.95,
-     "end": 29.238,
+     "start": 25.705,
+     "end": 26.052,
      "stress": false
     },
     {
      "text": "had",
-     "start": 29.238,
-     "end": 29.526,
+     "start": 26.052,
+     "end": 26.172,
      "stress": false
     },
     {
      "text": "stepped",
-     "start": 29.526,
-     "end": 30.102,
+     "start": 26.172,
+     "end": 26.353,
      "stress": false
     },
     {
      "text": "off",
-     "start": 30.102,
-     "end": 30.39,
+     "start": 26.353,
+     "end": 26.769,
      "stress": false
     },
     {
      "text": "it",
-     "start": 30.39,
-     "end": 30.678,
+     "start": 26.769,
+     "end": 27.189,
      "stress": false
     },
     {
      "text": "politely.",
-     "start": 30.678,
-     "end": 31.83,
+     "start": 27.189,
+     "end": 28.17,
      "stress": false
     }
    ]
   },
   {
    "line": 6,
-   "start": 31.83,
-   "dur": 4.73,
+   "start": 28.814,
+   "dur": 6.34,
    "stress": false,
    "words": [
     {
      "text": "After",
-     "start": 31.83,
-     "end": 32.26,
+     "start": 28.814,
+     "end": 29.587,
      "stress": false
     },
     {
      "text": "that",
-     "start": 32.26,
-     "end": 32.475,
+     "start": 29.587,
+     "end": 29.767,
      "stress": false
     },
     {
      "text": "my",
-     "start": 32.475,
-     "end": 32.69,
+     "start": 29.767,
+     "end": 29.967,
      "stress": false
     },
     {
      "text": "mother",
-     "start": 32.69,
-     "end": 33.12,
+     "start": 29.967,
+     "end": 30.254,
      "stress": false
     },
     {
      "text": "kept",
-     "start": 33.12,
-     "end": 33.335,
+     "start": 30.254,
+     "end": 30.786,
      "stress": false
     },
     {
      "text": "the",
-     "start": 33.335,
-     "end": 33.55,
+     "start": 30.786,
+     "end": 31.068,
      "stress": false
     },
     {
      "text": "curtains",
-     "start": 33.55,
-     "end": 33.98,
+     "start": 31.068,
+     "end": 31.881,
      "stress": false
     },
     {
      "text": "closed",
-     "start": 33.98,
-     "end": 34.41,
+     "start": 31.881,
+     "end": 31.945,
      "stress": false
     },
     {
      "text": "on",
-     "start": 34.41,
-     "end": 34.625,
+     "start": 31.945,
+     "end": 32.367,
      "stress": false
     },
     {
      "text": "the",
-     "start": 34.625,
-     "end": 34.84,
+     "start": 32.367,
+     "end": 32.948,
      "stress": false
     },
     {
      "text": "harbour",
-     "start": 34.84,
-     "end": 35.27,
+     "start": 32.948,
+     "end": 33.272,
      "stress": false
     },
     {
      "text": "side",
-     "start": 35.27,
-     "end": 35.7,
+     "start": 33.272,
+     "end": 33.754,
      "stress": false
     },
     {
      "text": "of",
-     "start": 35.7,
-     "end": 35.915,
+     "start": 33.754,
+     "end": 33.814,
      "stress": false
     },
     {
      "text": "the",
-     "start": 35.915,
-     "end": 36.13,
+     "start": 33.814,
+     "end": 34.357,
      "stress": false
     },
     {
      "text": "house.",
-     "start": 36.13,
-     "end": 36.56,
+     "start": 34.357,
+     "end": 35.154,
      "stress": false
     }
    ]
   },
   {
    "line": 7,
-   "start": 36.56,
-   "dur": 5.91,
+   "start": 36.612,
+   "dur": 2.56,
    "stress": false,
    "words": [
     {
      "text": "I",
-     "start": 36.56,
-     "end": 36.888,
+     "start": 36.612,
+     "end": 36.75,
      "stress": false
     },
     {
      "text": "was",
-     "start": 36.888,
-     "end": 37.217,
+     "start": 36.75,
+     "end": 36.81,
      "stress": false
     },
     {
      "text": "seventeen",
-     "start": 37.217,
-     "end": 38.202,
+     "start": 36.81,
+     "end": 37.074,
      "stress": false
     },
     {
      "text": "the",
-     "start": 38.202,
-     "end": 38.53,
+     "start": 37.074,
+     "end": 37.512,
      "stress": false
     },
     {
      "text": "year",
-     "start": 38.53,
-     "end": 38.858,
+     "start": 37.512,
+     "end": 37.581,
      "stress": false
     },
     {
      "text": "they",
-     "start": 38.858,
-     "end": 39.187,
+     "start": 37.581,
+     "end": 37.719,
      "stress": false
     },
     {
      "text": "read",
-     "start": 39.187,
-     "end": 39.515,
+     "start": 37.719,
+     "end": 37.779,
      "stress": false
     },
     {
      "text": "my",
-     "start": 39.515,
-     "end": 39.843,
+     "start": 37.779,
+     "end": 37.839,
      "stress": false
     },
     {
      "text": "name",
-     "start": 39.843,
-     "end": 40.5,
+     "start": 37.839,
+     "end": 37.899,
      "stress": false
     },
     {
      "text": "out",
-     "start": 40.5,
-     "end": 40.828,
+     "start": 37.899,
+     "end": 38.343,
      "stress": false
     },
     {
      "text": "at",
-     "start": 40.828,
-     "end": 41.157,
+     "start": 38.343,
+     "end": 38.411,
      "stress": false
     },
     {
      "text": "the",
-     "start": 41.157,
-     "end": 41.485,
+     "start": 38.411,
+     "end": 38.471,
      "stress": false
     },
     {
      "text": "boathouse.",
-     "start": 41.485,
-     "end": 42.47,
+     "start": 38.471,
+     "end": 39.172,
      "stress": false
     }
    ]
   },
   {
    "line": 8,
-   "start": 42.47,
-   "dur": 5.56,
+   "start": 40.491,
+   "dur": 4.815,
    "stress": false,
    "words": [
     {
      "text": "You",
-     "start": 42.47,
-     "end": 42.702,
+     "start": 40.491,
+     "end": 40.637,
      "stress": false
     },
     {
      "text": "do",
-     "start": 42.702,
-     "end": 42.933,
+     "start": 40.637,
+     "end": 40.783,
      "stress": false
     },
     {
      "text": "not",
-     "start": 42.933,
-     "end": 43.165,
+     "start": 40.783,
+     "end": 40.843,
      "stress": false
     },
     {
      "text": "volunteer.",
-     "start": 43.165,
-     "end": 43.86,
+     "start": 40.843,
+     "end": 41.481,
      "stress": false
     },
     {
      "text": "The",
-     "start": 43.86,
-     "end": 44.092,
+     "start": 41.481,
+     "end": 41.877,
      "stress": false
     },
     {
      "text": "names",
-     "start": 44.092,
-     "end": 44.555,
+     "start": 41.877,
+     "end": 42.169,
      "stress": false
     },
     {
      "text": "go",
-     "start": 44.555,
-     "end": 44.787,
+     "start": 42.169,
+     "end": 42.315,
      "stress": false
     },
     {
      "text": "in",
-     "start": 44.787,
-     "end": 45.018,
+     "start": 42.315,
+     "end": 42.535,
      "stress": false
     },
     {
      "text": "a",
-     "start": 45.018,
-     "end": 45.25,
+     "start": 42.535,
+     "end": 42.595,
      "stress": false
     },
     {
      "text": "tin,",
-     "start": 45.25,
-     "end": 45.482,
+     "start": 42.595,
+     "end": 43.115,
      "stress": false
     },
     {
      "text": "the",
-     "start": 45.482,
-     "end": 45.713,
+     "start": 43.115,
+     "end": 43.191,
      "stress": false
     },
     {
      "text": "oldest",
-     "start": 45.713,
-     "end": 46.177,
+     "start": 43.191,
+     "end": 43.291,
      "stress": false
     },
     {
      "text": "fisherman",
-     "start": 46.177,
-     "end": 46.872,
+     "start": 43.291,
+     "end": 43.67,
      "stress": false
     },
     {
      "text": "draws",
-     "start": 46.872,
-     "end": 47.103,
+     "start": 43.67,
+     "end": 44.296,
      "stress": false
     },
     {
      "text": "them,",
-     "start": 47.103,
-     "end": 47.335,
+     "start": 44.296,
+     "end": 44.356,
      "stress": false
     },
     {
      "text": "and",
-     "start": 47.335,
-     "end": 47.567,
+     "start": 44.356,
+     "end": 44.416,
      "stress": false
     },
     {
      "text": "you",
-     "start": 47.567,
-     "end": 47.798,
+     "start": 44.416,
+     "end": 44.546,
      "stress": false
     },
     {
      "text": "go.",
-     "start": 47.798,
-     "end": 48.03,
+     "start": 44.546,
+     "end": 45.306,
      "stress": false
     }
    ]
   },
   {
    "line": 9,
-   "start": 48.03,
-   "dur": 6.32,
+   "start": 45.381,
+   "dur": 7.925,
    "stress": false,
    "words": [
     {
      "text": "That",
-     "start": 48.03,
-     "end": 48.293,
+     "start": 45.381,
+     "end": 45.454,
      "stress": false
     },
     {
      "text": "night",
-     "start": 48.293,
-     "end": 48.557,
+     "start": 45.454,
+     "end": 46.138,
      "stress": false
     },
     {
      "text": "the",
-     "start": 48.557,
-     "end": 48.82,
+     "start": 46.138,
+     "end": 46.298,
      "stress": false
     },
     {
      "text": "water",
-     "start": 48.82,
-     "end": 49.347,
+     "start": 46.298,
+     "end": 46.998,
      "stress": false
     },
     {
      "text": "was",
-     "start": 49.347,
-     "end": 49.61,
+     "start": 46.998,
+     "end": 47.322,
      "stress": false
     },
     {
      "text": "flat",
-     "start": 49.61,
-     "end": 49.873,
+     "start": 47.322,
+     "end": 47.645,
      "stress": false
     },
     {
      "text": "as",
-     "start": 49.873,
-     "end": 50.137,
+     "start": 47.645,
+     "end": 48.199,
      "stress": false
     },
     {
      "text": "a",
-     "start": 50.137,
-     "end": 50.4,
+     "start": 48.199,
+     "end": 48.259,
      "stress": false
     },
     {
      "text": "table",
-     "start": 50.4,
-     "end": 50.927,
+     "start": 48.259,
+     "end": 48.366,
      "stress": false
     },
     {
      "text": "and",
-     "start": 50.927,
-     "end": 51.19,
+     "start": 48.366,
+     "end": 48.689,
      "stress": false
     },
     {
      "text": "the",
-     "start": 51.19,
-     "end": 51.453,
+     "start": 48.689,
+     "end": 49.493,
      "stress": false
     },
     {
      "text": "sky",
-     "start": 51.453,
-     "end": 51.717,
+     "start": 49.493,
+     "end": 49.586,
      "stress": false
     },
     {
      "text": "was",
-     "start": 51.717,
-     "end": 51.98,
+     "start": 49.586,
+     "end": 49.66,
      "stress": false
     },
     {
      "text": "all",
-     "start": 51.98,
-     "end": 52.243,
+     "start": 49.66,
+     "end": 50.463,
      "stress": false
     },
     {
      "text": "orange",
-     "start": 52.243,
-     "end": 53.033,
+     "start": 50.463,
+     "end": 50.73,
      "stress": false
     },
     {
      "text": "and",
-     "start": 53.033,
-     "end": 53.297,
+     "start": 50.73,
+     "end": 50.973,
      "stress": false
     },
     {
      "text": "no",
-     "start": 53.297,
-     "end": 53.56,
+     "start": 50.973,
+     "end": 51.277,
      "stress": false
     },
     {
      "text": "wind",
-     "start": 53.56,
-     "end": 53.823,
+     "start": 51.277,
+     "end": 52.08,
      "stress": false
     },
     {
      "text": "at",
-     "start": 53.823,
-     "end": 54.087,
+     "start": 52.08,
+     "end": 52.14,
      "stress": false
     },
     {
      "text": "all.",
-     "start": 54.087,
-     "end": 54.35,
+     "start": 52.14,
+     "end": 53.306,
      "stress": false
     }
    ]
   },
   {
    "line": 10,
-   "start": 54.35,
-   "dur": 8.69,
+   "start": 54.384,
+   "dur": 5.165,
    "stress": false,
    "words": [
     {
      "text": "Seven",
-     "start": 54.35,
-     "end": 54.929,
+     "start": 54.384,
+     "end": 54.444,
      "stress": false
     },
     {
      "text": "boats,",
-     "start": 54.929,
-     "end": 55.219,
+     "start": 54.444,
+     "end": 54.832,
      "stress": false
     },
     {
      "text": "seven",
-     "start": 55.219,
-     "end": 55.798,
+     "start": 54.832,
+     "end": 55.332,
      "stress": false
     },
     {
      "text": "lamps.",
-     "start": 55.798,
-     "end": 56.088,
+     "start": 55.332,
+     "end": 55.92,
      "stress": false
     },
     {
      "text": "We",
-     "start": 56.088,
-     "end": 56.378,
+     "start": 55.92,
+     "end": 56.08,
      "stress": false
     },
     {
      "text": "rowed",
-     "start": 56.378,
-     "end": 56.957,
+     "start": 56.08,
+     "end": 56.16,
      "stress": false
     },
     {
      "text": "out",
-     "start": 56.957,
-     "end": 57.247,
+     "start": 56.16,
+     "end": 56.22,
      "stress": false
     },
     {
      "text": "past",
-     "start": 57.247,
-     "end": 57.536,
+     "start": 56.22,
+     "end": 56.548,
      "stress": false
     },
     {
      "text": "the",
-     "start": 57.536,
-     "end": 57.826,
+     "start": 56.548,
+     "end": 56.688,
      "stress": false
     },
     {
      "text": "wall",
-     "start": 57.826,
-     "end": 58.116,
+     "start": 56.688,
+     "end": 56.827,
      "stress": false
     },
     {
      "text": "and",
-     "start": 58.116,
-     "end": 58.405,
+     "start": 56.827,
+     "end": 56.967,
      "stress": false
     },
     {
      "text": "nobody",
-     "start": 58.405,
-     "end": 59.274,
+     "start": 56.967,
+     "end": 57.616,
      "stress": false
     },
     {
      "text": "spoke,",
-     "start": 59.274,
-     "end": 59.854,
+     "start": 57.616,
+     "end": 57.936,
      "stress": false
     },
     {
      "text": "because",
-     "start": 59.854,
-     "end": 60.723,
+     "start": 57.936,
+     "end": 58.156,
      "stress": false
     },
     {
      "text": "speaking",
-     "start": 60.723,
-     "end": 61.302,
+     "start": 58.156,
+     "end": 58.216,
      "stress": false
     },
     {
      "text": "is",
-     "start": 61.302,
-     "end": 61.592,
+     "start": 58.216,
+     "end": 58.576,
      "stress": false
     },
     {
      "text": "how",
-     "start": 61.592,
-     "end": 61.881,
+     "start": 58.576,
+     "end": 58.642,
      "stress": false
     },
     {
      "text": "you",
-     "start": 61.881,
-     "end": 62.171,
+     "start": 58.642,
+     "end": 58.782,
      "stress": false
     },
     {
      "text": "get",
-     "start": 62.171,
-     "end": 62.461,
+     "start": 58.782,
+     "end": 58.842,
      "stress": false
     },
     {
      "text": "counted.",
-     "start": 62.461,
-     "end": 63.04,
+     "start": 58.842,
+     "end": 59.549,
      "stress": false
     }
    ]
   },
   {
    "line": 11,
-   "start": 63.04,
-   "dur": 5.76,
+   "start": 59.922,
+   "dur": 5.07,
    "stress": false,
    "words": [
     {
      "text": "At",
-     "start": 63.04,
-     "end": 63.36,
+     "start": 59.922,
+     "end": 60.182,
      "stress": false
     },
     {
      "text": "midnight",
-     "start": 63.36,
-     "end": 64,
+     "start": 60.182,
+     "end": 60.872,
      "stress": false
     },
     {
      "text": "the",
-     "start": 64,
-     "end": 64.32,
+     "start": 60.872,
+     "end": 60.932,
      "stress": false
     },
     {
      "text": "fog",
-     "start": 64.32,
-     "end": 64.64,
+     "start": 60.932,
+     "end": 61.372,
      "stress": false
     },
     {
      "text": "came",
-     "start": 64.64,
-     "end": 65.28,
+     "start": 61.372,
+     "end": 61.432,
      "stress": false
     },
     {
      "text": "in.",
-     "start": 65.28,
-     "end": 65.6,
+     "start": 61.432,
+     "end": 62.33,
      "stress": false
     },
     {
      "text": "When",
-     "start": 65.6,
-     "end": 65.92,
+     "start": 62.33,
+     "end": 62.584,
      "stress": false
     },
     {
      "text": "it",
-     "start": 65.92,
-     "end": 66.24,
+     "start": 62.584,
+     "end": 63.084,
      "stress": false
     },
     {
      "text": "lifted",
-     "start": 66.24,
-     "end": 66.88,
+     "start": 63.084,
+     "end": 63.144,
      "stress": false
     },
     {
      "text": "there",
-     "start": 66.88,
-     "end": 67.52,
+     "start": 63.144,
+     "end": 63.348,
      "stress": false
     },
     {
      "text": "were",
-     "start": 67.52,
-     "end": 68.16,
+     "start": 63.348,
+     "end": 63.641,
      "stress": false
     },
     {
      "text": "six",
-     "start": 68.16,
-     "end": 68.48,
+     "start": 63.641,
+     "end": 64.355,
      "stress": false
     },
     {
      "text": "lamps.",
-     "start": 68.48,
-     "end": 68.8,
+     "start": 64.355,
+     "end": 64.992,
      "stress": false
     }
    ]
   },
   {
    "line": 12,
-   "start": 68.8,
-   "dur": 8.97,
+   "start": 66.098,
+   "dur": 10.155,
    "stress": false,
    "words": [
     {
      "text": "Mine",
-     "start": 68.8,
-     "end": 69.328,
+     "start": 66.098,
+     "end": 66.558,
      "stress": false
     },
     {
      "text": "was",
-     "start": 69.328,
-     "end": 69.591,
+     "start": 66.558,
+     "end": 66.618,
      "stress": false
     },
     {
      "text": "one",
-     "start": 69.591,
-     "end": 70.119,
+     "start": 66.618,
+     "end": 66.678,
      "stress": false
     },
     {
      "text": "of",
-     "start": 70.119,
-     "end": 70.383,
+     "start": 66.678,
+     "end": 66.917,
      "stress": false
     },
     {
      "text": "them.",
-     "start": 70.383,
-     "end": 70.647,
+     "start": 66.917,
+     "end": 68.102,
      "stress": false
     },
     {
      "text": "The",
-     "start": 70.647,
-     "end": 70.911,
+     "start": 68.102,
+     "end": 68.369,
      "stress": false
     },
     {
      "text": "missing",
-     "start": 70.911,
-     "end": 71.438,
+     "start": 68.369,
+     "end": 69.094,
      "stress": false
     },
     {
      "text": "boat",
-     "start": 71.438,
-     "end": 71.702,
+     "start": 69.094,
+     "end": 69.154,
      "stress": false
     },
     {
      "text": "was",
-     "start": 71.702,
-     "end": 71.966,
+     "start": 69.154,
+     "end": 69.214,
      "stress": false
     },
     {
      "text": "old",
-     "start": 71.966,
-     "end": 72.23,
+     "start": 69.214,
+     "end": 69.456,
      "stress": false
     },
     {
      "text": "Amos,",
-     "start": 72.23,
-     "end": 72.757,
+     "start": 69.456,
+     "end": 70.965,
      "stress": false
     },
     {
      "text": "who",
-     "start": 72.757,
-     "end": 73.021,
+     "start": 70.965,
+     "end": 71.042,
      "stress": false
     },
     {
      "text": "had",
-     "start": 73.021,
-     "end": 73.285,
+     "start": 71.042,
+     "end": 71.102,
      "stress": false
     },
     {
      "text": "rowed",
-     "start": 73.285,
-     "end": 73.813,
+     "start": 71.102,
+     "end": 71.753,
      "stress": false
     },
     {
      "text": "that",
-     "start": 73.813,
-     "end": 74.076,
+     "start": 71.753,
+     "end": 71.961,
      "stress": false
     },
     {
      "text": "water",
-     "start": 74.076,
-     "end": 74.604,
+     "start": 71.961,
+     "end": 72.395,
      "stress": false
     },
     {
      "text": "for",
-     "start": 74.604,
-     "end": 74.868,
+     "start": 72.395,
+     "end": 72.662,
      "stress": false
     },
     {
      "text": "fifty",
-     "start": 74.868,
-     "end": 75.396,
+     "start": 72.662,
+     "end": 73.637,
      "stress": false
     },
     {
      "text": "years",
-     "start": 75.396,
-     "end": 75.659,
+     "start": 73.637,
+     "end": 73.714,
      "stress": false
     },
     {
      "text": "and",
-     "start": 75.659,
-     "end": 75.923,
+     "start": 73.714,
+     "end": 73.774,
      "stress": false
     },
     {
      "text": "never",
-     "start": 75.923,
-     "end": 76.451,
+     "start": 73.774,
+     "end": 74.266,
      "stress": false
     },
     {
      "text": "once",
-     "start": 76.451,
-     "end": 76.979,
+     "start": 74.266,
+     "end": 74.973,
      "stress": false
     },
     {
      "text": "lost",
-     "start": 76.979,
-     "end": 77.242,
+     "start": 74.973,
+     "end": 75.033,
      "stress": false
     },
     {
      "text": "an",
-     "start": 77.242,
-     "end": 77.506,
+     "start": 75.033,
+     "end": 75.233,
      "stress": false
     },
     {
      "text": "oar.",
-     "start": 77.506,
-     "end": 77.77,
+     "start": 75.233,
+     "end": 76.253,
      "stress": false
     }
    ]
   },
   {
    "line": 13,
-   "start": 77.77,
-   "dur": 3.8,
+   "start": 77.8,
+   "dur": 2.63,
    "stress": false,
    "words": [
     {
      "text": "I",
-     "start": 77.77,
-     "end": 78.087,
+     "start": 77.8,
+     "end": 77.975,
      "stress": false
     },
     {
      "text": "should",
-     "start": 78.087,
-     "end": 78.403,
+     "start": 77.975,
+     "end": 78.15,
      "stress": false
     },
     {
      "text": "have",
-     "start": 78.403,
-     "end": 79.037,
+     "start": 78.15,
+     "end": 78.21,
      "stress": false
     },
     {
      "text": "rowed",
-     "start": 79.037,
-     "end": 79.67,
+     "start": 78.21,
+     "end": 78.506,
      "stress": false
     },
     {
      "text": "for",
-     "start": 79.67,
-     "end": 79.987,
+     "start": 78.506,
+     "end": 78.602,
      "stress": false
     },
     {
      "text": "home.",
-     "start": 79.987,
-     "end": 80.62,
+     "start": 78.602,
+     "end": 79.465,
      "stress": false
     },
     {
      "text": "I",
-     "start": 80.62,
-     "end": 80.937,
+     "start": 79.465,
+     "end": 79.641,
      "stress": false
     },
     {
      "text": "did",
-     "start": 80.937,
-     "end": 81.253,
+     "start": 79.641,
+     "end": 80.061,
      "stress": false
     },
     {
      "text": "not.",
-     "start": 81.253,
-     "end": 81.57,
+     "start": 80.061,
+     "end": 80.43,
      "stress": false
     }
    ]
   },
   {
    "line": 14,
-   "start": 81.57,
-   "dur": 5.36,
+   "start": 81.604,
+   "dur": 4.01,
    "stress": false,
    "words": [
     {
      "text": "Because",
-     "start": 81.57,
-     "end": 82.416,
+     "start": 81.604,
+     "end": 82.196,
      "stress": false
     },
     {
      "text": "under",
-     "start": 82.416,
-     "end": 82.981,
+     "start": 82.196,
+     "end": 82.287,
      "stress": false
     },
     {
      "text": "the",
-     "start": 82.981,
-     "end": 83.263,
+     "start": 82.287,
+     "end": 82.347,
      "stress": false
     },
     {
      "text": "hull,",
-     "start": 83.263,
-     "end": 83.545,
+     "start": 82.347,
+     "end": 82.759,
      "stress": false
     },
     {
      "text": "in",
-     "start": 83.545,
-     "end": 83.827,
+     "start": 82.759,
+     "end": 83.25,
      "stress": false
     },
     {
      "text": "the",
-     "start": 83.827,
-     "end": 84.109,
+     "start": 83.25,
+     "end": 83.311,
      "stress": false
     },
     {
      "text": "quiet,",
-     "start": 84.109,
-     "end": 84.391,
+     "start": 83.311,
+     "end": 84.073,
      "stress": false
     },
     {
      "text": "something",
-     "start": 84.391,
-     "end": 85.237,
+     "start": 84.073,
+     "end": 84.413,
      "stress": false
     },
     {
      "text": "said",
-     "start": 85.237,
-     "end": 85.519,
+     "start": 84.413,
+     "end": 84.613,
      "stress": false
     },
     {
      "text": "my",
-     "start": 85.519,
-     "end": 85.802,
+     "start": 84.613,
+     "end": 84.676,
      "stress": false
     },
     {
      "text": "father's",
-     "start": 85.802,
-     "end": 86.366,
+     "start": 84.676,
+     "end": 85.147,
      "stress": false
     },
     {
      "text": "name.",
-     "start": 86.366,
-     "end": 86.93,
+     "start": 85.147,
+     "end": 85.614,
      "stress": false
     }
    ]
   },
   {
    "line": 15,
-   "start": 86.93,
-   "dur": 11.25,
+   "start": 86.984,
+   "dur": 10.095,
    "stress": false,
    "words": [
     {
      "text": "I",
-     "start": 86.93,
-     "end": 87.271,
+     "start": 86.984,
+     "end": 87.044,
      "stress": false
     },
     {
      "text": "looked",
-     "start": 87.271,
-     "end": 87.953,
+     "start": 87.044,
+     "end": 87.48,
      "stress": false
     },
     {
      "text": "over",
-     "start": 87.953,
-     "end": 88.635,
+     "start": 87.48,
+     "end": 87.844,
      "stress": false
     },
     {
      "text": "the",
-     "start": 88.635,
-     "end": 88.975,
+     "start": 87.844,
+     "end": 88.145,
      "stress": false
     },
     {
      "text": "side,",
-     "start": 88.975,
-     "end": 89.657,
+     "start": 88.145,
+     "end": 89.131,
      "stress": false
     },
     {
      "text": "and",
-     "start": 89.657,
-     "end": 89.998,
+     "start": 89.131,
+     "end": 89.231,
      "stress": false
     },
     {
      "text": "the",
-     "start": 89.998,
-     "end": 90.339,
+     "start": 89.231,
+     "end": 89.491,
      "stress": false
     },
     {
      "text": "water",
-     "start": 90.339,
-     "end": 91.021,
+     "start": 89.491,
+     "end": 89.638,
      "stress": false
     },
     {
      "text": "was",
-     "start": 91.021,
-     "end": 91.362,
+     "start": 89.638,
+     "end": 89.84,
      "stress": false
     },
     {
      "text": "clear",
-     "start": 91.362,
-     "end": 91.703,
+     "start": 89.84,
+     "end": 90.062,
      "stress": false
     },
     {
      "text": "as",
-     "start": 91.703,
-     "end": 92.044,
+     "start": 90.062,
+     "end": 90.404,
      "stress": false
     },
     {
      "text": "glass,",
-     "start": 92.044,
-     "end": 92.385,
+     "start": 90.404,
+     "end": 91.35,
      "stress": false
     },
     {
      "text": "and",
-     "start": 92.385,
-     "end": 92.725,
+     "start": 91.35,
+     "end": 91.422,
      "stress": false
     },
     {
      "text": "there",
-     "start": 92.725,
-     "end": 93.407,
+     "start": 91.422,
+     "end": 91.482,
      "stress": false
     },
     {
      "text": "was",
-     "start": 93.407,
-     "end": 93.748,
+     "start": 91.482,
+     "end": 91.615,
      "stress": false
     },
     {
      "text": "a",
-     "start": 93.748,
-     "end": 94.089,
+     "start": 91.615,
+     "end": 91.837,
      "stress": false
     },
     {
      "text": "town",
-     "start": 94.089,
-     "end": 94.43,
+     "start": 91.837,
+     "end": 92.059,
      "stress": false
     },
     {
      "text": "down",
-     "start": 94.43,
-     "end": 94.771,
+     "start": 92.059,
+     "end": 92.281,
      "stress": false
     },
     {
      "text": "there.",
-     "start": 94.771,
-     "end": 95.453,
+     "start": 92.281,
+     "end": 93.437,
      "stress": false
     },
     {
      "text": "Lit.",
-     "start": 95.453,
-     "end": 95.794,
+     "start": 93.437,
+     "end": 94.314,
      "stress": false
     },
     {
      "text": "Streets,",
-     "start": 95.794,
-     "end": 96.135,
+     "start": 94.314,
+     "end": 94.6,
      "stress": false
     },
     {
      "text": "windows,",
-     "start": 96.135,
-     "end": 96.816,
+     "start": 94.6,
+     "end": 95.387,
      "stress": false
     },
     {
      "text": "boats",
-     "start": 96.816,
-     "end": 97.157,
+     "start": 95.387,
+     "end": 95.859,
      "stress": false
     },
     {
      "text": "at",
-     "start": 97.157,
-     "end": 97.498,
+     "start": 95.859,
+     "end": 96.319,
      "stress": false
     },
     {
      "text": "anchor.",
-     "start": 97.498,
-     "end": 98.18,
+     "start": 96.319,
+     "end": 97.079,
      "stress": false
     }
    ]
   },
   {
    "line": 16,
-   "start": 98.18,
-   "dur": 4.92,
+   "start": 98.211,
+   "dur": 3.695,
    "stress": false,
    "words": [
     {
      "text": "And",
-     "start": 98.18,
-     "end": 98.439,
+     "start": 98.211,
+     "end": 98.271,
      "stress": false
     },
     {
      "text": "my",
-     "start": 98.439,
-     "end": 98.698,
+     "start": 98.271,
+     "end": 98.451,
      "stress": false
     },
     {
      "text": "father",
-     "start": 98.698,
-     "end": 99.216,
+     "start": 98.451,
+     "end": 98.59,
      "stress": false
     },
     {
      "text": "standing",
-     "start": 99.216,
-     "end": 99.734,
+     "start": 98.59,
+     "end": 98.924,
      "stress": false
     },
     {
      "text": "on",
-     "start": 99.734,
-     "end": 99.993,
+     "start": 98.924,
+     "end": 99.402,
      "stress": false
     },
     {
      "text": "the",
-     "start": 99.993,
-     "end": 100.252,
+     "start": 99.402,
+     "end": 99.562,
      "stress": false
     },
     {
      "text": "quay,",
-     "start": 100.252,
-     "end": 100.511,
+     "start": 99.562,
+     "end": 100.171,
      "stress": false
     },
     {
      "text": "looking",
-     "start": 100.511,
-     "end": 101.028,
+     "start": 100.171,
+     "end": 100.291,
      "stress": false
     },
     {
      "text": "up",
-     "start": 101.028,
-     "end": 101.287,
+     "start": 100.291,
+     "end": 100.491,
      "stress": false
     },
     {
      "text": "at",
-     "start": 101.287,
-     "end": 101.546,
+     "start": 100.491,
+     "end": 100.651,
      "stress": false
     },
     {
      "text": "me",
-     "start": 101.546,
-     "end": 101.805,
+     "start": 100.651,
+     "end": 100.811,
      "stress": false
     },
     {
      "text": "with",
-     "start": 101.805,
-     "end": 102.064,
+     "start": 100.811,
+     "end": 100.884,
      "stress": false
     },
     {
      "text": "his",
-     "start": 102.064,
-     "end": 102.323,
+     "start": 100.884,
+     "end": 101.041,
      "stress": false
     },
     {
      "text": "hand",
-     "start": 102.323,
-     "end": 102.582,
+     "start": 101.041,
+     "end": 101.101,
      "stress": false
     },
     {
      "text": "raised.",
-     "start": 102.582,
-     "end": 103.1,
+     "start": 101.101,
+     "end": 101.906,
      "stress": false
     }
    ]
   },
   {
    "line": 17,
-   "start": 103.1,
-   "dur": 1.53,
+   "start": 103.127,
+   "dur": 0.135,
    "stress": false,
    "words": [
     {
      "text": "Not",
-     "start": 103.1,
-     "end": 103.319,
+     "start": 103.127,
+     "end": 103.136,
      "stress": false
     },
     {
      "text": "drowning.",
-     "start": 103.319,
-     "end": 103.756,
+     "start": 103.136,
+     "end": 103.178,
      "stress": false
     },
     {
      "text": "Not",
-     "start": 103.756,
-     "end": 103.974,
+     "start": 103.178,
+     "end": 103.188,
      "stress": false
     },
     {
      "text": "lost.",
-     "start": 103.974,
-     "end": 104.193,
+     "start": 103.188,
+     "end": 103.22,
      "stress": false
     },
     {
      "text": "Waiting.",
-     "start": 104.193,
-     "end": 104.63,
+     "start": 103.22,
+     "end": 103.262,
      "stress": false
     }
    ]
   },
   {
    "line": 18,
-   "start": 104.63,
-   "dur": 6.79,
+   "start": 103.321,
+   "dur": 6.525,
    "stress": false,
    "words": [
     {
      "text": "The",
-     "start": 104.63,
-     "end": 104.969,
+     "start": 103.321,
+     "end": 103.381,
      "stress": false
     },
     {
      "text": "sea",
-     "start": 104.969,
-     "end": 105.309,
+     "start": 103.381,
+     "end": 103.529,
      "stress": false
     },
     {
      "text": "does",
-     "start": 105.309,
-     "end": 105.648,
+     "start": 103.529,
+     "end": 104.008,
      "stress": false
     },
     {
      "text": "not",
-     "start": 105.648,
-     "end": 105.988,
+     "start": 104.008,
+     "end": 104.237,
      "stress": false
     },
     {
      "text": "take",
-     "start": 105.988,
-     "end": 106.667,
+     "start": 104.237,
+     "end": 104.697,
      "stress": false
     },
     {
      "text": "them.",
-     "start": 106.667,
-     "end": 107.007,
+     "start": 104.697,
+     "end": 105.017,
      "stress": false
     },
     {
      "text": "The",
-     "start": 107.007,
-     "end": 107.346,
+     "start": 105.017,
+     "end": 105.246,
      "stress": false
     },
     {
      "text": "sea",
-     "start": 107.346,
-     "end": 107.686,
+     "start": 105.246,
+     "end": 105.725,
      "stress": false
     },
     {
      "text": "keeps",
-     "start": 107.686,
-     "end": 108.025,
+     "start": 105.725,
+     "end": 106.185,
      "stress": false
     },
     {
      "text": "them.",
-     "start": 108.025,
-     "end": 108.365,
+     "start": 106.185,
+     "end": 106.755,
      "stress": false
     },
     {
      "text": "It",
-     "start": 108.365,
-     "end": 108.704,
+     "start": 106.755,
+     "end": 106.984,
      "stress": false
     },
     {
      "text": "keeps",
-     "start": 108.704,
-     "end": 109.044,
+     "start": 106.984,
+     "end": 107.213,
      "stress": false
     },
     {
      "text": "them",
-     "start": 109.044,
-     "end": 109.383,
+     "start": 107.213,
+     "end": 107.673,
      "stress": false
     },
     {
      "text": "well,",
-     "start": 109.383,
-     "end": 109.723,
+     "start": 107.673,
+     "end": 107.879,
      "stress": false
     },
     {
      "text": "and",
-     "start": 109.723,
-     "end": 110.062,
+     "start": 107.879,
+     "end": 108.108,
      "stress": false
     },
     {
      "text": "it",
-     "start": 110.062,
-     "end": 110.402,
+     "start": 108.108,
+     "end": 108.337,
      "stress": false
     },
     {
      "text": "lets",
-     "start": 110.402,
-     "end": 110.741,
+     "start": 108.337,
+     "end": 108.586,
      "stress": false
     },
     {
      "text": "them",
-     "start": 110.741,
-     "end": 111.081,
+     "start": 108.586,
+     "end": 109.015,
      "stress": false
     },
     {
      "text": "watch.",
-     "start": 111.081,
-     "end": 111.42,
+     "start": 109.015,
+     "end": 109.846,
      "stress": false
     }
    ]
   },
   {
    "line": 19,
-   "start": 111.42,
-   "dur": 3.83,
+   "start": 110.043,
+   "dur": 8.505,
    "stress": false,
    "words": [
     {
      "text": "I",
-     "start": 111.42,
-     "end": 111.633,
+     "start": 110.043,
+     "end": 110.229,
      "stress": false
     },
     {
      "text": "came",
-     "start": 111.633,
-     "end": 112.058,
+     "start": 110.229,
+     "end": 110.915,
      "stress": false
     },
     {
      "text": "back",
-     "start": 112.058,
-     "end": 112.271,
+     "start": 110.915,
+     "end": 111.601,
      "stress": false
     },
     {
      "text": "with",
-     "start": 112.271,
-     "end": 112.484,
+     "start": 111.601,
+     "end": 111.801,
      "stress": false
     },
     {
      "text": "six",
-     "start": 112.484,
-     "end": 112.697,
+     "start": 111.801,
+     "end": 111.974,
      "stress": false
     },
     {
      "text": "boats",
-     "start": 112.697,
-     "end": 112.909,
+     "start": 111.974,
+     "end": 112.66,
      "stress": false
     },
     {
      "text": "and",
-     "start": 112.909,
-     "end": 113.122,
+     "start": 112.66,
+     "end": 113.346,
      "stress": false
     },
     {
      "text": "a",
-     "start": 113.122,
-     "end": 113.335,
+     "start": 113.346,
+     "end": 113.446,
      "stress": false
     },
     {
      "text": "story",
-     "start": 113.335,
-     "end": 113.761,
+     "start": 113.446,
+     "end": 114.654,
      "stress": false
     },
     {
      "text": "nobody",
-     "start": 113.761,
-     "end": 114.399,
+     "start": 114.654,
+     "end": 115.963,
      "stress": false
     },
     {
      "text": "wanted",
-     "start": 114.399,
-     "end": 114.824,
+     "start": 115.963,
+     "end": 116.335,
      "stress": false
     },
     {
      "text": "to",
-     "start": 114.824,
-     "end": 115.037,
+     "start": 116.335,
+     "end": 116.771,
      "stress": false
     },
     {
      "text": "hear.",
-     "start": 115.037,
-     "end": 115.25,
+     "start": 116.771,
+     "end": 118.548,
      "stress": false
     }
    ]
   },
   {
    "line": 20,
-   "start": 115.25,
-   "dur": 4.52,
+   "start": 119.781,
+   "dur": 3.99,
    "stress": false,
    "words": [
     {
      "text": "Now",
-     "start": 115.25,
-     "end": 115.455,
+     "start": 119.781,
+     "end": 119.944,
      "stress": false
     },
     {
      "text": "I",
-     "start": 115.455,
-     "end": 115.661,
+     "start": 119.944,
+     "end": 120.004,
      "stress": false
     },
     {
      "text": "keep",
-     "start": 115.661,
-     "end": 115.866,
+     "start": 120.004,
+     "end": 120.264,
      "stress": false
     },
     {
      "text": "my",
-     "start": 115.866,
-     "end": 116.072,
+     "start": 120.264,
+     "end": 120.384,
      "stress": false
     },
     {
      "text": "father's",
-     "start": 116.072,
-     "end": 116.483,
+     "start": 120.384,
+     "end": 120.788,
      "stress": false
     },
     {
      "text": "house,",
-     "start": 116.483,
-     "end": 116.894,
+     "start": 120.788,
+     "end": 120.997,
      "stress": false
     },
     {
      "text": "and",
-     "start": 116.894,
-     "end": 117.099,
+     "start": 120.997,
+     "end": 121.16,
      "stress": false
     },
     {
      "text": "I",
-     "start": 117.099,
-     "end": 117.305,
+     "start": 121.16,
+     "end": 121.572,
      "stress": false
     },
     {
      "text": "keep",
-     "start": 117.305,
-     "end": 117.51,
+     "start": 121.572,
+     "end": 121.735,
      "stress": false
     },
     {
      "text": "the",
-     "start": 117.51,
-     "end": 117.715,
+     "start": 121.735,
+     "end": 122.115,
      "stress": false
     },
     {
      "text": "curtains",
-     "start": 117.715,
-     "end": 118.126,
+     "start": 122.115,
+     "end": 122.175,
      "stress": false
     },
     {
      "text": "open",
-     "start": 118.126,
-     "end": 118.537,
+     "start": 122.175,
+     "end": 122.64,
      "stress": false
     },
     {
      "text": "on",
-     "start": 118.537,
-     "end": 118.743,
+     "start": 122.64,
+     "end": 122.7,
      "stress": false
     },
     {
      "text": "the",
-     "start": 118.743,
-     "end": 118.948,
+     "start": 122.7,
+     "end": 122.8,
      "stress": false
     },
     {
      "text": "harbour",
-     "start": 118.948,
-     "end": 119.359,
+     "start": 122.8,
+     "end": 123.451,
      "stress": false
     },
     {
      "text": "side.",
-     "start": 119.359,
-     "end": 119.77,
+     "start": 123.451,
+     "end": 123.771,
      "stress": false
     }
    ]
   },
   {
    "line": 21,
-   "start": 119.77,
-   "dur": 5.03,
+   "start": 124.848,
+   "dur": 1.335,
    "stress": false,
    "words": [
     {
      "text": "And",
-     "start": 119.77,
-     "end": 120.021,
+     "start": 124.848,
+     "end": 124.907,
      "stress": false
     },
     {
      "text": "every",
-     "start": 120.021,
-     "end": 120.776,
+     "start": 124.907,
+     "end": 125.085,
      "stress": false
     },
     {
      "text": "last",
-     "start": 120.776,
-     "end": 121.027,
+     "start": 125.085,
+     "end": 125.144,
      "stress": false
     },
     {
      "text": "night",
-     "start": 121.027,
-     "end": 121.279,
+     "start": 125.144,
+     "end": 125.204,
      "stress": false
     },
     {
      "text": "of",
-     "start": 121.279,
-     "end": 121.53,
+     "start": 125.204,
+     "end": 125.263,
      "stress": false
     },
     {
      "text": "summer",
-     "start": 121.53,
-     "end": 122.033,
+     "start": 125.263,
+     "end": 125.382,
      "stress": false
     },
     {
      "text": "I",
-     "start": 122.033,
-     "end": 122.285,
+     "start": 125.382,
+     "end": 125.441,
      "stress": false
     },
     {
      "text": "stand",
-     "start": 122.285,
-     "end": 122.536,
+     "start": 125.441,
+     "end": 125.5,
      "stress": false
     },
     {
      "text": "on",
-     "start": 122.536,
-     "end": 122.788,
+     "start": 125.5,
+     "end": 125.56,
      "stress": false
     },
     {
      "text": "the",
-     "start": 122.788,
-     "end": 123.039,
+     "start": 125.56,
+     "end": 125.619,
      "stress": false
     },
     {
      "text": "wall",
-     "start": 123.039,
-     "end": 123.291,
+     "start": 125.619,
+     "end": 125.678,
      "stress": false
     },
     {
      "text": "and",
-     "start": 123.291,
-     "end": 123.542,
+     "start": 125.678,
+     "end": 125.738,
      "stress": false
     },
     {
      "text": "count",
-     "start": 123.542,
-     "end": 123.794,
+     "start": 125.738,
+     "end": 125.797,
      "stress": false
     },
     {
      "text": "the",
-     "start": 123.794,
-     "end": 124.045,
+     "start": 125.797,
+     "end": 125.856,
      "stress": false
     },
     {
      "text": "lamps",
-     "start": 124.045,
-     "end": 124.297,
+     "start": 125.856,
+     "end": 125.916,
      "stress": false
     },
     {
      "text": "going",
-     "start": 124.297,
-     "end": 124.548,
+     "start": 125.916,
+     "end": 125.975,
      "stress": false
     },
     {
      "text": "out.",
-     "start": 124.548,
-     "end": 124.8,
+     "start": 125.975,
+     "end": 126.183,
      "stress": false
     }
    ]
   },
   {
    "line": 22,
-   "start": 124.8,
-   "dur": 11.24,
+   "start": 126.587,
+   "dur": 8.86,
    "stress": false,
    "words": [
     {
      "text": "And",
-     "start": 124.8,
-     "end": 125.188,
+     "start": 126.587,
+     "end": 126.647,
      "stress": false
     },
     {
      "text": "I",
-     "start": 125.188,
-     "end": 125.575,
+     "start": 126.647,
+     "end": 127.359,
      "stress": false
     },
     {
      "text": "still",
-     "start": 125.575,
-     "end": 125.963,
+     "start": 127.359,
+     "end": 127.419,
      "stress": false
     },
     {
      "text": "cannot",
-     "start": 125.963,
-     "end": 126.738,
+     "start": 127.419,
+     "end": 127.883,
      "stress": false
     },
     {
      "text": "tell",
-     "start": 126.738,
-     "end": 127.126,
+     "start": 127.883,
+     "end": 128.144,
      "stress": false
     },
     {
      "text": "you",
-     "start": 127.126,
-     "end": 127.513,
+     "start": 128.144,
+     "end": 128.345,
      "stress": false
     },
     {
      "text": "whether",
-     "start": 127.513,
-     "end": 128.288,
+     "start": 128.345,
+     "end": 128.868,
      "stress": false
     },
     {
      "text": "the",
-     "start": 128.288,
-     "end": 128.676,
+     "start": 128.868,
+     "end": 129.399,
      "stress": false
     },
     {
      "text": "seventh",
-     "start": 128.676,
-     "end": 129.451,
+     "start": 129.399,
+     "end": 130.172,
      "stress": false
     },
     {
      "text": "boat",
-     "start": 129.451,
-     "end": 129.839,
+     "start": 130.172,
+     "end": 130.292,
      "stress": false
     },
     {
      "text": "is",
-     "start": 129.839,
-     "end": 130.226,
+     "start": 130.292,
+     "end": 130.452,
      "stress": false
     },
     {
      "text": "the",
-     "start": 130.226,
-     "end": 130.614,
+     "start": 130.452,
+     "end": 130.656,
      "stress": false
     },
     {
      "text": "one",
-     "start": 130.614,
-     "end": 131.389,
+     "start": 130.656,
+     "end": 130.837,
      "stress": false
     },
     {
      "text": "that",
-     "start": 131.389,
-     "end": 131.777,
+     "start": 130.837,
+     "end": 131.378,
      "stress": false
     },
     {
      "text": "is",
-     "start": 131.777,
-     "end": 132.164,
+     "start": 131.378,
+     "end": 131.898,
      "stress": false
     },
     {
      "text": "lost,",
-     "start": 132.164,
-     "end": 132.552,
+     "start": 131.898,
+     "end": 132.303,
      "stress": false
     },
     {
      "text": "or",
-     "start": 132.552,
-     "end": 132.939,
+     "start": 132.303,
+     "end": 132.604,
      "stress": false
     },
     {
      "text": "the",
-     "start": 132.939,
-     "end": 133.327,
+     "start": 132.604,
+     "end": 133.266,
      "stress": false
     },
     {
      "text": "one",
-     "start": 133.327,
-     "end": 134.102,
+     "start": 133.266,
+     "end": 133.366,
      "stress": false
     },
     {
      "text": "that",
-     "start": 134.102,
-     "end": 134.49,
+     "start": 133.366,
+     "end": 133.426,
      "stress": false
     },
     {
      "text": "is",
-     "start": 134.49,
-     "end": 134.877,
+     "start": 133.426,
+     "end": 133.65,
      "stress": false
     },
     {
      "text": "left",
-     "start": 134.877,
-     "end": 135.265,
+     "start": 133.65,
+     "end": 133.931,
      "stress": false
     },
     {
      "text": "behind.",
-     "start": 135.265,
-     "end": 136.04,
+     "start": 133.931,
+     "end": 135.447,
      "stress": false
     }
    ]
@@ -2303,9 +2303,9 @@
   {
    "i": 0,
    "line": 1,
-   "start": 0,
-   "end": 1.475,
-   "dur": 1.475,
+   "start": 0.305,
+   "end": 1.692,
+   "dur": 1.387,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2314,9 +2314,9 @@
   {
    "i": 1,
    "line": 1,
-   "start": 1.475,
-   "end": 2.95,
-   "dur": 1.475,
+   "start": 1.692,
+   "end": 3.08,
+   "dur": 1.388,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2324,43 +2324,43 @@
   },
   {
    "i": 2,
-   "line": 1,
-   "start": 2.95,
-   "end": 4.425,
-   "dur": 1.475,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 3,
-   "line": 1,
-   "start": 4.425,
-   "end": 5.9,
-   "dur": 1.475,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 4,
    "line": 2,
-   "start": 5.9,
-   "end": 8.15,
-   "dur": 2.25,
+   "start": 3.718,
+   "end": 4.533,
+   "dur": 0.815,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
    "set": "built"
   },
   {
+   "i": 3,
+   "line": 3,
+   "start": 4.613,
+   "end": 6.016,
+   "dur": 1.402,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "start": 6.016,
+   "end": 7.418,
+   "dur": 1.402,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
+  },
+  {
    "i": 5,
    "line": 3,
-   "start": 8.15,
-   "end": 9.614,
-   "dur": 1.464,
+   "start": 7.418,
+   "end": 8.82,
+   "dur": 1.402,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2369,9 +2369,9 @@
   {
    "i": 6,
    "line": 3,
-   "start": 9.614,
-   "end": 11.078,
-   "dur": 1.464,
+   "start": 8.82,
+   "end": 10.223,
+   "dur": 1.402,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2380,9 +2380,9 @@
   {
    "i": 7,
    "line": 3,
-   "start": 11.078,
-   "end": 12.542,
-   "dur": 1.464,
+   "start": 10.223,
+   "end": 11.625,
+   "dur": 1.402,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2391,9 +2391,9 @@
   {
    "i": 8,
    "line": 3,
-   "start": 12.542,
-   "end": 14.006,
-   "dur": 1.464,
+   "start": 11.625,
+   "end": 13.028,
+   "dur": 1.402,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2401,21 +2401,21 @@
   },
   {
    "i": 9,
-   "line": 3,
-   "start": 14.006,
-   "end": 15.47,
-   "dur": 1.464,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
+   "line": 4,
+   "start": 13.238,
+   "end": 14.638,
+   "dur": 1.4,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
    "set": "built"
   },
   {
    "i": 10,
    "line": 4,
-   "start": 15.47,
-   "end": 17.04,
-   "dur": 1.57,
+   "start": 14.638,
+   "end": 16.038,
+   "dur": 1.4,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2424,9 +2424,9 @@
   {
    "i": 11,
    "line": 4,
-   "start": 17.04,
-   "end": 18.61,
-   "dur": 1.57,
+   "start": 16.038,
+   "end": 17.438,
+   "dur": 1.4,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2435,9 +2435,9 @@
   {
    "i": 12,
    "line": 4,
-   "start": 18.61,
-   "end": 20.18,
-   "dur": 1.57,
+   "start": 17.438,
+   "end": 18.838,
+   "dur": 1.4,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2446,9 +2446,9 @@
   {
    "i": 13,
    "line": 4,
-   "start": 20.18,
-   "end": 21.75,
-   "dur": 1.57,
+   "start": 18.838,
+   "end": 20.238,
+   "dur": 1.4,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2457,9 +2457,9 @@
   {
    "i": 14,
    "line": 5,
-   "start": 21.75,
-   "end": 23.19,
-   "dur": 1.44,
+   "start": 20.325,
+   "end": 21.894,
+   "dur": 1.569,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
@@ -2468,9 +2468,9 @@
   {
    "i": 15,
    "line": 5,
-   "start": 23.19,
-   "end": 24.63,
-   "dur": 1.44,
+   "start": 21.894,
+   "end": 23.463,
+   "dur": 1.569,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2479,9 +2479,9 @@
   {
    "i": 16,
    "line": 5,
-   "start": 24.63,
-   "end": 26.07,
-   "dur": 1.44,
+   "start": 23.463,
+   "end": 25.032,
+   "dur": 1.569,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
@@ -2490,9 +2490,9 @@
   {
    "i": 17,
    "line": 5,
-   "start": 26.07,
-   "end": 27.51,
-   "dur": 1.44,
+   "start": 25.032,
+   "end": 26.601,
+   "dur": 1.569,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2501,9 +2501,9 @@
   {
    "i": 18,
    "line": 5,
-   "start": 27.51,
-   "end": 28.95,
-   "dur": 1.44,
+   "start": 26.601,
+   "end": 28.17,
+   "dur": 1.569,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
@@ -2511,32 +2511,32 @@
   },
   {
    "i": 19,
-   "line": 5,
-   "start": 28.95,
-   "end": 30.39,
-   "dur": 1.44,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built"
+   "line": 6,
+   "start": 28.814,
+   "end": 35.154,
+   "dur": 6.34,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing"
   },
   {
    "i": 20,
-   "line": 5,
-   "start": 30.39,
-   "end": 31.83,
-   "dur": 1.44,
-   "rig": 3,
-   "rigName": "quayMedium",
-   "subject": "quayMedium",
-   "set": "built"
+   "line": 7,
+   "start": 36.612,
+   "end": 39.172,
+   "dur": 2.56,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing"
   },
   {
    "i": 21,
-   "line": 6,
-   "start": 31.83,
-   "end": 36.56,
-   "dur": 4.73,
+   "line": 8,
+   "start": 40.491,
+   "end": 45.306,
+   "dur": 4.815,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
@@ -2544,32 +2544,32 @@
   },
   {
    "i": 22,
-   "line": 7,
-   "start": 36.56,
-   "end": 42.47,
-   "dur": 5.91,
+   "line": 9,
+   "start": 45.381,
+   "end": 46.966,
+   "dur": 1.585,
    "rig": 0,
    "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 23,
-   "line": 8,
-   "start": 42.47,
-   "end": 48.03,
-   "dur": 5.56,
+   "line": 9,
+   "start": 46.966,
+   "end": 48.551,
+   "dur": 1.585,
    "rig": 0,
    "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 24,
    "line": 9,
-   "start": 48.03,
-   "end": 49.61,
-   "dur": 1.58,
+   "start": 48.551,
+   "end": 50.136,
+   "dur": 1.585,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2578,9 +2578,9 @@
   {
    "i": 25,
    "line": 9,
-   "start": 49.61,
-   "end": 51.19,
-   "dur": 1.58,
+   "start": 50.136,
+   "end": 51.721,
+   "dur": 1.585,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2589,9 +2589,9 @@
   {
    "i": 26,
    "line": 9,
-   "start": 51.19,
-   "end": 52.77,
-   "dur": 1.58,
+   "start": 51.721,
+   "end": 53.306,
+   "dur": 1.585,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2599,98 +2599,98 @@
   },
   {
    "i": 27,
-   "line": 9,
-   "start": 52.77,
-   "end": 54.35,
-   "dur": 1.58,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
+   "line": 10,
+   "start": 54.384,
+   "end": 56.106,
+   "dur": 1.722,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
    "set": "built"
   },
   {
    "i": 28,
    "line": 10,
-   "start": 54.35,
-   "end": 55.798,
-   "dur": 1.448,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
+   "start": 56.106,
+   "end": 57.827,
+   "dur": 1.722,
+   "rig": 2,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
    "set": "built"
   },
   {
    "i": 29,
    "line": 10,
-   "start": 55.798,
-   "end": 57.247,
-   "dur": 1.448,
-   "rig": 2,
-   "rigName": "quayLamp",
-   "subject": "quayLamp",
+   "start": 57.827,
+   "end": 59.549,
+   "dur": 1.722,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
    "set": "built"
   },
   {
    "i": 30,
-   "line": 10,
-   "start": 57.247,
-   "end": 58.695,
-   "dur": 1.448,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built"
-  },
-  {
-   "i": 31,
-   "line": 10,
-   "start": 58.695,
-   "end": 60.143,
-   "dur": 1.448,
-   "rig": 2,
-   "rigName": "quayLamp",
-   "subject": "quayLamp",
-   "set": "built"
-  },
-  {
-   "i": 32,
-   "line": 10,
-   "start": 60.143,
-   "end": 61.592,
-   "dur": 1.448,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built"
-  },
-  {
-   "i": 33,
-   "line": 10,
-   "start": 61.592,
-   "end": 63.04,
-   "dur": 1.448,
-   "rig": 2,
-   "rigName": "quayLamp",
-   "subject": "quayLamp",
-   "set": "built"
-  },
-  {
-   "i": 34,
    "line": 11,
-   "start": 63.04,
-   "end": 68.8,
-   "dur": 5.76,
+   "start": 59.922,
+   "end": 64.992,
+   "dur": 5.07,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
    "set": "missing"
   },
   {
+   "i": 31,
+   "line": 12,
+   "start": 66.098,
+   "end": 67.549,
+   "dur": 1.451,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
+  },
+  {
+   "i": 32,
+   "line": 12,
+   "start": 67.549,
+   "end": 68.999,
+   "dur": 1.451,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
+  },
+  {
+   "i": 33,
+   "line": 12,
+   "start": 68.999,
+   "end": 70.45,
+   "dur": 1.451,
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
+  },
+  {
+   "i": 34,
+   "line": 12,
+   "start": 70.45,
+   "end": 71.901,
+   "dur": 1.451,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
+  },
+  {
    "i": 35,
    "line": 12,
-   "start": 68.8,
-   "end": 70.295,
-   "dur": 1.495,
+   "start": 71.901,
+   "end": 73.352,
+   "dur": 1.451,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2699,9 +2699,9 @@
   {
    "i": 36,
    "line": 12,
-   "start": 70.295,
-   "end": 71.79,
-   "dur": 1.495,
+   "start": 73.352,
+   "end": 74.802,
+   "dur": 1.451,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2710,9 +2710,9 @@
   {
    "i": 37,
    "line": 12,
-   "start": 71.79,
-   "end": 73.285,
-   "dur": 1.495,
+   "start": 74.802,
+   "end": 76.253,
+   "dur": 1.451,
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
@@ -2720,54 +2720,54 @@
   },
   {
    "i": 38,
-   "line": 12,
-   "start": 73.285,
-   "end": 74.78,
-   "dur": 1.495,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 39,
-   "line": 12,
-   "start": 74.78,
-   "end": 76.275,
-   "dur": 1.495,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built"
-  },
-  {
-   "i": 40,
-   "line": 12,
-   "start": 76.275,
-   "end": 77.77,
-   "dur": 1.495,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 41,
    "line": 13,
-   "start": 77.77,
-   "end": 79.037,
-   "dur": 1.267,
+   "start": 77.8,
+   "end": 79.115,
+   "dur": 1.315,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
    "set": "built"
   },
   {
-   "i": 42,
+   "i": 39,
    "line": 13,
-   "start": 79.037,
-   "end": 80.303,
-   "dur": 1.267,
+   "start": 79.115,
+   "end": 80.43,
+   "dur": 1.315,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built"
+  },
+  {
+   "i": 40,
+   "line": 14,
+   "start": 81.604,
+   "end": 85.614,
+   "dur": 4.01,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing"
+  },
+  {
+   "i": 41,
+   "line": 15,
+   "start": 86.984,
+   "end": 97.079,
+   "dur": 10.095,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing"
+  },
+  {
+   "i": 42,
+   "line": 16,
+   "start": 98.211,
+   "end": 99.443,
+   "dur": 1.232,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
@@ -2775,10 +2775,10 @@
   },
   {
    "i": 43,
-   "line": 13,
-   "start": 80.303,
-   "end": 81.57,
-   "dur": 1.267,
+   "line": 16,
+   "start": 99.443,
+   "end": 100.674,
+   "dur": 1.232,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
@@ -2786,76 +2786,76 @@
   },
   {
    "i": 44,
-   "line": 14,
-   "start": 81.57,
-   "end": 86.93,
-   "dur": 5.36,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
-  },
-  {
-   "i": 45,
-   "line": 15,
-   "start": 86.93,
-   "end": 98.18,
-   "dur": 11.25,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
-  },
-  {
-   "i": 46,
    "line": 16,
-   "start": 98.18,
-   "end": 99.82,
-   "dur": 1.64,
+   "start": 100.674,
+   "end": 101.906,
+   "dur": 1.232,
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
+   "set": "built"
+  },
+  {
+   "i": 45,
+   "line": 17,
+   "start": 103.127,
+   "end": 103.262,
+   "dur": 0.135,
+   "rig": 3,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built"
+  },
+  {
+   "i": 46,
+   "line": 18,
+   "start": 103.321,
+   "end": 104.952,
+   "dur": 1.631,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
    "set": "built"
   },
   {
    "i": 47,
-   "line": 16,
-   "start": 99.82,
-   "end": 101.46,
-   "dur": 1.64,
-   "rig": 3,
-   "rigName": "quayMedium",
-   "subject": "quayMedium",
+   "line": 18,
+   "start": 104.952,
+   "end": 106.584,
+   "dur": 1.631,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
    "set": "built"
   },
   {
    "i": 48,
-   "line": 16,
-   "start": 101.46,
-   "end": 103.1,
-   "dur": 1.64,
-   "rig": 3,
-   "rigName": "quayMedium",
-   "subject": "quayMedium",
+   "line": 18,
+   "start": 106.584,
+   "end": 108.215,
+   "dur": 1.631,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
    "set": "built"
   },
   {
    "i": 49,
-   "line": 17,
-   "start": 103.1,
-   "end": 104.63,
-   "dur": 1.53,
-   "rig": 3,
-   "rigName": "quayMedium",
-   "subject": "quayMedium",
+   "line": 18,
+   "start": 108.215,
+   "end": 109.846,
+   "dur": 1.631,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
    "set": "built"
   },
   {
    "i": 50,
-   "line": 18,
-   "start": 104.63,
-   "end": 105.988,
-   "dur": 1.358,
+   "line": 19,
+   "start": 110.043,
+   "end": 111.461,
+   "dur": 1.418,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2863,10 +2863,10 @@
   },
   {
    "i": 51,
-   "line": 18,
-   "start": 105.988,
-   "end": 107.346,
-   "dur": 1.358,
+   "line": 19,
+   "start": 111.461,
+   "end": 112.878,
+   "dur": 1.417,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2874,10 +2874,10 @@
   },
   {
    "i": 52,
-   "line": 18,
-   "start": 107.346,
-   "end": 108.704,
-   "dur": 1.358,
+   "line": 19,
+   "start": 112.878,
+   "end": 114.296,
+   "dur": 1.418,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2885,10 +2885,10 @@
   },
   {
    "i": 53,
-   "line": 18,
-   "start": 108.704,
-   "end": 110.062,
-   "dur": 1.358,
+   "line": 19,
+   "start": 114.296,
+   "end": 115.713,
+   "dur": 1.418,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2896,10 +2896,10 @@
   },
   {
    "i": 54,
-   "line": 18,
-   "start": 110.062,
-   "end": 111.42,
-   "dur": 1.358,
+   "line": 19,
+   "start": 115.713,
+   "end": 117.131,
+   "dur": 1.418,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2908,9 +2908,9 @@
   {
    "i": 55,
    "line": 19,
-   "start": 111.42,
-   "end": 112.697,
-   "dur": 1.277,
+   "start": 117.131,
+   "end": 118.548,
+   "dur": 1.417,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2918,54 +2918,54 @@
   },
   {
    "i": 56,
-   "line": 19,
-   "start": 112.697,
-   "end": 113.973,
-   "dur": 1.277,
+   "line": 20,
+   "start": 119.781,
+   "end": 123.771,
+   "dur": 3.99,
    "rig": 0,
    "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
+   "subject": "missing",
+   "set": "missing"
   },
   {
    "i": 57,
-   "line": 19,
-   "start": 113.973,
-   "end": 115.25,
-   "dur": 1.277,
+   "line": 21,
+   "start": 124.848,
+   "end": 126.183,
+   "dur": 1.335,
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "missing",
+   "set": "missing"
+  },
+  {
+   "i": 58,
+   "line": 22,
+   "start": 126.587,
+   "end": 128.064,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
    "set": "built"
   },
   {
-   "i": 58,
-   "line": 20,
-   "start": 115.25,
-   "end": 119.77,
-   "dur": 4.52,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
-  },
-  {
    "i": 59,
-   "line": 21,
-   "start": 119.77,
-   "end": 124.8,
-   "dur": 5.03,
+   "line": 22,
+   "start": 128.064,
+   "end": 129.54,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
-   "subject": "missing",
-   "set": "missing"
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 60,
    "line": 22,
-   "start": 124.8,
-   "end": 126.406,
-   "dur": 1.606,
+   "start": 129.54,
+   "end": 131.017,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2974,9 +2974,9 @@
   {
    "i": 61,
    "line": 22,
-   "start": 126.406,
-   "end": 128.011,
-   "dur": 1.606,
+   "start": 131.017,
+   "end": 132.494,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2985,9 +2985,9 @@
   {
    "i": 62,
    "line": 22,
-   "start": 128.011,
-   "end": 129.617,
-   "dur": 1.606,
+   "start": 132.494,
+   "end": 133.97,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
@@ -2996,42 +2996,9 @@
   {
    "i": 63,
    "line": 22,
-   "start": 129.617,
-   "end": 131.223,
-   "dur": 1.606,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 64,
-   "line": 22,
-   "start": 131.223,
-   "end": 132.829,
-   "dur": 1.606,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 65,
-   "line": 22,
-   "start": 132.829,
-   "end": 134.434,
-   "dur": 1.606,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built"
-  },
-  {
-   "i": 66,
-   "line": 22,
-   "start": 134.434,
-   "end": 136.04,
-   "dur": 1.606,
+   "start": 133.97,
+   "end": 135.447,
+   "dur": 1.477,
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
