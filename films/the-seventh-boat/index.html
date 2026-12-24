@@ -799,7 +799,10 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
 function buildSunkenTown() {
   const G = new THREE.Group(); G.name = 'sunkenTown';
   const bedY = -10.6;
-  const lit = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.95 });
+  // a town under water is a skyline first and lit windows second: the walls have to be lighter than
+  // the murk behind them or the windows float in nothing
+  const lit = new THREE.MeshStandardMaterial({ color: 0x5d6b74, roughness: 1.0 });
+  const roofM = new THREE.MeshStandardMaterial({ color: 0x39434a, roughness: 1.0 });
   const winMat = new THREE.MeshStandardMaterial({
     color: 0x120b06, emissive: new THREE.Color(0xff8a2a), emissiveIntensity: 1.15, roughness: 0.7
   });
@@ -816,6 +819,12 @@ function buildSunkenTown() {
     m.rotation.y = (i % 3 - 1) * 0.12;
     m.name = 'sunken_' + i;
     G.add(m);
+    // a roof, so the outline is a skyline and not a row of slabs
+    const rf = new THREE.Mesh(new THREE.BoxGeometry(w * 1.06, 0.55, d * 1.06), roofM);
+    rf.position.set(x, bedY + h + 0.27, z);
+    rf.rotation.y = m.rotation.y;
+    rf.name = 'sunkenRoof';
+    G.add(rf);
     // windows on the face the camera looks at, two rows, only some of them lit
     const rows = h > 6.2 ? 3 : 2;
     for (let r = 0; r < rows; r++) for (let c = -1; c <= 1; c++) {
@@ -865,13 +874,9 @@ const RIGS = [
 // standing on the deck, the near gunwale at the bottom of the frame, looking down and out at the
 // water where the town is, and the real town out of shot because the horizon is out of shot
 function sunkenCamera(rig) {
-  if (!ASSETS.ship) return rig;
-  const bb = new THREE.Box3().setFromObject(ASSETS.ship);
-  const cx = (bb.min.x + bb.max.x) / 2;
-  // standing on the foredeck looking out over the bow: the gunwale crosses the bottom of the frame
-  // and the boat is the thing whose eyes we are looking through
-  return { p: [cx + 0.35, bb.max.y + 0.50, bb.max.z + 0.20],
-           look: [cx - 0.55, -6.20, bb.min.z - 30.00], fov: 42 };
+  // the eye is IN the water, not on a boat above it: the surface is then the last thing at the top of
+  // the frame and the town fills the rest, which is what looking down into it means
+  return { p: [0.60, -1.20, 0.50], look: [0.00, -7.00, -34.00], fov: 58 };
 }
 window.sunkenCamera = sunkenCamera;
 
@@ -937,8 +942,14 @@ function renderAt(t) {
   // the clarity moves rather than the town's brightness
   const clear = rig.name === 'sunkenTown';
   waterMat.transparent = mir || clear;
-  waterMat.opacity = mir ? 0.52 : (clear ? 0.34 : 1);
+  waterMat.opacity = mir ? 0.52 : (clear ? 0.85 : 1);
+  // seen from below, the surface is the underside of the ceiling: it only exists if it is two-sided
+  waterMat.side = clear ? THREE.DoubleSide : THREE.FrontSide;
   waterMat.needsUpdate = true;
+  // the murk is a property of being in the water, so it belongs to this rig and no other
+  scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030) : null;
+  // and the boats are above the surface, so under it they are not in the shot at all
+  for (const b of BOATS) b.visible = !clear;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
