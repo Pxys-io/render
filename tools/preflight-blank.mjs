@@ -14,7 +14,10 @@ const server = http.createServer((q, r) => {
     r.writeHead(200, {'Content-Type': MIME[path.extname(p)] || 'application/octet-stream'}); r.end(b); });
 });
 await new Promise(r => server.listen(8671, r));
-const browser = await puppeteer.launch({headless:'new', args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
+// a render of this scene on a runner is slow enough that one evaluate can outlast puppeteer's default
+// protocol timeout, and the check then fails as if the film were broken. The timeout is the machine's
+// problem, not the film's, so it gets a long one.
+const browser = await puppeteer.launch({headless:'new', protocolTimeout: 600000, args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
 const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
 await page.setViewport({width:270, height:480, deviceScaleFactor:1});
