@@ -614,6 +614,20 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   bar(0.07, H.winH, 0.10, H.x - H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
   bar(0.07, H.winH, 0.10, H.x + H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
   bar(0.05, H.winH, 0.05, H.x, sillY + H.winH / 2, z0 - 0.03);       // centre mullion
+  // the outside face, so the window can be shot square on from the quay: frame and sill on the
+  // harbour side, and a pane that is a per-shot flag, because the boat film looks through a hole
+  bar(H.winW + 0.14, 0.08, 0.12, H.x, sillY - 0.03, z0 - 0.09);
+  bar(H.winW + 0.14, 0.08, 0.10, H.x, headY + 0.03, z0 - 0.08);
+  bar(0.08, H.winH + 0.08, 0.10, H.x - H.winW / 2 - 0.03, sillY + H.winH / 2, z0 - 0.08);
+  bar(0.08, H.winH + 0.08, 0.10, H.x + H.winW / 2 + 0.03, sillY + H.winH / 2, z0 - 0.08);
+  bar(H.winW + 0.26, 0.07, 0.26, H.x, sillY - 0.06, z0 - 0.14);
+  if (/glass/.test(location.search)) {
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH),
+      new THREE.MeshStandardMaterial({ color: 0xbfd2dd, transparent: true, opacity: 0.10,
+        roughness: 0.06, metalness: 0.0, side: THREE.DoubleSide }));
+    pane.position.set(H.x, sillY + H.winH / 2, z0 - 0.005);
+    pane.name = 'windowGlass'; scene.add(pane);
+  }
   // a wide sill board the lamp can stand on
   bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.06);
 
@@ -703,7 +717,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   });
   dad.group.position.set(H.x - 0.12, H.floorY, z0 + 0.52);
   dad.group.rotation.y = Math.PI;
-  dad.group.visible = !/nofather/.test(location.search);
+  dad.group.visible = !/nofather/.test(location.search) && !/solo=mum/.test(location.search);
   scene.add(dad.group);
   const mum = createCharacter(THREE, {
     height: 1.63, build: 0.90, skin: 0xe2c09a, hair: { style: 'long', color: 0x3a2b22 },
@@ -712,10 +726,15 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   });
   mum.group.position.set(H.x + 0.42, H.floorY, z0 + 0.62);
   mum.group.rotation.y = Math.PI + (/turn/.test(location.search) ? -1.15 : 0);
-  mum.group.visible = !/nofather/.test(location.search);
+  mum.group.visible = !/nofather/.test(location.search) && !/solo=dad/.test(location.search);
   scene.add(mum.group);
   dad.group.position.set(H.x - 0.30, H.floorY, z0 + 0.55);
   if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
+  // the gable roof is added to the scene on its own, not as a child of the building, so hiding the
+  // building left its roof floating over the room
+  scene.traverse(o => {
+    if (o.name === 'roof' && Math.abs(o.position.x - 2.4) < 1.2 && Math.abs(o.position.z - 9.6) < 1.2) o.visible = false;
+  });
   window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad, mum };
   return true;
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
@@ -726,7 +745,9 @@ const RIGS = [
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
-  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.25, 11.15], look: [ 2.40, 2.70,  8.40], fov: 50 }
+  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55 },
+  { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.10,  4.40], look: [ 2.40, 3.10,  7.85], fov: 55 },
+  { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 }
 ];
 
 function renderAt(t) {
