@@ -532,6 +532,14 @@ dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
 dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
 
+// the lantern on the quay coping has a light of its own: without it the wall it stands against is a
+// black diagonal in the quayRun view, and a cutaway that reads as black on a phone is not a cutaway
+{
+  const lanternFill = new THREE.PointLight(0xffc07a, 45.0, 18, 1.7);
+  lanternFill.position.set(-2.20, 2.10, 2.10);
+  scene.add(lanternFill);
+}
+
 // the rule as a distance: past this the figures are lumps behind rigging and they stay out
 const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.55);
 function updatePeople() {
