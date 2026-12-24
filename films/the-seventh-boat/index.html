@@ -1042,7 +1042,10 @@ function renderAt(t) {
     camP = [rig.p[0] + dir.x * d, rig.p[1] + dir.y * d, rig.p[2] + dir.z * d];
   } else if (mv === 'pan') {
     // a pan is the camera turning, not the subject sliding: the eye sweeps and the frame stays level
-    const a = (ease - 0.5) * 0.30 * sizeK;               // radians, about 17 degrees total at full size
+    // 17 degrees was too much: on the boat line, which looks down a row of hulls, the widest pans
+    // opened the shot looking into the side of a hull and the frame came back flat. 8 degrees is a
+    // sweep the eye reads and a framing the base camera still survives.
+    const a = (ease - 0.5) * 0.14 * sizeK;               // radians, about 8 degrees total at full size
     const ca = Math.cos(a), sa = Math.sin(a);
     const vx = rig.look[0] - rig.p[0], vz = rig.look[2] - rig.p[2];
     lookAt = [rig.p[0] + vx * ca - vz * sa, rig.look[1], rig.p[2] + vx * sa + vz * ca];
