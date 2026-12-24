@@ -7,6 +7,9 @@ name: compose-clean
 # The engine ships clean masters now - he captions his own films - so this is the path that turns an
 # already-rendered run into one without spending fifteen runner-minutes re-drawing every frame.
 on:
+  push:
+    tags:
+      - 'compose-clean*'
   workflow_dispatch:
     inputs:
       source_run:
@@ -24,6 +27,12 @@ permissions:
   contents: write
   actions: read
 
+# defaults for the tag path, which carries no inputs. A dispatch overrides them.
+env:
+  SOURCE_RUN: '51609417724'
+  FILM: 'the-seventh-boat'
+  TAG: 'seventh-boat-24dec'
+
 jobs:
   compose:
     runs-on: ubuntu-latest
@@ -35,7 +44,7 @@ jobs:
           node-version: '20'
 
       - name: Read the length from the timeline
-        run: node tools/expected.mjs --timeline "films/${{ github.event.inputs.film }}/timeline.json" --film "${{ github.event.inputs.film }}" >> "$GITHUB_ENV"
+        run: node tools/expected.mjs --timeline "films/${{ github.event.inputs.film || env.FILM }}/timeline.json" --film "${{ github.event.inputs.film || env.FILM }}" >> "$GITHUB_ENV"
 
       - name: Collect frames from the render run
         uses: actions/download-artifact@v4
@@ -43,7 +52,7 @@ jobs:
           pattern: frames-*
           merge-multiple: true
           path: frames
-          run-id: ${{ github.event.inputs.source_run }}
+          run-id: ${{ github.event.inputs.source_run || env.SOURCE_RUN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Check frame count against the timeline
@@ -59,27 +68,27 @@ jobs:
 
       - name: Encode the clean master
         run: |
-          OUT="${{ github.event.inputs.film }}-clean.mp4"
-          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i "films/${{ github.event.inputs.film }}/voice_mix.wav" \
+          OUT="${{ github.event.inputs.film || env.FILM }}-clean.mp4"
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i "films/${{ github.event.inputs.film || env.FILM }}/voice_mix.wav" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
             -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest "$OUT"
           ls -lh "$OUT"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
 
       - name: Verify the cut against the timeline
-        run: node tools/verify_mp4.mjs "$OUT" --timeline "films/${{ github.event.inputs.film }}/timeline.json"
+        run: node tools/verify_mp4.mjs "$OUT" --timeline "films/${{ github.event.inputs.film || env.FILM }}/timeline.json"
 
       - name: Set release tag
         id: rel
         run: |
-          T="${{ github.event.inputs.tag }}"
-          [ -n "$T" ] || T="${{ github.event.inputs.film }}-clean"
+          T="${{ github.event.inputs.tag || env.TAG }}"
+          [ -n "$T" ] || T="${{ github.event.inputs.film || env.FILM }}-clean"
           echo "tag=$T" >> "$GITHUB_OUTPUT"
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
-          name: ${{ github.event.inputs.film }} clean master
+          name: ${{ github.event.inputs.film || env.FILM }} clean master
           files: ${{ env.OUT }}
           fail_on_unmatched_files: true
