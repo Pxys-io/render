@@ -792,6 +792,51 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   return true;
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
 
+// ---------------------------------------------------------------- the town under the water
+// Not a reflection. The line says there was a town down there, lit, so there is a town down there:
+// a dozen boxes standing on the bed, dim warm windows in some of them, and the water between the
+// camera and the town is what makes it water rather than a picture of a town.
+function buildSunkenTown() {
+  const G = new THREE.Group(); G.name = 'sunkenTown';
+  const bedY = -10.6;
+  const lit = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.95 });
+  const winMat = new THREE.MeshStandardMaterial({
+    color: 0x120b06, emissive: new THREE.Color(0xff8a2a), emissiveIntensity: 1.15, roughness: 0.7
+  });
+  // fixed layout, not random: a film is rebuilt from the repo and must come out the same
+  const PLAN = [
+    [-9.2, -23.0, 4.2, 8.4, 3.4], [-3.4, -26.6, 5.2, 9.2, 3.9], [ 2.8, -22.6, 4.4, 7.4, 3.6],
+    [ 8.4, -28.4, 5.0, 8.9, 4.2], [-7.6, -32.2, 3.9, 6.8, 3.1], [ 0.2, -34.8, 5.5, 9.4, 4.4],
+    [ 6.6, -38.0, 4.2, 7.9, 3.4], [-11.4, -37.6, 4.7, 8.1, 3.9], [-1.2, -42.6, 5.7, 9.9, 4.7],
+    [ 10.2, -33.2, 3.9, 7.1, 3.1], [ 3.6, -45.4, 5.0, 8.6, 3.9], [-8.8, -46.2, 4.4, 7.8, 3.6]
+  ];
+  PLAN.forEach(([x, z, w, h, d], i) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lit);
+    m.position.set(x, bedY + h / 2, z);
+    m.rotation.y = (i % 3 - 1) * 0.12;
+    m.name = 'sunken_' + i;
+    G.add(m);
+    // windows on the face the camera looks at, two rows, only some of them lit
+    const rows = h > 6.2 ? 3 : 2;
+    for (let r = 0; r < rows; r++) for (let c = -1; c <= 1; c++) {
+      if ((i * 7 + r * 3 + c + 3) % 4 === 0) continue;          // a dark window here and there
+      const wm = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.62), winMat);
+      wm.position.set(x + c * (w * 0.26), bedY + h * (0.30 + r * 0.26), z + d / 2 + 0.03);
+      wm.name = 'sunkenWin';
+      G.add(wm);
+    }
+  });
+  // the murk is lit from inside it, not from above: two small warm lights over the roofs
+  for (const [lx, lz] of [[-4.0, -26.0], [3.2, -36.0]]) {
+    const L = new THREE.PointLight(0xffa04a, 22, 26, 2.0);
+    L.position.set(lx, -4.0, lz);
+    G.add(L);
+  }
+  scene.add(G);
+  return G;
+}
+window.buildSunkenTown = buildSunkenTown;
+
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
@@ -811,8 +856,35 @@ const RIGS = [
   { name: 'quayRun',     subj: 'quay',   p: [-6.50, 2.10, -4.50], look: [ 8.00, 2.60,  3.20], fov: 40 },
   // the town below the water: the camera sits on the surface, so the real town is the top of the
   // frame and the same town turned over about the waterline is the bottom of it
-  { name: 'waterMirror', subj: 'town',   p: [-1.00, 0.42, -6.00], look: [ 0.80, 0.55,  8.00], fov: 42 }
+  { name: 'waterMirror', subj: 'town',   p: [-1.00, 0.42, -6.00], look: [ 0.80, 0.55,  8.00], fov: 42 },
+  // the town under the water: shot from the deck of the moored hull, over its bow, down at the bed
+  { name: 'sunkenTown',  subj: 'town',   p: [ 0.00, 2.40, -2.00], look: [ 0.00,-3.20, -16.00], fov: 46 }
 ];
+
+// the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
+// standing on the deck, the near gunwale at the bottom of the frame, looking down and out at the
+// water where the town is, and the real town out of shot because the horizon is out of shot
+function sunkenCamera(rig) {
+  if (!ASSETS.ship) return rig;
+  const bb = new THREE.Box3().setFromObject(ASSETS.ship);
+  const cx = (bb.min.x + bb.max.x) / 2;
+  // standing on the foredeck looking out over the bow: the gunwale crosses the bottom of the frame
+  // and the boat is the thing whose eyes we are looking through
+  return { p: [cx + 0.35, bb.max.y + 0.50, bb.max.z + 0.20],
+           look: [cx - 0.55, -6.20, bb.min.z - 30.00], fov: 42 };
+}
+window.sunkenCamera = sunkenCamera;
+
+function mirrorCamera(rig) {
+  // a boat out on the water, not the one tied to the quay: from the moored hull the quay is a metre
+  // away and the shot is a brick wall again. From a drifting boat the water is the frame and the
+  // town is under it.
+  // low and close to the quay: a reflection is only large in frame when the eye is near the water
+  // it is reflected in. The moored hull sits at the left edge, which is the boat the line is
+  // spoken from without needing a gunwale across the whole frame.
+  return { p: [-1.20, 1.15, -3.20], look: [-0.20, -1.90, 7.00], fov: 50 };
+}
+window.mirrorCamera = mirrorCamera;
 
 function renderAt(t) {
   // the swell: a slow, low displacement, so the lamps move a little against the sky
@@ -854,12 +926,19 @@ function renderAt(t) {
   const rig = sh ? (RIGS.find(r => r.name === sh.rigName) || RIGS[sh.rig % RIGS.length]) : RIGS[0];
   // a reflection is not a picture of water, it is a picture of the thing the water holds: on the
   // mirror rig the surface comes out and the turned-over town goes in
+  if (rig.name === 'waterMirror') { const m = mirrorCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
+  if (rig.name === 'sunkenTown') { const m = sunkenCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
   const mir = rig.name === 'waterMirror';
   if (mir && !window.MIRROR) window.MIRROR = buildMirror();
   if (window.MIRROR) window.MIRROR.visible = mir;
   // the surface stays: a reflection with the water taken out is a town upside down in the sky. The
   // surface goes translucent instead, so the turned-over town sits under real ripples.
-  waterMat.transparent = mir; waterMat.opacity = mir ? 0.52 : 1; waterMat.needsUpdate = true;
+  // a lit town seen through dark water is the image; a bright town in clear water is a diagram, so
+  // the clarity moves rather than the town's brightness
+  const clear = rig.name === 'sunkenTown';
+  waterMat.transparent = mir || clear;
+  waterMat.opacity = mir ? 0.52 : (clear ? 0.34 : 1);
+  waterMat.needsUpdate = true;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
@@ -956,6 +1035,7 @@ function buildMirror() {
 }
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();
+  window.SUNKEN = buildSunkenTown();
   applyState();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
 });
