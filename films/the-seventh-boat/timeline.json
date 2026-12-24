@@ -2309,8 +2309,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "seven boats go out at dusk"
+   "set": "built"
   },
   {
    "i": 1,
@@ -2321,8 +2320,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "seven boats go out at dusk"
+   "set": "built"
   },
   {
    "i": 2,
@@ -2333,8 +2331,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "seven boats go out at dusk"
+   "set": "built"
   },
   {
    "i": 3,
@@ -2345,8 +2342,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "seven boats go out at dusk"
+   "set": "built"
   },
   {
    "i": 4,
@@ -2354,11 +2350,10 @@
    "start": 5.9,
    "end": 8.15,
    "dur": 2.25,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built",
-   "note": "six come back"
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
   },
   {
    "i": 5,
@@ -2366,11 +2361,10 @@
    "start": 8.15,
    "end": 9.614,
    "dur": 1.464,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built",
-   "note": "nobody says which six"
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
   },
   {
    "i": 6,
@@ -2378,11 +2372,10 @@
    "start": 9.614,
    "end": 11.078,
    "dur": 1.464,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built",
-   "note": "nobody says which six"
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 7,
@@ -2390,11 +2383,10 @@
    "start": 11.078,
    "end": 12.542,
    "dur": 1.464,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built",
-   "note": "nobody says which six"
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
   },
   {
    "i": 8,
@@ -2402,11 +2394,10 @@
    "start": 12.542,
    "end": 14.006,
    "dur": 1.464,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built",
-   "note": "nobody says which six"
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 9,
@@ -2414,11 +2405,10 @@
    "start": 14.006,
    "end": 15.47,
    "dur": 1.464,
-   "rig": 0,
-   "rigName": "harbourWide",
-   "subject": "harbourWide",
-   "set": "built",
-   "note": "nobody says which six"
+   "rig": 1,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built"
   },
   {
    "i": 10,
@@ -2426,11 +2416,10 @@
    "start": 15.47,
    "end": 17.04,
    "dur": 1.57,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built",
-   "note": "the Tithe"
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 11,
@@ -2441,8 +2430,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the Tithe"
+   "set": "built"
   },
   {
    "i": 12,
@@ -2450,11 +2438,10 @@
    "start": 18.61,
    "end": 20.18,
    "dur": 1.57,
-   "rig": 1,
-   "rigName": "boatLine",
-   "subject": "boatLine",
-   "set": "built",
-   "note": "the Tithe"
+   "rig": 0,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built"
   },
   {
    "i": 13,
@@ -2465,8 +2452,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the Tithe"
+   "set": "built"
   },
   {
    "i": 14,
@@ -2477,8 +2463,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 15,
@@ -2489,8 +2474,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 16,
@@ -2501,8 +2485,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 17,
@@ -2513,8 +2496,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 18,
@@ -2525,8 +2507,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 19,
@@ -2537,8 +2518,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 20,
@@ -2549,8 +2529,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father went out when I was nine, oars shipped neat"
+   "set": "built"
   },
   {
    "i": 21,
@@ -2561,8 +2540,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "she kept the curtains closed - house interior"
+   "set": "missing"
   },
   {
    "i": 22,
@@ -2573,8 +2551,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "she kept the curtains closed - house interior"
+   "set": "missing"
   },
   {
    "i": 23,
@@ -2585,8 +2562,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "she kept the curtains closed - house interior"
+   "set": "missing"
   },
   {
    "i": 24,
@@ -2597,8 +2573,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "seventeen, the name read at the boathouse"
+   "set": "missing"
   },
   {
    "i": 25,
@@ -2609,8 +2584,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "seventeen, the name read at the boathouse"
+   "set": "missing"
   },
   {
    "i": 26,
@@ -2621,8 +2595,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "seventeen, the name read at the boathouse"
+   "set": "missing"
   },
   {
    "i": 27,
@@ -2633,8 +2606,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "seventeen, the name read at the boathouse"
+   "set": "missing"
   },
   {
    "i": 28,
@@ -2645,8 +2617,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the tin, the oldest fisherman draws"
+   "set": "missing"
   },
   {
    "i": 29,
@@ -2657,8 +2628,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the tin, the oldest fisherman draws"
+   "set": "missing"
   },
   {
    "i": 30,
@@ -2669,8 +2639,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the tin, the oldest fisherman draws"
+   "set": "missing"
   },
   {
    "i": 31,
@@ -2681,8 +2650,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the tin, the oldest fisherman draws"
+   "set": "missing"
   },
   {
    "i": 32,
@@ -2693,8 +2661,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "water flat as a table, sky orange"
+   "set": "built"
   },
   {
    "i": 33,
@@ -2705,8 +2672,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "water flat as a table, sky orange"
+   "set": "built"
   },
   {
    "i": 34,
@@ -2717,8 +2683,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "water flat as a table, sky orange"
+   "set": "built"
   },
   {
    "i": 35,
@@ -2729,8 +2694,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "water flat as a table, sky orange"
+   "set": "built"
   },
   {
    "i": 36,
@@ -2741,8 +2705,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 37,
@@ -2753,8 +2716,7 @@
    "rig": 2,
    "rigName": "quayLamp",
    "subject": "quayLamp",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 38,
@@ -2765,8 +2727,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 39,
@@ -2777,8 +2738,7 @@
    "rig": 2,
    "rigName": "quayLamp",
    "subject": "quayLamp",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 40,
@@ -2789,8 +2749,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 41,
@@ -2801,8 +2760,7 @@
    "rig": 2,
    "rigName": "quayLamp",
    "subject": "quayLamp",
-   "set": "built",
-   "note": "seven boats, seven lamps, rowed out past the wall"
+   "set": "built"
   },
   {
    "i": 42,
@@ -2813,8 +2771,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the fog came in - a harbour state that is not built"
+   "set": "missing"
   },
   {
    "i": 43,
@@ -2825,8 +2782,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the fog came in - a harbour state that is not built"
+   "set": "missing"
   },
   {
    "i": 44,
@@ -2837,8 +2793,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the fog came in - a harbour state that is not built"
+   "set": "missing"
   },
   {
    "i": 45,
@@ -2849,8 +2804,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the fog came in - a harbour state that is not built"
+   "set": "missing"
   },
   {
    "i": 46,
@@ -2861,8 +2815,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 47,
@@ -2873,8 +2826,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 48,
@@ -2885,8 +2837,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 49,
@@ -2897,8 +2848,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 50,
@@ -2909,8 +2859,7 @@
    "rig": 1,
    "rigName": "boatLine",
    "subject": "boatLine",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 51,
@@ -2921,8 +2870,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "six lamps, one gap"
+   "set": "built"
   },
   {
    "i": 52,
@@ -2933,8 +2881,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "I should have rowed for home"
+   "set": "built"
   },
   {
    "i": 53,
@@ -2945,8 +2892,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "I should have rowed for home"
+   "set": "built"
   },
   {
    "i": 54,
@@ -2957,8 +2903,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "I should have rowed for home"
+   "set": "built"
   },
   {
    "i": 55,
@@ -2969,8 +2914,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "under the hull, something said his name"
+   "set": "missing"
   },
   {
    "i": 56,
@@ -2981,8 +2925,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "under the hull, something said his name"
+   "set": "missing"
   },
   {
    "i": 57,
@@ -2993,8 +2936,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "under the hull, something said his name"
+   "set": "missing"
   },
   {
    "i": 58,
@@ -3005,8 +2947,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "under the hull, something said his name"
+   "set": "missing"
   },
   {
    "i": 59,
@@ -3017,8 +2958,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 60,
@@ -3029,8 +2969,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 61,
@@ -3041,8 +2980,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 62,
@@ -3053,8 +2991,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 63,
@@ -3065,8 +3002,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 64,
@@ -3077,8 +3013,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 65,
@@ -3089,8 +3024,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 66,
@@ -3101,8 +3035,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the town below, lit"
+   "set": "missing"
   },
   {
    "i": 67,
@@ -3113,8 +3046,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father on the quay, hand raised"
+   "set": "built"
   },
   {
    "i": 68,
@@ -3125,8 +3057,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father on the quay, hand raised"
+   "set": "built"
   },
   {
    "i": 69,
@@ -3137,8 +3068,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "my father on the quay, hand raised"
+   "set": "built"
   },
   {
    "i": 70,
@@ -3149,8 +3079,7 @@
    "rig": 3,
    "rigName": "quayMedium",
    "subject": "quayMedium",
-   "set": "built",
-   "note": "not drowning, waiting"
+   "set": "built"
   },
   {
    "i": 71,
@@ -3161,8 +3090,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the sea keeps them, lets them watch"
+   "set": "built"
   },
   {
    "i": 72,
@@ -3173,8 +3101,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the sea keeps them, lets them watch"
+   "set": "built"
   },
   {
    "i": 73,
@@ -3185,8 +3112,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the sea keeps them, lets them watch"
+   "set": "built"
   },
   {
    "i": 74,
@@ -3197,8 +3123,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the sea keeps them, lets them watch"
+   "set": "built"
   },
   {
    "i": 75,
@@ -3209,8 +3134,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the sea keeps them, lets them watch"
+   "set": "built"
   },
   {
    "i": 76,
@@ -3221,8 +3145,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "dawn, six boats back"
+   "set": "built"
   },
   {
    "i": 77,
@@ -3233,8 +3156,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "dawn, six boats back"
+   "set": "built"
   },
   {
    "i": 78,
@@ -3245,8 +3167,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "dawn, six boats back"
+   "set": "built"
   },
   {
    "i": 79,
@@ -3257,8 +3178,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "curtains open on the harbour side - house interior"
+   "set": "missing"
   },
   {
    "i": 80,
@@ -3269,8 +3189,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "curtains open on the harbour side - house interior"
+   "set": "missing"
   },
   {
    "i": 81,
@@ -3281,8 +3200,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "curtains open on the harbour side - house interior"
+   "set": "missing"
   },
   {
    "i": 82,
@@ -3293,8 +3211,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the wall at night, counting lamps"
+   "set": "missing"
   },
   {
    "i": 83,
@@ -3305,8 +3222,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the wall at night, counting lamps"
+   "set": "missing"
   },
   {
    "i": 84,
@@ -3317,8 +3233,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "missing",
-   "set": "missing",
-   "note": "the wall at night, counting lamps"
+   "set": "missing"
   },
   {
    "i": 85,
@@ -3329,8 +3244,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 86,
@@ -3341,8 +3255,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 87,
@@ -3353,8 +3266,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 88,
@@ -3365,8 +3277,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 89,
@@ -3377,8 +3288,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 90,
@@ -3389,8 +3299,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   },
   {
    "i": 91,
@@ -3401,8 +3310,7 @@
    "rig": 0,
    "rigName": "harbourWide",
    "subject": "harbourWide",
-   "set": "built",
-   "note": "the seventh boat"
+   "set": "built"
   }
  ]
 }
