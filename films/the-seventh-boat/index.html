@@ -784,7 +784,9 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   const MUM_HOME  = { x: H.x + 0.42, z: z0 + 0.62, ry: Math.PI };
   const MUM_GLASS = { x: H.x - 0.10, z: z0 + 0.90, ry: Math.PI - 0.40 };
   const DAD_HOME  = { x: H.x - 0.30, z: z0 + 0.55, ry: Math.PI };
-  const DAD_GLASS = { x: H.x + 0.02, z: z0 + 0.78, ry: Math.PI - 0.30 };
+  // he is turned off straight-away so the shot is a back and part of a face rather than a back only:
+  // the eye needs somewhere to land in the second shot of the pair
+  const DAD_GLASS = { x: H.x + 0.02, z: z0 + 0.78, ry: Math.PI - 0.75 };
   const put = (ch, s) => { if (!ch) return;
     ch.group.position.set(s.x, H.floorY, s.z); ch.group.rotation.y = s.ry;
     ch.group.userData.baseY = H.floorY; ch.group.userData.baseRotY = s.ry; };

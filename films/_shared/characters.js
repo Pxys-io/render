@@ -52,20 +52,38 @@ export function createCharacter(THREE, cfg = {}) {
   const LEG_W = 0.20 * k * B, LEG_D = 0.22 * k * B;
 
   const mat = (color, rough = 0.9) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.0 });
+  // A DARK SURFACE THAT CRUSHES TO ZERO IS A HOLE IN THE FIGURE. Hair at 0x2b2119 under a backlit
+  // harbour rendered at 0 to 8 of 255, so the head read as a hole cut out of the picture. A character
+  // surface keeps a floor value: anything darker than the floor is lifted towards a warm grey, and the
+  // lift is worked in sRGB bytes rather than in the renderer's linear working space, because a small
+  // linear change is a large change in the shadows and the first attempt at this turned a navy jumper
+  // into a tan one.
+  const liftTo = (hex, minL, amount) => {
+    const r = (hex >> 16) & 255, g = (hex >> 8) & 255, b = hex & 255;
+    const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    if (L >= minL) return hex;
+    const t = ((minL - L) / minL) * amount;
+    const mix = (v, target) => Math.max(0, Math.min(255, Math.round(v + (target - v) * t)));
+    return (mix(r, 146) << 16) | (mix(g, 132) << 8) | mix(b, 120);
+  };
+  const floorMat = (color, rough = 0.9, minL = 0.18, amount = 0.55) => {
+    const c0 = new THREE.Color(color);
+    return mat(liftTo(c0.getHex(), minL, amount), rough);
+  };
   const box = (w, h, d, m, x = 0, y = 0, z = 0) => {
     const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
     o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o;
   };
 
   const group = new THREE.Group();
-  const skinMat = mat(c.skin, 0.95);
-  const clothMat = mat(c.clothes.color, 0.95);
-  const cloth2Mat = mat(c.clothes.color2, 0.95);
-  const legMat = mat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
-  const hairMat = mat(c.hair.color, 0.95);
+  const skinMat = floorMat(c.skin, 0.95);
+  const clothMat = floorMat(c.clothes.color, 0.95);
+  const cloth2Mat = floorMat(c.clothes.color2, 0.95);
+  const legMat = floorMat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
+  const hairMat = floorMat(c.hair.color, 0.95, 0.30, 0.72);   // hair carries the highest floor: it was the hole
   // a sleeve in the same value as the body disappears from behind: the arm has to read as an arm
   // from every side, not only from the front where the sleeve panel is lighter than the back
-  const sleeveMat = mat(new THREE.Color(c.clothes.color).multiplyScalar(0.82).getHex(), 0.95);
+  const sleeveMat = floorMat(new THREE.Color(c.clothes.color).multiplyScalar(0.82).getHex(), 0.95);
 
   // ---- legs, pivoted at the hip so a walk is a rotation and not a re-model
   const hipY = LEG_H;
@@ -210,7 +228,7 @@ export function createCharacter(THREE, cfg = {}) {
   } else if (hairStyle === 'cap') {
     // a flat cap: crown, band and a brim over the eyes
     head.add(box(HEAD_W * 1.03, 0.085 * k, HEAD_D * 1.03, hairMat, 0, HEAD_H * 0.46, 0));
-    head.add(box(HEAD_W * 1.05, 0.045 * k, HEAD_D * 1.05, mat(0x2a2622, 0.95), 0, HEAD_H * 0.385, 0));
+    head.add(box(HEAD_W * 1.05, 0.045 * k, HEAD_D * 1.05, floorMat(0x2a2622, 0.95), 0, HEAD_H * 0.385, 0));
     head.add(box(HEAD_W * 0.90, 0.018 * k, HEAD_D * 0.24, hairMat, 0, HEAD_H * 0.372, HEAD_D * 0.56));
   }
 
