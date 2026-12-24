@@ -50,10 +50,14 @@
   },
   {
    "line": 6,
-   "rigs": null,
-   "set": "missing",
-   "reason": "she closes the curtain: a hand and a face and cloth, close, not a wide",
-   "move": "pan"
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "she closes the curtain: the cloth fills the frame from the window side, her face at its edge, close enough that a hand on it would read",
+   "move": "lens",
+   "hold": true,
+   "state": "curtainClosed"
   },
   {
    "line": 7,
@@ -172,10 +176,14 @@
   },
   {
    "line": 20,
-   "rigs": null,
-   "set": "missing",
-   "reason": "he keeps them open: the same room and the same glass as line 6, which is the point",
-   "move": "lens"
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "he keeps them open: the same glass and the same face, and the only thing that changed is that the cloth is gathered",
+   "move": "lens",
+   "hold": true,
+   "state": "curtainOpen"
   },
   {
    "line": 21,

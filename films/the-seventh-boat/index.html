@@ -883,7 +883,7 @@ const RIGS = [
   { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 },
   // the curtain: inside the room, close, off-axis, so it is a hand and a face and cloth and not a
   // diagram of a window. The same camera serves the pair at lines 6 and 20; the state is the difference.
-  { name: 'curtain',     subj: 'window', p: [  3.15, 3.25,  9.30], look: [ 2.55, 3.02,  8.15], fov: 42 }
+  { name: 'curtain',     subj: 'window', p: [  1.85, 3.05,  7.05], look: [ 2.50, 2.95,  8.45], fov: 44 }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -906,6 +906,14 @@ function mirrorCamera(rig) {
   return { p: [-1.20, 1.15, -3.20], look: [-0.20, -1.90, 7.00], fov: 50 };
 }
 window.mirrorCamera = mirrorCamera;
+
+// the room has one lamp and it is across the room from the window, so the curtain's own face is the
+// darkest surface in the film. A small warm fill at the glass, on the curtain shots only, is the light
+// the window would actually throw back into the room.
+const curtainFill = new THREE.PointLight(0xffc98a, 14, 7, 2.0);
+curtainFill.position.set(2.45, 3.15, 8.75);
+curtainFill.visible = false;
+scene.add(curtainFill);
 
 // ---------------------------------------------------------------- the figures move
 // A camera move on a statue is a moving photograph. The parts were always separate objects - a head
@@ -1016,6 +1024,7 @@ function renderAt(t) {
   // and the boats are above the surface, so under it they are not in the shot at all
   for (const b of BOATS) b.visible = !clear;
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
+  curtainFill.visible = rig.name === 'curtain';
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
