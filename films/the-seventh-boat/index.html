@@ -880,7 +880,10 @@ const RIGS = [
   { name: 'sunkenTown',  subj: 'town',   p: [ 0.00, 2.40, -2.00], look: [ 0.00,-3.20, -16.00], fov: 46 },
   // the waterline: the eye a hand's width above the water beside a hull, looking up its planking.
   // The voice comes from under the boat, so the camera is where the voice is.
-  { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 }
+  { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 },
+  // the curtain: inside the room, close, off-axis, so it is a hand and a face and cloth and not a
+  // diagram of a window. The same camera serves the pair at lines 6 and 20; the state is the difference.
+  { name: 'curtain',     subj: 'window', p: [  3.15, 3.25,  9.30], look: [ 2.55, 3.02,  8.15], fov: 42 }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -946,6 +949,13 @@ function renderAt(t) {
   // mirror rig the surface comes out and the turned-over town goes in
   if (rig.name === 'waterMirror') { const m = mirrorCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
   if (rig.name === 'sunkenTown') { const m = sunkenCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
+  // a shot can carry a state as well as a camera: lines 6 and 20 are the same room and the same glass
+  // by design, and the only thing that should differ between them is whether the curtain is across it
+  if (window.HOUSE) {
+    const st = sh && sh.state === 'curtainOpen' ? 'open'
+             : sh && sh.state === 'curtainClosed' ? 'closed' : HOUSE_STATE;
+    window.HOUSE.setCurtains(st);
+  }
   const mir = rig.name === 'waterMirror';
   if (mir && !window.MIRROR) window.MIRROR = buildMirror();
   if (window.MIRROR) window.MIRROR.visible = mir;

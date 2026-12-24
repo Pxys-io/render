@@ -30,6 +30,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     const wtr = S.scene.getObjectByName('water');
     if (wtr) { wtr.material.transparent = !!(rig.mirror||rig.sunken); wtr.material.opacity = rig.mirror ? 0.52 : (rig.sunken ? 0.85 : 1);
       wtr.material.side = rig.sunken ? S.THREE.DoubleSide : S.THREE.FrontSide; wtr.material.needsUpdate = true; }
+    if (rig.state && window.HOUSE) window.HOUSE.setCurtains(rig.state === 'curtainOpen' ? 'open' : 'closed');
     if (window.SUNLIGHT) window.SUNLIGHT.visible = !!rig.sunken;
     if (rig.sunken) { S.scene.fog = new S.THREE.FogExp2(0x0b1c28, 0.030);
       S.scene.traverse(o => { if (o.userData && o.userData.moored !== undefined) o.visible = false; }); }

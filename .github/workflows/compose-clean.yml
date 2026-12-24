@@ -1,0 +1,85 @@
+name: compose-clean
+
+# Re-encode a finished render as a clean master: the frames and the audio of a run that already
+# happened, encoded with no caption burn. Same frames, same audio, same duration, same encode
+# settings as the film's own render, so the two files match frame for frame.
+#
+# The engine ships clean masters now - he captions his own films - so this is the path that turns an
+# already-rendered run into one without spending fifteen runner-minutes re-drawing every frame.
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'the render run whose frames to re-encode'
+        required: true
+      film:
+        description: 'film slug under films/'
+        required: true
+      tag:
+        description: 'release tag to attach to (blank = <film>-clean)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Read the length from the timeline
+        run: node tools/expected.mjs --timeline "films/${{ github.event.inputs.film }}/timeline.json" --film "${{ github.event.inputs.film }}" >> "$GITHUB_ENV"
+
+      - name: Collect frames from the render run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+          run-id: ${{ github.event.inputs.source_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check frame count against the timeline
+        run: |
+          N=$(ls frames/f_*.png | wc -l)
+          echo "collected $N frames, expected $TOTAL_FRAMES (${SECONDS}s at ${FPS} fps)"
+          test "$N" -eq "$TOTAL_FRAMES"
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+
+      - name: Encode the clean master
+        run: |
+          OUT="${{ github.event.inputs.film }}-clean.mp4"
+          ffmpeg -y -framerate 24 -i frames/f_%05d.png -i "films/${{ github.event.inputs.film }}/voice_mix.wav" \
+            -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
+            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest "$OUT"
+          ls -lh "$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+
+      - name: Verify the cut against the timeline
+        run: node tools/verify_mp4.mjs "$OUT" --timeline "films/${{ github.event.inputs.film }}/timeline.json"
+
+      - name: Set release tag
+        id: rel
+        run: |
+          T="${{ github.event.inputs.tag }}"
+          [ -n "$T" ] || T="${{ github.event.inputs.film }}-clean"
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: ${{ github.event.inputs.film }} clean master
+          files: ${{ env.OUT }}
+          fail_on_unmatched_files: true
