@@ -789,7 +789,13 @@ const RIGS = [
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
   { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55 },
   { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
-  { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 }
+  { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 },
+  // the four views that take the harbour from four to eight: a view is a camera position and a
+  // framing, and the pace of every film in this location is set by how many of them exist
+  { name: 'harbourLow',  subj: 'quay',   p: [-2.00, 1.05, -3.00], look: [ 1.00, 2.20,  6.00], fov: 44 },
+  { name: 'boatStern',   subj: 'boats',  p: [ 2.50, 1.20, -9.00], look: [-3.00, 0.90, -16.00], fov: 36 },
+  { name: 'townFront',   subj: 'town',   p: [ 0.50, 2.20, -6.00], look: [ 0.50, 3.00,  10.00], fov: 40 },
+  { name: 'harbourHigh', subj: 'boats',  p: [-4.00, 7.50, -6.00], look: [ 0.00, 0.50, -14.00], fov: 42 }
 ];
 
 function renderAt(t) {
