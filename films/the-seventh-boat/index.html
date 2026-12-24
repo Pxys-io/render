@@ -62,6 +62,7 @@ const skyTex = tex(64, 512, (g, w, h) => {
 });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 24),
   new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, depthWrite: false }));
+sky.name = 'sky';
 scene.add(sky);
 // the same sky, prefiltered, is the environment: this is what makes the water read as water and
 // puts a horizon line on a wet hull. Without it every surface in this scene is a matte card.
@@ -570,7 +571,10 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
     const nor = n.clone(); nor.repeat.copy(map.repeat); nor.needsUpdate = true;
     const arm = a.clone(); arm.repeat.copy(map.repeat); arm.needsUpdate = true;
-    return new THREE.MeshStandardMaterial({ map, normalMap: nor, roughnessMap: arm, color, roughness: rough });
+    // double sided: the room's walls are the house's walls, and a single-sided plane is invisible
+    // from the quay, which left the room standing open like a stage set with a window in it
+    return new THREE.MeshStandardMaterial({ map, normalMap: nor, roughnessMap: arm, color, roughness: rough,
+      side: THREE.DoubleSide });
   };
   const plasterD = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_diff_1k.jpg', true);
   const plasterN = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_nor_gl_1k.jpg', false);
@@ -647,7 +651,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     pane.name = 'windowGlass'; scene.add(pane);
   }
   // a wide sill board the lamp can stand on
-  bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.06);
+  bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.19);   // fully inside the wall face
 
   // ---- the curtain: cloth, not a card. Fold geometry gives the silhouette, the linen's own normal
   // and displacement maps give the creases, and open/closed is one rig with a parameter, never two
@@ -863,8 +867,29 @@ function buildSternLamps() {
     STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y });
   }
 }
+// ---------------------------------------------------------------- the states
+// One page, several hours of the day. A state is a flag on the page and a value a shot can carry,
+// not a second page: dusk is the default, night is the same harbour with the sky down and the lamps
+// carrying the picture, and six lamps is the night with one stern lamp out.
+const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
+function applyState() {
+  if (STATE !== 'night') return;
+  if (sky.material) sky.material.color.setHex(0x1a2436);
+  scene.background.setHex(0x060a12);
+  dusk.intensity = 0.10; townFill.intensity = 0.30; edgeFill.intensity = 0.14;
+  renderer.toneMappingExposure = 1.20;
+  for (const st of STERN) { if (st.light) st.light.intensity *= 1.5; }
+  // one boat short: the stern lamp out, which is the whole of "six lamps"
+  if (/sixlamp/.test(location.search) && STERN.length > 3) {
+    const out = STERN[3];
+    if (out.obj) out.obj.visible = false;
+    if (out.light) out.light.visible = false;
+    if (out.glow) out.glow.visible = false;
+  }
+}
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();
+  applyState();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
 });
 </script>
