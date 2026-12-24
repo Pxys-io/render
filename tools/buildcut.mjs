@@ -50,6 +50,13 @@ const syl = w => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').match(/[aei
 
 const lines = [], shots = [];
 let globalShot = 0;
+// THE VIEWS RULE. The picture gate refuses two shots inside 12 s that are the same picture, so a
+// location with V distinct views can carry shots no shorter than 12 / V seconds. A beat sheet that
+// asks for a faster cut than its location has views is asking for a cut made of repeats, and it is
+// refused here rather than after the render.
+const VIEWS = Number(process.env.VIEWS ?? rigNames.length);
+const SHOT = Math.max(1.5, 12 / Math.max(1, VIEWS));
+console.log(`views ${VIEWS} -> shortest sustainable shot ${SHOT.toFixed(2)}s (12 / views, floored at 1.5)`);
 for (const L of starts.lines) {
   const text = script[L.line - 1];
   if (!text) throw new Error('no narration text for line ' + L.line);
@@ -78,7 +85,7 @@ for (const L of starts.lines) {
   // two shots inside twelve seconds that are the same picture: at 1.5 s a shot a rig recurs every
   // 6 s and there is nothing to cut to. Four framings inside twelve seconds means shots of about
   // three seconds. The pace of this film is set by how many views exist, not by taste.
-  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / 3.0)) : 1;
+  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / SHOT)) : 1;
   for (let i = 0; i < n; i++) {
     globalShot++;
     const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
