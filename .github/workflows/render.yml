@@ -112,12 +112,10 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci || npm install
-      # a shot that draws nothing and a shot that does not move are the same fault from the seat: a
-      # still. Both fail here, before a shard starts, with the rig and the move named.
-      - name: Every shot draws, and every shot moves
-        env:
-          MOTION_MIN: '2.0'
-          MOTION_MEDIAN: '4.0'
+      # the preflight keeps what it is cheap at: does every shot draw, and does the page load at all.
+      # Motion is measured later, on the frames the shards actually drew, so it costs nothing and it
+      # cannot be blocked by a page load that takes five minutes on a loaded runner.
+      - name: Every shot draws
         run: node tools/preflight-blank.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}"
 
   frames:
@@ -238,6 +236,12 @@ jobs:
           ls -lh "${{ needs.setup.outputs.output }}"
 
       # the cut has to describe itself before it can be called encoded
+      - name: Measure the motion of every shot
+        env:
+          MOTION_MIN: '2.0'
+          MOTION_MEDIAN: '4.0'
+        run: node tools/shot_motion.mjs "${{ needs.setup.outputs.timeline }}" frames
+
       - name: Verify the cut against the timeline
         run: |
           STARTS="films/${{ needs.setup.outputs.slug }}/line_starts.json"
