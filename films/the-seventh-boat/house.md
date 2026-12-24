@@ -55,7 +55,15 @@ stood there is now hidden and the room's own walls (double sided, real textures)
 Passed: two people fit. Father and mother at the window, both full length, camera at the far wall
 2.75 m back at 50 degrees.
 
+Done since: the lamp is off the sill onto a table at 45 degrees (14 intensity, decay 1.6); the curtain
+bows and the closed pair overlaps 6 cm; the outside face exists (frame, sill, pane as a per-shot flag
+`?glass=1`, same height and lens from both sides); furniture in (table, chair, shelf, oil lamp on the
+shelf); the cast's waist and sleeve fixed in `_shared/characters.js` so a figure reads from behind.
+
 Open, in the order main set:
+0. The outside face does not yet read as OUTSIDE: the room's floor is at the quay's level so the table
+   appears to stand on the cobbles, and the pane does not read as glass. Needs the wall's thickness and
+   the proud sill in the foreground, and the lamp's spill on the glass at a low angle.
 1. The figures are silhouettes, and that is physics, not a lighting fault: two people at a window at
    night with the light behind them are dark shapes. The fix is the source, not the level. The lamp comes
    off the sill onto a table to one side of the window at about 45 degrees, so it rakes across whoever
