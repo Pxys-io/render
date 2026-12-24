@@ -2368,7 +2368,7 @@
    "set": "built",
    "pinned": false,
    "fov": 51,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 5,
@@ -2382,7 +2382,7 @@
    "set": "built",
    "pinned": false,
    "fov": 56,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 6,
@@ -2508,7 +2508,7 @@
    "set": "built",
    "pinned": false,
    "fov": 51,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 15,
@@ -2522,7 +2522,7 @@
    "set": "built",
    "pinned": false,
    "fov": 56,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 16,
@@ -2648,7 +2648,7 @@
    "set": "built",
    "pinned": false,
    "fov": 51,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 25,
@@ -2662,7 +2662,7 @@
    "set": "built",
    "pinned": false,
    "fov": 56,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 26,
@@ -2788,7 +2788,7 @@
    "set": "built",
    "pinned": false,
    "fov": 51,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 35,
@@ -2802,7 +2802,7 @@
    "set": "built",
    "pinned": false,
    "fov": 56,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 36,
@@ -2928,7 +2928,7 @@
    "set": "missing",
    "pinned": false,
    "fov": 51,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 45,
@@ -2954,7 +2954,7 @@
    "set": "built",
    "pinned": false,
    "fov": 48,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 47,
@@ -3080,7 +3080,7 @@
    "set": "built",
    "pinned": false,
    "fov": 59,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 56,
@@ -3094,7 +3094,7 @@
    "set": "built",
    "pinned": false,
    "fov": 48,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 57,
@@ -3220,7 +3220,7 @@
    "set": "built",
    "pinned": false,
    "fov": 59,
-   "push": 0.6
+   "push": 0
   },
   {
    "i": 66,
@@ -3234,7 +3234,7 @@
    "set": "built",
    "pinned": false,
    "fov": 48,
-   "push": -0.6
+   "push": 0
   },
   {
    "i": 67,

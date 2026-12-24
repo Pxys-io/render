@@ -123,7 +123,10 @@ for (const L of starts.lines) {
     sh.rig = rigNames.indexOf(best); sh.rigName = best;
     sh.subject = sh.set === 'built' ? best : 'missing';
     sh.fov = +((RIG_FOV[best] ?? 40) + (sh.i % 2 ? 4 : -4)).toFixed(1);
-    sh.push = sh.i % 2 ? 0.6 : -0.6;
+    // a push moves the camera along its own view direction, and half a metre backwards from the
+    // window shots puts the eye inside the exterior wall: the frame is black and the blank check
+    // catches it four hours later. The room's framings differ by lens and by rig, not by a dolly.
+    sh.push = /^house/.test(best) ? 0 : (sh.i % 2 ? 0.6 : -0.6);
     lastUse.set(best, sh.start);
   }
 }
@@ -138,7 +141,7 @@ for (let i = 1; i < shots.length; i++) {
   shots[i].rig = want; shots[i].rigName = ALL[want];
   shots[i].subject = shots[i].set === 'built' ? ALL[want] : 'missing';
   shots[i].fov = +((RIG_FOV[ALL[want]] ?? 40) + (i % 2 ? 5 : -5)).toFixed(1);
-  shots[i].push = i % 2 ? 0.7 : -0.7;
+  shots[i].push = /^house/.test(ALL[want]) ? 0 : (i % 2 ? 0.7 : -0.7);
 }
 const out = { film: path.basename(DIR), fps: FPS, duration: total, total, lines, shots };
 fs.writeFileSync(path.join(DIR, 'timeline.json'), JSON.stringify(out, null, 1));
