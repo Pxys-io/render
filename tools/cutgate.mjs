@@ -27,6 +27,7 @@ if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
 const shots = [];
 for (const sh of TL.shots) {
   const t = sh.start + sh.dur / 2;
+  await page.evaluate((s) => { window.__shot = s; }, sh);
   const h = await page.evaluate((tt, rig) => {
     // renderAt drives the story state (which plate is used, where the chair has turned), then the
     // camera is set from the rig this timeline names. Without this the page's own timeline decided
@@ -34,7 +35,16 @@ for (const sh of TL.shots) {
     window.renderAt(tt);
     const T3 = window.SCENE.THREE, R = window.SCENE.RIGS[rig];
     if (R) {
-      const C = window.SCENE.cam; C.fov = R.fov; C.position.set(...R.p); C.lookAt(new T3.Vector3(...R.look));
+      // the gate measures the cut that will be built, so a shot's own lens and push have to be applied
+      // here as well as in the page: without them the gate measures a film nobody is making
+      const C = window.SCENE.cam;
+      C.fov = (window.__shot && typeof window.__shot.fov === 'number') ? window.__shot.fov : R.fov;
+      let P = R.p;
+      if (window.__shot && window.__shot.push) {
+        const dir = new T3.Vector3(R.look[0]-R.p[0], R.look[1]-R.p[1], R.look[2]-R.p[2]).normalize();
+        P = [R.p[0]+dir.x*window.__shot.push, R.p[1]+dir.y*window.__shot.push, R.p[2]+dir.z*window.__shot.push];
+      }
+      C.position.set(...P); C.lookAt(new T3.Vector3(...R.look));
       C.updateProjectionMatrix(); C.updateMatrixWorld(true);
       window.SCENE.renderer.render(window.SCENE.scene, C);
     }
