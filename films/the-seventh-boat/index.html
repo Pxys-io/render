@@ -903,7 +903,12 @@ const RIGS = [
   // cloth is what she is reaching for rather than the subject. Close enough to read her face, far
   // enough to hold the room. The same camera serves the pair at lines 6 and 20; the state is the
   // difference between them, and the camera is not.
-  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52, room: true }
+  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52, room: true },
+  // the open state is his shot and he is a head taller than she is and stands nearer the lens, so the
+  // same camera made him a black mass. Two distances, not two rooms: the light and the staging are the
+  // same and only the camera has moved, because a man at a window and a woman at a window are two
+  // people and not a continuity error.
+  { name: 'curtainOpen', subj: 'window', p: [  1.15, 3.05, 10.75], look: [ 2.20, 2.75,  8.35], fov: 48, room: true }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
