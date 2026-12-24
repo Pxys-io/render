@@ -103,8 +103,24 @@ jobs:
       - name: Measure the cut
         run: node tools/cutgate.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}" 12
 
-  frames:
+  # a blank shot is invisible to the cut gate, which measures whether two shots are the same picture,
+  # and the render's own blank check only finds one at the end of a shard, hours later. This asks the
+  # one question neither asks, in about a minute: does every shot draw anything, at the camera the cut
+  # gives it. It fails with the rig's name, its mean and its max.
+  preflight:
     needs: [setup, gate]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci || npm install
+      - name: Every shot draws
+        run: node tools/preflight-blank.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}"
+
+  frames:
+    needs: [setup, gate, preflight]
     name: frames ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40

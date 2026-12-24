@@ -979,6 +979,9 @@ function renderAt(t) {
   return rig.name;
 }
 let TL = null;
+// a check must be able to test the timeline it was given, not whichever one the page happened to
+// fetch: a preflight that measures a different cut than the one named is worse than no preflight
+window.__setTimeline = (o) => { TL = o; };
 fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
 
