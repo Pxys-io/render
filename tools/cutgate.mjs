@@ -33,7 +33,8 @@ for (const sh of TL.shots) {
     // camera is set from the rig this timeline names. Without this the page's own timeline decided
     // the picture and the gate would have measured a film that is not the one being built.
     window.renderAt(tt);
-    const T3 = window.SCENE.THREE, R = window.SCENE.RIGS[rig];
+    if (!window.SCENE || !window.SCENE.RIGS) return { error: 'SCENE.RIGS missing: ' + Object.keys(window.SCENE || {}).join(',') };
+    const T3 = window.SCENE.THREE, R = (window.SCENE.RIGS || [])[rig];
     if (R && R.p && R.look) {
       // the gate measures the cut that will be built, so a shot's own lens and push have to be applied
       // here as well as in the page: without them the gate measures a film nobody is making
