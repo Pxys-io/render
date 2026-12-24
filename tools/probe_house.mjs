@@ -1,0 +1,30 @@
+import puppeteer from 'puppeteer'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const ROOT='/downloads/render';
+const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.glb':'model/gltf-binary'};
+const server=http.createServer((q,r)=>{const p=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);r.end('nf');return;}r.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});r.end(b);});});
+await new Promise(r=>server.listen(8661,r));
+const browser=await puppeteer.launch({headless:'new',args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
+const page=await browser.newPage();
+await page.setViewport({width:540,height:960});
+page.on('pageerror',e=>console.error('PAGE ERROR:',e.message));
+page.on('console',m=>{if(m.type()==='error')console.error('CONSOLE:',m.text());});
+await page.goto('http://127.0.0.1:8661/films/the-seventh-boat/index.html?curtains=open',{waitUntil:'domcontentloaded',timeout:120000});
+await page.waitForFunction('window.READY===true',{timeout:120000});
+const out=await page.evaluate(()=>{
+  const S=window.SCENE,T3=S.THREE,sc=S.scene;
+  const info={err:window.HOUSE_ERROR||null, house:!!window.HOUSE, ok:window.ASSET_OK};
+  const camP=new T3.Vector3(10.35,2.58,11.30), tgt=new T3.Vector3(9.30,3.05,4.20);
+  const meshes=[];sc.traverse(o=>{if(o.isMesh)meshes.push(o);});
+  const rc=new T3.Raycaster(camP, tgt.clone().sub(camP).normalize(), 0.01, 60);
+  info.hits=rc.intersectObjects(meshes,false).slice(0,6).map(h=>({n:h.object.name||h.object.type, d:+h.distance.toFixed(2), side:h.object.material&&h.object.material.side}));
+  const lights=[]; sc.traverse(o=>{if(o.isPointLight)lights.push({i:o.intensity,d:o.distance,p:[+o.position.x.toFixed(2),+o.position.y.toFixed(2),+o.position.z.toFixed(2)]});});
+  info.lights=lights;
+  if(window.HOUSE) info.lampAt=window.HOUSE.lampAt.toArray().map(v=>+v.toFixed(2));
+  // what is straight out of the window centre?
+  const wp=new T3.Vector3(9.6,3.2,7.6), out=new T3.Vector3(9.6,3.2,2.0).sub(wp).normalize();
+  const rc2=new T3.Raycaster(wp,out,0.01,60);
+  info.windowHits=rc2.intersectObjects(meshes,false).slice(0,6).map(h=>({n:h.object.name||h.object.type,d:+h.distance.toFixed(2)}));
+  return info;
+});
+console.log(JSON.stringify(out,null,1));
+await browser.close(); server.close();

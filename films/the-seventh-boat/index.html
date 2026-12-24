@@ -766,6 +766,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   dad.group.position.set(H.x - 0.12, H.floorY, z0 + 0.52);
   dad.group.rotation.y = Math.PI;
   dad.group.visible = !/nofather/.test(location.search) && !/solo=mum/.test(location.search);
+  dad.group.userData.wanted = dad.group.visible;
   scene.add(dad.group);
   const mum = createCharacter(THREE, {
     height: 1.63, build: 0.90, skin: 0xe2c09a, hair: { style: 'long', color: 0x3a2b22 },
@@ -777,6 +778,23 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   mum.group.visible = !/nofather/.test(location.search) && !/solo=dad/.test(location.search);
   scene.add(mum.group);
   dad.group.position.set(H.x - 0.30, H.floorY, z0 + 0.55);
+  // ---- who stands where on the curtain pair. She stands at the glass with her arm out to the cloth,
+  // turned a little towards the room so her face is in the picture and not just her back; on the open
+  // state he is the one at the glass and she has stepped back. Same room, same camera, one difference.
+  const MUM_HOME  = { x: H.x + 0.42, z: z0 + 0.62, ry: Math.PI };
+  const MUM_GLASS = { x: H.x - 0.10, z: z0 + 0.90, ry: Math.PI - 0.40 };
+  const DAD_HOME  = { x: H.x - 0.30, z: z0 + 0.55, ry: Math.PI };
+  const DAD_GLASS = { x: H.x + 0.02, z: z0 + 0.78, ry: Math.PI - 0.30 };
+  const put = (ch, s) => { if (!ch) return;
+    ch.group.position.set(s.x, H.floorY, s.z); ch.group.rotation.y = s.ry;
+    ch.group.userData.baseY = H.floorY; ch.group.userData.baseRotY = s.ry; };
+  const stageCurtain = (state) => {
+    const closed = state === 'closed';
+    put(mum, closed ? MUM_GLASS : MUM_HOME);
+    put(dad, closed ? DAD_HOME : DAD_GLASS);
+    if (dad && dad.group) dad.group.visible = !closed && dad.group.userData.wanted !== false;
+    if (mum && mum.group) mum.group.visible = true;
+  };
   if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
   // the gable roof is added to the scene on its own, not as a child of the building, so hiding the
   // building left its roof floating over the room
@@ -788,7 +806,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     const near = Math.abs(o.position.x - 2.4) < 1.6 && Math.abs(o.position.z - 9.6) < 1.6;
     if (near && (o.name === 'roof' || o.position.y > H.floorY + H.h + 0.05)) o.visible = false;
   });
-  window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad, mum };
+  window.HOUSE = { HOUSE, setCurtains, stageCurtain, lampAt, panels, dad, mum };
   return true;
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
 
@@ -881,9 +899,11 @@ const RIGS = [
   // the waterline: the eye a hand's width above the water beside a hull, looking up its planking.
   // The voice comes from under the boat, so the camera is where the voice is.
   { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 },
-  // the curtain: inside the room, close, off-axis, so it is a hand and a face and cloth and not a
-  // diagram of a window. The same camera serves the pair at lines 6 and 20; the state is the difference.
-  { name: 'curtain',     subj: 'window', p: [  1.85, 3.05,  7.05], look: [ 2.50, 2.95,  8.45], fov: 44 }
+  // the curtain: from across the room and off her shoulder, so she is a person at the glass and the
+  // cloth is what she is reaching for rather than the subject. Close enough to read her face, far
+  // enough to hold the room. The same camera serves the pair at lines 6 and 20; the state is the
+  // difference between them, and the camera is not.
+  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52 }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -914,6 +934,7 @@ const curtainFill = new THREE.PointLight(0xffc98a, 14, 7, 2.0);
 curtainFill.position.set(2.45, 3.15, 8.75);
 curtainFill.visible = false;
 scene.add(curtainFill);
+window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth the way the film does
 
 // ---------------------------------------------------------------- the figures move
 // A camera move on a statue is a moving photograph. The parts were always separate objects - a head
@@ -951,9 +972,17 @@ function poseFigures(t, sh) {
   // a line where a hand does something specific: she closes the curtain, so her arm travels to it
   // across the shot instead of the curtain closing by itself
   if (sh && sh.line === 6 && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
-    const a = window.HOUSE.mum.arms[1];
-    a.rotation.z = -0.10 - 2.05 * (u * u * (3 - 2 * u));
-    a.rotation.x = -0.55 * (u * u * (3 - 2 * u));
+    // the cloth is in front of her, not beside her: an arm raised sideways is a wave, and the hand
+    // has to arrive at the cloth, so the shoulder swings the arm forward and the elbow-side lifts
+    const e = u * u * (3 - 2 * u);
+    // the arm on the camera's side of her, or the reach happens behind her own body and the shot
+    // is a woman standing near some cloth
+    const a = window.HOUSE.mum.arms[0];
+    a.rotation.x = -1.42 * e;
+    a.rotation.z = 0.10 + 0.30 * e;
+    const b = window.HOUSE.mum.arms[1];
+    b.rotation.x = -0.20 * e;
+    b.rotation.z = -0.10 - 0.06 * e;
   }
 }
 
@@ -1005,6 +1034,7 @@ function renderAt(t) {
     const st = sh && sh.state === 'curtainOpen' ? 'open'
              : sh && sh.state === 'curtainClosed' ? 'closed' : HOUSE_STATE;
     window.HOUSE.setCurtains(st);
+    if (window.HOUSE.stageCurtain) window.HOUSE.stageCurtain(rig.name === 'curtain' ? st : null);
   }
   const mir = rig.name === 'waterMirror';
   if (mir && !window.MIRROR) window.MIRROR = buildMirror();

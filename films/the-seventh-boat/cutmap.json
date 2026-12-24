@@ -54,7 +54,7 @@
     "curtain"
    ],
    "set": "built",
-   "reason": "she closes the curtain: the cloth fills the frame from the window side, her face at its edge, close enough that a hand on it would read",
+   "reason": "she reaches to the cloth and draws it across the glass: her hand and forearm on it, her face turned to the window, the room behind her",
    "move": "lens",
    "hold": true,
    "state": "curtainClosed"
@@ -180,7 +180,7 @@
     "curtain"
    ],
    "set": "built",
-   "reason": "he keeps them open: the same glass and the same face, and the only thing that changed is that the cloth is gathered",
+   "reason": "he keeps them open: the same room and the same glass from the same camera, and the cloth is the only thing that has changed",
    "move": "lens",
    "hold": true,
    "state": "curtainOpen"
