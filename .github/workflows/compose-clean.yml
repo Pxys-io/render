@@ -76,7 +76,11 @@ jobs:
           echo "OUT=$OUT" >> "$GITHUB_ENV"
 
       - name: Verify the cut against the timeline
-        run: node tools/verify_mp4.mjs "$OUT" --timeline "films/${{ github.event.inputs.film || env.FILM }}/timeline.json"
+        run: |
+          F="${{ github.event.inputs.film || env.FILM }}"
+          STARTS="films/$F/line_starts.json"
+          [ -f "$STARTS" ] || STARTS="/nonexistent.json"
+          node tools/verify_mp4.mjs "$OUT" --timeline "films/$F/timeline.json" --starts "$STARTS"
 
       - name: Set release tag
         id: rel
