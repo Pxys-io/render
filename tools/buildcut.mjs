@@ -20,10 +20,22 @@ const starts = JSON.parse(fs.readFileSync(path.join(DIR, 'line_starts.json'), 'u
 // than 20% audio under them, against 61 by syllable share.
 const WORDS = process.env.WORDS ? JSON.parse(fs.readFileSync(process.env.WORDS, 'utf8')) : null;
 if (WORDS) {
-  // one source for the timeline: the aligner's own line bounds, so a caption cannot land before the
-  // line it belongs to is spoken
-  starts.lines = WORDS.lines.map((L, i) => ({ line: i + 1, start: +L.start.toFixed(3), end: +L.end.toFixed(3), dur: +(L.end - L.start).toFixed(3) }));
-  starts.total = WORDS.duration;
+  // the boundary between two lines is where the words are, not where a model of the audio thinks a
+  // pause is: it sits halfway between the last word of one line and the first word of the next. That
+  // settles the disputes between the two methods without either of them getting a vote.
+  const W = WORDS.lines;
+  const bounds = [W[0].words[0].start];
+  for (let k = 1; k < W.length; k++) {
+    const prevEnd = W[k - 1].words[W[k - 1].words.length - 1].end;
+    const nextStart = W[k].words[0].start;
+    bounds.push((prevEnd + nextStart) / 2);
+  }
+  const lastEnd = W[W.length - 1].words[W[W.length - 1].words.length - 1].end;
+  starts.lines = W.map((L, i) => {
+    const a = bounds[i], b = i + 1 < bounds.length ? bounds[i + 1] : lastEnd + 0.35;
+    return { line: i + 1, start: +a.toFixed(3), end: +b.toFixed(3), dur: +(b - a).toFixed(3) };
+  });
+  starts.total = +(lastEnd + 0.35).toFixed(3);
 }
 const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().split('\n').map(s => s.trim()).filter(Boolean);
 const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
