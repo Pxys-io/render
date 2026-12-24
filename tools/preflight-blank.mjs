@@ -27,17 +27,37 @@ const shots = tlObj.shots;
 await page.evaluate((o) => { if (window.__setTimeline) window.__setTimeline(o); }, tlObj);
 const THRESH = Number(process.env.BLANK_MEAN || 12);
 const bad = [];
+// ONE FRAME TELLS YOU IF A SHOT DRAWS. TWO TELL YOU IF IT MOVES, and a locked-off camera is a
+// photograph: measured on the-seventh-boat, half the shots differed by under 2/255 from their first
+// frame to their last, and every shot that did move only moved because the sea moved.
+const grab = (t) => page.evaluate((tt) => {
+  const S = window.SCENE; window.renderAt(tt);
+  const g = S.renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
+  const px = new Uint8Array(w*h*4); g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);
+  let sum=0,n=0,mx=0; const out=[];
+  for (let k=0;k<px.length;k+=4){ const v=px[k]*0.299+px[k+1]*0.587+px[k+2]*0.114; sum+=v; n++; if(v>mx)mx=v; out.push(v); }
+  return { mean:+(sum/n).toFixed(1), max:+mx.toFixed(1), px: out };
+}, t);
+const moves = [];
 for (const sh of shots) {
   const t = sh.start + sh.dur * 0.5;
-  const m = await page.evaluate((tt) => {
-    const S = window.SCENE; window.renderAt(tt);
-    const g = S.renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
-    const px = new Uint8Array(w*h*4); g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);
-    let sum=0,n=0,mx=0; for (let k=0;k<px.length;k+=4){ const v=px[k]*0.299+px[k+1]*0.587+px[k+2]*0.114; sum+=v; n++; if(v>mx)mx=v; }
-    return { mean:+(sum/n).toFixed(1), max:+mx.toFixed(1) };
-  }, t);
+  const m = await grab(t);
   if (m.mean < THRESH) { bad.push({ i: sh.i, t: +t.toFixed(2), rig: sh.rigName, mean: m.mean, max: m.max }); console.log('  BLANK', sh.i, t.toFixed(2)+'s', sh.rigName, 'mean', m.mean, 'max', m.max); }
+  const a = await grab(sh.start + 0.04), b = await grab(sh.end - 0.04);
+  let d = 0; const n2 = Math.min(a.px.length, b.px.length);
+  for (let i = 0; i < n2; i++) d += Math.abs(a.px[i] - b.px[i]);
+  moves.push({ i: sh.i, line: sh.line, rig: sh.rigName, move: sh.move || null, dur: +sh.dur.toFixed(2), mad: +(d / n2).toFixed(2) });
 }
 await browser.close(); server.close();
+// motion: every shot has to move, and the film's moves must not all be the same size
+const mads = moves.map(m => m.mad).sort((x, y) => x - y);
+const med = mads[Math.floor(mads.length / 2)] ?? 0;
+const still = moves.filter(m => m.mad < 2);
+console.log(`motion: ${moves.length} shots, median ${med.toFixed(2)}, min ${(mads[0] ?? 0).toFixed(2)}, max ${(mads[mads.length-1] ?? 0).toFixed(2)}, under 2.0: ${still.length}`);
+if (still.length) console.log('  still shots: ' + JSON.stringify(still.map(m => ({ i: m.i, rig: m.rig, move: m.move, mad: m.mad }))));
+const MOTION_MIN = Number(process.env.MOTION_MIN || 0);
+const MOTION_MEDIAN = Number(process.env.MOTION_MEDIAN || 0);
+if (MOTION_MIN && still.length) { console.log(`PREFLIGHT FAIL: ${still.length} shot(s) do not move`); process.exit(3); }
+if (MOTION_MEDIAN && med < MOTION_MEDIAN) { console.log(`PREFLIGHT FAIL: median motion ${med.toFixed(2)} below ${MOTION_MEDIAN}`); process.exit(3); }
 if (bad.length) { console.log('PREFLIGHT FAIL: '+bad.length+' shot(s) draw nothing'); console.log(JSON.stringify(bad)); process.exit(3); }
 console.log('preflight: '+shots.length+' shots, every one draws');

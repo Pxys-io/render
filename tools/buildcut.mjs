@@ -101,7 +101,7 @@ for (const L of starts.lines) {
     // a held line keeps the rig its reason names; the rotation is for lines that cut
     const rig = m.hold === true ? rigs[0] : rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true });
+                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true, move: m.move || 'push' });
   }
 }
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses

@@ -978,15 +978,43 @@ function renderAt(t) {
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
   if (sh && typeof sh.fov === 'number') rig.fov = sh.fov;
-  let camP = rig.p;
-  if (sh && sh.push) {
-    const dir = new THREE.Vector3(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]).normalize();
-    camP = [rig.p[0] + dir.x * sh.push, rig.p[1] + dir.y * sh.push, rig.p[2] + dir.z * sh.push];
+  // A LOCKED-OFF CAMERA IS A PHOTOGRAPH. Measured on the last cut, half the shots had a first frame
+  // and a last frame that differed by less than 2/255, and every shot that did move only moved because
+  // the sea moved. So every shot now carries a move of its own, chosen by what the line does rather
+  // than by a counter: a push when the line tightens, a pull when it lands, a pan when the frame is a
+  // pan shape, a lens ramp when the subject is the point rather than the room.
+  const u = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
+  const ease = u * u * (3 - 2 * u);                       // smoothstep, so a move starts and ends at rest
+  const mv = (sh && sh.move) || 'push';
+  // sizes are varied by an irrational step, so no two consecutive moves are the same size and the
+  // variation never lines up into a cycle the eye can learn
+  const sizeK = 0.62 + 0.76 * (((sh ? sh.line : 1) * 0.6180339887) % 1);
+  const dir = new THREE.Vector3(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]).normalize();
+  let camP = rig.p.slice();
+  let lookAt = rig.look.slice();
+  let fov = rig.fov;
+  if (mv === 'push' || mv === 'pull') {
+    const span = 1.5 * sizeK * (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
+    const from = mv === 'push' ? -span * 0.5 : span * 0.5;
+    const d = from + span * ease;
+    camP = [rig.p[0] + dir.x * d, rig.p[1] + dir.y * d, rig.p[2] + dir.z * d];
+  } else if (mv === 'pan') {
+    // a pan is the camera turning, not the subject sliding: the eye sweeps and the frame stays level
+    const a = (ease - 0.5) * 0.30 * sizeK;               // radians, about 17 degrees total at full size
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const vx = rig.look[0] - rig.p[0], vz = rig.look[2] - rig.p[2];
+    lookAt = [rig.p[0] + vx * ca - vz * sa, rig.look[1], rig.p[2] + vx * sa + vz * ca];
+  } else if (mv === 'lens') {
+    // a focal length that changes across the shot: the subject holds, the frame breathes around it
+    fov = rig.fov * (0.88 + 0.26 * ease * sizeK);
+  }
+  if (sh && sh.push && mv !== 'push' && mv !== 'pull') {
+    camP = [camP[0] + dir.x * sh.push, camP[1] + dir.y * sh.push, camP[2] + dir.z * sh.push];
   }
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
   updatePeople();
-  cam.fov = rig.fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...rig.look));
+  cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
   return rig.name;
