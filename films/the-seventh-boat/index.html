@@ -124,7 +124,7 @@ const waterMat = new THREE.MeshStandardMaterial({
 });
 waterMat.normalScale.set(0.35, 0.35);
 const water = new THREE.Mesh(waterGeo, waterMat);
-water.rotation.x = -Math.PI / 2; water.position.y = 0; water.receiveShadow = true;
+water.rotation.x = -Math.PI / 2; water.position.y = 0; water.receiveShadow = true; water.name = 'water';
 scene.add(water);
 const WATER0 = waterGeo.attributes.position.array.slice();
 
@@ -808,7 +808,10 @@ const RIGS = [
   { name: 'townFront',   subj: 'town',   p: [ 0.50, 2.20, -6.00], look: [ 0.50, 3.00,  10.00], fov: 40 },
   // the eighth view: a second way to see the TOWN, not another way to see the water - along the quay
   // from the water, boats on one side and the lamps going down the wall
-  { name: 'quayRun',     subj: 'quay',   p: [-6.50, 2.10, -4.50], look: [ 8.00, 2.60,  3.20], fov: 40 }
+  { name: 'quayRun',     subj: 'quay',   p: [-6.50, 2.10, -4.50], look: [ 8.00, 2.60,  3.20], fov: 40 },
+  // the town below the water: the camera sits on the surface, so the real town is the top of the
+  // frame and the same town turned over about the waterline is the bottom of it
+  { name: 'waterMirror', subj: 'town',   p: [-1.00, 0.42, -6.00], look: [ 0.80, 0.55,  8.00], fov: 42 }
 ];
 
 function renderAt(t) {
@@ -848,7 +851,15 @@ function renderAt(t) {
     st.glow.position.copy(p); st.glow.position.y += st.lift + 0.16;
   }
   const sh = TL ? shotAt(t) : null;
-  const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
+  const rig = sh ? (RIGS.find(r => r.name === sh.rigName) || RIGS[sh.rig % RIGS.length]) : RIGS[0];
+  // a reflection is not a picture of water, it is a picture of the thing the water holds: on the
+  // mirror rig the surface comes out and the turned-over town goes in
+  const mir = rig.name === 'waterMirror';
+  if (mir && !window.MIRROR) window.MIRROR = buildMirror();
+  if (window.MIRROR) window.MIRROR.visible = mir;
+  // the surface stays: a reflection with the water taken out is a town upside down in the sky. The
+  // surface goes translucent instead, so the turned-over town sits under real ripples.
+  waterMat.transparent = mir; waterMat.opacity = mir ? 0.52 : 1; waterMat.needsUpdate = true;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
@@ -919,6 +930,29 @@ function applyState() {
     if (out.light) out.light.visible = false;
     if (out.glow) out.glow.visible = false;
   }
+}
+function buildMirror() {
+  const M = new THREE.Group(); M.name = 'mirror'; M.visible = false;
+  const skip = new Set(['sky', 'water', 'mirror']);
+  for (const o of scene.children.slice()) {
+    if (!(o.isMesh || o.isGroup)) continue;          // lights and empties have nothing to reflect
+    if (skip.has(o.name) || o.name === '') continue;
+    const c = o.clone(true);
+    c.scale.y *= -1;                                  // turned over about the waterline at y = 0
+    c.traverse(n => {
+      if (!n.isMesh) return;
+      const m = n.material.clone();
+      // a reflection is darker than the thing it reflects, and its faces point the other way
+      if (m.color) m.color.multiplyScalar(0.62);
+      m.side = THREE.DoubleSide;
+      if ('metalness' in m) m.metalness = Math.min(m.metalness, 0.15);
+      if ('roughness' in m) m.roughness = Math.max(m.roughness, 0.55);
+      n.material = m;
+    });
+    M.add(c);
+  }
+  scene.add(M);
+  return M;
 }
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();

@@ -34,7 +34,10 @@ for (const sh of TL.shots) {
     // the picture and the gate would have measured a film that is not the one being built.
     window.renderAt(tt);
     if (!window.SCENE || !window.SCENE.RIGS) return { error: 'SCENE.RIGS missing: ' + Object.keys(window.SCENE || {}).join(',') };
-    const T3 = window.SCENE.THREE, R = (window.SCENE.RIGS || [])[rig];
+    // resolve by name, the same way the page does: an index means different cameras in the cut and in
+    // the page, and a gate that measures a different film than the one being rendered is worse than no gate
+    const T3 = window.SCENE.THREE, RL = (window.SCENE.RIGS || []);
+    const R = RL.find(r => r.name === rig) || RL[rig];
     if (R && R.p && R.look) {
       // the gate measures the cut that will be built, so a shot's own lens and push have to be applied
       // here as well as in the page: without them the gate measures a film nobody is making
@@ -68,7 +71,7 @@ for (const sh of TL.shots) {
     }
     return thumb;
   } catch (e) { return { error: String(e && e.message || e) }; }
-  }, t, sh.rig ?? 0);
+  }, t, sh.rigName ?? (sh.rig ?? 0));
   if (h && h.error) { console.error('shot', sh.start, 'could not be rendered:', h.error); process.exit(1); }
   shots.push({ n: sh.n ?? shots.length, start: sh.start, subject: sh.subject ?? null, rig: sh.rig ?? null, t: +t.toFixed(2), hash: h });
 }
