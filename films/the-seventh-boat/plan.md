@@ -53,3 +53,18 @@ rather than the mean: a handful of values across a body means a box, whatever th
 
 A first attempt at the yoke measured sd 13.1 to 14.2 and range 41 to 44 on that shot. It was reverted
 rather than kept: a third of the job left in the shared kit is a regression risk for the other films.
+
+## Order of work from 25 Dec (main's call, 24 Dec 21:18)
+
+1. The character kit: a yoke, a hem and a side panel, and a sleeve with a bend or a cuff, done once in
+   `films/_shared/characters.js` so every film gets it. Check it on a close rig at night, not a wide one
+   in daylight, and measure the spread across the figure rather than the mean. Main has put this ahead of
+   the remaining pictures, because a close shot is worth more to a film than a seventh wide.
+2. The open state's second distance and the sleeve.
+3. The four remaining pictures: 21 (the wall at night, lamps going out), 11 (fog), 7 (the doorway with
+   light), 8 (a hand and the tin - the tin is a prop no kit has; name the missing piece, do not model it).
+4. Load time: ship and house textures, one group at a time, page-ready measured after each change.
+
+Settled on 24 Dec and not to be reopened: the motion sizes stay as they are. Median 26.08 with pans of
+about 17 degrees reads as a drift when checked a quarter second apart, not a whip, because the number is
+accumulated over the whole shot.
