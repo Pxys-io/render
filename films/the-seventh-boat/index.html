@@ -554,9 +554,16 @@ const HOUSE = { x: 2.4, z: 9.6, w: 4.0, d: 3.5, h: 2.50, floorY: 1.60,
                 winW: 1.30, winSill: 0.95, winH: 1.10 };
 const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
 
-const tableReady = loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf')
-  .then(g => { ASSETS.table = g.scene; return true; })
-  .catch(e => { console.error('TABLE LOAD FAILED', e); return false; });
+const propReady = Promise.all([
+  loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf'),
+  loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenChair_01/WoodenChair_01_1k.gltf'),
+  loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf'),
+  loadGLTF('/films/the-seventh-boat/assets/house/props/vintage_oil_lamp/vintage_oil_lamp_1k.gltf')
+]).then(([t, c, sh, o]) => {
+  ASSETS.table = t.scene; ASSETS.chair = c.scene; ASSETS.shelf = sh.scene; ASSETS.oillamp = o.scene;
+  return true;
+}).catch(e => { console.error('PROP LOAD FAILED', e); return false; });
+const tableReady = propReady;
 const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(() => {
   const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
   const matFor = (d, n, a, w, h, color, rough) => {
@@ -603,6 +610,17 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
           x0 + side / 2, sillY + H.winH / 2, z0, 0);
   surface(side, H.winH, matFor(plasterD, plasterN, plasterA, side, H.winH, 0xcfc4af, 0.96),
           x1 - side / 2, sillY + H.winH / 2, z0, 0);
+  // the wall has thickness: four reveals lining the hole from the outside face back to the room, so
+  // from the quay the window is a hole in a wall and not a picture frame on a flat card
+  const revealMat = matFor(plasterD, plasterN, plasterA, 0.6, 0.6, 0xbfb49f, 0.97);
+  const reveal = (w, h, d, px, py, pz) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), revealMat);
+    m.position.set(px, py, pz); m.receiveShadow = true; scene.add(m); return m;
+  };
+  reveal(H.winW + 0.02, 0.02, 0.26, H.x, headY + 0.01, z0 - 0.13);          // head
+  reveal(H.winW + 0.02, 0.02, 0.26, H.x, sillY - 0.01, z0 - 0.13);          // sill
+  reveal(0.02, H.winH + 0.02, 0.26, H.x - H.winW / 2 - 0.01, sillY + H.winH / 2, z0 - 0.13);
+  reveal(0.02, H.winH + 0.02, 0.26, H.x + H.winW / 2 + 0.01, sillY + H.winH / 2, z0 - 0.13);
   // the frame and the sill board: timber, not plaster, and the sill is where the lamp stands
   const timber = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.85 });
   const bar = (w, h, d, px, py, pz) => {
@@ -623,8 +641,8 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   bar(H.winW + 0.26, 0.07, 0.26, H.x, sillY - 0.06, z0 - 0.14);
   if (/glass/.test(location.search)) {
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH),
-      new THREE.MeshStandardMaterial({ color: 0xbfd2dd, transparent: true, opacity: 0.10,
-        roughness: 0.06, metalness: 0.0, side: THREE.DoubleSide }));
+      new THREE.MeshStandardMaterial({ color: 0xcfe0ea, transparent: true, opacity: 0.16,
+        roughness: 0.04, metalness: 0.0, side: THREE.DoubleSide }));
     pane.position.set(H.x, sillY + H.winH / 2, z0 - 0.005);
     pane.name = 'windowGlass'; scene.add(pane);
   }
@@ -689,6 +707,21 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     T.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     scene.add(T);
   }
+  const place = (obj, x, z, ry, height, yBase) => {
+    const O = obj.clone(true);
+    const b0 = new THREE.Box3().setFromObject(O);
+    const sz0 = b0.getSize(new THREE.Vector3());
+    O.scale.multiplyScalar(height / sz0.y);
+    O.updateMatrixWorld(true);
+    const b1 = new THREE.Box3().setFromObject(O);
+    O.position.set(x, yBase - b1.min.y, z);
+    O.rotation.y = ry;
+    O.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(O); return O;
+  };
+  if (ASSETS.chair) place(ASSETS.chair, H.x + 0.95, tableAt.z + 0.30, -0.5, 0.92, H.floorY);
+  if (ASSETS.shelf) place(ASSETS.shelf, H.x + 1.55, z1 - 0.16, Math.PI, 1.75, H.floorY);
+  if (ASSETS.oillamp) place(ASSETS.oillamp, H.x + 1.35, z1 - 0.30, 0.2, 0.34, H.floorY + 0.86);
   const lampAt = new THREE.Vector3(tableAt.x, tableTop, tableAt.z);
   if (ASSETS.lantern) {
     const L = ASSETS.lantern.clone(true);
@@ -732,8 +765,13 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
   // the gable roof is added to the scene on its own, not as a child of the building, so hiding the
   // building left its roof floating over the room
+  // the roof and its chimney are added to the scene on their own rather than as children of the
+  // building, so hiding the building left both floating over the room: anything of that building
+  // above the room's own ceiling goes with it
   scene.traverse(o => {
-    if (o.name === 'roof' && Math.abs(o.position.x - 2.4) < 1.2 && Math.abs(o.position.z - 9.6) < 1.2) o.visible = false;
+    if (!o.isMesh) return;
+    const near = Math.abs(o.position.x - 2.4) < 1.6 && Math.abs(o.position.z - 9.6) < 1.6;
+    if (near && (o.name === 'roof' || o.position.y > H.floorY + H.h + 0.05)) o.visible = false;
   });
   window.HOUSE = { HOUSE, setCurtains, lampAt, panels, dad, mum };
   return true;
@@ -746,7 +784,7 @@ const RIGS = [
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
   { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55 },
-  { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.10,  4.40], look: [ 2.40, 3.10,  7.85], fov: 55 },
+  { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
   { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 }
 ];
 
