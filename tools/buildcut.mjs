@@ -55,7 +55,9 @@ let globalShot = 0;
 // asks for a faster cut than its location has views is asking for a cut made of repeats, and it is
 // refused here rather than after the render.
 const VIEWS = Number(process.env.VIEWS ?? rigNames.length);
-const SHOT = Math.max(1.5, 12 / Math.max(1, VIEWS));
+// with V views the schedule can only hold a 12 s gap if the shots are long enough to spread them:
+// V - 1 views have to cover the window, so the floor is 12 / (V - 1) as well as 12 / V
+const SHOT = Math.max(1.5, 12 / Math.max(1, VIEWS), VIEWS > 1 ? 12 / (VIEWS - 1) : 0);
 console.log(`views ${VIEWS} -> shortest sustainable shot ${SHOT.toFixed(2)}s (12 / views, floored at 1.5)`);
 for (const L of starts.lines) {
   const text = script[L.line - 1];
@@ -93,9 +95,27 @@ for (const L of starts.lines) {
     // reason asks for and the shots after it move to the next view, so no two shots inside twelve
     // seconds are the same picture
     const base = rigNames.indexOf(rigs[0]);
-    const rig = rigNames[(base + i) % rigNames.length];
+    const rig = rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
                  rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note });
+  }
+}
+// THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses
+// any two shots inside that window that are the same picture. Each shot takes the rig that was used
+// longest ago, which spreads four views as far apart as the cut allows.
+{
+  const lastUse = new Map();
+  for (const sh of shots) {
+    let best = null, bestAge = -Infinity;
+    for (const name of rigNames) {
+      const age = sh.start - (lastUse.has(name) ? lastUse.get(name) : -1e9);
+      if (age > bestAge) { bestAge = age; best = name; }
+    }
+    sh.rig = rigNames.indexOf(best); sh.rigName = best;
+    sh.subject = sh.set === 'built' ? best : 'missing';
+    sh.fov = +((RIG_FOV[best] ?? 40) + (sh.i % 2 ? 4 : -4)).toFixed(1);
+    sh.push = sh.i % 2 ? 0.6 : -0.6;
+    lastUse.set(best, sh.start);
   }
 }
 // no two consecutive shots on the same rig: two shots from one static rig are the same picture even
