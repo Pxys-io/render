@@ -1,27 +1,172 @@
 {
-  "note": "Which rig carries which narration line, and WHY. The reason is a reason for the camera, not a restatement of the shot: if it only says what the shot is, the beat is filler. A line with rigs null has no set built for it yet.",
-  "lines": [
-    {"line": 1,  "rigs": ["harbourWide"], "set": "built",   "reason": "the town and its boats are the subject, and the audience has to see the whole harbour before it becomes a place where one boat is missing"},
-    {"line": 2,  "rigs": ["boatLine"],     "set": "built",   "reason": "the line is a subtraction, so the camera counts the hulls rather than the town"},
-    {"line": 3,  "rigs": ["boatLine", "harbourWide"], "set": "built", "reason": "counting is a look along the line, so the cut travels the boats while he says everybody counts"},
-    {"line": 4,  "rigs": ["harbourWide"],  "set": "built",   "reason": "the sea is the actor in this line, so it is the frame and the boats are small in it"},
-    {"line": 5,  "rigs": ["quayMedium", "boatLine"], "set": "built", "reason": "the empty boat is the subject but the boy is who we are, so the cut starts with him watching and ends on what he sees"},
-    {"line": 6,  "rigs": null, "set": "missing", "reason": "she closes the curtain: a hand and a face and cloth, close, not a wide"},
-    {"line": 7,  "rigs": null, "set": "missing", "reason": "the line is about being outside the room where it happens, so the picture is a doorway with light in it and him outside it"},
-    {"line": 8,  "rigs": null, "set": "missing", "reason": "a hand and a tin: an insert, because the tin is the whole lottery and it needs no room around it"},
-    {"line": 9,  "rigs": ["harbourWide"],  "set": "built",   "reason": "the flatness is the fact of the line, so a wide with a low horizon and no wind"},
-    {"line": 10, "rigs": ["boatLine", "quayLamp"], "set": "built", "reason": "the lamps are the count and being watched is the fear, so the camera sits with the boats and then with the lamp that would see them"},
-    {"line": 11, "rigs": null, "set": "missing", "reason": "weather, not a place: fog on the harbour with the edge held, then the lamps"},
-    {"line": 12, "rigs": ["boatLine", "harbourWide"], "set": "built", "reason": "the gap is the subject, so the frame has to show the line and the absence in the same shot"},
-    {"line": 13, "rigs": ["quayMedium"],   "set": "built",   "reason": "it is a face deciding not to row, so it is close on him and nothing else"},
-    {"line": 14, "rigs": null, "set": "missing", "reason": "the voice comes from under the boat, so the camera is at the waterline looking up at the hull"},
-    {"line": 15, "rigs": null, "set": "missing", "reason": "the town below is the turn of the film, so it is the town we know mirrored under the water, seen from just above the surface"},
-    {"line": 16, "rigs": ["quayMedium"],   "set": "built",   "reason": "he is the subject and he is small, so the quay is seen from the water and he is the only figure in it"},
-    {"line": 17, "rigs": ["quayMedium"],   "set": "built",   "reason": "the sentence is the face, so hold on it and let the words do the rest"},
-    {"line": 18, "rigs": ["harbourWide"],  "set": "built",   "reason": "the sea as a keeper: the harbour wide with no people in it, because the line is not about a person"},
-    {"line": 19, "rigs": ["harbourWide"],  "set": "built",   "reason": "dawn and the boats back: the light is the fact of the line, so the frame is the harbour in it"},
-    {"line": 20, "rigs": null, "set": "missing", "reason": "he keeps them open: the same room and the same glass as line 6, which is the point"},
-    {"line": 21, "rigs": null, "set": "missing", "reason": "the wall at night and the lamps going out: a state of the quay, counting as he speaks"},
-    {"line": 22, "rigs": ["harbourWide"],  "set": "built",   "reason": "the last line is a question about the boats, so end on the water where the seventh one would be"}
-  ]
+ "note": "Which rig carries which narration line, and WHY. The reason is a reason for the camera, not a restatement of the shot: if it only says what the shot is, the beat is filler. A line with rigs null has no set built for it yet.",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the town and its boats are the subject, and the audience has to see the whole harbour before it becomes a place where one boat is missing"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "the line is a subtraction, so the camera counts the hulls rather than the town"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "boatLine",
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "counting is a look along the line, so the cut travels the boats while he says everybody counts"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the sea is the actor in this line, so it is the frame and the boats are small in it"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "quayMedium",
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "the empty boat is the subject but the boy is who we are, so the cut starts with him watching and ends on what he sees"
+  },
+  {
+   "line": 6,
+   "rigs": null,
+   "set": "missing",
+   "reason": "she closes the curtain: a hand and a face and cloth, close, not a wide"
+  },
+  {
+   "line": 7,
+   "rigs": null,
+   "set": "missing",
+   "reason": "the line is about being outside the room where it happens, so the picture is a doorway with light in it and him outside it"
+  },
+  {
+   "line": 8,
+   "rigs": null,
+   "set": "missing",
+   "reason": "a hand and a tin: an insert, because the tin is the whole lottery and it needs no room around it"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the flatness is the fact of the line, so a wide with a low horizon and no wind"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "boatLine",
+    "quayLamp"
+   ],
+   "set": "built",
+   "reason": "the lamps are the count and being watched is the fear, so the camera sits with the boats and then with the lamp that would see them"
+  },
+  {
+   "line": 11,
+   "rigs": null,
+   "set": "missing",
+   "reason": "weather, not a place: fog on the harbour with the edge held, then the lamps"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "boatLine",
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the gap is the subject, so the frame has to show the line and the absence in the same shot"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "it is a face deciding not to row, so it is close on him and nothing else"
+  },
+  {
+   "line": 14,
+   "rigs": null,
+   "set": "missing",
+   "reason": "the voice comes from under the boat, so the camera is at the waterline looking up at the hull"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "sunkenTown"
+   ],
+   "set": "built",
+   "reason": "the town below is the turn of the film, so it is the town under the water seen from inside it: the surface is the ceiling and the town fills the frame",
+   "hold": true
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "he is the subject and he is small, so the quay is seen from the water and he is the only figure in it"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "the sentence is the face, so hold on it and let the words do the rest"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the sea as a keeper: the harbour wide with no people in it, because the line is not about a person"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "dawn and the boats back: the light is the fact of the line, so the frame is the harbour in it"
+  },
+  {
+   "line": 20,
+   "rigs": null,
+   "set": "missing",
+   "reason": "he keeps them open: the same room and the same glass as line 6, which is the point"
+  },
+  {
+   "line": 21,
+   "rigs": null,
+   "set": "missing",
+   "reason": "the wall at night and the lamps going out: a state of the quay, counting as he speaks"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the last line is a question about the boats, so end on the water where the seventh one would be"
+  }
+ ]
 }

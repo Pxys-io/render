@@ -41,7 +41,8 @@ const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().s
 const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
 const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
 // the rigs' own lenses, so a per-shot variation is a variation around the rig rather than a guess
-const RIG_FOV = { harbourWide: 38, boatLine: 32, quayLamp: 36, quayMedium: 40, houseIn: 55, houseOut: 52, figureTest: 46 };
+const RIG_FOV = { harbourWide: 38, boatLine: 32, quayLamp: 36, quayMedium: 40, houseIn: 55, houseOut: 52, figureTest: 46,
+  harbourLow: 44, boatStern: 36, townFront: 40, quayRun: 40 };
 
 const total = starts.total;
 // word times inside a line: distributed by syllable share, anchored to both ends of the line, so
@@ -87,7 +88,9 @@ for (const L of starts.lines) {
   // two shots inside twelve seconds that are the same picture: at 1.5 s a shot a rig recurs every
   // 6 s and there is nothing to cut to. Four framings inside twelve seconds means shots of about
   // three seconds. The pace of this film is set by how many views exist, not by taste.
-  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / SHOT)) : 1;
+  // a line can be a HOLD even when its set exists: the town under the water is the film's biggest
+  // image and eleven seconds on it is what the line is for, not seven shots of it
+  let n = m.hold === true ? 1 : (m.set === 'built' ? Math.max(1, Math.round(L.dur / SHOT)) : 1);
   for (let i = 0; i < n; i++) {
     globalShot++;
     const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
@@ -95,9 +98,10 @@ for (const L of starts.lines) {
     // reason asks for and the shots after it move to the next view, so no two shots inside twelve
     // seconds are the same picture
     const base = rigNames.indexOf(rigs[0]);
-    const rig = rigNames[(base + globalShot) % rigNames.length];
+    // a held line keeps the rig its reason names; the rotation is for lines that cut
+    const rig = m.hold === true ? rigs[0] : rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note });
+                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true });
   }
 }
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses
@@ -107,10 +111,15 @@ for (const L of starts.lines) {
   const lastUse = new Map();
   for (const sh of shots) {
     let best = null, bestAge = -Infinity;
-    for (const name of rigNames) {
+    // a rig that exists only for a pinned line is not in the rotation: the town under the water is
+    // not a view of the harbour and must not turn up as one
+    for (const name of rigNames.filter(n => n !== 'sunkenTown')) {
       const age = sh.start - (lastUse.has(name) ? lastUse.get(name) : -1e9);
       if (age > bestAge) { bestAge = age; best = name; }
     }
+    // a pinned shot keeps the rig its line names: the schedule exists to stop repeats, not to
+    // overrule the one line whose picture is a place no other line can show
+    if (sh.pinned) { lastUse.set(sh.rigName, sh.start); continue; }
     sh.rig = rigNames.indexOf(best); sh.rigName = best;
     sh.subject = sh.set === 'built' ? best : 'missing';
     sh.fov = +((RIG_FOV[best] ?? 40) + (sh.i % 2 ? 4 : -4)).toFixed(1);
@@ -124,6 +133,7 @@ for (const L of starts.lines) {
 const ALL = rigNames;
 for (let i = 1; i < shots.length; i++) {
   if (shots[i].rigName !== shots[i - 1].rigName) continue;
+  if (shots[i].pinned) continue;
   const want = (rigNames.indexOf(shots[i - 1].rigName) + 1) % ALL.length;
   shots[i].rig = want; shots[i].rigName = ALL[want];
   shots[i].subject = shots[i].set === 'built' ? ALL[want] : 'missing';
