@@ -532,6 +532,20 @@ dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
 dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
 
+// A FILL FROM THE CAMERA SIDE. A floor value on the material keeps a black out of the picture and
+// flattens every surface above it to the same number, which is worse: a figure whose near side and far
+// side are the same value is a box whatever its average says. The form comes from light, so the fill
+// comes from the camera, low enough to keep the harbour's dusk intact and warm enough not to paint the
+// skin. It moves with the camera because it is the camera's light.
+// A POINT LIGHT AND NOT A DIRECTIONAL ONE, because a directional light gives a flat box one value:
+// every point on a flat face has the same normal, so the face is painted one number however bright the
+// light is. A point light close to the figure falls off across it, so the near shoulder and the far
+// shoulder are different values and the body has a gradient to read. That is the difference between a
+// carton and a person and it cannot be done with a colour.
+const charFill = new THREE.PointLight(0xc9b49a, 2.4, 9, 2);
+scene.add(charFill);
+window.CHAR_FILL = charFill;   // so a still harness puts the camera's light where the camera is
+
 // the lantern on the quay coping has a light of its own: without it the wall it stands against is a
 // black diagonal in the quayRun view, and a cutaway that reads as black on a phone is not a cutaway
 {
@@ -1115,6 +1129,7 @@ function renderAt(t) {
   updatePeople();
   poseFigures(t, sh);
   cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
+  charFill.position.copy(cam.position);
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
   return rig.name;

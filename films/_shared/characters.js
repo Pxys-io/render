@@ -66,7 +66,7 @@ export function createCharacter(THREE, cfg = {}) {
     const mix = (v, target) => Math.max(0, Math.min(255, Math.round(v + (target - v) * t)));
     return (mix(r, 146) << 16) | (mix(g, 132) << 8) | mix(b, 120);
   };
-  const floorMat = (color, rough = 0.9, minL = 0.18, amount = 0.55) => {
+  const floorMat = (color, rough = 0.9, minL = 0.085, amount = 0.45) => {
     const c0 = new THREE.Color(color);
     return mat(liftTo(c0.getHex(), minL, amount), rough);
   };
@@ -80,7 +80,7 @@ export function createCharacter(THREE, cfg = {}) {
   const clothMat = floorMat(c.clothes.color, 0.95);
   const cloth2Mat = floorMat(c.clothes.color2, 0.95);
   const legMat = floorMat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
-  const hairMat = floorMat(c.hair.color, 0.95, 0.30, 0.72);   // hair carries the highest floor: it was the hole
+  const hairMat = floorMat(c.hair.color, 0.95, 0.13, 0.45);   // hair carries the highest floor: it was the hole
   // a sleeve in the same value as the body disappears from behind: the arm has to read as an arm
   // from every side, not only from the front where the sleeve panel is lighter than the back
   const sleeveMat = floorMat(new THREE.Color(c.clothes.color).multiplyScalar(0.82).getHex(), 0.95);

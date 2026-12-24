@@ -15,6 +15,7 @@ const server = http.createServer((q, r) => {
 await new Promise(r => server.listen(8660, r));
 const browser = await puppeteer.launch({headless:'new', args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
 const page = await browser.newPage();
+await page.setCacheEnabled(false);   // a stale page renders the last edit's picture and looks like a no-op
 await page.setViewport({width:1080, height:1920, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE:', m.text()); });
@@ -44,6 +45,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     else { S.scene.fog = null; }
     c.fov = rig.fov; c.position.set(...rig.p); c.lookAt(new T3.Vector3(...rig.look));
     c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    if (window.CHAR_FILL) window.CHAR_FILL.position.copy(c.position);
     S.renderer.render(S.scene, c);
     const g = S.renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight;
     const px = new Uint8Array(w*h*4); g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,px);
