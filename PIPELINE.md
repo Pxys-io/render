@@ -59,3 +59,22 @@ it in - setting `group.position.y = 2.4` after or beside the call is silently un
 the actor sinks to y=0. This is what put the crowd 2.4 units under the paving.
 Verify placement by the number, not by eye: log each actor's world Box3 and check
 `min.y` equals the set's ground height (2.4 for the square).
+
+## A location is not done until it has eight views
+
+A location is not done until it has **eight views**, because eight views is the fastest cut it can carry
+and the pace of every film in it is set by that number, not by the edit.
+
+The rule behind it: the picture gate refuses any two shots inside 12 s that are the same picture, so a
+location with V distinct views can carry shots no shorter than `12 / V` seconds, floored at 1.5. Eight
+views is the number that reaches the 1.5 s cut. `tools/buildcut.mjs` computes the shot length from the
+view count and prints it on every build, and a beat sheet that asks for a faster cut than its location has
+views is refused before the build rather than after the render.
+
+What a view costs: a rig is a camera position, a look target and a lens, which is one line in the page.
+The cost is looking at the frame it makes and deciding it is a view worth cutting to, 10 to 15 minutes
+with a render. Measured 24 Dec: the harbour had 4 views (all four the same water) and could carry 3.0 s;
+the house interior had 3, one of which is a test rig and not a film view.
+
+Two locations are short of it and both come before the boathouse, the waterline and the mirror:
+harbour 4 -> 8 (40-60 min), house 3 -> 8 (50-75 min).
