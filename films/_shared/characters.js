@@ -63,6 +63,9 @@ export function createCharacter(THREE, cfg = {}) {
   const cloth2Mat = mat(c.clothes.color2, 0.95);
   const legMat = mat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
   const hairMat = mat(c.hair.color, 0.95);
+  // a sleeve in the same value as the body disappears from behind: the arm has to read as an arm
+  // from every side, not only from the front where the sleeve panel is lighter than the back
+  const sleeveMat = mat(new THREE.Color(c.clothes.color).multiplyScalar(0.82).getHex(), 0.95);
 
   // ---- legs, pivoted at the hip so a walk is a rotation and not a re-model
   const hipY = LEG_H;
@@ -109,7 +112,9 @@ export function createCharacter(THREE, cfg = {}) {
     // a dress under a work apron. The apron is a garment, not a tint: it is lighter than the dress,
     // it stands off it, and it has a hem, a pocket and two straps you can see against the cloth
     torso.add(box(TORSO_W * 1.06, TORSO_H * 1.05, TORSO_D * 1.08, clothMat, 0, TORSO_H * 0.52, 0));
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.66, TORSO_W * 0.98, LEG_H * 0.70, 4, 1), clothMat);
+    // the waist: a band that bridges the torso and the skirt, so the join is a join and not a step
+    torso.add(box(TORSO_W * 1.12, 0.10 * k, TORSO_D * 1.14, cloth2Mat, 0, 0.03 * TORSO_H, 0));
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.76, TORSO_W * 0.98, LEG_H * 0.70, 4, 1), clothMat);
     skirt.rotation.y = Math.PI / 4; skirt.position.set(0, -LEG_H * 0.28, 0);
     skirt.castShadow = true; skirt.receiveShadow = true; torso.add(skirt);
     // the apron's skirt: a pale panel over the front of the dress skirt, flaring with it, so the
@@ -131,11 +136,11 @@ export function createCharacter(THREE, cfg = {}) {
     torso.add(box(TORSO_W * 0.34, 0.045 * k, 0.02 * k, mat(c.clothes.color2, 0.95), 0, TORSO_H * 0.94, TORSO_D * 0.585)); // neck strap
   } else if (cloth.type === 'dress') {
     // a skirt that widens from the waist: four-sided, so it stays blocky
-    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.62, TORSO_W * 0.95, LEG_H * 0.72, 4, 1), clothMat);
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(TORSO_W * 0.72, TORSO_W * 0.95, LEG_H * 0.72, 4, 1), clothMat);
     skirt.rotation.y = Math.PI / 4; skirt.position.set(0, -LEG_H * 0.30, 0);
     skirt.castShadow = true; skirt.receiveShadow = true; torso.add(skirt);
     torso.add(box(TORSO_W * 1.04, TORSO_H * 0.98, TORSO_D * 1.06, clothMat, 0, TORSO_H * 0.52, 0));
-    torso.add(box(TORSO_W * 1.06, 0.05 * k, TORSO_D * 1.08, cloth2Mat, 0, TORSO_H * 0.06, 0));
+    torso.add(box(TORSO_W * 1.12, 0.10 * k, TORSO_D * 1.14, cloth2Mat, 0, 0.03 * TORSO_H, 0));
   }
 
   // ---- arms, pivoted at the shoulder
@@ -147,12 +152,15 @@ export function createCharacter(THREE, cfg = {}) {
     // an arm, it is a hand hanging under a slab
     const GIRTH = { jumper: 0.51, coat: 0.57, apron: 0.53, dress: 0.52 };
     const halfG = TORSO_W * (GIRTH[cloth.type] || 0.52);
-    pivot.position.set(sgn * (halfG + ARM_W * 0.46), shoulderY, 0);
+    pivot.position.set(sgn * (halfG + ARM_W * 0.52), shoulderY, 0);
     // the sleeve runs to the wrist and the hand continues out of it: no pale box hanging in air
     const handH = ARM_H * 0.13, sleeveH = ARM_H - handH;
     // a coat's sleeve is a different value from its body, or the arm disappears into the coat and
     // the hand looks like a box hanging in the air
-    pivot.add(box(ARM_W, sleeveH, ARM_D, clothMat, 0, -sleeveH / 2, 0));
+    pivot.add(box(ARM_W, sleeveH, ARM_D, sleeveMat, 0, -sleeveH / 2, 0));
+    // a shoulder cap: the sleeve has to break the silhouette at the joint, or from behind the arm is
+    // a straight drop inside the torso and only the hand shows
+    pivot.add(box(ARM_W * 1.16, 0.085 * k, ARM_D * 1.16, sleeveMat, 0, -0.042 * k, 0));
     pivot.add(box(ARM_W * 0.88, handH, ARM_D * 0.88, skinMat, 0, -sleeveH - handH / 2 + 0.004, 0));
     if (cloth.type === 'coat') {   // a cuff, so the sleeve ends at the wrist and the hand continues out of it
       pivot.add(box(ARM_W * 1.08, 0.05 * k, ARM_D * 1.08, cloth2Mat, 0, -sleeveH + 0.02 * k, 0));
