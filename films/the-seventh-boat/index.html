@@ -554,7 +554,10 @@ const HOUSE = { x: 2.4, z: 9.6, w: 4.0, d: 3.5, h: 2.50, floorY: 1.60,
                 winW: 1.30, winSill: 0.95, winH: 1.10 };
 const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
 
-const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
+const tableReady = loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf')
+  .then(g => { ASSETS.table = g.scene; return true; })
+  .catch(e => { console.error('TABLE LOAD FAILED', e); return false; });
+const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(() => {
   const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
   const matFor = (d, n, a, w, h, color, rough) => {
     const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
@@ -631,7 +634,8 @@ const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
       const u = (p.getX(i) / w + 0.5) * Math.PI * 4.0;
       const v = (p.getY(i) / h + 0.5);
       // folds are deeper at the hem than at the heading, the way a hanging curtain actually falls
-      p.setZ(i, Math.sin(u) * 0.075 * (0.40 + 0.60 * (1 - v)));
+      const bow = 0.035 * Math.sin(Math.PI * (p.getX(i) / w + 0.5));
+      p.setZ(i, bow + Math.sin(u) * 0.075 * (0.40 + 0.60 * (1 - v)));
     }
     g.computeVertexNormals();
     return g;
@@ -649,7 +653,7 @@ const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
     panels.forEach((p, i) => {
       const s = i === 0 ? -1 : 1;
       p.scale.x = k;
-      p.position.x = H.x + s * (closed ? panelW / 2 - 0.04 : H.winW / 2 - panelW * k / 2 + 0.01);
+      p.position.x = H.x + s * (closed ? panelW / 2 - 0.03 : H.winW / 2 - panelW * k / 2 + 0.01);
     });
   };
   setCurtains(HOUSE_STATE);
@@ -657,7 +661,21 @@ const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
   // ---- the lamp: the existing kit lantern, lit, warm and low, close enough that the linen catches
   // it. Without it the room is a black box with a bright rectangle and the curtain is a silhouette
   // against nothing.
-  const lampAt = new THREE.Vector3(H.x + H.winW / 2 - 0.16, sillY + 0.01, z0 + 0.16);
+  const tableAt = new THREE.Vector3(H.x - 1.45, H.floorY, z0 + 0.62);
+  const tableTop = H.floorY + 0.76;
+  if (ASSETS.table) {
+    const T = ASSETS.table.clone(true);
+    const tb = new THREE.Box3().setFromObject(T);
+    const ts = tb.getSize(new THREE.Vector3());
+    T.scale.multiplyScalar(0.76 / ts.y);                 // a table is 76 cm at the top
+    T.updateMatrixWorld(true);
+    const tb2 = new THREE.Box3().setFromObject(T);
+    T.position.set(tableAt.x, H.floorY - tb2.min.y, tableAt.z);
+    T.rotation.y = 0.42;
+    T.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(T);
+  }
+  const lampAt = new THREE.Vector3(tableAt.x, tableTop, tableAt.z);
   if (ASSETS.lantern) {
     const L = ASSETS.lantern.clone(true);
     const bb = new THREE.Box3().setFromObject(L);
@@ -667,14 +685,14 @@ const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
     L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
     scene.add(L);
   }
-  const lampLight = new THREE.PointLight(0xffb066, 3.0, 7.0, 2);
-  lampLight.position.set(lampAt.x, lampAt.y + 0.26, lampAt.z - 0.02);
+  const lampLight = new THREE.PointLight(0xffb066, 14.0, 9.0, 1.6);
+  lampLight.position.set(lampAt.x, lampAt.y + 0.28, lampAt.z);
   scene.add(lampLight);
   const lampGlow = glowSprite(0.34);
   lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
   // a low warm bounce off the floor so the far wall is a room and not a void
-  const bounce = new THREE.PointLight(0xffc98f, 0.90, 7, 2);
-  bounce.position.set(H.x - 0.6, y0 + 0.35, H.z + 0.9); scene.add(bounce);
+  const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
+  bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
 
   // a figure at the window, because the question about a 2.15 m room is not its size but whether a
   // person can stand in it without clipping the camera
@@ -693,7 +711,7 @@ const houseReady = Promise.all([assetReady, buildingsReady]).then(() => {
     face: { state: 'grieving', variant: 3 }, pose: 'idle'
   });
   mum.group.position.set(H.x + 0.42, H.floorY, z0 + 0.62);
-  mum.group.rotation.y = Math.PI;
+  mum.group.rotation.y = Math.PI + (/turn/.test(location.search) ? -1.15 : 0);
   mum.group.visible = !/nofather/.test(location.search);
   scene.add(mum.group);
   dad.group.position.set(H.x - 0.30, H.floorY, z0 + 0.55);
