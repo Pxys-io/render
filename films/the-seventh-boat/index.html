@@ -811,7 +811,10 @@ function buildSunkenTown() {
     [-9.2, -23.0, 4.2, 8.4, 3.4], [-3.4, -26.6, 5.2, 9.2, 3.9], [ 2.8, -22.6, 4.4, 7.4, 3.6],
     [ 8.4, -28.4, 5.0, 8.9, 4.2], [-7.6, -32.2, 3.9, 6.8, 3.1], [ 0.2, -34.8, 5.5, 9.4, 4.4],
     [ 6.6, -38.0, 4.2, 7.9, 3.4], [-11.4, -37.6, 4.7, 8.1, 3.9], [-1.2, -42.6, 5.7, 9.9, 4.7],
-    [ 10.2, -33.2, 3.9, 7.1, 3.1], [ 3.6, -45.4, 5.0, 8.6, 3.9], [-8.8, -46.2, 4.4, 7.8, 3.6]
+    [ 10.2, -33.2, 3.9, 7.1, 3.1], [ 3.6, -45.4, 5.0, 8.6, 3.9], [-8.8, -46.2, 4.4, 7.8, 3.6],
+    // a nearer rank, so the shot does not give its lower third away to empty water
+    [-5.6, -13.4, 3.6, 6.8, 3.0], [ 1.4, -12.2, 4.0, 7.4, 3.2], [ 7.8, -15.0, 3.4, 6.2, 2.9],
+    [-1.8, -17.8, 4.6, 8.0, 3.6]
   ];
   PLAN.forEach(([x, z, w, h, d], i) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lit);
@@ -841,6 +844,13 @@ function buildSunkenTown() {
     L.position.set(lx, -4.0, lz);
     G.add(L);
   }
+  // the light a sunken town actually has: daylight coming down through the surface, cool and faint,
+  // which is what makes the walls read as walls and puts the town in water rather than in a void
+  const sun = new THREE.DirectionalLight(0x9fc4e8, 0.85);
+  sun.position.set(4.0, 12.0, 6.0);
+  sun.target.position.set(0.0, -6.0, -30.0);
+  G.add(sun); G.add(sun.target);
+  window.SUNLIGHT = sun;
   scene.add(G);
   return G;
 }
@@ -950,6 +960,7 @@ function renderAt(t) {
   scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030) : null;
   // and the boats are above the surface, so under it they are not in the shot at all
   for (const b of BOATS) b.visible = !clear;
+  if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;

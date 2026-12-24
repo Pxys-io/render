@@ -28,7 +28,12 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (rig.sunken && window.sunkenCamera) { const m = window.sunkenCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
     if (window.MIRROR) window.MIRROR.visible = !!rig.mirror;
     const wtr = S.scene.getObjectByName('water');
-    if (wtr) { wtr.material.transparent = !!(rig.mirror||rig.sunken); wtr.material.opacity = rig.mirror ? 0.52 : (rig.sunken ? 0.40 : 1); wtr.material.needsUpdate = true; }
+    if (wtr) { wtr.material.transparent = !!(rig.mirror||rig.sunken); wtr.material.opacity = rig.mirror ? 0.52 : (rig.sunken ? 0.85 : 1);
+      wtr.material.side = rig.sunken ? S.THREE.DoubleSide : S.THREE.FrontSide; wtr.material.needsUpdate = true; }
+    if (window.SUNLIGHT) window.SUNLIGHT.visible = !!rig.sunken;
+    if (rig.sunken) { S.scene.fog = new S.THREE.FogExp2(0x0b1c28, 0.030);
+      S.scene.traverse(o => { if (o.userData && o.userData.moored !== undefined) o.visible = false; }); }
+    else { S.scene.fog = null; }
     c.fov = rig.fov; c.position.set(...rig.p); c.lookAt(new T3.Vector3(...rig.look));
     c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     S.renderer.render(S.scene, c);
