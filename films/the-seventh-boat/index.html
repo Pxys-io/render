@@ -877,7 +877,10 @@ const RIGS = [
   // frame and the same town turned over about the waterline is the bottom of it
   { name: 'waterMirror', subj: 'town',   p: [-1.00, 0.42, -6.00], look: [ 0.80, 0.55,  8.00], fov: 42 },
   // the town under the water: shot from the deck of the moored hull, over its bow, down at the bed
-  { name: 'sunkenTown',  subj: 'town',   p: [ 0.00, 2.40, -2.00], look: [ 0.00,-3.20, -16.00], fov: 46 }
+  { name: 'sunkenTown',  subj: 'town',   p: [ 0.00, 2.40, -2.00], look: [ 0.00,-3.20, -16.00], fov: 46 },
+  // the waterline: the eye a hand's width above the water beside a hull, looking up its planking.
+  // The voice comes from under the boat, so the camera is where the voice is.
+  { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 }
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:

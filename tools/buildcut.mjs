@@ -113,7 +113,7 @@ for (const L of starts.lines) {
     let best = null, bestAge = -Infinity;
     // a rig that exists only for a pinned line is not in the rotation: the town under the water is
     // not a view of the harbour and must not turn up as one
-    for (const name of rigNames.filter(n => n !== 'sunkenTown')) {
+    for (const name of rigNames.filter(n => n !== 'sunkenTown' && n !== 'waterline')) {
       const age = sh.start - (lastUse.has(name) ? lastUse.get(name) : -1e9);
       if (age > bestAge) { bestAge = age; best = name; }
     }

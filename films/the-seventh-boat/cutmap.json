@@ -103,9 +103,12 @@
   },
   {
    "line": 14,
-   "rigs": null,
-   "set": "missing",
-   "reason": "the voice comes from under the boat, so the camera is at the waterline looking up at the hull"
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "the voice comes from under the boat, so the eye is a hand above the water looking up the hull: the planking is the wall of the frame and the sails are the sky",
+   "hold": true
   },
   {
    "line": 15,
