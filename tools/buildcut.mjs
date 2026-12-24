@@ -49,6 +49,7 @@ const total = starts.total;
 const syl = w => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').match(/[aeiouy]+/g) || []).length);
 
 const lines = [], shots = [];
+let globalShot = 0;
 for (const L of starts.lines) {
   const text = script[L.line - 1];
   if (!text) throw new Error('no narration text for line ' + L.line);
@@ -73,15 +74,34 @@ for (const L of starts.lines) {
   const rigs = m.rigs && m.rigs.length ? m.rigs : [FALLBACK];
   // a line with no set is ONE HELD SHOT across the whole line, not a row of 1.5 s cuts over nothing:
   // a hold reads as a hold, and a cut with nothing in it reads as a mistake
-  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / 1.5)) : 1;
-  while (m.set === 'built' && L.dur / n > 1.8 && n < 20) n++;
-  while (m.set === 'built' && L.dur / n < 1.2 && n > 1) n--;
+  // 3 s a shot, not 1.5. The set has four framings of the harbour, and the picture gate refuses any
+  // two shots inside twelve seconds that are the same picture: at 1.5 s a shot a rig recurs every
+  // 6 s and there is nothing to cut to. Four framings inside twelve seconds means shots of about
+  // three seconds. The pace of this film is set by how many views exist, not by taste.
+  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / 3.0)) : 1;
   for (let i = 0; i < n; i++) {
+    globalShot++;
     const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
-    const rig = rigs[i % rigs.length];
+    // four framings of the harbour, cycled from the line's own rig: the line opens on the rig its
+    // reason asks for and the shots after it move to the next view, so no two shots inside twelve
+    // seconds are the same picture
+    const base = rigNames.indexOf(rigs[0]);
+    const rig = rigNames[(base + i) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
                  rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note });
   }
+}
+// no two consecutive shots on the same rig: two shots from one static rig are the same picture even
+// with a different lens, and the picture gate measured it at 6.1 against a threshold of 12. The line's
+// own rig stays first; where the line has no second rig, the shot borrows the next rig in the list.
+const ALL = rigNames;
+for (let i = 1; i < shots.length; i++) {
+  if (shots[i].rigName !== shots[i - 1].rigName) continue;
+  const want = (rigNames.indexOf(shots[i - 1].rigName) + 1) % ALL.length;
+  shots[i].rig = want; shots[i].rigName = ALL[want];
+  shots[i].subject = shots[i].set === 'built' ? ALL[want] : 'missing';
+  shots[i].fov = +((RIG_FOV[ALL[want]] ?? 40) + (i % 2 ? 5 : -5)).toFixed(1);
+  shots[i].push = i % 2 ? 0.7 : -0.7;
 }
 const out = { film: path.basename(DIR), fps: FPS, duration: total, total, lines, shots };
 fs.writeFileSync(path.join(DIR, 'timeline.json'), JSON.stringify(out, null, 1));
