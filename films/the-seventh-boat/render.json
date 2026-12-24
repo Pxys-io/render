@@ -1,0 +1,10 @@
+{
+  "page": "films/the-seventh-boat/index.html",
+  "timeline": "films/the-seventh-boat/timeline.json",
+  "voice_lines": "films/the-seventh-boat/voice_mix.wav",
+  "voice_mix": "films/the-seventh-boat/voice_mix.wav",
+  "captions": "films/the-seventh-boat/the-seventh-boat.ass",
+  "output": "the-seventh-boat.mp4",
+  "caption_at": 6.0,
+  "audio": "voice"
+}

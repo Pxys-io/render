@@ -42,10 +42,11 @@ for (const L of starts.lines) {
   const m = map.lines.find(x => x.line === L.line);
   if (!m) throw new Error('cut map has no entry for line ' + L.line);
   const rigs = m.rigs && m.rigs.length ? m.rigs : [FALLBACK];
-  // 1.2-1.8 s per shot: pick the count whose average sits closest to 1.5 inside the band
-  let n = Math.max(1, Math.round(L.dur / 1.5));
-  while (L.dur / n > 1.8 && n < 20) n++;
-  while (L.dur / n < 1.2 && n > 1) n--;
+  // a line with no set is ONE HELD SHOT across the whole line, not a row of 1.5 s cuts over nothing:
+  // a hold reads as a hold, and a cut with nothing in it reads as a mistake
+  let n = m.set === 'built' ? Math.max(1, Math.round(L.dur / 1.5)) : 1;
+  while (m.set === 'built' && L.dur / n > 1.8 && n < 20) n++;
+  while (m.set === 'built' && L.dur / n < 1.2 && n > 1) n--;
   for (let i = 0; i < n; i++) {
     const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
     const rig = rigs[i % rigs.length];
