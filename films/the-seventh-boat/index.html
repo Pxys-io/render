@@ -535,7 +535,10 @@ scene.add(dusk); scene.add(dusk.target);
 // the rule as a distance: past this the figures are lumps behind rigging and they stay out
 const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.55);
 function updatePeople() {
-  PEOPLE.visible = cam.position.distanceTo(PEOPLE_FOCUS) < 11;
+  // the quay pair belong to the quayMedium view and nowhere else. Left visible, they stand on the
+  // quay in every harbour view, and in this film one of them is the mother, who is inside the room.
+  const rigNow = (window.__rigName || '');
+  PEOPLE.visible = rigNow === 'quayMedium' && cam.position.distanceTo(PEOPLE_FOCUS) < 11;
 }
 setInterval(updatePeople, 100);
 
@@ -795,7 +798,9 @@ const RIGS = [
   { name: 'harbourLow',  subj: 'quay',   p: [-2.00, 1.05, -3.00], look: [ 1.00, 2.20,  6.00], fov: 44 },
   { name: 'boatStern',   subj: 'boats',  p: [ 2.50, 1.20, -9.00], look: [-3.00, 0.90, -16.00], fov: 36 },
   { name: 'townFront',   subj: 'town',   p: [ 0.50, 2.20, -6.00], look: [ 0.50, 3.00,  10.00], fov: 40 },
-  { name: 'harbourHigh', subj: 'boats',  p: [-4.00, 7.50, -6.00], look: [ 0.00, 0.50, -14.00], fov: 42 }
+  // the eighth view: a second way to see the TOWN, not another way to see the water - along the quay
+  // from the water, boats on one side and the lamps going down the wall
+  { name: 'quayRun',     subj: 'quay',   p: [-6.50, 2.10, -4.50], look: [ 8.00, 2.60,  3.20], fov: 40 }
 ];
 
 function renderAt(t) {
@@ -838,6 +843,7 @@ function renderAt(t) {
   const rig = sh ? RIGS[sh.rig % RIGS.length] : RIGS[0];
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
+  window.__rigName = rig.name;
   if (sh && typeof sh.fov === 'number') rig.fov = sh.fov;
   let camP = rig.p;
   if (sh && sh.push) {
