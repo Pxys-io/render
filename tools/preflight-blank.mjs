@@ -4,7 +4,12 @@
 // question neither of them asks: does this shot draw anything.
 //   node tools/preflight-blank.mjs films/<slug>/timeline.json films/<slug>/index.html
 import puppeteer from 'puppeteer'; import http from 'http'; import fs from 'fs'; import path from 'path';
-const ROOT = '/downloads/render';
+// THE ROOT IS WHERE THE JOB RUNS, NOT WHERE MY MACHINE KEEPS THE REPO. This was '/downloads/render',
+// a path that exists on my box and nowhere else, so on every runner the static server answered 404 to
+// every request, page.goto resolved on the 'nf' error body, and the wait for window.READY timed out.
+// That is the whole history of this check on CI: three renders at 300 s and one at 600 s, none of them
+// a measurement of a film. render.mjs uses process.cwd() for the same reason.
+const ROOT = process.cwd();
 const [TL, PAGE] = [process.argv[2], process.argv[3]];
 if (!TL || !PAGE) { console.error('usage: node tools/preflight-blank.mjs <timeline.json> <page>'); process.exit(2); }
 const MIME = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.glb':'model/gltf-binary'};
@@ -22,7 +27,14 @@ const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
 await page.setViewport({width:270, height:480, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + PAGE), {waitUntil:'domcontentloaded', timeout:300000});
+const resp = await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + PAGE), {waitUntil:'domcontentloaded', timeout:300000});
+// A MISSING PAGE LOADS TOO. The server answers a path it cannot read with a 404 and a body of 'nf', so
+// goto resolves and every check after it waits on a page that is not there. The status is the one
+// thing that tells the two apart, and it costs one line to look at it.
+if (!resp || resp.status() >= 400) {
+  console.log('PREFLIGHT FAIL: the page did not load - HTTP ' + (resp ? resp.status() : 'no response') + ' for ' + PAGE + ' served from ' + ROOT);
+  await browser.close(); server.close(); process.exit(5);
+}
 // the page takes 90 s to become ready on a loaded machine and the runner is no faster: two
 // minutes was too short and the check failed on its own impatience rather than on the film. Five
 // minutes was also too short while it ran beside 96 shards; now it runs alone, with ten, so if it
