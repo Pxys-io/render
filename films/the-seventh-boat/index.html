@@ -930,6 +930,7 @@ const RIGS = [
   // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
   // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
   // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
+  { name: 'boathouseDoor', subj: 'door', p: [ -7.10, 2.45,  6.30], look: [ -6.20, 1.70,  9.40], fov: 42 },
   { name: 'fogBank',     subj: 'boats',  p: [ -4.60, 3.60,  1.20], look: [ -1.20, 1.30, -10.00], fov: 42 },
   { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
@@ -966,6 +967,44 @@ curtainFill.position.set(2.45, 3.15, 8.75);
 curtainFill.visible = false;
 scene.add(curtainFill);
 window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth the way the film does
+
+// LINE 7: the boathouse doorway with light in it. The kit building already has a door on its harbour face;
+// what it does not have is a room behind it, so the light is a lamp inside the doorway and the spill on the
+// step in front of it. A doorway is a camera and a light, not a new asset.
+// measured, not guessed: the kit building at (-6.2, 9.4) has its harbour face at z = 8.10, so the light
+// stands outside that face and the opening is set into it
+const DOOR = { x: -6.20, z: 8.10 };
+const doorLight = new THREE.PointLight(0xffb877, 12.0, 7.5, 2.0);
+doorLight.position.set(DOOR.x, 1.35, DOOR.z - 0.30);
+doorLight.visible = false;
+scene.add(doorLight);
+const doorGlow = glowSprite(0.9);
+doorGlow.position.set(DOOR.x, 1.30, DOOR.z - 0.28);
+doorGlow.visible = false;
+scene.add(doorGlow);
+window.DOOR_LIGHT = doorLight;
+// the light in the doorway is a lit plane inside the opening: there is no room behind a kit door, so
+// without it the doorway is a dark rectangle and the light only lands on the cobbles
+const doorPaneMat = new THREE.MeshBasicMaterial({ color: 0x7d5730, side: THREE.DoubleSide });
+const doorPanes = [];
+{
+  const pn = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 2.10), doorPaneMat);
+  pn.position.set(DOOR.x, 1.46, DOOR.z - 0.03); pn.visible = false;
+  scene.add(pn); doorPanes.push(pn);
+  // a jamb of the building's own dark timber, standing proud of the opening on three sides, so it is a
+  // doorway and not a lit rectangle pasted on a wall
+  const jambMat = new THREE.MeshStandardMaterial({ color: 0x241b14, roughness: 0.92 });
+  const bar3 = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), jambMat);
+    m.position.set(x, y, DOOR.z - 0.06); m.visible = false; scene.add(m); doorPanes.push(m); return m; };
+  bar3(0.13, 2.30, DOOR.x - 0.54, 1.48);      // left
+  bar3(0.13, 2.30, DOOR.x + 0.54, 1.48);      // right
+  bar3(1.21, 0.14, DOOR.x, 2.58);             // head
+  { const st = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.15, 0.46),
+      new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
+    st.position.set(DOOR.x, 0.44, DOOR.z + 0.22); st.visible = false; scene.add(st); doorPanes.push(st); }
+  pn.position.z = DOOR.z - 0.05;
+}
+window.DOOR_PANES = doorPanes;
 
 // ---------------------------------------------------------------- the figures move
 // A camera move on a statue is a moving photograph. The parts were always separate objects - a head
@@ -1089,6 +1128,9 @@ function renderAt(t) {
   for (const b of BOATS) b.visible = !clear;
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
   curtainFill.visible = rig.name === 'curtain';
+  const doorway = !!(sh && sh.state === 'doorway');
+  doorLight.visible = doorway; doorGlow.visible = doorway;
+  for (const pn of doorPanes) pn.visible = doorway;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
