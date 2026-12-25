@@ -27,6 +27,7 @@ const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
 await page.setViewport({width:270, height:480, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
+page.on('error', e => console.log('PAGE CRASHED: ' + (e && e.message)));   // a dead tab is not a slow page
 // ATTACHED BEFORE THE NAVIGATION. These were registered after page.goto, so the module's own output -
 // MODULE START and every load line - was emitted before anything was listening and never reached the
 // log. A page that runs and hangs looked exactly like a page that never ran.

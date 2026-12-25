@@ -17,6 +17,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCharacter } from '/films/_shared/characters.js';
 
 console.log('MODULE START');
+// A HEARTBEAT, BECAUSE SILENCE HAS TWO MEANINGS. When the page stopped printing after 'LOADED
+// buildings' on runner 51800756798, that could have been a main thread stuck in a loop or a tab that
+// had died, and the log looked the same either way. The timer says which: a blocked thread stops
+// printing, a dead tab stops printing too, but a blocked thread still answers once it comes back.
+let HB = 0;
+setInterval(() => { console.log('HEARTBEAT ' + (++HB) + ' at ' + Math.round(performance.now() / 1000) + 's'); }, 5000);
 const P = new URLSearchParams(location.search);
 const SCALE = Number(P.get('scale') || 1);
 const cv = document.getElementById('c');
@@ -509,7 +515,9 @@ const peopleReady = (() => {
         face: { state: 'grieving', variant: 3 }, pose: 'idle' } }
   ];
   for (const p of cast) {
+    console.log('CHARACTER BUILD ' + p.key);
     const person = createCharacter(THREE, p.cfg);
+    console.log('CHARACTER BUILT ' + p.key);
     person.group.position.set(p.x, 1.60, p.z);
     person.group.rotation.y = p.ry;
     PEOPLE.add(person.group);
@@ -607,11 +615,12 @@ const HOUSE = { x: 2.4, z: 9.6, w: 4.0, d: 3.5, h: 2.50, floorY: 1.60,
                 winW: 1.30, winSill: 0.95, winH: 1.10 };
 const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
 
+const named = (url, tag) => loadGLTF(url).then((g) => { console.log('PROP LOADED ' + tag); return g; });
 const propReady = Promise.all([
-  loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf'),
-  loadGLTF('/films/the-seventh-boat/assets/house/props/WoodenChair_01/WoodenChair_01_1k.gltf'),
-  loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf'),
-  loadGLTF('/films/the-seventh-boat/assets/house/props/vintage_oil_lamp/vintage_oil_lamp_1k.gltf')
+  named('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf', 'table'),
+  named('/films/the-seventh-boat/assets/house/props/WoodenChair_01/WoodenChair_01_1k.gltf', 'chair'),
+  named('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf', 'shelf'),
+  named('/films/the-seventh-boat/assets/house/props/vintage_oil_lamp/vintage_oil_lamp_1k.gltf', 'oillamp')
 ]).then(([t, c, sh, o]) => {
   ASSETS.table = t.scene; ASSETS.chair = c.scene; ASSETS.shelf = sh.scene; ASSETS.oillamp = o.scene;
   return true;
