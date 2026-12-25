@@ -629,6 +629,7 @@ const propReady = Promise.all([
 CP('props defined');
 const tableReady = propReady;
 const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(() => {
+  try {
   CP('house build start');
   const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
   const matFor = (d, n, a, w, h, color, rough) => {
@@ -650,6 +651,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   const linenN   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_nor_gl_2k.jpg', false);
   const linenP   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_disp_2k.jpg', false);
 
+  CP('house textures');
   const H = HOUSE, x0 = H.x - H.w / 2, x1 = H.x + H.w / 2, z0 = H.z - H.d / 2, z1 = H.z + H.d / 2;
   const y0 = H.floorY, y1 = H.floorY + H.h;
   const surface = (w, h, mat, px, py, pz, ry) => {
@@ -863,6 +865,9 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   });
   window.HOUSE = { HOUSE, setCurtains, stageCurtain, lampAt, panels, dad, mum };
   return true;
+
+  CP('house built');
+  } catch (e) { console.log('HOUSE BUILD THREW: ' + ((e && e.stack) || e)); throw e; }
 }).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
 
 // ---------------------------------------------------------------- the town under the water
@@ -1533,7 +1538,10 @@ function buildMirror() {
 CP('reached loads');
 const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady };
 const LOADED = new Set();
-for (const k of Object.keys(LOADS)) LOADS[k].then(
+// peopleReady is built synchronously and resolves to a plain value, not a promise, so calling .then on
+// it threw and killed the module body at this line - which is what the missing 'module end' checkpoint
+// was: my own instrumentation, not the film.
+for (const k of Object.keys(LOADS)) Promise.resolve(LOADS[k]).then(
   () => { LOADED.add(k); console.log('LOADED ' + k); },
   (e) => { console.log('LOAD REJECTED ' + k + ': ' + ((e && e.stack) || e)); });
 setTimeout(() => {
