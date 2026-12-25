@@ -208,6 +208,7 @@ const STERN = [];
   // its weave. Measured after the change: the sail's brightest pixel drops from 255 (clipped) to
   // a value the tone map can still shade.
   const lampLight = new THREE.SpotLight(0xffc07a, 58, 26, 0.78, 0.55, 2);
+  window.QUAY_LAMP = lampLight;
   lampLight.position.set(-1.4, 5.60, 2.5);
   lampLight.target.position.set(-2.0, 0.0, 1.4);
   scene.add(lampLight.target);
@@ -999,7 +1000,7 @@ window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth t
 // the small metal box the line is about. It sits on the boathouse threshold with the lit doorway
 // behind it, because that is the room where the names are read out.
 const TIN_AT = { x: -1.95, y: 1.845, z: 2.40 };
-let TIN = null;
+let TIN = null, TIN_PAPERS = null;
 const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => {
   const m = g.scene;
   m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
@@ -1023,6 +1024,32 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   m.name = 'tin_asset';
   scene.add(m);
   TIN = m; window.TIN = m;
+  // the kit's inner is three white discs, which read as buttons because that is what they are. The
+  // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
+  // glowing. The discs come out, the slips go in.
+  m.traverse(o => { if (o.isMesh && /ivory/i.test((o.material && o.material.name) || '')) o.visible = false; });
+  const slipMat = new THREE.MeshStandardMaterial({ color: 0xe6d9bb, roughness: 0.96, side: THREE.DoubleSide });
+  const slip = (w, h) => {
+    const g = new THREE.PlaneGeometry(w, h, 2, 1);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < 1e-6) p.setZ(i, 0.004);  // the fold
+    g.computeVertexNormals();
+    return g;
+  };
+  m.updateMatrixWorld(true);              // the bbox is read after the tin is placed, not before
+  const wb = new THREE.Box3().setFromObject(m);
+  const cx = (wb.min.x + wb.max.x) / 2, cz = (wb.min.z + wb.max.z) / 2;
+  TIN_PAPERS = new THREE.Group(); TIN_PAPERS.visible = false; scene.add(TIN_PAPERS);
+  const poses = [[-0.030, 0.0, 0.25], [0.004, 0.9, 0.030], [0.034, -0.5, -0.024],
+                 [-0.008, 2.1, -0.036], [0.026, 3.0, 0.012], [-0.034, 1.4, -0.008]];
+  for (const [dx, ry, dz] of poses) {
+    const q = new THREE.Mesh(slip(0.038, 0.050), slipMat);
+    q.position.set(cx + dx, wb.min.y + 0.020, cz + dz);
+    q.rotation.set(-Math.PI / 2 + 0.22, ry, 0.10);
+    q.castShadow = true; q.receiveShadow = true;
+    TIN_PAPERS.add(q);
+  }
+  window.TIN_PAPERS = TIN_PAPERS;
   return true;
 }, undefined, (e) => { console.error('ASSET LOAD FAILED tin', e); window.ASSET_ERROR = String(e); return false; });
 
@@ -1116,6 +1143,13 @@ doorLamp.position.set(DOOR.x + 0.24, LAMP_Y - 0.05, LAMP_Z);
 doorLamp.visible = false;
 scene.add(doorLamp);
 // and the pool on the stones: a light at the threshold, short reach, so it dies inside two metres
+// the tin's own light: close, short reach, so the tin is the brightest thing in the shot and the
+// coping around it falls away into dark stone instead of glowing white under the quay lamp
+const tinLight = new THREE.PointLight(0xffc48c, 1.6, 1.1, 2.0);
+tinLight.position.set(TIN_AT.x + 0.06, TIN_AT.y + 0.42, TIN_AT.z + 0.26);
+tinLight.visible = false;
+scene.add(tinLight);
+window.TIN_LIGHT = tinLight;
 const doorPool = new THREE.PointLight(0xffb066, 16.0, 3.4, 2.0);
 doorPool.position.set(DOOR.x, 0.95, DOOR.z - 0.55);
 doorPool.castShadow = true;
@@ -1285,6 +1319,11 @@ function renderAt(t) {
   doorLamp.visible = doorway; doorPool.visible = doorway;
   for (const pn of doorPanes) pn.visible = doorway;
   if (TIN) TIN.visible = tinShot;
+  if (TIN_PAPERS) TIN_PAPERS.visible = tinShot;
+  if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
+  // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
+  // shot the lamp comes down and the tin's own light carries it.
+  if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = tinShot ? 6 : 58;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
