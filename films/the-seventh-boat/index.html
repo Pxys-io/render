@@ -390,6 +390,31 @@ const buildingsReady = Promise.all([
   // the row along the quay, front to back, so the town has depth instead of one crate on a wall
   // the front rank stands 4.5 m back from the water edge, so there is a working quay in front of it
   ASSETS.bldA  = place(a,  -6.2,  9.4,  Math.PI, 2.60);
+  // THE DOOR HOLE IS CUT, NOT PAINTED. The kit building is one closed mesh with no opening in it,
+  // which is why every room built behind the face was occluded by the face itself. This discards the
+  // fragments of the harbour face that fall inside the door rectangle, in world space, so there is a
+  // real hole: the interior built behind it is what the camera sees through it, and it holds when the
+  // camera moves. The face is at z 8.10; the x window keeps the discard off the side walls.
+  {
+    let body = null;
+    ASSETS.bldA.traverse(o => { if (o.isMesh && !body && !/roof|chimney/i.test(o.name || '')) body = o; });
+    if (body) {
+      const mat = body.material;
+      mat.onBeforeCompile = (sh) => {
+        sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = 'varying vec3 vWPos;\n' + sh.fragmentShader.replace(
+          'void main() {',
+          'void main() {\n' +
+          '  if (abs(vWPos.z - 8.36) < 0.06 && vWPos.y > 0.50 && vWPos.y < 2.40 &&\n' +
+          '      abs(vWPos.x + 6.20) < 0.44) discard;');
+      };
+      mat.needsUpdate = true;
+      window.DOOR_HOLE_MESH = body;
+      console.log('DOOR HOLE set on mesh ' + (body.name || '(unnamed)') + ' mat ' + mat.type + ' map ' + (!!mat.map));
+    }
+  }
   ASSETS.bldC  = place(c,   2.4,  9.6,  Math.PI, 2.45);
   ASSETS.bldA2 = place(a, -13.0,  9.9,  Math.PI, 2.30);
   ASSETS.bldC2 = place(c,   9.6,  9.8,  Math.PI, 2.20);
@@ -1006,7 +1031,11 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
 // step in front of it. A doorway is a camera and a light, not a new asset.
 // measured, not guessed: the kit building at (-6.2, 9.4) has its harbour face at z = 8.10, so the light
 // stands outside that face and the opening is set into it
-const DOOR = { x: -6.20, z: 8.10 };
+// measured from the kit mesh, not from its bounding box: the visible wall of building-small-a is the
+// face at local z 0.400, which at the building's scale 2.60 and position z 9.40 is world z 8.36. The
+// bbox min (8.10) is a plinth strip 10 cm proud of the wall, and the first version put the door 26 cm
+// in front of the wall because of it.
+const DOOR = { x: -6.20, z: 8.36 };
 const doorLight = new THREE.PointLight(0xffb877, 12.0, 7.5, 2.0);
 doorLight.position.set(DOOR.x, 1.35, DOOR.z - 0.30);
 doorLight.visible = false;
@@ -1028,7 +1057,7 @@ window.DOOR_LIGHT = doorLight;
 // dies within a couple of metres. So: four interior surfaces lit by a real point light, a lamp
 // standing inside the room, a second light at the threshold for the pool, and a jamb that casts.
 const doorPanes = [];
-const interiorMat = new THREE.MeshStandardMaterial({ color: 0x8d7659, roughness: 0.95, side: THREE.DoubleSide });
+const interiorMat = new THREE.MeshStandardMaterial({ color: 0x6a5943, roughness: 0.97, side: THREE.DoubleSide });
 const inner = new THREE.Group(); inner.visible = false; scene.add(inner); doorPanes.push(inner);
 const DEPTH = 1.45;                                   // how far the room runs back from the door face
 const inPlane = (w, h, x, y, z, ry, rx) => {
@@ -1037,10 +1066,11 @@ const inPlane = (w, h, x, y, z, ry, rx) => {
   m.receiveShadow = true; inner.add(m); return m;
 };
 // back wall, two side walls and the floor of the room: the depth cue is these surfaces, not a texture
-inPlane(0.96, 2.12, DOOR.x, 1.46, DOOR.z + DEPTH, 0);
+inPlane(0.88, 1.94, DOOR.x, 1.45, DOOR.z + DEPTH, 0);
 inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2);
 inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2);
-inPlane(0.96, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
+inPlane(0.88, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
+inPlane(0.88, DEPTH, DOOR.x, 2.42, DOOR.z + DEPTH / 2, 0, Math.PI / 2);
 // a shelf against the back wall, because the eye wants one thing in the room to catch the light
 {
   const sh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.17),
@@ -1049,7 +1079,7 @@ inPlane(0.96, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
   sh.castShadow = true; sh.receiveShadow = true; inner.add(sh);
 }
 // the lamp inside the room: close to the back wall so the falloff runs from the wall toward the door
-const doorLamp = new THREE.PointLight(0xffb877, 26.0, 5.5, 2.0);
+const doorLamp = new THREE.PointLight(0xffb877, 5.5, 4.0, 2.0);
 doorLamp.position.set(DOOR.x, 1.72, DOOR.z + 0.95);
 doorLamp.visible = false;
 scene.add(doorLamp);
@@ -1068,9 +1098,9 @@ window.DOOR_LAMP = doorLamp; window.DOOR_POOL = doorPool;
   const bar3 = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.07), jambMat);
     m.position.set(x, y, DOOR.z - 0.07); m.visible = false; m.castShadow = true; m.receiveShadow = true;
     scene.add(m); doorPanes.push(m); return m; };
-  bar3(0.13, 2.30, DOOR.x - 0.54, 1.48);
-  bar3(0.13, 2.30, DOOR.x + 0.54, 1.48);
-  bar3(1.21, 0.14, DOOR.x, 2.58);
+  bar3(0.12, 2.06, DOOR.x - 0.47, 1.46);
+  bar3(0.12, 2.06, DOOR.x + 0.47, 1.46);
+  bar3(1.06, 0.13, DOOR.x, 2.46);
   const st = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.15, 0.46),
     new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
   st.position.set(DOOR.x, 0.44, DOOR.z - 0.22); st.visible = false; st.castShadow = true; st.receiveShadow = true;
