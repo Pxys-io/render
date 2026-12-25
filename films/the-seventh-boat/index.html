@@ -924,7 +924,13 @@ const RIGS = [
   // same camera made him a black mass. Two distances, not two rooms: the light and the staging are the
   // same and only the camera has moved, because a man at a window and a woman at a window are two
   // people and not a continuity error.
-  { name: 'curtainOpen', subj: 'window', p: [  1.15, 3.05, 10.75], look: [ 2.20, 2.75,  8.35], fov: 48, room: true }
+  { name: 'curtainOpen', subj: 'window', p: [  1.15, 3.05, 10.75], look: [ 2.20, 2.75,  8.35], fov: 48, room: true },
+  // THE CAMERA KIT NEEDS A CAMERA THAT IS NOT ON THE GROUND. He watched a film that was 45 pans and said
+  // so in four words: have drone shots, not just pan. These are the aerials: high, over the water and the
+  // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
+  { name: 'aerialTown',  subj: 'town',   p: [  0.00, 11.0, -18.0], look: [ 0.00, 2.00,  4.00], fov: 40 },
+  { name: 'aerialQuay',  subj: 'quay',   p: [  9.00,  9.0,  -8.0], look: [ 0.00, 1.50,  3.00], fov: 45 },
+  { name: 'aerialRoofs', subj: 'town',   p: [ -8.00, 13.0,  -6.0], look: [ 2.00, 1.00,  6.00], fov: 38 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -1113,6 +1119,26 @@ function renderAt(t) {
     const ca = Math.cos(a), sa = Math.sin(a);
     const vx = rig.look[0] - rig.p[0], vz = rig.look[2] - rig.p[2];
     lookAt = [rig.p[0] + vx * ca - vz * sa, rig.look[1], rig.p[2] + vx * sa + vz * ca];
+  } else if (mv === 'drone') {
+    // A DRONE FLIES. It moves forward and it climbs, so the ground travels under the lens and the frame
+    // changes shape because the camera is going somewhere. Slow, because he gets dizzy from fast camera
+    // movement of any kind and a whipping drone is the same fault as a whipping pan. The look target
+    // travels a little with the camera so the horizon does not swing.
+    const k2 = (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
+    const fwd = 1.7 * sizeK * k2;                       // metres forward over the shot
+    const rise = 0.95 * sizeK * k2;                     // metres up over the shot
+    camP = [rig.p[0] + dir.x * fwd * ease, rig.p[1] + rise * ease, rig.p[2] + dir.z * fwd * ease];
+    lookAt = [rig.look[0] + dir.x * fwd * ease * 0.55, rig.look[1] + rise * ease * 0.25,
+              rig.look[2] + dir.z * fwd * ease * 0.55];
+  } else if (mv === 'truck') {
+    // a truck is the camera sliding sideways without turning: the frame stays square to what it was
+    // looking at and the parallax does the work. Capped at the same quarter of a frame per second.
+    const side = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
+    const hfovT = 2 * Math.atan(Math.tan((fov * Math.PI / 180) / 2) * (1080 / 1920)) * 180 / Math.PI;
+    const room = (sh && sh.dur ? sh.dur : 1.5) * 1.4;   // metres, a slow slide
+    const travel = Math.min(1.4 * sizeK, 0.25 * (hfovT / 40) * room);
+    camP = [rig.p[0] + side.x * travel * ease, rig.p[1], rig.p[2] + side.z * travel * ease];
+    lookAt = [rig.look[0] + side.x * travel * ease, rig.look[1], rig.look[2] + side.z * travel * ease];
   } else if (mv === 'lens') {
     // a focal length that changes across the shot: the subject holds, the frame breathes around it
     fov = rig.fov * (0.88 + 0.26 * ease * sizeK);

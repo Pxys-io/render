@@ -91,3 +91,20 @@ computed from the shot's own lens and length rather than set by hand:
 A pan that would need more travel than the cap allows is a shorter pan, not a faster one; if a shot needs
 to cover more than the cap, it gets split or becomes a push. This is a standing rule for every film,
 because the owner gets motion sick from a fast pan and said so after watching The Seventh Boat.
+
+**The camera kit, not one move repeated.** A film was 45 pans out of 68 shots and the owner said so in
+four words: have drone shots, not just pan. Every film draws its camera language from this kit and uses
+at least three of them, and no film is all one move:
+
+| move | what it is | the rule |
+| --- | --- | --- |
+| `drone` | high vantage flying forward and climbing, the ground travelling under the lens | slow: about 1.7 m forward and 1 m up across a shot |
+| `push` | dolly along the view direction, in | the shot tightens on something |
+| `pull` | dolly along the view direction, out | the shot lets go of something |
+| `truck` | camera slides sideways without turning | capped like a pan |
+| `pan` | camera turns | a quarter of the frame width per second, no more |
+| `lens` | focal length ramps, camera still | the subject holds and the frame breathes |
+
+The pan cap applies to every movement of any kind: a drone that whips makes him dizzy exactly as a pan
+did. Aerials are assigned in `tools/buildcut.mjs` every fourth unpinned shot, on the aerial rigs in
+rotation, so they are spread through the runtime instead of bunched at the front.

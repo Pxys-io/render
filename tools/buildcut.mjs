@@ -145,6 +145,24 @@ for (let i = 1; i < shots.length; i++) {
   shots[i].fov = +((RIG_FOV[ALL[want]] ?? 40) + (i % 2 ? 5 : -5)).toFixed(1);
   shots[i].push = /^house/.test(ALL[want]) ? 0 : (i % 2 ? 0.7 : -0.7);
 }
+// THE CAMERA KIT, NOT ONE MOVE REPEATED. A film was 45 pans out of 68 shots and he said so: have drone
+// shots, not just pan. Every fourth shot that is not pinned becomes an aerial, spread through the
+// runtime by index rather than bunched at the front, on one of three aerial rigs in rotation so two
+// aerials in a row are not the same photograph. Everything else keeps its own move.
+const AERIAL = ['aerialTown', 'aerialQuay', 'aerialRoofs'].filter(n => rigNames.includes(n));
+let aerialI = 0;
+if (AERIAL.length) {
+  for (const sh of shots) {
+    if (sh.pinned) continue;
+    if (sh.i % 4 !== 2) continue;
+    const want = AERIAL[aerialI++ % AERIAL.length];
+    if (sh.i > 0 && shots[sh.i - 1].rigName === want) continue;
+    sh.rigName = want; sh.rig = rigNames.indexOf(want); sh.move = 'drone';
+    sh.subject = 'town';
+    sh.fov = +((RIG_FOV[want] ?? 40) + (sh.i % 2 ? 3 : -3)).toFixed(1);
+  }
+}
+
 const out = { film: path.basename(DIR), fps: FPS, duration: total, total, lines, shots };
 fs.writeFileSync(path.join(DIR, 'timeline.json'), JSON.stringify(out, null, 1));
 const ds = shots.map(s => s.dur);
