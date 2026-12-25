@@ -27,8 +27,16 @@ await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + P
 // minutes was too short and the check failed on its own impatience rather than on the film. Five
 // minutes was also too short while it ran beside 96 shards; now it runs alone, with ten, so if it
 // still cannot load the page the fault is in the page and not in the machine's load.
+// AND IT HAS TO FAIL WITH A REASON, NOT WITH A TIMEOUT. The page sets window.ERR when a load or a
+// build step rejects; waiting on READY alone turned that into "Waiting failed: 600000ms exceeded" on
+// render 51795807474, which names nothing. Four minutes is generous for a page that is ready in tens
+// of seconds on a runner, and a hang now reports itself rather than the job's clock.
+page.on('console', m => { if (m.type() === 'error') console.log('PAGE CONSOLE: ' + m.text()); });
+page.on('requestfailed', q => console.log('REQUEST FAILED: ' + q.url() + ' ' + (q.failure() && q.failure().errorText)));
 const t0 = Date.now();
-await page.waitForFunction('window.READY===true', {timeout:600000});
+await page.waitForFunction('window.READY===true || window.ERR', {timeout:240000});
+const err = await page.evaluate(() => window.ERR || null);
+if (err) { console.log('PREFLIGHT FAIL: the page did not become ready: ' + err); await browser.close(); server.close(); process.exit(4); }
 console.log('page ready in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 const tlObj = JSON.parse(fs.readFileSync(TL, 'utf8'));
 const shots = tlObj.shots;

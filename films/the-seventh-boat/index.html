@@ -1509,11 +1509,18 @@ function buildMirror() {
   scene.add(M);
   return M;
 }
+// A REJECTION HERE USED TO BE SILENT. If any load or any of the build steps threw, the .then never
+// ran, window.READY never went true, and every harness that waits on READY sat there until it timed
+// out - so the runner reported "Waiting failed: 600000ms exceeded" instead of the error, and the
+// gate could not say what was wrong with the film. The failure now names itself.
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();
   window.SUNKEN = buildSunkenTown();
   applyState();
   window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
+}).catch((e) => {
+  window.ERR = String((e && e.stack) || e);
+  console.error('READY FAILED: ' + window.ERR);
 });
 </script>
 </body></html>
