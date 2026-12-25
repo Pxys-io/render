@@ -928,9 +928,11 @@ const RIGS = [
   // THE CAMERA KIT NEEDS A CAMERA THAT IS NOT ON THE GROUND. He watched a film that was 45 pans and said
   // so in four words: have drone shots, not just pan. These are the aerials: high, over the water and the
   // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
-  { name: 'aerialTown',  subj: 'town',   p: [  0.00, 11.0, -18.0], look: [ 0.00, 2.00,  4.00], fov: 40 },
-  { name: 'aerialQuay',  subj: 'quay',   p: [  9.00,  9.0,  -8.0], look: [ 0.00, 1.50,  3.00], fov: 45 },
-  { name: 'aerialRoofs', subj: 'town',   p: [ -8.00, 13.0,  -6.0], look: [ 2.00, 1.00,  6.00], fov: 38 },
+  // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
+  // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
+  { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
+  { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
+  { name: 'aerialRoofs', subj: 'air',    p: [ -7.00, 12.0,  -2.0], look: [ 2.00, 1.50,  5.00], fov: 40 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:

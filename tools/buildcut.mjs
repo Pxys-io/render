@@ -115,7 +115,9 @@ for (const L of starts.lines) {
     // not a view of the harbour and must not turn up as one
     // a rig that belongs to one line is not a view of the harbour: the town, the waterline and the
     // room's curtain are places in this film, and a held line must not be parked on one of them
-    for (const name of rigNames.filter(n => n !== 'sunkenTown' && n !== 'waterline' && n !== 'curtain')) {
+    // the aerial rigs are not views of the harbour from the ground: they belong to the drone pass and
+    // nothing else, or a normal shot gets parked on a camera hanging eleven metres over the water
+    for (const name of rigNames.filter(n => n !== 'sunkenTown' && n !== 'waterline' && n !== 'curtain' && !n.startsWith('aerial'))) {
       const age = sh.start - (lastUse.has(name) ? lastUse.get(name) : -1e9);
       if (age > bestAge) { bestAge = age; best = name; }
     }
@@ -150,15 +152,18 @@ for (let i = 1; i < shots.length; i++) {
 // runtime by index rather than bunched at the front, on one of three aerial rigs in rotation so two
 // aerials in a row are not the same photograph. Everything else keeps its own move.
 const AERIAL = ['aerialTown', 'aerialQuay', 'aerialRoofs'].filter(n => rigNames.includes(n));
-let aerialI = 0;
+let aerialI = 0, lastAerial = -1e9;
 if (AERIAL.length) {
   for (const sh of shots) {
     if (sh.pinned) continue;
-    if (sh.i % 4 !== 2) continue;
+    // spaced in TIME, not by index: the picture gate refuses two similar shots inside twelve seconds,
+    // and an index rule put two aerials ten seconds apart. Fifteen seconds between them, at least.
+    if (sh.start - lastAerial < 15) continue;
+    lastAerial = sh.start;
     const want = AERIAL[aerialI++ % AERIAL.length];
     if (sh.i > 0 && shots[sh.i - 1].rigName === want) continue;
     sh.rigName = want; sh.rig = rigNames.indexOf(want); sh.move = 'drone';
-    sh.subject = 'town';
+    sh.subject = 'air-' + want;
     sh.fov = +((RIG_FOV[want] ?? 40) + (sh.i % 2 ? 3 : -3)).toFixed(1);
   }
 }
