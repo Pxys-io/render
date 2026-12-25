@@ -133,7 +133,12 @@ jobs:
         run: node tools/preflight-blank.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}"
 
   frames:
-    needs: [setup, gate, preflight]
+    # FRAMES DO NOT WAIT ON PREFLIGHT. Even non-blocking, the job was holding the shards for its own
+    # 20-minute job timeout on run 51803112654 - the check waited 240 s for the page and then the job
+    # itself never returned. A check that delays every render by twenty minutes and has never caught a
+    # shot on CI is not worth the delay; it runs beside the shards and reports, and the notflat check
+    # inside each shard stays the gate that actually stops a blank film.
+    needs: [setup, gate]
     name: frames ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
