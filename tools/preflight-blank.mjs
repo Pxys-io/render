@@ -27,6 +27,11 @@ const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
 await page.setViewport({width:270, height:480, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
+// ATTACHED BEFORE THE NAVIGATION. These were registered after page.goto, so the module's own output -
+// MODULE START and every load line - was emitted before anything was listening and never reached the
+// log. A page that runs and hangs looked exactly like a page that never ran.
+page.on('console', m => console.log('PAGE CONSOLE[' + m.type() + ']: ' + m.text()));
+page.on('requestfailed', q => console.log('REQUEST FAILED: ' + q.url() + ' ' + (q.failure() && q.failure().errorText)));
 const resp = await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + PAGE), {waitUntil:'domcontentloaded', timeout:300000});
 // A MISSING PAGE LOADS TOO. The server answers a path it cannot read with a 404 and a body of 'nf', so
 // goto resolves and every check after it waits on a page that is not there. The status is the one
@@ -43,8 +48,6 @@ if (!resp || resp.status() >= 400) {
 // build step rejects; waiting on READY alone turned that into "Waiting failed: 600000ms exceeded" on
 // render 51795807474, which names nothing. Four minutes is generous for a page that is ready in tens
 // of seconds on a runner, and a hang now reports itself rather than the job's clock.
-page.on('console', m => { if (m.type() === 'error') console.log('PAGE CONSOLE: ' + m.text()); });
-page.on('requestfailed', q => console.log('REQUEST FAILED: ' + q.url() + ' ' + (q.failure() && q.failure().errorText)));
 const t0 = Date.now();
 await page.waitForFunction('window.READY===true || window.ERR', {timeout:240000});
 const err = await page.evaluate(() => window.ERR || null);
