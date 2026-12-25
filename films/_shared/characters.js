@@ -81,6 +81,10 @@ export function createCharacter(THREE, cfg = {}) {
   const cloth2Mat = floorMat(c.clothes.color2, 0.95);
   const legMat = floorMat(c.clothes.legs !== undefined ? c.clothes.legs : 0x2b2d33, 0.95);
   const hairMat = floorMat(c.hair.color, 0.95, 0.13, 0.45);   // hair carries the highest floor: it was the hole
+  // HAIR HAS A TOP AND A SIDE. A single dark value over the whole head is a slab, and hair is what he
+  // judges these films on. The crown catches the sky and the sides do not, so the crown is a lighter
+  // value of the same colour and the sides stay dark: two values and a line between them.
+  const hairLitMat = floorMat(new THREE.Color(c.hair.color).multiplyScalar(1.9).getHex(), 0.95, 0.30, 0.55);
   // a sleeve in the same value as the body disappears from behind: the arm has to read as an arm
   // from every side, not only from the front where the sleeve panel is lighter than the back
   const sleeveMat = floorMat(new THREE.Color(c.clothes.color).multiplyScalar(0.82).getHex(), 0.95);
@@ -216,14 +220,14 @@ export function createCharacter(THREE, cfg = {}) {
   const hairStyle = c.hair.style;
   if (hairStyle === 'cropped') {
     // a crop sits ON the head: no overhang, or it reads as a hat
-    head.add(box(HEAD_W * 1.02, 0.085 * k, HEAD_D * 1.02, hairMat, 0, HEAD_H * 0.455, 0));
+    head.add(box(HEAD_W * 1.02, 0.085 * k, HEAD_D * 1.02, hairLitMat, 0, HEAD_H * 0.455, 0));
     head.add(box(HEAD_W * 1.02, HEAD_H * 0.30, 0.045 * k, hairMat, 0, HEAD_H * 0.20, -HEAD_D * 0.50));
     head.add(box(HEAD_W * 0.90, 0.045 * k, 0.03 * k, hairMat, 0, HEAD_H * 0.365, HEAD_D * 0.505));
   } else if (hairStyle === 'long') {
     // long hair falls PAST the shoulder line, in front of it, so it reads against the dress:
     // a crown low enough not to be a cap, a back panel to mid-back, and a strand each side that
     // hangs clear of the shoulder
-    head.add(box(HEAD_W * 1.01, 0.035 * k, HEAD_D * 1.01, hairMat, 0, HEAD_H * 0.49, 0));
+    head.add(box(HEAD_W * 1.01, 0.035 * k, HEAD_D * 1.01, hairLitMat, 0, HEAD_H * 0.49, 0));
     head.add(box(HEAD_W * 1.02, HEAD_H * 0.62, 0.05 * k, hairMat, 0, HEAD_H * 0.16, -HEAD_D * 0.505));
     // the parting: two side panels that come forward over the temples, so the front of the head is
     // a hairline and not a band
@@ -239,14 +243,16 @@ export function createCharacter(THREE, cfg = {}) {
     }
     head.add(box(HEAD_W * 0.94, 0.045 * k, 0.035 * k, hairMat, 0, HEAD_H * 0.40, HEAD_D * 0.50));  // fringe
   } else if (hairStyle === 'tied') {
-    head.add(box(HEAD_W * 1.03, 0.05 * k, HEAD_D * 1.03, hairMat, 0, HEAD_H * 0.47, 0));
+    head.add(box(HEAD_W * 1.03, 0.05 * k, HEAD_D * 1.03, hairLitMat, 0, HEAD_H * 0.47, 0));
     head.add(box(HEAD_W * 1.04, HEAD_H * 0.45, 0.06 * k, hairMat, 0, HEAD_H * 0.18, -HEAD_D * 0.52));
     const bun = new THREE.Mesh(new THREE.SphereGeometry(0.075 * k, 10, 8), hairMat);
     bun.position.set(0, HEAD_H * 0.10, -HEAD_D * 0.62); bun.castShadow = true; head.add(bun);
     head.add(box(HEAD_W * 0.90, 0.05 * k, 0.04 * k, hairMat, 0, HEAD_H * 0.36, HEAD_D * 0.50));
   } else if (hairStyle === 'cap') {
     // a flat cap: crown, band and a brim over the eyes
-    head.add(box(HEAD_W * 1.03, 0.085 * k, HEAD_D * 1.03, hairMat, 0, HEAD_H * 0.46, 0));
+    head.add(box(HEAD_W * 1.03, 0.085 * k, HEAD_D * 1.03, hairLitMat, 0, HEAD_H * 0.46, 0));
+    // a crown seam: a band of the darker hair over the lit crown, so the cap is not one plate
+    head.add(box(HEAD_W * 1.035, 0.018 * k, HEAD_D * 1.035, hairMat, 0, HEAD_H * 0.487, 0));
     head.add(box(HEAD_W * 1.05, 0.045 * k, HEAD_D * 1.05, floorMat(0x2a2622, 0.95), 0, HEAD_H * 0.385, 0));
     head.add(box(HEAD_W * 0.90, 0.018 * k, HEAD_D * 0.24, hairMat, 0, HEAD_H * 0.372, HEAD_D * 0.56));
   }
