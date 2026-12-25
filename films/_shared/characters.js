@@ -161,6 +161,17 @@ export function createCharacter(THREE, cfg = {}) {
     torso.add(box(TORSO_W * 1.12, 0.10 * k, TORSO_D * 1.14, cloth2Mat, 0, 0.03 * TORSO_H, 0));
   }
 
+  // ---- a second and a third value on the body, for every garment. A torso is one flat quad and a flat
+  // quad is one value however it is lit, so the values that make a body read have to come from the
+  // garment: a yoke across the shoulders, a hem band, and a seam down each side for the silhouette.
+  const yokeMat = floorMat(new THREE.Color(cloth.color).multiplyScalar(1.28).getHex(), 0.95);
+  const hemMat  = floorMat(new THREE.Color(cloth.color).multiplyScalar(0.72).getHex(), 0.95);
+  torso.add(box(TORSO_W * 1.045, TORSO_H * 0.26, TORSO_D * 1.125, yokeMat, 0, TORSO_H * 0.84, 0));
+  torso.add(box(TORSO_W * 1.05, 0.075 * k, TORSO_D * 1.13, hemMat, 0, TORSO_H * 0.045, 0));
+  for (const sgn of [-1, 1]) {
+    torso.add(box(0.022 * k, TORSO_H * 0.62, TORSO_D * 1.105, hemMat, sgn * TORSO_W * 0.515, TORSO_H * 0.46, 0));
+  }
+
   // ---- arms, pivoted at the shoulder
   const shoulderY = hipY + TORSO_H * 0.92;
   const arms = [];
@@ -175,14 +186,22 @@ export function createCharacter(THREE, cfg = {}) {
     const handH = ARM_H * 0.13, sleeveH = ARM_H - handH;
     // a coat's sleeve is a different value from its body, or the arm disappears into the coat and
     // the hand looks like a box hanging in the air
-    pivot.add(box(ARM_W, sleeveH, ARM_D, sleeveMat, 0, -sleeveH / 2, 0));
+    const upperH = sleeveH * 0.52, foreH = sleeveH - upperH;
+    pivot.add(box(ARM_W, upperH, ARM_D, sleeveMat, 0, -upperH / 2, 0));
     // a shoulder cap: the sleeve has to break the silhouette at the joint, or from behind the arm is
     // a straight drop inside the torso and only the hand shows
     pivot.add(box(ARM_W * 1.16, 0.085 * k, ARM_D * 1.16, sleeveMat, 0, -0.042 * k, 0));
-    pivot.add(box(ARM_W * 0.88, handH, ARM_D * 0.88, skinMat, 0, -sleeveH - handH / 2 + 0.004, 0));
-    if (cloth.type === 'coat') {   // a cuff, so the sleeve ends at the wrist and the hand continues out of it
-      pivot.add(box(ARM_W * 1.08, 0.05 * k, ARM_D * 1.08, cloth2Mat, 0, -sleeveH + 0.02 * k, 0));
-    }
+    // THE FOREARM IS ITS OWN PART, hinged at the elbow and a value lighter than the sleeve. One box from
+    // shoulder to wrist is a plank: one normal, so one value, and a silhouette with no bend in it. The
+    // elbow is where an arm reads as an arm, and the cuff is where the eye finds the end of the sleeve.
+    const fore = new THREE.Group();
+    fore.position.set(0, -upperH, 0);
+    fore.rotation.x = -0.13;                      // a slight natural bend, forward
+    const foreMat = floorMat(new THREE.Color(cloth.color).multiplyScalar(1.24).getHex(), 0.95);
+    fore.add(box(ARM_W * 0.93, foreH, ARM_D * 0.93, foreMat, 0, -foreH / 2, 0));
+    fore.add(box(ARM_W * 1.04, 0.045 * k, ARM_D * 1.04, cloth2Mat, 0, -foreH + 0.022 * k, 0));      // cuff
+    fore.add(box(ARM_W * 0.88, handH, ARM_D * 0.88, skinMat, 0, -foreH - handH / 2 + 0.004, 0));    // hand
+    pivot.add(fore);
     group.add(pivot); arms.push(pivot);
   }
 
