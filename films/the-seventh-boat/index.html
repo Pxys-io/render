@@ -17,6 +17,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCharacter } from '/films/_shared/characters.js';
 
 console.log('MODULE START');
+const CP = (n) => console.log('CP ' + n);
 // A HEARTBEAT, BECAUSE SILENCE HAS TWO MEANINGS. When the page stopped printing after 'LOADED
 // buildings' on runner 51800756798, that could have been a main thread stuck in a loop or a tab that
 // had died, and the log looked the same either way. The timer says which: a blocked thread stops
@@ -625,8 +626,10 @@ const propReady = Promise.all([
   ASSETS.table = t.scene; ASSETS.chair = c.scene; ASSETS.shelf = sh.scene; ASSETS.oillamp = o.scene;
   return true;
 }).catch(e => { console.error('PROP LOAD FAILED', e); return false; });
+CP('props defined');
 const tableReady = propReady;
 const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(() => {
+  CP('house build start');
   const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
   const matFor = (d, n, a, w, h, color, rough) => {
     const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
@@ -1527,6 +1530,7 @@ function buildMirror() {
 // said nothing: no rejection, no page error, no failed request. A loader that never settles is silent
 // by construction, so each group now says when it lands, and a watchdog names whatever is still out
 // after a minute. The check on the runner then reports a name instead of a clock.
+CP('reached loads');
 const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady };
 const LOADED = new Set();
 for (const k of Object.keys(LOADS)) LOADS[k].then(
@@ -1545,5 +1549,6 @@ Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).th
   window.ERR = String((e && e.stack) || e);
   console.error('READY FAILED: ' + window.ERR);
 });
+CP('module end');
 </script>
 </body></html>
