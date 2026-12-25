@@ -957,7 +957,7 @@ const RIGS = [
   // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
   // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
   { name: 'boathouseDoor', subj: 'door', p: [ -7.10, 2.45,  6.30], look: [ -6.20, 1.70,  9.40], fov: 42 },
-  { name: 'tinInsert',     subj: 'tin',  p: [ -2.45, 1.98,  3.25], look: [ -1.95, 1.875, 2.40], fov: 30 },
+  { name: 'tinInsert',     subj: 'tin',  p: [ -1.95, 2.32,  4.10], look: [ -1.95, 1.920, 2.28], fov: 30 },
   { name: 'fogBank',     subj: 'boats',  p: [ -4.60, 3.60,  1.20], look: [ -1.20, 1.30, -10.00], fov: 42 },
   { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
@@ -1008,7 +1008,7 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
       o.material.roughness = Math.min(1, (o.material.roughness ?? 0.6) + 0.20); o.material.envMapIntensity = 0.45;
       // a name tin is old metal, not polished steel: the kit's body is near-white out of the box, and
       // on a night shot that reads as a plastic tub
-      if (/metal/i.test(o.material.name || '')) o.material.color = new THREE.Color(0x6f6a5e);
+      if (/metal/i.test(o.material.name || '')) { o.material.color = new THREE.Color(0x35322c); o.material.envMapIntensity = 0.25; }
       else o.material.color = new THREE.Color(0xd9cfb4); } } });
   const bb = new THREE.Box3().setFromObject(m);
   const size = bb.getSize(new THREE.Vector3());
@@ -1028,11 +1028,11 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
   // glowing. The discs come out, the slips go in.
   m.traverse(o => { if (o.isMesh && /ivory/i.test((o.material && o.material.name) || '')) o.visible = false; });
-  const slipMat = new THREE.MeshStandardMaterial({ color: 0xe6d9bb, roughness: 0.96, side: THREE.DoubleSide });
+  const slipMat = new THREE.MeshStandardMaterial({ color: 0xf7eed8, roughness: 0.96, side: THREE.DoubleSide });
   const slip = (w, h) => {
     const g = new THREE.PlaneGeometry(w, h, 2, 1);
     const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < 1e-6) p.setZ(i, 0.004);  // the fold
+    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < 1e-6) p.setZ(i, 0.0018);  // the fold
     g.computeVertexNormals();
     return g;
   };
@@ -1046,9 +1046,9 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   // and one stands proud of the rim, leaning out: from a camera at the rim that paper corner is the
   // whole read - a name tin with a slip in it - and it does not depend on seeing what is in the tin
   {
-    const q = new THREE.Mesh(slip(0.042, 0.058), slipMat);
-    q.position.set(cx + 0.022, wb.max.y + 0.012, cz - 0.010);
-    q.rotation.set(-1.12, 0.55, 0.30);
+    const q = new THREE.Mesh(slip(0.050, 0.062), slipMat);
+    q.position.set(cx + 0.020, wb.max.y + 0.006, cz - 0.004);
+    q.rotation.set(-1.22, 0.55, 0.30);
     q.castShadow = true; q.receiveShadow = true;
     TIN_PAPERS.add(q);
   }
@@ -1148,8 +1148,8 @@ scene.add(doorLamp);
 // and the pool on the stones: a light at the threshold, short reach, so it dies inside two metres
 // the tin's own light: close, short reach, so the tin is the brightest thing in the shot and the
 // coping around it falls away into dark stone instead of glowing white under the quay lamp
-const tinLight = new THREE.PointLight(0xffc48c, 1.6, 1.1, 2.0);
-tinLight.position.set(TIN_AT.x + 0.06, TIN_AT.y + 0.42, TIN_AT.z + 0.26);
+const tinLight = new THREE.PointLight(0xffd2a0, 1.2, 1.4, 2.0);
+tinLight.position.set(TIN_AT.x + 0.20, TIN_AT.y + 0.02, TIN_AT.z + 0.55);
 tinLight.visible = false;
 scene.add(tinLight);
 window.TIN_LIGHT = tinLight;
@@ -1326,7 +1326,7 @@ function renderAt(t) {
   if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
   // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
   // shot the lamp comes down and the tin's own light carries it.
-  if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = tinShot ? 6 : 58;
+  if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = tinShot ? 1.2 : 58;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;

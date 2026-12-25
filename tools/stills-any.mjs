@@ -56,7 +56,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (window.TIN) window.TIN.visible = !!rig.tin;
     if (window.TIN_PAPERS) window.TIN_PAPERS.visible = !!rig.tin;
     if (window.TIN_LIGHT) window.TIN_LIGHT.visible = !!rig.tin;
-    if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = rig.tin ? 6 : 58;
+    if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = rig.tin ? 1.2 : 58;
     if (window.CURTAIN_FILL) window.CURTAIN_FILL.visible = !!rig.fill;
     if (rig.reach && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
       const a = window.HOUSE.mum.arms[0], b = window.HOUSE.mum.arms[1];
