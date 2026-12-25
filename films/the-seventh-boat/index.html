@@ -931,6 +931,7 @@ const RIGS = [
   // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
   // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
   { name: 'boathouseDoor', subj: 'door', p: [ -7.10, 2.45,  6.30], look: [ -6.20, 1.70,  9.40], fov: 42 },
+  { name: 'tinInsert',     subj: 'tin',  p: [ -2.45, 1.98,  3.25], look: [ -1.95, 1.875, 2.40], fov: 30 },
   { name: 'fogBank',     subj: 'boats',  p: [ -4.60, 3.60,  1.20], look: [ -1.20, 1.30, -10.00], fov: 42 },
   { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
@@ -967,6 +968,38 @@ curtainFill.position.set(2.45, 3.15, 8.75);
 curtainFill.visible = false;
 scene.add(curtainFill);
 window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth the way the film does
+
+// LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
+// 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
+// the small metal box the line is about. It sits on the boathouse threshold with the lit doorway
+// behind it, because that is the room where the names are read out.
+const TIN_AT = { x: -1.95, y: 1.845, z: 2.40 };
+let TIN = null;
+const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    if (o.material) { o.material = o.material.clone();
+      o.material.roughness = Math.min(1, (o.material.roughness ?? 0.6) + 0.20); o.material.envMapIntensity = 0.45;
+      // a name tin is old metal, not polished steel: the kit's body is near-white out of the box, and
+      // on a night shot that reads as a plastic tub
+      if (/metal/i.test(o.material.name || '')) o.material.color = new THREE.Color(0x8f8878);
+      else o.material.color = new THREE.Color(0xd9cfb4); } } });
+  const bb = new THREE.Box3().setFromObject(m);
+  const size = bb.getSize(new THREE.Vector3());
+  const k = 0.16 / Math.max(size.x, size.z);      // a tin the size of a hand, as a name tin is
+  m.scale.setScalar(k);
+  bb.setFromObject(m);
+  // on the quay coping under the lamp, not in the doorway: the lit opening is a flat fill behind a
+  // close object and it flattens the insert into a tin on a brown field. The lamp gives it a cast
+  // shadow and the harbour gives it a background with depth.
+  m.position.set(TIN_AT.x, TIN_AT.y - bb.min.y, TIN_AT.z);
+  m.rotation.y = 0.50;
+  m.visible = false;
+  m.name = 'tin_asset';
+  scene.add(m);
+  TIN = m; window.TIN = m;
+  return true;
+}, undefined, (e) => { console.error('ASSET LOAD FAILED tin', e); window.ASSET_ERROR = String(e); return false; });
 
 // LINE 7: the boathouse doorway with light in it. The kit building already has a door on its harbour face;
 // what it does not have is a room behind it, so the light is a lamp inside the doorway and the spill on the
@@ -1129,8 +1162,11 @@ function renderAt(t) {
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
   curtainFill.visible = rig.name === 'curtain';
   const doorway = !!(sh && sh.state === 'doorway');
+  // the tin is the same doorway from a step closer in: the light and the opening stay, the tin arrives
+  const tinShot = !!(sh && sh.state === 'tin');
   doorLight.visible = doorway; doorGlow.visible = doorway;
   for (const pn of doorPanes) pn.visible = doorway;
+  if (TIN) TIN.visible = tinShot;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;

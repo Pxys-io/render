@@ -68,3 +68,21 @@ rather than kept: a third of the job left in the shared kit is a regression risk
 Settled on 24 Dec and not to be reopened: the motion sizes stay as they are. Median 26.08 with pans of
 about 17 degrees reads as a drift when checked a quarter second apart, not a whip, because the number is
 accumulated over the whole shot.
+
+## Line 8, the tin: found, in the repo, not yet shot (25 Dec)
+
+The bounded search found a tin: a CC0 button tin from 3dassets.dev (608 triangles, metal body and an
+ivory inner, no textures), committed as `assets/tin.glb` and loaded in `index.html` as `TIN`. It reads
+as a tin at insert scale: the frame at `door-tin` work shows a round metal tin with pale contents.
+Scaled to 0.16 m across, material roughened and darkened off the kit's near-white default.
+
+Two things stop line 8 being shot:
+1. The kit has no hand. The characters' arms end in blocks; at insert scale a block is not a hand, and
+   building one from primitives is the hand-modelling rule. So "a hand and the tin" cannot be shot as
+   written, and the insert has to be the tin alone.
+2. No camera for it reads yet. Against the lit doorway the tin sits on a flat brown fill and the shot
+   loses all depth; on the quay coping the nearest hull and mast get in front of the lens. The rig
+   `tinInsert` exists but the composition needs another pass with the harbour behind it and nothing
+   between the lens and the tin.
+
+Line 8 stays `set: missing` in the cut map: 5.6 s of 136.04 s, 4.1%.
