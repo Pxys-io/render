@@ -86,3 +86,17 @@ Two things stop line 8 being shot:
    between the lens and the tin.
 
 Line 8 stays `set: missing` in the cut map: 5.6 s of 136.04 s, 4.1%.
+
+## The doorway's interior, 25 Dec: what the measurement found
+
+The threshold light works and it is measured: on frame doorK, mean brightness across the stone at the
+threshold is 141 and it falls to 30 within two metres. That is a pool, not a wash.
+
+The room behind the opening does not work, and the reason is not a value. The kit building's harbour
+face at z 8.10 is solid: there is no hole in it. So the four interior surfaces placed behind that face
+are occluded by it, and what the frame shows through the opening is the building's own front face lit
+from outside by the threshold light, with the jamb bars standing on top. No amount of falloff on those
+surfaces changes the picture, because they are not in it.
+
+The fix is geometry, not lighting: either a hole cut in the building's face, or the room built as a
+stage flat in front of the face with the jamb around it. Both are the next pass.

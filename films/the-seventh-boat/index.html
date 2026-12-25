@@ -1016,26 +1016,65 @@ doorGlow.position.set(DOOR.x, 1.30, DOOR.z - 0.28);
 doorGlow.visible = false;
 scene.add(doorGlow);
 window.DOOR_LIGHT = doorLight;
-// the light in the doorway is a lit plane inside the opening: there is no room behind a kit door, so
-// without it the doorway is a dark rectangle and the light only lands on the cobbles
-const doorPaneMat = new THREE.MeshBasicMaterial({ color: 0x7d5730, side: THREE.DoubleSide });
+// THE OPENING IS A ROOM, NOT A FILL - and the room is not landing. Measured on doorK: the threshold
+// light does its job (mean brightness across the stone at the threshold 141, falling to 30 within two
+// metres), but the interior surfaces put inside the opening are occluded: the kit building's harbour
+// face at z 8.10 is solid, so what the frame shows through the opening is that face itself lit from
+// outside, not a room. A real room needs either a hole in the building or a stage flat built in front
+// of the wall. Named here, not fixed. The first version was one flat plane of colour behind the
+// door, and it read as exactly that: the same value at the jamb as at the centre, no falloff, no
+// depth, and no light on the stones in front of it. What a lit room does that a fill cannot: its
+// surfaces fall off from the lamp, the opening has edges, and the ground outside catches a pool that
+// dies within a couple of metres. So: four interior surfaces lit by a real point light, a lamp
+// standing inside the room, a second light at the threshold for the pool, and a jamb that casts.
 const doorPanes = [];
+const interiorMat = new THREE.MeshStandardMaterial({ color: 0x8d7659, roughness: 0.95, side: THREE.DoubleSide });
+const inner = new THREE.Group(); inner.visible = false; scene.add(inner); doorPanes.push(inner);
+const DEPTH = 1.45;                                   // how far the room runs back from the door face
+const inPlane = (w, h, x, y, z, ry, rx) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), interiorMat);
+  m.position.set(x, y, z); m.rotation.y = ry || 0; m.rotation.x = rx || 0;
+  m.receiveShadow = true; inner.add(m); return m;
+};
+// back wall, two side walls and the floor of the room: the depth cue is these surfaces, not a texture
+inPlane(0.96, 2.12, DOOR.x, 1.46, DOOR.z + DEPTH, 0);
+inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2);
+inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2);
+inPlane(0.96, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
+// a shelf against the back wall, because the eye wants one thing in the room to catch the light
 {
-  const pn = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 2.10), doorPaneMat);
-  pn.position.set(DOOR.x, 1.46, DOOR.z - 0.03); pn.visible = false;
-  scene.add(pn); doorPanes.push(pn);
-  // a jamb of the building's own dark timber, standing proud of the opening on three sides, so it is a
-  // doorway and not a lit rectangle pasted on a wall
+  const sh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.17),
+    new THREE.MeshStandardMaterial({ color: 0x3a2c20, roughness: 0.9 }));
+  sh.position.set(DOOR.x + 0.06, 1.86, DOOR.z + DEPTH - 0.10);
+  sh.castShadow = true; sh.receiveShadow = true; inner.add(sh);
+}
+// the lamp inside the room: close to the back wall so the falloff runs from the wall toward the door
+const doorLamp = new THREE.PointLight(0xffb877, 26.0, 5.5, 2.0);
+doorLamp.position.set(DOOR.x, 1.72, DOOR.z + 0.95);
+doorLamp.visible = false;
+scene.add(doorLamp);
+// and the pool on the stones: a light at the threshold, short reach, so it dies inside two metres
+const doorPool = new THREE.PointLight(0xffb066, 16.0, 3.4, 2.0);
+doorPool.position.set(DOOR.x, 0.95, DOOR.z - 0.55);
+doorPool.castShadow = true;
+doorPool.shadow.mapSize.set(512, 512); doorPool.shadow.bias = -0.003;
+doorPool.visible = false;
+scene.add(doorPool);
+window.DOOR_LAMP = doorLamp; window.DOOR_POOL = doorPool;
+// the jamb: the building's own dark timber standing proud of the opening on three sides. It casts, so
+// the pool outside has a shadow of the frame across it and the opening has edges.
+{
   const jambMat = new THREE.MeshStandardMaterial({ color: 0x241b14, roughness: 0.92 });
-  const bar3 = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), jambMat);
-    m.position.set(x, y, DOOR.z - 0.06); m.visible = false; scene.add(m); doorPanes.push(m); return m; };
-  bar3(0.13, 2.30, DOOR.x - 0.54, 1.48);      // left
-  bar3(0.13, 2.30, DOOR.x + 0.54, 1.48);      // right
-  bar3(1.21, 0.14, DOOR.x, 2.58);             // head
-  { const st = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.15, 0.46),
-      new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
-    st.position.set(DOOR.x, 0.44, DOOR.z + 0.22); st.visible = false; scene.add(st); doorPanes.push(st); }
-  pn.position.z = DOOR.z - 0.05;
+  const bar3 = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.07), jambMat);
+    m.position.set(x, y, DOOR.z - 0.07); m.visible = false; m.castShadow = true; m.receiveShadow = true;
+    scene.add(m); doorPanes.push(m); return m; };
+  bar3(0.13, 2.30, DOOR.x - 0.54, 1.48);
+  bar3(0.13, 2.30, DOOR.x + 0.54, 1.48);
+  bar3(1.21, 0.14, DOOR.x, 2.58);
+  const st = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.15, 0.46),
+    new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
+  st.position.set(DOOR.x, 0.44, DOOR.z - 0.22); st.visible = false; st.castShadow = true; st.receiveShadow = true;
+  scene.add(st); doorPanes.push(st);
 }
 window.DOOR_PANES = doorPanes;
 
@@ -1165,6 +1204,7 @@ function renderAt(t) {
   // the tin is the same doorway from a step closer in: the light and the opening stay, the tin arrives
   const tinShot = !!(sh && sh.state === 'tin');
   doorLight.visible = doorway; doorGlow.visible = doorway;
+  doorLamp.visible = doorway; doorPool.visible = doorway;
   for (const pn of doorPanes) pn.visible = doorway;
   if (TIN) TIN.visible = tinShot;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
