@@ -72,10 +72,14 @@
     },
     {
       "line": 8,
-      "rigs": null,
-      "set": "missing",
-      "reason": "a hand and a tin: an insert, because the tin is the whole lottery and it needs no room around it",
-      "move": "lens"
+      "rigs": [
+        "tinInsert"
+      ],
+      "set": "built",
+      "reason": "a hand and a tin: an insert, because the tin is the whole lottery. No hand - the kit has no hand and one built from primitives is the thing the rules forbid - so the shot is the tin itself on the stone of the quay with the boat line and the moon on the water behind it, which is what the line is about",
+      "move": "lens",
+      "hold": true,
+      "state": "tin"
     },
     {
       "line": 9,

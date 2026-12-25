@@ -1007,7 +1007,7 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
       o.material.roughness = Math.min(1, (o.material.roughness ?? 0.6) + 0.20); o.material.envMapIntensity = 0.45;
       // a name tin is old metal, not polished steel: the kit's body is near-white out of the box, and
       // on a night shot that reads as a plastic tub
-      if (/metal/i.test(o.material.name || '')) o.material.color = new THREE.Color(0x8f8878);
+      if (/metal/i.test(o.material.name || '')) o.material.color = new THREE.Color(0x6f6a5e);
       else o.material.color = new THREE.Color(0xd9cfb4); } } });
   const bb = new THREE.Box3().setFromObject(m);
   const size = bb.getSize(new THREE.Vector3());
