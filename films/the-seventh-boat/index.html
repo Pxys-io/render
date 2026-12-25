@@ -1071,16 +1071,26 @@ inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2);
 inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2);
 inPlane(0.88, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
 inPlane(0.88, DEPTH, DOOR.x, 2.42, DOOR.z + DEPTH / 2, 0, Math.PI / 2);
-// a shelf against the back wall, because the eye wants one thing in the room to catch the light
-{
-  const sh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.17),
-    new THREE.MeshStandardMaterial({ color: 0x3a2c20, roughness: 0.9 }));
-  sh.position.set(DOOR.x + 0.06, 1.86, DOOR.z + DEPTH - 0.10);
-  sh.castShadow = true; sh.receiveShadow = true; inner.add(sh);
-}
+// the things in the room are kit, not carpentry: the house's own Shelf_01 on the back wall, and the
+// harbour lantern hung from the ceiling as the lamp in the room. A plank and a cylinder were what I
+// had here first, and they read as exactly that.
+loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    // the house's shelf ships pale, and pale timber in a lamp-lit room blows out to a white panel:
+    // this is the same timber, dark
+    if (o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x4a3a2a); } } });
+  const bb = new THREE.Box3().setFromObject(m);
+  const sz = bb.getSize(new THREE.Vector3());
+  m.scale.setScalar(0.62 / Math.max(sz.x, sz.y, sz.z));
+  bb.setFromObject(m);
+  m.position.set(DOOR.x - 0.16, 1.50 - bb.min.y, DOOR.z + DEPTH - 0.02 - bb.max.z);
+  inner.add(m);
+}).catch(e => console.error('SHELF LOAD FAILED', e));
 // the lamp inside the room: close to the back wall so the falloff runs from the wall toward the door
-const doorLamp = new THREE.PointLight(0xffb877, 5.5, 4.0, 2.0);
-doorLamp.position.set(DOOR.x, 1.72, DOOR.z + 0.95);
+const LAMP_Y = 2.02, LAMP_Z = DOOR.z + DEPTH - 0.40;
+const doorLamp = new THREE.PointLight(0xffb877, 2.2, 3.0, 2.0);
+doorLamp.position.set(DOOR.x + 0.24, LAMP_Y - 0.05, LAMP_Z);
 doorLamp.visible = false;
 scene.add(doorLamp);
 // and the pool on the stones: a light at the threshold, short reach, so it dies inside two metres
@@ -1091,6 +1101,22 @@ doorPool.shadow.mapSize.set(512, 512); doorPool.shadow.bias = -0.003;
 doorPool.visible = false;
 scene.add(doorPool);
 window.DOOR_LAMP = doorLamp; window.DOOR_POOL = doorPool;
+// the lantern the harbour already uses, hung in the room: the source is visible, which is what makes
+// the walls fall away from it instead of sitting at one value
+// the source is visible, which is what makes the walls fall away from it: the same two pieces the
+// quay lamp is made of, a small glass sphere and a glow sprite, hung from a cord. A cloned kit lantern
+// went in first and read as a white panel in the doorway, because its glass is a bright sheet at this
+// size and this distance.
+{
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe0b4 }));
+  glass.position.set(DOOR.x + 0.24, LAMP_Y - 0.05, LAMP_Z); inner.add(glass);
+  const gl = glowSprite(0.55); gl.position.copy(glass.position); inner.add(gl);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.40, 6),
+    new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.9 }));
+  cord.position.set(DOOR.x + 0.24, LAMP_Y + 0.20, LAMP_Z); inner.add(cord);
+}
+
 // the jamb: the building's own dark timber standing proud of the opening on three sides. It casts, so
 // the pool outside has a shadow of the frame across it and the opening has edges.
 {
