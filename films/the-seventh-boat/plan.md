@@ -100,3 +100,26 @@ surfaces changes the picture, because they are not in it.
 
 The fix is geometry, not lighting: either a hole cut in the building's face, or the room built as a
 stage flat in front of the face with the jamb around it. Both are the next pass.
+
+## Line 8, 25 Dec: the insert as a small dark object
+
+The first cut with line 8 in it had the tin filling two thirds of the frame: a near-white drum on a
+near-white coping, the same value front and back, so it did not read as metal at all. It was also a
+macro of a drum, which is the wrong shot for a tin of name slips.
+
+What the frame measures now (1080x1920 still at the `tinInsert` rig): tin body luma 30, the coping
+either side of it 136 and 138, the folded slip 183. The tin is the dark object and the slip is the
+bright thing on it.
+
+Three changes got there:
+- the camera pulled back to `p [-1.95, 2.32, 4.10]`, `look [-1.95, 1.92, 2.28]`, fov 30, so the tin
+  is a small object on a wide coping with the ships behind it;
+- the open top was catching the quay lamp from above and read as a lit cream disc, the same value as
+  the coping behind it. The quay lamp drops to 1.2 on this shot and the tin's own light sits at rim
+  height in front of it, so the inside goes dark and only the near face and the slip catch light;
+- the paper is one folded corner, 0.050 x 0.062 with a 1.8 mm crease, standing out of the rim. The
+  previous 0.026 slip was too small and too stiff to read as paper.
+
+The composition still carries a dark bollard at the left edge and the shadowed deck across the lower
+third. Neither is a fault: the post is what puts the coping in a quay rather than on a table, and the
+deck grounds the frame.
