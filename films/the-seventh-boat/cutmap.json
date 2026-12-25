@@ -94,10 +94,14 @@
   },
   {
    "line": 11,
-   "rigs": null,
-   "set": "missing",
-   "reason": "weather, not a place: fog on the harbour with the edge held, then the lamps",
-   "move": "pan"
+   "rigs": [
+    "fogBank"
+   ],
+   "set": "built",
+   "reason": "the fog came in: the harbour going soft and white, the boats losing their edges, and the lamps coming through it as points rather than as lights",
+   "move": "drone",
+   "hold": true,
+   "state": "fog"
   },
   {
    "line": 12,

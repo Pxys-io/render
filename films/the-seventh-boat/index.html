@@ -930,6 +930,7 @@ const RIGS = [
   // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
   // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
   // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
+  { name: 'fogBank',     subj: 'boats',  p: [ -4.60, 3.60,  1.20], look: [ -1.20, 1.30, -10.00], fov: 42 },
   { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
   { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
@@ -1080,7 +1081,10 @@ function renderAt(t) {
   waterMat.side = clear ? THREE.DoubleSide : THREE.FrontSide;
   waterMat.needsUpdate = true;
   // the murk is a property of being in the water, so it belongs to this rig and no other
-  scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030) : null;
+  // the murk is a property of being in the water, and the fog is a property of midnight: both belong to
+  // the shot that carries them and to no other shot
+  scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030)
+            : (sh && sh.state === 'fog' ? new THREE.FogExp2(0x2b3a49, 0.030) : null);
   // and the boats are above the surface, so under it they are not in the shot at all
   for (const b of BOATS) b.visible = !clear;
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
