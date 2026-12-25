@@ -1100,8 +1100,10 @@ loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf')
       o.scale.multiplyScalar(k * 0.85);
       o.position.set(cx + dx, top, cz);
       o.rotation.y = ry;
+      // the bbox is measured with the clone already at y=top, so the offset is what stands it on the
+      // shelf; using it as an absolute put all three on the floor behind the room's front
       const ob = new THREE.Box3().setFromObject(o);
-      o.position.y = top - ob.min.y;
+      o.position.y = top - (ob.min.y - top);
       o.visible = false;                      // the shot state turns the room on
       inner.add(o); doorPanes.push(o);
     }
