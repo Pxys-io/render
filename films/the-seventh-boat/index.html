@@ -1060,15 +1060,16 @@ const doorPanes = [];
 const interiorMat = new THREE.MeshStandardMaterial({ color: 0x6a5943, roughness: 0.97, side: THREE.DoubleSide });
 const inner = new THREE.Group(); inner.visible = false; scene.add(inner); doorPanes.push(inner);
 const DEPTH = 1.45;                                   // how far the room runs back from the door face
-const inPlane = (w, h, x, y, z, ry, rx) => {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), interiorMat);
+const sideMat = new THREE.MeshStandardMaterial({ color: 0x41362a, roughness: 0.98, side: THREE.DoubleSide });
+const inPlane = (w, h, x, y, z, ry, rx, mat) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat || interiorMat);
   m.position.set(x, y, z); m.rotation.y = ry || 0; m.rotation.x = rx || 0;
   m.receiveShadow = true; inner.add(m); return m;
 };
 // back wall, two side walls and the floor of the room: the depth cue is these surfaces, not a texture
 inPlane(0.88, 1.94, DOOR.x, 1.45, DOOR.z + DEPTH, 0);
-inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2);
-inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2);
+inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2, 0, sideMat);
+inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2, 0, sideMat);
 inPlane(0.88, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
 inPlane(0.88, DEPTH, DOOR.x, 2.42, DOOR.z + DEPTH / 2, 0, Math.PI / 2);
 // the things in the room are kit, not carpentry: the house's own Shelf_01 on the back wall, and the
@@ -1086,6 +1087,25 @@ loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf')
   bb.setFromObject(m);
   m.position.set(DOOR.x - 0.16, 1.50 - bb.min.y, DOOR.z + DEPTH - 0.02 - bb.max.z);
   inner.add(m);
+  // things on the shelf: a shelf with nothing on it is a slab standing against a wall. The tin is the
+  // film's own object; the rest are the same kit at smaller sizes, which is what a shelf of odd tins
+  // looks like from four metres away.
+  tinReady.then(() => {
+    if (!TIN) return;
+    const sb = new THREE.Box3().setFromObject(m);
+    const top = sb.max.y, cx = (sb.min.x + sb.max.x) / 2, cz = (sb.min.z + sb.max.z) / 2;
+    const spots = [[-0.16, 1.0, 0.4], [0.02, 0.78, -0.3], [0.17, 0.62, 1.1]];
+    for (const [dx, k, ry] of spots) {
+      const o = TIN.clone(true);
+      o.scale.multiplyScalar(k * 0.85);
+      o.position.set(cx + dx, top, cz);
+      o.rotation.y = ry;
+      const ob = new THREE.Box3().setFromObject(o);
+      o.position.y = top - ob.min.y;
+      o.visible = false;                      // the shot state turns the room on
+      inner.add(o); doorPanes.push(o);
+    }
+  });
 }).catch(e => console.error('SHELF LOAD FAILED', e));
 // the lamp inside the room: close to the back wall so the falloff runs from the wall toward the door
 const LAMP_Y = 2.02, LAMP_Z = DOOR.z + DEPTH - 0.40;
