@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCharacter } from '/films/_shared/characters.js';
 
+console.log('MODULE START');
 const P = new URLSearchParams(location.search);
 const SCALE = Number(P.get('scale') || 1);
 const cv = document.getElementById('c');
@@ -1513,6 +1514,19 @@ function buildMirror() {
 // ran, window.READY never went true, and every harness that waits on READY sat there until it timed
 // out - so the runner reported "Waiting failed: 600000ms exceeded" instead of the error, and the
 // gate could not say what was wrong with the film. The failure now names itself.
+// WHICH LOAD IS PENDING. On runner 51798422591 the page never became ready inside four minutes and
+// said nothing: no rejection, no page error, no failed request. A loader that never settles is silent
+// by construction, so each group now says when it lands, and a watchdog names whatever is still out
+// after a minute. The check on the runner then reports a name instead of a clock.
+const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady };
+const LOADED = new Set();
+for (const k of Object.keys(LOADS)) LOADS[k].then(
+  () => { LOADED.add(k); console.log('LOADED ' + k); },
+  (e) => { console.log('LOAD REJECTED ' + k + ': ' + ((e && e.stack) || e)); });
+setTimeout(() => {
+  const pend = Object.keys(LOADS).filter(k => !LOADED.has(k));
+  if (pend.length) console.log('STILL PENDING after 60s: ' + pend.join(','));
+}, 60000);
 Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
   buildSternLamps();
   window.SUNKEN = buildSunkenTown();
