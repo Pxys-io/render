@@ -1040,12 +1040,15 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   const wb = new THREE.Box3().setFromObject(m);
   const cx = (wb.min.x + wb.max.x) / 2, cz = (wb.min.z + wb.max.z) / 2;
   TIN_PAPERS = new THREE.Group(); TIN_PAPERS.visible = false; scene.add(TIN_PAPERS);
-  const poses = [[-0.030, 0.0, 0.25], [0.004, 0.9, 0.030], [0.034, -0.5, -0.024],
-                 [-0.008, 2.1, -0.036], [0.026, 3.0, 0.012], [-0.034, 1.4, -0.008]];
-  for (const [dx, ry, dz] of poses) {
-    const q = new THREE.Mesh(slip(0.038, 0.050), slipMat);
-    q.position.set(cx + dx, wb.min.y + 0.020, cz + dz);
-    q.rotation.set(-Math.PI / 2 + 0.22, ry, 0.10);
+  // from a camera at the rim the inside of the tin is not the read, and a slip placed inside it was
+  // landing on the deck instead. The shot is the tin in profile with one slip standing proud. So the
+  // inside poses are gone and the proud slip is the only paper in the shot.
+  // and one stands proud of the rim, leaning out: from a camera at the rim that paper corner is the
+  // whole read - a name tin with a slip in it - and it does not depend on seeing what is in the tin
+  {
+    const q = new THREE.Mesh(slip(0.042, 0.058), slipMat);
+    q.position.set(cx + 0.022, wb.max.y + 0.012, cz - 0.010);
+    q.rotation.set(-1.12, 0.55, 0.30);
     q.castShadow = true; q.receiveShadow = true;
     TIN_PAPERS.add(q);
   }
@@ -1465,7 +1468,9 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // once per frame and the lamps would climb until the harbour was white. Every value below is set, not
 // adjusted, so the same state applied twice is the same picture.
 function applyState(name = STATE) {
-  const night = name === 'night';
+  // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
+  // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
+  const night = name === 'night' || name === 'tin';
   if (sky.material) sky.material.color.setHex(night ? 0x1a2436 : 0xffffff);
   scene.background.setHex(night ? 0x060a12 : 0x22304a);
   dusk.intensity = night ? 0.10 : 1.35;
