@@ -22,11 +22,13 @@ const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
 await page.setViewport({width:270, height:480, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + PAGE), {waitUntil:'domcontentloaded', timeout:120000});
+await page.goto('http://127.0.0.1:8671' + (PAGE.startsWith('/') ? PAGE : '/' + PAGE), {waitUntil:'domcontentloaded', timeout:300000});
 // the page takes 90 s to become ready on a loaded machine and the runner is no faster: two
-// minutes was too short and the check failed on its own impatience rather than on the film
+// minutes was too short and the check failed on its own impatience rather than on the film. Five
+// minutes was also too short while it ran beside 96 shards; now it runs alone, with ten, so if it
+// still cannot load the page the fault is in the page and not in the machine's load.
 const t0 = Date.now();
-await page.waitForFunction('window.READY===true', {timeout:300000});
+await page.waitForFunction('window.READY===true', {timeout:600000});
 console.log('page ready in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 const tlObj = JSON.parse(fs.readFileSync(TL, 'utf8'));
 const shots = tlObj.shots;

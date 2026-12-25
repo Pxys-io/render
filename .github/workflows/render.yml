@@ -106,11 +106,13 @@ jobs:
   preflight:
     needs: [setup, gate]
     runs-on: ubuntu-latest
-    # A CHECK THAT CANNOT RUN MUST NOT STOP THE FILM. The page's load time on a runner varies between
-    # ninety seconds and something over five minutes on identical inputs, so this job is a coin toss;
-    # it reports what it found and the shards, which load the same page and have always managed it,
-    # carry the film. The blank check still runs inside the render, on the frames themselves.
-    continue-on-error: true
+    # A GATE THAT REPORTS AND DOES NOT BLOCK IS WORSE THAN NO GATE. This job used to be
+    # continue-on-error, and it timed out on three consecutive renders without anyone noticing: the
+    # one check that catches a dead shot before the shards fan out was off and the films went out
+    # anyway. It now runs alone, before the shards exist, so nothing is competing with it for the
+    # machine, and frames waits on it, so a shot that draws nothing stops the render instead of
+    # costing four hours of shards first.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -124,7 +126,7 @@ jobs:
         run: node tools/preflight-blank.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}"
 
   frames:
-    needs: [setup, gate]
+    needs: [setup, gate, preflight]
     name: frames ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
