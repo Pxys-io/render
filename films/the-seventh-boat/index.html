@@ -596,7 +596,9 @@ function updatePeople() {
   // the quay pair belong to the quayMedium view and nowhere else. Left visible, they stand on the
   // quay in every harbour view, and in this film one of them is the mother, who is inside the room.
   const rigNow = (window.__rigName || '');
-  PEOPLE.visible = rigNow === 'quayMedium' && cam.position.distanceTo(PEOPLE_FOCUS) < 11;
+  // the two figures only stood in front of one rig, so the rig named figureTest - the one whose shots
+  // are declared as people - drew no people at all. It draws them now, at the same distance limit.
+  PEOPLE.visible = (rigNow === 'quayMedium' || rigNow === 'figureTest') && cam.position.distanceTo(PEOPLE_FOCUS) < 11;
 }
 setInterval(updatePeople, 100);
 
@@ -942,7 +944,11 @@ const RIGS = [
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
   { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55, room: true },
   { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
-  { name: 'figureTest',  subj: 'people', p: [ 2.40, 3.05, 10.90], look: [ 2.40, 2.50,  8.90], fov: 46 },
+  // MOVED OUT OF THE ROOM. This rig stood at z 10.90, inside the four-by-three-and-a-half-metre room
+  // built for line 7 (x 0.40..4.40, z 7.85..11.35), so all four of its shots were a cream plaster wall
+  // filling the frame. It now stands on the quay in front of the room, looking across at the two
+  // figures with the water and the boats behind them.
+  { name: 'figureTest',  subj: 'people', p: [ 2.40, 2.70,  7.40], look: [-1.60, 2.05,  4.60], fov: 46 },
   // the four views that take the harbour from four to eight: a view is a camera position and a
   // framing, and the pace of every film in this location is set by how many of them exist
   { name: 'harbourLow',  subj: 'quay',   p: [-2.00, 1.05, -3.00], look: [ 1.00, 2.20,  6.00], fov: 44 },
