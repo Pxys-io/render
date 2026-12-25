@@ -187,10 +187,14 @@
   },
   {
    "line": 21,
-   "rigs": null,
-   "set": "missing",
-   "reason": "the wall at night and the lamps going out: a state of the quay, counting as he speaks",
-   "move": "pan"
+   "rigs": [
+    "nightWall"
+   ],
+   "set": "built",
+   "reason": "he stands on the wall and counts the lamps going out: the harbour at night with the boats in a line and their stern lamps dying one at a time across the shot",
+   "move": "pan",
+   "hold": true,
+   "state": "night"
   },
   {
    "line": 22,

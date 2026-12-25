@@ -930,6 +930,7 @@ const RIGS = [
   // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
   // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
   // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
+  { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
   { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
   { name: 'aerialRoofs', subj: 'air',    p: [ -7.00, 12.0,  -2.0], look: [ 2.00, 1.50,  5.00], fov: 40 },
@@ -1161,6 +1162,19 @@ function renderAt(t) {
   }
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
+  // a shot can carry a state: dusk is the film, night is the line where he counts the lamps
+  applyState(sh && sh.state === 'night' ? 'night' : STATE);
+  // LINE 21: he counts the lamps going out, so they go out, one at a time, across the shot. This is the
+  // line's whole picture and it is why it is a state and not a camera move.
+  if (STERN.length) {
+    const n = STERN.length;
+    STERN.forEach((st, i) => {
+      const out = st.forcedOut || (sh && sh.line === 21 && u >= 0.06 + 0.80 * (i / Math.max(1, n - 1)));
+      if (st.light) st.light.visible = !out;
+      if (st.obj) st.obj.visible = !out;
+      if (st.glow) st.glow.visible = !out;
+    });
+  }
   updatePeople();
   poseFigures(t, sh);
   cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
@@ -1182,6 +1196,7 @@ const _render = renderer.render.bind(renderer);
 renderer.render = (sc, c) => { updatePeople(); _render(sc, c); };
 
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
+window.APPLY_STATE = applyState;   // so a still harness can put the harbour at night without a timeline
 window.renderAt = renderAt;
 // one lantern model, cloned into every stern: the glow on the water always has the thing that
 // makes it, and it is the same CC0 lantern that stands on the quay
@@ -1198,7 +1213,7 @@ function buildSternLamps() {
     scene.add(L); scene.add(light);
     const glow = glowSprite(ship.userData.moored ? 1.15 : 0.75);
     scene.add(glow);
-    STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y });
+    STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y, baseI: light.intensity, forcedOut: false });
   }
 }
 // ---------------------------------------------------------------- the states
@@ -1206,25 +1221,26 @@ function buildSternLamps() {
 // not a second page: dusk is the default, night is the same harbour with the sky down and the lamps
 // carrying the picture, and six lamps is the night with one stern lamp out.
 const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
-function applyState() {
-  if (STATE !== 'night') return;
-  if (sky.material) sky.material.color.setHex(0x1a2436);
-  scene.background.setHex(0x060a12);
-  dusk.intensity = 0.10; townFill.intensity = 0.30; edgeFill.intensity = 0.14;
-  renderer.toneMappingExposure = 1.20;
+// ABSOLUTE, NOT ACCUMULATING. This used to multiply the stern lamps by 1.5 every time it ran, which is
+// fine for a page flag set once at load and fatal for a state a shot carries, because renderAt runs it
+// once per frame and the lamps would climb until the harbour was white. Every value below is set, not
+// adjusted, so the same state applied twice is the same picture.
+function applyState(name = STATE) {
+  const night = name === 'night';
+  if (sky.material) sky.material.color.setHex(night ? 0x1a2436 : 0xffffff);
+  scene.background.setHex(night ? 0x060a12 : 0x22304a);
+  dusk.intensity = night ? 0.10 : 1.35;
+  townFill.intensity = night ? 0.30 : 1.15;
+  edgeFill.intensity = night ? 0.14 : 0.55;
+  renderer.toneMappingExposure = night ? 1.20 : 1.06;
   // the water takes its brightness from the environment map, which is still the dusk sky: at night the
   // harbour turned into a sheet of silver. The env is what has to come down, not the lamps.
-  waterMat.envMapIntensity = 0.28;
-  waterMat.color.setHex(0x0b1622);
+  waterMat.envMapIntensity = night ? 0.28 : 1.05;
+  waterMat.color.setHex(night ? 0x0b1622 : 0x243544);
   waterMat.needsUpdate = true;
-  for (const st of STERN) { if (st.light) st.light.intensity *= 1.5; }
+  for (const st of STERN) if (st.light) st.light.intensity = st.baseI * (night ? 1.5 : 1.0);
   // one boat short: the stern lamp out, which is the whole of "six lamps"
-  if (/sixlamp/.test(location.search) && STERN.length > 3) {
-    const out = STERN[3];
-    if (out.obj) out.obj.visible = false;
-    if (out.light) out.light.visible = false;
-    if (out.glow) out.glow.visible = false;
-  }
+  if (/sixlamp/.test(location.search) && STERN.length > 3) STERN[3].forcedOut = true;
 }
 function buildMirror() {
   const M = new THREE.Group(); M.name = 'mirror'; M.visible = false;

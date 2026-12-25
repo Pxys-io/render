@@ -48,6 +48,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     const wtr = S.scene.getObjectByName('water');
     if (wtr) { wtr.material.transparent = !!(rig.mirror||rig.sunken); wtr.material.opacity = rig.mirror ? 0.52 : (rig.sunken ? 0.85 : 1);
       wtr.material.side = rig.sunken ? S.THREE.DoubleSide : S.THREE.FrontSide; wtr.material.needsUpdate = true; }
+    if (rig.night && window.APPLY_STATE) window.APPLY_STATE('night');
     if (window.CURTAIN_FILL) window.CURTAIN_FILL.visible = !!rig.fill;
     if (rig.reach && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
       const a = window.HOUSE.mum.arms[0], b = window.HOUSE.mum.arms[1];
