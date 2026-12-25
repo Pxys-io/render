@@ -1101,8 +1101,15 @@ function renderAt(t) {
     const d = from + span * ease;
     camP = [rig.p[0] + dir.x * d, rig.p[1] + dir.y * d, rig.p[2] + dir.z * d];
   } else if (mv === 'pan') {
-    // a pan is the camera turning, not the subject sliding: the eye sweeps and the frame stays level
-    const a = (ease - 0.5) * 0.30 * sizeK;               // radians, about 17 degrees total at full size
+    // A PAN IS THE CAMERA TURNING, NOT THE SUBJECT SLIDING, AND IT IS SLOW. He watched the shipped cut
+    // and the pans made him dizzy: a 22 degree sweep in a 1.4 s shot crosses more than the full width of
+    // a portrait frame, which is 80% of the frame per second. The rule is a quarter of the frame width
+    // per second and no more, worked out from the shot's own lens and length, and a pan that would need
+    // more than that is not a faster pan, it is a shorter one. This holds for every film.
+    const hfov = 2 * Math.atan(Math.tan((fov * Math.PI / 180) / 2) * (1080 / 1920)) * 180 / Math.PI;
+    const maxTotal = 0.25 * hfov * (sh && sh.dur ? sh.dur : 1.5);        // degrees at 25% of frame per second
+    const want = 0.15 * sizeK * 180 / Math.PI;                            // half the old sweep, in degrees
+    const a = ((ease - 0.5) * Math.min(want, maxTotal)) * Math.PI / 180;
     const ca = Math.cos(a), sa = Math.sin(a);
     const vx = rig.look[0] - rig.p[0], vz = rig.look[2] - rig.p[2];
     lookAt = [rig.p[0] + vx * ca - vz * sa, rig.look[1], rig.p[2] + vx * sa + vz * ca];
@@ -1138,7 +1145,7 @@ let TL = null;
 // a check must be able to test the timeline it was given, not whichever one the page happened to
 // fetch: a preflight that measures a different cut than the one named is worse than no preflight
 window.__setTimeline = (o) => { TL = o; };
-fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; }).catch(() => { TL = null; });
+fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
 
 // every render decides the people's visibility from the camera that is about to draw them: a

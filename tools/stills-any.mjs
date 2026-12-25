@@ -21,10 +21,27 @@ page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE:', m.text()); });
 await page.goto('http://127.0.0.1:8660' + PAGE, {waitUntil:'domcontentloaded', timeout:120000});
 await page.waitForFunction('window.READY===true', {timeout:120000});
+await page.waitForFunction('window.TIMELINE || window.READY===true', {timeout:120000}).catch(() => {});
+await new Promise(r => setTimeout(r, 1500));   // the timeline fetch lands after READY, and a still taken
+                                              // before it is a still of no shot at all
 fs.mkdirSync(OUT, {recursive:true});
 for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
   const s = await page.evaluate((rig) => {
     const S = window.SCENE, T3 = S.THREE, c = S.cam;
+    // a still at a timeline time comes out of the film's own renderer, moves and states included: a
+    // frame from the harness is not the film's frame, and a still sent on must be the film's own
+    if (typeof rig.t === 'number' && window.renderAt) {
+      if (!window.TIMELINE) return { s: '', w: 0, h: 0, mean: -1, sd: -1, mx: -1, err: 'timeline not loaded' };
+      window.renderAt(rig.t);
+      const g0 = S.renderer.getContext(), w0 = g0.drawingBufferWidth, h0 = g0.drawingBufferHeight;
+      const px0 = new Uint8Array(w0*h0*4); g0.readPixels(0,0,w0,h0,g0.RGBA,g0.UNSIGNED_BYTE,px0);
+      let str0=''; const C0=0x8000;
+      for (let k=0;k<px0.length;k+=C0) str0 += String.fromCharCode.apply(null, px0.subarray(k,k+C0));
+      let sum0=0,sum20=0,n0=0,mx0=0;
+      for (let k=0;k<px0.length;k+=4*13){ const v=(px0[k]+px0[k+1]+px0[k+2])/3; sum0+=v; sum20+=v*v; n0++; if(v>mx0)mx0=v; }
+      const m0=sum0/n0;
+      return { s: btoa(str0), w: w0, h: h0, mean:+m0.toFixed(1), sd:+Math.sqrt(Math.max(0,sum20/n0-m0*m0)).toFixed(1), mx: mx0 };
+    }
     if (rig.mirror && window.mirrorCamera) { const m = window.mirrorCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
     if (rig.sunken && window.sunkenCamera) { const m = window.sunkenCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
     if (window.MIRROR) window.MIRROR.visible = !!rig.mirror;

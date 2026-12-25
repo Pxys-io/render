@@ -78,3 +78,16 @@ the house interior had 3, one of which is a test rig and not a film view.
 
 Two locations are short of it and both come before the boathouse, the waterline and the mirror:
 harbour 4 -> 8 (40-60 min), house 3 -> 8 (50-75 min).
+
+## Film rules that outlive any one film
+
+**Pans are slow.** A pan crosses no more than a quarter of the frame width per second, and the cap is
+computed from the shot's own lens and length rather than set by hand:
+
+    hfov      = 2 * atan(tan(fov/2) * 1080/1920)          # portrait, so the width is the narrow axis
+    maxTotal  = 0.25 * hfov * duration                    # degrees
+    sweep     = min(0.15 * sizeK, maxTotal)               # degrees, and never more than the cap
+
+A pan that would need more travel than the cap allows is a shorter pan, not a faster one; if a shot needs
+to cover more than the cap, it gets split or becomes a push. This is a standing rule for every film,
+because the owner gets motion sick from a fast pan and said so after watching The Seventh Boat.
