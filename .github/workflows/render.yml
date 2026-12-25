@@ -249,9 +249,16 @@ jobs:
       # duration, same encode settings, minus the burn.
       - name: Encode the clean master
         run: |
+          # THE PICTURE DECIDES THE LENGTH, NOT THE AUDIO. This used -shortest, which ends the file at
+          # whichever stream is shorter. On run 51812336375 the voice mix measured 136.04 s and 3265
+          # frames need 136.0417 s, so -shortest dropped the last frame and the frame-count check
+          # failed the render at 91.8 MB with everything else correct. -t at the picture length keeps
+          # every frame and pads the audio with silence if the mix runs short.
+          DUR=$(awk "BEGIN{printf \"%.6f\", $TOTAL_FRAMES/24}")
+          echo "picture: $TOTAL_FRAMES frames = $DUR s"
           ffmpeg -y -framerate 24 -i frames/f_%05d.png -i "${{ needs.setup.outputs.voice_mix }}" \
             -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -shortest "${{ needs.setup.outputs.output }}"
+            -c:a aac -b:a 160k -movflags +faststart -frames:v $TOTAL_FRAMES -t "$DUR" "${{ needs.setup.outputs.output }}"
           ls -lh "${{ needs.setup.outputs.output }}"
 
       # the cut has to describe itself before it can be called encoded
