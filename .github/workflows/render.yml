@@ -119,7 +119,7 @@ jobs:
     # anyway. It now runs alone, before the shards exist, so nothing is competing with it for the
     # machine, and frames waits on it, so a shot that draws nothing stops the render instead of
     # costing four hours of shards first.
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
