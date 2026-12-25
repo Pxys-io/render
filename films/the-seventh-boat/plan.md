@@ -123,3 +123,26 @@ Three changes got there:
 The composition still carries a dark bollard at the left edge and the shadowed deck across the lower
 third. Neither is a fault: the post is what puts the coping in a quay rather than on a table, and the
 deck grounds the frame.
+
+## 25 Dec: what the room broke, and what the encode did
+
+The room built for line 7 is four metres by three and a half at x 2.40, z 9.60, so it spans
+x 0.40..4.40 and z 7.85..11.35. Four rigs have their camera inside that box: houseIn, curtain and
+curtainOpen, which are the room's window shots and are meant to be there, and figureTest, which was
+not. Its four shots - 6, 26, 44 and 65 - were a cream plaster wall filling the frame.
+
+The shards' notflat check caught it on frames 01199 and 01200 (YMIN 218, YMAX 241, YAVG 235, span 22)
+and compose was skipped. That is the first time that check has caught anything on CI. It only samples
+the first and last frame of each shard, so the other three dead shots would have shipped.
+
+Fixed: figureTest moved to [2.40, 2.70, 7.40] looking at [-1.60, 2.05, 4.60], on the quay in front of
+the room with the two figures and the water behind. It also drew no people at all - visibility was
+gated to quayMedium - so it does now.
+
+The encode dropped the last frame on the next run: -shortest ends the file at the shorter stream, and
+the voice mix is 136.04 s against 3265 frames needing 136.041667 s. The encode is now bounded by -t at
+frames/24, and the master verified at 3265 frames, 136.041667 s, 1080x1920.
+
+Open for the next cut: tinInsert is used twice. Shot 24 carries the `tin` state and shows the tin;
+shot 63, the reprise at 128.01 s, had no state and played the same camera over an empty coping. Its
+state is now set in the timeline. The characters are still boxes with flat faces and slab hair.

@@ -3304,7 +3304,7 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "state": null,
+   "state": "tin",
    "fov": 44,
    "push": 0.6
   },
