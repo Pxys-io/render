@@ -1084,6 +1084,31 @@ const fishReady = loadGLTF('/films/the-first-fish/icedbox.glb').then((g) => {
   return true;
 }).catch(e => { console.error('FISHBOX LOAD FAILED', e); return false; });
 
+// THE FISH. CC0, Quaternius "Dead Mackerel" via poly.pizza/m/SRIt9gKM5j, Public Domain,
+// model at static.poly.pizza/748aac9b-a207-4894-8119-5c97125e3220.glb, 44 KB, one mesh, no rig.
+// A fish that is already lying down: one on the ice in the box, one on the stones beside it.
+let FISH_STONE = null, FISH_ICE = null;
+const putFish = (len, pos, rotY, tilt, tag) => loadGLTF('/films/the-first-fish/mackerel.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3());
+  m.scale.setScalar(len / Math.max(sz.x, sz.y, sz.z));
+  const grp = new THREE.Group();
+  m.rotation.set(tilt, 0, 0);
+  grp.add(m);
+  const b2 = new THREE.Box3().setFromObject(grp);
+  grp.position.set(pos[0] - (b2.min.x + b2.max.x) / 2, pos[1] - b2.min.y, pos[2] - (b2.min.z + b2.max.z) / 2);
+  grp.rotation.y = rotY;
+  scene.add(grp);
+  const b3 = new THREE.Box3().setFromObject(grp), s3 = b3.getSize(new THREE.Vector3());
+  console.log('FISH ' + tag + ' ' + s3.x.toFixed(2) + ' x ' + s3.y.toFixed(2) + ' x ' + s3.z.toFixed(2) + ' m at y ' + b3.min.y.toFixed(2));
+  return grp;
+}).catch(e => { console.error('FISH LOAD FAILED ' + tag, e); return null; });
+const mackerelReady = Promise.all([
+  putFish(0.38, [1.35, 1.60, 2.90], 0.55, 0, 'stone').then(m => { FISH_STONE = m; window.FISH_STONE = m; }),
+  putFish(0.32, [0.58, 1.72, 3.20], -0.35, 0, 'ice').then(m => { FISH_ICE = m; window.FISH_ICE = m; })
+]).then(() => true);
+
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
 // 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
 // the small metal box the line is about. It sits on the boathouse threshold with the lit doorway

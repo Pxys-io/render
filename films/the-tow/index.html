@@ -567,6 +567,14 @@ dusk.shadow.camera.left = -30; dusk.shadow.camera.right = 30;
 dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
 dusk.shadow.camera.far = 120;
 scene.add(dusk); scene.add(dusk.target);
+// THE TOW SHOTS ARE LIT TOO DARK. The pair sits outside the harbour's lamps, so at night the water and
+// the tow line read only by squinting - measured: the raised three-quarter frame has a mean of 11.3
+// against 28.9 for the rest of the cut. One cool key, off everywhere else and on only for the shots that
+// carry the two hulls, lights the sterns and the line without lifting the whole film.
+const moonKey = new THREE.DirectionalLight(0xbcd2ee, 0.0);
+moonKey.position.set(-14, 12, 6); moonKey.target.position.set(-4.0, 1.0, -10.0);
+scene.add(moonKey); scene.add(moonKey.target);
+window.MOON_KEY = moonKey;
 
 // A FILL FROM THE CAMERA SIDE. A floor value on the material keeps a black out of the picture and
 // flattens every surface above it to the same number, which is worse: a figure whose near side and far
@@ -1518,6 +1526,7 @@ function renderAt(t) {
   // the people exist only inside the distance at which a person is a person
   // a shot can carry a state: dusk is the film, night is the line where he counts the lamps
   applyState(sh && sh.state === 'night' ? 'night' : STATE);
+  moonKey.intensity = (sh && sh.state === 'towlight') ? 1.30 : 0.0;   // the two-hull shots only
   // LINE 21: he counts the lamps going out, so they go out, one at a time, across the shot. This is the
   // line's whole picture and it is why it is a state and not a camera move.
   if (STERN.length) {
