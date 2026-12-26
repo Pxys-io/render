@@ -1,0 +1,107 @@
+[
+ {
+  "beat": "tw_rule",
+  "dur": 8.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_mouth",
+  "dur": 6.0,
+  "subject": "street"
+ },
+ {
+  "beat": "tw_engine",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_drift",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_tow",
+  "dur": 9.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_silence",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_berth",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_shame",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_years",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_point",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_go",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_line",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_quiet",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_back",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_same",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_mooring",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_knew",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_dignity",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "tw_eleven",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_hope",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "tw_last",
+  "dur": 6.0,
+  "subject": "narrator"
+ }
+]
