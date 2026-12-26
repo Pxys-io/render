@@ -25,7 +25,7 @@ await new Promise(r => server.listen(8671, r));
 const browser = await puppeteer.launch({headless:'new', protocolTimeout: 600000, args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
 const page = await browser.newPage();
 // small: the question is whether anything drew, not what it looks like
-await page.setViewport({width:270, height:480, deviceScaleFactor:1});
+await page.setViewport({width:180, height:320, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 page.on('error', e => console.log('PAGE CRASHED: ' + (e && e.message)));   // a dead tab is not a slow page
 // ATTACHED BEFORE THE NAVIGATION. These were registered after page.goto, so the module's own output -
@@ -71,22 +71,26 @@ const grab = (t) => page.evaluate((tt) => {
   for (let k=0;k<px.length;k+=4){ const v=px[k]*0.299+px[k+1]*0.587+px[k+2]*0.114; sum+=v; n++; if(v>mx)mx=v; out.push(v); }
   return { mean:+(sum/n).toFixed(1), max:+mx.toFixed(1), px: out };
 }, t);
+// ONE FRAME PER SHOT, BECAUSE THE SHARDS MEASURE MOTION ON THE REAL FRAMES. This used to grab three
+// frames per shot to prove each one moved, which is 204 full-scene renders on a runner: on 26 Dec the
+// page was ready in 5.2 s and the loop was still going when the job's 40-minute timeout killed it. The
+// compose job already measures motion across every shot from the frames the shards drew, so the only
+// question left here is the one nothing else asks - does this shot draw anything at all.
 const moves = [];
+let done = 0;
 for (const sh of shots) {
   const t = sh.start + sh.dur * 0.5;
   const m = await grab(t);
   if (m.mean < THRESH) { bad.push({ i: sh.i, t: +t.toFixed(2), rig: sh.rigName, mean: m.mean, max: m.max }); console.log('  BLANK', sh.i, t.toFixed(2)+'s', sh.rigName, 'mean', m.mean, 'max', m.max); }
-  const a = await grab(sh.start + 0.04), b = await grab(sh.end - 0.04);
-  let d = 0; const n2 = Math.min(a.px.length, b.px.length);
-  for (let i = 0; i < n2; i++) d += Math.abs(a.px[i] - b.px[i]);
-  moves.push({ i: sh.i, line: sh.line, rig: sh.rigName, move: sh.move || null, dur: +sh.dur.toFixed(2), mad: +(d / n2).toFixed(2) });
+  moves.push({ i: sh.i, line: sh.line, rig: sh.rigName, move: sh.move || null, dur: +sh.dur.toFixed(2), mad: null });
+  if (++done % 10 === 0) console.log('  checked ' + done + '/' + shots.length);
 }
 await browser.close(); server.close();
 // motion: every shot has to move, and the film's moves must not all be the same size
-const mads = moves.map(m => m.mad).sort((x, y) => x - y);
+const mads = moves.map(m => m.mad).filter(v => typeof v === 'number').sort((x, y) => x - y);
 const med = mads[Math.floor(mads.length / 2)] ?? 0;
-const still = moves.filter(m => m.mad < 2);
-console.log(`motion: ${moves.length} shots, median ${med.toFixed(2)}, min ${(mads[0] ?? 0).toFixed(2)}, max ${(mads[mads.length-1] ?? 0).toFixed(2)}, under 2.0: ${still.length}`);
+const still = moves.filter(m => typeof m.mad === 'number' && m.mad < 2);
+if (mads.length) console.log(`motion: ${mads.length} shots measured, median ${med.toFixed(2)}, min ${(mads[0] ?? 0).toFixed(2)}, max ${(mads[mads.length-1] ?? 0).toFixed(2)}, under 2.0: ${still.length}`);
 if (still.length) console.log('  still shots: ' + JSON.stringify(still.map(m => ({ i: m.i, rig: m.rig, move: m.move, mad: m.mad }))));
 const MOTION_MIN = Number(process.env.MOTION_MIN || 0);
 const MOTION_MEDIAN = Number(process.env.MOTION_MEDIAN || 0);
