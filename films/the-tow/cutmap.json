@@ -1,0 +1,302 @@
+{
+ "note": "Which rig carries which narration line, and WHY. The reason is a reason for the camera, not a restatement of the shot. Lines 9 and 20 are the same composition by design: the second silence is the first with the men changed, and it is the only place the film explains itself.",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the rule is about the harbour as a whole, so the first shot is the whole harbour: a town of boats is the only way the listener believes nobody comes in alone",
+   "move": "pan"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "the promise gets the line of hulls, because a rule about coming in is a rule about what is out there",
+   "move": "push"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "quayRun"
+   ],
+   "set": "built",
+   "reason": "nobody asks - so the camera slides along the quay past men who are not asking, and the rule is a habit, not a scene",
+   "move": "truck"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "towPair"
+   ],
+   "set": "built",
+   "reason": "the film drops to the water here: a hull's planking and the sea is where a boy of fourteen actually is",
+   "move": "push"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "mouthWater"
+   ],
+   "set": "built",
+   "reason": "drifting out is the mouth getting further and wider, so the camera lets go of the boats",
+   "move": "pull"
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "ownBow"
+   ],
+   "set": "built",
+   "reason": "the oars make no difference, and the shot is over the bow at the water that is not going past",
+   "move": "pan"
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "mouthWater"
+   ],
+   "set": "built",
+   "reason": "the stranger arrives from the mouth, so the mouth tightens on her instead of opening",
+   "move": "push"
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "towRope"
+   ],
+   "set": "built",
+   "reason": "the line is thrown and made fast: the frame breathes on the bow and its anchor rather than cutting away, because the rope is the thing that happens",
+   "move": "lens"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "towStern"
+   ],
+   "set": "built",
+   "reason": "THE FIRST SILENCE: the man's back, half turned, and the camera pulls off him because he is not going to turn round",
+   "move": "pull"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "berthLow"
+   ],
+   "set": "built",
+   "reason": "put on their own berth and he goes back out - the quay from the water, sliding as the hulls settle",
+   "move": "truck"
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "the uncle does not thank him, and the two of them are in one frame with the water behind them",
+   "move": "pull"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "the shame is the boy alone, so the camera closes on him and nobody else is in it",
+   "move": "push"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "bowFigure"
+   ],
+   "set": "built",
+   "reason": "what being towed is - a man seeing you cannot do a thing - gets the carved face at the bow, which is a face looking at you and not a man",
+   "move": "lens"
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "twenty years is the harbour from above, because it is the only way to show time passing in one place",
+   "move": "drone"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "ownBow"
+   ],
+   "set": "built",
+   "reason": "he has a boat of his own now: over his bow, the water going past under him",
+   "move": "pan"
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "mouthWater"
+   ],
+   "set": "built",
+   "reason": "the boat in trouble off the point, seen from the water he is now on",
+   "move": "push"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "boatStern"
+   ],
+   "set": "built",
+   "reason": "her engine is going and she is not: her stern, and the water behind it that is not moving",
+   "move": "pull"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "ownBow"
+   ],
+   "set": "built",
+   "reason": "he goes out for her - the bow comes round and the frame goes with it",
+   "move": "push"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "towRope"
+   ],
+   "set": "built",
+   "reason": "the second line, thrown and made fast, framed exactly as the first was, because it is the same act",
+   "move": "lens"
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "towStern"
+   ],
+   "set": "built",
+   "reason": "THE SECOND SILENCE, and it is shot 025 again: same height, same lens, same half-turned back, the narrator where the stranger was. pinned to the first silence's rig on purpose",
+   "move": "pull"
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "berthLow"
+   ],
+   "set": "built",
+   "reason": "he tows them in and puts them on a berth and goes back out, and the camera slides the same way it did at line 10",
+   "move": "truck"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "quayLamp"
+   ],
+   "set": "built",
+   "reason": "back at his own mooring: the lamp on the quay, and the camera lets go of him",
+   "move": "pull"
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "bowFigure"
+   ],
+   "set": "built",
+   "reason": "the man who towed him was not hard - the same carved face, and this time the film holds on it",
+   "move": "lens"
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "he kept quiet because the boy was fourteen and ashamed: the two of them again, closer",
+   "move": "push"
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "towStern"
+   ],
+   "set": "built",
+   "reason": "a word would have made it worse, and the shot is the back that does not turn",
+   "move": "pull"
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "towPair"
+   ],
+   "set": "built",
+   "reason": "the tow and the dignity: two hulls and the water between them, which is what was given",
+   "move": "pan"
+  },
+  {
+   "line": 27,
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "the other half of the tow, at the waterline where the rope comes out of the water",
+   "move": "lens"
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "quayRun"
+   ],
+   "set": "built",
+   "reason": "eleven boats since: the quay again, sliding, the years in the berths",
+   "move": "truck"
+  },
+  {
+   "line": 29,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "thanked for none of them and did not want to be: the quay and the men on it, letting go",
+   "move": "pull"
+  },
+  {
+   "line": 30,
+   "rigs": [
+    "ownBow"
+   ],
+   "set": "built",
+   "reason": "hoping his engine will go: his own bow, the morning water",
+   "move": "pan"
+  },
+  {
+   "line": 31,
+   "rigs": [
+    "boatStern"
+   ],
+   "set": "built",
+   "reason": "not because he wants help - the stern, the water, the engine he is not starting",
+   "move": "pull"
+  },
+  {
+   "line": 32,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "to be the boy for an hour: the figure again, and the camera closes on him",
+   "move": "push"
+  },
+  {
+   "line": 33,
+   "rigs": [
+    "mouthWater"
+   ],
+   "set": "built",
+   "reason": "the last line is the mouth and the water and the man, and the camera lifts off the water to leave him there",
+   "move": "drone"
+  }
+ ]
+}
