@@ -64,3 +64,17 @@ Measured on the result: 33 of 33 lines resolved, inter-line gaps median 0.32 s a
 0.081 - either a quieter read or a boundary that slipped; look at it in the cut. The aligner's own
 per-word measure reports 146 windows with no audio under them, which is the boat film's pre-fix
 level, not its 125; the line placement is what the captions ride on and that is right.
+
+## The water views, and the rope the set does not have
+
+Seven water rigs are in the page, each looked at as a frame before it was kept:
+`towPair` (a hull's planking filling the lower frame, masts and rigging above, sea to the horizon),
+`bowFigure` (a carved figurehead at eye height - the first attempt at a rope shot landed on it, and it
+is a view worth cutting to on its own), `towRope` (the bow and its anchor at water level, moonlit
+water to one side), `towStern`, `mouthWater`, `ownBow`, `berthLow`.
+
+**The set has no tow rope.** The film's central image is a line between two hulls and there is no such
+object in the kit or in the page: the only rope is the ships' own rigging, which is part of the hull
+model. The rule is no hand-modelled props, so this is named rather than built. The two ways forward
+are to use a rigging rope off a kit hull as the tow line, or to find a CC0 rope/line asset the way the
+tin was found. Both need a frame looked at before the cut is built on them.

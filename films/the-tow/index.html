@@ -944,7 +944,10 @@ const RIGS = [
   // filling the bottom of the frame. Anchored on the two nearest hulls of the line, at (-4.45, -0.10,
   // -9.1) and (-2.90, -0.10, -12.2), which is where a tow would happen.
   { name: 'towPair',   subj: 'boats', p: [-6.30, 1.05, -11.00], look: [-3.40, 0.85, -12.60], fov: 36 },
-  { name: 'towRope',   subj: 'line',  p: [-3.10, 0.62,  -9.60], look: [-3.20, 0.30, -12.00], fov: 44 },
+  // the frame this landed on was the hull's carved figurehead at eye height, which is a view worth
+  // cutting to and is not a rope. Kept as its own view, and the rope got a camera in the gap itself.
+  { name: 'bowFigure', subj: 'boats', p: [-3.10, 0.62,  -9.60], look: [-3.20, 0.30, -12.00], fov: 44 },
+  { name: 'towRope',   subj: 'line',  p: [-3.55, 0.45, -10.55], look: [-3.40, 0.32, -13.20], fov: 50 },
   { name: 'towStern',  subj: 'boats', p: [-4.90, 1.15,  -8.00], look: [-4.20, 1.30, -11.00], fov: 38 },
   { name: 'mouthWater',subj: 'mouth', p: [-3.00, 1.10, -12.00], look: [-1.00, 1.40, -24.00], fov: 40 },
   { name: 'ownBow',    subj: 'boats', p: [-3.10, 1.25, -11.00], look: [-2.90, 0.55, -17.00], fov: 46 },
