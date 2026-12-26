@@ -1059,6 +1059,50 @@ const coilReady = loadGLTF('/films/the-tow/assets/coil.glb').then((g) => {
   return true;
 }).catch(e => { console.error('COIL LOAD FAILED', e); return false; });
 
+// THE TOW LINE. CC0: Innerscene "3-strand and 8-plait rope samples", 4,545,608 bytes, three PNG
+// textures embedded, 112,846 vertices and 87,810 triangles across the file. The natural-fibre 3-strand
+// sample is 300 mm long and 16 mm across at real scale - a mooring line's diameter. Two samples sit
+// side by side, so the rope is the mesh with the highest ASPECT RATIO, not the widest box: the widest
+// box is the flat card between them, which rendered as a white sheet on the first attempt at this.
+// Placed as a chain of segments along a catenary, one asset gives the thrown line, the made-fast line
+// and the line dipping in the water. The rope is the kit piece; only its placement is ours.
+let ROPE = null, TOWLINE = null;
+const towlineReady = loadGLTF('/films/the-tow/assets/towline.glb').then((g) => {
+  let best = null;
+  g.scene.updateMatrixWorld(true);
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3());
+    const d = [sz.x, sz.y, sz.z].sort((a, b) => b - a);
+    const aspect = d[0] / Math.max(d[2], 1e-6);
+    if (!best || aspect > best.aspect) best = { o, d, aspect, axis: sz.x === d[0] ? 'x' : (sz.y === d[0] ? 'y' : 'z') };
+  });
+  ROPE = { geo: best.o.geometry, mat: best.o.material, len: best.d[0], axis: best.axis };
+  console.log('ROPE: aspect ' + best.aspect.toFixed(1) + ' to 1, ' + (best.d[0] * 1000).toFixed(0) + ' mm on ' + best.axis);
+  TOWLINE = towLine([-4.45, 1.05, -9.10], [-2.90, 0.85, -12.20], 0.55, 14);
+  return true;
+}).catch(e => { console.error('TOWLINE LOAD FAILED', e); return false; });
+
+function towLine(a, b, sag, N) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const grp = new THREE.Group();
+  const at = (t) => { const p = A.clone().lerp(B, t); p.y -= Math.sin(Math.PI * t) * sag; return p; };
+  const axis = new THREE.Vector3(ROPE.axis === 'x' ? 1 : 0, ROPE.axis === 'y' ? 1 : 0, ROPE.axis === 'z' ? 1 : 0);
+  for (let i = 0; i < N; i++) {
+    const p0 = at(i / N), p1 = at((i + 1) / N);
+    const seg = p1.clone().sub(p0), L = seg.length();
+    const m = new THREE.Mesh(ROPE.geo, ROPE.mat);
+    m.position.copy(p0).add(p1).multiplyScalar(0.5);
+    m.scale.setScalar(L / ROPE.len);
+    m.quaternion.setFromUnitVectors(axis, seg.clone().normalize());
+    m.castShadow = true; m.receiveShadow = true;
+    grp.add(m);
+  }
+  scene.add(grp);
+  return grp;
+}
+window.towLine = (a, b, sag, n) => towLine(a, b, sag, n || 14);
+
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
 // 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
 // the small metal box the line is about. It sits on the boathouse threshold with the lit doorway

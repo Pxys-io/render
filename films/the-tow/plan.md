@@ -155,3 +155,18 @@ the top of the frame rather than a line between two hulls. Not usable at this bu
 
 Per main: stopped there rather than spending a third search. The line waits on the Innerscene
 3-strand sample, which he is fetching. The coil stays in (600655c).
+
+## The line, 27 Dec: placed and judged
+
+Innerscene "3-strand and 8-plait rope samples", CC0, 4,545,608 bytes with three PNG textures embedded,
+112,846 vertices and 87,810 triangles. The mesh with the highest aspect ratio is the natural-fibre
+3-strand sample, 300 mm long and 16 mm across; the widest bounding box in the file is the flat card
+between the two samples, which is what the first attempt at this placed.
+
+Placed as a chain of 14 segments along a catenary from the towing boat's stern to the towed boat's bow,
+3.3 m apart with 0.55 m of sag. **It reads as a line under load**: the twist is legible, the diameter
+holds, the sag reads as weight, and it does not read as rigging or as a cable.
+
+Not yet judged in context: the close frame has the line running out of shot with no second hull in it,
+and the wide frame has both sterns with the line lost in the dark between them. The tow shots need the
+two hulls closer together or a rig that holds the gap - a framing pass, not an asset pass.
