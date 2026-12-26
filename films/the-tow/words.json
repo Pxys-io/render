@@ -1,0 +1,2619 @@
+{
+ "audio": "films/the-tow/voice_synth.wav",
+ "duration": 149.52,
+ "lines": [
+  {
+   "i": 0,
+   "text": "No boat comes into our harbour alone.",
+   "start": 0.547,
+   "end": 2.877,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "No",
+     "start": 0.547,
+     "end": 0.719,
+     "dur": 0.173
+    },
+    {
+     "text": "boat",
+     "start": 0.719,
+     "end": 0.779,
+     "dur": 0.06
+    },
+    {
+     "text": "comes",
+     "start": 0.779,
+     "end": 1.227,
+     "dur": 0.448
+    },
+    {
+     "text": "into",
+     "start": 1.227,
+     "end": 1.692,
+     "dur": 0.465
+    },
+    {
+     "text": "our",
+     "start": 1.692,
+     "end": 1.755,
+     "dur": 0.063
+    },
+    {
+     "text": "harbour",
+     "start": 1.755,
+     "end": 1.85,
+     "dur": 0.095
+    },
+    {
+     "text": "alone.",
+     "start": 1.85,
+     "end": 2.877,
+     "dur": 1.027
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "If yours cannot make it, somebody comes out for you.",
+   "start": 4.468,
+   "end": 6.918,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "If",
+     "start": 4.468,
+     "end": 4.648,
+     "dur": 0.18
+    },
+    {
+     "text": "yours",
+     "start": 4.648,
+     "end": 4.888,
+     "dur": 0.24
+    },
+    {
+     "text": "cannot",
+     "start": 4.888,
+     "end": 5.028,
+     "dur": 0.14
+    },
+    {
+     "text": "make",
+     "start": 5.028,
+     "end": 5.088,
+     "dur": 0.06
+    },
+    {
+     "text": "it,",
+     "start": 5.088,
+     "end": 5.583,
+     "dur": 0.495
+    },
+    {
+     "text": "somebody",
+     "start": 5.583,
+     "end": 5.945,
+     "dur": 0.363
+    },
+    {
+     "text": "comes",
+     "start": 5.945,
+     "end": 6.165,
+     "dur": 0.22
+    },
+    {
+     "text": "out",
+     "start": 6.165,
+     "end": 6.405,
+     "dur": 0.24
+    },
+    {
+     "text": "for",
+     "start": 6.405,
+     "end": 6.685,
+     "dur": 0.28
+    },
+    {
+     "text": "you.",
+     "start": 6.685,
+     "end": 6.918,
+     "dur": 0.232
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Nobody asks. It is the way the harbour works.",
+   "start": 8.48,
+   "end": 11.49,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 8.48,
+     "end": 8.761,
+     "dur": 0.281
+    },
+    {
+     "text": "asks.",
+     "start": 8.761,
+     "end": 9.631,
+     "dur": 0.87
+    },
+    {
+     "text": "It",
+     "start": 9.631,
+     "end": 9.808,
+     "dur": 0.177
+    },
+    {
+     "text": "is",
+     "start": 9.808,
+     "end": 9.985,
+     "dur": 0.177
+    },
+    {
+     "text": "the",
+     "start": 9.985,
+     "end": 10.162,
+     "dur": 0.177
+    },
+    {
+     "text": "way",
+     "start": 10.162,
+     "end": 10.442,
+     "dur": 0.28
+    },
+    {
+     "text": "the",
+     "start": 10.442,
+     "end": 10.502,
+     "dur": 0.06
+    },
+    {
+     "text": "harbour",
+     "start": 10.502,
+     "end": 10.64,
+     "dur": 0.138
+    },
+    {
+     "text": "works.",
+     "start": 10.64,
+     "end": 11.49,
+     "dur": 0.85
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "I was fourteen, out with my uncle, when the engine went.",
+   "start": 14.9,
+   "end": 17.88,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 14.9,
+     "end": 15.053,
+     "dur": 0.153
+    },
+    {
+     "text": "was",
+     "start": 15.053,
+     "end": 15.113,
+     "dur": 0.06
+    },
+    {
+     "text": "fourteen,",
+     "start": 15.113,
+     "end": 15.567,
+     "dur": 0.454
+    },
+    {
+     "text": "out",
+     "start": 15.567,
+     "end": 15.72,
+     "dur": 0.153
+    },
+    {
+     "text": "with",
+     "start": 15.72,
+     "end": 16.123,
+     "dur": 0.403
+    },
+    {
+     "text": "my",
+     "start": 16.123,
+     "end": 16.523,
+     "dur": 0.4
+    },
+    {
+     "text": "uncle,",
+     "start": 16.523,
+     "end": 16.583,
+     "dur": 0.06
+    },
+    {
+     "text": "when",
+     "start": 16.583,
+     "end": 16.943,
+     "dur": 0.36
+    },
+    {
+     "text": "the",
+     "start": 16.943,
+     "end": 17.283,
+     "dur": 0.34
+    },
+    {
+     "text": "engine",
+     "start": 17.283,
+     "end": 17.345,
+     "dur": 0.063
+    },
+    {
+     "text": "went.",
+     "start": 17.345,
+     "end": 17.88,
+     "dur": 0.535
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "We drifted, and the tide turned, and we began to go out.",
+   "start": 19.508,
+   "end": 21.058,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "We",
+     "start": 19.508,
+     "end": 19.628,
+     "dur": 0.12
+    },
+    {
+     "text": "drifted,",
+     "start": 19.628,
+     "end": 19.848,
+     "dur": 0.22
+    },
+    {
+     "text": "and",
+     "start": 19.848,
+     "end": 19.948,
+     "dur": 0.1
+    },
+    {
+     "text": "the",
+     "start": 19.948,
+     "end": 20.008,
+     "dur": 0.06
+    },
+    {
+     "text": "tide",
+     "start": 20.008,
+     "end": 20.085,
+     "dur": 0.077
+    },
+    {
+     "text": "turned,",
+     "start": 20.085,
+     "end": 20.373,
+     "dur": 0.288
+    },
+    {
+     "text": "and",
+     "start": 20.373,
+     "end": 20.445,
+     "dur": 0.072
+    },
+    {
+     "text": "we",
+     "start": 20.445,
+     "end": 20.585,
+     "dur": 0.14
+    },
+    {
+     "text": "began",
+     "start": 20.585,
+     "end": 20.661,
+     "dur": 0.076
+    },
+    {
+     "text": "to",
+     "start": 20.661,
+     "end": 20.721,
+     "dur": 0.06
+    },
+    {
+     "text": "go",
+     "start": 20.721,
+     "end": 20.781,
+     "dur": 0.06
+    },
+    {
+     "text": "out.",
+     "start": 20.781,
+     "end": 21.058,
+     "dur": 0.277
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "My uncle got the oars out, and it made no difference.",
+   "start": 21.125,
+   "end": 25.68,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "My",
+     "start": 21.125,
+     "end": 21.185,
+     "dur": 0.06
+    },
+    {
+     "text": "uncle",
+     "start": 21.185,
+     "end": 21.396,
+     "dur": 0.211
+    },
+    {
+     "text": "got",
+     "start": 21.396,
+     "end": 21.716,
+     "dur": 0.32
+    },
+    {
+     "text": "the",
+     "start": 21.716,
+     "end": 22.356,
+     "dur": 0.64
+    },
+    {
+     "text": "oars",
+     "start": 22.356,
+     "end": 22.536,
+     "dur": 0.18
+    },
+    {
+     "text": "out,",
+     "start": 22.536,
+     "end": 23.208,
+     "dur": 0.671
+    },
+    {
+     "text": "and",
+     "start": 23.208,
+     "end": 23.468,
+     "dur": 0.26
+    },
+    {
+     "text": "it",
+     "start": 23.468,
+     "end": 23.728,
+     "dur": 0.26
+    },
+    {
+     "text": "made",
+     "start": 23.728,
+     "end": 23.988,
+     "dur": 0.26
+    },
+    {
+     "text": "no",
+     "start": 23.988,
+     "end": 24.249,
+     "dur": 0.26
+    },
+    {
+     "text": "difference.",
+     "start": 24.249,
+     "end": 25.68,
+     "dur": 1.432
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Then a boat came out of the harbour mouth. I did not know her.",
+   "start": 25.869,
+   "end": 32.304,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Then",
+     "start": 25.869,
+     "end": 26.421,
+     "dur": 0.552
+    },
+    {
+     "text": "a",
+     "start": 26.421,
+     "end": 26.581,
+     "dur": 0.16
+    },
+    {
+     "text": "boat",
+     "start": 26.581,
+     "end": 26.661,
+     "dur": 0.08
+    },
+    {
+     "text": "came",
+     "start": 26.661,
+     "end": 27.156,
+     "dur": 0.495
+    },
+    {
+     "text": "out",
+     "start": 27.156,
+     "end": 27.478,
+     "dur": 0.322
+    },
+    {
+     "text": "of",
+     "start": 27.478,
+     "end": 27.799,
+     "dur": 0.322
+    },
+    {
+     "text": "the",
+     "start": 27.799,
+     "end": 28.121,
+     "dur": 0.322
+    },
+    {
+     "text": "harbour",
+     "start": 28.121,
+     "end": 28.715,
+     "dur": 0.593
+    },
+    {
+     "text": "mouth.",
+     "start": 28.715,
+     "end": 30.141,
+     "dur": 1.426
+    },
+    {
+     "text": "I",
+     "start": 30.141,
+     "end": 30.201,
+     "dur": 0.06
+    },
+    {
+     "text": "did",
+     "start": 30.201,
+     "end": 30.324,
+     "dur": 0.124
+    },
+    {
+     "text": "not",
+     "start": 30.324,
+     "end": 30.606,
+     "dur": 0.282
+    },
+    {
+     "text": "know",
+     "start": 30.606,
+     "end": 30.928,
+     "dur": 0.322
+    },
+    {
+     "text": "her.",
+     "start": 30.928,
+     "end": 32.304,
+     "dur": 1.376
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "She came alongside and the man threw us a line and we made it fast.",
+   "start": 33.988,
+   "end": 36.893,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "She",
+     "start": 33.988,
+     "end": 34.048,
+     "dur": 0.06
+    },
+    {
+     "text": "came",
+     "start": 34.048,
+     "end": 34.528,
+     "dur": 0.48
+    },
+    {
+     "text": "alongside",
+     "start": 34.528,
+     "end": 34.588,
+     "dur": 0.06
+    },
+    {
+     "text": "and",
+     "start": 34.588,
+     "end": 34.648,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 34.648,
+     "end": 34.78,
+     "dur": 0.133
+    },
+    {
+     "text": "man",
+     "start": 34.78,
+     "end": 35.179,
+     "dur": 0.399
+    },
+    {
+     "text": "threw",
+     "start": 35.179,
+     "end": 35.328,
+     "dur": 0.149
+    },
+    {
+     "text": "us",
+     "start": 35.328,
+     "end": 35.548,
+     "dur": 0.22
+    },
+    {
+     "text": "a",
+     "start": 35.548,
+     "end": 35.626,
+     "dur": 0.078
+    },
+    {
+     "text": "line",
+     "start": 35.626,
+     "end": 35.846,
+     "dur": 0.22
+    },
+    {
+     "text": "and",
+     "start": 35.846,
+     "end": 36.006,
+     "dur": 0.16
+    },
+    {
+     "text": "we",
+     "start": 36.006,
+     "end": 36.073,
+     "dur": 0.067
+    },
+    {
+     "text": "made",
+     "start": 36.073,
+     "end": 36.222,
+     "dur": 0.149
+    },
+    {
+     "text": "it",
+     "start": 36.222,
+     "end": 36.371,
+     "dur": 0.149
+    },
+    {
+     "text": "fast.",
+     "start": 36.371,
+     "end": 36.893,
+     "dur": 0.521
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "He did not say anything.",
+   "start": 37.051,
+   "end": 40.196,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 37.051,
+     "end": 37.132,
+     "dur": 0.081
+    },
+    {
+     "text": "did",
+     "start": 37.132,
+     "end": 37.713,
+     "dur": 0.581
+    },
+    {
+     "text": "not",
+     "start": 37.713,
+     "end": 38.044,
+     "dur": 0.331
+    },
+    {
+     "text": "say",
+     "start": 38.044,
+     "end": 38.375,
+     "dur": 0.331
+    },
+    {
+     "text": "anything.",
+     "start": 38.375,
+     "end": 40.196,
+     "dur": 1.821
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "He towed us in and put us on our own berth and went back out.",
+   "start": 40.3,
+   "end": 44.59,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 40.3,
+     "end": 40.36,
+     "dur": 0.06
+    },
+    {
+     "text": "towed",
+     "start": 40.36,
+     "end": 40.995,
+     "dur": 0.636
+    },
+    {
+     "text": "us",
+     "start": 40.995,
+     "end": 41.227,
+     "dur": 0.232
+    },
+    {
+     "text": "in",
+     "start": 41.227,
+     "end": 41.459,
+     "dur": 0.232
+    },
+    {
+     "text": "and",
+     "start": 41.459,
+     "end": 41.691,
+     "dur": 0.232
+    },
+    {
+     "text": "put",
+     "start": 41.691,
+     "end": 41.923,
+     "dur": 0.232
+    },
+    {
+     "text": "us",
+     "start": 41.923,
+     "end": 42.155,
+     "dur": 0.232
+    },
+    {
+     "text": "on",
+     "start": 42.155,
+     "end": 42.555,
+     "dur": 0.4
+    },
+    {
+     "text": "our",
+     "start": 42.555,
+     "end": 42.615,
+     "dur": 0.06
+    },
+    {
+     "text": "own",
+     "start": 42.615,
+     "end": 42.675,
+     "dur": 0.06
+    },
+    {
+     "text": "berth",
+     "start": 42.675,
+     "end": 42.832,
+     "dur": 0.158
+    },
+    {
+     "text": "and",
+     "start": 42.832,
+     "end": 43.184,
+     "dur": 0.352
+    },
+    {
+     "text": "went",
+     "start": 43.184,
+     "end": 43.716,
+     "dur": 0.532
+    },
+    {
+     "text": "back",
+     "start": 43.716,
+     "end": 43.778,
+     "dur": 0.062
+    },
+    {
+     "text": "out.",
+     "start": 43.778,
+     "end": 44.59,
+     "dur": 0.812
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "My uncle did not thank him either.",
+   "start": 45.04,
+   "end": 48.915,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "My",
+     "start": 45.04,
+     "end": 45.159,
+     "dur": 0.119
+    },
+    {
+     "text": "uncle",
+     "start": 45.159,
+     "end": 45.528,
+     "dur": 0.369
+    },
+    {
+     "text": "did",
+     "start": 45.528,
+     "end": 46.147,
+     "dur": 0.619
+    },
+    {
+     "text": "not",
+     "start": 46.147,
+     "end": 46.516,
+     "dur": 0.369
+    },
+    {
+     "text": "thank",
+     "start": 46.516,
+     "end": 46.885,
+     "dur": 0.369
+    },
+    {
+     "text": "him",
+     "start": 46.885,
+     "end": 47.254,
+     "dur": 0.369
+    },
+    {
+     "text": "either.",
+     "start": 47.254,
+     "end": 48.915,
+     "dur": 1.661
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "I was ashamed. I was fourteen and I was ashamed of being towed.",
+   "start": 50.803,
+   "end": 55.208,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 50.803,
+     "end": 50.986,
+     "dur": 0.184
+    },
+    {
+     "text": "was",
+     "start": 50.986,
+     "end": 51.046,
+     "dur": 0.06
+    },
+    {
+     "text": "ashamed.",
+     "start": 51.046,
+     "end": 52.179,
+     "dur": 1.133
+    },
+    {
+     "text": "I",
+     "start": 52.179,
+     "end": 52.363,
+     "dur": 0.184
+    },
+    {
+     "text": "was",
+     "start": 52.363,
+     "end": 52.546,
+     "dur": 0.184
+    },
+    {
+     "text": "fourteen",
+     "start": 52.546,
+     "end": 53.023,
+     "dur": 0.477
+    },
+    {
+     "text": "and",
+     "start": 53.023,
+     "end": 53.083,
+     "dur": 0.06
+    },
+    {
+     "text": "I",
+     "start": 53.083,
+     "end": 53.263,
+     "dur": 0.18
+    },
+    {
+     "text": "was",
+     "start": 53.263,
+     "end": 53.423,
+     "dur": 0.16
+    },
+    {
+     "text": "ashamed",
+     "start": 53.423,
+     "end": 53.765,
+     "dur": 0.341
+    },
+    {
+     "text": "of",
+     "start": 53.765,
+     "end": 54.198,
+     "dur": 0.434
+    },
+    {
+     "text": "being",
+     "start": 54.198,
+     "end": 54.618,
+     "dur": 0.42
+    },
+    {
+     "text": "towed.",
+     "start": 54.618,
+     "end": 55.208,
+     "dur": 0.589
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "That is what being towed is. A man seeing you cannot do a thing.",
+   "start": 55.309,
+   "end": 61.724,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "That",
+     "start": 55.309,
+     "end": 55.529,
+     "dur": 0.22
+    },
+    {
+     "text": "is",
+     "start": 55.529,
+     "end": 55.67,
+     "dur": 0.141
+    },
+    {
+     "text": "what",
+     "start": 55.67,
+     "end": 56.225,
+     "dur": 0.555
+    },
+    {
+     "text": "being",
+     "start": 56.225,
+     "end": 56.531,
+     "dur": 0.305
+    },
+    {
+     "text": "towed",
+     "start": 56.531,
+     "end": 57.142,
+     "dur": 0.611
+    },
+    {
+     "text": "is.",
+     "start": 57.142,
+     "end": 58.441,
+     "dur": 1.299
+    },
+    {
+     "text": "A",
+     "start": 58.441,
+     "end": 58.501,
+     "dur": 0.06
+    },
+    {
+     "text": "man",
+     "start": 58.501,
+     "end": 58.832,
+     "dur": 0.331
+    },
+    {
+     "text": "seeing",
+     "start": 58.832,
+     "end": 59.072,
+     "dur": 0.24
+    },
+    {
+     "text": "you",
+     "start": 59.072,
+     "end": 59.183,
+     "dur": 0.111
+    },
+    {
+     "text": "cannot",
+     "start": 59.183,
+     "end": 60.044,
+     "dur": 0.861
+    },
+    {
+     "text": "do",
+     "start": 60.044,
+     "end": 60.349,
+     "dur": 0.305
+    },
+    {
+     "text": "a",
+     "start": 60.349,
+     "end": 60.655,
+     "dur": 0.305
+    },
+    {
+     "text": "thing.",
+     "start": 60.655,
+     "end": 61.724,
+     "dur": 1.069
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "I did not understand the rest of it for twenty years.",
+   "start": 61.772,
+   "end": 65.752,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 61.772,
+     "end": 61.912,
+     "dur": 0.14
+    },
+    {
+     "text": "did",
+     "start": 61.912,
+     "end": 62.105,
+     "dur": 0.192
+    },
+    {
+     "text": "not",
+     "start": 62.105,
+     "end": 62.246,
+     "dur": 0.141
+    },
+    {
+     "text": "understand",
+     "start": 62.246,
+     "end": 63.22,
+     "dur": 0.974
+    },
+    {
+     "text": "the",
+     "start": 63.22,
+     "end": 63.461,
+     "dur": 0.241
+    },
+    {
+     "text": "rest",
+     "start": 63.461,
+     "end": 63.702,
+     "dur": 0.241
+    },
+    {
+     "text": "of",
+     "start": 63.702,
+     "end": 63.943,
+     "dur": 0.241
+    },
+    {
+     "text": "it",
+     "start": 63.943,
+     "end": 64.184,
+     "dur": 0.241
+    },
+    {
+     "text": "for",
+     "start": 64.184,
+     "end": 64.664,
+     "dur": 0.48
+    },
+    {
+     "text": "twenty",
+     "start": 64.664,
+     "end": 64.724,
+     "dur": 0.06
+    },
+    {
+     "text": "years.",
+     "start": 64.724,
+     "end": 65.752,
+     "dur": 1.028
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "I have a boat of my own now, and go out most days.",
+   "start": 65.888,
+   "end": 70.043,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 65.888,
+     "end": 66.108,
+     "dur": 0.22
+    },
+    {
+     "text": "have",
+     "start": 66.108,
+     "end": 66.168,
+     "dur": 0.06
+    },
+    {
+     "text": "a",
+     "start": 66.168,
+     "end": 66.351,
+     "dur": 0.182
+    },
+    {
+     "text": "boat",
+     "start": 66.351,
+     "end": 66.838,
+     "dur": 0.487
+    },
+    {
+     "text": "of",
+     "start": 66.838,
+     "end": 67.075,
+     "dur": 0.237
+    },
+    {
+     "text": "my",
+     "start": 67.075,
+     "end": 67.313,
+     "dur": 0.237
+    },
+    {
+     "text": "own",
+     "start": 67.313,
+     "end": 67.55,
+     "dur": 0.237
+    },
+    {
+     "text": "now,",
+     "start": 67.55,
+     "end": 68.263,
+     "dur": 0.712
+    },
+    {
+     "text": "and",
+     "start": 68.263,
+     "end": 68.5,
+     "dur": 0.237
+    },
+    {
+     "text": "go",
+     "start": 68.5,
+     "end": 68.737,
+     "dur": 0.237
+    },
+    {
+     "text": "out",
+     "start": 68.737,
+     "end": 69.137,
+     "dur": 0.4
+    },
+    {
+     "text": "most",
+     "start": 69.137,
+     "end": 69.212,
+     "dur": 0.075
+    },
+    {
+     "text": "days.",
+     "start": 69.212,
+     "end": 70.043,
+     "dur": 0.831
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Two winters ago I saw a boat in trouble off the point.",
+   "start": 70.603,
+   "end": 75.423,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Two",
+     "start": 70.603,
+     "end": 70.843,
+     "dur": 0.24
+    },
+    {
+     "text": "winters",
+     "start": 70.843,
+     "end": 71.23,
+     "dur": 0.386
+    },
+    {
+     "text": "ago",
+     "start": 71.23,
+     "end": 72.064,
+     "dur": 0.834
+    },
+    {
+     "text": "I",
+     "start": 72.064,
+     "end": 72.356,
+     "dur": 0.292
+    },
+    {
+     "text": "saw",
+     "start": 72.356,
+     "end": 72.648,
+     "dur": 0.292
+    },
+    {
+     "text": "a",
+     "start": 72.648,
+     "end": 72.94,
+     "dur": 0.292
+    },
+    {
+     "text": "boat",
+     "start": 72.94,
+     "end": 73.232,
+     "dur": 0.292
+    },
+    {
+     "text": "in",
+     "start": 73.232,
+     "end": 73.752,
+     "dur": 0.52
+    },
+    {
+     "text": "trouble",
+     "start": 73.752,
+     "end": 73.817,
+     "dur": 0.064
+    },
+    {
+     "text": "off",
+     "start": 73.817,
+     "end": 73.877,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 73.877,
+     "end": 74.151,
+     "dur": 0.274
+    },
+    {
+     "text": "point.",
+     "start": 74.151,
+     "end": 75.423,
+     "dur": 1.272
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "Her engine was going and she was not.",
+   "start": 75.59,
+   "end": 77.875,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Her",
+     "start": 75.59,
+     "end": 75.67,
+     "dur": 0.08
+    },
+    {
+     "text": "engine",
+     "start": 75.67,
+     "end": 76.186,
+     "dur": 0.516
+    },
+    {
+     "text": "was",
+     "start": 76.186,
+     "end": 76.385,
+     "dur": 0.199
+    },
+    {
+     "text": "going",
+     "start": 76.385,
+     "end": 76.584,
+     "dur": 0.199
+    },
+    {
+     "text": "and",
+     "start": 76.584,
+     "end": 76.782,
+     "dur": 0.199
+    },
+    {
+     "text": "she",
+     "start": 76.782,
+     "end": 76.981,
+     "dur": 0.199
+    },
+    {
+     "text": "was",
+     "start": 76.981,
+     "end": 77.421,
+     "dur": 0.44
+    },
+    {
+     "text": "not.",
+     "start": 77.421,
+     "end": 77.875,
+     "dur": 0.454
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "I went out for her.",
+   "start": 77.927,
+   "end": 79.377,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 77.927,
+     "end": 78.12,
+     "dur": 0.193
+    },
+    {
+     "text": "went",
+     "start": 78.12,
+     "end": 78.18,
+     "dur": 0.06
+    },
+    {
+     "text": "out",
+     "start": 78.18,
+     "end": 78.557,
+     "dur": 0.377
+    },
+    {
+     "text": "for",
+     "start": 78.557,
+     "end": 78.937,
+     "dur": 0.38
+    },
+    {
+     "text": "her.",
+     "start": 78.937,
+     "end": 79.377,
+     "dur": 0.44
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "I came alongside and threw them a line and they made it fast.",
+   "start": 80.687,
+   "end": 85.367,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 80.687,
+     "end": 81.127,
+     "dur": 0.44
+    },
+    {
+     "text": "came",
+     "start": 81.127,
+     "end": 81.187,
+     "dur": 0.06
+    },
+    {
+     "text": "alongside",
+     "start": 81.187,
+     "end": 82.024,
+     "dur": 0.837
+    },
+    {
+     "text": "and",
+     "start": 82.024,
+     "end": 82.291,
+     "dur": 0.267
+    },
+    {
+     "text": "threw",
+     "start": 82.291,
+     "end": 82.559,
+     "dur": 0.267
+    },
+    {
+     "text": "them",
+     "start": 82.559,
+     "end": 82.826,
+     "dur": 0.267
+    },
+    {
+     "text": "a",
+     "start": 82.826,
+     "end": 83.094,
+     "dur": 0.267
+    },
+    {
+     "text": "line",
+     "start": 83.094,
+     "end": 83.554,
+     "dur": 0.46
+    },
+    {
+     "text": "and",
+     "start": 83.554,
+     "end": 83.628,
+     "dur": 0.075
+    },
+    {
+     "text": "they",
+     "start": 83.628,
+     "end": 83.896,
+     "dur": 0.267
+    },
+    {
+     "text": "made",
+     "start": 83.896,
+     "end": 84.336,
+     "dur": 0.44
+    },
+    {
+     "text": "it",
+     "start": 84.336,
+     "end": 84.676,
+     "dur": 0.34
+    },
+    {
+     "text": "fast.",
+     "start": 84.676,
+     "end": 85.367,
+     "dur": 0.691
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "I did not say anything.",
+   "start": 85.461,
+   "end": 88.336,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 85.461,
+     "end": 85.521,
+     "dur": 0.06
+    },
+    {
+     "text": "did",
+     "start": 85.521,
+     "end": 86.066,
+     "dur": 0.545
+    },
+    {
+     "text": "not",
+     "start": 86.066,
+     "end": 86.369,
+     "dur": 0.303
+    },
+    {
+     "text": "say",
+     "start": 86.369,
+     "end": 86.671,
+     "dur": 0.303
+    },
+    {
+     "text": "anything.",
+     "start": 86.671,
+     "end": 88.336,
+     "dur": 1.664
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "I towed them in and put them on a berth and went back out.",
+   "start": 90.34,
+   "end": 90.965,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 90.34,
+     "end": 90.375,
+     "dur": 0.036
+    },
+    {
+     "text": "towed",
+     "start": 90.375,
+     "end": 90.447,
+     "dur": 0.071
+    },
+    {
+     "text": "them",
+     "start": 90.447,
+     "end": 90.482,
+     "dur": 0.036
+    },
+    {
+     "text": "in",
+     "start": 90.482,
+     "end": 90.518,
+     "dur": 0.036
+    },
+    {
+     "text": "and",
+     "start": 90.518,
+     "end": 90.554,
+     "dur": 0.036
+    },
+    {
+     "text": "put",
+     "start": 90.554,
+     "end": 90.59,
+     "dur": 0.036
+    },
+    {
+     "text": "them",
+     "start": 90.59,
+     "end": 90.625,
+     "dur": 0.036
+    },
+    {
+     "text": "on",
+     "start": 90.625,
+     "end": 90.661,
+     "dur": 0.036
+    },
+    {
+     "text": "a",
+     "start": 90.661,
+     "end": 90.697,
+     "dur": 0.036
+    },
+    {
+     "text": "berth",
+     "start": 90.697,
+     "end": 90.732,
+     "dur": 0.036
+    },
+    {
+     "text": "and",
+     "start": 90.732,
+     "end": 90.768,
+     "dur": 0.036
+    },
+    {
+     "text": "went",
+     "start": 90.768,
+     "end": 90.804,
+     "dur": 0.036
+    },
+    {
+     "text": "back",
+     "start": 90.804,
+     "end": 90.84,
+     "dur": 0.036
+    },
+    {
+     "text": "out.",
+     "start": 90.84,
+     "end": 90.965,
+     "dur": 0.125
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "It was not until I was back at my mooring that I knew.",
+   "start": 91.479,
+   "end": 97.264,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 91.479,
+     "end": 91.699,
+     "dur": 0.221
+    },
+    {
+     "text": "was",
+     "start": 91.699,
+     "end": 92.33,
+     "dur": 0.631
+    },
+    {
+     "text": "not",
+     "start": 92.33,
+     "end": 92.39,
+     "dur": 0.06
+    },
+    {
+     "text": "until",
+     "start": 92.39,
+     "end": 92.882,
+     "dur": 0.492
+    },
+    {
+     "text": "I",
+     "start": 92.882,
+     "end": 93.462,
+     "dur": 0.581
+    },
+    {
+     "text": "was",
+     "start": 93.462,
+     "end": 93.793,
+     "dur": 0.331
+    },
+    {
+     "text": "back",
+     "start": 93.793,
+     "end": 94.123,
+     "dur": 0.331
+    },
+    {
+     "text": "at",
+     "start": 94.123,
+     "end": 94.454,
+     "dur": 0.331
+    },
+    {
+     "text": "my",
+     "start": 94.454,
+     "end": 95.034,
+     "dur": 0.581
+    },
+    {
+     "text": "mooring",
+     "start": 95.034,
+     "end": 95.696,
+     "dur": 0.661
+    },
+    {
+     "text": "that",
+     "start": 95.696,
+     "end": 95.956,
+     "dur": 0.26
+    },
+    {
+     "text": "I",
+     "start": 95.956,
+     "end": 96.016,
+     "dur": 0.06
+    },
+    {
+     "text": "knew.",
+     "start": 96.016,
+     "end": 97.264,
+     "dur": 1.248
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "The man who towed me did not keep quiet because he was a hard man.",
+   "start": 99.305,
+   "end": 100.755,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 99.305,
+     "end": 99.38,
+     "dur": 0.074
+    },
+    {
+     "text": "man",
+     "start": 99.38,
+     "end": 99.454,
+     "dur": 0.074
+    },
+    {
+     "text": "who",
+     "start": 99.454,
+     "end": 99.514,
+     "dur": 0.06
+    },
+    {
+     "text": "towed",
+     "start": 99.514,
+     "end": 99.677,
+     "dur": 0.163
+    },
+    {
+     "text": "me",
+     "start": 99.677,
+     "end": 99.757,
+     "dur": 0.08
+    },
+    {
+     "text": "did",
+     "start": 99.757,
+     "end": 99.826,
+     "dur": 0.069
+    },
+    {
+     "text": "not",
+     "start": 99.826,
+     "end": 99.9,
+     "dur": 0.074
+    },
+    {
+     "text": "keep",
+     "start": 99.9,
+     "end": 99.975,
+     "dur": 0.074
+    },
+    {
+     "text": "quiet",
+     "start": 99.975,
+     "end": 100.049,
+     "dur": 0.074
+    },
+    {
+     "text": "because",
+     "start": 100.049,
+     "end": 100.109,
+     "dur": 0.06
+    },
+    {
+     "text": "he",
+     "start": 100.109,
+     "end": 100.272,
+     "dur": 0.163
+    },
+    {
+     "text": "was",
+     "start": 100.272,
+     "end": 100.352,
+     "dur": 0.08
+    },
+    {
+     "text": "a",
+     "start": 100.352,
+     "end": 100.412,
+     "dur": 0.06
+    },
+    {
+     "text": "hard",
+     "start": 100.412,
+     "end": 100.592,
+     "dur": 0.18
+    },
+    {
+     "text": "man.",
+     "start": 100.592,
+     "end": 100.755,
+     "dur": 0.163
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "He kept quiet because I was fourteen and ashamed.",
+   "start": 100.853,
+   "end": 106.368,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 101.219,
+     "end": 101.539,
+     "dur": 0.32
+    },
+    {
+     "text": "kept",
+     "start": 101.539,
+     "end": 102.415,
+     "dur": 0.876
+    },
+    {
+     "text": "quiet",
+     "start": 102.415,
+     "end": 102.475,
+     "dur": 0.06
+    },
+    {
+     "text": "because",
+     "start": 102.475,
+     "end": 104.246,
+     "dur": 1.772
+    },
+    {
+     "text": "I",
+     "start": 104.246,
+     "end": 104.346,
+     "dur": 0.1
+    },
+    {
+     "text": "was",
+     "start": 104.346,
+     "end": 104.525,
+     "dur": 0.179
+    },
+    {
+     "text": "fourteen",
+     "start": 104.525,
+     "end": 104.745,
+     "dur": 0.22
+    },
+    {
+     "text": "and",
+     "start": 104.745,
+     "end": 105.468,
+     "dur": 0.723
+    },
+    {
+     "text": "ashamed.",
+     "start": 105.468,
+     "end": 106.368,
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "A word from him would have made it worse.",
+   "start": 108.34,
+   "end": 109.835,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "A",
+     "start": 108.34,
+     "end": 108.47,
+     "dur": 0.13
+    },
+    {
+     "text": "word",
+     "start": 108.47,
+     "end": 108.6,
+     "dur": 0.13
+    },
+    {
+     "text": "from",
+     "start": 108.6,
+     "end": 108.73,
+     "dur": 0.13
+    },
+    {
+     "text": "him",
+     "start": 108.73,
+     "end": 108.86,
+     "dur": 0.13
+    },
+    {
+     "text": "would",
+     "start": 108.86,
+     "end": 108.99,
+     "dur": 0.13
+    },
+    {
+     "text": "have",
+     "start": 108.99,
+     "end": 109.12,
+     "dur": 0.13
+    },
+    {
+     "text": "made",
+     "start": 109.12,
+     "end": 109.18,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 109.18,
+     "end": 109.38,
+     "dur": 0.2
+    },
+    {
+     "text": "worse.",
+     "start": 109.38,
+     "end": 109.835,
+     "dur": 0.455
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "He gave me the tow and the dignity, and the second one by saying nothing.",
+   "start": 111.871,
+   "end": 116.336,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 111.871,
+     "end": 112.061,
+     "dur": 0.19
+    },
+    {
+     "text": "gave",
+     "start": 112.061,
+     "end": 112.361,
+     "dur": 0.3
+    },
+    {
+     "text": "me",
+     "start": 112.361,
+     "end": 112.561,
+     "dur": 0.2
+    },
+    {
+     "text": "the",
+     "start": 112.561,
+     "end": 112.621,
+     "dur": 0.06
+    },
+    {
+     "text": "tow",
+     "start": 112.621,
+     "end": 112.681,
+     "dur": 0.06
+    },
+    {
+     "text": "and",
+     "start": 112.681,
+     "end": 113.011,
+     "dur": 0.33
+    },
+    {
+     "text": "the",
+     "start": 113.011,
+     "end": 113.431,
+     "dur": 0.42
+    },
+    {
+     "text": "dignity,",
+     "start": 113.431,
+     "end": 114.151,
+     "dur": 0.72
+    },
+    {
+     "text": "and",
+     "start": 114.151,
+     "end": 114.341,
+     "dur": 0.19
+    },
+    {
+     "text": "the",
+     "start": 114.341,
+     "end": 114.531,
+     "dur": 0.19
+    },
+    {
+     "text": "second",
+     "start": 114.531,
+     "end": 114.911,
+     "dur": 0.38
+    },
+    {
+     "text": "one",
+     "start": 114.911,
+     "end": 115.231,
+     "dur": 0.32
+    },
+    {
+     "text": "by",
+     "start": 115.231,
+     "end": 115.291,
+     "dur": 0.06
+    },
+    {
+     "text": "saying",
+     "start": 115.291,
+     "end": 115.531,
+     "dur": 0.24
+    },
+    {
+     "text": "nothing.",
+     "start": 115.531,
+     "end": 116.336,
+     "dur": 0.805
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "So that is what the silence is. It is the other half of the tow.",
+   "start": 118.518,
+   "end": 122.023,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "So",
+     "start": 118.518,
+     "end": 118.677,
+     "dur": 0.159
+    },
+    {
+     "text": "that",
+     "start": 118.677,
+     "end": 118.737,
+     "dur": 0.06
+    },
+    {
+     "text": "is",
+     "start": 118.737,
+     "end": 119.037,
+     "dur": 0.3
+    },
+    {
+     "text": "what",
+     "start": 119.037,
+     "end": 119.097,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 119.097,
+     "end": 119.157,
+     "dur": 0.06
+    },
+    {
+     "text": "silence",
+     "start": 119.157,
+     "end": 119.383,
+     "dur": 0.226
+    },
+    {
+     "text": "is.",
+     "start": 119.383,
+     "end": 120.19,
+     "dur": 0.808
+    },
+    {
+     "text": "It",
+     "start": 120.19,
+     "end": 120.35,
+     "dur": 0.159
+    },
+    {
+     "text": "is",
+     "start": 120.35,
+     "end": 120.509,
+     "dur": 0.159
+    },
+    {
+     "text": "the",
+     "start": 120.509,
+     "end": 120.668,
+     "dur": 0.159
+    },
+    {
+     "text": "other",
+     "start": 120.668,
+     "end": 120.987,
+     "dur": 0.319
+    },
+    {
+     "text": "half",
+     "start": 120.987,
+     "end": 121.227,
+     "dur": 0.24
+    },
+    {
+     "text": "of",
+     "start": 121.227,
+     "end": 121.287,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 121.287,
+     "end": 121.447,
+     "dur": 0.16
+    },
+    {
+     "text": "tow.",
+     "start": 121.447,
+     "end": 122.023,
+     "dur": 0.576
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "I have towed eleven boats in since.",
+   "start": 122.094,
+   "end": 124.634,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 122.094,
+     "end": 122.154,
+     "dur": 0.06
+    },
+    {
+     "text": "have",
+     "start": 122.154,
+     "end": 122.25,
+     "dur": 0.096
+    },
+    {
+     "text": "towed",
+     "start": 122.25,
+     "end": 122.907,
+     "dur": 0.656
+    },
+    {
+     "text": "eleven",
+     "start": 122.907,
+     "end": 123.516,
+     "dur": 0.61
+    },
+    {
+     "text": "boats",
+     "start": 123.516,
+     "end": 123.719,
+     "dur": 0.203
+    },
+    {
+     "text": "in",
+     "start": 123.719,
+     "end": 123.923,
+     "dur": 0.203
+    },
+    {
+     "text": "since.",
+     "start": 123.923,
+     "end": 124.634,
+     "dur": 0.711
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "text": "I have been thanked for none of them, and did not want to be.",
+   "start": 124.709,
+   "end": 128.939,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 124.709,
+     "end": 124.926,
+     "dur": 0.217
+    },
+    {
+     "text": "have",
+     "start": 124.926,
+     "end": 125.142,
+     "dur": 0.217
+    },
+    {
+     "text": "been",
+     "start": 125.142,
+     "end": 125.202,
+     "dur": 0.06
+    },
+    {
+     "text": "thanked",
+     "start": 125.202,
+     "end": 125.603,
+     "dur": 0.401
+    },
+    {
+     "text": "for",
+     "start": 125.603,
+     "end": 125.76,
+     "dur": 0.157
+    },
+    {
+     "text": "none",
+     "start": 125.76,
+     "end": 125.997,
+     "dur": 0.237
+    },
+    {
+     "text": "of",
+     "start": 125.997,
+     "end": 126.444,
+     "dur": 0.447
+    },
+    {
+     "text": "them,",
+     "start": 126.444,
+     "end": 127.095,
+     "dur": 0.651
+    },
+    {
+     "text": "and",
+     "start": 127.095,
+     "end": 127.312,
+     "dur": 0.217
+    },
+    {
+     "text": "did",
+     "start": 127.312,
+     "end": 127.529,
+     "dur": 0.217
+    },
+    {
+     "text": "not",
+     "start": 127.529,
+     "end": 127.746,
+     "dur": 0.217
+    },
+    {
+     "text": "want",
+     "start": 127.746,
+     "end": 128.106,
+     "dur": 0.36
+    },
+    {
+     "text": "to",
+     "start": 128.106,
+     "end": 128.226,
+     "dur": 0.12
+    },
+    {
+     "text": "be.",
+     "start": 128.226,
+     "end": 128.939,
+     "dur": 0.713
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "text": "And I find myself hoping, some mornings, that my engine will go.",
+   "start": 130.741,
+   "end": 137.361,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 130.741,
+     "end": 130.801,
+     "dur": 0.06
+    },
+    {
+     "text": "I",
+     "start": 130.801,
+     "end": 131.08,
+     "dur": 0.278
+    },
+    {
+     "text": "find",
+     "start": 131.08,
+     "end": 131.414,
+     "dur": 0.334
+    },
+    {
+     "text": "myself",
+     "start": 131.414,
+     "end": 132.212,
+     "dur": 0.798
+    },
+    {
+     "text": "hoping,",
+     "start": 132.212,
+     "end": 133.619,
+     "dur": 1.407
+    },
+    {
+     "text": "some",
+     "start": 133.619,
+     "end": 133.699,
+     "dur": 0.08
+    },
+    {
+     "text": "mornings,",
+     "start": 133.699,
+     "end": 134.85,
+     "dur": 1.151
+    },
+    {
+     "text": "that",
+     "start": 134.85,
+     "end": 135.37,
+     "dur": 0.52
+    },
+    {
+     "text": "my",
+     "start": 135.37,
+     "end": 135.449,
+     "dur": 0.078
+    },
+    {
+     "text": "engine",
+     "start": 135.449,
+     "end": 135.787,
+     "dur": 0.338
+    },
+    {
+     "text": "will",
+     "start": 135.787,
+     "end": 136.081,
+     "dur": 0.294
+    },
+    {
+     "text": "go.",
+     "start": 136.081,
+     "end": 137.361,
+     "dur": 1.28
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "text": "Not because I want help.",
+   "start": 137.426,
+   "end": 138.806,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Not",
+     "start": 137.426,
+     "end": 137.589,
+     "dur": 0.162
+    },
+    {
+     "text": "because",
+     "start": 137.589,
+     "end": 137.663,
+     "dur": 0.075
+    },
+    {
+     "text": "I",
+     "start": 137.663,
+     "end": 137.826,
+     "dur": 0.162
+    },
+    {
+     "text": "want",
+     "start": 137.826,
+     "end": 138.148,
+     "dur": 0.322
+    },
+    {
+     "text": "help.",
+     "start": 138.148,
+     "end": 138.806,
+     "dur": 0.658
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "text": "Because I would like to be the boy for an hour.",
+   "start": 138.871,
+   "end": 141.991,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Because",
+     "start": 138.871,
+     "end": 139.051,
+     "dur": 0.18
+    },
+    {
+     "text": "I",
+     "start": 139.051,
+     "end": 139.266,
+     "dur": 0.215
+    },
+    {
+     "text": "would",
+     "start": 139.266,
+     "end": 139.731,
+     "dur": 0.465
+    },
+    {
+     "text": "like",
+     "start": 139.731,
+     "end": 139.946,
+     "dur": 0.215
+    },
+    {
+     "text": "to",
+     "start": 139.946,
+     "end": 140.162,
+     "dur": 0.215
+    },
+    {
+     "text": "be",
+     "start": 140.162,
+     "end": 140.522,
+     "dur": 0.36
+    },
+    {
+     "text": "the",
+     "start": 140.522,
+     "end": 140.742,
+     "dur": 0.22
+    },
+    {
+     "text": "boy",
+     "start": 140.742,
+     "end": 140.802,
+     "dur": 0.06
+    },
+    {
+     "text": "for",
+     "start": 140.802,
+     "end": 140.862,
+     "dur": 0.06
+    },
+    {
+     "text": "an",
+     "start": 140.862,
+     "end": 141.068,
+     "dur": 0.206
+    },
+    {
+     "text": "hour.",
+     "start": 141.068,
+     "end": 141.991,
+     "dur": 0.923
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "text": "And I would like it to be a man who says nothing.",
+   "start": 142.105,
+   "end": 148.705,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 142.105,
+     "end": 142.381,
+     "dur": 0.276
+    },
+    {
+     "text": "I",
+     "start": 142.381,
+     "end": 142.767,
+     "dur": 0.386
+    },
+    {
+     "text": "would",
+     "start": 142.767,
+     "end": 143.333,
+     "dur": 0.566
+    },
+    {
+     "text": "like",
+     "start": 143.333,
+     "end": 143.799,
+     "dur": 0.466
+    },
+    {
+     "text": "it",
+     "start": 143.799,
+     "end": 143.984,
+     "dur": 0.186
+    },
+    {
+     "text": "to",
+     "start": 143.984,
+     "end": 144.66,
+     "dur": 0.676
+    },
+    {
+     "text": "be",
+     "start": 144.66,
+     "end": 145.086,
+     "dur": 0.426
+    },
+    {
+     "text": "a",
+     "start": 145.086,
+     "end": 145.742,
+     "dur": 0.656
+    },
+    {
+     "text": "man",
+     "start": 145.742,
+     "end": 146.062,
+     "dur": 0.32
+    },
+    {
+     "text": "who",
+     "start": 146.062,
+     "end": 146.502,
+     "dur": 0.44
+    },
+    {
+     "text": "says",
+     "start": 146.502,
+     "end": 146.642,
+     "dur": 0.14
+    },
+    {
+     "text": "nothing.",
+     "start": 146.642,
+     "end": 148.705,
+     "dur": 2.064
+    }
+   ]
+  }
+ ],
+ "max_drift_vs_proportional": 1.614,
+ "problems": [
+  "no audio under word 'harbour' at 1.80s",
+  "no audio under word 'asks.' at 9.20s",
+  "no audio under word 'It' at 9.72s",
+  "no audio under word 'is' at 9.90s",
+  "no audio under word 'the' at 10.07s",
+  "no audio under word 'with' at 15.92s",
+  "no audio under word 'turned,' at 20.23s",
+  "no audio under word 'and' at 20.41s",
+  "no audio under word 'we' at 20.52s",
+  "no audio under word 'out,' at 22.87s",
+  "no audio under word 'and' at 23.34s",
+  "no audio under word 'it' at 23.60s",
+  "no audio under word 'made' at 23.86s",
+  "no audio under word 'no' at 24.12s",
+  "no audio under word 'boat' at 26.62s",
+  "no audio under word 'came' at 26.91s",
+  "no audio under word 'out' at 27.32s",
+  "no audio under word 'of' at 27.64s",
+  "no audio under word 'the' at 27.96s",
+  "no audio under word 'harbour' at 28.42s",
+  "no audio under word 'know' at 30.77s",
+  "no audio under word 'her.' at 31.62s",
+  "no audio under word 'man' at 34.98s",
+  "no audio under word 'threw' at 35.25s",
+  "no audio under word 'did' at 37.42s",
+  "no audio under word 'not' at 37.88s",
+  "no audio under word 'say' at 38.21s",
+  "no audio under word 'anything.' at 39.29s",
+  "no audio under word 'towed' at 40.68s",
+  "no audio under word 'us' at 41.11s",
+  "no audio under word 'in' at 41.34s",
+  "no audio under word 'and' at 41.58s",
+  "no audio under word 'put' at 41.81s",
+  "no audio under word 'us' at 42.04s",
+  "no audio under word 'went' at 43.45s",
+  "no audio under word 'did' at 45.84s",
+  "no audio under word 'not' at 46.33s",
+  "no audio under word 'thank' at 46.70s",
+  "no audio under word 'him' at 47.07s",
+  "no audio under word 'ashamed.' at 51.61s",
+  "no audio under word 'I' at 52.27s",
+  "no audio under word 'was' at 52.45s",
+  "no audio under word 'fourteen' at 52.78s",
+  "no audio under word 'of' at 53.98s",
+  "no audio under word 'what' at 55.95s",
+  "no audio under word 'being' at 56.38s",
+  "no audio under word 'towed' at 56.84s",
+  "no audio under word 'is.' at 57.79s",
+  "no audio under word 'you' at 59.13s",
+  "no audio under word 'cannot' at 59.61s",
+  "no audio under word 'do' at 60.20s",
+  "no audio under word 'a' at 60.50s",
+  "no audio under word 'I' at 61.84s",
+  "no audio under word 'understand' at 62.73s",
+  "no audio under word 'the' at 63.34s",
+  "no audio under word 'rest' at 63.58s",
+  "no audio under word 'of' at 63.82s",
+  "no audio under word 'it' at 64.06s",
+  "no audio under word 'for' at 64.42s",
+  "no audio under word 'have' at 66.14s",
+  "no audio under word 'boat' at 66.59s",
+  "no audio under word 'of' at 66.96s",
+  "no audio under word 'my' at 67.19s",
+  "no audio under word 'own' at 67.43s",
+  "no audio under word 'now,' at 67.91s",
+  "no audio under word 'and' at 68.38s",
+  "no audio under word 'go' at 68.62s",
+  "no audio under word 'out' at 68.94s",
+  "no audio under word 'ago' at 71.65s",
+  "no audio under word 'I' at 72.21s",
+  "no audio under word 'saw' at 72.50s",
+  "no audio under word 'a' at 72.79s",
+  "no audio under word 'boat' at 73.09s",
+  "no audio under word 'in' at 73.49s",
+  "no audio under word 'engine' at 75.93s",
+  "no audio under word 'was' at 76.29s",
+  "no audio under word 'going' at 76.48s",
+  "no audio under word 'and' at 76.68s",
+  "no audio under word 'she' at 76.88s",
+  "no audio under word 'was' at 77.20s",
+  "no audio under word 'out' at 78.37s",
+  "no audio under word 'alongside' at 81.61s",
+  "no audio under word 'and' at 82.16s",
+  "no audio under word 'threw' at 82.42s",
+  "no audio under word 'them' at 82.69s",
+  "no audio under word 'a' at 82.96s",
+  "no audio under word 'line' at 83.32s",
+  "no audio under word 'not' at 86.22s",
+  "no audio under word 'say' at 86.52s",
+  "word too short: 'I' (0.035s)",
+  "word too short: 'them' (0.035s)",
+  "word too short: 'in' (0.036s)",
+  "word too short: 'and' (0.036s)",
+  "word too short: 'put' (0.036s)",
+  "word too short: 'them' (0.035s)",
+  "word too short: 'on' (0.036s)",
+  "no audio under word 'on' at 90.64s",
+  "word too short: 'a' (0.036s)",
+  "word too short: 'berth' (0.035s)",
+  "word too short: 'and' (0.036s)",
+  "word too short: 'went' (0.036s)",
+  "word too short: 'back' (0.036s)",
+  "no audio under word 'I' at 93.17s",
+  "no audio under word 'was' at 93.63s",
+  "no audio under word 'back' at 93.96s",
+  "no audio under word 'at' at 94.29s",
+  "no audio under word 'my' at 94.74s",
+  "no audio under word 'a' at 100.38s",
+  "no audio under word 'man.' at 100.67s",
+  "no audio under word 'because' at 103.36s",
+  "no audio under word 'and' at 112.85s",
+  "no audio under word 'and' at 114.25s",
+  "no audio under word 'the' at 114.44s",
+  "no audio under word 'second' at 114.72s",
+  "no audio under word 'one' at 115.07s",
+  "no audio under word 'is.' at 119.79s",
+  "no audio under word 'It' at 120.27s",
+  "no audio under word 'is' at 120.43s",
+  "no audio under word 'the' at 120.59s",
+  "no audio under word 'other' at 120.83s",
+  "no audio under word 'half' at 121.11s",
+  "no audio under word 'I' at 122.12s",
+  "no audio under word 'towed' at 122.58s",
+  "no audio under word 'eleven' at 123.21s",
+  "no audio under word 'boats' at 123.62s",
+  "no audio under word 'in' at 123.82s",
+  "no audio under word 'since.' at 124.28s",
+  "no audio under word 'of' at 126.22s",
+  "no audio under word 'them,' at 126.77s",
+  "no audio under word 'and' at 127.20s",
+  "no audio under word 'did' at 127.42s",
+  "no audio under word 'not' at 127.64s",
+  "no audio under word 'myself' at 131.81s",
+  "no audio under word 'hoping,' at 132.92s",
+  "no audio under word 'some' at 133.66s",
+  "no audio under word 'go.' at 136.72s",
+  "no audio under word 'would' at 139.50s",
+  "no audio under word 'like' at 139.84s",
+  "no audio under word 'to' at 140.05s",
+  "no audio under word 'be' at 140.34s",
+  "no audio under word 'hour.' at 141.53s",
+  "no audio under word 'to' at 144.32s",
+  "no audio under word 'be' at 144.87s",
+  "no audio under word 'a' at 145.41s",
+  "no audio under word 'man' at 145.90s",
+  "no audio under word 'nothing.' at 147.67s"
+ ],
+ "tolerance": 0.2
+}

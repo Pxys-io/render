@@ -1,0 +1,238 @@
+{
+ "source": "voice_synth.wav",
+ "total": 149.52,
+ "method": "line boundaries from the aligner (silence gaps + DP); a 0.4 s lead-in was added to the take because align_words.py starts its first line at the end of the first silence gap and this take opens on speech",
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.547,
+   "end": 2.877,
+   "dur": 2.33,
+   "words": 7
+  },
+  {
+   "line": 2,
+   "start": 4.468,
+   "end": 6.918,
+   "dur": 2.45,
+   "words": 10
+  },
+  {
+   "line": 3,
+   "start": 8.48,
+   "end": 11.49,
+   "dur": 3.01,
+   "words": 9
+  },
+  {
+   "line": 4,
+   "start": 14.9,
+   "end": 17.88,
+   "dur": 2.98,
+   "words": 11
+  },
+  {
+   "line": 5,
+   "start": 19.508,
+   "end": 21.058,
+   "dur": 1.55,
+   "words": 12
+  },
+  {
+   "line": 6,
+   "start": 21.125,
+   "end": 25.68,
+   "dur": 4.555,
+   "words": 11
+  },
+  {
+   "line": 7,
+   "start": 25.869,
+   "end": 32.304,
+   "dur": 6.435,
+   "words": 14
+  },
+  {
+   "line": 8,
+   "start": 33.988,
+   "end": 36.893,
+   "dur": 2.905,
+   "words": 15
+  },
+  {
+   "line": 9,
+   "start": 37.051,
+   "end": 40.196,
+   "dur": 3.145,
+   "words": 5
+  },
+  {
+   "line": 10,
+   "start": 40.3,
+   "end": 44.59,
+   "dur": 4.29,
+   "words": 15
+  },
+  {
+   "line": 11,
+   "start": 45.04,
+   "end": 48.915,
+   "dur": 3.875,
+   "words": 7
+  },
+  {
+   "line": 12,
+   "start": 50.803,
+   "end": 55.208,
+   "dur": 4.405,
+   "words": 13
+  },
+  {
+   "line": 13,
+   "start": 55.309,
+   "end": 61.724,
+   "dur": 6.415,
+   "words": 14
+  },
+  {
+   "line": 14,
+   "start": 61.772,
+   "end": 65.752,
+   "dur": 3.98,
+   "words": 11
+  },
+  {
+   "line": 15,
+   "start": 65.888,
+   "end": 70.043,
+   "dur": 4.155,
+   "words": 13
+  },
+  {
+   "line": 16,
+   "start": 70.603,
+   "end": 75.423,
+   "dur": 4.82,
+   "words": 12
+  },
+  {
+   "line": 17,
+   "start": 75.59,
+   "end": 77.875,
+   "dur": 2.285,
+   "words": 8
+  },
+  {
+   "line": 18,
+   "start": 77.927,
+   "end": 79.377,
+   "dur": 1.45,
+   "words": 5
+  },
+  {
+   "line": 19,
+   "start": 80.687,
+   "end": 85.367,
+   "dur": 4.68,
+   "words": 13
+  },
+  {
+   "line": 20,
+   "start": 85.461,
+   "end": 88.336,
+   "dur": 2.875,
+   "words": 5
+  },
+  {
+   "line": 21,
+   "start": 90.34,
+   "end": 90.965,
+   "dur": 0.625,
+   "words": 14
+  },
+  {
+   "line": 22,
+   "start": 91.479,
+   "end": 97.264,
+   "dur": 5.785,
+   "words": 13
+  },
+  {
+   "line": 23,
+   "start": 99.305,
+   "end": 100.755,
+   "dur": 1.45,
+   "words": 15
+  },
+  {
+   "line": 24,
+   "start": 100.853,
+   "end": 106.368,
+   "dur": 5.515,
+   "words": 9
+  },
+  {
+   "line": 25,
+   "start": 108.34,
+   "end": 109.835,
+   "dur": 1.495,
+   "words": 9
+  },
+  {
+   "line": 26,
+   "start": 111.871,
+   "end": 116.336,
+   "dur": 4.465,
+   "words": 15
+  },
+  {
+   "line": 27,
+   "start": 118.518,
+   "end": 122.023,
+   "dur": 3.505,
+   "words": 15
+  },
+  {
+   "line": 28,
+   "start": 122.094,
+   "end": 124.634,
+   "dur": 2.54,
+   "words": 7
+  },
+  {
+   "line": 29,
+   "start": 124.709,
+   "end": 128.939,
+   "dur": 4.23,
+   "words": 14
+  },
+  {
+   "line": 30,
+   "start": 130.741,
+   "end": 137.361,
+   "dur": 6.62,
+   "words": 12
+  },
+  {
+   "line": 31,
+   "start": 137.426,
+   "end": 138.806,
+   "dur": 1.38,
+   "words": 5
+  },
+  {
+   "line": 32,
+   "start": 138.871,
+   "end": 141.991,
+   "dur": 3.12,
+   "words": 11
+  },
+  {
+   "line": 33,
+   "start": 142.105,
+   "end": 148.705,
+   "dur": 6.6,
+   "words": 12
+  }
+ ]
+}

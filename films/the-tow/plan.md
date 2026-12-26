@@ -41,3 +41,26 @@ slate: no new location, no new state, "30 to 90 minutes of location work plus th
 - Shot 063 is shot 025 recomposed: same height, same lens, same half-turned back, same coiled rope,
   the narrator where the stranger was. The beat sheet has no `again:` field yet; it is honoured here
   by pinning both shots to the same rig and lens.
+
+## The take, 27 Dec
+
+Main's synthetic take, 149.12 s, 24 kHz mono, written to `voice_synth.wav`. 33 lines of script,
+49 silences of 0.25 s or more.
+
+**The aligner has a bug and this take found it.** `tools/align_words.py` sets its first line's start
+to `gaps[0][1]` - the END of the first silence gap - and its boundary candidates are only gap
+midpoints, so a take that opens on speech has nowhere to put line 1 before the pause that follows it.
+Measured: line 1 was placed at 4.07 s when the words are spoken at 0.10-2.50 s, and every line after
+it was pushed late by the same amount. The fix is for the first line to be allowed to start at the
+file's start (and for the start to be a candidate boundary); it is not done yet.
+
+Worked around here by writing the take with a **0.4 s lead-in of silence**, which gives the aligner
+the gap it expects at the front. With that, line 1 lands at 0.55-2.88 s, which is 0.15-2.48 s of the
+original take, on the words.
+
+Measured on the result: 33 of 33 lines resolved, inter-line gaps median 0.32 s and none negative,
+32 of 33 line windows at or above half the median speech level. The one below it is line 28
+("So that is what the silence is. It is the other half of the tow.") at 0.038 against a median of
+0.081 - either a quieter read or a boundary that slipped; look at it in the cut. The aligner's own
+per-word measure reports 146 windows with no audio under them, which is the boat film's pre-fix
+level, not its 125; the line placement is what the captions ride on and that is right.
