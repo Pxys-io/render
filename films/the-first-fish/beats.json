@@ -1,0 +1,107 @@
+[
+ {
+  "beat": "ff_rule",
+  "dur": 8.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "ff_why",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_boy",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_debt",
+  "dur": 6.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "ff_cut",
+  "dur": 7.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "ff_sold",
+  "dur": 6.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "ff_empty",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_nobody",
+  "dur": 5.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_october",
+  "dur": 8.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_stand",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_gone",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_better",
+  "dur": 5.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_grown",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_clear",
+  "dur": 8.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_nothing",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_row",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_think",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_report",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_look",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ff_now",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ff_last",
+  "dur": 6.0,
+  "subject": "narrator"
+ }
+]
