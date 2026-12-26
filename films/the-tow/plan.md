@@ -78,3 +78,28 @@ object in the kit or in the page: the only rope is the ships' own rigging, which
 model. The rule is no hand-modelled props, so this is named rather than built. The two ways forward
 are to use a rigging rope off a kit hull as the tow line, or to find a CC0 rope/line asset the way the
 tin was found. Both need a frame looked at before the cut is built on them.
+
+## The cut, 27 Dec
+
+`cutmap.json` gives every one of the 33 lines the rig that carries it and a reason for the camera.
+Lines 9 and 20 are the same composition by design and both are pinned to `towStern`.
+
+Built with `RIGS` listing the 18 rigs the cut draws on and `VIEWS=15`, which lets the views rule
+sustain a 1.50 s floor: **100 shots, average 1.49 s, 1.20 to 2.13, two shots over 1.8 s, 0 missing
+sets, 3577 frames, 149.06 s**. Moves: push 26, pull 23, pan 17, lens 16, truck 10, drone 8 - six
+kinds, no film all one move.
+
+The build command, for the next pass:
+
+    RIGS="harbourWide,boatLine,quayLamp,quayMedium,figureTest,harbourLow,boatStern,townFront,quayRun,waterline,waterMirror,towPair,bowFigure,towRope,towStern,mouthWater,ownBow,berthLow" \
+    VIEWS=15 WORDS=films/the-tow/words.json node tools/buildcut.mjs films/the-tow
+
+## Next, in order
+
+1. `node tools/cutgate.mjs films/the-tow/timeline.json films/the-tow/index.html 12` - this cut has
+   many views of one stretch of water and the same-picture rule is the one it is most likely to fail.
+   A first local attempt died on a puppeteer protocol error before it printed a verdict; run it on CI
+   (tag a `render*` tag) rather than fighting it locally.
+2. Stills at each rig that carries a shot, looked at, before the render.
+3. The render, then the gates, then the three-point check per shot from the mp4.
+4. The two shots over 1.8 s (2.13 at shot 53, 1.88 at 61) are outside the band and want a nudge.
