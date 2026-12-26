@@ -1059,6 +1059,28 @@ const coilReady = loadGLTF('/films/the-tow/assets/coil.glb').then((g) => {
   return true;
 }).catch(e => { console.error('COIL LOAD FAILED', e); return false; });
 
+// THE FISH. CC0: "Fish box, iced (Fish Market and Trawler Quay)" from 3dassets.dev,
+// https://3dassets.dev/assets/fish-market-and-trawler-quay-fish-market-and-trawler-q-ca93f7d5,
+// model at cdn.3dassets.dev/assets/37294/v1/model.glb, 16 KB. Four materials in the file - cream,
+// charcoal, ice and FISH - so the fish is its own mesh inside the box and can be placed on the stones
+// on its own; the box is here because the film's close-ups are framed around it.
+let FISHBOX = null, FISH = null;
+const fishReady = loadGLTF('/films/the-first-fish/icedbox.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const bb = new THREE.Box3().setFromObject(m), size = bb.getSize(new THREE.Vector3());
+  const k = 0.60 / Math.max(size.x, size.z);
+  m.scale.setScalar(k);
+  bb.setFromObject(m);
+  m.position.set(0.60, 1.60 - bb.min.y, 3.20);
+  m.rotation.y = 0.35;
+  scene.add(m);
+  FISHBOX = m; window.FISHBOX = m;
+  m.traverse(o => { if (o.isMesh && /fish/i.test((o.material && o.material.name) || '')) FISH = o; });
+  console.log('FISHBOX placed, ' + (size.x * k).toFixed(2) + ' m across; fish mesh ' + (FISH ? 'found' : 'MISSING'));
+  return true;
+}).catch(e => { console.error('FISHBOX LOAD FAILED', e); return false; });
+
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
 // 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
 // the small metal box the line is about. It sits on the boathouse threshold with the lit doorway

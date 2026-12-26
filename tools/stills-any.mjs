@@ -49,6 +49,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (wtr) { wtr.material.transparent = !!(rig.mirror||rig.sunken); wtr.material.opacity = rig.mirror ? 0.52 : (rig.sunken ? 0.85 : 1);
       wtr.material.side = rig.sunken ? S.THREE.DoubleSide : S.THREE.FrontSide; wtr.material.needsUpdate = true; }
     if (rig.night && window.APPLY_STATE) window.APPLY_STATE('night');
+    if (rig.state && window.APPLY_STATE) window.APPLY_STATE(rig.state);   // a named state, so a still can be judged in the light the shot is lit in
     if (window.DOOR_LIGHT) window.DOOR_LIGHT.visible = !!rig.door;
     if (window.DOOR_PANES) for (const pn of window.DOOR_PANES) pn.visible = !!rig.door;
     if (window.DOOR_LAMP) window.DOOR_LAMP.visible = !!rig.door;
