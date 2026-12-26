@@ -125,3 +125,22 @@ second picked the mesh with the highest aspect ratio, which is the rope, and tha
 appeared.
 
 Fallback per main: a rigging rope off a kit hull. Nothing of the failed pass is left in the page.
+
+## The rope, second pass: the coil is in, the kit rope cannot be lifted
+
+The coil is placed and judged. CC0 "Coiled Mooring Rope (Fishing Harbour and Boats)", 3dassets.dev,
+`cdn.3dassets.dev/assets/19564/v1/model.glb`, 3.5k triangles, 0.835 x 0.084 x 0.606 m. First pass put
+it on the deck at 0.85 m across in its own ivory material and it read as a plastic ring floating over
+the planking; at 45 cm across, in hemp at 0x8a7a5e with roughness 0.95, sitting on the deck at
+y 0.62, it reads as a mooring coil on the towing boat.
+
+**A rigging rope cannot be taken off a kit hull.** Measured, not assumed:
+- the ship's rigging is one mesh (`Cylinder.042`, material `ship_pinnace_rigging`): 76,423 vertices,
+  65,782 triangles, and union-find over its indices gives 9,979 disconnected components. The ropes are
+  built from thousands of separate pieces, so there is no component that is a rope.
+- the coil is non-indexed, 10,608 vertices in 3,536 loose triangles, and its positions are in a scaled
+  space (longest axis 64,946 units), so it has no connectivity to cut either.
+
+So "lift one rope out of the hull" is not a selection the geometry allows. What the film needs is a
+single line mesh: the Innerscene 3-strand sample is that asset and its download is gated; the next
+place to look is a pack listing for a hawser or a line, or a direct file from someone who can fetch it.

@@ -1033,6 +1033,32 @@ curtainFill.visible = false;
 scene.add(curtainFill);
 window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth the way the film does
 
+// THE TOW LINE'S COIL. CC0: "Coiled Mooring Rope (Fishing Harbour and Boats)" from 3dassets.dev,
+// https://3dassets.dev/assets/harbor-and-tackle-mooring-rope-df9da9d7, model at
+// cdn.3dassets.dev/assets/19564/v1/model.glb, CC0 1.0, 3.5k triangles, 0.835 x 0.084 x 0.606 m -
+// nine rope turns with a trailing free end. It dresses the towing boat's deck and its free end runs
+// aft over the stern, which is where a tow line actually starts. It is not the line itself.
+let COIL = null;
+const coilReady = loadGLTF('/films/the-tow/assets/coil.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  // it arrived near-white and 0.85 m across, which read as a plastic ring floating over the deck.
+  // a mooring coil is about 45 cm across and it is hemp, not ivory.
+  m.traverse(o => { if (o.isMesh && o.material) { o.material = o.material.clone();
+    o.material.color = new THREE.Color(0x8a7a5e); o.material.roughness = 0.95; o.material.envMapIntensity = 0.3; } });
+  const bb = new THREE.Box3().setFromObject(m), size = bb.getSize(new THREE.Vector3());
+  const k = 0.45 / Math.max(size.x, size.z);
+  m.scale.setScalar(k);
+  bb.setFromObject(m);
+  // on the deck of the towing boat, aft of midships, laid flat on the planking
+  m.position.set(-4.45, 0.62 - bb.min.y, -9.60);
+  m.rotation.y = 0.4;
+  scene.add(m);
+  COIL = m; window.COIL = m;
+  console.log('COIL placed, size ' + size.x.toFixed(2) + ' x ' + size.z.toFixed(2));
+  return true;
+}).catch(e => { console.error('COIL LOAD FAILED', e); return false; });
+
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
 // 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
 // the small metal box the line is about. It sits on the boathouse threshold with the lit doorway
