@@ -29,3 +29,31 @@ needs. "Cost: 30 to 90 minutes of location work plus the cut, once day exists."
 The beat sheet uses `pt:0,0.05,0` (an eye 5 cm off the stones - a fish on the quay) as well as
 `pt:0,0.6,0` (a boat's eye) and `narrator`. The 5 cm subject is the close-up pass the script mentions
 and it is a camera height, not a location.
+
+## The take, 27 Dec
+
+Main's synthetic take, 148.28 s, 24 kHz mono, no lead-in, 60 silences of 0.25 s or more. Written to
+`voice_synth.wav`.
+
+Aligned with the fixed `tools/align_words.py` (d4d4070) straight off the file: **35 of 35 lines**,
+first line at 0.30 s, last ends 147.72 s, inter-line gaps median 0.59 s and none negative, and **zero
+lines below half the median speech level** - every caption window sits on speech. The aligner's
+per-word measure reports 128 windows with no audio under them, which is better than THE TOW's 146 and
+close to the boat film's 125.
+
+That is the first take cut with no workaround at all, and it confirms the aligner fix.
+
+## Props, searched once each
+
+- **Knife: usable.** CC0, "Fillet Knife and Sheath (Fishing Harbour and Boats)" from 3dassets.dev,
+  `cdn.3dassets.dev/assets/19581/v1/model.glb`, 10 KB, downloaded to `films/the-first-fish/knife.glb`.
+  A curved filleting blade with a pinned handle and a fitted sheath - an ordinary knife, which is what
+  the script asks for.
+- **Fish: not usable.** The fish-market pack's manifest lists no single fish. Its fish are market
+  display props: `Fish box, iced`, `Fish box stack`, display slabs, creels, a lobster tank. There is
+  no standalone fish anywhere in the pack, so the film's central object cannot be placed from it.
+
+The shots that depend on the fish are the whole premise: `ff_rule` (the first fish on the quay stones,
+the knife beside it), `ff_why` (the fish going back over the side whole), `ff_cut` (the knife going in,
+the fish in two), and the returning fish in the closing beats. Cutting the fish cuts the film's
+argument, so this needs a decision rather than a workaround.

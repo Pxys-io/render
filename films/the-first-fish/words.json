@@ -1,0 +1,2613 @@
+{
+ "audio": "films/the-first-fish/voice_synth.wav",
+ "duration": 148.28,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The first fish of the season goes back into the water whole.",
+   "start": 0.302,
+   "end": 2.537,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.302,
+     "end": 0.462,
+     "dur": 0.16
+    },
+    {
+     "text": "first",
+     "start": 0.462,
+     "end": 0.622,
+     "dur": 0.16
+    },
+    {
+     "text": "fish",
+     "start": 0.622,
+     "end": 0.685,
+     "dur": 0.063
+    },
+    {
+     "text": "of",
+     "start": 0.685,
+     "end": 0.745,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 0.745,
+     "end": 0.805,
+     "dur": 0.06
+    },
+    {
+     "text": "season",
+     "start": 0.805,
+     "end": 1.246,
+     "dur": 0.441
+    },
+    {
+     "text": "goes",
+     "start": 1.246,
+     "end": 1.323,
+     "dur": 0.078
+    },
+    {
+     "text": "back",
+     "start": 1.323,
+     "end": 1.451,
+     "dur": 0.128
+    },
+    {
+     "text": "into",
+     "start": 1.451,
+     "end": 1.707,
+     "dur": 0.255
+    },
+    {
+     "text": "the",
+     "start": 1.707,
+     "end": 1.767,
+     "dur": 0.06
+    },
+    {
+     "text": "water",
+     "start": 1.767,
+     "end": 2.14,
+     "dur": 0.373
+    },
+    {
+     "text": "whole.",
+     "start": 2.14,
+     "end": 2.537,
+     "dur": 0.397
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Nobody cuts it. Not to sell, not to eat, not to look inside it.",
+   "start": 2.659,
+   "end": 8.139,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 2.659,
+     "end": 3.301,
+     "dur": 0.642
+    },
+    {
+     "text": "cuts",
+     "start": 3.301,
+     "end": 3.361,
+     "dur": 0.06
+    },
+    {
+     "text": "it.",
+     "start": 3.361,
+     "end": 4.21,
+     "dur": 0.848
+    },
+    {
+     "text": "Not",
+     "start": 4.21,
+     "end": 4.27,
+     "dur": 0.06
+    },
+    {
+     "text": "to",
+     "start": 4.27,
+     "end": 4.661,
+     "dur": 0.392
+    },
+    {
+     "text": "sell,",
+     "start": 4.661,
+     "end": 5.294,
+     "dur": 0.632
+    },
+    {
+     "text": "not",
+     "start": 5.294,
+     "end": 5.654,
+     "dur": 0.36
+    },
+    {
+     "text": "to",
+     "start": 5.654,
+     "end": 5.714,
+     "dur": 0.06
+    },
+    {
+     "text": "eat,",
+     "start": 5.714,
+     "end": 6.097,
+     "dur": 0.384
+    },
+    {
+     "text": "not",
+     "start": 6.097,
+     "end": 6.428,
+     "dur": 0.331
+    },
+    {
+     "text": "to",
+     "start": 6.428,
+     "end": 6.919,
+     "dur": 0.491
+    },
+    {
+     "text": "look",
+     "start": 6.919,
+     "end": 7.219,
+     "dur": 0.3
+    },
+    {
+     "text": "inside",
+     "start": 7.219,
+     "end": 7.279,
+     "dur": 0.06
+    },
+    {
+     "text": "it.",
+     "start": 7.279,
+     "end": 8.139,
+     "dur": 0.86
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It goes back the way it came in.",
+   "start": 8.207,
+   "end": 10.252,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 8.207,
+     "end": 8.267,
+     "dur": 0.06
+    },
+    {
+     "text": "goes",
+     "start": 8.267,
+     "end": 8.346,
+     "dur": 0.08
+    },
+    {
+     "text": "back",
+     "start": 8.346,
+     "end": 8.791,
+     "dur": 0.445
+    },
+    {
+     "text": "the",
+     "start": 8.791,
+     "end": 8.986,
+     "dur": 0.195
+    },
+    {
+     "text": "way",
+     "start": 8.986,
+     "end": 9.18,
+     "dur": 0.195
+    },
+    {
+     "text": "it",
+     "start": 9.18,
+     "end": 9.46,
+     "dur": 0.28
+    },
+    {
+     "text": "came",
+     "start": 9.46,
+     "end": 9.68,
+     "dur": 0.22
+    },
+    {
+     "text": "in.",
+     "start": 9.68,
+     "end": 10.252,
+     "dur": 0.571
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Because the sea cannot see us.",
+   "start": 11.383,
+   "end": 12.553,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Because",
+     "start": 11.383,
+     "end": 11.606,
+     "dur": 0.223
+    },
+    {
+     "text": "the",
+     "start": 11.606,
+     "end": 11.686,
+     "dur": 0.08
+    },
+    {
+     "text": "sea",
+     "start": 11.686,
+     "end": 11.786,
+     "dur": 0.1
+    },
+    {
+     "text": "cannot",
+     "start": 11.786,
+     "end": 12.046,
+     "dur": 0.26
+    },
+    {
+     "text": "see",
+     "start": 12.046,
+     "end": 12.146,
+     "dur": 0.1
+    },
+    {
+     "text": "us.",
+     "start": 12.146,
+     "end": 12.553,
+     "dur": 0.407
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "It sends one fish in to look, and that fish is its eye.",
+   "start": 13.747,
+   "end": 17.842,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 13.747,
+     "end": 13.886,
+     "dur": 0.14
+    },
+    {
+     "text": "sends",
+     "start": 13.886,
+     "end": 14.164,
+     "dur": 0.278
+    },
+    {
+     "text": "one",
+     "start": 14.164,
+     "end": 14.224,
+     "dur": 0.06
+    },
+    {
+     "text": "fish",
+     "start": 14.224,
+     "end": 14.592,
+     "dur": 0.368
+    },
+    {
+     "text": "in",
+     "start": 14.592,
+     "end": 15.086,
+     "dur": 0.494
+    },
+    {
+     "text": "to",
+     "start": 15.086,
+     "end": 15.146,
+     "dur": 0.06
+    },
+    {
+     "text": "look,",
+     "start": 15.146,
+     "end": 15.853,
+     "dur": 0.706
+    },
+    {
+     "text": "and",
+     "start": 15.853,
+     "end": 16.086,
+     "dur": 0.234
+    },
+    {
+     "text": "that",
+     "start": 16.086,
+     "end": 16.486,
+     "dur": 0.4
+    },
+    {
+     "text": "fish",
+     "start": 16.486,
+     "end": 16.554,
+     "dur": 0.068
+    },
+    {
+     "text": "is",
+     "start": 16.554,
+     "end": 16.788,
+     "dur": 0.234
+    },
+    {
+     "text": "its",
+     "start": 16.788,
+     "end": 16.848,
+     "dur": 0.06
+    },
+    {
+     "text": "eye.",
+     "start": 16.848,
+     "end": 17.841,
+     "dur": 0.993
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "I was fifteen the year I kept it.",
+   "start": 18.534,
+   "end": 22.489,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 18.534,
+     "end": 18.868,
+     "dur": 0.334
+    },
+    {
+     "text": "was",
+     "start": 18.868,
+     "end": 19.332,
+     "dur": 0.464
+    },
+    {
+     "text": "fifteen",
+     "start": 19.332,
+     "end": 19.84,
+     "dur": 0.508
+    },
+    {
+     "text": "the",
+     "start": 19.84,
+     "end": 20.004,
+     "dur": 0.164
+    },
+    {
+     "text": "year",
+     "start": 20.004,
+     "end": 20.598,
+     "dur": 0.594
+    },
+    {
+     "text": "I",
+     "start": 20.598,
+     "end": 20.942,
+     "dur": 0.344
+    },
+    {
+     "text": "kept",
+     "start": 20.942,
+     "end": 21.515,
+     "dur": 0.574
+    },
+    {
+     "text": "it.",
+     "start": 21.515,
+     "end": 22.489,
+     "dur": 0.974
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "My mother owed the chandler fourteen shillings, and the first fish was a good one.",
+   "start": 22.627,
+   "end": 27.092,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "My",
+     "start": 22.627,
+     "end": 22.687,
+     "dur": 0.06
+    },
+    {
+     "text": "mother",
+     "start": 22.687,
+     "end": 23.344,
+     "dur": 0.657
+    },
+    {
+     "text": "owed",
+     "start": 23.344,
+     "end": 23.544,
+     "dur": 0.2
+    },
+    {
+     "text": "the",
+     "start": 23.544,
+     "end": 23.604,
+     "dur": 0.06
+    },
+    {
+     "text": "chandler",
+     "start": 23.604,
+     "end": 23.835,
+     "dur": 0.231
+    },
+    {
+     "text": "fourteen",
+     "start": 23.835,
+     "end": 24.2,
+     "dur": 0.364
+    },
+    {
+     "text": "shillings,",
+     "start": 24.2,
+     "end": 25.289,
+     "dur": 1.089
+    },
+    {
+     "text": "and",
+     "start": 25.289,
+     "end": 25.361,
+     "dur": 0.072
+    },
+    {
+     "text": "the",
+     "start": 25.361,
+     "end": 25.421,
+     "dur": 0.06
+    },
+    {
+     "text": "first",
+     "start": 25.421,
+     "end": 25.641,
+     "dur": 0.22
+    },
+    {
+     "text": "fish",
+     "start": 25.641,
+     "end": 25.701,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 25.701,
+     "end": 25.9,
+     "dur": 0.199
+    },
+    {
+     "text": "a",
+     "start": 25.9,
+     "end": 26.282,
+     "dur": 0.382
+    },
+    {
+     "text": "good",
+     "start": 26.282,
+     "end": 26.702,
+     "dur": 0.42
+    },
+    {
+     "text": "one.",
+     "start": 26.702,
+     "end": 27.092,
+     "dur": 0.39
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "I cut it in two and sold it in the morning, and paid the chandler.",
+   "start": 27.585,
+   "end": 32.145,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 27.585,
+     "end": 27.745,
+     "dur": 0.16
+    },
+    {
+     "text": "cut",
+     "start": 27.745,
+     "end": 27.845,
+     "dur": 0.1
+    },
+    {
+     "text": "it",
+     "start": 27.845,
+     "end": 28.252,
+     "dur": 0.406
+    },
+    {
+     "text": "in",
+     "start": 28.252,
+     "end": 28.434,
+     "dur": 0.182
+    },
+    {
+     "text": "two",
+     "start": 28.434,
+     "end": 28.774,
+     "dur": 0.34
+    },
+    {
+     "text": "and",
+     "start": 28.774,
+     "end": 28.834,
+     "dur": 0.06
+    },
+    {
+     "text": "sold",
+     "start": 28.834,
+     "end": 29.07,
+     "dur": 0.236
+    },
+    {
+     "text": "it",
+     "start": 29.07,
+     "end": 29.282,
+     "dur": 0.212
+    },
+    {
+     "text": "in",
+     "start": 29.282,
+     "end": 29.494,
+     "dur": 0.212
+    },
+    {
+     "text": "the",
+     "start": 29.494,
+     "end": 29.706,
+     "dur": 0.212
+    },
+    {
+     "text": "morning,",
+     "start": 29.706,
+     "end": 30.705,
+     "dur": 0.998
+    },
+    {
+     "text": "and",
+     "start": 30.705,
+     "end": 30.765,
+     "dur": 0.06
+    },
+    {
+     "text": "paid",
+     "start": 30.765,
+     "end": 30.979,
+     "dur": 0.214
+    },
+    {
+     "text": "the",
+     "start": 30.979,
+     "end": 31.439,
+     "dur": 0.46
+    },
+    {
+     "text": "chandler.",
+     "start": 31.439,
+     "end": 32.145,
+     "dur": 0.707
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "She never knew.",
+   "start": 32.594,
+   "end": 33.434,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "She",
+     "start": 32.594,
+     "end": 32.774,
+     "dur": 0.18
+    },
+    {
+     "text": "never",
+     "start": 32.774,
+     "end": 32.994,
+     "dur": 0.22
+    },
+    {
+     "text": "knew.",
+     "start": 32.994,
+     "end": 33.434,
+     "dur": 0.44
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "That season there were no fish.",
+   "start": 34.343,
+   "end": 34.748,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "That",
+     "start": 34.343,
+     "end": 34.385,
+     "dur": 0.043
+    },
+    {
+     "text": "season",
+     "start": 34.385,
+     "end": 34.471,
+     "dur": 0.085
+    },
+    {
+     "text": "there",
+     "start": 34.471,
+     "end": 34.513,
+     "dur": 0.043
+    },
+    {
+     "text": "were",
+     "start": 34.513,
+     "end": 34.556,
+     "dur": 0.043
+    },
+    {
+     "text": "no",
+     "start": 34.556,
+     "end": 34.599,
+     "dur": 0.043
+    },
+    {
+     "text": "fish.",
+     "start": 34.599,
+     "end": 34.748,
+     "dur": 0.149
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Not a bad season. An empty one. The boats came back with nothing.",
+   "start": 36.589,
+   "end": 43.049,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Not",
+     "start": 36.589,
+     "end": 36.649,
+     "dur": 0.06
+    },
+    {
+     "text": "a",
+     "start": 36.649,
+     "end": 36.888,
+     "dur": 0.24
+    },
+    {
+     "text": "bad",
+     "start": 36.888,
+     "end": 37.383,
+     "dur": 0.495
+    },
+    {
+     "text": "season.",
+     "start": 37.383,
+     "end": 38.65,
+     "dur": 1.267
+    },
+    {
+     "text": "An",
+     "start": 38.65,
+     "end": 38.925,
+     "dur": 0.275
+    },
+    {
+     "text": "empty",
+     "start": 38.925,
+     "end": 39.705,
+     "dur": 0.78
+    },
+    {
+     "text": "one.",
+     "start": 39.705,
+     "end": 40.187,
+     "dur": 0.482
+    },
+    {
+     "text": "The",
+     "start": 40.187,
+     "end": 40.712,
+     "dur": 0.525
+    },
+    {
+     "text": "boats",
+     "start": 40.712,
+     "end": 41.192,
+     "dur": 0.48
+    },
+    {
+     "text": "came",
+     "start": 41.192,
+     "end": 41.332,
+     "dur": 0.14
+    },
+    {
+     "text": "back",
+     "start": 41.332,
+     "end": 41.537,
+     "dur": 0.205
+    },
+    {
+     "text": "with",
+     "start": 41.537,
+     "end": 41.637,
+     "dur": 0.1
+    },
+    {
+     "text": "nothing.",
+     "start": 41.637,
+     "end": 43.049,
+     "dur": 1.412
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Nobody blamed me. Nobody knew.",
+   "start": 43.102,
+   "end": 46.007,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 43.102,
+     "end": 43.533,
+     "dur": 0.431
+    },
+    {
+     "text": "blamed",
+     "start": 43.533,
+     "end": 43.82,
+     "dur": 0.287
+    },
+    {
+     "text": "me.",
+     "start": 43.82,
+     "end": 44.748,
+     "dur": 0.928
+    },
+    {
+     "text": "Nobody",
+     "start": 44.748,
+     "end": 45.329,
+     "dur": 0.581
+    },
+    {
+     "text": "knew.",
+     "start": 45.329,
+     "end": 46.007,
+     "dur": 0.678
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "In October the water came into the harbour.",
+   "start": 46.063,
+   "end": 52.268,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "In",
+     "start": 46.063,
+     "end": 46.213,
+     "dur": 0.15
+    },
+    {
+     "text": "October",
+     "start": 46.213,
+     "end": 47.714,
+     "dur": 1.501
+    },
+    {
+     "text": "the",
+     "start": 47.714,
+     "end": 47.814,
+     "dur": 0.1
+    },
+    {
+     "text": "water",
+     "start": 47.814,
+     "end": 48.615,
+     "dur": 0.801
+    },
+    {
+     "text": "came",
+     "start": 48.615,
+     "end": 49.295,
+     "dur": 0.68
+    },
+    {
+     "text": "into",
+     "start": 49.295,
+     "end": 50.296,
+     "dur": 1.001
+    },
+    {
+     "text": "the",
+     "start": 50.296,
+     "end": 50.356,
+     "dur": 0.06
+    },
+    {
+     "text": "harbour.",
+     "start": 50.356,
+     "end": 52.268,
+     "dur": 1.912
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "There was no weather in it. No wind, no tide to speak of.",
+   "start": 53.427,
+   "end": 55.692,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "There",
+     "start": 53.427,
+     "end": 53.487,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 53.487,
+     "end": 53.547,
+     "dur": 0.06
+    },
+    {
+     "text": "no",
+     "start": 53.547,
+     "end": 53.627,
+     "dur": 0.08
+    },
+    {
+     "text": "weather",
+     "start": 53.627,
+     "end": 53.996,
+     "dur": 0.369
+    },
+    {
+     "text": "in",
+     "start": 53.996,
+     "end": 54.056,
+     "dur": 0.06
+    },
+    {
+     "text": "it.",
+     "start": 54.056,
+     "end": 54.202,
+     "dur": 0.145
+    },
+    {
+     "text": "No",
+     "start": 54.202,
+     "end": 54.31,
+     "dur": 0.108
+    },
+    {
+     "text": "wind,",
+     "start": 54.31,
+     "end": 54.883,
+     "dur": 0.574
+    },
+    {
+     "text": "no",
+     "start": 54.883,
+     "end": 54.991,
+     "dur": 0.108
+    },
+    {
+     "text": "tide",
+     "start": 54.991,
+     "end": 55.099,
+     "dur": 0.108
+    },
+    {
+     "text": "to",
+     "start": 55.099,
+     "end": 55.239,
+     "dur": 0.14
+    },
+    {
+     "text": "speak",
+     "start": 55.239,
+     "end": 55.315,
+     "dur": 0.076
+    },
+    {
+     "text": "of.",
+     "start": 55.315,
+     "end": 55.692,
+     "dur": 0.377
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "It came in flat and quiet and stood in the harbour.",
+   "start": 56.381,
+   "end": 58.941,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 56.381,
+     "end": 56.481,
+     "dur": 0.1
+    },
+    {
+     "text": "came",
+     "start": 56.481,
+     "end": 56.741,
+     "dur": 0.26
+    },
+    {
+     "text": "in",
+     "start": 56.741,
+     "end": 56.861,
+     "dur": 0.12
+    },
+    {
+     "text": "flat",
+     "start": 56.861,
+     "end": 57.001,
+     "dur": 0.14
+    },
+    {
+     "text": "and",
+     "start": 57.001,
+     "end": 57.181,
+     "dur": 0.18
+    },
+    {
+     "text": "quiet",
+     "start": 57.181,
+     "end": 57.241,
+     "dur": 0.06
+    },
+    {
+     "text": "and",
+     "start": 57.241,
+     "end": 57.617,
+     "dur": 0.376
+    },
+    {
+     "text": "stood",
+     "start": 57.617,
+     "end": 57.793,
+     "dur": 0.177
+    },
+    {
+     "text": "in",
+     "start": 57.793,
+     "end": 57.97,
+     "dur": 0.177
+    },
+    {
+     "text": "the",
+     "start": 57.97,
+     "end": 58.39,
+     "dur": 0.42
+    },
+    {
+     "text": "harbour.",
+     "start": 58.39,
+     "end": 58.941,
+     "dur": 0.551
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "It stayed a day, and then it went out again.",
+   "start": 59.087,
+   "end": 64.127,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 59.087,
+     "end": 59.642,
+     "dur": 0.555
+    },
+    {
+     "text": "stayed",
+     "start": 59.642,
+     "end": 59.702,
+     "dur": 0.06
+    },
+    {
+     "text": "a",
+     "start": 59.702,
+     "end": 60.292,
+     "dur": 0.59
+    },
+    {
+     "text": "day,",
+     "start": 60.292,
+     "end": 60.788,
+     "dur": 0.495
+    },
+    {
+     "text": "and",
+     "start": 60.788,
+     "end": 61.113,
+     "dur": 0.325
+    },
+    {
+     "text": "then",
+     "start": 61.113,
+     "end": 61.688,
+     "dur": 0.575
+    },
+    {
+     "text": "it",
+     "start": 61.688,
+     "end": 62.243,
+     "dur": 0.555
+    },
+    {
+     "text": "went",
+     "start": 62.243,
+     "end": 62.423,
+     "dur": 0.18
+    },
+    {
+     "text": "out",
+     "start": 62.423,
+     "end": 62.903,
+     "dur": 0.48
+    },
+    {
+     "text": "again.",
+     "start": 62.903,
+     "end": 64.127,
+     "dur": 1.224
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "The next season was better. Nobody spoke about the October.",
+   "start": 65.426,
+   "end": 66.486,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 65.426,
+     "end": 65.474,
+     "dur": 0.048
+    },
+    {
+     "text": "next",
+     "start": 65.474,
+     "end": 65.522,
+     "dur": 0.048
+    },
+    {
+     "text": "season",
+     "start": 65.522,
+     "end": 65.582,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 65.582,
+     "end": 65.822,
+     "dur": 0.24
+    },
+    {
+     "text": "better.",
+     "start": 65.822,
+     "end": 65.884,
+     "dur": 0.061
+    },
+    {
+     "text": "Nobody",
+     "start": 65.884,
+     "end": 66.028,
+     "dur": 0.145
+    },
+    {
+     "text": "spoke",
+     "start": 66.028,
+     "end": 66.076,
+     "dur": 0.048
+    },
+    {
+     "text": "about",
+     "start": 66.076,
+     "end": 66.173,
+     "dur": 0.096
+    },
+    {
+     "text": "the",
+     "start": 66.173,
+     "end": 66.253,
+     "dur": 0.08
+    },
+    {
+     "text": "October.",
+     "start": 66.253,
+     "end": 66.486,
+     "dur": 0.233
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "I grew up and went out with the boats.",
+   "start": 67.522,
+   "end": 71.912,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 67.522,
+     "end": 68.073,
+     "dur": 0.552
+    },
+    {
+     "text": "grew",
+     "start": 68.073,
+     "end": 68.193,
+     "dur": 0.12
+    },
+    {
+     "text": "up",
+     "start": 68.193,
+     "end": 68.517,
+     "dur": 0.323
+    },
+    {
+     "text": "and",
+     "start": 68.517,
+     "end": 68.799,
+     "dur": 0.282
+    },
+    {
+     "text": "went",
+     "start": 68.799,
+     "end": 69.43,
+     "dur": 0.632
+    },
+    {
+     "text": "out",
+     "start": 69.43,
+     "end": 69.812,
+     "dur": 0.382
+    },
+    {
+     "text": "with",
+     "start": 69.812,
+     "end": 70.194,
+     "dur": 0.382
+    },
+    {
+     "text": "the",
+     "start": 70.194,
+     "end": 70.826,
+     "dur": 0.632
+    },
+    {
+     "text": "boats.",
+     "start": 70.826,
+     "end": 71.912,
+     "dur": 1.086
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "And one day, out past the harbour mouth, the water under the hull was clear.",
+   "start": 71.96,
+   "end": 77.565,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 71.96,
+     "end": 72.02,
+     "dur": 0.06
+    },
+    {
+     "text": "one",
+     "start": 72.02,
+     "end": 72.648,
+     "dur": 0.628
+    },
+    {
+     "text": "day,",
+     "start": 72.648,
+     "end": 72.914,
+     "dur": 0.266
+    },
+    {
+     "text": "out",
+     "start": 72.914,
+     "end": 73.123,
+     "dur": 0.209
+    },
+    {
+     "text": "past",
+     "start": 73.123,
+     "end": 73.712,
+     "dur": 0.589
+    },
+    {
+     "text": "the",
+     "start": 73.712,
+     "end": 73.772,
+     "dur": 0.06
+    },
+    {
+     "text": "harbour",
+     "start": 73.772,
+     "end": 74.198,
+     "dur": 0.426
+    },
+    {
+     "text": "mouth,",
+     "start": 74.198,
+     "end": 75.084,
+     "dur": 0.886
+    },
+    {
+     "text": "the",
+     "start": 75.084,
+     "end": 75.144,
+     "dur": 0.06
+    },
+    {
+     "text": "water",
+     "start": 75.144,
+     "end": 75.371,
+     "dur": 0.226
+    },
+    {
+     "text": "under",
+     "start": 75.371,
+     "end": 76.078,
+     "dur": 0.708
+    },
+    {
+     "text": "the",
+     "start": 76.078,
+     "end": 76.458,
+     "dur": 0.38
+    },
+    {
+     "text": "hull",
+     "start": 76.458,
+     "end": 76.518,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 76.518,
+     "end": 76.578,
+     "dur": 0.06
+    },
+    {
+     "text": "clear.",
+     "start": 76.578,
+     "end": 77.565,
+     "dur": 0.987
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "Clear as a window.",
+   "start": 77.679,
+   "end": 81.784,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Clear",
+     "start": 77.679,
+     "end": 78.227,
+     "dur": 0.547
+    },
+    {
+     "text": "as",
+     "start": 78.227,
+     "end": 79.024,
+     "dur": 0.797
+    },
+    {
+     "text": "a",
+     "start": 79.024,
+     "end": 79.184,
+     "dur": 0.16
+    },
+    {
+     "text": "window.",
+     "start": 79.184,
+     "end": 81.784,
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "You could see the sand, and the weed, and the stones, and there was nothing else.",
+   "start": 82.497,
+   "end": 88.557,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "You",
+     "start": 82.497,
+     "end": 82.557,
+     "dur": 0.06
+    },
+    {
+     "text": "could",
+     "start": 82.557,
+     "end": 82.705,
+     "dur": 0.147
+    },
+    {
+     "text": "see",
+     "start": 82.705,
+     "end": 83.313,
+     "dur": 0.609
+    },
+    {
+     "text": "the",
+     "start": 83.313,
+     "end": 83.573,
+     "dur": 0.26
+    },
+    {
+     "text": "sand,",
+     "start": 83.573,
+     "end": 83.848,
+     "dur": 0.275
+    },
+    {
+     "text": "and",
+     "start": 83.848,
+     "end": 84.327,
+     "dur": 0.479
+    },
+    {
+     "text": "the",
+     "start": 84.327,
+     "end": 84.787,
+     "dur": 0.46
+    },
+    {
+     "text": "weed,",
+     "start": 84.787,
+     "end": 85.051,
+     "dur": 0.265
+    },
+    {
+     "text": "and",
+     "start": 85.051,
+     "end": 85.22,
+     "dur": 0.169
+    },
+    {
+     "text": "the",
+     "start": 85.22,
+     "end": 85.449,
+     "dur": 0.229
+    },
+    {
+     "text": "stones,",
+     "start": 85.449,
+     "end": 86.764,
+     "dur": 1.315
+    },
+    {
+     "text": "and",
+     "start": 86.764,
+     "end": 86.924,
+     "dur": 0.16
+    },
+    {
+     "text": "there",
+     "start": 86.924,
+     "end": 86.984,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 86.984,
+     "end": 87.05,
+     "dur": 0.066
+    },
+    {
+     "text": "nothing",
+     "start": 87.05,
+     "end": 87.507,
+     "dur": 0.457
+    },
+    {
+     "text": "else.",
+     "start": 87.507,
+     "end": 88.557,
+     "dur": 1.05
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "No fish. Not one, in a bay that had always been full.",
+   "start": 88.967,
+   "end": 91.957,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "No",
+     "start": 88.967,
+     "end": 89.107,
+     "dur": 0.14
+    },
+    {
+     "text": "fish.",
+     "start": 89.107,
+     "end": 89.709,
+     "dur": 0.603
+    },
+    {
+     "text": "Not",
+     "start": 89.709,
+     "end": 89.969,
+     "dur": 0.26
+    },
+    {
+     "text": "one,",
+     "start": 89.969,
+     "end": 90.049,
+     "dur": 0.08
+    },
+    {
+     "text": "in",
+     "start": 90.049,
+     "end": 90.137,
+     "dur": 0.088
+    },
+    {
+     "text": "a",
+     "start": 90.137,
+     "end": 90.536,
+     "dur": 0.4
+    },
+    {
+     "text": "bay",
+     "start": 90.536,
+     "end": 90.686,
+     "dur": 0.15
+    },
+    {
+     "text": "that",
+     "start": 90.686,
+     "end": 90.835,
+     "dur": 0.15
+    },
+    {
+     "text": "had",
+     "start": 90.835,
+     "end": 90.985,
+     "dur": 0.15
+    },
+    {
+     "text": "always",
+     "start": 90.985,
+     "end": 91.284,
+     "dur": 0.299
+    },
+    {
+     "text": "been",
+     "start": 91.284,
+     "end": 91.433,
+     "dur": 0.15
+    },
+    {
+     "text": "full.",
+     "start": 91.433,
+     "end": 91.957,
+     "dur": 0.523
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "We rowed back and nobody said anything.",
+   "start": 92.027,
+   "end": 93.142,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "We",
+     "start": 92.027,
+     "end": 92.087,
+     "dur": 0.06
+    },
+    {
+     "text": "rowed",
+     "start": 92.087,
+     "end": 92.147,
+     "dur": 0.06
+    },
+    {
+     "text": "back",
+     "start": 92.147,
+     "end": 92.347,
+     "dur": 0.2
+    },
+    {
+     "text": "and",
+     "start": 92.347,
+     "end": 92.507,
+     "dur": 0.16
+    },
+    {
+     "text": "nobody",
+     "start": 92.507,
+     "end": 92.647,
+     "dur": 0.14
+    },
+    {
+     "text": "said",
+     "start": 92.647,
+     "end": 92.847,
+     "dur": 0.2
+    },
+    {
+     "text": "anything.",
+     "start": 92.847,
+     "end": 93.142,
+     "dur": 0.295
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "I have thought about it since.",
+   "start": 95.173,
+   "end": 98.593,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 95.812,
+     "end": 96.265,
+     "dur": 0.453
+    },
+    {
+     "text": "have",
+     "start": 96.265,
+     "end": 96.325,
+     "dur": 0.06
+    },
+    {
+     "text": "thought",
+     "start": 96.325,
+     "end": 98.051,
+     "dur": 1.726
+    },
+    {
+     "text": "about",
+     "start": 98.051,
+     "end": 98.131,
+     "dur": 0.08
+    },
+    {
+     "text": "it",
+     "start": 98.131,
+     "end": 98.231,
+     "dur": 0.1
+    },
+    {
+     "text": "since.",
+     "start": 98.231,
+     "end": 98.593,
+     "dur": 0.362
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "The first fish goes back, and it tells the sea what it saw.",
+   "start": 98.72,
+   "end": 102.71,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 98.72,
+     "end": 98.948,
+     "dur": 0.228
+    },
+    {
+     "text": "first",
+     "start": 98.948,
+     "end": 99.328,
+     "dur": 0.38
+    },
+    {
+     "text": "fish",
+     "start": 99.328,
+     "end": 99.404,
+     "dur": 0.076
+    },
+    {
+     "text": "goes",
+     "start": 99.404,
+     "end": 99.864,
+     "dur": 0.46
+    },
+    {
+     "text": "back,",
+     "start": 99.864,
+     "end": 100.266,
+     "dur": 0.402
+    },
+    {
+     "text": "and",
+     "start": 100.266,
+     "end": 100.326,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 100.326,
+     "end": 100.522,
+     "dur": 0.196
+    },
+    {
+     "text": "tells",
+     "start": 100.522,
+     "end": 101.0,
+     "dur": 0.478
+    },
+    {
+     "text": "the",
+     "start": 101.0,
+     "end": 101.228,
+     "dur": 0.228
+    },
+    {
+     "text": "sea",
+     "start": 101.228,
+     "end": 101.456,
+     "dur": 0.228
+    },
+    {
+     "text": "what",
+     "start": 101.456,
+     "end": 101.684,
+     "dur": 0.228
+    },
+    {
+     "text": "it",
+     "start": 101.684,
+     "end": 102.144,
+     "dur": 0.46
+    },
+    {
+     "text": "saw.",
+     "start": 102.144,
+     "end": 102.71,
+     "dur": 0.566
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "The year I kept it, the sea did not hear anything.",
+   "start": 103.155,
+   "end": 109.495,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 103.155,
+     "end": 103.507,
+     "dur": 0.352
+    },
+    {
+     "text": "year",
+     "start": 103.507,
+     "end": 103.88,
+     "dur": 0.372
+    },
+    {
+     "text": "I",
+     "start": 103.88,
+     "end": 103.992,
+     "dur": 0.112
+    },
+    {
+     "text": "kept",
+     "start": 103.992,
+     "end": 104.854,
+     "dur": 0.862
+    },
+    {
+     "text": "it,",
+     "start": 104.854,
+     "end": 105.941,
+     "dur": 1.087
+    },
+    {
+     "text": "the",
+     "start": 105.941,
+     "end": 106.001,
+     "dur": 0.06
+    },
+    {
+     "text": "sea",
+     "start": 106.001,
+     "end": 106.606,
+     "dur": 0.605
+    },
+    {
+     "text": "did",
+     "start": 106.606,
+     "end": 106.666,
+     "dur": 0.06
+    },
+    {
+     "text": "not",
+     "start": 106.666,
+     "end": 107.14,
+     "dur": 0.475
+    },
+    {
+     "text": "hear",
+     "start": 107.14,
+     "end": 107.503,
+     "dur": 0.362
+    },
+    {
+     "text": "anything.",
+     "start": 107.503,
+     "end": 109.495,
+     "dur": 1.993
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "So it came in to look for itself.",
+   "start": 110.667,
+   "end": 111.342,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "So",
+     "start": 110.667,
+     "end": 110.726,
+     "dur": 0.059
+    },
+    {
+     "text": "it",
+     "start": 110.726,
+     "end": 110.785,
+     "dur": 0.059
+    },
+    {
+     "text": "came",
+     "start": 110.785,
+     "end": 110.843,
+     "dur": 0.059
+    },
+    {
+     "text": "in",
+     "start": 110.843,
+     "end": 110.902,
+     "dur": 0.059
+    },
+    {
+     "text": "to",
+     "start": 110.902,
+     "end": 110.961,
+     "dur": 0.059
+    },
+    {
+     "text": "look",
+     "start": 110.961,
+     "end": 111.019,
+     "dur": 0.059
+    },
+    {
+     "text": "for",
+     "start": 111.019,
+     "end": 111.139,
+     "dur": 0.12
+    },
+    {
+     "text": "itself.",
+     "start": 111.139,
+     "end": 111.342,
+     "dur": 0.203
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "And it found a harbour with nothing in it, and it has not been back since.",
+   "start": 111.466,
+   "end": 114.581,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 111.466,
+     "end": 111.526,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 111.526,
+     "end": 111.666,
+     "dur": 0.14
+    },
+    {
+     "text": "found",
+     "start": 111.666,
+     "end": 111.726,
+     "dur": 0.06
+    },
+    {
+     "text": "a",
+     "start": 111.726,
+     "end": 112.02,
+     "dur": 0.294
+    },
+    {
+     "text": "harbour",
+     "start": 112.02,
+     "end": 112.297,
+     "dur": 0.277
+    },
+    {
+     "text": "with",
+     "start": 112.297,
+     "end": 112.435,
+     "dur": 0.138
+    },
+    {
+     "text": "nothing",
+     "start": 112.435,
+     "end": 112.712,
+     "dur": 0.277
+    },
+    {
+     "text": "in",
+     "start": 112.712,
+     "end": 112.851,
+     "dur": 0.138
+    },
+    {
+     "text": "it,",
+     "start": 112.851,
+     "end": 113.266,
+     "dur": 0.415
+    },
+    {
+     "text": "and",
+     "start": 113.266,
+     "end": 113.404,
+     "dur": 0.138
+    },
+    {
+     "text": "it",
+     "start": 113.404,
+     "end": 113.584,
+     "dur": 0.18
+    },
+    {
+     "text": "has",
+     "start": 113.584,
+     "end": 113.744,
+     "dur": 0.16
+    },
+    {
+     "text": "not",
+     "start": 113.744,
+     "end": 113.844,
+     "dur": 0.1
+    },
+    {
+     "text": "been",
+     "start": 113.844,
+     "end": 114.024,
+     "dur": 0.18
+    },
+    {
+     "text": "back",
+     "start": 114.024,
+     "end": 114.264,
+     "dur": 0.24
+    },
+    {
+     "text": "since.",
+     "start": 114.264,
+     "end": 114.581,
+     "dur": 0.317
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "text": "I put the first one back now, every season, with my hands.",
+   "start": 115.266,
+   "end": 118.901,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 115.266,
+     "end": 115.326,
+     "dur": 0.06
+    },
+    {
+     "text": "put",
+     "start": 115.326,
+     "end": 115.546,
+     "dur": 0.22
+    },
+    {
+     "text": "the",
+     "start": 115.546,
+     "end": 115.606,
+     "dur": 0.06
+    },
+    {
+     "text": "first",
+     "start": 115.606,
+     "end": 115.692,
+     "dur": 0.086
+    },
+    {
+     "text": "one",
+     "start": 115.692,
+     "end": 115.861,
+     "dur": 0.169
+    },
+    {
+     "text": "back",
+     "start": 115.861,
+     "end": 116.03,
+     "dur": 0.169
+    },
+    {
+     "text": "now,",
+     "start": 116.03,
+     "end": 117.018,
+     "dur": 0.987
+    },
+    {
+     "text": "every",
+     "start": 117.018,
+     "end": 117.078,
+     "dur": 0.06
+    },
+    {
+     "text": "season,",
+     "start": 117.078,
+     "end": 117.971,
+     "dur": 0.893
+    },
+    {
+     "text": "with",
+     "start": 117.971,
+     "end": 118.231,
+     "dur": 0.26
+    },
+    {
+     "text": "my",
+     "start": 118.231,
+     "end": 118.309,
+     "dur": 0.078
+    },
+    {
+     "text": "hands.",
+     "start": 118.309,
+     "end": 118.901,
+     "dur": 0.592
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "text": "I do not use a knife. I do not let anyone else do it.",
+   "start": 120.149,
+   "end": 124.864,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 120.149,
+     "end": 120.229,
+     "dur": 0.08
+    },
+    {
+     "text": "do",
+     "start": 120.229,
+     "end": 120.671,
+     "dur": 0.441
+    },
+    {
+     "text": "not",
+     "start": 120.671,
+     "end": 121.031,
+     "dur": 0.36
+    },
+    {
+     "text": "use",
+     "start": 121.031,
+     "end": 121.092,
+     "dur": 0.062
+    },
+    {
+     "text": "a",
+     "start": 121.092,
+     "end": 121.152,
+     "dur": 0.06
+    },
+    {
+     "text": "knife.",
+     "start": 121.152,
+     "end": 122.153,
+     "dur": 1.001
+    },
+    {
+     "text": "I",
+     "start": 122.153,
+     "end": 122.553,
+     "dur": 0.4
+    },
+    {
+     "text": "do",
+     "start": 122.553,
+     "end": 122.625,
+     "dur": 0.072
+    },
+    {
+     "text": "not",
+     "start": 122.625,
+     "end": 122.685,
+     "dur": 0.06
+    },
+    {
+     "text": "let",
+     "start": 122.685,
+     "end": 122.846,
+     "dur": 0.161
+    },
+    {
+     "text": "anyone",
+     "start": 122.846,
+     "end": 123.318,
+     "dur": 0.472
+    },
+    {
+     "text": "else",
+     "start": 123.318,
+     "end": 123.804,
+     "dur": 0.486
+    },
+    {
+     "text": "do",
+     "start": 123.804,
+     "end": 124.284,
+     "dur": 0.48
+    },
+    {
+     "text": "it.",
+     "start": 124.284,
+     "end": 124.864,
+     "dur": 0.581
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "text": "And every autumn, when the water comes in flat and quiet, I stand on the quay.",
+   "start": 124.959,
+   "end": 129.134,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 124.959,
+     "end": 125.019,
+     "dur": 0.06
+    },
+    {
+     "text": "every",
+     "start": 125.019,
+     "end": 125.636,
+     "dur": 0.617
+    },
+    {
+     "text": "autumn,",
+     "start": 125.636,
+     "end": 126.173,
+     "dur": 0.537
+    },
+    {
+     "text": "when",
+     "start": 126.173,
+     "end": 126.373,
+     "dur": 0.2
+    },
+    {
+     "text": "the",
+     "start": 126.373,
+     "end": 126.573,
+     "dur": 0.2
+    },
+    {
+     "text": "water",
+     "start": 126.573,
+     "end": 126.633,
+     "dur": 0.06
+    },
+    {
+     "text": "comes",
+     "start": 126.633,
+     "end": 126.834,
+     "dur": 0.201
+    },
+    {
+     "text": "in",
+     "start": 126.834,
+     "end": 127.236,
+     "dur": 0.402
+    },
+    {
+     "text": "flat",
+     "start": 127.236,
+     "end": 127.388,
+     "dur": 0.152
+    },
+    {
+     "text": "and",
+     "start": 127.388,
+     "end": 127.54,
+     "dur": 0.152
+    },
+    {
+     "text": "quiet,",
+     "start": 127.54,
+     "end": 127.995,
+     "dur": 0.455
+    },
+    {
+     "text": "I",
+     "start": 127.995,
+     "end": 128.235,
+     "dur": 0.24
+    },
+    {
+     "text": "stand",
+     "start": 128.235,
+     "end": 128.355,
+     "dur": 0.12
+    },
+    {
+     "text": "on",
+     "start": 128.355,
+     "end": 128.535,
+     "dur": 0.18
+    },
+    {
+     "text": "the",
+     "start": 128.535,
+     "end": 128.595,
+     "dur": 0.06
+    },
+    {
+     "text": "quay.",
+     "start": 128.595,
+     "end": 129.134,
+     "dur": 0.539
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "text": "I do not go down. There is nothing down there to see.",
+   "start": 131.186,
+   "end": 135.281,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 131.186,
+     "end": 131.246,
+     "dur": 0.06
+    },
+    {
+     "text": "do",
+     "start": 131.246,
+     "end": 131.791,
+     "dur": 0.545
+    },
+    {
+     "text": "not",
+     "start": 131.791,
+     "end": 131.851,
+     "dur": 0.06
+    },
+    {
+     "text": "go",
+     "start": 131.851,
+     "end": 131.911,
+     "dur": 0.06
+    },
+    {
+     "text": "down.",
+     "start": 131.911,
+     "end": 132.892,
+     "dur": 0.981
+    },
+    {
+     "text": "There",
+     "start": 132.892,
+     "end": 133.12,
+     "dur": 0.227
+    },
+    {
+     "text": "is",
+     "start": 133.12,
+     "end": 133.347,
+     "dur": 0.227
+    },
+    {
+     "text": "nothing",
+     "start": 133.347,
+     "end": 133.952,
+     "dur": 0.605
+    },
+    {
+     "text": "down",
+     "start": 133.952,
+     "end": 134.152,
+     "dur": 0.2
+    },
+    {
+     "text": "there",
+     "start": 134.152,
+     "end": 134.412,
+     "dur": 0.26
+    },
+    {
+     "text": "to",
+     "start": 134.412,
+     "end": 134.472,
+     "dur": 0.06
+    },
+    {
+     "text": "see.",
+     "start": 134.472,
+     "end": 135.281,
+     "dur": 0.809
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "text": "It is not looking for me.",
+   "start": 138.91,
+   "end": 140.075,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 138.91,
+     "end": 138.97,
+     "dur": 0.06
+    },
+    {
+     "text": "is",
+     "start": 138.97,
+     "end": 139.03,
+     "dur": 0.06
+    },
+    {
+     "text": "not",
+     "start": 139.03,
+     "end": 139.33,
+     "dur": 0.3
+    },
+    {
+     "text": "looking",
+     "start": 139.33,
+     "end": 139.43,
+     "dur": 0.1
+    },
+    {
+     "text": "for",
+     "start": 139.43,
+     "end": 139.89,
+     "dur": 0.46
+    },
+    {
+     "text": "me.",
+     "start": 139.89,
+     "end": 140.075,
+     "dur": 0.185
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "text": "It is looking for itself.",
+   "start": 142.238,
+   "end": 142.708,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 142.238,
+     "end": 142.287,
+     "dur": 0.049
+    },
+    {
+     "text": "is",
+     "start": 142.287,
+     "end": 142.367,
+     "dur": 0.08
+    },
+    {
+     "text": "looking",
+     "start": 142.367,
+     "end": 142.436,
+     "dur": 0.068
+    },
+    {
+     "text": "for",
+     "start": 142.436,
+     "end": 142.556,
+     "dur": 0.12
+    },
+    {
+     "text": "itself.",
+     "start": 142.556,
+     "end": 142.708,
+     "dur": 0.152
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "text": "And it has been looking for thirty years.",
+   "start": 142.785,
+   "end": 147.725,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "And",
+     "start": 142.785,
+     "end": 142.931,
+     "dur": 0.145
+    },
+    {
+     "text": "it",
+     "start": 142.931,
+     "end": 143.326,
+     "dur": 0.395
+    },
+    {
+     "text": "has",
+     "start": 143.326,
+     "end": 143.971,
+     "dur": 0.645
+    },
+    {
+     "text": "been",
+     "start": 143.971,
+     "end": 144.366,
+     "dur": 0.395
+    },
+    {
+     "text": "looking",
+     "start": 144.366,
+     "end": 145.157,
+     "dur": 0.79
+    },
+    {
+     "text": "for",
+     "start": 145.157,
+     "end": 145.782,
+     "dur": 0.625
+    },
+    {
+     "text": "thirty",
+     "start": 145.782,
+     "end": 146.092,
+     "dur": 0.31
+    },
+    {
+     "text": "years.",
+     "start": 146.092,
+     "end": 147.725,
+     "dur": 1.633
+    }
+   ]
+  }
+ ],
+ "max_drift_vs_proportional": 1.798,
+ "problems": [
+  "no audio under word 'it.' at 3.79s",
+  "no audio under word 'to' at 4.47s",
+  "no audio under word 'sell,' at 4.98s",
+  "no audio under word 'to' at 6.67s",
+  "no audio under word 'it.' at 7.71s",
+  "no audio under word 'back' at 8.57s",
+  "no audio under word 'the' at 8.89s",
+  "no audio under word 'way' at 9.08s",
+  "no audio under word 'fish' at 14.41s",
+  "no audio under word 'in' at 14.84s",
+  "no audio under word 'look,' at 15.50s",
+  "no audio under word 'and' at 15.97s",
+  "no audio under word 'that' at 16.29s",
+  "no audio under word 'year' at 20.30s",
+  "no audio under word 'I' at 20.77s",
+  "no audio under word 'kept' at 21.23s",
+  "no audio under word 'it.' at 22.00s",
+  "no audio under word 'mother' at 23.02s",
+  "no audio under word 'chandler' at 23.72s",
+  "no audio under word 'fourteen' at 24.02s",
+  "no audio under word 'shillings,' at 24.74s",
+  "no audio under word 'it' at 28.05s",
+  "no audio under word 'sold' at 28.95s",
+  "no audio under word 'it' at 29.18s",
+  "no audio under word 'in' at 29.39s",
+  "no audio under word 'the' at 29.60s",
+  "no audio under word 'paid' at 30.87s",
+  "no audio under word 'the' at 31.21s",
+  "word too short: 'That' (0.042s)",
+  "word too short: 'there' (0.042s)",
+  "word too short: 'were' (0.043s)",
+  "word too short: 'no' (0.043s)",
+  "no audio under word 'season.' at 38.02s",
+  "no audio under word 'An' at 38.79s",
+  "no audio under word 'The' at 40.45s",
+  "no audio under word 'boats' at 40.95s",
+  "no audio under word 'with' at 41.59s",
+  "no audio under word 'nothing.' at 42.34s",
+  "no audio under word 'Nobody' at 45.04s",
+  "no audio under word 'knew.' at 45.67s",
+  "no audio under word 'October' at 46.96s",
+  "no audio under word 'water' at 48.21s",
+  "no audio under word 'came' at 48.95s",
+  "no audio under word 'into' at 49.80s",
+  "no audio under word 'wind,' at 54.60s",
+  "no audio under word 'no' at 54.94s",
+  "no audio under word 'tide' at 55.05s",
+  "no audio under word 'and' at 57.43s",
+  "no audio under word 'stood' at 57.70s",
+  "no audio under word 'in' at 57.88s",
+  "no audio under word 'the' at 58.18s",
+  "no audio under word 'harbour.' at 58.67s",
+  "no audio under word 'a' at 60.00s",
+  "no audio under word 'then' at 61.40s",
+  "no audio under word 'it' at 61.97s",
+  "word too short: 'The' (0.048s)",
+  "word too short: 'next' (0.048s)",
+  "word too short: 'spoke' (0.048s)",
+  "no audio under word 'October.' at 66.37s",
+  "no audio under word 'went' at 69.11s",
+  "no audio under word 'out' at 69.62s",
+  "no audio under word 'with' at 70.00s",
+  "no audio under word 'one' at 72.33s",
+  "no audio under word 'day,' at 72.78s",
+  "no audio under word 'out' at 73.02s",
+  "no audio under word 'harbour' at 73.98s",
+  "no audio under word 'under' at 75.72s",
+  "no audio under word 'the' at 76.27s",
+  "no audio under word 'as' at 78.63s",
+  "no audio under word 'window.' at 80.48s",
+  "no audio under word 'see' at 83.01s",
+  "no audio under word 'and' at 84.09s",
+  "no audio under word 'the' at 84.56s",
+  "no audio under word 'the' at 85.33s",
+  "no audio under word 'stones,' at 86.11s",
+  "no audio under word 'nothing' at 87.28s",
+  "no audio under word 'else.' at 88.03s",
+  "no audio under word 'Not' at 89.84s",
+  "no audio under word 'one,' at 90.01s",
+  "no audio under word 'in' at 90.09s",
+  "no audio under word 'a' at 90.34s",
+  "no audio under word 'bay' at 90.61s",
+  "no audio under word 'that' at 90.76s",
+  "no audio under word 'had' at 90.91s",
+  "no audio under word 'always' at 91.13s",
+  "no audio under word 'been' at 91.36s",
+  "no audio under word 'have' at 96.30s",
+  "no audio under word 'thought' at 97.19s",
+  "no audio under word 'since.' at 98.41s",
+  "no audio under word 'The' at 98.83s",
+  "no audio under word 'first' at 99.14s",
+  "no audio under word 'tells' at 100.76s",
+  "no audio under word 'the' at 101.11s",
+  "no audio under word 'sea' at 101.34s",
+  "no audio under word 'what' at 101.57s",
+  "no audio under word 'it,' at 105.40s",
+  "no audio under word 'sea' at 106.30s",
+  "no audio under word 'not' at 106.90s",
+  "no audio under word 'hear' at 107.32s",
+  "no audio under word 'a' at 111.87s",
+  "no audio under word 'harbour' at 112.16s",
+  "no audio under word 'with' at 112.37s",
+  "no audio under word 'nothing' at 112.57s",
+  "no audio under word 'in' at 112.78s",
+  "no audio under word 'it,' at 113.06s",
+  "no audio under word 'and' at 113.34s",
+  "no audio under word 'back' at 115.95s",
+  "no audio under word 'now,' at 116.52s",
+  "no audio under word 'season,' at 117.52s",
+  "no audio under word 'with' at 118.10s",
+  "no audio under word 'knife.' at 121.65s",
+  "no audio under word 'I' at 122.35s",
+  "no audio under word 'else' at 123.56s",
+  "no audio under word 'do' at 124.04s",
+  "no audio under word 'in' at 127.03s",
+  "no audio under word 'flat' at 127.31s",
+  "no audio under word 'and' at 127.46s",
+  "no audio under word 'quiet,' at 127.77s",
+  "no audio under word 'I' at 128.12s",
+  "no audio under word 'quay.' at 128.86s",
+  "no audio under word 'down.' at 132.40s",
+  "no audio under word 'There' at 133.01s",
+  "no audio under word 'is' at 133.23s",
+  "word too short: 'It' (0.049s)",
+  "no audio under word 'has' at 143.65s",
+  "no audio under word 'been' at 144.17s",
+  "no audio under word 'looking' at 144.76s",
+  "no audio under word 'for' at 145.47s"
+ ],
+ "tolerance": 0.2
+}

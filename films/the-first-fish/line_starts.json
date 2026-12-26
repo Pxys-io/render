@@ -1,0 +1,252 @@
+{
+ "source": "voice_synth.wav",
+ "total": 148.28,
+ "method": "line boundaries from the aligner (silence gaps + DP), no lead-in: the tool now starts at 0 on a take that opens on speech",
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.302,
+   "end": 2.537,
+   "dur": 2.235,
+   "words": 12
+  },
+  {
+   "line": 2,
+   "start": 2.659,
+   "end": 8.139,
+   "dur": 5.48,
+   "words": 14
+  },
+  {
+   "line": 3,
+   "start": 8.207,
+   "end": 10.252,
+   "dur": 2.045,
+   "words": 8
+  },
+  {
+   "line": 4,
+   "start": 11.383,
+   "end": 12.553,
+   "dur": 1.17,
+   "words": 6
+  },
+  {
+   "line": 5,
+   "start": 13.747,
+   "end": 17.842,
+   "dur": 4.095,
+   "words": 13
+  },
+  {
+   "line": 6,
+   "start": 18.534,
+   "end": 22.489,
+   "dur": 3.955,
+   "words": 8
+  },
+  {
+   "line": 7,
+   "start": 22.627,
+   "end": 27.092,
+   "dur": 4.465,
+   "words": 15
+  },
+  {
+   "line": 8,
+   "start": 27.585,
+   "end": 32.145,
+   "dur": 4.56,
+   "words": 15
+  },
+  {
+   "line": 9,
+   "start": 32.594,
+   "end": 33.434,
+   "dur": 0.84,
+   "words": 3
+  },
+  {
+   "line": 10,
+   "start": 34.343,
+   "end": 34.748,
+   "dur": 0.405,
+   "words": 6
+  },
+  {
+   "line": 11,
+   "start": 36.589,
+   "end": 43.049,
+   "dur": 6.46,
+   "words": 13
+  },
+  {
+   "line": 12,
+   "start": 43.102,
+   "end": 46.007,
+   "dur": 2.905,
+   "words": 5
+  },
+  {
+   "line": 13,
+   "start": 46.063,
+   "end": 52.268,
+   "dur": 6.205,
+   "words": 8
+  },
+  {
+   "line": 14,
+   "start": 53.427,
+   "end": 55.692,
+   "dur": 2.265,
+   "words": 13
+  },
+  {
+   "line": 15,
+   "start": 56.381,
+   "end": 58.941,
+   "dur": 2.56,
+   "words": 11
+  },
+  {
+   "line": 16,
+   "start": 59.087,
+   "end": 64.127,
+   "dur": 5.04,
+   "words": 10
+  },
+  {
+   "line": 17,
+   "start": 65.426,
+   "end": 66.486,
+   "dur": 1.06,
+   "words": 10
+  },
+  {
+   "line": 18,
+   "start": 67.522,
+   "end": 71.912,
+   "dur": 4.39,
+   "words": 9
+  },
+  {
+   "line": 19,
+   "start": 71.96,
+   "end": 77.565,
+   "dur": 5.605,
+   "words": 15
+  },
+  {
+   "line": 20,
+   "start": 77.679,
+   "end": 81.784,
+   "dur": 4.105,
+   "words": 4
+  },
+  {
+   "line": 21,
+   "start": 82.497,
+   "end": 88.557,
+   "dur": 6.06,
+   "words": 16
+  },
+  {
+   "line": 22,
+   "start": 88.967,
+   "end": 91.957,
+   "dur": 2.99,
+   "words": 12
+  },
+  {
+   "line": 23,
+   "start": 92.027,
+   "end": 93.142,
+   "dur": 1.115,
+   "words": 7
+  },
+  {
+   "line": 24,
+   "start": 95.173,
+   "end": 98.593,
+   "dur": 3.42,
+   "words": 6
+  },
+  {
+   "line": 25,
+   "start": 98.72,
+   "end": 102.71,
+   "dur": 3.99,
+   "words": 13
+  },
+  {
+   "line": 26,
+   "start": 103.155,
+   "end": 109.495,
+   "dur": 6.34,
+   "words": 11
+  },
+  {
+   "line": 27,
+   "start": 110.667,
+   "end": 111.342,
+   "dur": 0.675,
+   "words": 8
+  },
+  {
+   "line": 28,
+   "start": 111.466,
+   "end": 114.581,
+   "dur": 3.115,
+   "words": 16
+  },
+  {
+   "line": 29,
+   "start": 115.266,
+   "end": 118.901,
+   "dur": 3.635,
+   "words": 12
+  },
+  {
+   "line": 30,
+   "start": 120.149,
+   "end": 124.864,
+   "dur": 4.715,
+   "words": 14
+  },
+  {
+   "line": 31,
+   "start": 124.959,
+   "end": 129.134,
+   "dur": 4.175,
+   "words": 16
+  },
+  {
+   "line": 32,
+   "start": 131.186,
+   "end": 135.281,
+   "dur": 4.095,
+   "words": 12
+  },
+  {
+   "line": 33,
+   "start": 138.91,
+   "end": 140.075,
+   "dur": 1.165,
+   "words": 6
+  },
+  {
+   "line": 34,
+   "start": 142.238,
+   "end": 142.708,
+   "dur": 0.47,
+   "words": 5
+  },
+  {
+   "line": 35,
+   "start": 142.785,
+   "end": 147.725,
+   "dur": 4.94,
+   "words": 8
+  }
+ ]
+}
