@@ -1079,7 +1079,11 @@ const towlineReady = loadGLTF('/films/the-tow/assets/towline.glb').then((g) => {
   });
   ROPE = { geo: best.o.geometry, mat: best.o.material, len: best.d[0], axis: best.axis };
   console.log('ROPE: aspect ' + best.aspect.toFixed(1) + ' to 1, ' + (best.d[0] * 1000).toFixed(0) + ' mm on ' + best.axis);
-  TOWLINE = towLine([-4.45, 1.05, -9.10], [-2.90, 0.85, -12.20], 0.55, 14);
+  // THE TWO HULLS ARE CLOSER FOR THE TOW. A rig that holds a wide gap has to be kept honest in every
+  // frame; two hulls a couple of metres apart put the line, both sterns and the water in one frame,
+  // which is the shot the film is about. The second boat of the line is moved in, not a new hull added.
+  if (BOATS[2]) { BOATS[2].position.set(-3.20, -0.10, -10.90); BOATS[2].userData.baseZ = -10.90; }
+  TOWLINE = towLine([-4.45, 1.05, -9.10], [-3.20, 0.95, -10.90], 0.35, 10);
   return true;
 }).catch(e => { console.error('TOWLINE LOAD FAILED', e); return false; });
 

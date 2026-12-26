@@ -170,3 +170,15 @@ holds, the sag reads as weight, and it does not read as rigging or as a cable.
 Not yet judged in context: the close frame has the line running out of shot with no second hull in it,
 and the wide frame has both sterns with the line lost in the dark between them. The tow shots need the
 two hulls closer together or a rig that holds the gap - a framing pass, not an asset pass.
+
+## Closer hulls, 27 Dec
+
+Main's call: bring the two hulls closer rather than build a rig that holds a wide gap. The second boat
+of the line is moved in to (-3.20, -0.10, -10.90), so the tow spans 2.1 m instead of 3.3, with 0.35 m
+of sag and ten segments.
+
+Framing is still the open piece. Four cameras tried: from the outside at the line's level (sail fills
+half the frame), from behind the towing boat (sails across the lens), from the far side (near hull
+only), and from the quay side looking back (deck and moonlight, line hidden behind the near hull). The
+line reads unmistakably as a rope in the close frame; what is missing is the camera that holds both
+sterns, the line and the water at once.
