@@ -144,3 +144,14 @@ y 0.62, it reads as a mooring coil on the towing boat.
 So "lift one rope out of the hull" is not a selection the geometry allows. What the film needs is a
 single line mesh: the Innerscene 3-strand sample is that asset and its download is gated; the next
 place to look is a pack listing for a hawser or a line, or a direct file from someone who can fetch it.
+
+## The fishing-harbour pack, looked in: nothing usable as a line
+
+The pack holds coils, a bollard with a rope wrap, a rescue ring with a grab rope, a reel with wound
+line, and a "Cedar and Rope Pier Railing" whose two rope courses are three metres of sagging line -
+the only thing in it with the shape of a tow line. Downloaded (39 KB, CC0) and placed once: its
+`ivory` material covers more than the rope courses, so the placement rendered as a pale beam across
+the top of the frame rather than a line between two hulls. Not usable at this budget.
+
+Per main: stopped there rather than spending a third search. The line waits on the Innerscene
+3-strand sample, which he is fetching. The coil stays in (600655c).
