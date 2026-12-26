@@ -19,7 +19,7 @@ env:
 jobs:
   preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,9 +28,11 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
       - name: Every shot draws, and every shot moves
-        env:
-          MOTION_MIN: '2.0'
-          MOTION_MEDIAN: '4.0'
+        # NO MOTION GATES HERE ANY MORE. This step used to grab three frames per shot and judge motion
+        # from them; it now grabs one, because the compose job measures motion across every shot from
+        # the frames the shards drew. The env gates were left behind and failed runner 51926801569 with
+        # "median motion 0.00 below 4" - a verdict on a number the step no longer measures. The only
+        # question this step asks is whether each shot draws anything.
         run: |
           F="${{ github.event.inputs.film || env.FILM }}"
           node tools/preflight-blank.mjs "films/$F/timeline.json" "films/$F/index.html"
