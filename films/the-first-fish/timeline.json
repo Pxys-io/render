@@ -1,0 +1,4050 @@
+{
+ "film": "the-first-fish",
+ "fps": 24,
+ "duration": 148.075,
+ "total": 148.075,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.302,
+   "dur": 2.296,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.302,
+     "end": 0.462,
+     "stress": false
+    },
+    {
+     "text": "first",
+     "start": 0.462,
+     "end": 0.622,
+     "stress": false
+    },
+    {
+     "text": "fish",
+     "start": 0.622,
+     "end": 0.685,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 0.685,
+     "end": 0.745,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 0.745,
+     "end": 0.805,
+     "stress": false
+    },
+    {
+     "text": "season",
+     "start": 0.805,
+     "end": 1.246,
+     "stress": false
+    },
+    {
+     "text": "goes",
+     "start": 1.246,
+     "end": 1.323,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 1.323,
+     "end": 1.451,
+     "stress": false
+    },
+    {
+     "text": "into",
+     "start": 1.451,
+     "end": 1.707,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 1.707,
+     "end": 1.767,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 1.767,
+     "end": 2.14,
+     "stress": false
+    },
+    {
+     "text": "whole.",
+     "start": 2.14,
+     "end": 2.537,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "start": 2.598,
+   "dur": 5.575,
+   "stress": false,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 2.659,
+     "end": 3.301,
+     "stress": false
+    },
+    {
+     "text": "cuts",
+     "start": 3.301,
+     "end": 3.361,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 3.361,
+     "end": 4.21,
+     "stress": false
+    },
+    {
+     "text": "Not",
+     "start": 4.21,
+     "end": 4.27,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 4.27,
+     "end": 4.661,
+     "stress": false
+    },
+    {
+     "text": "sell,",
+     "start": 4.661,
+     "end": 5.294,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 5.294,
+     "end": 5.654,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 5.654,
+     "end": 5.714,
+     "stress": false
+    },
+    {
+     "text": "eat,",
+     "start": 5.714,
+     "end": 6.097,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 6.097,
+     "end": 6.428,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 6.428,
+     "end": 6.919,
+     "stress": false
+    },
+    {
+     "text": "look",
+     "start": 6.919,
+     "end": 7.219,
+     "stress": false
+    },
+    {
+     "text": "inside",
+     "start": 7.219,
+     "end": 7.279,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 7.279,
+     "end": 8.139,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "start": 8.173,
+   "dur": 2.644,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 8.207,
+     "end": 8.267,
+     "stress": false
+    },
+    {
+     "text": "goes",
+     "start": 8.267,
+     "end": 8.346,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 8.346,
+     "end": 8.791,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 8.791,
+     "end": 8.986,
+     "stress": false
+    },
+    {
+     "text": "way",
+     "start": 8.986,
+     "end": 9.18,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 9.18,
+     "end": 9.46,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 9.46,
+     "end": 9.68,
+     "stress": false
+    },
+    {
+     "text": "in.",
+     "start": 9.68,
+     "end": 10.252,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "start": 10.817,
+   "dur": 2.333,
+   "stress": false,
+   "words": [
+    {
+     "text": "Because",
+     "start": 11.383,
+     "end": 11.606,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 11.606,
+     "end": 11.686,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 11.686,
+     "end": 11.786,
+     "stress": false
+    },
+    {
+     "text": "cannot",
+     "start": 11.786,
+     "end": 12.046,
+     "stress": false
+    },
+    {
+     "text": "see",
+     "start": 12.046,
+     "end": 12.146,
+     "stress": false
+    },
+    {
+     "text": "us.",
+     "start": 12.146,
+     "end": 12.553,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "start": 13.15,
+   "dur": 5.037,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 13.747,
+     "end": 13.886,
+     "stress": false
+    },
+    {
+     "text": "sends",
+     "start": 13.886,
+     "end": 14.164,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 14.164,
+     "end": 14.224,
+     "stress": false
+    },
+    {
+     "text": "fish",
+     "start": 14.224,
+     "end": 14.592,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 14.592,
+     "end": 15.086,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 15.086,
+     "end": 15.146,
+     "stress": false
+    },
+    {
+     "text": "look,",
+     "start": 15.146,
+     "end": 15.853,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 15.853,
+     "end": 16.086,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 16.086,
+     "end": 16.486,
+     "stress": false
+    },
+    {
+     "text": "fish",
+     "start": 16.486,
+     "end": 16.554,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 16.554,
+     "end": 16.788,
+     "stress": false
+    },
+    {
+     "text": "its",
+     "start": 16.788,
+     "end": 16.848,
+     "stress": false
+    },
+    {
+     "text": "eye.",
+     "start": 16.848,
+     "end": 17.841,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "start": 18.188,
+   "dur": 4.37,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 18.534,
+     "end": 18.868,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 18.868,
+     "end": 19.332,
+     "stress": false
+    },
+    {
+     "text": "fifteen",
+     "start": 19.332,
+     "end": 19.84,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 19.84,
+     "end": 20.004,
+     "stress": false
+    },
+    {
+     "text": "year",
+     "start": 20.004,
+     "end": 20.598,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 20.598,
+     "end": 20.942,
+     "stress": false
+    },
+    {
+     "text": "kept",
+     "start": 20.942,
+     "end": 21.515,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 21.515,
+     "end": 22.489,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "start": 22.558,
+   "dur": 4.78,
+   "stress": false,
+   "words": [
+    {
+     "text": "My",
+     "start": 22.627,
+     "end": 22.687,
+     "stress": false
+    },
+    {
+     "text": "mother",
+     "start": 22.687,
+     "end": 23.344,
+     "stress": false
+    },
+    {
+     "text": "owed",
+     "start": 23.344,
+     "end": 23.544,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 23.544,
+     "end": 23.604,
+     "stress": false
+    },
+    {
+     "text": "chandler",
+     "start": 23.604,
+     "end": 23.835,
+     "stress": false
+    },
+    {
+     "text": "fourteen",
+     "start": 23.835,
+     "end": 24.2,
+     "stress": false
+    },
+    {
+     "text": "shillings,",
+     "start": 24.2,
+     "end": 25.289,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 25.289,
+     "end": 25.361,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 25.361,
+     "end": 25.421,
+     "stress": false
+    },
+    {
+     "text": "first",
+     "start": 25.421,
+     "end": 25.641,
+     "stress": false
+    },
+    {
+     "text": "fish",
+     "start": 25.641,
+     "end": 25.701,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 25.701,
+     "end": 25.9,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 25.9,
+     "end": 26.282,
+     "stress": false
+    },
+    {
+     "text": "good",
+     "start": 26.282,
+     "end": 26.702,
+     "stress": false
+    },
+    {
+     "text": "one.",
+     "start": 26.702,
+     "end": 27.092,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "start": 27.338,
+   "dur": 5.031,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 27.585,
+     "end": 27.745,
+     "stress": false
+    },
+    {
+     "text": "cut",
+     "start": 27.745,
+     "end": 27.845,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 27.845,
+     "end": 28.252,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 28.252,
+     "end": 28.434,
+     "stress": false
+    },
+    {
+     "text": "two",
+     "start": 28.434,
+     "end": 28.774,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 28.774,
+     "end": 28.834,
+     "stress": false
+    },
+    {
+     "text": "sold",
+     "start": 28.834,
+     "end": 29.07,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 29.07,
+     "end": 29.282,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 29.282,
+     "end": 29.494,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 29.494,
+     "end": 29.706,
+     "stress": false
+    },
+    {
+     "text": "morning,",
+     "start": 29.706,
+     "end": 30.705,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 30.705,
+     "end": 30.765,
+     "stress": false
+    },
+    {
+     "text": "paid",
+     "start": 30.765,
+     "end": 30.979,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 30.979,
+     "end": 31.439,
+     "stress": false
+    },
+    {
+     "text": "chandler.",
+     "start": 31.439,
+     "end": 32.145,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "start": 32.37,
+   "dur": 1.519,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 32.594,
+     "end": 32.774,
+     "stress": false
+    },
+    {
+     "text": "never",
+     "start": 32.774,
+     "end": 32.994,
+     "stress": false
+    },
+    {
+     "text": "knew.",
+     "start": 32.994,
+     "end": 33.434,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "start": 33.889,
+   "dur": 1.78,
+   "stress": false,
+   "words": [
+    {
+     "text": "That",
+     "start": 34.343,
+     "end": 34.385,
+     "stress": false
+    },
+    {
+     "text": "season",
+     "start": 34.385,
+     "end": 34.471,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 34.471,
+     "end": 34.513,
+     "stress": false
+    },
+    {
+     "text": "were",
+     "start": 34.513,
+     "end": 34.556,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 34.556,
+     "end": 34.599,
+     "stress": false
+    },
+    {
+     "text": "fish.",
+     "start": 34.599,
+     "end": 34.748,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "start": 35.668,
+   "dur": 7.407,
+   "stress": false,
+   "words": [
+    {
+     "text": "Not",
+     "start": 36.589,
+     "end": 36.649,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 36.649,
+     "end": 36.888,
+     "stress": false
+    },
+    {
+     "text": "bad",
+     "start": 36.888,
+     "end": 37.383,
+     "stress": false
+    },
+    {
+     "text": "season.",
+     "start": 37.383,
+     "end": 38.65,
+     "stress": false
+    },
+    {
+     "text": "An",
+     "start": 38.65,
+     "end": 38.925,
+     "stress": false
+    },
+    {
+     "text": "empty",
+     "start": 38.925,
+     "end": 39.705,
+     "stress": false
+    },
+    {
+     "text": "one.",
+     "start": 39.705,
+     "end": 40.187,
+     "stress": false
+    },
+    {
+     "text": "The",
+     "start": 40.187,
+     "end": 40.712,
+     "stress": false
+    },
+    {
+     "text": "boats",
+     "start": 40.712,
+     "end": 41.192,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 41.192,
+     "end": 41.332,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 41.332,
+     "end": 41.537,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 41.537,
+     "end": 41.637,
+     "stress": false
+    },
+    {
+     "text": "nothing.",
+     "start": 41.637,
+     "end": 43.049,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "start": 43.075,
+   "dur": 2.959,
+   "stress": false,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 43.102,
+     "end": 43.533,
+     "stress": false
+    },
+    {
+     "text": "blamed",
+     "start": 43.533,
+     "end": 43.82,
+     "stress": false
+    },
+    {
+     "text": "me.",
+     "start": 43.82,
+     "end": 44.748,
+     "stress": false
+    },
+    {
+     "text": "Nobody",
+     "start": 44.748,
+     "end": 45.329,
+     "stress": false
+    },
+    {
+     "text": "knew.",
+     "start": 45.329,
+     "end": 46.007,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "start": 46.035,
+   "dur": 6.813,
+   "stress": false,
+   "words": [
+    {
+     "text": "In",
+     "start": 46.063,
+     "end": 46.213,
+     "stress": false
+    },
+    {
+     "text": "October",
+     "start": 46.213,
+     "end": 47.714,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 47.714,
+     "end": 47.814,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 47.814,
+     "end": 48.615,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 48.615,
+     "end": 49.295,
+     "stress": false
+    },
+    {
+     "text": "into",
+     "start": 49.295,
+     "end": 50.296,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 50.296,
+     "end": 50.356,
+     "stress": false
+    },
+    {
+     "text": "harbour.",
+     "start": 50.356,
+     "end": 52.268,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "start": 52.847,
+   "dur": 3.189,
+   "stress": false,
+   "words": [
+    {
+     "text": "There",
+     "start": 53.427,
+     "end": 53.487,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 53.487,
+     "end": 53.547,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 53.547,
+     "end": 53.627,
+     "stress": false
+    },
+    {
+     "text": "weather",
+     "start": 53.627,
+     "end": 53.996,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 53.996,
+     "end": 54.056,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 54.056,
+     "end": 54.202,
+     "stress": false
+    },
+    {
+     "text": "No",
+     "start": 54.202,
+     "end": 54.31,
+     "stress": false
+    },
+    {
+     "text": "wind,",
+     "start": 54.31,
+     "end": 54.883,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 54.883,
+     "end": 54.991,
+     "stress": false
+    },
+    {
+     "text": "tide",
+     "start": 54.991,
+     "end": 55.099,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 55.099,
+     "end": 55.239,
+     "stress": false
+    },
+    {
+     "text": "speak",
+     "start": 55.239,
+     "end": 55.315,
+     "stress": false
+    },
+    {
+     "text": "of.",
+     "start": 55.315,
+     "end": 55.692,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "start": 56.037,
+   "dur": 2.977,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 56.381,
+     "end": 56.481,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 56.481,
+     "end": 56.741,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 56.741,
+     "end": 56.861,
+     "stress": false
+    },
+    {
+     "text": "flat",
+     "start": 56.861,
+     "end": 57.001,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 57.001,
+     "end": 57.181,
+     "stress": false
+    },
+    {
+     "text": "quiet",
+     "start": 57.181,
+     "end": 57.241,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 57.241,
+     "end": 57.617,
+     "stress": false
+    },
+    {
+     "text": "stood",
+     "start": 57.617,
+     "end": 57.793,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 57.793,
+     "end": 57.97,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 57.97,
+     "end": 58.39,
+     "stress": false
+    },
+    {
+     "text": "harbour.",
+     "start": 58.39,
+     "end": 58.941,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "start": 59.014,
+   "dur": 5.762,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 59.087,
+     "end": 59.642,
+     "stress": false
+    },
+    {
+     "text": "stayed",
+     "start": 59.642,
+     "end": 59.702,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 59.702,
+     "end": 60.292,
+     "stress": false
+    },
+    {
+     "text": "day,",
+     "start": 60.292,
+     "end": 60.788,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 60.788,
+     "end": 61.113,
+     "stress": false
+    },
+    {
+     "text": "then",
+     "start": 61.113,
+     "end": 61.688,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 61.688,
+     "end": 62.243,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 62.243,
+     "end": 62.423,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 62.423,
+     "end": 62.903,
+     "stress": false
+    },
+    {
+     "text": "again.",
+     "start": 62.903,
+     "end": 64.127,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "start": 64.776,
+   "dur": 2.228,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 65.426,
+     "end": 65.474,
+     "stress": false
+    },
+    {
+     "text": "next",
+     "start": 65.474,
+     "end": 65.522,
+     "stress": false
+    },
+    {
+     "text": "season",
+     "start": 65.522,
+     "end": 65.582,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 65.582,
+     "end": 65.822,
+     "stress": false
+    },
+    {
+     "text": "better.",
+     "start": 65.822,
+     "end": 65.884,
+     "stress": false
+    },
+    {
+     "text": "Nobody",
+     "start": 65.884,
+     "end": 66.028,
+     "stress": false
+    },
+    {
+     "text": "spoke",
+     "start": 66.028,
+     "end": 66.076,
+     "stress": false
+    },
+    {
+     "text": "about",
+     "start": 66.076,
+     "end": 66.173,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 66.173,
+     "end": 66.253,
+     "stress": false
+    },
+    {
+     "text": "October.",
+     "start": 66.253,
+     "end": 66.486,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "start": 67.004,
+   "dur": 4.932,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 67.522,
+     "end": 68.073,
+     "stress": false
+    },
+    {
+     "text": "grew",
+     "start": 68.073,
+     "end": 68.193,
+     "stress": false
+    },
+    {
+     "text": "up",
+     "start": 68.193,
+     "end": 68.517,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 68.517,
+     "end": 68.799,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 68.799,
+     "end": 69.43,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 69.43,
+     "end": 69.812,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 69.812,
+     "end": 70.194,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 70.194,
+     "end": 70.826,
+     "stress": false
+    },
+    {
+     "text": "boats.",
+     "start": 70.826,
+     "end": 71.912,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "start": 71.936,
+   "dur": 5.686,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 71.96,
+     "end": 72.02,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 72.02,
+     "end": 72.648,
+     "stress": false
+    },
+    {
+     "text": "day,",
+     "start": 72.648,
+     "end": 72.914,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 72.914,
+     "end": 73.123,
+     "stress": false
+    },
+    {
+     "text": "past",
+     "start": 73.123,
+     "end": 73.712,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 73.712,
+     "end": 73.772,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 73.772,
+     "end": 74.198,
+     "stress": false
+    },
+    {
+     "text": "mouth,",
+     "start": 74.198,
+     "end": 75.084,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 75.084,
+     "end": 75.144,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 75.144,
+     "end": 75.371,
+     "stress": false
+    },
+    {
+     "text": "under",
+     "start": 75.371,
+     "end": 76.078,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 76.078,
+     "end": 76.458,
+     "stress": false
+    },
+    {
+     "text": "hull",
+     "start": 76.458,
+     "end": 76.518,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 76.518,
+     "end": 76.578,
+     "stress": false
+    },
+    {
+     "text": "clear.",
+     "start": 76.578,
+     "end": 77.565,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "start": 77.622,
+   "dur": 4.519,
+   "stress": false,
+   "words": [
+    {
+     "text": "Clear",
+     "start": 77.679,
+     "end": 78.227,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 78.227,
+     "end": 79.024,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 79.024,
+     "end": 79.184,
+     "stress": false
+    },
+    {
+     "text": "window.",
+     "start": 79.184,
+     "end": 81.784,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "start": 82.141,
+   "dur": 6.621,
+   "stress": false,
+   "words": [
+    {
+     "text": "You",
+     "start": 82.497,
+     "end": 82.557,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 82.557,
+     "end": 82.705,
+     "stress": false
+    },
+    {
+     "text": "see",
+     "start": 82.705,
+     "end": 83.313,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 83.313,
+     "end": 83.573,
+     "stress": false
+    },
+    {
+     "text": "sand,",
+     "start": 83.573,
+     "end": 83.848,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 83.848,
+     "end": 84.327,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 84.327,
+     "end": 84.787,
+     "stress": false
+    },
+    {
+     "text": "weed,",
+     "start": 84.787,
+     "end": 85.051,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 85.051,
+     "end": 85.22,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 85.22,
+     "end": 85.449,
+     "stress": false
+    },
+    {
+     "text": "stones,",
+     "start": 85.449,
+     "end": 86.764,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 86.764,
+     "end": 86.924,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 86.924,
+     "end": 86.984,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 86.984,
+     "end": 87.05,
+     "stress": false
+    },
+    {
+     "text": "nothing",
+     "start": 87.05,
+     "end": 87.507,
+     "stress": false
+    },
+    {
+     "text": "else.",
+     "start": 87.507,
+     "end": 88.557,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "start": 88.762,
+   "dur": 3.23,
+   "stress": false,
+   "words": [
+    {
+     "text": "No",
+     "start": 88.967,
+     "end": 89.107,
+     "stress": false
+    },
+    {
+     "text": "fish.",
+     "start": 89.107,
+     "end": 89.709,
+     "stress": false
+    },
+    {
+     "text": "Not",
+     "start": 89.709,
+     "end": 89.969,
+     "stress": false
+    },
+    {
+     "text": "one,",
+     "start": 89.969,
+     "end": 90.049,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 90.049,
+     "end": 90.137,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 90.137,
+     "end": 90.536,
+     "stress": false
+    },
+    {
+     "text": "bay",
+     "start": 90.536,
+     "end": 90.686,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 90.686,
+     "end": 90.835,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 90.835,
+     "end": 90.985,
+     "stress": false
+    },
+    {
+     "text": "always",
+     "start": 90.985,
+     "end": 91.284,
+     "stress": false
+    },
+    {
+     "text": "been",
+     "start": 91.284,
+     "end": 91.433,
+     "stress": false
+    },
+    {
+     "text": "full.",
+     "start": 91.433,
+     "end": 91.957,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "start": 91.992,
+   "dur": 2.485,
+   "stress": false,
+   "words": [
+    {
+     "text": "We",
+     "start": 92.027,
+     "end": 92.087,
+     "stress": false
+    },
+    {
+     "text": "rowed",
+     "start": 92.087,
+     "end": 92.147,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 92.147,
+     "end": 92.347,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 92.347,
+     "end": 92.507,
+     "stress": false
+    },
+    {
+     "text": "nobody",
+     "start": 92.507,
+     "end": 92.647,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 92.647,
+     "end": 92.847,
+     "stress": false
+    },
+    {
+     "text": "anything.",
+     "start": 92.847,
+     "end": 93.142,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "start": 94.477,
+   "dur": 4.179,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 95.812,
+     "end": 96.265,
+     "stress": false
+    },
+    {
+     "text": "have",
+     "start": 96.265,
+     "end": 96.325,
+     "stress": false
+    },
+    {
+     "text": "thought",
+     "start": 96.325,
+     "end": 98.051,
+     "stress": false
+    },
+    {
+     "text": "about",
+     "start": 98.051,
+     "end": 98.131,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 98.131,
+     "end": 98.231,
+     "stress": false
+    },
+    {
+     "text": "since.",
+     "start": 98.231,
+     "end": 98.593,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "start": 98.656,
+   "dur": 4.276,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 98.72,
+     "end": 98.948,
+     "stress": false
+    },
+    {
+     "text": "first",
+     "start": 98.948,
+     "end": 99.328,
+     "stress": false
+    },
+    {
+     "text": "fish",
+     "start": 99.328,
+     "end": 99.404,
+     "stress": false
+    },
+    {
+     "text": "goes",
+     "start": 99.404,
+     "end": 99.864,
+     "stress": false
+    },
+    {
+     "text": "back,",
+     "start": 99.864,
+     "end": 100.266,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 100.266,
+     "end": 100.326,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 100.326,
+     "end": 100.522,
+     "stress": false
+    },
+    {
+     "text": "tells",
+     "start": 100.522,
+     "end": 101,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 101,
+     "end": 101.228,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 101.228,
+     "end": 101.456,
+     "stress": false
+    },
+    {
+     "text": "what",
+     "start": 101.456,
+     "end": 101.684,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 101.684,
+     "end": 102.144,
+     "stress": false
+    },
+    {
+     "text": "saw.",
+     "start": 102.144,
+     "end": 102.71,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "start": 102.933,
+   "dur": 7.148,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 103.155,
+     "end": 103.507,
+     "stress": false
+    },
+    {
+     "text": "year",
+     "start": 103.507,
+     "end": 103.88,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 103.88,
+     "end": 103.992,
+     "stress": false
+    },
+    {
+     "text": "kept",
+     "start": 103.992,
+     "end": 104.854,
+     "stress": false
+    },
+    {
+     "text": "it,",
+     "start": 104.854,
+     "end": 105.941,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 105.941,
+     "end": 106.001,
+     "stress": false
+    },
+    {
+     "text": "sea",
+     "start": 106.001,
+     "end": 106.606,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 106.606,
+     "end": 106.666,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 106.666,
+     "end": 107.14,
+     "stress": false
+    },
+    {
+     "text": "hear",
+     "start": 107.14,
+     "end": 107.503,
+     "stress": false
+    },
+    {
+     "text": "anything.",
+     "start": 107.503,
+     "end": 109.495,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "start": 110.081,
+   "dur": 1.323,
+   "stress": false,
+   "words": [
+    {
+     "text": "So",
+     "start": 110.667,
+     "end": 110.726,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 110.726,
+     "end": 110.785,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 110.785,
+     "end": 110.843,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 110.843,
+     "end": 110.902,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 110.902,
+     "end": 110.961,
+     "stress": false
+    },
+    {
+     "text": "look",
+     "start": 110.961,
+     "end": 111.019,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 111.019,
+     "end": 111.139,
+     "stress": false
+    },
+    {
+     "text": "itself.",
+     "start": 111.139,
+     "end": 111.342,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "start": 111.404,
+   "dur": 3.52,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 111.466,
+     "end": 111.526,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 111.526,
+     "end": 111.666,
+     "stress": false
+    },
+    {
+     "text": "found",
+     "start": 111.666,
+     "end": 111.726,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 111.726,
+     "end": 112.02,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 112.02,
+     "end": 112.297,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 112.297,
+     "end": 112.435,
+     "stress": false
+    },
+    {
+     "text": "nothing",
+     "start": 112.435,
+     "end": 112.712,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 112.712,
+     "end": 112.851,
+     "stress": false
+    },
+    {
+     "text": "it,",
+     "start": 112.851,
+     "end": 113.266,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 113.266,
+     "end": 113.404,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 113.404,
+     "end": 113.584,
+     "stress": false
+    },
+    {
+     "text": "has",
+     "start": 113.584,
+     "end": 113.744,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 113.744,
+     "end": 113.844,
+     "stress": false
+    },
+    {
+     "text": "been",
+     "start": 113.844,
+     "end": 114.024,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 114.024,
+     "end": 114.264,
+     "stress": false
+    },
+    {
+     "text": "since.",
+     "start": 114.264,
+     "end": 114.581,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "start": 114.924,
+   "dur": 4.602,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 115.266,
+     "end": 115.326,
+     "stress": false
+    },
+    {
+     "text": "put",
+     "start": 115.326,
+     "end": 115.546,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 115.546,
+     "end": 115.606,
+     "stress": false
+    },
+    {
+     "text": "first",
+     "start": 115.606,
+     "end": 115.692,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 115.692,
+     "end": 115.861,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 115.861,
+     "end": 116.03,
+     "stress": false
+    },
+    {
+     "text": "now,",
+     "start": 116.03,
+     "end": 117.018,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 117.018,
+     "end": 117.078,
+     "stress": false
+    },
+    {
+     "text": "season,",
+     "start": 117.078,
+     "end": 117.971,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 117.971,
+     "end": 118.231,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 118.231,
+     "end": 118.309,
+     "stress": false
+    },
+    {
+     "text": "hands.",
+     "start": 118.309,
+     "end": 118.901,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "start": 119.525,
+   "dur": 5.386,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 120.149,
+     "end": 120.229,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 120.229,
+     "end": 120.671,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 120.671,
+     "end": 121.031,
+     "stress": false
+    },
+    {
+     "text": "use",
+     "start": 121.031,
+     "end": 121.092,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 121.092,
+     "end": 121.152,
+     "stress": false
+    },
+    {
+     "text": "knife.",
+     "start": 121.152,
+     "end": 122.153,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 122.153,
+     "end": 122.553,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 122.553,
+     "end": 122.625,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 122.625,
+     "end": 122.685,
+     "stress": false
+    },
+    {
+     "text": "let",
+     "start": 122.685,
+     "end": 122.846,
+     "stress": false
+    },
+    {
+     "text": "anyone",
+     "start": 122.846,
+     "end": 123.318,
+     "stress": false
+    },
+    {
+     "text": "else",
+     "start": 123.318,
+     "end": 123.804,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 123.804,
+     "end": 124.284,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 124.284,
+     "end": 124.864,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "start": 124.912,
+   "dur": 5.248,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 124.959,
+     "end": 125.019,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 125.019,
+     "end": 125.636,
+     "stress": false
+    },
+    {
+     "text": "autumn,",
+     "start": 125.636,
+     "end": 126.173,
+     "stress": false
+    },
+    {
+     "text": "when",
+     "start": 126.173,
+     "end": 126.373,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 126.373,
+     "end": 126.573,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 126.573,
+     "end": 126.633,
+     "stress": false
+    },
+    {
+     "text": "comes",
+     "start": 126.633,
+     "end": 126.834,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 126.834,
+     "end": 127.236,
+     "stress": false
+    },
+    {
+     "text": "flat",
+     "start": 127.236,
+     "end": 127.388,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 127.388,
+     "end": 127.54,
+     "stress": false
+    },
+    {
+     "text": "quiet,",
+     "start": 127.54,
+     "end": 127.995,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 127.995,
+     "end": 128.235,
+     "stress": false
+    },
+    {
+     "text": "stand",
+     "start": 128.235,
+     "end": 128.355,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 128.355,
+     "end": 128.535,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 128.535,
+     "end": 128.595,
+     "stress": false
+    },
+    {
+     "text": "quay.",
+     "start": 128.595,
+     "end": 129.134,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "start": 130.16,
+   "dur": 6.936,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 131.186,
+     "end": 131.246,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 131.246,
+     "end": 131.791,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 131.791,
+     "end": 131.851,
+     "stress": false
+    },
+    {
+     "text": "go",
+     "start": 131.851,
+     "end": 131.911,
+     "stress": false
+    },
+    {
+     "text": "down.",
+     "start": 131.911,
+     "end": 132.892,
+     "stress": false
+    },
+    {
+     "text": "There",
+     "start": 132.892,
+     "end": 133.12,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 133.12,
+     "end": 133.347,
+     "stress": false
+    },
+    {
+     "text": "nothing",
+     "start": 133.347,
+     "end": 133.952,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 133.952,
+     "end": 134.152,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 134.152,
+     "end": 134.412,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 134.412,
+     "end": 134.472,
+     "stress": false
+    },
+    {
+     "text": "see.",
+     "start": 134.472,
+     "end": 135.281,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 33,
+   "start": 137.096,
+   "dur": 4.061,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 138.91,
+     "end": 138.97,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 138.97,
+     "end": 139.03,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 139.03,
+     "end": 139.33,
+     "stress": false
+    },
+    {
+     "text": "looking",
+     "start": 139.33,
+     "end": 139.43,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 139.43,
+     "end": 139.89,
+     "stress": false
+    },
+    {
+     "text": "me.",
+     "start": 139.89,
+     "end": 140.075,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 34,
+   "start": 141.156,
+   "dur": 1.59,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 142.238,
+     "end": 142.287,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 142.287,
+     "end": 142.367,
+     "stress": false
+    },
+    {
+     "text": "looking",
+     "start": 142.367,
+     "end": 142.436,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 142.436,
+     "end": 142.556,
+     "stress": false
+    },
+    {
+     "text": "itself.",
+     "start": 142.556,
+     "end": 142.708,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 35,
+   "start": 142.746,
+   "dur": 5.328,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 142.785,
+     "end": 142.931,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 142.931,
+     "end": 143.326,
+     "stress": false
+    },
+    {
+     "text": "has",
+     "start": 143.326,
+     "end": 143.971,
+     "stress": false
+    },
+    {
+     "text": "been",
+     "start": 143.971,
+     "end": 144.366,
+     "stress": false
+    },
+    {
+     "text": "looking",
+     "start": 144.366,
+     "end": 145.157,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 145.157,
+     "end": 145.782,
+     "stress": false
+    },
+    {
+     "text": "thirty",
+     "start": 145.782,
+     "end": 146.092,
+     "stress": false
+    },
+    {
+     "text": "years.",
+     "start": 146.092,
+     "end": 147.725,
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "line": 1,
+   "start": 0.302,
+   "end": 1.45,
+   "dur": 1.148,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "start": 1.45,
+   "end": 2.598,
+   "dur": 1.148,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "start": 2.598,
+   "end": 3.992,
+   "dur": 1.394,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "start": 3.992,
+   "end": 5.386,
+   "dur": 1.394,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 42,
+   "push": 0.6
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "start": 5.386,
+   "end": 6.779,
+   "dur": 1.394,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 28,
+   "push": -0.6
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "start": 6.779,
+   "end": 8.173,
+   "dur": 1.394,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "start": 8.173,
+   "end": 9.495,
+   "dur": 1.322,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "start": 9.495,
+   "end": 10.817,
+   "dur": 1.322,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 50,
+   "push": 0.6
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "start": 10.817,
+   "end": 11.983,
+   "dur": 1.166,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 40,
+   "push": -0.6
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "start": 11.983,
+   "end": 13.15,
+   "dur": 1.167,
+   "rig": 9,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "start": 13.15,
+   "end": 14.829,
+   "dur": 1.679,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "start": 14.829,
+   "end": 16.508,
+   "dur": 1.679,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "start": 16.508,
+   "end": 18.187,
+   "dur": 1.679,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "start": 18.188,
+   "end": 19.645,
+   "dur": 1.457,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "start": 19.645,
+   "end": 21.101,
+   "dur": 1.457,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "start": 21.101,
+   "end": 22.558,
+   "dur": 1.457,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "start": 22.558,
+   "end": 24.151,
+   "dur": 1.593,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 34,
+   "push": -0.6
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "start": 24.151,
+   "end": 25.745,
+   "dur": 1.593,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 36,
+   "push": 0.6
+  },
+  {
+   "i": 18,
+   "line": 7,
+   "start": 25.745,
+   "end": 27.338,
+   "dur": 1.593,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 32,
+   "push": -0.6
+  },
+  {
+   "i": 19,
+   "line": 8,
+   "start": 27.338,
+   "end": 29.015,
+   "dur": 1.677,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 20,
+   "line": 8,
+   "start": 29.015,
+   "end": 30.692,
+   "dur": 1.677,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 42,
+   "push": -0.6
+  },
+  {
+   "i": 21,
+   "line": 8,
+   "start": 30.692,
+   "end": 32.369,
+   "dur": 1.677,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 48,
+   "push": 0.6
+  },
+  {
+   "i": 22,
+   "line": 9,
+   "start": 32.37,
+   "end": 33.889,
+   "dur": 1.519,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 23,
+   "line": 10,
+   "start": 33.889,
+   "end": 35.669,
+   "dur": 1.78,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 24,
+   "line": 11,
+   "start": 35.668,
+   "end": 37.149,
+   "dur": 1.481,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 25,
+   "line": 11,
+   "start": 37.149,
+   "end": 38.631,
+   "dur": 1.481,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 26,
+   "line": 11,
+   "start": 38.631,
+   "end": 40.112,
+   "dur": 1.481,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 27,
+   "line": 11,
+   "start": 40.112,
+   "end": 41.594,
+   "dur": 1.481,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 28,
+   "line": 11,
+   "start": 41.594,
+   "end": 43.075,
+   "dur": 1.481,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 29,
+   "line": 12,
+   "start": 43.075,
+   "end": 44.555,
+   "dur": 1.48,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 42,
+   "push": 0.6
+  },
+  {
+   "i": 30,
+   "line": 12,
+   "start": 44.555,
+   "end": 46.034,
+   "dur": 1.48,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 28,
+   "push": -0.6
+  },
+  {
+   "i": 31,
+   "line": 13,
+   "start": 46.035,
+   "end": 47.398,
+   "dur": 1.363,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 32,
+   "line": 13,
+   "start": 47.398,
+   "end": 48.76,
+   "dur": 1.363,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 33,
+   "line": 13,
+   "start": 48.76,
+   "end": 50.123,
+   "dur": 1.363,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 50,
+   "push": 0.6
+  },
+  {
+   "i": 34,
+   "line": 13,
+   "start": 50.123,
+   "end": 51.485,
+   "dur": 1.363,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 40,
+   "push": -0.6
+  },
+  {
+   "i": 35,
+   "line": 13,
+   "start": 51.485,
+   "end": 52.848,
+   "dur": 1.363,
+   "rig": 9,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 36,
+   "line": 14,
+   "start": 52.847,
+   "end": 54.442,
+   "dur": 1.595,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 37,
+   "line": 14,
+   "start": 54.442,
+   "end": 56.036,
+   "dur": 1.594,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 38,
+   "line": 15,
+   "start": 56.037,
+   "end": 57.526,
+   "dur": 1.489,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 39,
+   "line": 15,
+   "start": 57.526,
+   "end": 59.014,
+   "dur": 1.488,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 40,
+   "line": 16,
+   "start": 59.014,
+   "end": 60.455,
+   "dur": 1.441,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 41,
+   "line": 16,
+   "start": 60.455,
+   "end": 61.895,
+   "dur": 1.441,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 42,
+   "line": 16,
+   "start": 61.895,
+   "end": 63.336,
+   "dur": 1.441,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 34,
+   "push": -0.6
+  },
+  {
+   "i": 43,
+   "line": 16,
+   "start": 63.336,
+   "end": 64.776,
+   "dur": 1.44,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 43,
+   "push": 0.6
+  },
+  {
+   "i": 44,
+   "line": 17,
+   "start": 64.776,
+   "end": 67.004,
+   "dur": 2.228,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 32,
+   "push": -0.6
+  },
+  {
+   "i": 45,
+   "line": 18,
+   "start": 67.004,
+   "end": 68.648,
+   "dur": 1.644,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 46,
+   "line": 18,
+   "start": 68.648,
+   "end": 70.292,
+   "dur": 1.644,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 42,
+   "push": -0.6
+  },
+  {
+   "i": 47,
+   "line": 18,
+   "start": 70.292,
+   "end": 71.936,
+   "dur": 1.644,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 48,
+   "push": 0.6
+  },
+  {
+   "i": 48,
+   "line": 19,
+   "start": 71.936,
+   "end": 73.358,
+   "dur": 1.421,
+   "rig": 9,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 32,
+   "push": -0.6
+  },
+  {
+   "i": 49,
+   "line": 19,
+   "start": 73.358,
+   "end": 74.779,
+   "dur": 1.422,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 50,
+   "line": 19,
+   "start": 74.779,
+   "end": 76.201,
+   "dur": 1.421,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 51,
+   "line": 19,
+   "start": 76.201,
+   "end": 77.622,
+   "dur": 1.422,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 52,
+   "line": 20,
+   "start": 77.622,
+   "end": 79.128,
+   "dur": 1.506,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 53,
+   "line": 20,
+   "start": 79.128,
+   "end": 80.635,
+   "dur": 1.506,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 43,
+   "push": 0.6
+  },
+  {
+   "i": 54,
+   "line": 20,
+   "start": 80.635,
+   "end": 82.141,
+   "dur": 1.506,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 55,
+   "line": 21,
+   "start": 82.141,
+   "end": 83.796,
+   "dur": 1.655,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 42,
+   "push": 0.6
+  },
+  {
+   "i": 56,
+   "line": 21,
+   "start": 83.796,
+   "end": 85.452,
+   "dur": 1.655,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 28,
+   "push": -0.6
+  },
+  {
+   "i": 57,
+   "line": 21,
+   "start": 85.452,
+   "end": 87.107,
+   "dur": 1.655,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 58,
+   "line": 21,
+   "start": 87.107,
+   "end": 88.762,
+   "dur": 1.655,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 59,
+   "line": 22,
+   "start": 88.762,
+   "end": 90.377,
+   "dur": 1.615,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 50,
+   "push": 0.6
+  },
+  {
+   "i": 60,
+   "line": 22,
+   "start": 90.377,
+   "end": 91.992,
+   "dur": 1.615,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 40,
+   "push": -0.6
+  },
+  {
+   "i": 61,
+   "line": 23,
+   "start": 91.992,
+   "end": 93.235,
+   "dur": 1.243,
+   "rig": 9,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 62,
+   "line": 23,
+   "start": 93.235,
+   "end": 94.477,
+   "dur": 1.242,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 63,
+   "line": 24,
+   "start": 94.477,
+   "end": 95.87,
+   "dur": 1.393,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 43,
+   "push": 0.6
+  },
+  {
+   "i": 64,
+   "line": 24,
+   "start": 95.87,
+   "end": 97.263,
+   "dur": 1.393,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 65,
+   "line": 24,
+   "start": 97.263,
+   "end": 98.656,
+   "dur": 1.393,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 66,
+   "line": 25,
+   "start": 98.656,
+   "end": 100.081,
+   "dur": 1.425,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 67,
+   "line": 25,
+   "start": 100.081,
+   "end": 101.507,
+   "dur": 1.425,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 68,
+   "line": 25,
+   "start": 101.507,
+   "end": 102.932,
+   "dur": 1.425,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 34,
+   "push": -0.6
+  },
+  {
+   "i": 69,
+   "line": 26,
+   "start": 102.933,
+   "end": 104.363,
+   "dur": 1.43,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 36,
+   "push": 0.6
+  },
+  {
+   "i": 70,
+   "line": 26,
+   "start": 104.363,
+   "end": 105.792,
+   "dur": 1.43,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 32,
+   "push": -0.6
+  },
+  {
+   "i": 71,
+   "line": 26,
+   "start": 105.792,
+   "end": 107.222,
+   "dur": 1.43,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 72,
+   "line": 26,
+   "start": 107.222,
+   "end": 108.651,
+   "dur": 1.43,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 42,
+   "push": -0.6
+  },
+  {
+   "i": 73,
+   "line": 26,
+   "start": 108.651,
+   "end": 110.081,
+   "dur": 1.43,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 48,
+   "push": 0.6
+  },
+  {
+   "i": 74,
+   "line": 27,
+   "start": 110.081,
+   "end": 111.404,
+   "dur": 1.323,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 75,
+   "line": 28,
+   "start": 111.404,
+   "end": 113.164,
+   "dur": 1.76,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 76,
+   "line": 28,
+   "start": 113.164,
+   "end": 114.924,
+   "dur": 1.76,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 77,
+   "line": 29,
+   "start": 114.924,
+   "end": 116.458,
+   "dur": 1.534,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 78,
+   "line": 29,
+   "start": 116.458,
+   "end": 117.992,
+   "dur": 1.534,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 79,
+   "line": 29,
+   "start": 117.992,
+   "end": 119.526,
+   "dur": 1.534,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 80,
+   "line": 30,
+   "start": 119.525,
+   "end": 120.872,
+   "dur": 1.347,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 81,
+   "line": 30,
+   "start": 120.872,
+   "end": 122.218,
+   "dur": 1.346,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 42,
+   "push": 0.6
+  },
+  {
+   "i": 82,
+   "line": 30,
+   "start": 122.218,
+   "end": 123.565,
+   "dur": 1.347,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 28,
+   "push": -0.6
+  },
+  {
+   "i": 83,
+   "line": 30,
+   "start": 123.565,
+   "end": 124.911,
+   "dur": 1.346,
+   "rig": 5,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 84,
+   "line": 31,
+   "start": 124.912,
+   "end": 126.661,
+   "dur": 1.749,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 85,
+   "line": 31,
+   "start": 126.661,
+   "end": 128.411,
+   "dur": 1.749,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 43,
+   "push": 0.6
+  },
+  {
+   "i": 86,
+   "line": 31,
+   "start": 128.411,
+   "end": 130.16,
+   "dur": 1.749,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "state": null,
+   "fov": 40,
+   "push": -0.6
+  },
+  {
+   "i": 87,
+   "line": 32,
+   "start": 130.16,
+   "end": 131.547,
+   "dur": 1.387,
+   "rig": 9,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 40,
+   "push": 0.6
+  },
+  {
+   "i": 88,
+   "line": 32,
+   "start": 131.547,
+   "end": 132.934,
+   "dur": 1.387,
+   "rig": 10,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 89,
+   "line": 32,
+   "start": 132.934,
+   "end": 134.322,
+   "dur": 1.387,
+   "rig": 11,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 90,
+   "line": 32,
+   "start": 134.322,
+   "end": 135.709,
+   "dur": 1.387,
+   "rig": 12,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 91,
+   "line": 32,
+   "start": 135.709,
+   "end": 137.096,
+   "dur": 1.387,
+   "rig": 0,
+   "rigName": "fishClose",
+   "subject": "fishClose",
+   "set": "built",
+   "pinned": false,
+   "move": "truck",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 92,
+   "line": 33,
+   "start": 137.096,
+   "end": 138.45,
+   "dur": 1.354,
+   "rig": 1,
+   "rigName": "fishBox",
+   "subject": "fishBox",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 36,
+   "push": -0.6
+  },
+  {
+   "i": 93,
+   "line": 33,
+   "start": 138.45,
+   "end": 139.803,
+   "dur": 1.354,
+   "rig": 2,
+   "rigName": "knifeClose",
+   "subject": "knifeClose",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 94,
+   "line": 33,
+   "start": 139.803,
+   "end": 141.157,
+   "dur": 1.354,
+   "rig": 3,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "lens",
+   "state": null,
+   "fov": 34,
+   "push": -0.6
+  },
+  {
+   "i": 95,
+   "line": 34,
+   "start": 141.156,
+   "end": 142.746,
+   "dur": 1.59,
+   "rig": 4,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "state": null,
+   "fov": 36,
+   "push": 0.6
+  },
+  {
+   "i": 96,
+   "line": 35,
+   "start": 142.746,
+   "end": 144.078,
+   "dur": 1.332,
+   "rig": 14,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "state": null,
+   "fov": 37,
+   "push": -0.6
+  },
+  {
+   "i": 97,
+   "line": 35,
+   "start": 144.078,
+   "end": 145.41,
+   "dur": 1.332,
+   "rig": 6,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 44,
+   "push": 0.6
+  },
+  {
+   "i": 98,
+   "line": 35,
+   "start": 145.41,
+   "end": 146.742,
+   "dur": 1.332,
+   "rig": 7,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 42,
+   "push": -0.6
+  },
+  {
+   "i": 99,
+   "line": 35,
+   "start": 146.742,
+   "end": 148.074,
+   "dur": 1.332,
+   "rig": 8,
+   "rigName": "harbourLow",
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "state": null,
+   "fov": 48,
+   "push": 0.6
+  }
+ ]
+}

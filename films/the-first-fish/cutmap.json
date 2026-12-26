@@ -1,0 +1,321 @@
+{
+ "note": "Which rig carries which narration line, and WHY. This film is one fish, one knife and one rule, and the rule is about not looking inside a fish - so the fish and the box carry the lines about the rule, the knife carries the one cut and its refusal, and the harbour carries the consequences.",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "fishBox"
+   ],
+   "set": "built",
+   "reason": "the film opens on the box the fish came out of, because the rule is about what goes back in the water",
+   "move": "push"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "fishClose",
+    "knifeClose"
+   ],
+   "set": "built",
+   "reason": "nobody cuts it: the fish and the knife in the same breath, and the knife is not being used",
+   "move": "pull"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "fishBox"
+   ],
+   "set": "built",
+   "reason": "back the way it came in is the box and the water behind it",
+   "move": "pan"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the sea cannot see us is a statement about the whole harbour, so it gets the whole harbour",
+   "move": "pan"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "fishClose"
+   ],
+   "set": "built",
+   "reason": "one fish in to look: the closest the film gets to its own subject",
+   "move": "push"
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "I was fifteen is a person, so the camera is on the people",
+   "move": "lens"
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "the debt is a transaction on the quay, not a close-up",
+   "move": "truck"
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "knifeClose"
+   ],
+   "set": "built",
+   "reason": "the one cut in the film gets the knife, and only here",
+   "move": "pull"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "she never knew is the mother, and the camera stays on her",
+   "move": "push"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "no fish is the line of hulls that came back with nothing",
+   "move": "pan"
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "boatStern"
+   ],
+   "set": "built",
+   "reason": "an empty season is a stern going out, not a crowd",
+   "move": "pull"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "quayRun"
+   ],
+   "set": "built",
+   "reason": "nobody blamed me: the quay carrying on as if nothing happened",
+   "move": "truck"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "harbourLow"
+   ],
+   "set": "built",
+   "reason": "the water coming into the harbour, from the water line",
+   "move": "push"
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "no weather in it: flat water with nothing moving on it",
+   "move": "pan"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "waterMirror"
+   ],
+   "set": "built",
+   "reason": "flat and quiet and standing in the harbour is the surface and its own reflection",
+   "move": "truck"
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "it stayed a day and went out again: the wide view holds both states",
+   "move": "pull"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "the next season is the same line of boats, one year on",
+   "move": "pan"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "quayRun"
+   ],
+   "set": "built",
+   "reason": "I grew up and went out with the boats",
+   "move": "truck"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "boatStern"
+   ],
+   "set": "built",
+   "reason": "out past the mouth, looking down at water under a hull",
+   "move": "push"
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "clear as a window is the water and nothing else",
+   "move": "lens"
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "waterMirror"
+   ],
+   "set": "built",
+   "reason": "sand and weed and stones: the bottom seen through the surface",
+   "move": "pan"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "fishClose"
+   ],
+   "set": "built",
+   "reason": "no fish, not one: back to the single fish, which is the one that was kept",
+   "move": "pull"
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "we rowed back and nobody said anything",
+   "move": "lens"
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "I have thought about it since is the narrator, older, on the same quay",
+   "move": "push"
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "fishBox"
+   ],
+   "set": "built",
+   "reason": "the first fish goes back and tells the sea what it saw",
+   "move": "push"
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "fishClose"
+   ],
+   "set": "built",
+   "reason": "the year I kept it, the sea did not hear anything",
+   "move": "pan"
+  },
+  {
+   "line": 27,
+   "rigs": [
+    "harbourLow"
+   ],
+   "set": "built",
+   "reason": "so it came in to look for itself",
+   "move": "pull"
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "a harbour with nothing in it, from above, which is the only way to see an absence",
+   "move": "drone"
+  },
+  {
+   "line": 29,
+   "rigs": [
+    "fishClose"
+   ],
+   "set": "built",
+   "reason": "I put the first one back now, with my hands",
+   "move": "push"
+  },
+  {
+   "line": 30,
+   "rigs": [
+    "knifeClose"
+   ],
+   "set": "built",
+   "reason": "I do not use a knife: the knife, unused, is the whole line",
+   "move": "pull"
+  },
+  {
+   "line": 31,
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "every autumn, the water coming in flat and quiet",
+   "move": "pan"
+  },
+  {
+   "line": 32,
+   "rigs": [
+    "waterMirror"
+   ],
+   "set": "built",
+   "reason": "I do not go down: the surface, and what is under it",
+   "move": "truck"
+  },
+  {
+   "line": 33,
+   "rigs": [
+    "harbourLow"
+   ],
+   "set": "built",
+   "reason": "it is not looking for me",
+   "move": "lens"
+  },
+  {
+   "line": 34,
+   "rigs": [
+    "fishBox"
+   ],
+   "set": "built",
+   "reason": "it is looking for itself: the box, the fish, the rule",
+   "move": "push"
+  },
+  {
+   "line": 35,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "thirty years is the harbour again, unchanged",
+   "move": "pull"
+  }
+ ]
+}

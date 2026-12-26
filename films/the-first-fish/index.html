@@ -938,6 +938,11 @@ window.buildSunkenTown = buildSunkenTown;
 
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
+  // THE FILM'S OWN SUBJECTS. Every rig in this set was built for boats and quays; a film about one
+  // fish needs cameras that look at the fish, at the iced box it came out of, and at the knife.
+  { name: 'fishClose', subj: 'fish', p: [ 1.45, 2.15,  3.95], look: [ 1.35, 1.60,  2.90], fov: 42 },
+  { name: 'fishBox',   subj: 'fish', p: [ 0.72, 2.60,  4.02], look: [ 0.58, 1.72,  3.20], fov: 42 },
+  { name: 'knifeClose',subj: 'fish', p: [ 2.05, 1.98,  3.72], look: [ 1.62, 1.60,  3.10], fov: 40 },
   // THE WATER VIEWS. This film is two boats and a rope, and every one of the boat film's rigs is on
   // the quay, in the house or in the air - there was no camera on the water at all. These are the eye
   // a man has standing in a small boat: 0.6 to 1.3 m over the surface, close to the hulls, the water
@@ -1110,6 +1115,33 @@ const mackerelReady = Promise.all([
   putFish(0.38, [1.35, 1.588, 2.90], 0.55, 0, 'stone').then(m => { FISH_STONE = m; window.FISH_STONE = m; }),
   putFish(0.32, [0.58, 1.700, 3.20], -0.35, 0, 'ice').then(m => { FISH_ICE = m; window.FISH_ICE = m; })
 ]).then(() => true);
+
+// THE KNIFE. CC0 3dassets 19581, a fillet knife, 10,312 bytes, films/the-first-fish/knife.glb.
+// It lies on the stones beside the iced box, which is where a man puts one down between fish.
+let KNIFE = null;
+const knifeReady = loadGLTF('/films/the-first-fish/knife.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    // the kit ships a sheath laid beside the knife, and the two read as two planks on the stones:
+    // the sheath goes, the blade and its handle stay
+    if (o.isMesh && /navy/i.test(o.name || '')) o.visible = false;
+  });
+  const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3());
+  m.scale.setScalar(0.28 / Math.max(sz.x, sz.y, sz.z));
+  // the model stands on its blade: laid flat on the stones, blade along the quay, handle toward the box
+  const g2 = new THREE.Group();
+  m.rotation.set(-Math.PI / 2, 0, 0);
+  g2.add(m);
+  const b2 = new THREE.Box3().setFromObject(g2);
+  g2.position.set(1.62 - (b2.min.x + b2.max.x) / 2, 1.598 - b2.min.y, 3.10 - (b2.min.z + b2.max.z) / 2);
+  g2.rotation.y = 1.15;
+  scene.add(g2);
+  KNIFE = g2; window.KNIFE = g2;
+  const b3 = new THREE.Box3().setFromObject(g2), s3 = b3.getSize(new THREE.Vector3());
+  console.log('KNIFE ' + s3.x.toFixed(2) + ' x ' + s3.y.toFixed(2) + ' x ' + s3.z.toFixed(2) + ' m at y ' + b3.min.y.toFixed(2));
+  return true;
+}).catch(e => { console.error('KNIFE LOAD FAILED', e); return false; });
 
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
 // 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
