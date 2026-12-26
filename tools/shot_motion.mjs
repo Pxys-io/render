@@ -22,6 +22,7 @@ for (const sh of tl.shots) {
 const got = rows.filter(r => r.mad !== null);
 const mads = got.map(r => r.mad).sort((x, y) => x - y);
 const med = mads.length ? mads[Math.floor(mads.length / 2)] : 0;
+if (!got.length) { console.log('MOTION FAIL: nothing measured - no frames found for any shot'); process.exit(3); }   // a gate that measures nothing must not pass
 const still = got.filter(r => r.mad < Number(process.env.MOTION_MIN || 2));
 console.log(`motion: ${got.length} shots measured, median ${med.toFixed(2)}, min ${(mads[0] ?? 0).toFixed(2)}, max ${(mads[mads.length-1] ?? 0).toFixed(2)}, under ${process.env.MOTION_MIN || 2}: ${still.length}`);
 for (const r of got) console.log(`  ${String(r.i).padStart(2)} L${String(r.line).padStart(2)} ${String(r.rig).padEnd(12)} ${String(r.move).padEnd(5)} ${r.dur}s  mad ${r.mad}`);
