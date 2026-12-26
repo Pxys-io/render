@@ -72,7 +72,12 @@ def line_bounds(sent, gaps, dur, noise_db=35, verbose=False):
     """DP: assign each script line a span, boundaries at silence gaps."""
     wts = [sum(weight(x) for x in s.split()) for s in sent]
     tot = sum(wts)
-    s0 = gaps[0][1] if gaps else 0.15
+    # A TAKE THAT OPENS ON SPEECH HAS NO LEADING GAP TO END. This used to start line 1 at the end of
+    # the first silence gap, which is the pause AFTER line 1, so every line was pushed late by the
+    # length of line 1. Found on THE TOW's take: line 1 placed at 4.07 s when its words are at
+    # 0.10-2.50 s. If the first gap does not begin in the first 0.4 s, the read starts at 0.
+    lead = gaps[0][0] if gaps else 0.0
+    s0 = gaps[0][1] if (gaps and lead <= 0.40) else 0.0
     s1 = dur - 0.55
     span = s1 - s0
     exp = [s0 + span * sum(wts[:i]) / tot for i in range(len(sent) + 1)]
