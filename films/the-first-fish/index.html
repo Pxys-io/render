@@ -1077,7 +1077,10 @@ const fishReady = loadGLTF('/films/the-first-fish/icedbox.glb').then((g) => {
   scene.add(m);
   FISHBOX = m; window.FISHBOX = m;
   m.traverse(o => { if (o.isMesh && /fish/i.test((o.material && o.material.name) || '')) FISH = o; });
-  console.log('FISHBOX placed, ' + (size.x * k).toFixed(2) + ' m across; fish mesh ' + (FISH ? 'found' : 'MISSING'));
+  // the kit's own 'fish' mesh is flat grey slabs that read as planks, not fish: hidden, and the real
+  // fish (poly.pizza Quaternius, below) lies on the ice instead
+  if (FISH) FISH.visible = false;
+  console.log('FISHBOX placed, ' + (size.x * k).toFixed(2) + ' m across; kit fish mesh hidden (flat slabs)');
   return true;
 }).catch(e => { console.error('FISHBOX LOAD FAILED', e); return false; });
 

@@ -57,3 +57,15 @@ The shots that depend on the fish are the whole premise: `ff_rule` (the first fi
 the knife beside it), `ff_why` (the fish going back over the side whole), `ff_cut` (the knife going in,
 the fish in two), and the returning fish in the closing beats. Cutting the fish cuts the film's
 argument, so this needs a decision rather than a workaround.
+
+## The fish: searched, judged, rejected
+
+The iced box (CC0 3dassets 37294) is in the film and its own `fish` material turned out to be flat grey
+slabs, so it is hidden and the box shows ice only.
+
+One bounded search for a real fish, Poly Pizza / Quaternius, CC0:
+`https://poly.pizza/m/ypEYhCImAB` ("Fish", Quaternius, Public Domain), model at
+`https://static.poly.pizza/6c98561f-4fb5-404c-91e9-a54024e1f6c5.glb`. It loads and renders, and it fails:
+the rest pose stands upright on two legs with two arms, and laid on its side it reads as a creature on
+its back. Judged in two frames on the stones and in the box. Not placed, not kept in the repo; the URL
+is here so it can be fetched again if the decision ever changes.
