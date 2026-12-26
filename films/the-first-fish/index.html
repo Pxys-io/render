@@ -1105,8 +1105,10 @@ const putFish = (len, pos, rotY, tilt, tag) => loadGLTF('/films/the-first-fish/m
   return grp;
 }).catch(e => { console.error('FISH LOAD FAILED ' + tag, e); return null; });
 const mackerelReady = Promise.all([
-  putFish(0.38, [1.35, 1.60, 2.90], 0.55, 0, 'stone').then(m => { FISH_STONE = m; window.FISH_STONE = m; }),
-  putFish(0.32, [0.58, 1.72, 3.20], -0.35, 0, 'ice').then(m => { FISH_ICE = m; window.FISH_ICE = m; })
+  // sat down on both surfaces: 12 mm into the stone so no daylight shows under it, and 20 mm into the
+  // ice so it lies in the slabs rather than on top of them
+  putFish(0.38, [1.35, 1.588, 2.90], 0.55, 0, 'stone').then(m => { FISH_STONE = m; window.FISH_STONE = m; }),
+  putFish(0.32, [0.58, 1.700, 3.20], -0.35, 0, 'ice').then(m => { FISH_ICE = m; window.FISH_ICE = m; })
 ]).then(() => true);
 
 // LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from

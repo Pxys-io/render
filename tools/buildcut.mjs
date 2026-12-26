@@ -6,6 +6,8 @@
 // The rule: a line whose set is not built is written into the timeline with set:"missing" and the
 // rig it falls back to, so the gap is a number in the file and not a note in a message.
 import fs from 'fs';
+
+const TOWLIGHT_RIGS = new Set(['towPair', 'towRope', 'towStern']);
 import path from 'path';
 
 const DIR = process.argv[2];
@@ -101,7 +103,10 @@ for (const L of starts.lines) {
     // a held line keeps the rig its reason names; the rotation is for lines that cut
     const rig = m.hold === true ? rigs[0] : rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true, move: m.move || 'push', state: m.state || null });
+                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true, move: m.move || 'push',
+                 // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
+                 // for the rest of the cut: they carry the film's own key light, and only they do
+                 state: m.state || (TOWLIGHT_RIGS.has(rig) ? 'towlight' : null) });
   }
 }
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses
