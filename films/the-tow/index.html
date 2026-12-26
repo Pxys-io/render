@@ -574,6 +574,7 @@ scene.add(dusk); scene.add(dusk.target);
 const moonKey = new THREE.DirectionalLight(0xbcd2ee, 0.0);
 moonKey.position.set(-14, 12, 6); moonKey.target.position.set(-4.0, 1.0, -10.0);
 scene.add(moonKey); scene.add(moonKey.target);
+const TOW_RIGS = new Set(['towPair', 'towRope', 'towStern']);   // the shots that carry both hulls
 window.MOON_KEY = moonKey;
 
 // A FILL FROM THE CAMERA SIDE. A floor value on the material keeps a black out of the picture and
@@ -1526,7 +1527,8 @@ function renderAt(t) {
   // the people exist only inside the distance at which a person is a person
   // a shot can carry a state: dusk is the film, night is the line where he counts the lamps
   applyState(sh && sh.state === 'night' ? 'night' : STATE);
-  moonKey.intensity = (sh && sh.state === 'towlight') ? 1.30 : 0.0;   // the two-hull shots only
+  // the key follows the RIG, not the state: 8 of the 18 two-hull shots already carry another state
+  moonKey.intensity = (sh && TOW_RIGS.has(sh.rigName)) ? 1.30 : 0.0;
   // LINE 21: he counts the lamps going out, so they go out, one at a time, across the shot. This is the
   // line's whole picture and it is why it is a state and not a camera move.
   if (STERN.length) {

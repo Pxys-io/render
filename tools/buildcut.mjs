@@ -106,7 +106,7 @@ for (const L of starts.lines) {
                  rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true, move: m.move || 'push',
                  // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
                  // for the rest of the cut: they carry the film's own key light, and only they do
-                 state: m.state || (TOWLIGHT_RIGS.has(rig) ? 'towlight' : null) });
+                 state: m.state || null });
   }
 }
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses

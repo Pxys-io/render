@@ -2528,7 +2528,7 @@
    "set": "built",
    "pinned": false,
    "move": "truck",
-   "state": "towlight",
+   "state": null,
    "fov": 48,
    "push": 0.6
   },
@@ -2656,7 +2656,7 @@
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "state": "towlight",
+   "state": null,
    "fov": 44,
    "push": 0.6
   },
@@ -2688,7 +2688,7 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "state": "towlight",
+   "state": null,
    "fov": 44,
    "push": 0.6
   },
@@ -2912,7 +2912,7 @@
    "set": "built",
    "pinned": false,
    "move": "truck",
-   "state": "towlight",
+   "state": null,
    "fov": 44,
    "push": 0.6
   },
@@ -3232,7 +3232,7 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "state": "towlight",
+   "state": null,
    "fov": 44,
    "push": 0.6
   },
@@ -3312,7 +3312,7 @@
    "set": "built",
    "pinned": false,
    "move": "lens",
-   "state": "towlight",
+   "state": null,
    "fov": 36,
    "push": -0.6
   },
@@ -3440,7 +3440,7 @@
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "state": "towlight",
+   "state": null,
    "fov": 36,
    "push": -0.6
   },
@@ -3472,7 +3472,7 @@
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "state": "towlight",
+   "state": null,
    "fov": 36,
    "push": -0.6
   },
@@ -3488,7 +3488,7 @@
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "state": "towlight",
+   "state": null,
    "fov": 44,
    "push": 0.6
   },
@@ -3840,7 +3840,7 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "state": "towlight",
+   "state": null,
    "fov": 40,
    "push": 0.6
   },
