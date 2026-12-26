@@ -1123,19 +1123,24 @@ const knifeReady = loadGLTF('/films/the-first-fish/knife.glb').then((g) => {
   const m = g.scene;
   m.traverse(o => {
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
-    // the kit ships a sheath laid beside the knife, and the two read as two planks on the stones:
-    // the sheath goes, the blade and its handle stay
-    if (o.isMesh && /navy/i.test(o.name || '')) o.visible = false;
   });
+  // the kit is four pieces: the blade, the cedar handle, and a sheath with an orange keeper strap.
+  // Only the blade and the handle are the knife. The other two are REMOVED, not hidden - Box3
+  // .setFromObject measures invisible meshes too, so a hidden sheath still sets the size and the
+  // centring of the knife that is left.
+  for (const o of [...(() => { const a = []; m.traverse(x => { if (x.isMesh && !/^(metal|cedar)$/i.test(x.name || '')) a.push(x); }); return a; })()]) o.removeFromParent();
   const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3());
   m.scale.setScalar(0.28 / Math.max(sz.x, sz.y, sz.z));
   // the model stands on its blade: laid flat on the stones, blade along the quay, handle toward the box
   const g2 = new THREE.Group();
   m.rotation.set(-Math.PI / 2, 0, 0);
   g2.add(m);
+  // turn it FIRST, then measure: the child's own bbox sits off the group origin, so rotating after
+  // positioning swings the knife away from the point it was aimed at
+  g2.rotation.y = 1.15;
+  g2.updateMatrixWorld(true);
   const b2 = new THREE.Box3().setFromObject(g2);
   g2.position.set(1.62 - (b2.min.x + b2.max.x) / 2, 1.598 - b2.min.y, 3.10 - (b2.min.z + b2.max.z) / 2);
-  g2.rotation.y = 1.15;
   scene.add(g2);
   KNIFE = g2; window.KNIFE = g2;
   const b3 = new THREE.Box3().setFromObject(g2), s3 = b3.getSize(new THREE.Vector3());
