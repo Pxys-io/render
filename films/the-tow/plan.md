@@ -103,3 +103,25 @@ The build command, for the next pass:
 2. Stills at each rig that carries a shot, looked at, before the render.
 3. The render, then the gates, then the three-point check per shot from the mp4.
 4. The two shots over 1.8 s (2.13 at shot 53, 1.88 at 61) are outside the band and want a nudge.
+
+## The rope search, 27 Dec: one search, one placement pass, no rope
+
+Searched for a CC0 line. The right asset exists: Innerscene's "3-strand and 8-plait rope samples",
+CC0 1.0, a 300 mm natural-fibre 3-strand rope 16 mm across at real scale - a mooring line's diameter,
+placeable as a chain of segments along a catenary so the same asset is thrown, made fast and dipping.
+
+**It cannot be downloaded.** The library's file endpoint answers with a glTF of a text card reading
+"GET ALLOWEDBULK DOWNLOADS ARE NOT ALLOWED INNERSCOPE.COM/TOOLS/LIBRARY REF 4C67-1UB" - a watermark
+model, not the rope. That is the download being gated, not a licence problem.
+
+The 3dassets.dev family has only coils and bollards - a coiled mooring rope with a trailing free end
+(`cdn.3dassets.dev/assets/19564/v1/model.glb`, CC0, 3.5k tris, 0.835 x 0.084 x 0.606 m) is the nearest
+thing and its URL is explicit and downloadable, but a coil is dock dressing and not a line between two
+hulls.
+
+Placement pass, before the download problem was known: the file holds two samples side by side and the
+first attempt took the widest box, which was the pair - a flat white sheet between two ropes. The
+second picked the mesh with the highest aspect ratio, which is the rope, and that is when the text card
+appeared.
+
+Fallback per main: a rigging rope off a kit hull. Nothing of the failed pass is left in the page.
