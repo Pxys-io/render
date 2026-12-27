@@ -1087,8 +1087,13 @@ const RIGS = [
   // times. The camera is the same camera each time and only the light changes, because the repetition
   // is the argument and a new angle would say it was a new scene.
   { name: 'kitchenPair',  subj: 'room', p: [ 0.62, 3.42, 11.18], look: [ 2.20, 2.30,  9.05], fov: 62, room: true },
-  { name: 'kitchenClose', subj: 'room', p: [ 2.55, 3.15,  9.60], look: [ 1.35, 2.32,  9.05], fov: 38, room: true },
-  { name: 'kitchenWindow',subj: 'room', p: [ 3.55, 3.30, 10.60], look: [ 2.35, 2.95,  7.85], fov: 50, room: true },
+  // the close is on the father, not on the son's back: from 2.55 the camera stood half a metre from the
+  // son's shoulder and the frame was his torso at point-blank range
+  { name: 'kitchenClose', subj: 'room', p: [ 2.45, 3.10, 10.10], look: [ 1.35, 2.38,  9.00], fov: 36, room: true },
+  // THE WINDOW HAS TO BE THE SHOT, NOT THE BACK OF SOMEBODY'S HEAD. From the right-hand corner the
+  // line to the glass passes straight through the son standing at the table, and the frame was his
+  // head with a window round it. From the left-hand corner the line passes between the two men.
+  { name: 'kitchenWindow',subj: 'room', p: [ 0.90, 3.30, 10.90], look: [ 2.40, 2.95,  7.85], fov: 50, room: true },
   { name: 'firePair',     subj: 'room', p: [ 2.60, 3.20,  8.20], look: [ 2.65, 2.60, 10.55], fov: 58, room: true },
   { name: 'fireClose',    subj: 'room', p: [ 2.60, 3.00,  9.55], look: [ 2.65, 2.28, 10.58], fov: 45, room: true },
 ];
@@ -1428,6 +1433,17 @@ function renderAt(t) {
   // the shot that carries them and to no other shot
   scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030)
             : (sh && sh.state === 'fog' ? new THREE.FogExp2(0x2b3a49, 0.030) : null);
+  // THE FOG IS A STATE OF THE SHOT, and until this line existed the wall was never drawn in the film
+  // at all: it was created, it read in every still, and the renderer never switched it on. A shot
+  // whose state is 'fog' has it down, and so does any rig whose subject is the fog or the boat in it.
+  const fogShot = !!(sh && sh.state === 'fog') || rig.subj === 'fog' || rig.subj === 'crew';
+  if (window.FOGWALL) window.FOGWALL.visible = fogShot;
+  // the room's light is a state as well: daylight at the table in the mornings, the fire at night
+  const rstate = (sh && sh.state) || '';
+  if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = rstate === 'day' ? 2.5 : (rstate === 'fire' ? 5.0 : 14.0);
+  if (window.WINDOW_FILL) window.WINDOW_FILL.visible = rstate === 'day';
+  if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
+    window.FIRE_LIGHT.intensity = rstate === 'fire' ? 26.0 : 0; }
   // and the boats are above the surface, so under it they are not in the shot at all
   // and a boat this film has taken out of the harbour stays out: the line of seven belongs to the
   // other film, and a per-render pass that turns every hull back on put it back in every frame

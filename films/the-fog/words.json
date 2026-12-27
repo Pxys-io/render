@@ -1,0 +1,2497 @@
+{
+ "audio": "films/the-fog/voice_synth.wav",
+ "duration": 140.32,
+ "lines": [
+  {
+   "i": 0,
+   "text": "When the fog comes down, no boat leaves our harbour.",
+   "start": 0.01,
+   "end": 3.97,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "When",
+     "start": 0.01,
+     "end": 0.378,
+     "dur": 0.368
+    },
+    {
+     "text": "the",
+     "start": 0.378,
+     "end": 0.655,
+     "dur": 0.276
+    },
+    {
+     "text": "fog",
+     "start": 0.655,
+     "end": 0.931,
+     "dur": 0.276
+    },
+    {
+     "text": "comes",
+     "start": 0.931,
+     "end": 1.391,
+     "dur": 0.46
+    },
+    {
+     "text": "down,",
+     "start": 1.391,
+     "end": 1.852,
+     "dur": 0.46
+    },
+    {
+     "text": "no",
+     "start": 1.852,
+     "end": 2.036,
+     "dur": 0.184
+    },
+    {
+     "text": "boat",
+     "start": 2.036,
+     "end": 2.404,
+     "dur": 0.368
+    },
+    {
+     "text": "leaves",
+     "start": 2.404,
+     "end": 2.957,
+     "dur": 0.553
+    },
+    {
+     "text": "our",
+     "start": 2.957,
+     "end": 3.233,
+     "dur": 0.276
+    },
+    {
+     "text": "harbour.",
+     "start": 3.233,
+     "end": 3.97,
+     "dur": 0.737
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "The fog is not weather. It is a place, and it keeps what goes into it.",
+   "start": 5.61,
+   "end": 11.49,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "The",
+     "start": 5.61,
+     "end": 5.925,
+     "dur": 0.315
+    },
+    {
+     "text": "fog",
+     "start": 5.925,
+     "end": 6.24,
+     "dur": 0.315
+    },
+    {
+     "text": "is",
+     "start": 6.24,
+     "end": 6.45,
+     "dur": 0.21
+    },
+    {
+     "text": "not",
+     "start": 6.45,
+     "end": 6.765,
+     "dur": 0.315
+    },
+    {
+     "text": "weather.",
+     "start": 6.765,
+     "end": 7.605,
+     "dur": 0.84
+    },
+    {
+     "text": "It",
+     "start": 7.605,
+     "end": 7.815,
+     "dur": 0.21
+    },
+    {
+     "text": "is",
+     "start": 7.815,
+     "end": 8.025,
+     "dur": 0.21
+    },
+    {
+     "text": "a",
+     "start": 8.025,
+     "end": 8.235,
+     "dur": 0.21
+    },
+    {
+     "text": "place,",
+     "start": 8.235,
+     "end": 8.865,
+     "dur": 0.63
+    },
+    {
+     "text": "and",
+     "start": 8.865,
+     "end": 9.18,
+     "dur": 0.315
+    },
+    {
+     "text": "it",
+     "start": 9.18,
+     "end": 9.39,
+     "dur": 0.21
+    },
+    {
+     "text": "keeps",
+     "start": 9.39,
+     "end": 9.915,
+     "dur": 0.525
+    },
+    {
+     "text": "what",
+     "start": 9.915,
+     "end": 10.335,
+     "dur": 0.42
+    },
+    {
+     "text": "goes",
+     "start": 10.335,
+     "end": 10.755,
+     "dur": 0.42
+    },
+    {
+     "text": "into",
+     "start": 10.755,
+     "end": 11.175,
+     "dur": 0.42
+    },
+    {
+     "text": "it.",
+     "start": 11.175,
+     "end": 11.49,
+     "dur": 0.315
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "My father went into it the year I was nine.",
+   "start": 12.86,
+   "end": 16.25,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "My",
+     "start": 12.86,
+     "end": 13.054,
+     "dur": 0.194
+    },
+    {
+     "text": "father",
+     "start": 13.054,
+     "end": 13.635,
+     "dur": 0.581
+    },
+    {
+     "text": "went",
+     "start": 13.635,
+     "end": 14.022,
+     "dur": 0.387
+    },
+    {
+     "text": "into",
+     "start": 14.022,
+     "end": 14.41,
+     "dur": 0.387
+    },
+    {
+     "text": "it",
+     "start": 14.41,
+     "end": 14.603,
+     "dur": 0.194
+    },
+    {
+     "text": "the",
+     "start": 14.603,
+     "end": 14.894,
+     "dur": 0.291
+    },
+    {
+     "text": "year",
+     "start": 14.894,
+     "end": 15.281,
+     "dur": 0.387
+    },
+    {
+     "text": "I",
+     "start": 15.281,
+     "end": 15.475,
+     "dur": 0.194
+    },
+    {
+     "text": "was",
+     "start": 15.475,
+     "end": 15.766,
+     "dur": 0.291
+    },
+    {
+     "text": "nine.",
+     "start": 15.766,
+     "end": 16.25,
+     "dur": 0.484
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "A woman up the coast was having a child, and the doctor was a day away.",
+   "start": 17.66,
+   "end": 21.99,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "A",
+     "start": 17.66,
+     "end": 17.807,
+     "dur": 0.147
+    },
+    {
+     "text": "woman",
+     "start": 17.807,
+     "end": 18.174,
+     "dur": 0.367
+    },
+    {
+     "text": "up",
+     "start": 18.174,
+     "end": 18.321,
+     "dur": 0.147
+    },
+    {
+     "text": "the",
+     "start": 18.321,
+     "end": 18.541,
+     "dur": 0.22
+    },
+    {
+     "text": "coast",
+     "start": 18.541,
+     "end": 18.908,
+     "dur": 0.367
+    },
+    {
+     "text": "was",
+     "start": 18.908,
+     "end": 19.128,
+     "dur": 0.22
+    },
+    {
+     "text": "having",
+     "start": 19.128,
+     "end": 19.568,
+     "dur": 0.44
+    },
+    {
+     "text": "a",
+     "start": 19.568,
+     "end": 19.715,
+     "dur": 0.147
+    },
+    {
+     "text": "child,",
+     "start": 19.715,
+     "end": 20.155,
+     "dur": 0.44
+    },
+    {
+     "text": "and",
+     "start": 20.155,
+     "end": 20.375,
+     "dur": 0.22
+    },
+    {
+     "text": "the",
+     "start": 20.375,
+     "end": 20.596,
+     "dur": 0.22
+    },
+    {
+     "text": "doctor",
+     "start": 20.596,
+     "end": 21.036,
+     "dur": 0.44
+    },
+    {
+     "text": "was",
+     "start": 21.036,
+     "end": 21.256,
+     "dur": 0.22
+    },
+    {
+     "text": "a",
+     "start": 21.256,
+     "end": 21.403,
+     "dur": 0.147
+    },
+    {
+     "text": "day",
+     "start": 21.403,
+     "end": 21.623,
+     "dur": 0.22
+    },
+    {
+     "text": "away.",
+     "start": 21.623,
+     "end": 21.99,
+     "dur": 0.367
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "He said he would be back by morning.",
+   "start": 23.42,
+   "end": 24.86,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "He",
+     "start": 23.42,
+     "end": 23.519,
+     "dur": 0.099
+    },
+    {
+     "text": "said",
+     "start": 23.519,
+     "end": 23.718,
+     "dur": 0.199
+    },
+    {
+     "text": "he",
+     "start": 23.718,
+     "end": 23.817,
+     "dur": 0.099
+    },
+    {
+     "text": "would",
+     "start": 23.817,
+     "end": 24.066,
+     "dur": 0.248
+    },
+    {
+     "text": "be",
+     "start": 24.066,
+     "end": 24.165,
+     "dur": 0.099
+    },
+    {
+     "text": "back",
+     "start": 24.165,
+     "end": 24.363,
+     "dur": 0.199
+    },
+    {
+     "text": "by",
+     "start": 24.363,
+     "end": 24.463,
+     "dur": 0.099
+    },
+    {
+     "text": "morning.",
+     "start": 24.463,
+     "end": 24.86,
+     "dur": 0.397
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "I sat on the quay till light, and the fog sat at the mouth like a wall.",
+   "start": 26.04,
+   "end": 30.9,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "I",
+     "start": 26.04,
+     "end": 26.211,
+     "dur": 0.171
+    },
+    {
+     "text": "sat",
+     "start": 26.211,
+     "end": 26.466,
+     "dur": 0.256
+    },
+    {
+     "text": "on",
+     "start": 26.466,
+     "end": 26.637,
+     "dur": 0.171
+    },
+    {
+     "text": "the",
+     "start": 26.637,
+     "end": 26.893,
+     "dur": 0.256
+    },
+    {
+     "text": "quay",
+     "start": 26.893,
+     "end": 27.234,
+     "dur": 0.341
+    },
+    {
+     "text": "till",
+     "start": 27.234,
+     "end": 27.575,
+     "dur": 0.341
+    },
+    {
+     "text": "light,",
+     "start": 27.575,
+     "end": 28.086,
+     "dur": 0.512
+    },
+    {
+     "text": "and",
+     "start": 28.086,
+     "end": 28.342,
+     "dur": 0.256
+    },
+    {
+     "text": "the",
+     "start": 28.342,
+     "end": 28.598,
+     "dur": 0.256
+    },
+    {
+     "text": "fog",
+     "start": 28.598,
+     "end": 28.854,
+     "dur": 0.256
+    },
+    {
+     "text": "sat",
+     "start": 28.854,
+     "end": 29.109,
+     "dur": 0.256
+    },
+    {
+     "text": "at",
+     "start": 29.109,
+     "end": 29.28,
+     "dur": 0.171
+    },
+    {
+     "text": "the",
+     "start": 29.28,
+     "end": 29.536,
+     "dur": 0.256
+    },
+    {
+     "text": "mouth",
+     "start": 29.536,
+     "end": 29.962,
+     "dur": 0.426
+    },
+    {
+     "text": "like",
+     "start": 29.962,
+     "end": 30.303,
+     "dur": 0.341
+    },
+    {
+     "text": "a",
+     "start": 30.303,
+     "end": 30.474,
+     "dur": 0.171
+    },
+    {
+     "text": "wall.",
+     "start": 30.474,
+     "end": 30.9,
+     "dur": 0.426
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "It did not move for three days.",
+   "start": 32.39,
+   "end": 33.77,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "It",
+     "start": 32.39,
+     "end": 32.5,
+     "dur": 0.11
+    },
+    {
+     "text": "did",
+     "start": 32.5,
+     "end": 32.666,
+     "dur": 0.166
+    },
+    {
+     "text": "not",
+     "start": 32.666,
+     "end": 32.832,
+     "dur": 0.166
+    },
+    {
+     "text": "move",
+     "start": 32.832,
+     "end": 33.052,
+     "dur": 0.221
+    },
+    {
+     "text": "for",
+     "start": 33.052,
+     "end": 33.218,
+     "dur": 0.166
+    },
+    {
+     "text": "three",
+     "start": 33.218,
+     "end": 33.494,
+     "dur": 0.276
+    },
+    {
+     "text": "days.",
+     "start": 33.494,
+     "end": 33.77,
+     "dur": 0.276
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Then it went, and the water was empty.",
+   "start": 34.83,
+   "end": 37.99,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "Then",
+     "start": 34.83,
+     "end": 35.238,
+     "dur": 0.408
+    },
+    {
+     "text": "it",
+     "start": 35.238,
+     "end": 35.442,
+     "dur": 0.204
+    },
+    {
+     "text": "went,",
+     "start": 35.442,
+     "end": 35.951,
+     "dur": 0.51
+    },
+    {
+     "text": "and",
+     "start": 35.951,
+     "end": 36.257,
+     "dur": 0.306
+    },
+    {
+     "text": "the",
+     "start": 36.257,
+     "end": 36.563,
+     "dur": 0.306
+    },
+    {
+     "text": "water",
+     "start": 36.563,
+     "end": 37.073,
+     "dur": 0.51
+    },
+    {
+     "text": "was",
+     "start": 37.073,
+     "end": 37.378,
+     "dur": 0.306
+    },
+    {
+     "text": "empty.",
+     "start": 37.378,
+     "end": 37.99,
+     "dur": 0.612
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "They found the boat a week later, tied up the coast.",
+   "start": 39.2,
+   "end": 41.82,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "They",
+     "start": 39.2,
+     "end": 39.444,
+     "dur": 0.244
+    },
+    {
+     "text": "found",
+     "start": 39.444,
+     "end": 39.748,
+     "dur": 0.305
+    },
+    {
+     "text": "the",
+     "start": 39.748,
+     "end": 39.931,
+     "dur": 0.183
+    },
+    {
+     "text": "boat",
+     "start": 39.931,
+     "end": 40.175,
+     "dur": 0.244
+    },
+    {
+     "text": "a",
+     "start": 40.175,
+     "end": 40.297,
+     "dur": 0.122
+    },
+    {
+     "text": "week",
+     "start": 40.297,
+     "end": 40.54,
+     "dur": 0.244
+    },
+    {
+     "text": "later,",
+     "start": 40.54,
+     "end": 40.906,
+     "dur": 0.366
+    },
+    {
+     "text": "tied",
+     "start": 40.906,
+     "end": 41.15,
+     "dur": 0.244
+    },
+    {
+     "text": "up",
+     "start": 41.15,
+     "end": 41.272,
+     "dur": 0.122
+    },
+    {
+     "text": "the",
+     "start": 41.272,
+     "end": 41.454,
+     "dur": 0.183
+    },
+    {
+     "text": "coast.",
+     "start": 41.454,
+     "end": 41.82,
+     "dur": 0.366
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "The doctor's bag was still in her.",
+   "start": 43.01,
+   "end": 44.34,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "The",
+     "start": 43.01,
+     "end": 43.152,
+     "dur": 0.143
+    },
+    {
+     "text": "doctor's",
+     "start": 43.152,
+     "end": 43.532,
+     "dur": 0.38
+    },
+    {
+     "text": "bag",
+     "start": 43.532,
+     "end": 43.675,
+     "dur": 0.143
+    },
+    {
+     "text": "was",
+     "start": 43.675,
+     "end": 43.817,
+     "dur": 0.143
+    },
+    {
+     "text": "still",
+     "start": 43.817,
+     "end": 44.055,
+     "dur": 0.238
+    },
+    {
+     "text": "in",
+     "start": 44.055,
+     "end": 44.15,
+     "dur": 0.095
+    },
+    {
+     "text": "her.",
+     "start": 44.15,
+     "end": 44.34,
+     "dur": 0.19
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "No one spoke about him after that. There was nothing to say.",
+   "start": 45.42,
+   "end": 50.61,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "No",
+     "start": 45.42,
+     "end": 45.632,
+     "dur": 0.212
+    },
+    {
+     "text": "one",
+     "start": 45.632,
+     "end": 45.95,
+     "dur": 0.318
+    },
+    {
+     "text": "spoke",
+     "start": 45.95,
+     "end": 46.479,
+     "dur": 0.53
+    },
+    {
+     "text": "about",
+     "start": 46.479,
+     "end": 47.009,
+     "dur": 0.53
+    },
+    {
+     "text": "him",
+     "start": 47.009,
+     "end": 47.327,
+     "dur": 0.318
+    },
+    {
+     "text": "after",
+     "start": 47.327,
+     "end": 47.856,
+     "dur": 0.53
+    },
+    {
+     "text": "that.",
+     "start": 47.856,
+     "end": 48.386,
+     "dur": 0.53
+    },
+    {
+     "text": "There",
+     "start": 48.386,
+     "end": 48.915,
+     "dur": 0.53
+    },
+    {
+     "text": "was",
+     "start": 48.915,
+     "end": 49.233,
+     "dur": 0.318
+    },
+    {
+     "text": "nothing",
+     "start": 49.233,
+     "end": 49.974,
+     "dur": 0.741
+    },
+    {
+     "text": "to",
+     "start": 49.974,
+     "end": 50.186,
+     "dur": 0.212
+    },
+    {
+     "text": "say.",
+     "start": 50.186,
+     "end": 50.61,
+     "dur": 0.424
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "I grew up, took the boats out, and had a son of my own.",
+   "start": 51.93,
+   "end": 55.86,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "I",
+     "start": 51.93,
+     "end": 52.109,
+     "dur": 0.179
+    },
+    {
+     "text": "grew",
+     "start": 52.109,
+     "end": 52.466,
+     "dur": 0.357
+    },
+    {
+     "text": "up,",
+     "start": 52.466,
+     "end": 52.734,
+     "dur": 0.268
+    },
+    {
+     "text": "took",
+     "start": 52.734,
+     "end": 53.091,
+     "dur": 0.357
+    },
+    {
+     "text": "the",
+     "start": 53.091,
+     "end": 53.359,
+     "dur": 0.268
+    },
+    {
+     "text": "boats",
+     "start": 53.359,
+     "end": 53.806,
+     "dur": 0.447
+    },
+    {
+     "text": "out,",
+     "start": 53.806,
+     "end": 54.163,
+     "dur": 0.357
+    },
+    {
+     "text": "and",
+     "start": 54.163,
+     "end": 54.431,
+     "dur": 0.268
+    },
+    {
+     "text": "had",
+     "start": 54.431,
+     "end": 54.699,
+     "dur": 0.268
+    },
+    {
+     "text": "a",
+     "start": 54.699,
+     "end": 54.877,
+     "dur": 0.179
+    },
+    {
+     "text": "son",
+     "start": 54.877,
+     "end": 55.145,
+     "dur": 0.268
+    },
+    {
+     "text": "of",
+     "start": 55.145,
+     "end": 55.324,
+     "dur": 0.179
+    },
+    {
+     "text": "my",
+     "start": 55.324,
+     "end": 55.503,
+     "dur": 0.179
+    },
+    {
+     "text": "own.",
+     "start": 55.503,
+     "end": 55.86,
+     "dur": 0.357
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "And every year, once or twice, the fog came down.",
+   "start": 57.28,
+   "end": 59.57,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "And",
+     "start": 57.28,
+     "end": 57.452,
+     "dur": 0.172
+    },
+    {
+     "text": "every",
+     "start": 57.452,
+     "end": 57.738,
+     "dur": 0.286
+    },
+    {
+     "text": "year,",
+     "start": 57.738,
+     "end": 58.024,
+     "dur": 0.286
+    },
+    {
+     "text": "once",
+     "start": 58.024,
+     "end": 58.253,
+     "dur": 0.229
+    },
+    {
+     "text": "or",
+     "start": 58.253,
+     "end": 58.368,
+     "dur": 0.114
+    },
+    {
+     "text": "twice,",
+     "start": 58.368,
+     "end": 58.711,
+     "dur": 0.343
+    },
+    {
+     "text": "the",
+     "start": 58.711,
+     "end": 58.883,
+     "dur": 0.172
+    },
+    {
+     "text": "fog",
+     "start": 58.883,
+     "end": 59.055,
+     "dur": 0.172
+    },
+    {
+     "text": "came",
+     "start": 59.055,
+     "end": 59.284,
+     "dur": 0.229
+    },
+    {
+     "text": "down.",
+     "start": 59.284,
+     "end": 59.57,
+     "dur": 0.286
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "The fog does not keep time. I learned that slowly.",
+   "start": 59.99,
+   "end": 63.62,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "The",
+     "start": 59.99,
+     "end": 60.249,
+     "dur": 0.259
+    },
+    {
+     "text": "fog",
+     "start": 60.249,
+     "end": 60.509,
+     "dur": 0.259
+    },
+    {
+     "text": "does",
+     "start": 60.509,
+     "end": 60.854,
+     "dur": 0.346
+    },
+    {
+     "text": "not",
+     "start": 60.854,
+     "end": 61.114,
+     "dur": 0.259
+    },
+    {
+     "text": "keep",
+     "start": 61.114,
+     "end": 61.459,
+     "dur": 0.346
+    },
+    {
+     "text": "time.",
+     "start": 61.459,
+     "end": 61.891,
+     "dur": 0.432
+    },
+    {
+     "text": "I",
+     "start": 61.891,
+     "end": 62.064,
+     "dur": 0.173
+    },
+    {
+     "text": "learned",
+     "start": 62.064,
+     "end": 62.669,
+     "dur": 0.605
+    },
+    {
+     "text": "that",
+     "start": 62.669,
+     "end": 63.015,
+     "dur": 0.346
+    },
+    {
+     "text": "slowly.",
+     "start": 63.015,
+     "end": 63.62,
+     "dur": 0.605
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "A man called Thomas went into it the same year, and came out nine years later.",
+   "start": 64.71,
+   "end": 69.85,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "A",
+     "start": 64.71,
+     "end": 64.871,
+     "dur": 0.161
+    },
+    {
+     "text": "man",
+     "start": 64.871,
+     "end": 65.112,
+     "dur": 0.241
+    },
+    {
+     "text": "called",
+     "start": 65.112,
+     "end": 65.593,
+     "dur": 0.482
+    },
+    {
+     "text": "Thomas",
+     "start": 65.593,
+     "end": 66.075,
+     "dur": 0.482
+    },
+    {
+     "text": "went",
+     "start": 66.075,
+     "end": 66.397,
+     "dur": 0.321
+    },
+    {
+     "text": "into",
+     "start": 66.397,
+     "end": 66.718,
+     "dur": 0.321
+    },
+    {
+     "text": "it",
+     "start": 66.718,
+     "end": 66.878,
+     "dur": 0.161
+    },
+    {
+     "text": "the",
+     "start": 66.878,
+     "end": 67.119,
+     "dur": 0.241
+    },
+    {
+     "text": "same",
+     "start": 67.119,
+     "end": 67.441,
+     "dur": 0.321
+    },
+    {
+     "text": "year,",
+     "start": 67.441,
+     "end": 67.842,
+     "dur": 0.402
+    },
+    {
+     "text": "and",
+     "start": 67.842,
+     "end": 68.083,
+     "dur": 0.241
+    },
+    {
+     "text": "came",
+     "start": 68.083,
+     "end": 68.404,
+     "dur": 0.321
+    },
+    {
+     "text": "out",
+     "start": 68.404,
+     "end": 68.645,
+     "dur": 0.241
+    },
+    {
+     "text": "nine",
+     "start": 68.645,
+     "end": 68.967,
+     "dur": 0.321
+    },
+    {
+     "text": "years",
+     "start": 68.967,
+     "end": 69.368,
+     "dur": 0.402
+    },
+    {
+     "text": "later.",
+     "start": 69.368,
+     "end": 69.85,
+     "dur": 0.482
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "He thought he had been gone an hour. He was the same age.",
+   "start": 70.68,
+   "end": 74.48,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 70.68,
+     "end": 70.849,
+     "dur": 0.169
+    },
+    {
+     "text": "thought",
+     "start": 70.849,
+     "end": 71.44,
+     "dur": 0.591
+    },
+    {
+     "text": "he",
+     "start": 71.44,
+     "end": 71.609,
+     "dur": 0.169
+    },
+    {
+     "text": "had",
+     "start": 71.609,
+     "end": 71.862,
+     "dur": 0.253
+    },
+    {
+     "text": "been",
+     "start": 71.862,
+     "end": 72.2,
+     "dur": 0.338
+    },
+    {
+     "text": "gone",
+     "start": 72.2,
+     "end": 72.538,
+     "dur": 0.338
+    },
+    {
+     "text": "an",
+     "start": 72.538,
+     "end": 72.707,
+     "dur": 0.169
+    },
+    {
+     "text": "hour.",
+     "start": 72.707,
+     "end": 73.129,
+     "dur": 0.422
+    },
+    {
+     "text": "He",
+     "start": 73.129,
+     "end": 73.298,
+     "dur": 0.169
+    },
+    {
+     "text": "was",
+     "start": 73.298,
+     "end": 73.551,
+     "dur": 0.253
+    },
+    {
+     "text": "the",
+     "start": 73.551,
+     "end": 73.804,
+     "dur": 0.253
+    },
+    {
+     "text": "same",
+     "start": 73.804,
+     "end": 74.142,
+     "dur": 0.338
+    },
+    {
+     "text": "age.",
+     "start": 74.142,
+     "end": 74.48,
+     "dur": 0.338
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "Another boat went in and never came out at all.",
+   "start": 75.41,
+   "end": 79.14,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "Another",
+     "start": 75.41,
+     "end": 76.097,
+     "dur": 0.687
+    },
+    {
+     "text": "boat",
+     "start": 76.097,
+     "end": 76.49,
+     "dur": 0.393
+    },
+    {
+     "text": "went",
+     "start": 76.49,
+     "end": 76.882,
+     "dur": 0.393
+    },
+    {
+     "text": "in",
+     "start": 76.882,
+     "end": 77.079,
+     "dur": 0.196
+    },
+    {
+     "text": "and",
+     "start": 77.079,
+     "end": 77.373,
+     "dur": 0.294
+    },
+    {
+     "text": "never",
+     "start": 77.373,
+     "end": 77.864,
+     "dur": 0.491
+    },
+    {
+     "text": "came",
+     "start": 77.864,
+     "end": 78.257,
+     "dur": 0.393
+    },
+    {
+     "text": "out",
+     "start": 78.257,
+     "end": 78.551,
+     "dur": 0.294
+    },
+    {
+     "text": "at",
+     "start": 78.551,
+     "end": 78.747,
+     "dur": 0.196
+    },
+    {
+     "text": "all.",
+     "start": 78.747,
+     "end": 79.14,
+     "dur": 0.393
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "I was fifty when my father came back.",
+   "start": 79.4,
+   "end": 82.19,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "I",
+     "start": 79.4,
+     "end": 79.58,
+     "dur": 0.18
+    },
+    {
+     "text": "was",
+     "start": 79.58,
+     "end": 79.85,
+     "dur": 0.27
+    },
+    {
+     "text": "fifty",
+     "start": 79.85,
+     "end": 80.3,
+     "dur": 0.45
+    },
+    {
+     "text": "when",
+     "start": 80.3,
+     "end": 80.66,
+     "dur": 0.36
+    },
+    {
+     "text": "my",
+     "start": 80.66,
+     "end": 80.84,
+     "dur": 0.18
+    },
+    {
+     "text": "father",
+     "start": 80.84,
+     "end": 81.38,
+     "dur": 0.54
+    },
+    {
+     "text": "came",
+     "start": 81.38,
+     "end": 81.74,
+     "dur": 0.36
+    },
+    {
+     "text": "back.",
+     "start": 81.74,
+     "end": 82.19,
+     "dur": 0.45
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "It was a Tuesday in March. The fog came down, and a boat came out of it.",
+   "start": 82.94,
+   "end": 89.59,
+   "mode": "measured",
+   "chunks": 4,
+   "words": [
+    {
+     "text": "It",
+     "start": 82.94,
+     "end": 83.169,
+     "dur": 0.229
+    },
+    {
+     "text": "was",
+     "start": 83.169,
+     "end": 83.513,
+     "dur": 0.344
+    },
+    {
+     "text": "a",
+     "start": 83.513,
+     "end": 83.743,
+     "dur": 0.229
+    },
+    {
+     "text": "Tuesday",
+     "start": 83.743,
+     "end": 84.545,
+     "dur": 0.803
+    },
+    {
+     "text": "in",
+     "start": 84.545,
+     "end": 84.774,
+     "dur": 0.229
+    },
+    {
+     "text": "March.",
+     "start": 84.774,
+     "end": 85.462,
+     "dur": 0.688
+    },
+    {
+     "text": "The",
+     "start": 85.462,
+     "end": 85.806,
+     "dur": 0.344
+    },
+    {
+     "text": "fog",
+     "start": 85.806,
+     "end": 86.15,
+     "dur": 0.344
+    },
+    {
+     "text": "came",
+     "start": 86.15,
+     "end": 86.609,
+     "dur": 0.459
+    },
+    {
+     "text": "down,",
+     "start": 86.609,
+     "end": 87.182,
+     "dur": 0.573
+    },
+    {
+     "text": "and",
+     "start": 87.182,
+     "end": 87.526,
+     "dur": 0.344
+    },
+    {
+     "text": "a",
+     "start": 87.526,
+     "end": 87.756,
+     "dur": 0.229
+    },
+    {
+     "text": "boat",
+     "start": 87.756,
+     "end": 88.214,
+     "dur": 0.459
+    },
+    {
+     "text": "came",
+     "start": 88.214,
+     "end": 88.673,
+     "dur": 0.459
+    },
+    {
+     "text": "out",
+     "start": 88.673,
+     "end": 89.017,
+     "dur": 0.344
+    },
+    {
+     "text": "of",
+     "start": 89.017,
+     "end": 89.246,
+     "dur": 0.229
+    },
+    {
+     "text": "it.",
+     "start": 89.246,
+     "end": 89.59,
+     "dur": 0.344
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "He was standing in her, and he was thirty.",
+   "start": 90.69,
+   "end": 94.4,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "He",
+     "start": 90.69,
+     "end": 90.908,
+     "dur": 0.218
+    },
+    {
+     "text": "was",
+     "start": 90.908,
+     "end": 91.236,
+     "dur": 0.327
+    },
+    {
+     "text": "standing",
+     "start": 91.236,
+     "end": 92.109,
+     "dur": 0.873
+    },
+    {
+     "text": "in",
+     "start": 92.109,
+     "end": 92.327,
+     "dur": 0.218
+    },
+    {
+     "text": "her,",
+     "start": 92.327,
+     "end": 92.763,
+     "dur": 0.436
+    },
+    {
+     "text": "and",
+     "start": 92.763,
+     "end": 93.091,
+     "dur": 0.327
+    },
+    {
+     "text": "he",
+     "start": 93.091,
+     "end": 93.309,
+     "dur": 0.218
+    },
+    {
+     "text": "was",
+     "start": 93.309,
+     "end": 93.636,
+     "dur": 0.327
+    },
+    {
+     "text": "thirty.",
+     "start": 93.636,
+     "end": 94.4,
+     "dur": 0.764
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "He asked me where his son was.",
+   "start": 94.78,
+   "end": 96.08,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "He",
+     "start": 94.78,
+     "end": 94.888,
+     "dur": 0.108
+    },
+    {
+     "text": "asked",
+     "start": 94.888,
+     "end": 95.159,
+     "dur": 0.271
+    },
+    {
+     "text": "me",
+     "start": 95.159,
+     "end": 95.267,
+     "dur": 0.108
+    },
+    {
+     "text": "where",
+     "start": 95.267,
+     "end": 95.538,
+     "dur": 0.271
+    },
+    {
+     "text": "his",
+     "start": 95.538,
+     "end": 95.701,
+     "dur": 0.162
+    },
+    {
+     "text": "son",
+     "start": 95.701,
+     "end": 95.863,
+     "dur": 0.162
+    },
+    {
+     "text": "was.",
+     "start": 95.863,
+     "end": 96.08,
+     "dur": 0.217
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "I told him I was his son.",
+   "start": 97.24,
+   "end": 98.34,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "I",
+     "start": 97.24,
+     "end": 97.345,
+     "dur": 0.105
+    },
+    {
+     "text": "told",
+     "start": 97.345,
+     "end": 97.554,
+     "dur": 0.21
+    },
+    {
+     "text": "him",
+     "start": 97.554,
+     "end": 97.711,
+     "dur": 0.157
+    },
+    {
+     "text": "I",
+     "start": 97.711,
+     "end": 97.816,
+     "dur": 0.105
+    },
+    {
+     "text": "was",
+     "start": 97.816,
+     "end": 97.973,
+     "dur": 0.157
+    },
+    {
+     "text": "his",
+     "start": 97.973,
+     "end": 98.13,
+     "dur": 0.157
+    },
+    {
+     "text": "son.",
+     "start": 98.13,
+     "end": 98.34,
+     "dur": 0.21
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "He laughed, and then he looked at my hands, and stopped.",
+   "start": 99.32,
+   "end": 103.84,
+   "mode": "measured",
+   "chunks": 4,
+   "words": [
+    {
+     "text": "He",
+     "start": 99.32,
+     "end": 99.517,
+     "dur": 0.197
+    },
+    {
+     "text": "laughed,",
+     "start": 99.517,
+     "end": 100.303,
+     "dur": 0.786
+    },
+    {
+     "text": "and",
+     "start": 100.303,
+     "end": 100.597,
+     "dur": 0.295
+    },
+    {
+     "text": "then",
+     "start": 100.597,
+     "end": 100.99,
+     "dur": 0.393
+    },
+    {
+     "text": "he",
+     "start": 100.99,
+     "end": 101.187,
+     "dur": 0.197
+    },
+    {
+     "text": "looked",
+     "start": 101.187,
+     "end": 101.777,
+     "dur": 0.59
+    },
+    {
+     "text": "at",
+     "start": 101.777,
+     "end": 101.973,
+     "dur": 0.197
+    },
+    {
+     "text": "my",
+     "start": 101.973,
+     "end": 102.17,
+     "dur": 0.197
+    },
+    {
+     "text": "hands,",
+     "start": 102.17,
+     "end": 102.759,
+     "dur": 0.59
+    },
+    {
+     "text": "and",
+     "start": 102.759,
+     "end": 103.054,
+     "dur": 0.295
+    },
+    {
+     "text": "stopped.",
+     "start": 103.054,
+     "end": 103.84,
+     "dur": 0.786
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "He has been home eleven years, and has not aged a day.",
+   "start": 104.79,
+   "end": 107.86,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 104.79,
+     "end": 104.93,
+     "dur": 0.14
+    },
+    {
+     "text": "has",
+     "start": 104.93,
+     "end": 105.139,
+     "dur": 0.209
+    },
+    {
+     "text": "been",
+     "start": 105.139,
+     "end": 105.418,
+     "dur": 0.279
+    },
+    {
+     "text": "home",
+     "start": 105.418,
+     "end": 105.697,
+     "dur": 0.279
+    },
+    {
+     "text": "eleven",
+     "start": 105.697,
+     "end": 106.116,
+     "dur": 0.419
+    },
+    {
+     "text": "years,",
+     "start": 106.116,
+     "end": 106.534,
+     "dur": 0.419
+    },
+    {
+     "text": "and",
+     "start": 106.534,
+     "end": 106.744,
+     "dur": 0.209
+    },
+    {
+     "text": "has",
+     "start": 106.744,
+     "end": 106.953,
+     "dur": 0.209
+    },
+    {
+     "text": "not",
+     "start": 106.953,
+     "end": 107.162,
+     "dur": 0.209
+    },
+    {
+     "text": "aged",
+     "start": 107.162,
+     "end": 107.441,
+     "dur": 0.279
+    },
+    {
+     "text": "a",
+     "start": 107.441,
+     "end": 107.581,
+     "dur": 0.14
+    },
+    {
+     "text": "day.",
+     "start": 107.581,
+     "end": 107.86,
+     "dur": 0.279
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "He does not know what year it is.",
+   "start": 108.82,
+   "end": 110.15,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "He",
+     "start": 108.82,
+     "end": 108.922,
+     "dur": 0.102
+    },
+    {
+     "text": "does",
+     "start": 108.922,
+     "end": 109.127,
+     "dur": 0.205
+    },
+    {
+     "text": "not",
+     "start": 109.127,
+     "end": 109.28,
+     "dur": 0.153
+    },
+    {
+     "text": "know",
+     "start": 109.28,
+     "end": 109.485,
+     "dur": 0.205
+    },
+    {
+     "text": "what",
+     "start": 109.485,
+     "end": 109.69,
+     "dur": 0.205
+    },
+    {
+     "text": "year",
+     "start": 109.69,
+     "end": 109.894,
+     "dur": 0.205
+    },
+    {
+     "text": "it",
+     "start": 109.894,
+     "end": 109.997,
+     "dur": 0.102
+    },
+    {
+     "text": "is.",
+     "start": 109.997,
+     "end": 110.15,
+     "dur": 0.153
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "Every morning he asks me when the boy is coming back.",
+   "start": 111.1,
+   "end": 113.61,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "Every",
+     "start": 111.1,
+     "end": 111.392,
+     "dur": 0.292
+    },
+    {
+     "text": "morning",
+     "start": 111.392,
+     "end": 111.8,
+     "dur": 0.409
+    },
+    {
+     "text": "he",
+     "start": 111.8,
+     "end": 111.917,
+     "dur": 0.117
+    },
+    {
+     "text": "asks",
+     "start": 111.917,
+     "end": 112.151,
+     "dur": 0.233
+    },
+    {
+     "text": "me",
+     "start": 112.151,
+     "end": 112.267,
+     "dur": 0.117
+    },
+    {
+     "text": "when",
+     "start": 112.267,
+     "end": 112.501,
+     "dur": 0.233
+    },
+    {
+     "text": "the",
+     "start": 112.501,
+     "end": 112.676,
+     "dur": 0.175
+    },
+    {
+     "text": "boy",
+     "start": 112.676,
+     "end": 112.851,
+     "dur": 0.175
+    },
+    {
+     "text": "is",
+     "start": 112.851,
+     "end": 112.968,
+     "dur": 0.117
+    },
+    {
+     "text": "coming",
+     "start": 112.968,
+     "end": 113.318,
+     "dur": 0.35
+    },
+    {
+     "text": "back.",
+     "start": 113.318,
+     "end": 113.61,
+     "dur": 0.292
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "And every morning I decide again not to tell him.",
+   "start": 114.77,
+   "end": 116.92,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "And",
+     "start": 114.77,
+     "end": 114.927,
+     "dur": 0.157
+    },
+    {
+     "text": "every",
+     "start": 114.927,
+     "end": 115.19,
+     "dur": 0.262
+    },
+    {
+     "text": "morning",
+     "start": 115.19,
+     "end": 115.557,
+     "dur": 0.367
+    },
+    {
+     "text": "I",
+     "start": 115.557,
+     "end": 115.661,
+     "dur": 0.105
+    },
+    {
+     "text": "decide",
+     "start": 115.661,
+     "end": 115.976,
+     "dur": 0.315
+    },
+    {
+     "text": "again",
+     "start": 115.976,
+     "end": 116.238,
+     "dur": 0.262
+    },
+    {
+     "text": "not",
+     "start": 116.238,
+     "end": 116.396,
+     "dur": 0.157
+    },
+    {
+     "text": "to",
+     "start": 116.396,
+     "end": 116.5,
+     "dur": 0.105
+    },
+    {
+     "text": "tell",
+     "start": 116.5,
+     "end": 116.71,
+     "dur": 0.21
+    },
+    {
+     "text": "him.",
+     "start": 116.71,
+     "end": 116.92,
+     "dur": 0.21
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "I could show him the town, and the graves, and my grey hair.",
+   "start": 117.85,
+   "end": 121.79,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "I",
+     "start": 117.85,
+     "end": 118.011,
+     "dur": 0.161
+    },
+    {
+     "text": "could",
+     "start": 118.011,
+     "end": 118.413,
+     "dur": 0.402
+    },
+    {
+     "text": "show",
+     "start": 118.413,
+     "end": 118.734,
+     "dur": 0.322
+    },
+    {
+     "text": "him",
+     "start": 118.734,
+     "end": 118.976,
+     "dur": 0.241
+    },
+    {
+     "text": "the",
+     "start": 118.976,
+     "end": 119.217,
+     "dur": 0.241
+    },
+    {
+     "text": "town,",
+     "start": 119.217,
+     "end": 119.619,
+     "dur": 0.402
+    },
+    {
+     "text": "and",
+     "start": 119.619,
+     "end": 119.86,
+     "dur": 0.241
+    },
+    {
+     "text": "the",
+     "start": 119.86,
+     "end": 120.101,
+     "dur": 0.241
+    },
+    {
+     "text": "graves,",
+     "start": 120.101,
+     "end": 120.664,
+     "dur": 0.563
+    },
+    {
+     "text": "and",
+     "start": 120.664,
+     "end": 120.906,
+     "dur": 0.241
+    },
+    {
+     "text": "my",
+     "start": 120.906,
+     "end": 121.066,
+     "dur": 0.161
+    },
+    {
+     "text": "grey",
+     "start": 121.066,
+     "end": 121.388,
+     "dur": 0.322
+    },
+    {
+     "text": "hair.",
+     "start": 121.388,
+     "end": 121.79,
+     "dur": 0.402
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "text": "But a man who knows what he has lost will go out to look for it.",
+   "start": 122.21,
+   "end": 126.76,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "But",
+     "start": 122.21,
+     "end": 122.483,
+     "dur": 0.273
+    },
+    {
+     "text": "a",
+     "start": 122.483,
+     "end": 122.665,
+     "dur": 0.182
+    },
+    {
+     "text": "man",
+     "start": 122.665,
+     "end": 122.938,
+     "dur": 0.273
+    },
+    {
+     "text": "who",
+     "start": 122.938,
+     "end": 123.211,
+     "dur": 0.273
+    },
+    {
+     "text": "knows",
+     "start": 123.211,
+     "end": 123.666,
+     "dur": 0.455
+    },
+    {
+     "text": "what",
+     "start": 123.666,
+     "end": 124.03,
+     "dur": 0.364
+    },
+    {
+     "text": "he",
+     "start": 124.03,
+     "end": 124.212,
+     "dur": 0.182
+    },
+    {
+     "text": "has",
+     "start": 124.212,
+     "end": 124.485,
+     "dur": 0.273
+    },
+    {
+     "text": "lost",
+     "start": 124.485,
+     "end": 124.849,
+     "dur": 0.364
+    },
+    {
+     "text": "will",
+     "start": 124.849,
+     "end": 125.213,
+     "dur": 0.364
+    },
+    {
+     "text": "go",
+     "start": 125.213,
+     "end": 125.395,
+     "dur": 0.182
+    },
+    {
+     "text": "out",
+     "start": 125.395,
+     "end": 125.668,
+     "dur": 0.273
+    },
+    {
+     "text": "to",
+     "start": 125.668,
+     "end": 125.85,
+     "dur": 0.182
+    },
+    {
+     "text": "look",
+     "start": 125.85,
+     "end": 126.214,
+     "dur": 0.364
+    },
+    {
+     "text": "for",
+     "start": 126.214,
+     "end": 126.487,
+     "dur": 0.273
+    },
+    {
+     "text": "it.",
+     "start": 126.487,
+     "end": 126.76,
+     "dur": 0.273
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "text": "So I make his breakfast, and he calls me by my name, and I say nothing.",
+   "start": 127.61,
+   "end": 132.34,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "So",
+     "start": 127.61,
+     "end": 127.773,
+     "dur": 0.163
+    },
+    {
+     "text": "I",
+     "start": 127.773,
+     "end": 127.936,
+     "dur": 0.163
+    },
+    {
+     "text": "make",
+     "start": 127.936,
+     "end": 128.262,
+     "dur": 0.326
+    },
+    {
+     "text": "his",
+     "start": 128.262,
+     "end": 128.507,
+     "dur": 0.245
+    },
+    {
+     "text": "breakfast,",
+     "start": 128.507,
+     "end": 129.323,
+     "dur": 0.816
+    },
+    {
+     "text": "and",
+     "start": 129.323,
+     "end": 129.567,
+     "dur": 0.245
+    },
+    {
+     "text": "he",
+     "start": 129.567,
+     "end": 129.73,
+     "dur": 0.163
+    },
+    {
+     "text": "calls",
+     "start": 129.73,
+     "end": 130.138,
+     "dur": 0.408
+    },
+    {
+     "text": "me",
+     "start": 130.138,
+     "end": 130.301,
+     "dur": 0.163
+    },
+    {
+     "text": "by",
+     "start": 130.301,
+     "end": 130.464,
+     "dur": 0.163
+    },
+    {
+     "text": "my",
+     "start": 130.464,
+     "end": 130.627,
+     "dur": 0.163
+    },
+    {
+     "text": "name,",
+     "start": 130.627,
+     "end": 131.035,
+     "dur": 0.408
+    },
+    {
+     "text": "and",
+     "start": 131.035,
+     "end": 131.28,
+     "dur": 0.245
+    },
+    {
+     "text": "I",
+     "start": 131.28,
+     "end": 131.443,
+     "dur": 0.163
+    },
+    {
+     "text": "say",
+     "start": 131.443,
+     "end": 131.688,
+     "dur": 0.245
+    },
+    {
+     "text": "nothing.",
+     "start": 131.688,
+     "end": 132.34,
+     "dur": 0.652
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "text": "And when the fog comes down, I do not go out.",
+   "start": 132.86,
+   "end": 136.43,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "And",
+     "start": 132.86,
+     "end": 133.158,
+     "dur": 0.297
+    },
+    {
+     "text": "when",
+     "start": 133.158,
+     "end": 133.554,
+     "dur": 0.397
+    },
+    {
+     "text": "the",
+     "start": 133.554,
+     "end": 133.852,
+     "dur": 0.297
+    },
+    {
+     "text": "fog",
+     "start": 133.852,
+     "end": 134.149,
+     "dur": 0.297
+    },
+    {
+     "text": "comes",
+     "start": 134.149,
+     "end": 134.645,
+     "dur": 0.496
+    },
+    {
+     "text": "down,",
+     "start": 134.645,
+     "end": 135.141,
+     "dur": 0.496
+    },
+    {
+     "text": "I",
+     "start": 135.141,
+     "end": 135.339,
+     "dur": 0.198
+    },
+    {
+     "text": "do",
+     "start": 135.339,
+     "end": 135.538,
+     "dur": 0.198
+    },
+    {
+     "text": "not",
+     "start": 135.538,
+     "end": 135.835,
+     "dur": 0.297
+    },
+    {
+     "text": "go",
+     "start": 135.835,
+     "end": 136.033,
+     "dur": 0.198
+    },
+    {
+     "text": "out.",
+     "start": 136.033,
+     "end": 136.43,
+     "dur": 0.397
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "text": "I sit with him by the fire until it lifts.",
+   "start": 137.55,
+   "end": 140.05,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "I",
+     "start": 137.55,
+     "end": 137.697,
+     "dur": 0.147
+    },
+    {
+     "text": "sit",
+     "start": 137.697,
+     "end": 137.918,
+     "dur": 0.221
+    },
+    {
+     "text": "with",
+     "start": 137.918,
+     "end": 138.212,
+     "dur": 0.294
+    },
+    {
+     "text": "him",
+     "start": 138.212,
+     "end": 138.432,
+     "dur": 0.221
+    },
+    {
+     "text": "by",
+     "start": 138.432,
+     "end": 138.579,
+     "dur": 0.147
+    },
+    {
+     "text": "the",
+     "start": 138.579,
+     "end": 138.8,
+     "dur": 0.221
+    },
+    {
+     "text": "fire",
+     "start": 138.8,
+     "end": 139.094,
+     "dur": 0.294
+    },
+    {
+     "text": "until",
+     "start": 139.094,
+     "end": 139.462,
+     "dur": 0.368
+    },
+    {
+     "text": "it",
+     "start": 139.462,
+     "end": 139.609,
+     "dur": 0.147
+    },
+    {
+     "text": "lifts.",
+     "start": 139.609,
+     "end": 140.05,
+     "dur": 0.441
+    }
+   ]
+  }
+ ],
+ "words_per_second": 4.6,
+ "rate_min": 2.31,
+ "rate_max": 6.36,
+ "chunks": 69,
+ "problems": []
+}

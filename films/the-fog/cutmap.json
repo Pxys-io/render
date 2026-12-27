@@ -1,0 +1,350 @@
+{
+ "note": "The fog is one object seen from the near side: a wall with a clean edge, a boat that goes into it and a boat that comes out. The rigs follow the story rather than the location - the mouth carries the rule, the quay carries the people, the room carries the eleven years after - and the fog is a STATE of the shot, so the years between are the same harbour with the wall switched off. Lines 27 and 30 are line 26 again: the same table, the same question, the same pause, which is the film's argument and not a shortcut.",
+ "push_by_rig": {
+  "kitchenPair": 0.55,
+  "kitchenClose": 0.3,
+  "kitchenWindow": 0.55,
+  "firePair": 0.55,
+  "fireClose": 0.4,
+  "boatCrew": 2.4,
+  "boatCrewWide": 2.4,
+  "mouthWall": 3.0,
+  "mouthEdge": 2.4,
+  "boatIntoFog": 3.0,
+  "outOfFog": 3.0,
+  "quayWatch": 1.2
+ },
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "mouthWall",
+    "boatIntoFog",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "fog"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "mouthWall",
+    "mouthEdge",
+    "outOfFog"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "boatIntoFog",
+    "quayWatch",
+    "boatCrewWide"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "fog"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "harbourWide",
+    "townFront",
+    "quayRun"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "quayMedium",
+    "figureTest",
+    "boatLine"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "quayWatch",
+    "mouthWall",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "mouthWall",
+    "mouthEdge",
+    "harbourWide"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "fog"
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "mouthEdge",
+    "harbourWide",
+    "boatStern"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "boatStern",
+    "harbourLow",
+    "townFront"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "boatStern",
+    "waterline",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "townFront",
+    "quayRun",
+    "harbourWide"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "quayMedium",
+    "figureTest",
+    "harbourWide"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "mouthWall",
+    "harbourLow",
+    "mouthEdge"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "mouthEdge",
+    "outOfFog",
+    "mouthWall"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "boatCrewWide",
+    "outOfFog",
+    "mouthWall"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "fog"
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "boatCrew",
+    "quayWatch",
+    "mouthEdge"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "mouthEdge",
+    "harbourLow",
+    "boatStern"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "quayMedium",
+    "figureTest",
+    "harbourWide"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "mouthWall",
+    "outOfFog",
+    "boatCrewWide"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "fog"
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "boatCrew",
+    "boatCrewWide",
+    "outOfFog"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "quayWatch",
+    "figureTest",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "figureTest",
+    "quayMedium",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "quayMedium",
+    "figureTest",
+    "boatStern"
+   ],
+   "set": "built",
+   "move": "pull"
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "day"
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "kitchenWindow",
+    "kitchenClose",
+    "kitchenPair"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "day"
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "day"
+  },
+  {
+   "line": 27,
+   "again": 26,
+   "rigs": [],
+   "set": "built",
+   "move": null
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "kitchenWindow",
+    "townFront",
+    "quayRun"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 29,
+   "rigs": [
+    "quayWatch",
+    "mouthEdge",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 30,
+   "again": 26,
+   "rigs": [],
+   "set": "built",
+   "move": null
+  },
+  {
+   "line": 31,
+   "rigs": [
+    "mouthWall",
+    "harbourLow",
+    "quayWatch"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fog"
+  },
+  {
+   "line": 32,
+   "rigs": [
+    "firePair",
+    "fireClose",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "fire"
+  }
+ ]
+}
