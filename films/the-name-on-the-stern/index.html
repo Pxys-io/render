@@ -411,7 +411,9 @@ function paintBand(g2, k, S, state) {
   if (state === 'peel') {
     // the strip comes off the board above the tear: the new paint goes with it and her own name comes up
     // in the cut, which reads blue in the open air, not the brown it reads under paint
-    const tear = cy + bh * 0.16;
+    // the tear is BELOW the letters, not through them: the letters run cy-13.5k to cy+13.5k in the
+    // atlas, so a tear at 0.04bh cut the new name in half instead of taking the paint off above it
+    const tear = cy + bh * 0.26;
     g2.save();
     g2.beginPath(); g2.rect(bx, by - 4 * k, bw, tear - by + 4 * k); g2.clip();
     // bare wood, pale, because blue on the dark board was invisible at any distance the frame allows
@@ -420,11 +422,13 @@ function paintBand(g2, k, S, state) {
     drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.21, step, { c: '#2f4d63', a: 1 });
     drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(240,232,214,0.55)', a: 1 });
     g2.restore();
-    // the lifted strip itself, its own face to us, lying against the board below the tear
-    g2.save(); g2.translate(bx + bw * 0.09, tear + 1.0 * k); g2.rotate(-0.020);
-    g2.fillStyle = '#dde5ea'; g2.fillRect(0, 0, bw * 0.82, bh * 0.26);
-    g2.fillStyle = 'rgba(58,72,82,0.30)'; g2.fillRect(0, bh * 0.22, bw * 0.82, bh * 0.04);
-    g2.fillStyle = 'rgba(255,255,255,0.55)'; g2.fillRect(0, 0, bw * 0.82, 1.4 * k);
+    // the lifted strip, its own face to us, lying against the board below the tear. It was 82% of the
+    // band across and 26% of it deep, and at a close camera that made the whole band a white bar with
+    // the letters behind it. A lifted strip is a strip: half the width, a tenth of the depth.
+    g2.save(); g2.translate(bx + bw * 0.07, tear + 2.0 * k); g2.rotate(-0.012);
+    g2.fillStyle = '#dde5ea'; g2.fillRect(0, 0, bw * 0.52, bh * 0.11);
+    g2.fillStyle = 'rgba(58,72,82,0.32)'; g2.fillRect(0, bh * 0.09, bw * 0.52, bh * 0.02);
+    g2.fillStyle = 'rgba(255,255,255,0.60)'; g2.fillRect(0, 0, bw * 0.52, 1.2 * k);
     g2.restore();
     return;
   }
@@ -1180,6 +1184,16 @@ const RIGS = [
   { name: 'nameMid',    subj: 'name', p: [-7.89, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },
   { name: 'nameThree',  subj: 'name', p: [-7.19, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },
   { name: 'nameOne',    subj: 'name', p: [-6.89, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },
+  // FROM THE SLIP SIDE, LOW. She is not hauled out - there is no cradle in any kit and none is being
+  // built from primitives - so the beats that had her on the hard are shot from the slip instead, the
+  // eye below her band looking up, with her waterline and the water in the bottom of the frame.
+  { name: 'slipLow',      subj: 'hull', p: [-9.20, 0.45, 1.10], look: [-6.29, 1.05, 1.10], fov: 42 },
+  // a close low camera cannot see the band face on: at 0.90 m from 0.60 m below it, the look is 34
+  // degrees up and the band is foreshortened to a white bar with the letters gone. So the low letter
+  // shot backs off to 2.20 m, where the angle up is 9 degrees and the whole name reads from below.
+  { name: 'slipScrape',   subj: 'hull', p: [-8.49, 0.80, 1.10], look: [-6.29, 1.15, 1.10], fov: 34 },
+  { name: 'slipLetters',  subj: 'hull', p: [-7.64, 0.85, 1.10], look: [-6.29, 1.15, 1.10], fov: 30 },
+  { name: 'slipWaterline',subj: 'hull', p: [-7.60, 0.30, 1.10], look: [-6.29, 0.90, 1.10], fov: 40 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:

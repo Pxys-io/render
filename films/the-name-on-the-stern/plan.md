@@ -231,3 +231,28 @@ Two more things the queue asks for that the film cannot have as written:
   frame. The second needs a cradle, and there is no cradle in any kit we have, so either the beat is
   reframed with her still in the water at the slip, or the beat waits for a kit piece. It is not being
   built from primitives.
+
+## From the slip, low, because there is no cradle
+
+Main's call: she stays in the water and the sold-and-scraped beats are shot from the slip side, low,
+with her waterline in frame. No cradle, and no eight shots parked on a kit piece that may never come.
+
+- `slipLow` 2.91 m from her, eye at 0.45 m, fov 42 - the whole stern from below, her waterline and the
+  water across the bottom quarter of the frame. Checked, and it is the best frame of her in the film.
+- `slipScrape` 2.20 m, eye at 0.80 m, fov 34 - the whole name from below. Checked.
+- `slipLetters` 1.35 m, eye at 0.85 m, fov 30 - four to six letters from below. Not yet checked.
+- `slipWaterline` 1.31 m, eye at 0.30 m, fov 40 - the name at the top of the frame with the waterline
+  under it. Not yet checked.
+
+A close low camera cannot see the band face on: the first `slipScrape` stood 0.90 m out and 0.60 m
+below the band, a 34 degree look up, and the band foreshortened to a white bar with the letters gone.
+At 2.20 m the angle up is 9 degrees and the name reads.
+
+## peel, judged properly this time
+
+peel had only ever been looked at from the wide camera, where it did not read at all. At a close camera
+it failed twice more, both times in the strip rather than the letters: at 82% of the band across and 26%
+of it deep it turned the whole band into a white bar with the letters behind it, and with the tear at
+0.04 of the band it cut the new name in half instead of taking the paint off above it. The tear now sits
+below the letters and the strip is half the width and a tenth of the depth, and at `slipScrape` the
+state reads as what the line says: the paint off in a sheet and her own name coming up in the cut.
