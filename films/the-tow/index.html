@@ -1468,9 +1468,16 @@ function renderAt(t) {
   let lookAt = rig.look.slice();
   let fov = rig.fov;
   if (mv === 'push' || mv === 'pull') {
-    const span = 1.5 * sizeK * (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
-    const from = mv === 'push' ? -span * 0.5 : span * 0.5;
-    const d = from + span * ease;
+    // A PULL IS NOT A PUSH, AND A MOVE CANNOT DRIVE THROUGH ITS SUBJECT. Both faults were measured
+    // in this block. The span was ADDED for either move, so a 'pull' ended NEARER its aim point than
+    // it started: push and pull were the same move with two names. And the span came from the shot's
+    // length alone, so on a close rig it was longer than the distance to the subject and the camera
+    // went through the thing it was aimed at - on the fish's iced box, 1.2 m away with a 1.5 m move,
+    // two frames of the cut came out as the inside of the box, uniform white.
+    const L = Math.hypot(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]);
+    const want = 1.5 * sizeK * (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
+    const span = Math.min(want, 1.4 * L);   // the closest approach stays a quarter of the way out
+    const d = mv === 'push' ? -span * 0.5 + span * ease : span * 0.5 - span * ease;
     camP = [rig.p[0] + dir.x * d, rig.p[1] + dir.y * d, rig.p[2] + dir.z * d];
   } else if (mv === 'pan') {
     // A PAN IS THE CAMERA TURNING, NOT THE SUBJECT SLIDING, AND IT IS SLOW. He watched the shipped cut

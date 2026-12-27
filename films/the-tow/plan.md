@@ -182,3 +182,11 @@ half the frame), from behind the towing boat (sails across the lens), from the f
 only), and from the quay side looking back (deck and moonlight, line hidden behind the near hull). The
 line reads unmistakably as a rope in the close frame; what is missing is the camera that holds both
 sterns, the line and the water at once.
+
+## The pull that was a push
+
+Found while chasing two white frames in the fish's first render. The move block added the span for
+either move, so a `pull` ended nearer its aim point than it started: in this cut 23 pull shots were
+pushes with a different starting point. The span is also capped now at 1.4 x the distance to the aim
+point, so no move can drive through its subject. Recomputed over this cut: 0 wrong-direction moves,
+0 crossings, closest approach 1.75 m.

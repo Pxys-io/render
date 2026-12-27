@@ -69,3 +69,26 @@ One bounded search for a real fish, Poly Pizza / Quaternius, CC0:
 the rest pose stands upright on two legs with two arms, and laid on its side it reads as a creature on
 its back. Judged in two frames on the stones and in the box. Not placed, not kept in the repo; the URL
 is here so it can be fetched again if the decision ever changes.
+
+## The move that went through the iced box
+
+The first render of this cut failed its blank-frame gate on shard 20: frames 974 and 978, at 40.58 s
+and 40.75 s, came out uniform white (mean 254.96, sd 0.14). Not a capture flake - rendering those
+two times by hand reproduces it, and 40.625 s between them draws normally.
+
+The cause was in the camera move, not in the props. Shot 27 is `fishBox` with a `pull`, the iced box
+is 1.21 m from the rig, and the move was 1.49 m long, so the camera drove through the box and the
+frames are the inside of its white inner shell.
+
+Two faults in one block, shared with the other two films:
+
+- the span was ADDED for both moves, so a `pull` ended NEARER its aim point than it started. Push
+  and pull were the same move under two names. Measured across the three films: 24 pull shots here,
+  23 in the tow and 7 in the seventh boat all moved the wrong way.
+- the span came from the shot's length alone, never from how far away the subject was, so on a close
+  rig it was longer than the distance to the subject.
+
+Fixed in the block itself: a pull now recedes, and the span is capped at 1.4 x the distance to the
+aim point, so the closest approach stays a quarter of the way out. Recomputed over all three cuts:
+0 wrong-direction moves, 0 crossings, closest approach 0.25 m here, 1.75 m in the tow, 1.43 m in the
+seventh boat.
