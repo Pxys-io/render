@@ -406,32 +406,74 @@ function paintBand(g2, k, S, state) {
     drawName(g2, 'SEA WITCH', cx, cy - 1.4 * k, F_S.size, F_S.size * 0.045, F_S.step, { c: '#5c6b74', a: 0.20 });
     drawName(g2, 'SEA WITCH', cx, cy + 1.4 * k, F_S.size, F_S.size * 0.04, F_S.step, { c: '#8d9aa2', a: 0.16 });
   };
-  cut(0.30);
-  newName();
   if (state === 'peel') {
-    // the strip comes off the board above the tear: the new paint goes with it and her own name comes up
-    // in the cut, which reads blue in the open air, not the brown it reads under paint
-    // the tear is BELOW the letters, not through them: the letters run cy-13.5k to cy+13.5k in the
-    // atlas, so a tear at 0.04bh cut the new name in half instead of taking the paint off above it
-    const tear = cy + bh * 0.26;
+    // WHAT COMES OFF IS THE NAME'S PAINT, NOT A RECTANGLE OF THE BOARD. Two passes lifted a pale
+    // rectangle across the whole band and it read as a white bar stuck on her transom - main said so
+    // at 81.08 s and he was right. The board stays dark. Where the new name was, her own name comes up
+    // in bare wood with the cut under it, and one piece of the lifted paint hangs in front of it with
+    // a curl, a bright torn edge and a shadow on the board.
+    drawName(g2, 'MARY ELLEN', cx, cy - 1.0 * k, size, size * 0.26, step, { c: 'rgba(10,14,20,0.88)', a: 1 });
+    drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.21, step, { c: '#c0a884', a: 1 });
+    drawName(g2, 'MARY ELLEN', cx, cy + 0.9 * k, size, size * 0.05, step, { c: 'rgba(238,230,212,0.42)', a: 1 });
+    // the sheet: two and a half letters of the new paint, hanging from its torn top edge
+    // the sheet sits INSIDE the band. At cy - size*0.80 its torn edge was at the band's own top edge
+    // and the rail cut it off, so it read as a white lump with no edge at all.
+    const sL = cx - bw * 0.21, sR = cx + bw * 0.05;
+    // the torn edge has to be in the open. Her transom rail crosses the top of the band at every rig
+    // that looks at her from the front, so a sheet hanging from the band's top edge has its torn edge
+    // behind the rail and reads as a lump. It hangs from just under the rail instead, with the bright
+    // torn edge and the whole curl in view.
+    const top = cy - size * 0.10, bot = cy + size * 1.15;
     g2.save();
-    g2.beginPath(); g2.rect(bx, by - 4 * k, bw, tear - by + 4 * k); g2.clip();
-    // bare wood, pale, because blue on the dark board was invisible at any distance the frame allows
-    g2.fillStyle = '#c6b294'; g2.fillRect(bx, by - 4 * k, bw, tear - by + 4 * k);
-    drawName(g2, 'MARY ELLEN', cx, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(28,22,16,0.55)', a: 1 });
-    drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.21, step, { c: '#2f4d63', a: 1 });
-    drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(240,232,214,0.55)', a: 1 });
+    g2.shadowColor = 'rgba(0,0,0,0.60)'; g2.shadowBlur = 9 * k; g2.shadowOffsetY = 5 * k;
+    g2.beginPath();
+    g2.moveTo(sL, top);
+    g2.bezierCurveTo(sL + bw * 0.07, top - size * 0.14, sR - bw * 0.05, top - size * 0.06, sR, top + size * 0.06);
+    g2.bezierCurveTo(sR + bw * 0.02, cy, sR - bw * 0.03, bot - size * 0.12, sL + bw * 0.09, bot);
+    g2.bezierCurveTo(sL + bw * 0.02, cy + size * 0.20, sL - bw * 0.02, cy - size * 0.30, sL, top);
+    g2.closePath();
+    const sg = g2.createLinearGradient(sL, top, sR, bot);
+    sg.addColorStop(0, '#f6fafc'); sg.addColorStop(0.42, '#e6edf1'); sg.addColorStop(1, '#aeb9c0');
+    g2.fillStyle = sg; g2.fill();
     g2.restore();
-    // the lifted strip, its own face to us, lying against the board below the tear. It was 82% of the
-    // band across and 26% of it deep, and at a close camera that made the whole band a white bar with
-    // the letters behind it. A lifted strip is a strip: half the width, a tenth of the depth.
-    g2.save(); g2.translate(bx + bw * 0.07, tear + 2.0 * k); g2.rotate(-0.012);
-    g2.fillStyle = '#dde5ea'; g2.fillRect(0, 0, bw * 0.52, bh * 0.11);
-    g2.fillStyle = 'rgba(58,72,82,0.32)'; g2.fillRect(0, bh * 0.09, bw * 0.52, bh * 0.02);
-    g2.fillStyle = 'rgba(255,255,255,0.60)'; g2.fillRect(0, 0, bw * 0.52, 1.2 * k);
+    // the torn top edge, catching the light
+    g2.save();
+    g2.beginPath();
+    g2.moveTo(sL, top);
+    g2.bezierCurveTo(sL + bw * 0.07, top - size * 0.14, sR - bw * 0.05, top - size * 0.06, sR, top + size * 0.06);
+    g2.lineWidth = 1.5 * k; g2.strokeStyle = 'rgba(255,255,255,0.90)'; g2.stroke();
+    g2.restore();
+    // the curl's underside: the sheet turns toward us, so its bottom edge is dark and thick
+    g2.save();
+    g2.beginPath();
+    g2.moveTo(sR, top + size * 0.06);
+    g2.bezierCurveTo(sR + bw * 0.02, cy, sR - bw * 0.03, bot - size * 0.12, sL + bw * 0.09, bot);
+    g2.bezierCurveTo(sL + bw * 0.02, cy + size * 0.20, sL - bw * 0.02, cy - size * 0.30, sL, top);
+    g2.lineWidth = 2.4 * k; g2.strokeStyle = 'rgba(66,80,90,0.80)'; g2.stroke();
+    g2.restore();
+    // THE CURL. A sheet of paint coming off rolls toward its free edge, so the last third of it turns
+    // away from the light: a soft dark crescent inside the lower edge, and a bright rim where the roll
+    // catches the sky again.
+    g2.save();
+    g2.beginPath();
+    g2.moveTo(sL + bw * 0.09, bot);
+    g2.bezierCurveTo(sR - bw * 0.03, bot - size * 0.12, sR + bw * 0.02, cy, sR, top + size * 0.06);
+    g2.bezierCurveTo(sR - bw * 0.10, cy + size * 0.10, sL + bw * 0.20, bot - size * 0.30, sL + bw * 0.09, bot);
+    g2.closePath();
+    const cg = g2.createLinearGradient(sL, cy, sR, bot);
+    cg.addColorStop(0, 'rgba(120,134,144,0.05)'); cg.addColorStop(0.65, 'rgba(96,110,120,0.30)'); cg.addColorStop(1, 'rgba(74,88,98,0.55)');
+    g2.fillStyle = cg; g2.fill();
+    g2.restore();
+    g2.save();
+    g2.beginPath();
+    g2.moveTo(sL + bw * 0.13, bot - size * 0.10);
+    g2.bezierCurveTo(sR - bw * 0.06, bot - size * 0.20, sR - bw * 0.01, cy + size * 0.04, sR - bw * 0.03, top + size * 0.16);
+    g2.lineWidth = 1.2 * k; g2.strokeStyle = 'rgba(255,255,255,0.55)'; g2.stroke();
     g2.restore();
     return;
   }
+  cut(0.30);
+  newName();
 }
 const TRANSOM = { size: 0.55, step: 0.085, y: 0.30 };   // ten letters across the band
 window.TRANSOM = TRANSOM;

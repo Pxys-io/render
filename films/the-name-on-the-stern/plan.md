@@ -351,3 +351,26 @@ mary, 11 sea, 15 peel, every one on a rig that can see her band.
 The one thing I am not sure of: 44 of 76 shots are close on her band, because the band is the film. The
 gate says no two of them are the same picture. Whether that many holds up over two minutes is a
 judgement on the moving cut.
+
+## peel was a white rectangle, and main was right
+
+I reported the peel beat as reading properly at 81.08 s. It did not. Main pulled that frame out of the
+review copy himself and described it as a flat white rectangle lying across the band with blue letter
+fragments under its top edge, "a white bar stuck on the transom". At full resolution that is exactly
+what it was, and my own crops had shown it twice before I described it as reading.
+
+The error was in what the sheet was made of. Two passes drew a pale rectangle across the whole band with
+the board repainted under it, which says the board's paint came off. What comes off is the *name's*
+paint. So now:
+
+- the board stays dark, and where the new name was, her own name comes up in bare wood with the cut's
+  dark edge under it
+- the sheet is two and a half letters of the new paint, hanging in front of the board, with a bright
+  torn top edge, a dark underside along its free edge, a curl crescent inside the lower third, and a
+  real cast shadow on the board beneath it
+- it hangs from just under her rail, not from the band's top edge, because the rail crosses the top of
+  the band at every rig that looks at her from the front and hid the torn edge completely
+
+Checked at the `nameThree` peel rig in three passes: the first hung it at the band's top edge and read
+as a lump, the second put the whole sheet inside the band but still behind the rail, the third drops it
+below the rail where the torn edge and the shadow are both in view.
