@@ -293,3 +293,14 @@ It did not work. The first attempt sent the cell's pixels to node as a JSON arra
 is slower than the load; the second sent base64 and still hung on the first frame past 110 s. Removed
 rather than committed broken. The cut is being judged with `stills-any` at two frames a call, which is
 slow but true, and a faster path is not worth another run tonight.
+
+## The voice is mastered to the timeline and the film has a render entry point
+
+`voice_mix.wav`: mono, 48 kHz, 121.160 s, exactly the timeline's duration, -21.6 LUFS integrated and a
+0.0 dBFS sample peak. That is the same treatment the delivered films got - the take is resampled and
+trimmed to the timeline and nothing else is done to it, because the fish's mix measures -22.1 LUFS
+against its own take's -22.0, so there is no gain stage between the take and the mix.
+
+`render.json` names the page, the timeline, the mix, the caption file and the output, the same shape as
+the two delivered films. The caption file is named and does not exist yet, which is also true of the
+fish's, and that film rendered.

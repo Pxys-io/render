@@ -1,0 +1,10 @@
+{
+  "page": "films/the-name-on-the-stern/index.html",
+  "timeline": "films/the-name-on-the-stern/timeline.json",
+  "voice_lines": "films/the-name-on-the-stern/voice_mix.wav",
+  "voice_mix": "films/the-name-on-the-stern/voice_mix.wav",
+  "captions": "films/the-name-on-the-stern/the-name-on-the-stern.ass",
+  "output": "the-name-on-the-stern.mp4",
+  "caption_at": 6.0,
+  "audio": "voice"
+}
