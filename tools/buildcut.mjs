@@ -66,6 +66,7 @@ const syl = w => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').match(/[aei
 const lines = [], shots = [];
 let globalShot = 0;
 let lastShotRig = null;
+const stateUse = new Map();   // band rig -> the start of the last shot that used it
 // THE VIEWS RULE. The picture gate refuses two shots inside 12 s that are the same picture, so a
 // location with V distinct views can carry shots no shorter than 12 / V seconds. A beat sheet that
 // asks for a faster cut than its location has views is asking for a cut made of repeats, and it is
@@ -123,13 +124,28 @@ for (const L of starts.lines) {
     // a held line keeps the rig its reason names; the rotation is for lines that cut
     const stateShot = !!(m.state && STATE_RIGS.length);
     const pool = stateShot ? (rigs.filter(n => STATE_RIGS.includes(n)).length ? rigs.filter(n => STATE_RIGS.includes(n)) : STATE_RIGS) : null;
-    let rig = m.hold === true ? rigs[0]
-      : stateShot ? pool[globalShot % pool.length]
-      : rigNames[(base + globalShot) % rigNames.length];
-    // and never the rig the shot before it used: two shots from one static rig are the same picture,
-    // whatever the state on them says. A pinned shot is not in the schedule below, so it has to
-    // check for itself.
-    if (stateShot && rig === lastShotRig) rig = pool[(pool.indexOf(rig) + 1) % pool.length];
+    // A STATE SHOT TAKES THE BAND RIG USED LONGEST AGO, NOT THE NEXT ONE IN A ROTATION. A round-robin
+    // put slipScrape on shots 58 and 60, three seconds apart, and the picture gate refused the cut:
+    // same rig, same picture, distance 10.4 against a threshold of 12. The gate's window is twelve
+    // seconds, so the choice has to be made against the clock and not against a counter. The line's
+    // own rigs are preferred while they are old enough; past that the whole band list is fair game.
+    let rig;
+    if (m.hold === true) rig = rigs[0];
+    else if (stateShot) {
+      const a = L.start + L.dur * i / n;
+      const age = (nm) => a - (stateUse.has(nm) ? stateUse.get(nm) : -1e9);
+      // thirteen seconds, not twelve: a rig that comes back at 11.8 s is inside the gate's window and
+      // four pairs sat there. And the line's own rigs are only preferred when the line has enough of
+      // them to spread over twelve seconds by itself; two adjacent four-shot lines on the same four
+      // rigs is how those pairs happened.
+      const old13 = STATE_RIGS.filter(nm => age(nm) >= 13);
+      const fresh = (old13.length ? old13 : STATE_RIGS);
+      const inPool = fresh.filter(nm => pool.includes(nm));
+      const cand = fresh;   // no per-line preference: the clock decides, which is the only thing that spreads them
+      rig = cand.reduce((best, nm) => age(nm) > age(best) ? nm : best, cand[0]);
+      if (rig === lastShotRig && cand.length > 1) rig = cand.filter(nm => nm !== rig).reduce((b, nm) => age(nm) > age(b) ? nm : b, cand.filter(nm => nm !== rig)[0]);
+      stateUse.set(rig, a);
+    } else rig = rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
                  rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
                  push: stateShot ? (PUSH_BY_RIG[rig] !== undefined ? (globalShot % 2 ? 1 : -1) * PUSH_BY_RIG[rig] : (globalShot % 2 ? 0.6 : -0.6)) : undefined,

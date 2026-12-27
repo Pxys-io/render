@@ -1181,6 +1181,13 @@ const RIGS = [
   // the band's centre sits at y 1.20, measured off nameWide: at 3.66 m it lands at 40.6% of frame
   // height, 0.25 m above the look point the wide rig uses, which is y 0.95.
   { name: 'nameWide',   subj: 'name', p: [-9.95, 1.20, 1.10], look: [-6.29, 0.95, 1.10], fov: 40 },
+  // THE NINTH VIEW OF HER BAND, and it exists because of the picture gate's arithmetic. Her band is
+  // shot 44 times in 121 s; eight views means a view comes back every eight shots, and at 1.48 s a
+  // shot that is 11.8 s, inside the gate's twelve second window. A ninth view makes it 13.3 s. This
+  // one is the same subject on a longer lens from further back: at 5.00 m and fov 22 the frame is
+  // 1.09 m wide and her 0.66 m name fills 60% of it, against 44% from the wide rig, so it is a
+  // different picture and not the same one under another name.
+  { name: 'nameFar',    subj: 'name', p: [-11.29, 1.25, 1.10], look: [-6.29, 1.20, 1.10], fov: 22 },
   { name: 'nameMid',    subj: 'name', p: [-7.89, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },
   { name: 'nameThree',  subj: 'name', p: [-7.19, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },
   { name: 'nameOne',    subj: 'name', p: [-6.89, 1.20, 1.10], look: [-6.29, 1.20, 1.10], fov: 34 },

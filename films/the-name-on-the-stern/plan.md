@@ -313,3 +313,25 @@ on this cut and did not finish inside a run: page load alone is 90 s in this san
 gate has not said.
 
 Still to do: the gate, stills across the cut, the render tag, and then the judge on the encoded mp4.
+
+## The picture gate refused the first cut, and why
+
+Run 52051987820 at affac7e failed at the gate, before a single frame was drawn:
+
+    CUT GATE FAIL: 1 pair(s) inside 12s are the same picture:
+    [{"a":58,"b":60,"ta":94.71,"tb":97.68,"gap":3,"sa":"slipScrape","sb":"slipScrape","dist":10.4}]
+
+Shots 58 and 60 were both on `slipScrape`, three seconds apart. My own guard only stopped the same rig
+on two *consecutive* shots, and the gate's rule is twelve seconds, not one shot. Two fixes:
+
+1. A state shot now takes the band rig used longest ago, measured against the clock, and a rig is only
+   eligible again after thirteen seconds - thirteen, not twelve, because the greedy pass was landing
+   pairs at 11.8 s, inside the window and still refused.
+2. Her band is shot 44 times in 121 s. Eight views means a view comes back every eight shots, and at
+   1.48 s a shot that is 11.8 s: no ordering fixes that, because the arithmetic is the constraint. A
+   ninth view fixes it, and it is `nameFar` - the same subject on a longer lens from further back, so
+   the frame is 1.09 m wide and her 0.66 m name fills 60% of it against 44% from the wide rig. It is a
+   different picture and not the same one under another name.
+
+Rebuilt: 76 shots, 44 of them carrying a band state, none of them on a rig that cannot see her band, and
+no rig used twice inside twelve seconds.

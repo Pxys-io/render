@@ -323,6 +323,7 @@
   "slipLetters": 0.22,
   "slipWaterline": 0.21,
   "nameThree": 0.14,
-  "nameOne": 0.1
+  "nameOne": 0.1,
+  "nameFar": 0.8
  }
 }
