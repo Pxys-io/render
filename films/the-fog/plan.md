@@ -54,3 +54,21 @@ so is that the audience can see it.
 The page. It has to be built from the boat film's page, which owns the harbour, the mouth, the quay and
 the house, with the boat's own subjects removed and the fog wall added. Then the cast config, the
 `again:` support in buildcut, the cutmap, and the cut.
+
+## The wall exists, and the first camera on it was a mast
+
+`index.html` is the boat film's page, copied, with the fog wall added: a card 150 m wide and 34 m tall
+standing at z -27 with a vertical gradient, transparent at its top so it is not a line across the sky
+and dense at its foot so the water carries it up. `window.FOGWALL` is the handle and `stills-any` now
+takes a `fog` flag so a still can be shot with it on or off.
+
+First render, from the boat film's `mouthWater` position: the wall draws, and the camera is a hand's
+width from a mast, so the frame is a mast and a sail with fog behind the rigging. That is not a fault in
+the wall, it is the wrong camera: `mouthWater` was built to look past a hull, not down the harbour.
+
+The next camera to try is a harbour-length view from the quay, `p` -2.00, 2.20, 6.00 looking at -1.00,
+1.50, -27.00 on fov 40, with the wall on and off in the same load. It did not finish inside a run: this
+page is heavier than the name film's and a load plus two stills is over the limit.
+
+Still to do: that camera, then the cast config for the father, `again:` in buildcut for beats 15-17, the
+rigs for 92 shots, the cutmap, and the cut.

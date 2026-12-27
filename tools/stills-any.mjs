@@ -55,6 +55,7 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (window.DOOR_PANES) for (const pn of window.DOOR_PANES) pn.visible = !!rig.door;
     if (window.DOOR_LAMP) window.DOOR_LAMP.visible = !!rig.door;
     if (window.DOOR_POOL) window.DOOR_POOL.visible = !!rig.door;
+    if (window.FOGWALL) window.FOGWALL.visible = !!rig.fog;
     if (window.TIN) window.TIN.visible = !!rig.tin;
     if (window.TIN_PAPERS) window.TIN_PAPERS.visible = !!rig.tin;
     if (window.TIN_LIGHT) window.TIN_LIGHT.visible = !!rig.tin;
