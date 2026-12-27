@@ -335,3 +335,19 @@ on two *consecutive* shots, and the gate's rule is twelve seconds, not one shot.
 
 Rebuilt: 76 shots, 44 of them carrying a band state, none of them on a rig that cannot see her band, and
 no rig used twice inside twelve seconds.
+
+## Verified cut
+
+Run 52053846026 at a42a649, compose succeeded, release asset replaced at 05:11:15 UTC on
+`render-the-name-on-the-stern`. 1080x1920 h264 24 fps, 2908 frames, picture 121.166667 s against a
+timeline of 121.16, audio aac 48 kHz mono 121.160 s, full decode clean, no captions burned, motion per
+shot median 40.78 with the lowest at 10.16 and none under 2.
+
+States checked in the encoded file, not in the page: 1.45 s mary (whole stern, MARY ELLEN legible),
+34.73 s sea (two letters of SEA WITCH filling the frame), 81.08 s peel (the paint off in a sheet, her
+name blue in the cut), 20.01 s nameFar (the ninth rig, her name legible on the longer lens). 18 shots
+mary, 11 sea, 15 peel, every one on a rig that can see her band.
+
+The one thing I am not sure of: 44 of 76 shots are close on her band, because the band is the film. The
+gate says no two of them are the same picture. Whether that many holds up over two minutes is a
+judgement on the moving cut.
