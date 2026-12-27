@@ -359,13 +359,15 @@ function drawName(ctx, text, cx, cy, size, weight, step, style) {
   for (const ch of text) { strokeLetter(ctx, ch, x, cy, size, weight); x += step; }
   ctx.restore();
 }
-// the name in her band, at whatever scale the atlas is drawn at
-function paintBand(g2, k, S) {
+// THE BAND HAS THREE STATES, because the film is the change between them.
+//   mary - her given name, cut into the board and painted in her own warm white
+//   sea  - the new name over it, a flat cold white, the cuts sunk under the paint
+//   peel - a strip of the new paint lifted away, the cut letters coming up blue underneath
+function paintBand(g2, k, S, state) {
   const bx = BAND.x * k, by = BAND.y * k, bw = BAND.w * k, bh = BAND.h * k;
-  // her paint goes over the kit's letters: the band is the same dark paint as the transom below it
   g2.save();
   g2.fillStyle = '#2f3b42'; g2.fillRect(bx, by, bw, bh);
-  for (let i = 0; i < 40; i++) {                    // and it is not flat: the same wear the board has
+  for (let i = 0; i < 40; i++) {
     const x = bx + Math.random() * bw, y = by + Math.random() * bh, r = 2 * k + Math.random() * 9 * k;
     const gr = g2.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, 'rgba(120,96,68,' + (0.04 + Math.random() * 0.10).toFixed(3) + ')');
@@ -373,46 +375,93 @@ function paintBand(g2, k, S) {
     g2.fillStyle = gr; g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fill();
   }
   g2.restore();
-  const size = bh * S.size, step = bw * S.step, cy = by + bh * S.y;
-  // the cut, then the skin of old paint in it, then the new name over the top
-  drawName(g2, 'MARY ELLEN', bx + bw / 2, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(8,10,12,0.92)', a: 1 });
-  drawName(g2, 'MARY ELLEN', bx + bw / 2, cy, size, size * 0.18, step, { c: '#6a5238', a: 1 });
-  drawName(g2, 'MARY ELLEN', bx + bw / 2, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(206,186,152,0.38)', a: 1 });
-  drawName(g2, 'MARY ELLEN', bx + bw / 2, cy, size, size * 0.19, step, { c: '#33454f', a: 0.55 });
-  drawName(g2, 'SEA WITCH', bx + bw / 2, cy + 0.2 * k, size, size * 0.20, step, { c: '#e9eef2', a: 0.60 });
-  drawName(g2, 'SEA WITCH', bx + bw / 2, cy, size, size * 0.17, step, { c: '#eef3f6', a: 0.95 });
-  drawName(g2, 'SEA WITCH', bx + bw / 2, cy - 1.4 * k, size, size * 0.045, step, { c: '#5c6b74', a: 0.20 });
-  drawName(g2, 'SEA WITCH', bx + bw / 2, cy + 1.4 * k, size, size * 0.04, step, { c: '#8d9aa2', a: 0.16 });
+  // THE NAME IS FITTED TO THE BAND, NOT SIZED BY EYE. Ten letters at a fixed step ran off both ends of
+  // the band on MARY ELLEN while SEA WITCH fitted: the step has to come from the name's own length.
+  const fit = (txt) => {
+    const st = (bw * 0.92) / txt.length;
+    return { step: st, size: Math.min(bh * S.size, st * 0.92) };
+  };
+  const cy = by + bh * S.y;
+  const cx = bx + bw / 2;
+  const F_M = fit('MARY ELLEN'), F_S = fit('SEA WITCH');
+  const size = F_M.size, step = F_M.step;
+  // the cut is in the board in every state: it was cut before it was ever painted
+  const cut = (a) => {
+    drawName(g2, 'MARY ELLEN', cx, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(8,10,12,0.92)', a });
+    drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.18, step, { c: '#6a5238', a });
+    drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(206,186,152,0.38)', a });
+  };
+  if (state === 'mary') {
+    // her given name: the same cut, painted in a warm white, no second name anywhere
+    cut(1);
+    drawName(g2, 'MARY ELLEN', cx, cy + 0.2 * k, size, size * 0.20, step, { c: '#e6ddcb', a: 0.62 });
+    drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.17, step, { c: '#efe7d6', a: 0.96 });
+    return;
+  }
+  cut(1);
+  drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.19, step, { c: '#33454f', a: 0.55 });
+  if (state === 'peel') {
+    // the strip: everything of the new name above the tear line goes, and the cuts under it come up
+    const tear = cy + bh * 0.10;
+    g2.save();
+    g2.beginPath(); g2.rect(bx, by - 4 * k, bw, tear - by + 4 * k); g2.clip();
+    g2.fillStyle = '#3a464d'; g2.fillRect(bx, by - 4 * k, bw, tear - by + 4 * k);
+    g2.restore();
+    cut(1);
+    // the bare wood the strip came off, and the blue the cuts read in the open air
+    g2.save(); g2.globalAlpha = 0.55; g2.strokeStyle = '#7f6142';
+    drawName(g2, 'MARY ELLEN', cx, cy + 0.4 * k, size, size * 0.20, step, null); g2.restore();
+    g2.save(); g2.globalAlpha = 0.85; g2.strokeStyle = '#4d6b7a';
+    drawName(g2, 'MARY ELLEN', cx, cy + 0.2 * k, size, size * 0.13, step, null); g2.restore();
+    // the lifted strip itself, lying against the board below the tear
+    g2.save(); g2.translate(0, tear - by + 6 * k); g2.rotate(-0.012);
+    g2.fillStyle = '#e9eef2'; g2.fillRect(bx + bw * 0.10, by + bh * 0.52, bw * 0.80, bh * 0.30);
+    g2.fillStyle = 'rgba(60,72,80,0.25)'; g2.fillRect(bx + bw * 0.10, by + bh * 0.80, bw * 0.80, bh * 0.05);
+    g2.restore();
+    return;
+  }
+  // sea: the new name over the cuts, the film's opening state of her stern
+  drawName(g2, 'SEA WITCH', cx, cy + 0.2 * k, F_S.size, F_S.size * 0.20, F_S.step, { c: '#e9eef2', a: 0.60 });
+  drawName(g2, 'SEA WITCH', cx, cy, F_S.size, F_S.size * 0.17, F_S.step, { c: '#eef3f6', a: 0.95 });
+  drawName(g2, 'SEA WITCH', cx, cy - 1.4 * k, F_S.size, F_S.size * 0.045, F_S.step, { c: '#5c6b74', a: 0.20 });
+  drawName(g2, 'SEA WITCH', cx, cy + 1.4 * k, F_S.size, F_S.size * 0.04, F_S.step, { c: '#8d9aa2', a: 0.16 });
 }
-// THE NAME FILLS THE BAND, the way the kit's own name did: ten letters across it, cap height a little
-// under half the band. The first pass used a step of a fifth of the band per letter, which put a
-// ten-letter name at twice the width of the band and threw the outer letters off the end of it.
-const TRANSOM = { size: 0.55, step: 0.085, y: 0.30 };
+const TRANSOM = { size: 0.55, step: 0.085, y: 0.30 };   // ten letters across the band
 window.TRANSOM = TRANSOM;
-window.aftAtlas = (draw) => new Promise((res, rej) => {
-  new THREE.TextureLoader().load(AFT_ATLAS, (t) => {
-    const img = t.image, k = 2;                     // the band is redrawn at twice the atlas, so a
-    const c = document.createElement('canvas');     // close-up of one letter is not a blur
-    c.width = img.width * k; c.height = img.height * k;
-    const g2 = c.getContext('2d');
-    g2.imageSmoothingEnabled = true; g2.drawImage(img, 0, 0, c.width, c.height);
-    if (draw) draw(g2, k, c.width, c.height);
-    const out = new THREE.CanvasTexture(c);
-    out.colorSpace = THREE.SRGBColorSpace; out.flipY = false; out.anisotropy = 8;
-    res({ tex: out, canvas: c, image: img, k });
-  }, undefined, rej);
-});
-Promise.resolve(shipReady).then(async () => {
+const BAND_TEX = {};          // built once each, at load: applyState runs every frame and cannot build
+let BAND_STATE = null;
+const swapBand = (tex) => {
   if (!ASSETS.ship) return;
-  const { tex } = await window.aftAtlas((g2, k) => paintBand(g2, k, TRANSOM));
-  let n = 0;
   ASSETS.ship.traverse((o) => {
     if (!o.isMesh || !o.material) return;
     if (!/aft/i.test((o.material.name || '') + ' ' + (o.name || ''))) return;
-    o.material = o.material.clone(); o.material.map = tex; o.material.needsUpdate = true; n++;
+    o.material = o.material.clone(); o.material.map = tex; o.material.needsUpdate = true;
   });
-  console.log('TRANSOM painted into her band on ' + n + ' meshes');
-});
+};
+function bandTexture(state) {
+  return new Promise((res, rej) => {
+    new THREE.TextureLoader().load(AFT_ATLAS, (t) => {
+      const img = t.image, k = 2;                    // twice the atlas, so one letter is not a blur
+      const c = document.createElement('canvas');
+      c.width = img.width * k; c.height = img.height * k;
+      const g2 = c.getContext('2d');
+      g2.imageSmoothingEnabled = true; g2.drawImage(img, 0, 0, c.width, c.height);
+      paintBand(g2, k, TRANSOM, state);
+      const out = new THREE.CanvasTexture(c);
+      out.colorSpace = THREE.SRGBColorSpace; out.flipY = false; out.anisotropy = 8;
+      BAND_TEX[state] = out;
+      if (BAND_STATE === state) swapBand(out);
+      res(out);
+    }, undefined, rej);
+  });
+}
+window.setBand = (state) => {
+  if (state === BAND_STATE) return;
+  BAND_STATE = state;
+  if (BAND_TEX[state]) swapBand(BAND_TEX[state]);    // a cached state swaps in this frame
+};
+Promise.resolve(shipReady).then(() => Promise.all(['mary', 'sea', 'peel'].map(bandTexture)))
+  .then(() => { window.setBand('mary'); console.log('TRANSOM band states built: ' + Object.keys(BAND_TEX).join(', ')); });
 
 // the buildings: Kenney's city kit, which is a real model with a roof, windows and a door
 const buildingsReady = Promise.all([
@@ -1597,6 +1646,7 @@ function renderAt(t) {
   // a figure that does not read as a person at the size it appears does not go in the frame, so
   // the people exist only inside the distance at which a person is a person
   // a shot can carry a state: dusk is the film, night is the line where he counts the lamps
+  if (sh && (sh.state === 'mary' || sh.state === 'sea' || sh.state === 'peel')) window.setBand(sh.state);
   applyState(sh && sh.state === 'night' ? 'night' : STATE);
   // LINE 21: he counts the lamps going out, so they go out, one at a time, across the shot. This is the
   // line's whole picture and it is why it is a state and not a camera move.
@@ -1661,6 +1711,8 @@ let IS_DAY = false;   // set by applyState, so a per-frame lamp rule can respect
 // once per frame and the lamps would climb until the harbour was white. Every value below is set, not
 // adjusted, so the same state applied twice is the same picture.
 function applyState(name = STATE) {
+  // her stern carries a state of its own: which name is on her
+  if (name === 'mary' || name === 'sea' || name === 'peel') { window.setBand(name); name = 'day'; }
   // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
   // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
   // THE DAY STATE. The set had dusk and night and nothing else; this film and THE NAME ON THE STERN

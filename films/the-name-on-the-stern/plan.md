@@ -148,3 +148,21 @@ Result: every line between 2.40 and 6.12 words a second, and the two short lines
 should - "Mary Ellen." 0.74 s on its own, "She was angry." 0.74 s on its own. The read is 4.72 words a
 second of speech, which is brisk for the style that was asked for, so the film is 2:01 of picture, not
 the 2:17 the beat sheet was written at. Main's call, and the cut is timed to the take.
+
+## Her band has three states, and the name is fitted to it
+
+The film is the change between two names, so her stern carries a state of its own:
+
+- `mary` - her given name, cut into the board and painted in her own warm white. Judged at `wideMary`:
+  MARY ELLEN sits inside the band, the whole width of her, on the kit's own transom.
+- `sea` - SEA WITCH over the cuts in a flat cold white, the ghost of the old letters at the edge of
+  every stroke.
+- `peel` - a strip of the new paint lifted away with the cut letters coming up blue underneath.
+
+All three textures are built once at load and swapped by reference, because `applyState` runs every
+frame and cannot build anything. A shot's state picks the band, so the cut can go back and forth
+between them.
+
+Fitted, not sized by eye: a fixed letter step fitted SEA WITCH and ran MARY ELLEN off both ends of the
+band. The step now comes from the name's own length, 92% of the band across, and the cap height from
+whichever is smaller, half the band or the step.
