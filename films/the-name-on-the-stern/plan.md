@@ -282,3 +282,14 @@ Not yet done: stills across all 76 shots to judge them, the captions and the tim
 `voice_mix.wav` at 121.20 s, the render tag, and a check that no shot on a close band rig reads as a
 camera inside the wood. 13 of 76 shots fall outside 1.2-1.8 s, which is the same place the other films
 sit.
+
+## A note on judging the cut faster, which did not work
+
+I tried a strip tool: one page load, sixteen timeline frames drawn into 216x216 cells of a single PNG,
+because `stills-any` costs a full 1080x1920 readback and a PNG encode per frame, about 15 s a frame
+after a 70 s load, and sixteen frames is a whole run.
+
+It did not work. The first attempt sent the cell's pixels to node as a JSON array of 186k numbers, which
+is slower than the load; the second sent base64 and still hung on the first frame past 110 s. Removed
+rather than committed broken. The cut is being judged with `stills-any` at two frames a call, which is
+slow but true, and a faster path is not worth another run tonight.
