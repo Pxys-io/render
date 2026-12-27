@@ -77,3 +77,13 @@ keel with the waterline stain showing, which is the picture beat 058 asks for.
 What that leaves: a cradle is not in any kit. She does not need one - a boat this size is propped on
 baulks against her bilge, and the timber for that is in the quay kit - but the baulks have to be placed
 against the hull and checked, not modelled from primitives.
+
+## Where this film is blocked, and on what
+
+- **The voice.** `tools/narration.mjs the-name-on-the-stern --spec` emits the request (357 words, voice
+  Achird, the quiet British read, out to `voice_synth.wav`), but the speech tool is main-agent only, so
+  the take has to come from main the way the last two films' takes did. Nothing downstream can be timed
+  until it lands: `align_words.py` needs the file to measure, and the cut needs the measured words.
+- **The rest is mine and needs no farm time:** the film's page (the fish page carries the day state this
+  film needs, so it is a copy and a strip rather than a build), the transom on the kit boat's stern, the
+  rig set for the 94 shots, and the boat on the hard.

@@ -1,0 +1,107 @@
+[
+ {
+  "beat": "ns_rule",
+  "dur": 7.0,
+  "subject": "street"
+ },
+ {
+  "beat": "ns_names",
+  "dur": 6.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_boy",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ns_sold",
+  "dur": 6.0,
+  "subject": "pt:0,0.8,0"
+ },
+ {
+  "beat": "ns_scrape",
+  "dur": 7.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_newname",
+  "dur": 6.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_out",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ns_wrongtide",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ns_men",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ns_ask",
+  "dur": 6.0,
+  "subject": "crew"
+ },
+ {
+  "beat": "ns_blank",
+  "dur": 6.0,
+  "subject": "crew"
+ },
+ {
+  "beat": "ns_wife",
+  "dur": 6.0,
+  "subject": "wife"
+ },
+ {
+  "beat": "ns_again",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ns_hard",
+  "dur": 7.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_chisel",
+  "dur": 7.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_find",
+  "dur": 8.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_read",
+  "dur": 7.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_truth",
+  "dur": 7.0,
+  "subject": "pt:0,1.0,0"
+ },
+ {
+  "beat": "ns_angry",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "ns_now",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "ns_last",
+  "dur": 6.0,
+  "subject": "narrator"
+ }
+]
