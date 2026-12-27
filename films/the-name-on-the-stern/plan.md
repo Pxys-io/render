@@ -65,3 +65,15 @@ Still open, and it is a composition question, not a texture one: a transom is 2.
 frame is 9:16, so the whole width of her in a portrait frame is a band about a fifth of the frame
 high. The wide beat (067) can hold that; the letter beats (077-080) have to be crops of two or three
 letters, and the cut has to be built knowing which is which.
+
+## The boat on the hard: measured, and it can be done with the kit
+
+The film needs her hauled up on a slip with her hull out of the water. Measured the kit ship
+(`films/the-seventh-boat/assets/ship/ship.gltf`) rather than assuming it is a waterline shell: seven
+nodes, and the hull mesh runs from y -2.41 to 7.93 against a hull height of 10.34, so **2.41 units of
+hull sit below the waterline** and a fifth of her is under the paint line. She can stand on her own
+keel with the waterline stain showing, which is the picture beat 058 asks for.
+
+What that leaves: a cradle is not in any kit. She does not need one - a boat this size is propped on
+baulks against her bilge, and the timber for that is in the quay kit - but the baulks have to be placed
+against the hull and checked, not modelled from primitives.
