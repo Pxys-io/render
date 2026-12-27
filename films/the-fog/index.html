@@ -14,7 +14,7 @@
 // window.renderAt(t). Everything that moves is a function of t, so any frame renders on its own.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createCharacter } from '/films/_shared/characters.js';
+import { createCharacter, CAST } from '/films/_shared/characters.js';
 
 console.log('MODULE START');
 const CP = (n) => console.log('CP ' + n);
@@ -303,6 +303,39 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
   return true;
 }).catch(e => { console.error('SHIP LOAD FAILED', e); window.ASSET_ERROR = String(e); return false; });
 
+// THE BOAT THAT COMES OUT OF THE FOG. One clone of the kit hull, smaller, standing off the mouth, so
+// that a man in a boat is a man in a boat: the film's image line is a boat coming out of the edge
+// with one man standing in her, and a man standing on the quay is not that shot.
+const fogBoatReady = shipReady.then(() => {
+  if (!ASSETS.ship) return false;
+  const B = ASSETS.ship.clone(true);
+  B.scale.multiplyScalar(6.0 / 7.4);
+  B.rotation.y = Math.PI / 2 + 0.10;
+  B.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(B);
+  B.position.set(-2.10, -0.28 - bb.min.y, -21.50);
+  B.name = 'fogBoat';
+  scene.add(B);
+  window.FOG_BOAT = B;
+  return true;
+}).catch(e => { console.error('FOG BOAT FAILED', e); return false; });
+
+// THE MAN IN HER. Placed on the fog boat's deck, in the boat's own frame of reference, and moved to
+// the moored hull on the arrival shots - one figure and two places, because it is the same man.
+const crewReady = fogBoatReady.then(() => {
+  if (!window.FOG_BOAT) return false;
+  const crew = createCharacter(THREE, CAST.fog_father_30);
+  const b = window.FOG_BOAT;
+  const deck = b.position.y + 0.72;
+  crew.group.position.set(b.position.x, deck, b.position.z);
+  crew.group.rotation.y = -Math.PI / 2;
+  crew.group.userData.baseY = deck; crew.group.userData.baseRotY = -Math.PI / 2;
+  scene.add(crew.group);
+  SET_CAST.push({ person: crew, on: 'boat' });
+  window.FOG_CREW = crew;
+  return true;
+}).catch(e => { console.error('CREW FAILED', e); return false; });
+
 // the buildings: Kenney's city kit, which is a real model with a roof, windows and a door
 const buildingsReady = Promise.all([
   loadGLTF('/films/the-seventh-boat/assets/building/building-small-a.glb'),
@@ -500,20 +533,17 @@ function contactShadow(w, d, strength, x, z, ry) {
 // as separate parts, one colormap, no rig needed for two people standing on a quay. 1.70 m tall,
 // which is what makes the ships and the bollards read at their real size.
 const PEOPLE = new THREE.Group(); PEOPLE.visible = false; scene.add(PEOPLE);
+// every figure in the film, and which set it belongs to. One list, so visibility is decided in one
+// place: a figure that belongs to the quay is not drawn on the water or in the room.
+const SET_CAST = [];
 const peopleReady = (() => {
-  // the cast comes from the shared module: hair, clothing, face and pose are parts, so a new
-  // character is assembly. These two are the father and the mother of the-seventh-boat.
+  // THE FOG's cast, from the shared module. The father is one entry and is used in both halves of the
+  // film, so he cannot age between them. Each figure names the set it belongs to and is drawn only on
+  // that set's rigs: a quay figure in a room shot is the fault this prevents.
   const cast = [
-    { key: 'father', x: -2.55, z: 4.35, ry: Math.PI * 0.62, cfg: {
-        height: 1.84, build: 1.08, skin: 0xcf9f76,
-        hair: { style: 'cap', color: 0x2b2119 },
-        clothes: { type: 'jumper', color: 0x3d4852, color2: 0x262e36 },
-        face: { state: 'neutral', variant: 1 }, pose: 'idle' } },
-    { key: 'mother', x: -1.25, z: 4.75, ry: Math.PI * 0.80, cfg: {
-        height: 1.63, build: 0.90, skin: 0xe2c09a,
-        hair: { style: 'long', color: 0x3a2b22 },
-        clothes: { type: 'apron', color: 0x4a4038, color2: 0x8a8274, legs: 0x2b2622 },
-        face: { state: 'grieving', variant: 3 }, pose: 'idle' } }
+    { key: 'fog_father_q', on: 'quay', x: -2.55, z: 4.35, ry: Math.PI * 0.62, cfg: CAST.fog_father_30 },
+    { key: 'fog_son9',     on: 'quay', x: -1.25, z: 4.75, ry: Math.PI * 0.80, cfg: CAST.fog_son_9 },
+    { key: 'fog_son50',    on: 'quay', x: -2.10, z: 4.10, ry: Math.PI * 0.70, cfg: CAST.fog_son_50 }
   ];
   for (const p of cast) {
     console.log('CHARACTER BUILD ' + p.key);
@@ -523,6 +553,7 @@ const peopleReady = (() => {
     person.group.rotation.y = p.ry;
     PEOPLE.add(person.group);
     ASSETS['person_' + p.key] = person;
+    SET_CAST.push({ person, on: p.on || 'quay' });
     // the same soft ellipse the hulls get, on the quay instead of the water: without it the people
     // sit on the cobbles instead of standing on them
     const t = tex(64, 64, (c, cw, ch) => {
@@ -593,12 +624,18 @@ window.CHAR_FILL = charFill;   // so a still harness puts the camera's light whe
 // the rule as a distance: past this the figures are lumps behind rigging and they stay out
 const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.55);
 function updatePeople() {
-  // the quay pair belong to the quayMedium view and nowhere else. Left visible, they stand on the
-  // quay in every harbour view, and in this film one of them is the mother, who is inside the room.
+  // A FIGURE BELONGS TO A SET. The rig says which set it is shooting, and only that set's figures are
+  // drawn: the quay group would otherwise stand on the stones in every harbour view, and the room
+  // pair would stand in the water outside the house.
   const rigNow = (window.__rigName || '');
-  // the two figures only stood in front of one rig, so the rig named figureTest - the one whose shots
-  // are declared as people - drew no people at all. It draws them now, at the same distance limit.
-  PEOPLE.visible = (rigNow === 'quayMedium' || rigNow === 'figureTest') && cam.position.distanceTo(PEOPLE_FOCUS) < 11;
+  const rig = RIGS.find(r => r.name === rigNow) || {};
+  const onSet = rig.subj === 'room' ? 'room' : (rig.subj === 'crew' ? 'boat' : 'quay');
+  const d = cam.position.distanceTo(PEOPLE_FOCUS);
+  for (const e of SET_CAST) {
+    if (!e.person || !e.person.group) continue;
+    e.person.group.visible = (e.on === onSet) && (onSet !== 'quay' || d < 24);
+  }
+  PEOPLE.visible = onSet === 'quay' && d < 24;
 }
 setInterval(updatePeople, 100);
 
@@ -765,7 +802,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // ---- the lamp: the existing kit lantern, lit, warm and low, close enough that the linen catches
   // it. Without it the room is a black box with a bright rectangle and the curtain is a silhouette
   // against nothing.
-  const tableAt = new THREE.Vector3(H.x - 1.45, H.floorY, z0 + 0.62);
+  const tableAt = new THREE.Vector3(H.x - 0.30, H.floorY, z0 + 1.20);
   const tableTop = H.floorY + 0.76;
   if (ASSETS.table) {
     const T = ASSETS.table.clone(true);
@@ -791,7 +828,6 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     O.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     scene.add(O); return O;
   };
-  if (ASSETS.chair) place(ASSETS.chair, H.x + 0.95, tableAt.z + 0.30, -0.5, 0.92, H.floorY);
   if (ASSETS.shelf) place(ASSETS.shelf, H.x + 1.55, z1 - 0.16, Math.PI, 1.75, H.floorY);
   if (ASSETS.oillamp) place(ASSETS.oillamp, H.x + 1.35, z1 - 0.30, 0.2, 0.34, H.floorY + 0.86);
   const lampAt = new THREE.Vector3(tableAt.x, tableTop, tableAt.z);
@@ -807,53 +843,74 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   const lampLight = new THREE.PointLight(0xffb066, 14.0, 9.0, 1.6);
   lampLight.position.set(lampAt.x, lampAt.y + 0.28, lampAt.z);
   scene.add(lampLight);
+  window.LAMP_LIGHT = lampLight;
+  // DAYLIGHT IS A STATE. The lamp is the room's night light; in the morning the room is lit by the
+  // window, and a kitchen at breakfast lit by an oil lamp is a kitchen at night.
+  const windowFill = new THREE.PointLight(0xdfe8f0, 26.0, 9.0, 1.5);
+  windowFill.position.set(2.40, H.floorY + 1.70, z0 + 0.35);
+  windowFill.visible = false;
+  scene.add(windowFill);
+  window.WINDOW_FILL = windowFill;
   const lampGlow = glowSprite(0.34);
   lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
   // a low warm bounce off the floor so the far wall is a room and not a void
   const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
   bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
 
-  // a figure at the window, because the question about a 2.15 m room is not its size but whether a
-  // person can stand in it without clipping the camera
-  const dad = createCharacter(THREE, {
-    height: 1.84, build: 1.08, skin: 0xcf9f76, hair: { style: 'cap', color: 0x2b2119 },
-    clothes: { type: 'jumper', color: 0x3d4852, color2: 0x262e36 },
-    face: { state: 'neutral', variant: 1 }, pose: 'idle'
-  });
-  dad.group.position.set(H.x - 0.12, H.floorY, z0 + 0.52);
-  dad.group.rotation.y = Math.PI;
-  dad.group.visible = !/nofather/.test(location.search) && !/solo=mum/.test(location.search);
-  dad.group.userData.wanted = dad.group.visible;
+  // THE FOG's room pair. The father is the shared module's one entry and he is seated at the table;
+  // the son is the same man at fifty, standing, serving him. The film's arithmetic is in the fact that
+  // the two men at this table are the same age as each other and forty years apart, so the father is
+  // not a second set of numbers with grey hair - he is the same man, and he is younger than his son.
+  const dad = createCharacter(THREE, { ...CAST.fog_father_30, pose: 'sit' });
+  const mum = createCharacter(THREE, CAST.fog_son_50);
+  const SIT = dad.sitDrop || 0;
+  dad.group.userData.seated = true;
   scene.add(dad.group);
-  const mum = createCharacter(THREE, {
-    height: 1.63, build: 0.90, skin: 0xe2c09a, hair: { style: 'long', color: 0x3a2b22 },
-    clothes: { type: 'apron', color: 0x4a4038, color2: 0x8a8274, legs: 0x2b2622 },
-    face: { state: 'grieving', variant: 3 }, pose: 'idle'
-  });
-  mum.group.position.set(H.x + 0.42, H.floorY, z0 + 0.62);
-  mum.group.rotation.y = Math.PI + (/turn/.test(location.search) ? -1.15 : 0);
-  mum.group.visible = !/nofather/.test(location.search) && !/solo=dad/.test(location.search);
   scene.add(mum.group);
-  dad.group.position.set(H.x - 0.30, H.floorY, z0 + 0.55);
-  // ---- who stands where on the curtain pair. She stands at the glass with her arm out to the cloth,
-  // turned a little towards the room so her face is in the picture and not just her back; on the open
-  // state he is the one at the glass and she has stepped back. Same room, same camera, one difference.
-  const MUM_HOME  = { x: H.x + 0.42, z: z0 + 0.62, ry: Math.PI };
-  const MUM_GLASS = { x: H.x - 0.10, z: z0 + 0.90, ry: Math.PI - 0.40 };
-  const DAD_HOME  = { x: H.x - 0.30, z: z0 + 0.55, ry: Math.PI };
-  // he is turned off straight-away so the shot is a back and part of a face rather than a back only:
-  // the eye needs somewhere to land in the second shot of the pair
-  const DAD_GLASS = { x: H.x + 0.02, z: z0 + 0.78, ry: Math.PI - 0.75 };
-  const put = (ch, s) => { if (!ch) return;
-    ch.group.position.set(s.x, H.floorY, s.z); ch.group.rotation.y = s.ry;
-    ch.group.userData.baseY = H.floorY; ch.group.userData.baseRotY = s.ry; };
-  const stageCurtain = (state) => {
-    const closed = state === 'closed';
-    put(mum, closed ? MUM_GLASS : MUM_HOME);
-    put(dad, closed ? DAD_HOME : DAD_GLASS);
-    if (dad && dad.group) dad.group.visible = !closed && dad.group.userData.wanted !== false;
-    if (mum && mum.group) mum.group.visible = true;
+  SET_CAST.push({ person: dad, on: 'room' }, { person: mum, on: 'room' });
+  // the chairs: kit furniture, placed. He sits on one at the table; the other two face each other at
+  // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
+  if (ASSETS.chair) {
+    place(ASSETS.chair, 1.12, 9.05,  Math.PI / 2, 0.92, H.floorY);
+    place(ASSETS.chair, 2.20, 10.60,  Math.PI / 2, 0.92, H.floorY);
+    place(ASSETS.chair, 3.10, 10.60, -Math.PI / 2, 0.92, H.floorY);
+  }
+  // THE FIRE IS LIGHT. There is no hearth, no grate and no flame model anywhere in this repo, and a
+  // fire built from primitives is a prop I am not allowed to hand-model. So the fire is the room's
+  // warm source at the hearth end, low and orange, and the two chairs are drawn up to it: the film
+  // never needs to see the fire itself, only what it does to the two men and the room.
+  const fire = new THREE.PointLight(0xff8a3c, 26.0, 7.0, 1.7);
+  fire.position.set(2.65, H.floorY + 0.42, 10.95);
+  fire.visible = false;
+  scene.add(fire);
+  window.FIRE_LIGHT = fire;
+  // a figure in a chair is a figure with its legs forward and its hips at the seat: the pose module
+  // returns how far the body drops, and the drop is applied here so the feet are not through the floor
+  // A SEATED BODY GOES DOWN, NOT UP. The group's origin is at the feet, so a hip at seat height puts
+  // the origin BELOW the floor by the amount a standing figure had its hip above it.
+  const seatAt = (ch, x, z, ry) => { if (!ch) return;
+    ch.group.position.set(x, H.floorY - SIT, z);
+    ch.group.rotation.y = ry;
+    ch.group.userData.baseY = H.floorY - SIT; ch.group.userData.baseRotY = ry; };
+  const standAt = (ch, x, z, ry) => { if (!ch) return;
+    ch.group.position.set(x, H.floorY, z);
+    ch.group.rotation.y = ry;
+    ch.group.userData.baseY = H.floorY; ch.group.userData.baseRotY = ry; };
+  // TWO STAGINGS, ONE PAIR. The table and the fire are the same two men in the same room, so the same
+  // two figures are moved between them rather than four figures existing and two of them being wrong
+  // in every shot.
+  const stageRoom = (name) => {
+    const n = String(name || '');
+    if (/^fire/.test(n)) {
+      seatAt(dad, 2.20, 10.60,  Math.PI / 2);
+      seatAt(mum, 3.10, 10.60, -Math.PI / 2);
+    } else {
+      seatAt(dad, 1.35, 9.05,  Math.PI / 2);
+      standAt(mum, 2.85, 9.05, -Math.PI / 2);
+    }
   };
+  const stageCurtain = () => {};
+  stageRoom('kitchen');
   if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
   // the gable roof is added to the scene on its own, not as a child of the building, so hiding the
   // building left its roof floating over the room
@@ -865,7 +922,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     const near = Math.abs(o.position.x - 2.4) < 1.6 && Math.abs(o.position.z - 9.6) < 1.6;
     if (near && (o.name === 'roof' || o.position.y > H.floorY + H.h + 0.05)) o.visible = false;
   });
-  window.HOUSE = { HOUSE, setCurtains, stageCurtain, lampAt, panels, dad, mum };
+  window.HOUSE = { HOUSE, setCurtains, stageCurtain, stageRoom, lampAt, panels, dad, mum };
   return true;
 
   CP('house built');
@@ -1001,6 +1058,19 @@ const RIGS = [
   { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.20,   6.00], look: [-2.00, 1.60, -26.00], fov: 42 },
   { name: 'outOfFog',    subj: 'fog', p: [-1.40, 2.10,   5.00], look: [-2.20, 1.55, -25.00], fov: 42 },
   { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
+  // THE MAN IN THE BOAT. The spec's IMAGE line is a boat coming out of the fog with one man standing
+  // in her, and a man at twenty-seven metres is a hundred and fifty pixels tall - a figure, not a
+  // lump - so this is a long lens from the quay on the one boat that stands off the mouth.
+  { name: 'boatCrew',    subj: 'crew', p: [-2.00, 2.20,   6.00], look: [-2.10, 1.35, -21.50], fov: 30 },
+  { name: 'boatCrewWide', subj: 'crew', p: [-2.00, 2.20,  6.00], look: [-2.10, 1.45, -23.00], fov: 42 },
+  // THE ROOM. The table is the film's whole second half: the same two men, the same question, three
+  // times. The camera is the same camera each time and only the light changes, because the repetition
+  // is the argument and a new angle would say it was a new scene.
+  { name: 'kitchenPair',  subj: 'room', p: [ 0.62, 3.42, 11.18], look: [ 2.20, 2.30,  9.05], fov: 62, room: true },
+  { name: 'kitchenClose', subj: 'room', p: [ 2.55, 3.15,  9.60], look: [ 1.35, 2.32,  9.05], fov: 38, room: true },
+  { name: 'kitchenWindow',subj: 'room', p: [ 3.55, 3.30, 10.60], look: [ 2.35, 2.95,  7.85], fov: 50, room: true },
+  { name: 'firePair',     subj: 'room', p: [ 2.60, 3.20,  8.20], look: [ 2.65, 2.60, 10.55], fov: 58, room: true },
+  { name: 'fireClose',    subj: 'room', p: [ 2.60, 3.00,  9.55], look: [ 2.65, 2.28, 10.58], fov: 45, room: true },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -1236,8 +1306,7 @@ window.DOOR_PANES = doorPanes;
 // group, two arm pivots, two leg pivots - and nothing ever turned them, so every figure was a statue
 // for the whole film. This turns them, driven by the shot's own time, and on the lines where a hand
 // does something the hand does it.
-const figures = () => [ASSETS.person_father, ASSETS.person_mother,
-                       window.HOUSE && window.HOUSE.dad, window.HOUSE && window.HOUSE.mum].filter(Boolean);
+const figures = () => SET_CAST.map(e => e.person).filter(Boolean);
 function poseFigures(t, sh) {
   const u = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
   figures().forEach((ch, i) => {
@@ -1264,21 +1333,11 @@ function poseFigures(t, sh) {
     }
     g.rotation.y = g.userData.baseRotY + Math.sin(t * 0.33 + ph) * 0.05;
   });
-  // a line where a hand does something specific: she closes the curtain, so her arm travels to it
-  // across the shot instead of the curtain closing by itself
-  if (sh && sh.line === 6 && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
-    // the cloth is in front of her, not beside her: an arm raised sideways is a wave, and the hand
-    // has to arrive at the cloth, so the shoulder swings the arm forward and the elbow-side lifts
-    const e = u * u * (3 - 2 * u);
-    // the arm on the camera's side of her, or the reach happens behind her own body and the shot
-    // is a woman standing near some cloth
-    const a = window.HOUSE.mum.arms[0];
-    a.rotation.x = -1.42 * e;
-    a.rotation.z = 0.10 + 0.30 * e;
-    const b = window.HOUSE.mum.arms[1];
-    b.rotation.x = -0.20 * e;
-    b.rotation.z = -0.10 - 0.06 * e;
-  }
+  // a seated figure keeps its legs: the walk-in-place below is for a man standing, and it un-sits
+  // anyone in a chair by putting their legs back under them
+  figures().forEach((ch) => { if (ch && ch.group && ch.group.userData.seated && ch.legs) {
+    ch.legs[0].rotation.x = -1.45; ch.legs[1].rotation.x = -1.45;
+    if (ch.knees) { ch.knees[0].rotation.x = 1.45; ch.knees[1].rotation.x = 1.45; } } });
 }
 
 function renderAt(t) {
@@ -1329,7 +1388,7 @@ function renderAt(t) {
     const st = sh && sh.state === 'curtainOpen' ? 'open'
              : sh && sh.state === 'curtainClosed' ? 'closed' : HOUSE_STATE;
     window.HOUSE.setCurtains(st);
-    if (window.HOUSE.stageCurtain) window.HOUSE.stageCurtain(rig.name === 'curtain' ? st : null);
+    if (window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);
   }
   const mir = rig.name === 'waterMirror';
   if (mir && !window.MIRROR) window.MIRROR = buildMirror();
@@ -1474,7 +1533,7 @@ let TL = null;
 // a check must be able to test the timeline it was given, not whichever one the page happened to
 // fetch: a preflight that measures a different cut than the one named is worse than no preflight
 window.__setTimeline = (o) => { TL = o; };
-fetch('/films/the-seventh-boat/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
+fetch('/films/the-fog/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
 
 // every render decides the people's visibility from the camera that is about to draw them: a
@@ -1601,7 +1660,7 @@ function buildMirror() {
 // by construction, so each group now says when it lands, and a watchdog names whatever is still out
 // after a minute. The check on the runner then reports a name instead of a clock.
 CP('reached loads');
-const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady };
+const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady, fogboat: fogBoatReady, crew: crewReady };
 const LOADED = new Set();
 // peopleReady is built synchronously and resolves to a plain value, not a promise, so calling .then on
 // it threw and killed the module body at this line - which is what the missing 'module end' checkpoint
@@ -1613,7 +1672,7 @@ setTimeout(() => {
   const pend = Object.keys(LOADS).filter(k => !LOADED.has(k));
   if (pend.length) console.log('STILL PENDING after 60s: ' + pend.join(','));
 }, 60000);
-Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady]).then((r) => {
+Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady, fogBoatReady, crewReady]).then((r) => {
   buildSternLamps();
   window.SUNKEN = buildSunkenTown();
   applyState();

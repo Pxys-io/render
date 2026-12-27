@@ -72,6 +72,18 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (rig.sunken) { S.scene.fog = new S.THREE.FogExp2(0x0b1c28, 0.030);
       S.scene.traverse(o => { if (o.userData && o.userData.moored !== undefined) o.visible = false; }); }
     else { S.scene.fog = null; }
+    // A STILL IS SHOT ON THE RIG IT NAMES. Without this the page does not know which set is being
+    // filmed, so a room rig draws no figures: the people's visibility is decided from the rig name.
+    window.__rigName = rig.name;
+    // the room has two stagings of the same pair - at the table and at the fire - and a still that
+    // does not stage them shoots whichever one the page was left in
+    if (window.HOUSE && window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);
+    // the room's light is a state and not a fixed rig: the same two men are lit by the window in the
+    // morning and by the fire at night, and the difference has to be the light, not the camera
+    if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = rig.day ? 2.5 : (rig.fire ? 5.0 : 14.0);
+    if (window.WINDOW_FILL) window.WINDOW_FILL.visible = !!rig.day;
+    if (window.FIRE_LIGHT) window.FIRE_LIGHT.visible = !!rig.fire;
+    if (window.FIRE_LIGHT) window.FIRE_LIGHT.intensity = rig.fire ? 26.0 : 0;
     c.fov = rig.fov; c.position.set(...rig.p); c.lookAt(new T3.Vector3(...rig.look));
     c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     if (window.CHAR_FILL) window.CHAR_FILL.position.copy(c.position);

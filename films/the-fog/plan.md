@@ -128,3 +128,36 @@ frame is brick. The verified mouth frame is from `p` -2.00, 2.20, 6.00 looking d
 1.60, -26.00 on fov 42: the fog is a flat grey band across the mouth, its top edge a clean straight line,
 blue sky above it, the boats in front and the water under. Both boat rigs now stand there, so a boat
 going into the fog is a boat seen small against the edge rather than a mast filling the frame.
+
+## The room, and the fire that is not there
+
+The queue says the house interior, the kitchen and the fire EXIST. The room does: four metres by three
+and a half, floor at the quay's own level, a window in the harbour wall, a kit table, kit chairs, a kit
+shelf and an oil lamp. The fire does not. There is no hearth, no grate, no flame and no log anywhere in
+this repo, and a fire built out of boxes and planes is a hand-modelled prop, which is the one thing I
+am not allowed to add. So the fire is LIGHT: a warm point source low between the two chairs, and the
+chairs drawn up to it. The film never needs to see the fire, only what it does to the two men and the
+room, and the last line is a man sitting with his father until the fog lifts.
+
+Two measurements that changed the set:
+
+- **The room has no wide two-shot.** Four metres by three and a half is a corridor with a table in it.
+  Every camera that tried to hold both men from the middle of the room put a body at the lens: at 2.2 m
+  on a 55 degree lens a man is two thirds of the frame. The pair shot is from the far corner,
+  `p` 0.62, 3.42, 11.18 looking at 2.20, 2.30, 9.05 on fov 62, and it holds the table, both men and the
+  window. It is a medium shot and that is what the room can give.
+- **A leg had no knee.** One box from hip to boot cannot sit: rotated at the hip it is a plank across
+  the table. `characters.js` now builds a thigh and a shin hinged at the knee, and `sit` folds both. It
+  changes nothing standing. And a seated body goes DOWN by `sitDrop`, not up: the group's origin is at
+  the feet, so the first version lifted every seated man a third of a metre off his chair.
+
+The pair is one set of two figures moved between two stagings - the table and the fire - rather than
+four figures of which two are always in the wrong place. A still now names its rig and stages the room,
+so a room still draws the men; before that, every room still was an empty room and I read it as a
+fault in the staging.
+
+## Still to do on this film
+
+The rest of the rigs the 92 shots need (the man in the boat off the mouth is built and unverified, the
+window and the door), the cutmap with beats 15, 16 and 17 as `again:`, the timeline, the voice mix and
+the render.

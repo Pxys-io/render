@@ -92,15 +92,25 @@ export function createCharacter(THREE, cfg = {}) {
   // ---- legs, pivoted at the hip so a walk is a rotation and not a re-model
   const hipY = LEG_H;
   const legs = [];
+  // A LEG HAS A KNEE. One box from hip to boot cannot sit down: rotated at the hip it is a plank
+  // sticking out horizontally, and a man at a table then has his legs through it. Two parts, hinged
+  // at the knee, is the difference between a figure that can be seated and one that cannot - and it
+  // changes nothing when he is standing, because a straight leg is a straight leg.
+  const THIGH = LEG_H * 0.52, SHIN = LEG_H - THIGH;
+  const knees = [];
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
     pivot.position.set(sgn * LEG_W * 0.62, hipY, 0);
-    pivot.add(box(LEG_W, LEG_H, LEG_D, legMat, 0, -LEG_H / 2, 0));
+    pivot.add(box(LEG_W, THIGH, LEG_D, legMat, 0, -THIGH / 2, 0));
+    const knee = new THREE.Group();
+    knee.position.set(0, -THIGH, 0);
+    knee.add(box(LEG_W * 0.94, SHIN, LEG_D * 0.94, legMat, 0, -SHIN / 2, 0));
     // a boot in leather, not a darker trouser: waist-to-floor was one column, and a figure needs a
     // stance. It is taller than an ankle and it stands proud of the trouser leg.
-    pivot.add(box(LEG_W * 1.12, 0.17 * k, LEG_D * 1.20, mat(0x3b2b1e, 0.85), 0, -LEG_H + 0.085 * k, 0.012 * k));
-    pivot.add(box(LEG_W * 1.16, 0.035 * k, LEG_D * 1.24, mat(0x120f0d, 0.9), 0, -LEG_H + 0.017 * k, 0.012 * k)); // sole
-    group.add(pivot); legs.push(pivot);
+    knee.add(box(LEG_W * 1.12, 0.17 * k, LEG_D * 1.20, mat(0x3b2b1e, 0.85), 0, -SHIN + 0.085 * k, 0.012 * k));
+    knee.add(box(LEG_W * 1.16, 0.035 * k, LEG_D * 1.24, mat(0x120f0d, 0.9), 0, -SHIN + 0.017 * k, 0.012 * k)); // sole
+    pivot.add(knee);
+    group.add(pivot); legs.push(pivot); knees.push(knee);
   }
 
   // ---- torso
@@ -320,6 +330,7 @@ export function createCharacter(THREE, cfg = {}) {
     const [l, r] = arms;
     l.rotation.set(0, 0, 0.10); r.rotation.set(0, 0, -0.10);
     legs[0].rotation.set(0, 0, 0); legs[1].rotation.set(0, 0, 0);
+    knees[0].rotation.set(0, 0, 0); knees[1].rotation.set(0, 0, 0);
     if (name === 'oar') {           // one hand out in front, gripping an oar
       r.rotation.set(-1.15, 0, -0.18);
       l.rotation.set(-0.55, 0, 0.30);
@@ -327,14 +338,21 @@ export function createCharacter(THREE, cfg = {}) {
     } else if (name === 'raised') { // a hand up: the wave, the greeting, the last look
       r.rotation.set(0, 0, -2.55);
       l.rotation.set(0, 0, 0.12);
+    } else if (name === 'sit') {    // seated: thighs forward, shins down, forearms on the table
+      legs[0].rotation.x = -1.45; legs[1].rotation.x = -1.45;
+      knees[0].rotation.x = 1.45; knees[1].rotation.x = 1.45;
+      l.rotation.set(-0.62, 0, 0.16); r.rotation.set(-0.62, 0, -0.16);
     }
   }
   setPose(c.pose);
 
   return {
-    group, head, torso, arms, legs,
+    group, head, torso, arms, legs, knees,
     setFace: drawFace,
     setPose,
+    // how far a seated body drops from standing: the hip is at LEG_H and a chair seat is 45 cm, so a
+    // caller that puts a figure on a chair puts it down by this and its feet stay on the floor
+    sitDrop: Math.max(0, hipY - 0.45 * k),
     config: c
   };
 }
