@@ -1,0 +1,10 @@
+{
+  "page": "films/the-fog/index.html",
+  "timeline": "films/the-fog/timeline.json",
+  "voice_lines": "films/the-fog/voice_mix.wav",
+  "voice_mix": "films/the-fog/voice_mix.wav",
+  "captions": "films/the-fog/the-fog.ass",
+  "output": "the-fog.mp4",
+  "caption_at": 6.0,
+  "audio": "voice"
+}

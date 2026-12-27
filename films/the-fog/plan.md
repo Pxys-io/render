@@ -301,3 +301,14 @@ Gate state at 70c2bfc, four slices: mouth (0-32) clean, harbour (31-64) clean af
 eight rigs in thirteen seconds cannot avoid a repeat, so line 27 is a held fire wide instead of two
 shots, and the room is now eight shots on eight rigs. Line 27 had an `again: 26`, and `again` copies the
 source's `hold` as well as its rigs, so a hold written on the line was overwritten by the line it copied.
+
+## The voice, mastered to the timeline
+
+`voice_mix.wav`: mono, 48 kHz, 140.400 s, exactly the timeline's duration, -22.4 LUFS integrated and a
+-0.6 dBFS sample peak. Same treatment as the delivered films: the take is resampled and trimmed to the
+timeline with silence at the tail (the take runs 140.32 s against a 140.4 s picture) and nothing else is
+done to it. The fish's mix measures -22.1 LUFS against its take's -22.0, so there is no gain stage
+between a take and a mix in this repo. No captions are burned; the user sets his own.
+
+`render.json` names the page, the timeline, the mix, the caption file and the output, the same shape as
+the four delivered films.
