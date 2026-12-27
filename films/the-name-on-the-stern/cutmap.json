@@ -314,5 +314,15 @@
    "move": "pull",
    "state": "mary"
   }
- ]
+ ],
+ "push_by_rig": {
+  "nameWide": 0.59,
+  "slipLow": 0.47,
+  "slipScrape": 0.35,
+  "nameMid": 0.26,
+  "slipLetters": 0.22,
+  "slipWaterline": 0.21,
+  "nameThree": 0.14,
+  "nameOne": 0.1
+ }
 }

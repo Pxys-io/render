@@ -2408,7 +2408,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "push": 0.6,
+   "push": 0.59,
    "state": "mary"
   },
   {
@@ -2423,7 +2423,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "push": -0.6,
+   "push": -0.47,
    "state": "mary"
   },
   {
@@ -2438,7 +2438,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.14,
    "state": "mary"
   },
   {
@@ -2453,7 +2453,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.26,
    "state": "mary"
   },
   {
@@ -2580,7 +2580,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.47,
    "state": "mary"
   },
   {
@@ -2595,7 +2595,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.59,
    "state": "mary"
   },
   {
@@ -2610,7 +2610,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.26,
    "state": "mary"
   },
   {
@@ -2625,7 +2625,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.14,
    "state": "mary"
   },
   {
@@ -2640,7 +2640,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.1,
    "state": "mary"
   },
   {
@@ -2655,7 +2655,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.59,
    "state": "mary"
   },
   {
@@ -2670,7 +2670,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.14,
    "state": "mary"
   },
   {
@@ -2685,7 +2685,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.1,
    "state": "mary"
   },
   {
@@ -2700,7 +2700,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.14,
    "state": "sea"
   },
   {
@@ -2715,7 +2715,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.26,
    "state": "sea"
   },
   {
@@ -2730,7 +2730,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.59,
    "state": "sea"
   },
   {
@@ -2793,7 +2793,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.59,
    "state": "sea"
   },
   {
@@ -3112,7 +3112,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.47,
    "state": "sea"
   },
   {
@@ -3127,7 +3127,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.59,
    "state": "sea"
   },
   {
@@ -3142,7 +3142,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.35,
    "state": "sea"
   },
   {
@@ -3157,7 +3157,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.22,
    "state": "sea"
   },
   {
@@ -3172,7 +3172,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.14,
    "state": "peel"
   },
   {
@@ -3187,7 +3187,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.1,
    "state": "peel"
   },
   {
@@ -3202,7 +3202,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.22,
    "state": "peel"
   },
   {
@@ -3217,7 +3217,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.59,
    "state": "peel"
   },
   {
@@ -3232,7 +3232,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.14,
    "state": "peel"
   },
   {
@@ -3247,7 +3247,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.1,
    "state": "peel"
   },
   {
@@ -3262,7 +3262,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.59,
    "state": "peel"
   },
   {
@@ -3277,7 +3277,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.26,
    "state": "peel"
   },
   {
@@ -3292,7 +3292,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.59,
    "state": "peel"
   },
   {
@@ -3307,7 +3307,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.35,
    "state": "peel"
   },
   {
@@ -3322,7 +3322,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.47,
    "state": "peel"
   },
   {
@@ -3337,7 +3337,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.35,
    "state": "peel"
   },
   {
@@ -3352,7 +3352,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.22,
    "state": "peel"
   },
   {
@@ -3367,7 +3367,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.21,
    "state": "peel"
   },
   {
@@ -3414,7 +3414,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.14,
    "state": "peel"
   },
   {
@@ -3445,7 +3445,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.1,
    "state": "mary"
   },
   {
@@ -3460,7 +3460,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.14,
    "state": "mary"
   },
   {
@@ -3475,7 +3475,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": -0.6,
+   "push": -0.26,
    "state": "mary"
   },
   {
@@ -3490,7 +3490,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "push": 0.6,
+   "push": 0.59,
    "state": "mary"
   },
   {
@@ -3505,7 +3505,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.26,
    "state": "sea"
   },
   {
@@ -3520,7 +3520,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.14,
    "state": "sea"
   },
   {
@@ -3535,7 +3535,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.59,
    "state": "sea"
   },
   {
@@ -3550,7 +3550,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.26,
    "state": "mary"
   },
   {
@@ -3565,7 +3565,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.59,
    "state": "mary"
   }
  ]

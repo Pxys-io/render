@@ -48,7 +48,12 @@ const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium'
 // STATE_RIGS, a shot that carries a state is pinned to one of those rigs, taken from the line's own
 // list so the line still chooses its distance.
 const STATE_RIGS = (process.env.STATE_RIGS ?? '').split(',').filter(Boolean);
+// A DOLLY IS A SHARE OF THE DISTANCE, NOT A FIXED HALF METRE. On her band the rigs stand 0.6 m to
+// 3.7 m from the transom, and a fixed 0.6 m push on the 0.6 m rig is the whole frame going into the
+// wood. The film states the distance each rig stands at and the move is 16% of it.
+const PUSH_BY_RIG = {};   // filled from the cut map's push_by_rig, in metres
 const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
+for (const [k, v] of Object.entries(map.push_by_rig || {})) PUSH_BY_RIG[k] = v;
 // the rigs' own lenses, so a per-shot variation is a variation around the rig rather than a guess
 const RIG_FOV = { harbourWide: 38, boatLine: 32, quayLamp: 36, quayMedium: 40, houseIn: 55, houseOut: 52, figureTest: 46,
   harbourLow: 44, boatStern: 36, townFront: 40, quayRun: 40 };
@@ -127,7 +132,7 @@ for (const L of starts.lines) {
     if (stateShot && rig === lastShotRig) rig = pool[(pool.indexOf(rig) + 1) % pool.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
                  rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
-                 push: stateShot ? (globalShot % 2 ? 0.6 : -0.6) : undefined,
+                 push: stateShot ? (PUSH_BY_RIG[rig] !== undefined ? (globalShot % 2 ? 1 : -1) * PUSH_BY_RIG[rig] : (globalShot % 2 ? 0.6 : -0.6)) : undefined,
                  // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
                  // for the rest of the cut: they carry the film's own key light, and only they do
                  state: m.state || null });
