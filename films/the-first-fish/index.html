@@ -68,6 +68,20 @@ const skyTex = tex(64, 512, (g, w, h) => {
   grad.addColorStop(1.00, '#2a2a2e');
   g.fillStyle = grad; g.fillRect(0, 0, w, h);
 });
+// THE DAY SKY. A dusk gradient multiplied by a pale colour is still a dusk gradient - setting
+// sky.material.color was a value that changed in the code and nothing in the picture, which is how
+// the harbour at 'day' still read as night. Day is its own texture, and the environment map is
+// rebuilt from it, because the water takes its brightness from the env and not from the lamps.
+const skyDayTex = tex(64, 512, (g, w, h) => {
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0.00, '#7d9db5');
+  grad.addColorStop(0.42, '#a8c0cf');
+  grad.addColorStop(0.62, '#c9d6da');
+  grad.addColorStop(0.74, '#dcdcd2');
+  grad.addColorStop(0.82, '#e9e3d5');
+  grad.addColorStop(1.00, '#8f9294');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+});
 const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 24),
   new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, depthWrite: false }));
 sky.name = 'sky';
@@ -76,11 +90,15 @@ scene.add(sky);
 // puts a horizon line on a wet hull. Without it every surface in this scene is a matte card.
 {
   const pm = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  const envSphere = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24),
-    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide }));
-  envScene.add(envSphere);
-  scene.environment = pm.fromScene(envScene, 0.04).texture;
+  const envFor = (t) => {
+    const envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24),
+      new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide })));
+    return pm.fromScene(envScene, 0.04).texture;
+  };
+  window.ENV_DUSK = envFor(skyTex);
+  window.ENV_DAY = envFor(skyDayTex);
+  scene.environment = window.ENV_DUSK;
   pm.dispose();
 }
 
@@ -211,6 +229,7 @@ const STERN = [];
     new THREE.MeshBasicMaterial({ color: 0xffe6bf }));
   glass.position.set(-1.4, 5.70, 2.5); scene.add(glass);
   const glow = glowSprite(1.6); glow.position.set(-1.4, 5.70, 2.5); scene.add(glow);
+  window.QUAY_GLASS = glass; window.QUAY_GLOW = glow;   // a lit lamp in daylight is a mistake you can see
   // A downward cone, not a bare omni. An omni at 26 candela put a white hole in any sail within
   // three metres of it; a harbour lamp throws its light at the stone, and a sail above it keeps
   // its weave. Measured after the change: the sail's brightest pixel drops from 255 (clipped) to
@@ -1479,7 +1498,7 @@ function renderAt(t) {
   if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
   // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
   // shot the lamp comes down and the tin's own light carries it.
-  if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = tinShot ? 1.2 : 58;
+  if (window.QUAY_LAMP && !IS_DAY) window.QUAY_LAMP.intensity = tinShot ? 1.2 : 58;
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
@@ -1571,7 +1590,7 @@ function renderAt(t) {
   if (STERN.length) {
     const n = STERN.length;
     STERN.forEach((st, i) => {
-      const out = st.forcedOut || (sh && sh.line === 21 && u >= 0.06 + 0.80 * (i / Math.max(1, n - 1)));
+      const out = IS_DAY || st.forcedOut || (sh && sh.line === 21 && u >= 0.06 + 0.80 * (i / Math.max(1, n - 1)));
       if (st.light) st.light.visible = !out;
       if (st.obj) st.obj.visible = !out;
       if (st.glow) st.glow.visible = !out;
@@ -1622,7 +1641,8 @@ function buildSternLamps() {
 // One page, several hours of the day. A state is a flag on the page and a value a shot can carry,
 // not a second page: dusk is the default, night is the same harbour with the sky down and the lamps
 // carrying the picture, and six lamps is the night with one stern lamp out.
-const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
+const STATE = new URLSearchParams(location.search).get('state') || 'day';   // this film is the day film
+let IS_DAY = false;   // set by applyState, so a per-frame lamp rule can respect it
 // ABSOLUTE, NOT ACCUMULATING. This used to multiply the stern lamps by 1.5 every time it ran, which is
 // fine for a page flag set once at load and fatal for a state a shot carries, because renderAt runs it
 // once per frame and the lamps would climb until the harbour was white. Every value below is set, not
@@ -1635,9 +1655,11 @@ function applyState(name = STATE) {
   // flat, overcast-but-open morning: high ambient, a hard sun, pale water, no stern lamps, and the
   // exposure pulled back so the stone does not blow out.
   const day = name === 'day';
+  IS_DAY = day;
   if (day) {
-    if (sky.material) sky.material.color.setHex(0xcfdde6);
+    if (sky.material) { sky.material.map = skyDayTex; sky.material.color.setHex(0xffffff); sky.material.needsUpdate = true; }
     scene.background.setHex(0x9fb8c8);
+    if (window.ENV_DAY) scene.environment = window.ENV_DAY;
     dusk.intensity = 2.60;
     townFill.intensity = 2.10;
     edgeFill.intensity = 1.00;
@@ -1646,8 +1668,18 @@ function applyState(name = STATE) {
     waterMat.color.setHex(0x3c5a66);
     waterMat.needsUpdate = true;
     for (const st of STERN) if (st.light) st.light.intensity = 0;
+    // no lamp is lit in the morning: the quay lamp, its glass and its glow all go out
+    if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = 0;
+    if (window.QUAY_GLASS) window.QUAY_GLASS.visible = false;
+    if (window.QUAY_GLOW) window.QUAY_GLOW.visible = false;
     return;
   }
+  // anything that is not day gets the dusk sky and the dusk environment back, or one day shot
+  // would leave the whole film in daylight
+  if (sky.material) { sky.material.map = skyTex; sky.material.color.setHex(0xffffff); sky.material.needsUpdate = true; }
+  if (window.ENV_DUSK) scene.environment = window.ENV_DUSK;
+  if (window.QUAY_GLASS) window.QUAY_GLASS.visible = true;
+  if (window.QUAY_GLOW) window.QUAY_GLOW.visible = true;
   const night = name === 'night' || name === 'tin';
   if (sky.material) sky.material.color.setHex(night ? 0x1a2436 : 0xffffff);
   scene.background.setHex(night ? 0x060a12 : 0x22304a);

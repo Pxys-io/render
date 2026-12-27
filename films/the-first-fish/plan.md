@@ -92,3 +92,27 @@ Fixed in the block itself: a pull now recedes, and the span is capped at 1.4 x t
 aim point, so the closest approach stays a quarter of the way out. Recomputed over all three cuts:
 0 wrong-direction moves, 0 crossings, closest approach 0.25 m here, 1.75 m in the tow, 1.43 m in the
 seventh boat.
+
+## The day state that was dusk with the lights turned up
+
+Found while opening THE NAME ON THE STERN, which needs the same state. Shooting the harbour from this
+film's own rigs at `day` still came out as night: dark navy sky, the quay lamp lit with its glow.
+
+The day branch set `sky.material.color` to a pale tint, but the sky is a canvas gradient texture with
+a basic material, and a colour multiplies the map. A dusk gradient multiplied by 0.8 is a dusk
+gradient. The environment map, which is what makes the water read as water, was built once from the
+same dusk texture and never changed, and nothing in the day branch touched the quay lamp, its glass
+or its glow.
+
+Measured on the harbour from this film's own rigs, before and after (mean of the whole frame):
+harbourWide 37.6 -> 116.2, boatLine 81.4 -> 166.8, quayMedium 42.9 -> 92.4, townFront 42.9 -> 121.0.
+
+Now: day has its own sky texture and its own environment, both built once at load and swapped by
+reference (applyState runs every frame, so it cannot build anything); the quay lamp's light, glass and
+glow go out; the stern lanterns are forced out in day, including against the line-21 rule that
+otherwise relights them per frame; and any state that is not day puts the dusk sky and dusk
+environment back, so one day shot cannot leave the film in daylight.
+
+The page's default state is now `day`, because this is the day film: the cutmap carries no per-shot
+state and the page's STATE was `dusk`, so the first render was about to come out in dusk while every
+prop had been judged in day.
