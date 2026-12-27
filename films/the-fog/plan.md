@@ -255,3 +255,15 @@ Getting there took three passes, each one removing something that was in the way
 
 One repeat still sits inside the gate's twelve seconds - kitchenPair at 11.5 s - and the gate measures
 picture distance rather than rig identity, so it may pass. It has not been run.
+
+## Two things about the room, measured through the cut
+
+- **The daylight fill was over the table.** At 1.70 m above the floor and 0.35 m inside the room it sat
+  a metre above a 76 cm table: the table measured 162 mean and blew to white in every morning shot. It
+  stands in the window opening now, at 1.95 m and 0.05 m outside the wall, at half the intensity. The
+  same frame measures 122.7.
+- **The insert aimed at nothing.** A rig added to give the room enough views was pointed between the two
+  men, and the shot was a photograph of a table top. It is aimed at the father's hands now. It still
+  does not have hands in it: a seated figure's arms are folded forward at chest height by the `sit`
+  pose, so they hang above the cloth rather than resting on it. The pose needs the forearms down. That
+  is the next thing to fix in the room, and it is the shot the line's decision happens in.

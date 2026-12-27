@@ -875,8 +875,11 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   window.LAMP_LIGHT = lampLight;
   // DAYLIGHT IS A STATE. The lamp is the room's night light; in the morning the room is lit by the
   // window, and a kitchen at breakfast lit by an oil lamp is a kitchen at night.
-  const windowFill = new THREE.PointLight(0xdfe8f0, 26.0, 9.0, 1.5);
-  windowFill.position.set(2.40, H.floorY + 1.70, z0 + 0.35);
+  // IN THE WINDOW, NOT OVER THE TABLE. At 1.70 m above the floor and 0.35 m inside the room the fill
+  // sat directly above the table top, a metre from it: the table measured 162 mean and blew to white
+  // in every morning shot. It stands in the window opening now, higher and further back, and weaker.
+  const windowFill = new THREE.PointLight(0xdfe8f0, 13.0, 9.0, 1.5);
+  windowFill.position.set(2.40, H.floorY + 1.95, z0 - 0.05);
   windowFill.visible = false;
   scene.add(windowFill);
   window.WINDOW_FILL = windowFill;
@@ -1118,7 +1121,9 @@ const RIGS = [
   // and the room needs more than five views for the same reason the mouth did: fifteen shots in one
   // four-metre room at a second and a half each is eight distinct framings or a repeat inside the gate
   { name: 'kitchenDoor',  subj: 'room', p: [ 4.15, 3.25, 10.20], look: [ 1.60, 2.45,  9.20], fov: 58, room: true },
-  { name: 'tableTop',     subj: 'room', p: [ 3.00, 2.95, 10.05], look: [ 1.95, 2.10,  8.90], fov: 46, room: true },
+  // an insert, not a table: aimed at the father's hands on the cloth, which is where the line's decision
+  // happens. Aimed between the two men it was a photograph of a table top and nothing else.
+  { name: 'tableTop',     subj: 'room', p: [ 2.75, 2.90,  9.75], look: [ 1.75, 2.36,  9.05], fov: 40, room: true },
   { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
 ];
 
