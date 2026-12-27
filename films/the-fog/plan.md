@@ -102,3 +102,21 @@ and hoping they match.
 single config used in both halves of the film. The son has two entries, `fog_son_9` and `fog_son_50`, and
 the difference between him at nine and at fifty is the film's clock. If the two halves of the father were
 two sets of numbers typed twice they would drift; as one entry they cannot.
+
+## The fog only reads from far enough back, and the boats hide it from close in
+
+Two measurements, both from stills of the wall switched on:
+
+- From the quay at `p` -2.00, 2.20, 6.00 looking at -1.00, 1.50, -27.00 on **fov 40**, the fog is a flat
+  grey band across the mouth with a clean straight top edge and blue sky above it, boats in front. That
+  is the frame the film opens on.
+- From the water 17 m off the wall, its top is 6.6 m above the camera and 21 degrees up against a 17
+  degree half-frame: the fog fills everything above the waterline and there is no edge in the shot at
+  all. So no rig in this film may stand on the water near the mouth; the edge is a thing you see from
+  the quay.
+- From the quay at the same distance on **fov 34**, the wall is in frame but the boats' masts fill the
+  top of the picture and the edge is behind them. The mouth wants a wide lens and small boats, and a
+  boat going into the fog has to be a small boat a long way off, not a big one near the camera.
+
+So the fog rigs are: `mouthWall` (verified), `mouthEdge`, `quayWatch`, and two boat rigs that still need
+re-aiming to a wide lens from the quay with the boat small against the edge.

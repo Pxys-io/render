@@ -987,6 +987,18 @@ const RIGS = [
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
   { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
   { name: 'aerialRoofs', subj: 'air',    p: [ -7.00, 12.0,  -2.0], look: [ 2.00, 1.50,  5.00], fov: 40 },
+  // THE FOG'S OWN VIEWS. This film is one object seen from different distances: the wall at the mouth,
+  // and what comes out of it. Nothing here looks at the inside of the fog, and no camera crosses the
+  // edge - the queue is explicit that there is no shot inside it and nothing moving in it.
+  { name: 'mouthWall',   subj: 'fog', p: [-2.00, 2.20,   6.00], look: [-1.00, 1.50, -27.00], fov: 40 },
+  { name: 'mouthEdge',   subj: 'fog', p: [-3.00, 1.60, -14.00], look: [-1.50, 1.60, -27.00], fov: 36 },
+  // FROM THE QUAY, NOT FROM THE WATER. Standing on the water 17 m off the wall, its top is 6.6 m above
+  // the camera and 21 degrees up against a 17 degree half-frame: the fog fills everything above the
+  // waterline and there is no edge in the shot at all, which is the one thing the film is about. Both
+  // of these stand back on the quay instead, where the edge is in frame and a boat has somewhere to go.
+  { name: 'boatIntoFog', subj: 'fog', p: [-6.00, 2.60,   8.00], look: [-2.00, 1.60, -26.00], fov: 34 },
+  { name: 'outOfFog',    subj: 'fog', p: [-6.00, 2.30,   6.00], look: [-2.20, 1.55, -25.00], fov: 26 },
+  { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
