@@ -644,7 +644,11 @@ function updatePeople() {
   // pair would stand in the water outside the house.
   const rigNow = (window.__rigName || '');
   const rig = RIGS.find(r => r.name === rigNow) || {};
-  const onSet = rig.subj === 'room' ? 'room' : (rig.subj === 'crew' ? 'boat' : 'quay');
+  // A STILL SHOOTS THE SET IT NAMES. The harness shoots rigs that are not in this list - a new framing
+  // being tried out - and a rig the list does not know has no set, so the room drew no men at all and
+  // a test frame of the table was a photograph of an empty room.
+  const subj = window.__rigSubj || rig.subj;
+  const onSet = subj === 'room' ? 'room' : (subj === 'crew' ? 'boat' : 'quay');
   const d = cam.position.distanceTo(PEOPLE_FOCUS);
   for (const e of SET_CAST) {
     if (!e.person || !e.person.group) continue;
@@ -663,10 +667,11 @@ function updatePeople() {
   // AND THE MOORED HULL'S LAMP IS AT THE CAMERA'S SHOULDER ON THE MOUTH RIGS. The mouth is shot from
   // the quay's edge beside her, so her stern lantern hung across the opening frame at a metre and a
   // half: a brass lamp the size of the picture with the fog behind it. The hull stays, the lamp does not.
-  if (rig.subj === 'fog' && ASSETS.ship && ASSETS.ship.userData.stern)
+  if (subj === 'fog' && ASSETS.ship && ASSETS.ship.userData.stern)
     for (const o of ASSETS.ship.userData.stern) o.visible = false;
 }
 setInterval(updatePeople, 100);
+window.updatePeople = updatePeople;   // a still renders synchronously: it cannot wait for the tick
 
 // ---------------------------------------------------------------- the house interior
 // Lines 6 and 20: she closes the curtains on the harbour side, he keeps them open. One location,
@@ -1123,7 +1128,7 @@ const RIGS = [
   { name: 'kitchenDoor',  subj: 'room', p: [ 4.15, 3.25, 10.20], look: [ 1.60, 2.45,  9.20], fov: 58, room: true },
   // an insert, not a table: aimed at the father's hands on the cloth, which is where the line's decision
   // happens. Aimed between the two men it was a photograph of a table top and nothing else.
-  { name: 'tableTop',     subj: 'room', p: [ 2.75, 2.90,  9.75], look: [ 1.75, 2.36,  9.05], fov: 40, room: true },
+  { name: 'tableTop',     subj: 'room', p: [ 3.10, 3.10, 10.75], look: [ 1.40, 2.30,  9.00], fov: 44, room: true },
   { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
 ];
 

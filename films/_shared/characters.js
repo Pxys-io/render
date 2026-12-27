@@ -189,6 +189,7 @@ export function createCharacter(THREE, cfg = {}) {
   // ---- arms, pivoted at the shoulder
   const shoulderY = hipY + TORSO_H * 0.92;
   const arms = [];
+  const forearms = [];
   for (const sgn of [-1, 1]) {
     const pivot = new THREE.Group();
     // the garment's own half-width decides where the shoulder is: an arm inside the garment is not
@@ -215,7 +216,7 @@ export function createCharacter(THREE, cfg = {}) {
     fore.add(box(ARM_W * 0.93, foreH, ARM_D * 0.93, foreMat, 0, -foreH / 2, 0));
     fore.add(box(ARM_W * 1.04, 0.045 * k, ARM_D * 1.04, cloth2Mat, 0, -foreH + 0.022 * k, 0));      // cuff
     fore.add(box(ARM_W * 0.88, handH, ARM_D * 0.88, skinMat, 0, -foreH - handH / 2 + 0.004, 0));    // hand
-    pivot.add(fore);
+    pivot.add(fore); forearms.push(fore);
     group.add(pivot); arms.push(pivot);
   }
 
@@ -338,16 +339,25 @@ export function createCharacter(THREE, cfg = {}) {
     } else if (name === 'raised') { // a hand up: the wave, the greeting, the last look
       r.rotation.set(0, 0, -2.55);
       l.rotation.set(0, 0, 0.12);
-    } else if (name === 'sit') {    // seated: thighs forward, shins down, forearms on the table
+    } else if (name === 'sit') {    // seated: thighs forward, shins down, hands on the table
       legs[0].rotation.x = -1.45; legs[1].rotation.x = -1.45;
       knees[0].rotation.x = 1.45; knees[1].rotation.x = 1.45;
-      l.rotation.set(-0.62, 0, 0.16); r.rotation.set(-0.62, 0, -0.16);
+      // THE HANDS GO ON THE TABLE, NOT UNDER IT. A seated shoulder sits 0.21 m above a 76 cm table
+      // and the upper arm alone is 0.28 m, so an arm hung forward at 35 degrees puts the elbow at
+      // table height and the forearm, bent only 7 degrees, hangs to 0.47 m - under the cloth, where
+      // the table hides it and the insert shot is a photograph of wood. The elbow goes to the cloth
+      // and the forearm lies along it: the upper arm forward by 0.70 rad (0.277 * cos = 0.21, the
+      // drop to the table top) and the forearm bent the rest of the way to horizontal.
+      l.rotation.set(-0.70, 0, 0.20); r.rotation.set(-0.70, 0, -0.20);
+      const flat = -(Math.PI / 2) + 0.70;
+      forearms[0].rotation.x = flat; forearms[1].rotation.x = flat;
     }
+    if (name !== 'sit') { forearms[0].rotation.x = -0.13; forearms[1].rotation.x = -0.13; }
   }
   setPose(c.pose);
 
   return {
-    group, head, torso, arms, legs, knees,
+    group, head, torso, arms, legs, knees, forearms,
     setFace: drawFace,
     setPose,
     // how far a seated body drops from standing: the hip is at LEG_H and a chair seat is 45 cm, so a

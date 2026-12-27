@@ -75,6 +75,10 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     // A STILL IS SHOT ON THE RIG IT NAMES. Without this the page does not know which set is being
     // filmed, so a room rig draws no figures: the people's visibility is decided from the rig name.
     window.__rigName = rig.name;
+    window.__rigSubj = rig.subj || '';
+    // the people's visibility is on a 100 ms tick and a still renders now: a frame shot between two
+    // ticks draws whichever set the last tick chose
+    if (window.updatePeople) window.updatePeople();
     // the room has two stagings of the same pair - at the table and at the fire - and a still that
     // does not stage them shoots whichever one the page was left in
     if (window.HOUSE && window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);

@@ -262,8 +262,16 @@ picture distance rather than rig identity, so it may pass. It has not been run.
   a metre above a 76 cm table: the table measured 162 mean and blew to white in every morning shot. It
   stands in the window opening now, at 1.95 m and 0.05 m outside the wall, at half the intensity. The
   same frame measures 122.7.
-- **The insert aimed at nothing.** A rig added to give the room enough views was pointed between the two
-  men, and the shot was a photograph of a table top. It is aimed at the father's hands now. It still
-  does not have hands in it: a seated figure's arms are folded forward at chest height by the `sit`
-  pose, so they hang above the cloth rather than resting on it. The pose needs the forearms down. That
-  is the next thing to fix in the room, and it is the shot the line's decision happens in.
+- **The insert aimed at nothing, and had nothing to aim at.** A rig added to give the room enough views
+  was pointed between the two men, and the shot was a photograph of a table top. Two separate faults
+  behind it. The aim was between them, and the `sit` pose hung the hands 29 cm under the cloth: a
+  seated shoulder is 0.21 m above a 76 cm table and the upper arm alone is 0.28 m, so an arm forward at
+  35 degrees puts the elbow at table height and a forearm bent 7 degrees hangs to 0.47 m, where the
+  table hides it. The elbow now goes to the cloth and the forearm lies along it (upper arm 0.70 rad
+  forward, forearm bent the rest of the way to horizontal). Measured through the shot's own camera: the
+  father's hand at y 2.37, the table top at 2.36.
+- **And a still of the room drew no men at all.** The harness shoots framings that are not in the
+  page's rig list, and the people's visibility is decided from the rig name: a rig the list does not
+  know has no set, so the room's pair was hidden and I spent four frames reading a chair back as a
+  hand. The rig now carries its set through to the page (`__rigSubj`), and the visibility is run
+  before the render instead of on its 100 ms tick.
