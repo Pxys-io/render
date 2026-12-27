@@ -166,3 +166,15 @@ between them.
 Fitted, not sized by eye: a fixed letter step fitted SEA WITCH and ran MARY ELLEN off both ends of the
 band. The step now comes from the name's own length, 92% of the band across, and the cap height from
 whichever is smaller, half the band or the step.
+
+## How big her band is in frame, measured, and what that settles
+
+At the widest camera that fits her whole transom (`p` -10.35, `look` -6.29, fov 34), the band covers
+about 6.6% of frame height - 127 px of 1920. The name reads there, in all three states. The states do
+not all read there: `sea` reads, because the new name is what it shows. `peel` does not, because a
+strip of lifted paint and the cut letters under it are detail at 127 px, and two passes at it
+(pale board with blue cut letters, and blue on the dark board) were invisible at that size.
+
+So the wide beat holds her whole stern and her whole name, and every beat that shows the *change* has to
+be a close camera - a two or three letter crop, at a distance where one letter is a tenth of the frame.
+That is the letter-beat plan, and this is the measurement that requires it rather than a preference.
