@@ -161,3 +161,29 @@ fault in the staging.
 The rest of the rigs the 92 shots need (the man in the boat off the mouth is built and unverified, the
 window and the door), the cutmap with beats 15, 16 and 17 as `again:`, the timeline, the voice mix and
 the render.
+
+## The edge, corrected: it was a haze, and now it is a wall
+
+The fog wall's first gradient thinned to nothing at the top, on the reasoning that a hard line across
+the sky would look painted. It made a haze. Measured on a still from the quay, the band had no edge at
+all: the sky ran into it through forty rows of gradient, which is a fog bank and not the thing the queue
+asks for. The spec is a wall with a clean straight edge that does not move, so the density is now
+near-constant from the top row down and the card ends in a line. That is the film's opening image and it
+is the first version of it that exists.
+
+Two other things changed to get that frame:
+
+- **The mouth is shot from the edge of the quay.** From six metres back the coping is four and a half
+  metres ahead and sixty centimetres down, so half the frame is stone and the harbour is a strip above
+  it. From z 2.60 the stone is under the lens and the frame is water, hulls, the edge and the sky.
+- **The line of seven boats is not in this film.** Seven boats pulling out is the-seventh-boat's opening
+  image; this film's rule is that no boat leaves when the fog comes down. With them in, every view of
+  the mouth was a forest of rigging and the boat in the fog was one more hull in a row. They are hidden
+  for this film, and a per-render pass that turned every hull back on put them back in every frame until
+  it was told about it - which is why the first attempt at removing them changed the picture by nothing
+  at all.
+
+Still wrong: the boat that comes out of the fog is a clone of the same kit hull and stands at
+-6.50, -18.00, and in the crew frame the moored hull at the quay fills the picture and the fog boat is a
+small shape below it. The IMAGE line is not yet a shot: the boat needs to be the only thing on the water
+in that frame, which means the moored hull goes out of the crew rigs too.

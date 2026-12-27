@@ -308,12 +308,19 @@ const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then
 // with one man standing in her, and a man standing on the quay is not that shot.
 const fogBoatReady = shipReady.then(() => {
   if (!ASSETS.ship) return false;
+  // THE LINE OF SEVEN IS THE OTHER FILM. Seven boats pulling out is the-seventh-boat's opening image;
+  // this film's rule is that no boat leaves the harbour when the fog comes down, so the line is not in
+  // this film at all - and with it gone the mouth is water, one moored hull, one boat coming out of the
+  // edge, which is the picture the spec asks for. Measured: with the seven in, every view of the mouth
+  // was a forest of rigging and the boat in the fog was one more hull in a row.
+  for (const b of BOATS.slice(1)) { b.visible = false; b.userData.hidden = true; }
+  for (const sh of SHADOWS) if (sh.boat && sh.boat.userData.hidden) sh.mesh.visible = false;
   const B = ASSETS.ship.clone(true);
   B.scale.multiplyScalar(6.0 / 7.4);
   B.rotation.y = Math.PI / 2 + 0.10;
   B.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(B);
-  B.position.set(-2.10, -0.28 - bb.min.y, -21.50);
+  B.position.set(-6.50, -0.28 - bb.min.y, -18.00);
   B.name = 'fogBoat';
   scene.add(B);
   window.FOG_BOAT = B;
@@ -1047,7 +1054,7 @@ const RIGS = [
   // THE FOG'S OWN VIEWS. This film is one object seen from different distances: the wall at the mouth,
   // and what comes out of it. Nothing here looks at the inside of the fog, and no camera crosses the
   // edge - the queue is explicit that there is no shot inside it and nothing moving in it.
-  { name: 'mouthWall',   subj: 'fog', p: [-2.00, 2.20,   6.00], look: [-1.00, 1.50, -27.00], fov: 40 },
+  { name: 'mouthWall',   subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-1.40, 1.65, -27.00], fov: 40 },
   { name: 'mouthEdge',   subj: 'fog', p: [-3.00, 1.60, -14.00], look: [-1.50, 1.60, -27.00], fov: 36 },
   // FROM THE QUAY, NOT FROM THE WATER. Standing on the water 17 m off the wall, its top is 6.6 m above
   // the camera and 21 degrees up against a 17 degree half-frame: the fog fills everything above the
@@ -1055,14 +1062,14 @@ const RIGS = [
   // of these stand back on the quay instead, where the edge is in frame and a boat has somewhere to go.
   // and not at z 10 either: that stands inside the town's buildings and the frame is brick. The quay
   // this harbour is shot from is z 0 to 8, and the verified mouth frame came from z 6.
-  { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.20,   6.00], look: [-2.00, 1.60, -26.00], fov: 42 },
-  { name: 'outOfFog',    subj: 'fog', p: [-1.40, 2.10,   5.00], look: [-2.20, 1.55, -25.00], fov: 42 },
+  { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-2.00, 1.70, -26.00], fov: 42 },
+  { name: 'outOfFog',    subj: 'fog', p: [-1.40, 2.35,   2.80], look: [-2.20, 1.65, -25.00], fov: 42 },
   { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
   // THE MAN IN THE BOAT. The spec's IMAGE line is a boat coming out of the fog with one man standing
   // in her, and a man at twenty-seven metres is a hundred and fifty pixels tall - a figure, not a
   // lump - so this is a long lens from the quay on the one boat that stands off the mouth.
-  { name: 'boatCrew',    subj: 'crew', p: [-2.00, 2.20,   6.00], look: [-2.10, 1.35, -21.50], fov: 30 },
-  { name: 'boatCrewWide', subj: 'crew', p: [-2.00, 2.20,  6.00], look: [-2.10, 1.45, -23.00], fov: 42 },
+  { name: 'boatCrew',    subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-6.50, 1.55, -18.00], fov: 26 },
+  { name: 'boatCrewWide', subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-4.00, 1.60, -22.00], fov: 40 },
   // THE ROOM. The table is the film's whole second half: the same two men, the same question, three
   // times. The camera is the same camera each time and only the light changes, because the repetition
   // is the argument and a new angle would say it was a new scene.
@@ -1409,7 +1416,9 @@ function renderAt(t) {
   scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030)
             : (sh && sh.state === 'fog' ? new THREE.FogExp2(0x2b3a49, 0.030) : null);
   // and the boats are above the surface, so under it they are not in the shot at all
-  for (const b of BOATS) b.visible = !clear;
+  // and a boat this film has taken out of the harbour stays out: the line of seven belongs to the
+  // other film, and a per-render pass that turns every hull back on put it back in every frame
+  for (const b of BOATS) b.visible = !clear && !b.userData.hidden;
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
   curtainFill.visible = rig.name === 'curtain';
   const doorway = !!(sh && sh.state === 'doorway');
@@ -1555,12 +1564,14 @@ const FOGWALL = (() => {
   const c = document.createElement('canvas'); c.width = 8; c.height = 256;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 256);
-  // top of the card: the fog is thinning and the sky comes through
-  grad.addColorStop(0.00, 'rgba(158,168,176,0.00)');
-  grad.addColorStop(0.18, 'rgba(158,168,176,0.55)');
-  grad.addColorStop(0.45, 'rgba(168,177,184,0.93)');
-  grad.addColorStop(0.86, 'rgba(178,186,192,0.99)');
-  grad.addColorStop(1.00, 'rgba(186,193,198,1.00)');
+  // THE TOP OF THE CARD IS AN EDGE, NOT A FADE. The first version thinned to nothing at the top, on
+  // the reasoning that a hard line across the sky would look painted - and it made a haze, which is
+  // exactly what this fog is not. The queue is explicit: a wall with a clean straight edge that does
+  // not move. So the density is near-constant from the top row down, and the card ends in a line.
+  grad.addColorStop(0.00, 'rgba(152,161,169,0.90)');
+  grad.addColorStop(0.05, 'rgba(155,164,172,0.96)');
+  grad.addColorStop(0.50, 'rgba(166,175,183,0.98)');
+  grad.addColorStop(1.00, 'rgba(180,188,195,1.00)');
   g.fillStyle = grad; g.fillRect(0, 0, 8, 256);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   // TEN METRES HIGH, NOT THIRTY-FOUR. At 34 the top of the card was twenty-eight metres above the
