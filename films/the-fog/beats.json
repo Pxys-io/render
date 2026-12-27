@@ -1,0 +1,107 @@
+[
+ {
+  "beat": "fg_rule",
+  "dur": 8.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_go",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_sit",
+  "dur": 8.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "fg_wall",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_gone",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_found",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_years",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "fg_thomas",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_never",
+  "dur": 5.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_return",
+  "dur": 9.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_ask",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "fg_hands",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "fg_home",
+  "dur": 6.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_year",
+  "dur": 5.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_morning1",
+  "dur": 8.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_morning2",
+  "dur": 6.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_morning3",
+  "dur": 6.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_could",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "fg_fire",
+  "dur": 7.0,
+  "subject": "pt:0,0.9,0"
+ },
+ {
+  "beat": "fg_fog2",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "fg_last",
+  "dur": 6.0,
+  "subject": "narrator"
+ }
+]
