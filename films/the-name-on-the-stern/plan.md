@@ -304,3 +304,12 @@ against its own take's -22.0, so there is no gain stage between the take and the
 `render.json` names the page, the timeline, the mix, the caption file and the output, the same shape as
 the two delivered films. The caption file is named and does not exist yet, which is also true of the
 fish's, and that film rendered.
+
+## What is left, and what would not fit in a run
+
+The picture gate (`tools/cutgate.mjs`, one 216x384 frame per shot, dhash, consecutive pairs) was started
+on this cut and did not finish inside a run: page load alone is 90 s in this sandbox and it has to draw
+76 shots after that. It is the same gate the render runs, so nothing is being declared here that the
+gate has not said.
+
+Still to do: the gate, stills across the cut, the render tag, and then the judge on the encoded mp4.
