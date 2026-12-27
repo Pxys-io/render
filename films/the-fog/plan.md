@@ -275,3 +275,19 @@ picture distance rather than rig identity, so it may pass. It has not been run.
   know has no set, so the room's pair was hidden and I spent four frames reading a chair back as a
   hand. The rig now carries its set through to the page (`__rigSubj`), and the visibility is run
   before the render instead of on its 100 ms tick.
+
+## The picture gate, in slices
+
+94 shots do not fit in one gate run (it renders one frame per shot and the browser dies around 110 s),
+so the timeline is sliced with a one-shot overlap and the seam pair is checked by the neighbouring
+slice. First pass found three pairs inside 12 s:
+
+- **shot 15 mouthWall -> shot 19 mouthFar, 10.6.** mouthFar was mouthWall's camera with the lens opened
+  from 40 to 52. It is shot from the water now, low and to the west.
+- **shot 7 kitchenPair -> shot 9 kitchenWindow, 1.1.** The window rig stood 0.4 m from the pair rig and
+  looked the same way, so the two shots were the same photograph. The window rig is at the table, low,
+  looking up into the glass.
+- **shot 7 -> shot 15, both kitchenPair, distance 0.** Two shots of the same rig with the same picture
+  11.6 s apart. Not fixed: the builder picks the least recently used of the line's own rigs, and a line
+  that names one room rig gets it twice. The rule needs a floor - no rig inside 10 s - with the film's
+  other room rigs as the fallback.

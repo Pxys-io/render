@@ -1104,7 +1104,11 @@ const RIGS = [
   // are the same picture, and this film puts forty-three shots on one object: with six views of the
   // mouth the fog recurred every four seconds and the cut was refused before it was made. Six more
   // distances on the same wall, all from the near side of the edge.
-  { name: 'mouthFar',    subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-1.40, 1.65, -27.00], fov: 52 },
+  // MOUTH FAR IS NOT MOUTH WALL AT A LONGER LENS. It was the same camera with the fov opened from 40
+  // to 52, and the picture gate called it: 6.2 s apart, distance 10.6, the same wall in the same place.
+  // It is shot from the water now, low and off to the west, so the wall is met at eye level with the
+  // water in front of it and its eastern edge out of frame.
+  { name: 'mouthFar',    subj: 'fog', p: [-5.60, 1.30, -12.00], look: [-2.20, 1.75, -27.00], fov: 46 },
   { name: 'mouthNear',   subj: 'fog', p: [-4.20, 2.30,   1.80], look: [-2.60, 1.60, -27.00], fov: 44 },
   { name: 'edgeLow',     subj: 'fog', p: [-3.00, 1.95,   1.60], look: [-2.20, 1.45, -27.00], fov: 40 },
   { name: 'edgeHigh',    subj: 'fog', p: [-1.20, 3.60,   2.20], look: [-2.00, 2.10, -27.00], fov: 42 },
@@ -1120,7 +1124,10 @@ const RIGS = [
   // THE WINDOW HAS TO BE THE SHOT, NOT THE BACK OF SOMEBODY'S HEAD. From the right-hand corner the
   // line to the glass passes straight through the son standing at the table, and the frame was his
   // head with a window round it. From the left-hand corner the line passes between the two men.
-  { name: 'kitchenWindow',subj: 'room', p: [ 0.90, 3.30, 10.90], look: [ 2.40, 2.95,  7.85], fov: 50, room: true },
+  // THE WINDOW RIG WAS THE PAIR RIG. It stood 0.4 m from kitchenPair and looked the same way: the
+  // picture gate measured the two frames 1.1 apart, which is the same photograph. It is at the table
+  // now, low, looking up into the glass, so the window is the subject and the men are out of the line.
+  { name: 'kitchenWindow',subj: 'room', p: [ 1.55, 2.45,  9.80], look: [ 2.40, 3.10,  7.75], fov: 46, room: true },
   { name: 'firePair',     subj: 'room', p: [ 2.60, 3.20,  8.20], look: [ 2.65, 2.60, 10.55], fov: 58, room: true },
   { name: 'fireClose',    subj: 'room', p: [ 2.60, 3.00,  9.55], look: [ 2.65, 2.28, 10.58], fov: 45, room: true },
   // and the room needs more than five views for the same reason the mouth did: fifteen shots in one
