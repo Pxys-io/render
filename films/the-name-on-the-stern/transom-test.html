@@ -1,0 +1,157 @@
+<!doctype html><meta charset="utf-8"><title>the transom, paint over paint</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+// THE FRAME THIS FILM HANGS ON, ALONE, SO IT CAN BE JUDGED BEFORE ANYTHING IS BUILT ON IT.
+// A transom is a flat painted board: the wood, the paint, the old name cut into the wood, the new name
+// painted over it. Every one of those is a layer in a canvas, not a modelled object.
+const W = 2048, H = 512;                       // a transom about 2.4 m by 0.6 m
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+
+// ---- the board
+const wood = g.createLinearGradient(0, 0, 0, H);
+wood.addColorStop(0.00, '#6b5238'); wood.addColorStop(0.45, '#7a5f42'); wood.addColorStop(1.00, '#5d472f');
+g.fillStyle = wood; g.fillRect(0, 0, W, H);
+// grain: long, low-contrast, along the board
+for (let i = 0; i < 900; i++) {
+  const y = Math.random() * H;
+  g.strokeStyle = 'rgba(' + (30 + Math.random() * 60 | 0) + ',' + (20 + Math.random() * 40 | 0) + ',' + (10 + Math.random() * 25 | 0) + ',' + (0.05 + Math.random() * 0.10).toFixed(3) + ')';
+  g.lineWidth = 0.6 + Math.random() * 2.2;
+  g.beginPath(); g.moveTo(0, y);
+  for (let x = 0; x <= W; x += 64) g.lineTo(x, y + Math.sin(x * 0.004 + i) * 3.2);
+  g.stroke();
+}
+// the paint she was given at her launching: a dark blue-grey, worn thin in patches
+g.fillStyle = 'rgba(38,52,62,0.93)'; g.fillRect(0, 0, W, H);
+for (let i = 0; i < 240; i++) {                 // wear: the wood coming back through the paint
+  const x = Math.random() * W, y = Math.random() * H, r = 6 + Math.random() * 44;
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, 'rgba(122,95,66,' + (0.05 + Math.random() * 0.12).toFixed(3) + ')');
+  gr.addColorStop(1, 'rgba(122,95,66,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+}
+
+// ---- the letters
+// a chisel hand, not a font: each stroke is a straight cut with a slight lean, and the corners are
+// square because a chisel leaves a square corner
+function strokeLetter(ctx, ch, x, y, size, weight) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.lineWidth = weight; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+  ctx.beginPath();
+  const s = size, h = size * 0.72;
+  switch (ch) {
+    case 'A': ctx.moveTo(0, h); ctx.lineTo(s * 0.34, 0); ctx.lineTo(s * 0.68, h); ctx.moveTo(s * 0.14, h * 0.62); ctx.lineTo(s * 0.54, h * 0.62); break;
+    case 'E': ctx.moveTo(s * 0.62, 0); ctx.lineTo(0, 0); ctx.lineTo(0, h); ctx.lineTo(s * 0.62, h); ctx.moveTo(0, h * 0.5); ctx.lineTo(s * 0.48, h * 0.5); break;
+    case 'H': ctx.moveTo(0, 0); ctx.lineTo(0, h); ctx.moveTo(s * 0.62, 0); ctx.lineTo(s * 0.62, h); ctx.moveTo(0, h * 0.5); ctx.lineTo(s * 0.62, h * 0.5); break;
+    case 'I': ctx.moveTo(s * 0.3, 0); ctx.lineTo(s * 0.3, h); break;
+    case 'L': ctx.moveTo(0, 0); ctx.lineTo(0, h); ctx.lineTo(s * 0.58, h); break;
+    case 'M': ctx.moveTo(0, h); ctx.lineTo(0, 0); ctx.lineTo(s * 0.36, h * 0.62); ctx.lineTo(s * 0.72, 0); ctx.lineTo(s * 0.72, h); break;
+    case 'N': ctx.moveTo(0, h); ctx.lineTo(0, 0); ctx.lineTo(s * 0.64, h); ctx.lineTo(s * 0.64, 0); break;
+    case 'R': ctx.moveTo(0, h); ctx.lineTo(0, 0); ctx.lineTo(s * 0.46, 0); ctx.lineTo(s * 0.58, h * 0.2); ctx.lineTo(s * 0.44, h * 0.46); ctx.lineTo(0, h * 0.46); ctx.moveTo(s * 0.40, h * 0.46); ctx.lineTo(s * 0.62, h); break;
+    case 'S': ctx.moveTo(s * 0.62, h * 0.06); ctx.lineTo(s * 0.16, 0); ctx.lineTo(0, h * 0.26); ctx.lineTo(s * 0.5, h * 0.52); ctx.lineTo(s * 0.64, h * 0.78); ctx.lineTo(s * 0.34, h); ctx.lineTo(0, h * 0.9); break;
+    case 'T': ctx.moveTo(0, 0); ctx.lineTo(s * 0.66, 0); ctx.moveTo(s * 0.33, 0); ctx.lineTo(s * 0.33, h); break;
+    case 'W': ctx.moveTo(0, 0); ctx.lineTo(s * 0.20, h); ctx.lineTo(s * 0.38, h * 0.34); ctx.lineTo(s * 0.56, h); ctx.lineTo(s * 0.76, 0); break;
+    case 'Y': ctx.moveTo(0, 0); ctx.lineTo(s * 0.33, h * 0.52); ctx.lineTo(s * 0.66, 0); ctx.moveTo(s * 0.33, h * 0.52); ctx.lineTo(s * 0.33, h); break;
+    case ' ': break;
+  }
+  ctx.stroke(); ctx.restore();
+}
+function drawName(ctx, text, cx, cy, size, weight, step, fill) {
+  let x = cx - (text.length * step) / 2;
+  for (const ch of text) { if (fill) fill(ctx, ch, x, cy, size, weight); else strokeLetter(ctx, ch, x, cy, size, weight); x += step; }
+  return x;
+}
+
+// ---- layer 1: the old name, CUT INTO THE WOOD. A channel: a dark upper wall, the pale wood in the
+// bottom of the cut, and a lit lower lip. The paint film sits inside it, so the letters never vanish.
+const CUT_Y = H * 0.40, CUT_SIZE = 132, CUT_STEP = 128;
+function cutName(ctx) {
+  // the channel walls first, offset, then the bottom of the cut
+  ctx.save();
+  ctx.strokeStyle = 'rgba(8,10,12,0.92)';
+  drawName(ctx, 'MARY ELLEN', W / 2, CUT_Y - 9, CUT_SIZE, 38, CUT_STEP, null);
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = '#6a5238';                 // the open wood in the bottom of the cut
+  drawName(ctx, 'MARY ELLEN', W / 2, CUT_Y, CUT_SIZE, 26, CUT_STEP, null);
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = 'rgba(206,186,152,0.38)';  // the lower lip catching the light
+  drawName(ctx, 'MARY ELLEN', W / 2, CUT_Y + 8, CUT_SIZE, 5, CUT_STEP, null);
+  ctx.restore();
+}
+cutName(g);
+// the old paint runs into the cuts: a thin skin of the boat's paint over the wood in the channel
+g.save(); g.globalAlpha = 0.55; g.strokeStyle = '#33454f';
+drawName(g, 'MARY ELLEN', W / 2, CUT_Y, CUT_SIZE, 27, CUT_STEP, null); g.restore();
+
+// ---- layer 2: the new name, painted over, a flat white a shade colder than the boat
+const NEW_Y = H * 0.40, NEW_SIZE = 132, NEW_STEP = 128;
+function paintName(ctx, alpha, dy, lw, colour) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = colour;
+  drawName(ctx, 'SEA WITCH', W / 2, NEW_Y + dy, NEW_SIZE, lw, NEW_STEP, null);
+  ctx.restore();
+}
+// a brush edge is softer than a chisel edge, so the paint goes down in two passes with a slight
+// offset, which is also what leaves the cut lips showing at the top and bottom of every stroke
+paintName(g, 0.60, 1.5, 30, '#e9eef2');
+paintName(g, 0.95, 0, 26, '#eef3f6');
+// where the new paint crosses a cut, the film sinks: darken a hairline along the top of each stroke
+g.save(); g.globalAlpha = 0.20; g.strokeStyle = '#5c6b74';
+drawName(g, 'SEA WITCH', W / 2, NEW_Y - 11, NEW_SIZE, 7, NEW_STEP, null); g.restore();
+// and the paint is thin at the very bottom of the stroke, where it ran into the old channel
+g.save(); g.globalAlpha = 0.16; g.strokeStyle = '#8d9aa2';
+drawName(g, 'SEA WITCH', W / 2, NEW_Y + 11, NEW_SIZE, 6, NEW_STEP, null); g.restore();
+
+// ---- the board's own wear on top of everything: salt, dirt in the cut, drip marks
+for (let i = 0; i < 130; i++) {
+  const x = Math.random() * W, y = Math.random() * H, r = 2 + Math.random() * 26;
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, 'rgba(150,160,165,' + (0.02 + Math.random() * 0.06).toFixed(3) + ')');
+  gr.addColorStop(1, 'rgba(150,160,165,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+}
+for (let i = 0; i < 26; i++) {                  // drips running down from the top edge
+  const x = Math.random() * W, len = 40 + Math.random() * 220;
+  const gr = g.createLinearGradient(0, 0, 0, len);
+  gr.addColorStop(0, 'rgba(20,28,34,0.30)'); gr.addColorStop(1, 'rgba(20,28,34,0)');
+  g.save(); g.translate(x, 0); g.fillStyle = gr; g.fillRect(0, 0, 2 + Math.random() * 4, len); g.restore();
+}
+
+const tex = new THREE.CanvasTexture(cv);
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+
+// ---------------------------------------------------------------- the scene
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8ea6b6);
+const cam = new THREE.PerspectiveCamera(34, 9 / 16, 0.05, 200);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const board = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6, 1, 1),
+  new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, metalness: 0.0 }));
+board.name = 'transom'; scene.add(board);
+// a rail above and the hull edge below, so the board is a stern and not a poster
+const dark = new THREE.MeshStandardMaterial({ color: 0x2a3238, roughness: 0.8 });
+const rail = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.09, 0.12), dark);
+rail.position.set(0, 0.345, 0.03); scene.add(rail);
+const edge = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.10, 0.10), dark);
+edge.position.set(0, -0.35, 0.03); scene.add(edge);
+
+const sun = new THREE.DirectionalLight(0xfff3e2, 2.6); sun.position.set(-2.2, 3.4, 4.0); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfd4e2, 0x6a6257, 1.5));
+const fill = new THREE.DirectionalLight(0xcfdde6, 0.7); fill.position.set(3.0, 1.2, 2.0); scene.add(fill);
+
+// square on, the whole width of her: the lens the film holds for every transom shot
+// square on, her whole width across the frame: the distance follows from the lens
+const D = 1.2 / (Math.tan((34 * Math.PI / 180) / 2) * (9 / 16));
+cam.position.set(0, 0.02, D); cam.lookAt(0, 0.0, 0); cam.updateProjectionMatrix();
+renderer.render(scene, cam);
+window.SCENE = { THREE, scene, cam, renderer, RIGS: [{ name: 'transom', p: [0, 0.02, 6.98], look: [0, 0, 0], fov: 34 }] };
+window.renderAt = (t) => { renderer.render(scene, cam); };
+window.READY = true;
+</script>

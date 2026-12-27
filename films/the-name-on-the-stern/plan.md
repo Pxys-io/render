@@ -42,3 +42,26 @@ words, 21 beats, 137 s of beat time, 94 shots of 1.40-1.60 s. The queue's note: 
 Main, 27 Dec 02:43: the tow and the fish come first, and THE SEVENTH BOAT re-renders last, on the
 fixed move code, whenever the farm is otherwise idle. This film is the next new one and it starts
 now, on the design side, because that work does not need the farm.
+
+## The transom texture, first pass (27 Dec, 03:00)
+
+`transom-test.html` draws the frame this film hangs on as layers in a canvas, with nothing else in the
+scene: the board's wood and grain, the paint she was launched with, the old name cut into the wood as a
+channel (a dark upper wall, the open wood in the bottom of the cut, a lit lower lip), a thin skin of
+the old paint inside the cut, then SEA WITCH painted over in a flat cold white.
+
+Two things were measured rather than assumed:
+
+- **The two names have to sit in the same place.** The first pass gave the new name its own letter step
+  and the two names drifted into the gaps between each other's letters, so the board read as two words
+  side by side. Same step for both, and the new strokes land on the old cuts: that is when the ghost
+  appears at the edge of a stroke instead of between two of them.
+- **The cuts read as depth only when they are dark.** The first pass drew the wood in the bottom of the
+  channel a bright brown and the letters read as a second name painted on the board. Darker wood, a
+  heavier upper wall and a hairline lower lip, and the same letters read as depressions in a painted
+  surface.
+
+Still open, and it is a composition question, not a texture one: a transom is 2.4 m by 0.6 m and the
+frame is 9:16, so the whole width of her in a portrait frame is a band about a fifth of the frame
+high. The wide beat (067) can hold that; the letter beats (077-080) have to be crops of two or three
+letters, and the cut has to be built knowing which is which.
