@@ -1,0 +1,2463 @@
+{
+ "audio": "films/the-name-on-the-stern/voice_synth.wav",
+ "duration": 121.2,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Every boat in our harbour carries the name she was given the day she was launched.",
+   "start": 0.01,
+   "end": 5.18,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.01,
+     "end": 0.396,
+     "dur": 0.386
+    },
+    {
+     "text": "boat",
+     "start": 0.396,
+     "end": 0.704,
+     "dur": 0.309
+    },
+    {
+     "text": "in",
+     "start": 0.704,
+     "end": 0.859,
+     "dur": 0.154
+    },
+    {
+     "text": "our",
+     "start": 0.859,
+     "end": 1.09,
+     "dur": 0.231
+    },
+    {
+     "text": "harbour",
+     "start": 1.09,
+     "end": 1.63,
+     "dur": 0.54
+    },
+    {
+     "text": "carries",
+     "start": 1.63,
+     "end": 2.171,
+     "dur": 0.54
+    },
+    {
+     "text": "the",
+     "start": 2.171,
+     "end": 2.402,
+     "dur": 0.231
+    },
+    {
+     "text": "name",
+     "start": 2.402,
+     "end": 2.711,
+     "dur": 0.309
+    },
+    {
+     "text": "she",
+     "start": 2.711,
+     "end": 2.942,
+     "dur": 0.231
+    },
+    {
+     "text": "was",
+     "start": 2.942,
+     "end": 3.174,
+     "dur": 0.231
+    },
+    {
+     "text": "given",
+     "start": 3.174,
+     "end": 3.56,
+     "dur": 0.386
+    },
+    {
+     "text": "the",
+     "start": 3.56,
+     "end": 3.791,
+     "dur": 0.231
+    },
+    {
+     "text": "day",
+     "start": 3.791,
+     "end": 4.023,
+     "dur": 0.231
+    },
+    {
+     "text": "she",
+     "start": 4.023,
+     "end": 4.254,
+     "dur": 0.231
+    },
+    {
+     "text": "was",
+     "start": 4.254,
+     "end": 4.486,
+     "dur": 0.231
+    },
+    {
+     "text": "launched.",
+     "start": 4.486,
+     "end": 5.18,
+     "dur": 0.694
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Nobody paints over a name. It is not done.",
+   "start": 6.37,
+   "end": 7.92,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 6.37,
+     "end": 6.636,
+     "dur": 0.266
+    },
+    {
+     "text": "paints",
+     "start": 6.636,
+     "end": 6.901,
+     "dur": 0.266
+    },
+    {
+     "text": "over",
+     "start": 6.901,
+     "end": 7.079,
+     "dur": 0.177
+    },
+    {
+     "text": "a",
+     "start": 7.079,
+     "end": 7.167,
+     "dur": 0.089
+    },
+    {
+     "text": "name.",
+     "start": 7.167,
+     "end": 7.389,
+     "dur": 0.221
+    },
+    {
+     "text": "It",
+     "start": 7.389,
+     "end": 7.477,
+     "dur": 0.089
+    },
+    {
+     "text": "is",
+     "start": 7.477,
+     "end": 7.566,
+     "dur": 0.089
+    },
+    {
+     "text": "not",
+     "start": 7.566,
+     "end": 7.699,
+     "dur": 0.133
+    },
+    {
+     "text": "done.",
+     "start": 7.699,
+     "end": 7.92,
+     "dur": 0.221
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "A boat that loses her name loses her way home, and takes her crew's names with her.",
+   "start": 8.58,
+   "end": 13.95,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "A",
+     "start": 8.58,
+     "end": 8.738,
+     "dur": 0.158
+    },
+    {
+     "text": "boat",
+     "start": 8.738,
+     "end": 9.054,
+     "dur": 0.316
+    },
+    {
+     "text": "that",
+     "start": 9.054,
+     "end": 9.37,
+     "dur": 0.316
+    },
+    {
+     "text": "loses",
+     "start": 9.37,
+     "end": 9.765,
+     "dur": 0.395
+    },
+    {
+     "text": "her",
+     "start": 9.765,
+     "end": 10.001,
+     "dur": 0.237
+    },
+    {
+     "text": "name",
+     "start": 10.001,
+     "end": 10.317,
+     "dur": 0.316
+    },
+    {
+     "text": "loses",
+     "start": 10.317,
+     "end": 10.712,
+     "dur": 0.395
+    },
+    {
+     "text": "her",
+     "start": 10.712,
+     "end": 10.949,
+     "dur": 0.237
+    },
+    {
+     "text": "way",
+     "start": 10.949,
+     "end": 11.186,
+     "dur": 0.237
+    },
+    {
+     "text": "home,",
+     "start": 11.186,
+     "end": 11.581,
+     "dur": 0.395
+    },
+    {
+     "text": "and",
+     "start": 11.581,
+     "end": 11.818,
+     "dur": 0.237
+    },
+    {
+     "text": "takes",
+     "start": 11.818,
+     "end": 12.213,
+     "dur": 0.395
+    },
+    {
+     "text": "her",
+     "start": 12.213,
+     "end": 12.45,
+     "dur": 0.237
+    },
+    {
+     "text": "crew's",
+     "start": 12.45,
+     "end": 12.923,
+     "dur": 0.474
+    },
+    {
+     "text": "names",
+     "start": 12.923,
+     "end": 13.318,
+     "dur": 0.395
+    },
+    {
+     "text": "with",
+     "start": 13.318,
+     "end": 13.634,
+     "dur": 0.316
+    },
+    {
+     "text": "her.",
+     "start": 13.634,
+     "end": 13.95,
+     "dur": 0.316
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "I was sixteen and I painted boats for money on the quay.",
+   "start": 14.69,
+   "end": 18.61,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "I",
+     "start": 14.69,
+     "end": 14.857,
+     "dur": 0.167
+    },
+    {
+     "text": "was",
+     "start": 14.857,
+     "end": 15.107,
+     "dur": 0.25
+    },
+    {
+     "text": "sixteen",
+     "start": 15.107,
+     "end": 15.691,
+     "dur": 0.584
+    },
+    {
+     "text": "and",
+     "start": 15.691,
+     "end": 15.941,
+     "dur": 0.25
+    },
+    {
+     "text": "I",
+     "start": 15.941,
+     "end": 16.108,
+     "dur": 0.167
+    },
+    {
+     "text": "painted",
+     "start": 16.108,
+     "end": 16.692,
+     "dur": 0.584
+    },
+    {
+     "text": "boats",
+     "start": 16.692,
+     "end": 17.109,
+     "dur": 0.417
+    },
+    {
+     "text": "for",
+     "start": 17.109,
+     "end": 17.359,
+     "dur": 0.25
+    },
+    {
+     "text": "money",
+     "start": 17.359,
+     "end": 17.776,
+     "dur": 0.417
+    },
+    {
+     "text": "on",
+     "start": 17.776,
+     "end": 17.943,
+     "dur": 0.167
+    },
+    {
+     "text": "the",
+     "start": 17.943,
+     "end": 18.193,
+     "dur": 0.25
+    },
+    {
+     "text": "quay.",
+     "start": 18.193,
+     "end": 18.61,
+     "dur": 0.417
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "A man came up from the coast and bought the Mary Ellen, my uncle's boat.",
+   "start": 19.01,
+   "end": 23.48,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "A",
+     "start": 19.01,
+     "end": 19.162,
+     "dur": 0.152
+    },
+    {
+     "text": "man",
+     "start": 19.162,
+     "end": 19.389,
+     "dur": 0.227
+    },
+    {
+     "text": "came",
+     "start": 19.389,
+     "end": 19.692,
+     "dur": 0.303
+    },
+    {
+     "text": "up",
+     "start": 19.692,
+     "end": 19.843,
+     "dur": 0.152
+    },
+    {
+     "text": "from",
+     "start": 19.843,
+     "end": 20.146,
+     "dur": 0.303
+    },
+    {
+     "text": "the",
+     "start": 20.146,
+     "end": 20.374,
+     "dur": 0.227
+    },
+    {
+     "text": "coast",
+     "start": 20.374,
+     "end": 20.753,
+     "dur": 0.379
+    },
+    {
+     "text": "and",
+     "start": 20.753,
+     "end": 20.98,
+     "dur": 0.227
+    },
+    {
+     "text": "bought",
+     "start": 20.98,
+     "end": 21.434,
+     "dur": 0.455
+    },
+    {
+     "text": "the",
+     "start": 21.434,
+     "end": 21.662,
+     "dur": 0.227
+    },
+    {
+     "text": "Mary",
+     "start": 21.662,
+     "end": 21.965,
+     "dur": 0.303
+    },
+    {
+     "text": "Ellen,",
+     "start": 21.965,
+     "end": 22.419,
+     "dur": 0.455
+    },
+    {
+     "text": "my",
+     "start": 22.419,
+     "end": 22.571,
+     "dur": 0.152
+    },
+    {
+     "text": "uncle's",
+     "start": 22.571,
+     "end": 23.101,
+     "dur": 0.53
+    },
+    {
+     "text": "boat.",
+     "start": 23.101,
+     "end": 23.48,
+     "dur": 0.379
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "He did not want her called the Mary Ellen.",
+   "start": 23.75,
+   "end": 26.12,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 23.75,
+     "end": 23.889,
+     "dur": 0.139
+    },
+    {
+     "text": "did",
+     "start": 23.889,
+     "end": 24.099,
+     "dur": 0.209
+    },
+    {
+     "text": "not",
+     "start": 24.099,
+     "end": 24.308,
+     "dur": 0.209
+    },
+    {
+     "text": "want",
+     "start": 24.308,
+     "end": 24.586,
+     "dur": 0.279
+    },
+    {
+     "text": "her",
+     "start": 24.586,
+     "end": 24.796,
+     "dur": 0.209
+    },
+    {
+     "text": "called",
+     "start": 24.796,
+     "end": 25.214,
+     "dur": 0.418
+    },
+    {
+     "text": "the",
+     "start": 25.214,
+     "end": 25.423,
+     "dur": 0.209
+    },
+    {
+     "text": "Mary",
+     "start": 25.423,
+     "end": 25.702,
+     "dur": 0.279
+    },
+    {
+     "text": "Ellen.",
+     "start": 25.702,
+     "end": 26.12,
+     "dur": 0.418
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "He paid me to take the old name off and put his own on her.",
+   "start": 27.13,
+   "end": 30.58,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 27.13,
+     "end": 27.283,
+     "dur": 0.153
+    },
+    {
+     "text": "paid",
+     "start": 27.283,
+     "end": 27.59,
+     "dur": 0.307
+    },
+    {
+     "text": "me",
+     "start": 27.59,
+     "end": 27.743,
+     "dur": 0.153
+    },
+    {
+     "text": "to",
+     "start": 27.743,
+     "end": 27.897,
+     "dur": 0.153
+    },
+    {
+     "text": "take",
+     "start": 27.897,
+     "end": 28.203,
+     "dur": 0.307
+    },
+    {
+     "text": "the",
+     "start": 28.203,
+     "end": 28.433,
+     "dur": 0.23
+    },
+    {
+     "text": "old",
+     "start": 28.433,
+     "end": 28.663,
+     "dur": 0.23
+    },
+    {
+     "text": "name",
+     "start": 28.663,
+     "end": 28.97,
+     "dur": 0.307
+    },
+    {
+     "text": "off",
+     "start": 28.97,
+     "end": 29.2,
+     "dur": 0.23
+    },
+    {
+     "text": "and",
+     "start": 29.2,
+     "end": 29.43,
+     "dur": 0.23
+    },
+    {
+     "text": "put",
+     "start": 29.43,
+     "end": 29.66,
+     "dur": 0.23
+    },
+    {
+     "text": "his",
+     "start": 29.66,
+     "end": 29.89,
+     "dur": 0.23
+    },
+    {
+     "text": "own",
+     "start": 29.89,
+     "end": 30.12,
+     "dur": 0.23
+    },
+    {
+     "text": "on",
+     "start": 30.12,
+     "end": 30.273,
+     "dur": 0.153
+    },
+    {
+     "text": "her.",
+     "start": 30.273,
+     "end": 30.58,
+     "dur": 0.307
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "I did it in an afternoon, with a scraper and a tin.",
+   "start": 30.79,
+   "end": 33.53,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "I",
+     "start": 30.79,
+     "end": 30.917,
+     "dur": 0.127
+    },
+    {
+     "text": "did",
+     "start": 30.917,
+     "end": 31.109,
+     "dur": 0.191
+    },
+    {
+     "text": "it",
+     "start": 31.109,
+     "end": 31.236,
+     "dur": 0.127
+    },
+    {
+     "text": "in",
+     "start": 31.236,
+     "end": 31.363,
+     "dur": 0.127
+    },
+    {
+     "text": "an",
+     "start": 31.363,
+     "end": 31.491,
+     "dur": 0.127
+    },
+    {
+     "text": "afternoon,",
+     "start": 31.491,
+     "end": 32.128,
+     "dur": 0.637
+    },
+    {
+     "text": "with",
+     "start": 32.128,
+     "end": 32.383,
+     "dur": 0.255
+    },
+    {
+     "text": "a",
+     "start": 32.383,
+     "end": 32.51,
+     "dur": 0.127
+    },
+    {
+     "text": "scraper",
+     "start": 32.51,
+     "end": 32.957,
+     "dur": 0.446
+    },
+    {
+     "text": "and",
+     "start": 32.957,
+     "end": 33.148,
+     "dur": 0.191
+    },
+    {
+     "text": "a",
+     "start": 33.148,
+     "end": 33.275,
+     "dur": 0.127
+    },
+    {
+     "text": "tin.",
+     "start": 33.275,
+     "end": 33.53,
+     "dur": 0.255
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "The new name was the Sea Witch, and I thought it suited her.",
+   "start": 34.55,
+   "end": 37.74,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "The",
+     "start": 34.55,
+     "end": 34.745,
+     "dur": 0.195
+    },
+    {
+     "text": "new",
+     "start": 34.745,
+     "end": 34.941,
+     "dur": 0.195
+    },
+    {
+     "text": "name",
+     "start": 34.941,
+     "end": 35.201,
+     "dur": 0.26
+    },
+    {
+     "text": "was",
+     "start": 35.201,
+     "end": 35.396,
+     "dur": 0.195
+    },
+    {
+     "text": "the",
+     "start": 35.396,
+     "end": 35.592,
+     "dur": 0.195
+    },
+    {
+     "text": "Sea",
+     "start": 35.592,
+     "end": 35.787,
+     "dur": 0.195
+    },
+    {
+     "text": "Witch,",
+     "start": 35.787,
+     "end": 36.178,
+     "dur": 0.391
+    },
+    {
+     "text": "and",
+     "start": 36.178,
+     "end": 36.373,
+     "dur": 0.195
+    },
+    {
+     "text": "I",
+     "start": 36.373,
+     "end": 36.503,
+     "dur": 0.13
+    },
+    {
+     "text": "thought",
+     "start": 36.503,
+     "end": 36.959,
+     "dur": 0.456
+    },
+    {
+     "text": "it",
+     "start": 36.959,
+     "end": 37.089,
+     "dur": 0.13
+    },
+    {
+     "text": "suited",
+     "start": 37.089,
+     "end": 37.48,
+     "dur": 0.391
+    },
+    {
+     "text": "her.",
+     "start": 37.48,
+     "end": 37.74,
+     "dur": 0.26
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "She went out that week with four men in her.",
+   "start": 38.65,
+   "end": 41.9,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "She",
+     "start": 38.65,
+     "end": 38.929,
+     "dur": 0.279
+    },
+    {
+     "text": "went",
+     "start": 38.929,
+     "end": 39.3,
+     "dur": 0.371
+    },
+    {
+     "text": "out",
+     "start": 39.3,
+     "end": 39.579,
+     "dur": 0.279
+    },
+    {
+     "text": "that",
+     "start": 39.579,
+     "end": 39.95,
+     "dur": 0.371
+    },
+    {
+     "text": "week",
+     "start": 39.95,
+     "end": 40.321,
+     "dur": 0.371
+    },
+    {
+     "text": "with",
+     "start": 40.321,
+     "end": 40.693,
+     "dur": 0.371
+    },
+    {
+     "text": "four",
+     "start": 40.693,
+     "end": 41.064,
+     "dur": 0.371
+    },
+    {
+     "text": "men",
+     "start": 41.064,
+     "end": 41.343,
+     "dur": 0.279
+    },
+    {
+     "text": "in",
+     "start": 41.343,
+     "end": 41.529,
+     "dur": 0.186
+    },
+    {
+     "text": "her.",
+     "start": 41.529,
+     "end": 41.9,
+     "dur": 0.371
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "She came back on the wrong tide, at the wrong berth.",
+   "start": 42.79,
+   "end": 44.7,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "She",
+     "start": 42.79,
+     "end": 42.926,
+     "dur": 0.136
+    },
+    {
+     "text": "came",
+     "start": 42.926,
+     "end": 43.108,
+     "dur": 0.182
+    },
+    {
+     "text": "back",
+     "start": 43.108,
+     "end": 43.29,
+     "dur": 0.182
+    },
+    {
+     "text": "on",
+     "start": 43.29,
+     "end": 43.381,
+     "dur": 0.091
+    },
+    {
+     "text": "the",
+     "start": 43.381,
+     "end": 43.518,
+     "dur": 0.136
+    },
+    {
+     "text": "wrong",
+     "start": 43.518,
+     "end": 43.745,
+     "dur": 0.227
+    },
+    {
+     "text": "tide,",
+     "start": 43.745,
+     "end": 43.972,
+     "dur": 0.227
+    },
+    {
+     "text": "at",
+     "start": 43.972,
+     "end": 44.063,
+     "dur": 0.091
+    },
+    {
+     "text": "the",
+     "start": 44.063,
+     "end": 44.2,
+     "dur": 0.136
+    },
+    {
+     "text": "wrong",
+     "start": 44.2,
+     "end": 44.427,
+     "dur": 0.227
+    },
+    {
+     "text": "berth.",
+     "start": 44.427,
+     "end": 44.7,
+     "dur": 0.273
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "The men got off her one at a time.",
+   "start": 45.42,
+   "end": 48.37,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "The",
+     "start": 45.42,
+     "end": 45.748,
+     "dur": 0.328
+    },
+    {
+     "text": "men",
+     "start": 45.748,
+     "end": 46.076,
+     "dur": 0.328
+    },
+    {
+     "text": "got",
+     "start": 46.076,
+     "end": 46.403,
+     "dur": 0.328
+    },
+    {
+     "text": "off",
+     "start": 46.403,
+     "end": 46.731,
+     "dur": 0.328
+    },
+    {
+     "text": "her",
+     "start": 46.731,
+     "end": 47.059,
+     "dur": 0.328
+    },
+    {
+     "text": "one",
+     "start": 47.059,
+     "end": 47.387,
+     "dur": 0.328
+    },
+    {
+     "text": "at",
+     "start": 47.387,
+     "end": 47.605,
+     "dur": 0.219
+    },
+    {
+     "text": "a",
+     "start": 47.605,
+     "end": 47.824,
+     "dur": 0.219
+    },
+    {
+     "text": "time.",
+     "start": 47.824,
+     "end": 48.37,
+     "dur": 0.546
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "One of them asked me what my name was.",
+   "start": 49.18,
+   "end": 50.65,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "One",
+     "start": 49.18,
+     "end": 49.327,
+     "dur": 0.147
+    },
+    {
+     "text": "of",
+     "start": 49.327,
+     "end": 49.425,
+     "dur": 0.098
+    },
+    {
+     "text": "them",
+     "start": 49.425,
+     "end": 49.621,
+     "dur": 0.196
+    },
+    {
+     "text": "asked",
+     "start": 49.621,
+     "end": 49.866,
+     "dur": 0.245
+    },
+    {
+     "text": "me",
+     "start": 49.866,
+     "end": 49.964,
+     "dur": 0.098
+    },
+    {
+     "text": "what",
+     "start": 49.964,
+     "end": 50.16,
+     "dur": 0.196
+    },
+    {
+     "text": "my",
+     "start": 50.16,
+     "end": 50.258,
+     "dur": 0.098
+    },
+    {
+     "text": "name",
+     "start": 50.258,
+     "end": 50.454,
+     "dur": 0.196
+    },
+    {
+     "text": "was.",
+     "start": 50.454,
+     "end": 50.65,
+     "dur": 0.196
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "He said it back to me, and then could not say his own.",
+   "start": 51.52,
+   "end": 54.54,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 51.52,
+     "end": 51.664,
+     "dur": 0.144
+    },
+    {
+     "text": "said",
+     "start": 51.664,
+     "end": 51.951,
+     "dur": 0.288
+    },
+    {
+     "text": "it",
+     "start": 51.951,
+     "end": 52.095,
+     "dur": 0.144
+    },
+    {
+     "text": "back",
+     "start": 52.095,
+     "end": 52.383,
+     "dur": 0.288
+    },
+    {
+     "text": "to",
+     "start": 52.383,
+     "end": 52.527,
+     "dur": 0.144
+    },
+    {
+     "text": "me,",
+     "start": 52.527,
+     "end": 52.742,
+     "dur": 0.216
+    },
+    {
+     "text": "and",
+     "start": 52.742,
+     "end": 52.958,
+     "dur": 0.216
+    },
+    {
+     "text": "then",
+     "start": 52.958,
+     "end": 53.246,
+     "dur": 0.288
+    },
+    {
+     "text": "could",
+     "start": 53.246,
+     "end": 53.605,
+     "dur": 0.36
+    },
+    {
+     "text": "not",
+     "start": 53.605,
+     "end": 53.821,
+     "dur": 0.216
+    },
+    {
+     "text": "say",
+     "start": 53.821,
+     "end": 54.037,
+     "dur": 0.216
+    },
+    {
+     "text": "his",
+     "start": 54.037,
+     "end": 54.252,
+     "dur": 0.216
+    },
+    {
+     "text": "own.",
+     "start": 54.252,
+     "end": 54.54,
+     "dur": 0.288
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "He stood on the quay with his mouth open, and then he laughed.",
+   "start": 55.13,
+   "end": 58.88,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "He",
+     "start": 55.13,
+     "end": 55.28,
+     "dur": 0.15
+    },
+    {
+     "text": "stood",
+     "start": 55.28,
+     "end": 55.655,
+     "dur": 0.375
+    },
+    {
+     "text": "on",
+     "start": 55.655,
+     "end": 55.805,
+     "dur": 0.15
+    },
+    {
+     "text": "the",
+     "start": 55.805,
+     "end": 56.03,
+     "dur": 0.225
+    },
+    {
+     "text": "quay",
+     "start": 56.03,
+     "end": 56.33,
+     "dur": 0.3
+    },
+    {
+     "text": "with",
+     "start": 56.33,
+     "end": 56.63,
+     "dur": 0.3
+    },
+    {
+     "text": "his",
+     "start": 56.63,
+     "end": 56.855,
+     "dur": 0.225
+    },
+    {
+     "text": "mouth",
+     "start": 56.855,
+     "end": 57.23,
+     "dur": 0.375
+    },
+    {
+     "text": "open,",
+     "start": 57.23,
+     "end": 57.605,
+     "dur": 0.375
+    },
+    {
+     "text": "and",
+     "start": 57.605,
+     "end": 57.83,
+     "dur": 0.225
+    },
+    {
+     "text": "then",
+     "start": 57.83,
+     "end": 58.13,
+     "dur": 0.3
+    },
+    {
+     "text": "he",
+     "start": 58.13,
+     "end": 58.28,
+     "dur": 0.15
+    },
+    {
+     "text": "laughed.",
+     "start": 58.28,
+     "end": 58.88,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "His wife called him by it, and he looked at her as if she were a stranger.",
+   "start": 59.6,
+   "end": 64.91,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "His",
+     "start": 59.6,
+     "end": 59.87,
+     "dur": 0.27
+    },
+    {
+     "text": "wife",
+     "start": 59.87,
+     "end": 60.23,
+     "dur": 0.36
+    },
+    {
+     "text": "called",
+     "start": 60.23,
+     "end": 60.77,
+     "dur": 0.54
+    },
+    {
+     "text": "him",
+     "start": 60.77,
+     "end": 61.04,
+     "dur": 0.27
+    },
+    {
+     "text": "by",
+     "start": 61.04,
+     "end": 61.22,
+     "dur": 0.18
+    },
+    {
+     "text": "it,",
+     "start": 61.22,
+     "end": 61.49,
+     "dur": 0.27
+    },
+    {
+     "text": "and",
+     "start": 61.49,
+     "end": 61.76,
+     "dur": 0.27
+    },
+    {
+     "text": "he",
+     "start": 61.76,
+     "end": 61.94,
+     "dur": 0.18
+    },
+    {
+     "text": "looked",
+     "start": 61.94,
+     "end": 62.48,
+     "dur": 0.54
+    },
+    {
+     "text": "at",
+     "start": 62.48,
+     "end": 62.66,
+     "dur": 0.18
+    },
+    {
+     "text": "her",
+     "start": 62.66,
+     "end": 62.93,
+     "dur": 0.27
+    },
+    {
+     "text": "as",
+     "start": 62.93,
+     "end": 63.11,
+     "dur": 0.18
+    },
+    {
+     "text": "if",
+     "start": 63.11,
+     "end": 63.29,
+     "dur": 0.18
+    },
+    {
+     "text": "she",
+     "start": 63.29,
+     "end": 63.56,
+     "dur": 0.27
+    },
+    {
+     "text": "were",
+     "start": 63.56,
+     "end": 63.92,
+     "dur": 0.36
+    },
+    {
+     "text": "a",
+     "start": 63.92,
+     "end": 64.1,
+     "dur": 0.18
+    },
+    {
+     "text": "stranger.",
+     "start": 64.1,
+     "end": 64.91,
+     "dur": 0.81
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "I told myself it was the weather and the long night.",
+   "start": 65.83,
+   "end": 68.21,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "I",
+     "start": 65.83,
+     "end": 65.941,
+     "dur": 0.111
+    },
+    {
+     "text": "told",
+     "start": 65.941,
+     "end": 66.162,
+     "dur": 0.221
+    },
+    {
+     "text": "myself",
+     "start": 66.162,
+     "end": 66.494,
+     "dur": 0.332
+    },
+    {
+     "text": "it",
+     "start": 66.494,
+     "end": 66.605,
+     "dur": 0.111
+    },
+    {
+     "text": "was",
+     "start": 66.605,
+     "end": 66.771,
+     "dur": 0.166
+    },
+    {
+     "text": "the",
+     "start": 66.771,
+     "end": 66.937,
+     "dur": 0.166
+    },
+    {
+     "text": "weather",
+     "start": 66.937,
+     "end": 67.324,
+     "dur": 0.387
+    },
+    {
+     "text": "and",
+     "start": 67.324,
+     "end": 67.49,
+     "dur": 0.166
+    },
+    {
+     "text": "the",
+     "start": 67.49,
+     "end": 67.657,
+     "dur": 0.166
+    },
+    {
+     "text": "long",
+     "start": 67.657,
+     "end": 67.878,
+     "dur": 0.221
+    },
+    {
+     "text": "night.",
+     "start": 67.878,
+     "end": 68.21,
+     "dur": 0.332
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "She went out again the week after, and came back with three.",
+   "start": 68.87,
+   "end": 72.28,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "She",
+     "start": 68.87,
+     "end": 69.079,
+     "dur": 0.209
+    },
+    {
+     "text": "went",
+     "start": 69.079,
+     "end": 69.357,
+     "dur": 0.278
+    },
+    {
+     "text": "out",
+     "start": 69.357,
+     "end": 69.566,
+     "dur": 0.209
+    },
+    {
+     "text": "again",
+     "start": 69.566,
+     "end": 69.914,
+     "dur": 0.348
+    },
+    {
+     "text": "the",
+     "start": 69.914,
+     "end": 70.123,
+     "dur": 0.209
+    },
+    {
+     "text": "week",
+     "start": 70.123,
+     "end": 70.401,
+     "dur": 0.278
+    },
+    {
+     "text": "after,",
+     "start": 70.401,
+     "end": 70.819,
+     "dur": 0.418
+    },
+    {
+     "text": "and",
+     "start": 70.819,
+     "end": 71.027,
+     "dur": 0.209
+    },
+    {
+     "text": "came",
+     "start": 71.027,
+     "end": 71.306,
+     "dur": 0.278
+    },
+    {
+     "text": "back",
+     "start": 71.306,
+     "end": 71.584,
+     "dur": 0.278
+    },
+    {
+     "text": "with",
+     "start": 71.584,
+     "end": 71.862,
+     "dur": 0.278
+    },
+    {
+     "text": "three.",
+     "start": 71.862,
+     "end": 72.28,
+     "dur": 0.418
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "The man from the coast sold her, and she was hauled up on the hard.",
+   "start": 73.26,
+   "end": 76.38,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "The",
+     "start": 73.26,
+     "end": 73.437,
+     "dur": 0.177
+    },
+    {
+     "text": "man",
+     "start": 73.437,
+     "end": 73.613,
+     "dur": 0.177
+    },
+    {
+     "text": "from",
+     "start": 73.613,
+     "end": 73.849,
+     "dur": 0.235
+    },
+    {
+     "text": "the",
+     "start": 73.849,
+     "end": 74.025,
+     "dur": 0.177
+    },
+    {
+     "text": "coast",
+     "start": 74.025,
+     "end": 74.32,
+     "dur": 0.294
+    },
+    {
+     "text": "sold",
+     "start": 74.32,
+     "end": 74.555,
+     "dur": 0.235
+    },
+    {
+     "text": "her,",
+     "start": 74.555,
+     "end": 74.791,
+     "dur": 0.235
+    },
+    {
+     "text": "and",
+     "start": 74.791,
+     "end": 74.967,
+     "dur": 0.177
+    },
+    {
+     "text": "she",
+     "start": 74.967,
+     "end": 75.144,
+     "dur": 0.177
+    },
+    {
+     "text": "was",
+     "start": 75.144,
+     "end": 75.32,
+     "dur": 0.177
+    },
+    {
+     "text": "hauled",
+     "start": 75.32,
+     "end": 75.674,
+     "dur": 0.353
+    },
+    {
+     "text": "up",
+     "start": 75.674,
+     "end": 75.791,
+     "dur": 0.118
+    },
+    {
+     "text": "on",
+     "start": 75.791,
+     "end": 75.909,
+     "dur": 0.118
+    },
+    {
+     "text": "the",
+     "start": 75.909,
+     "end": 76.086,
+     "dur": 0.177
+    },
+    {
+     "text": "hard.",
+     "start": 76.086,
+     "end": 76.38,
+     "dur": 0.294
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "I was the one who scraped her stern before she was sold again.",
+   "start": 77.22,
+   "end": 79.85,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "I",
+     "start": 77.22,
+     "end": 77.323,
+     "dur": 0.103
+    },
+    {
+     "text": "was",
+     "start": 77.323,
+     "end": 77.478,
+     "dur": 0.155
+    },
+    {
+     "text": "the",
+     "start": 77.478,
+     "end": 77.633,
+     "dur": 0.155
+    },
+    {
+     "text": "one",
+     "start": 77.633,
+     "end": 77.787,
+     "dur": 0.155
+    },
+    {
+     "text": "who",
+     "start": 77.787,
+     "end": 77.942,
+     "dur": 0.155
+    },
+    {
+     "text": "scraped",
+     "start": 77.942,
+     "end": 78.303,
+     "dur": 0.361
+    },
+    {
+     "text": "her",
+     "start": 78.303,
+     "end": 78.458,
+     "dur": 0.155
+    },
+    {
+     "text": "stern",
+     "start": 78.458,
+     "end": 78.715,
+     "dur": 0.258
+    },
+    {
+     "text": "before",
+     "start": 78.715,
+     "end": 79.025,
+     "dur": 0.309
+    },
+    {
+     "text": "she",
+     "start": 79.025,
+     "end": 79.18,
+     "dur": 0.155
+    },
+    {
+     "text": "was",
+     "start": 79.18,
+     "end": 79.334,
+     "dur": 0.155
+    },
+    {
+     "text": "sold",
+     "start": 79.334,
+     "end": 79.541,
+     "dur": 0.206
+    },
+    {
+     "text": "again.",
+     "start": 79.541,
+     "end": 79.85,
+     "dur": 0.309
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "I put the chisel under the new paint and it came away in a sheet.",
+   "start": 80.6,
+   "end": 84.97,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "I",
+     "start": 80.6,
+     "end": 80.765,
+     "dur": 0.165
+    },
+    {
+     "text": "put",
+     "start": 80.765,
+     "end": 81.012,
+     "dur": 0.247
+    },
+    {
+     "text": "the",
+     "start": 81.012,
+     "end": 81.26,
+     "dur": 0.247
+    },
+    {
+     "text": "chisel",
+     "start": 81.26,
+     "end": 81.754,
+     "dur": 0.495
+    },
+    {
+     "text": "under",
+     "start": 81.754,
+     "end": 82.167,
+     "dur": 0.412
+    },
+    {
+     "text": "the",
+     "start": 82.167,
+     "end": 82.414,
+     "dur": 0.247
+    },
+    {
+     "text": "new",
+     "start": 82.414,
+     "end": 82.661,
+     "dur": 0.247
+    },
+    {
+     "text": "paint",
+     "start": 82.661,
+     "end": 83.074,
+     "dur": 0.412
+    },
+    {
+     "text": "and",
+     "start": 83.074,
+     "end": 83.321,
+     "dur": 0.247
+    },
+    {
+     "text": "it",
+     "start": 83.321,
+     "end": 83.486,
+     "dur": 0.165
+    },
+    {
+     "text": "came",
+     "start": 83.486,
+     "end": 83.816,
+     "dur": 0.33
+    },
+    {
+     "text": "away",
+     "start": 83.816,
+     "end": 84.145,
+     "dur": 0.33
+    },
+    {
+     "text": "in",
+     "start": 84.145,
+     "end": 84.31,
+     "dur": 0.165
+    },
+    {
+     "text": "a",
+     "start": 84.31,
+     "end": 84.475,
+     "dur": 0.165
+    },
+    {
+     "text": "sheet.",
+     "start": 84.475,
+     "end": 84.97,
+     "dur": 0.495
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "And there it was, cut into the wood, deep, letter by letter.",
+   "start": 85.74,
+   "end": 88.92,
+   "mode": "measured",
+   "chunks": 3,
+   "words": [
+    {
+     "text": "And",
+     "start": 85.74,
+     "end": 85.935,
+     "dur": 0.195
+    },
+    {
+     "text": "there",
+     "start": 85.935,
+     "end": 86.259,
+     "dur": 0.324
+    },
+    {
+     "text": "it",
+     "start": 86.259,
+     "end": 86.389,
+     "dur": 0.13
+    },
+    {
+     "text": "was,",
+     "start": 86.389,
+     "end": 86.649,
+     "dur": 0.26
+    },
+    {
+     "text": "cut",
+     "start": 86.649,
+     "end": 86.843,
+     "dur": 0.195
+    },
+    {
+     "text": "into",
+     "start": 86.843,
+     "end": 87.103,
+     "dur": 0.26
+    },
+    {
+     "text": "the",
+     "start": 87.103,
+     "end": 87.298,
+     "dur": 0.195
+    },
+    {
+     "text": "wood,",
+     "start": 87.298,
+     "end": 87.622,
+     "dur": 0.324
+    },
+    {
+     "text": "deep,",
+     "start": 87.622,
+     "end": 87.947,
+     "dur": 0.324
+    },
+    {
+     "text": "letter",
+     "start": 87.947,
+     "end": 88.336,
+     "dur": 0.389
+    },
+    {
+     "text": "by",
+     "start": 88.336,
+     "end": 88.466,
+     "dur": 0.13
+    },
+    {
+     "text": "letter.",
+     "start": 88.466,
+     "end": 88.92,
+     "dur": 0.454
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "Mary Ellen.",
+   "start": 89.8,
+   "end": 90.54,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "Mary",
+     "start": 89.8,
+     "end": 90.096,
+     "dur": 0.296
+    },
+    {
+     "text": "Ellen.",
+     "start": 90.096,
+     "end": 90.54,
+     "dur": 0.444
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "The new name had never covered it. It had been under the paint all along.",
+   "start": 91.39,
+   "end": 95.08,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "The",
+     "start": 91.39,
+     "end": 91.578,
+     "dur": 0.188
+    },
+    {
+     "text": "new",
+     "start": 91.578,
+     "end": 91.765,
+     "dur": 0.188
+    },
+    {
+     "text": "name",
+     "start": 91.765,
+     "end": 92.015,
+     "dur": 0.25
+    },
+    {
+     "text": "had",
+     "start": 92.015,
+     "end": 92.203,
+     "dur": 0.188
+    },
+    {
+     "text": "never",
+     "start": 92.203,
+     "end": 92.516,
+     "dur": 0.313
+    },
+    {
+     "text": "covered",
+     "start": 92.516,
+     "end": 92.954,
+     "dur": 0.438
+    },
+    {
+     "text": "it.",
+     "start": 92.954,
+     "end": 93.141,
+     "dur": 0.188
+    },
+    {
+     "text": "It",
+     "start": 93.141,
+     "end": 93.266,
+     "dur": 0.125
+    },
+    {
+     "text": "had",
+     "start": 93.266,
+     "end": 93.454,
+     "dur": 0.188
+    },
+    {
+     "text": "been",
+     "start": 93.454,
+     "end": 93.704,
+     "dur": 0.25
+    },
+    {
+     "text": "under",
+     "start": 93.704,
+     "end": 94.017,
+     "dur": 0.313
+    },
+    {
+     "text": "the",
+     "start": 94.017,
+     "end": 94.204,
+     "dur": 0.188
+    },
+    {
+     "text": "paint",
+     "start": 94.204,
+     "end": 94.517,
+     "dur": 0.313
+    },
+    {
+     "text": "all",
+     "start": 94.517,
+     "end": 94.705,
+     "dur": 0.188
+    },
+    {
+     "text": "along.",
+     "start": 94.705,
+     "end": 95.08,
+     "dur": 0.375
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "She could feel it. Every mile, every night out, she could feel it.",
+   "start": 95.83,
+   "end": 100.99,
+   "mode": "measured",
+   "chunks": 4,
+   "words": [
+    {
+     "text": "She",
+     "start": 95.83,
+     "end": 96.117,
+     "dur": 0.287
+    },
+    {
+     "text": "could",
+     "start": 96.117,
+     "end": 96.594,
+     "dur": 0.478
+    },
+    {
+     "text": "feel",
+     "start": 96.594,
+     "end": 96.977,
+     "dur": 0.382
+    },
+    {
+     "text": "it.",
+     "start": 96.977,
+     "end": 97.263,
+     "dur": 0.287
+    },
+    {
+     "text": "Every",
+     "start": 97.263,
+     "end": 97.741,
+     "dur": 0.478
+    },
+    {
+     "text": "mile,",
+     "start": 97.741,
+     "end": 98.219,
+     "dur": 0.478
+    },
+    {
+     "text": "every",
+     "start": 98.219,
+     "end": 98.697,
+     "dur": 0.478
+    },
+    {
+     "text": "night",
+     "start": 98.697,
+     "end": 99.174,
+     "dur": 0.478
+    },
+    {
+     "text": "out,",
+     "start": 99.174,
+     "end": 99.557,
+     "dur": 0.382
+    },
+    {
+     "text": "she",
+     "start": 99.557,
+     "end": 99.843,
+     "dur": 0.287
+    },
+    {
+     "text": "could",
+     "start": 99.843,
+     "end": 100.321,
+     "dur": 0.478
+    },
+    {
+     "text": "feel",
+     "start": 100.321,
+     "end": 100.703,
+     "dur": 0.382
+    },
+    {
+     "text": "it.",
+     "start": 100.703,
+     "end": 100.99,
+     "dur": 0.287
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "She was not forgetting where home was.",
+   "start": 101.81,
+   "end": 103.44,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "She",
+     "start": 101.81,
+     "end": 101.963,
+     "dur": 0.153
+    },
+    {
+     "text": "was",
+     "start": 101.963,
+     "end": 102.116,
+     "dur": 0.153
+    },
+    {
+     "text": "not",
+     "start": 102.116,
+     "end": 102.268,
+     "dur": 0.153
+    },
+    {
+     "text": "forgetting",
+     "start": 102.268,
+     "end": 102.778,
+     "dur": 0.509
+    },
+    {
+     "text": "where",
+     "start": 102.778,
+     "end": 103.032,
+     "dur": 0.255
+    },
+    {
+     "text": "home",
+     "start": 103.032,
+     "end": 103.236,
+     "dur": 0.204
+    },
+    {
+     "text": "was.",
+     "start": 103.236,
+     "end": 103.44,
+     "dur": 0.204
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "She was angry.",
+   "start": 104.2,
+   "end": 104.94,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "She",
+     "start": 104.2,
+     "end": 104.385,
+     "dur": 0.185
+    },
+    {
+     "text": "was",
+     "start": 104.385,
+     "end": 104.57,
+     "dur": 0.185
+    },
+    {
+     "text": "angry.",
+     "start": 104.57,
+     "end": 104.94,
+     "dur": 0.37
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "I paint the names on this quay now.",
+   "start": 105.72,
+   "end": 107.03,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "I",
+     "start": 105.72,
+     "end": 105.81,
+     "dur": 0.09
+    },
+    {
+     "text": "paint",
+     "start": 105.81,
+     "end": 106.036,
+     "dur": 0.226
+    },
+    {
+     "text": "the",
+     "start": 106.036,
+     "end": 106.172,
+     "dur": 0.136
+    },
+    {
+     "text": "names",
+     "start": 106.172,
+     "end": 106.398,
+     "dur": 0.226
+    },
+    {
+     "text": "on",
+     "start": 106.398,
+     "end": 106.488,
+     "dur": 0.09
+    },
+    {
+     "text": "this",
+     "start": 106.488,
+     "end": 106.669,
+     "dur": 0.181
+    },
+    {
+     "text": "quay",
+     "start": 106.669,
+     "end": 106.849,
+     "dur": 0.181
+    },
+    {
+     "text": "now.",
+     "start": 106.849,
+     "end": 107.03,
+     "dur": 0.181
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "text": "And I cut them in first, deep, before the paint goes on.",
+   "start": 107.95,
+   "end": 112.96,
+   "mode": "measured",
+   "chunks": 4,
+   "words": [
+    {
+     "text": "And",
+     "start": 107.95,
+     "end": 108.277,
+     "dur": 0.327
+    },
+    {
+     "text": "I",
+     "start": 108.277,
+     "end": 108.495,
+     "dur": 0.218
+    },
+    {
+     "text": "cut",
+     "start": 108.495,
+     "end": 108.821,
+     "dur": 0.327
+    },
+    {
+     "text": "them",
+     "start": 108.821,
+     "end": 109.257,
+     "dur": 0.436
+    },
+    {
+     "text": "in",
+     "start": 109.257,
+     "end": 109.475,
+     "dur": 0.218
+    },
+    {
+     "text": "first,",
+     "start": 109.475,
+     "end": 110.128,
+     "dur": 0.653
+    },
+    {
+     "text": "deep,",
+     "start": 110.128,
+     "end": 110.673,
+     "dur": 0.545
+    },
+    {
+     "text": "before",
+     "start": 110.673,
+     "end": 111.326,
+     "dur": 0.653
+    },
+    {
+     "text": "the",
+     "start": 111.326,
+     "end": 111.653,
+     "dur": 0.327
+    },
+    {
+     "text": "paint",
+     "start": 111.653,
+     "end": 112.198,
+     "dur": 0.545
+    },
+    {
+     "text": "goes",
+     "start": 112.198,
+     "end": 112.633,
+     "dur": 0.436
+    },
+    {
+     "text": "on.",
+     "start": 112.633,
+     "end": 112.96,
+     "dur": 0.327
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "text": "Because a boat can live with a name she cannot say.",
+   "start": 113.56,
+   "end": 117.0,
+   "mode": "measured",
+   "chunks": 2,
+   "words": [
+    {
+     "text": "Because",
+     "start": 113.56,
+     "end": 114.12,
+     "dur": 0.56
+    },
+    {
+     "text": "a",
+     "start": 114.12,
+     "end": 114.28,
+     "dur": 0.16
+    },
+    {
+     "text": "boat",
+     "start": 114.28,
+     "end": 114.6,
+     "dur": 0.32
+    },
+    {
+     "text": "can",
+     "start": 114.6,
+     "end": 114.84,
+     "dur": 0.24
+    },
+    {
+     "text": "live",
+     "start": 114.84,
+     "end": 115.16,
+     "dur": 0.32
+    },
+    {
+     "text": "with",
+     "start": 115.16,
+     "end": 115.48,
+     "dur": 0.32
+    },
+    {
+     "text": "a",
+     "start": 115.48,
+     "end": 115.64,
+     "dur": 0.16
+    },
+    {
+     "text": "name",
+     "start": 115.64,
+     "end": 115.96,
+     "dur": 0.32
+    },
+    {
+     "text": "she",
+     "start": 115.96,
+     "end": 116.2,
+     "dur": 0.24
+    },
+    {
+     "text": "cannot",
+     "start": 116.2,
+     "end": 116.68,
+     "dur": 0.48
+    },
+    {
+     "text": "say.",
+     "start": 116.68,
+     "end": 117.0,
+     "dur": 0.32
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "text": "She cannot live with one she can feel.",
+   "start": 118.66,
+   "end": 120.81,
+   "mode": "measured",
+   "chunks": 1,
+   "words": [
+    {
+     "text": "She",
+     "start": 118.66,
+     "end": 118.868,
+     "dur": 0.208
+    },
+    {
+     "text": "cannot",
+     "start": 118.868,
+     "end": 119.284,
+     "dur": 0.416
+    },
+    {
+     "text": "live",
+     "start": 119.284,
+     "end": 119.562,
+     "dur": 0.277
+    },
+    {
+     "text": "with",
+     "start": 119.562,
+     "end": 119.839,
+     "dur": 0.277
+    },
+    {
+     "text": "one",
+     "start": 119.839,
+     "end": 120.047,
+     "dur": 0.208
+    },
+    {
+     "text": "she",
+     "start": 120.047,
+     "end": 120.255,
+     "dur": 0.208
+    },
+    {
+     "text": "can",
+     "start": 120.255,
+     "end": 120.463,
+     "dur": 0.208
+    },
+    {
+     "text": "feel.",
+     "start": 120.463,
+     "end": 120.81,
+     "dur": 0.347
+    }
+   ]
+  }
+ ],
+ "words_per_second": 4.72,
+ "rate_min": 2.4,
+ "rate_max": 6.12,
+ "chunks": 60,
+ "problems": []
+}

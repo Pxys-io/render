@@ -129,3 +129,22 @@ Judged at `transomWide` from down the quay in day: SEA WITCH reads on her stern 
 letters showing behind the white. Still to do on this frame: the white letters touch the band's top
 edge, so the band needs to be a little deeper or the name a little smaller; and the kit's own painted
 name band above it (the taffrail carving) is untouched, which is right.
+
+## The take, and why the line timing needed a different aligner
+
+Main's take, 121.20 s, 24 kHz mono, 5,825,360 bytes, one file, 31 lines, opening on speech.
+
+`tools/align_words.py` measured all 31 lines and got them wrong: 12 words in 0.33 s on one line, 16
+words in 2.62 s on another, 125 word-level problems. The cause is the take's shape, not the tool's
+bug: it has 60 speech chunks for 31 lines, because the reader breathes inside a line as often as
+between lines (75.58 s of speech in 121.20 s), and a silence map cannot say which gaps are line breaks.
+Tightening the silence threshold changed nothing: the DP still picked the same wrong subset.
+
+`tools/align_lines.py` chooses the breaks instead of reading them: a DP partitions the speech chunks
+into exactly 31 contiguous groups, and the cost is how far each line's share of the speech departs from
+its share of the words. Words inside a line are placed by their own length.
+
+Result: every line between 2.40 and 6.12 words a second, and the two short lines land where they
+should - "Mary Ellen." 0.74 s on its own, "She was angry." 0.74 s on its own. The read is 4.72 words a
+second of speech, which is brisk for the style that was asked for, so the film is 2:01 of picture, not
+the 2:17 the beat sheet was written at. Main's call, and the cut is timed to the take.
