@@ -996,8 +996,10 @@ const RIGS = [
   // the camera and 21 degrees up against a 17 degree half-frame: the fog fills everything above the
   // waterline and there is no edge in the shot at all, which is the one thing the film is about. Both
   // of these stand back on the quay instead, where the edge is in frame and a boat has somewhere to go.
-  { name: 'boatIntoFog', subj: 'fog', p: [-6.00, 2.60,   8.00], look: [-2.00, 1.60, -26.00], fov: 34 },
-  { name: 'outOfFog',    subj: 'fog', p: [-6.00, 2.30,   6.00], look: [-2.20, 1.55, -25.00], fov: 26 },
+  // and not at z 10 either: that stands inside the town's buildings and the frame is brick. The quay
+  // this harbour is shot from is z 0 to 8, and the verified mouth frame came from z 6.
+  { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.20,   6.00], look: [-2.00, 1.60, -26.00], fov: 42 },
+  { name: 'outOfFog',    subj: 'fog', p: [-1.40, 2.10,   5.00], look: [-2.20, 1.55, -25.00], fov: 42 },
   { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
 ];
 

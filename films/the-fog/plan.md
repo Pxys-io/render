@@ -120,3 +120,11 @@ Two measurements, both from stills of the wall switched on:
 
 So the fog rigs are: `mouthWall` (verified), `mouthEdge`, `quayWatch`, and two boat rigs that still need
 re-aiming to a wide lens from the quay with the boat small against the edge.
+
+## The mouth, settled
+
+The quay this harbour is shot from is z 0 to 8, and z 10 stands inside the town's buildings, where the
+frame is brick. The verified mouth frame is from `p` -2.00, 2.20, 6.00 looking down the harbour at -2.00,
+1.60, -26.00 on fov 42: the fog is a flat grey band across the mouth, its top edge a clean straight line,
+blue sky above it, the boats in front and the water under. Both boat rigs now stand there, so a boat
+going into the fog is a boat seen small against the edge rather than a mast filling the frame.
