@@ -1490,11 +1490,15 @@ const FOGWALL = (() => {
   grad.addColorStop(1.00, 'rgba(186,193,198,1.00)');
   g.fillStyle = grad; g.fillRect(0, 0, 8, 256);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  // TEN METRES HIGH, NOT THIRTY-FOUR. At 34 the top of the card was twenty-eight metres above the
+  // camera and thirty-three metres away, which puts it off the top of the frame: the fog then fills the
+  // whole background and there is no edge to see, which is the one thing this film is about. At ten the
+  // top of it lands about a fifth of the way down the frame with sky above it.
   const m = new THREE.Mesh(
-    new THREE.PlaneGeometry(150, 34),
+    new THREE.PlaneGeometry(150, 10),
     new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false })
   );
-  m.position.set(-2.0, 13.0, -27.0);
+  m.position.set(-2.0, 4.0, -27.0);
   m.name = 'fogwall';
   m.renderOrder = 5;
   m.visible = false;

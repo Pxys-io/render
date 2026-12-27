@@ -72,3 +72,19 @@ page is heavier than the name film's and a load plus two stills is over the limi
 
 Still to do: that camera, then the cast config for the father, `again:` in buildcut for beats 15-17, the
 rigs for 92 shots, the cutmap, and the cut.
+
+## The wall reads
+
+Ten metres high, not thirty-four. At 34 the top of the card sat twenty-eight metres above the camera
+and thirty-three metres away, which puts it off the top of the frame: the fog then fills the whole
+background and there is no edge to see, which is the one thing this film is about. At ten the top lands
+about a fifth of the way down with sky above it.
+
+The camera that shows it is a harbour-length view from the quay, `p` -2.00, 2.20, 6.00 looking at -1.00,
+1.50, -27.00 on fov 40. In that frame the fog is a flat grey band across the mouth behind the boats,
+straight top edge, blue sky above it, the boats standing in front of it and the water under. That is the
+film's opening image and it is one object.
+
+What it does not have yet is any variation along its length: it is a uniform slab, which is what "flat
+grey" asks for, but it is worth checking at the mouth itself and from a boat on the near side before the
+whole film is cut on it.
