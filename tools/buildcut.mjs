@@ -164,6 +164,14 @@ for (const L of starts.lines) {
     lastShotRig = rig;
   }
 }
+// WHICH RIGS ARE IN THE SAME PLACE. A line that names one rig has nothing to cut to inside twelve
+// seconds, and the floor below needs somewhere to widen to that is still the same room or the same
+// harbour. Two rigs are in the same place when a line names both of them.
+const coNamed = new Map();
+for (const ln of map.lines) {
+  const rs = (ln.rigs || []).filter(n => rigNames.includes(n));
+  for (const x of rs) { if (!coNamed.has(x)) coNamed.set(x, new Set()); for (const y of rs) if (y !== x) coNamed.get(x).add(y); }
+}
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses
 // any two shots inside that window that are the same picture. Each shot takes the rig that was used
 // longest ago, which spreads four views as far apart as the cut allows.
@@ -189,10 +197,23 @@ for (const L of starts.lines) {
     // timeline said another: THE FOG's room never appeared in its own timeline at all. The line's rigs
     // are the candidate set, the least recently used of them wins, and only a line that names no rig
     // borrows from the film.
+    // A FLOOR, NOT ONLY A PREFERENCE. The line's own rigs are preferred, but a rig used inside ten
+    // seconds is not a cut to anything: THE FOG's room put two kitchenPair shots 11.6 s apart with a
+    // picture distance of 0 - the same photograph twice - because the line named one room rig and the
+    // rule gave it back. Past the floor the choice widens to the rigs that share a line with this
+    // line's rigs, which is the same room, and only if every one of those is fresh does it fall back.
     const ownList = (sh.own || []).filter(n => rigNames.includes(n));
     if (ownList.length) {
       const ageOf = (n) => sh.start - (lastUse.has(n) ? lastUse.get(n) : -1e9);
-      best = ownList.reduce((b, n) => ageOf(n) > ageOf(b) ? n : b, ownList[0]);
+      const FLOOR = 10;
+      let pool = ownList.filter(n => ageOf(n) >= FLOOR);
+      if (!pool.length) {
+        const wide = new Set();
+        for (const n of ownList) for (const m2 of (coNamed.get(n) || [])) if (rigNames.includes(m2)) wide.add(m2);
+        pool = [...wide].filter(n => ageOf(n) >= FLOOR);
+      }
+      if (!pool.length) pool = ownList;
+      best = pool.reduce((b, n) => ageOf(n) > ageOf(b) ? n : b, pool[0]);
       bestAge = ageOf(best);
     }
     sh.rig = rigNames.indexOf(best); sh.rigName = best;

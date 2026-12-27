@@ -4748,56 +4748,23 @@
    "i": 77,
    "line": 27,
    "start": 114.19,
-   "end": 115.787,
-   "dur": 1.597,
+   "end": 117.385,
+   "dur": 3.195,
    "rig": 33,
    "rigName": "fireWide",
    "own": [
-    "kitchenPair",
-    "kitchenClose",
-    "kitchenWindow",
-    "kitchenDoor",
-    "tableTop",
-    "firePair",
+    "fireWide",
     "fireClose",
-    "fireWide"
+    "firePair"
    ],
    "subject": "fireWide",
    "set": "built",
-   "pinned": false,
+   "pinned": true,
    "move": "pan",
-   "push": 0.6,
-   "state": "day",
-   "fov": 44
+   "state": null
   },
   {
    "i": 78,
-   "line": 27,
-   "start": 115.787,
-   "end": 117.385,
-   "dur": 1.597,
-   "rig": 26,
-   "rigName": "kitchenPair",
-   "own": [
-    "kitchenPair",
-    "kitchenClose",
-    "kitchenWindow",
-    "kitchenDoor",
-    "tableTop",
-    "firePair",
-    "fireClose",
-    "fireWide"
-   ],
-   "subject": "kitchenPair",
-   "set": "built",
-   "pinned": false,
-   "move": "pan",
-   "push": -0.6,
-   "state": "day",
-   "fov": 36
-  },
-  {
-   "i": 79,
    "line": 28,
    "start": 117.385,
    "end": 118.923,
@@ -4824,12 +4791,12 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": 0.6,
+   "push": -0.6,
    "state": null,
-   "fov": 44
+   "fov": 36
   },
   {
-   "i": 80,
+   "i": 79,
    "line": 28,
    "start": 118.923,
    "end": 120.462,
@@ -4856,12 +4823,12 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": -0.6,
+   "push": 0.6,
    "state": null,
-   "fov": 42
+   "fov": 50
   },
   {
-   "i": 81,
+   "i": 80,
    "line": 28,
    "start": 120.462,
    "end": 122,
@@ -4888,12 +4855,12 @@
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": 0.6,
+   "push": -0.6,
    "state": null,
-   "fov": 48
+   "fov": 40
   },
   {
-   "i": 82,
+   "i": 81,
    "line": 29,
    "start": 122,
    "end": 123.728,
@@ -4920,12 +4887,12 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0.6,
    "state": null,
-   "fov": 32
+   "fov": 40
   },
   {
-   "i": 83,
+   "i": 82,
    "line": 29,
    "start": 123.728,
    "end": 125.457,
@@ -4952,12 +4919,12 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.6,
+   "push": -0.6,
    "state": null,
-   "fov": 44
+   "fov": 36
   },
   {
-   "i": 84,
+   "i": 83,
    "line": 29,
    "start": 125.457,
    "end": 127.185,
@@ -4984,15 +4951,41 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0.6,
    "state": null,
+   "fov": 44
+  },
+  {
+   "i": 84,
+   "line": 30,
+   "start": 127.185,
+   "end": 128.539,
+   "dur": 1.354,
+   "rig": 26,
+   "rigName": "kitchenPair",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "kitchenPair",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "day",
    "fov": 36
   },
   {
    "i": 85,
    "line": 30,
-   "start": 127.185,
-   "end": 128.539,
+   "start": 128.539,
+   "end": 129.893,
    "dur": 1.354,
    "rig": 27,
    "rigName": "kitchenClose",
@@ -5017,8 +5010,8 @@
   {
    "i": 86,
    "line": 30,
-   "start": 128.539,
-   "end": 129.893,
+   "start": 129.893,
+   "end": 131.246,
    "dur": 1.354,
    "rig": 28,
    "rigName": "kitchenWindow",
@@ -5043,8 +5036,8 @@
   {
    "i": 87,
    "line": 30,
-   "start": 129.893,
-   "end": 131.246,
+   "start": 131.246,
+   "end": 132.6,
    "dur": 1.354,
    "rig": 29,
    "rigName": "kitchenDoor",
@@ -5068,32 +5061,6 @@
   },
   {
    "i": 88,
-   "line": 30,
-   "start": 131.246,
-   "end": 132.6,
-   "dur": 1.354,
-   "rig": 30,
-   "rigName": "tableTop",
-   "own": [
-    "kitchenPair",
-    "kitchenClose",
-    "kitchenWindow",
-    "kitchenDoor",
-    "tableTop",
-    "firePair",
-    "fireClose",
-    "fireWide"
-   ],
-   "subject": "tableTop",
-   "set": "built",
-   "pinned": false,
-   "move": "pan",
-   "push": -0.6,
-   "state": "day",
-   "fov": 36
-  },
-  {
-   "i": 89,
    "line": 31,
    "start": 132.6,
    "end": 134.063,
@@ -5118,12 +5085,12 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.6,
+   "push": -0.6,
    "state": "fog",
-   "fov": 44
+   "fov": 36
   },
   {
-   "i": 90,
+   "i": 89,
    "line": 31,
    "start": 134.063,
    "end": 135.527,
@@ -5148,12 +5115,12 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0.6,
    "state": "fog",
-   "fov": 36
+   "fov": 44
   },
   {
-   "i": 91,
+   "i": 90,
    "line": 31,
    "start": 135.527,
    "end": 136.99,
@@ -5178,15 +5145,41 @@
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.6,
+   "push": -0.6,
    "state": "fog",
+   "fov": 36
+  },
+  {
+   "i": 91,
+   "line": 32,
+   "start": 136.99,
+   "end": 138.695,
+   "dur": 1.705,
+   "rig": 30,
+   "rigName": "tableTop",
+   "own": [
+    "firePair",
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "tableTop",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "fire",
    "fov": 44
   },
   {
    "i": 92,
    "line": 32,
-   "start": 136.99,
-   "end": 138.695,
+   "start": 138.695,
+   "end": 140.4,
    "dur": 1.705,
    "rig": 31,
    "rigName": "firePair",
@@ -5207,32 +5200,6 @@
    "push": -0.6,
    "state": "fire",
    "fov": 36
-  },
-  {
-   "i": 93,
-   "line": 32,
-   "start": 138.695,
-   "end": 140.4,
-   "dur": 1.705,
-   "rig": 32,
-   "rigName": "fireClose",
-   "own": [
-    "firePair",
-    "kitchenPair",
-    "kitchenClose",
-    "kitchenWindow",
-    "kitchenDoor",
-    "tableTop",
-    "fireClose",
-    "fireWide"
-   ],
-   "subject": "fireClose",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": 0.6,
-   "state": "fire",
-   "fov": 44
   }
  ]
 }

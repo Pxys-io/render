@@ -294,3 +294,10 @@ slice. First pass found three pairs inside 12 s:
 
 Gate state at 70c2bfc, four slices: mouth (0-32) clean, harbour (31-64) clean after mouthFar, room
 (63-80) still failing on shots 7 and 15, room tail (79-94) clean. One pair left.
+
+## The gate, clean
+
+93 shots, 140.4 s, four slices, no pair inside 12 s. The last pair was the room: nine shots of the same
+eight rigs in thirteen seconds cannot avoid a repeat, so line 27 is a held fire wide instead of two
+shots, and the room is now eight shots on eight rigs. Line 27 had an `again: 26`, and `again` copies the
+source's `hold` as well as its rigs, so a hold written on the line was overwritten by the line it copied.
