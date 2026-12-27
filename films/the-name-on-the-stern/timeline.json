@@ -1,0 +1,3572 @@
+{
+ "film": "the-name-on-the-stern",
+ "fps": 24,
+ "duration": 121.16,
+ "total": 121.16,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.01,
+   "dur": 5.765,
+   "stress": false,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.01,
+     "end": 0.396,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 0.396,
+     "end": 0.704,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 0.704,
+     "end": 0.859,
+     "stress": false
+    },
+    {
+     "text": "our",
+     "start": 0.859,
+     "end": 1.09,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 1.09,
+     "end": 1.63,
+     "stress": false
+    },
+    {
+     "text": "carries",
+     "start": 1.63,
+     "end": 2.171,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 2.171,
+     "end": 2.402,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 2.402,
+     "end": 2.711,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 2.711,
+     "end": 2.942,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 2.942,
+     "end": 3.174,
+     "stress": false
+    },
+    {
+     "text": "given",
+     "start": 3.174,
+     "end": 3.56,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 3.56,
+     "end": 3.791,
+     "stress": false
+    },
+    {
+     "text": "day",
+     "start": 3.791,
+     "end": 4.023,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 4.023,
+     "end": 4.254,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 4.254,
+     "end": 4.486,
+     "stress": false
+    },
+    {
+     "text": "launched.",
+     "start": 4.486,
+     "end": 5.18,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "start": 5.775,
+   "dur": 2.475,
+   "stress": false,
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 6.37,
+     "end": 6.636,
+     "stress": false
+    },
+    {
+     "text": "paints",
+     "start": 6.636,
+     "end": 6.901,
+     "stress": false
+    },
+    {
+     "text": "over",
+     "start": 6.901,
+     "end": 7.079,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 7.079,
+     "end": 7.167,
+     "stress": false
+    },
+    {
+     "text": "name.",
+     "start": 7.167,
+     "end": 7.389,
+     "stress": false
+    },
+    {
+     "text": "It",
+     "start": 7.389,
+     "end": 7.477,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 7.477,
+     "end": 7.566,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 7.566,
+     "end": 7.699,
+     "stress": false
+    },
+    {
+     "text": "done.",
+     "start": 7.699,
+     "end": 7.92,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "start": 8.25,
+   "dur": 6.07,
+   "stress": false,
+   "words": [
+    {
+     "text": "A",
+     "start": 8.58,
+     "end": 8.738,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 8.738,
+     "end": 9.054,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 9.054,
+     "end": 9.37,
+     "stress": false
+    },
+    {
+     "text": "loses",
+     "start": 9.37,
+     "end": 9.765,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 9.765,
+     "end": 10.001,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 10.001,
+     "end": 10.317,
+     "stress": false
+    },
+    {
+     "text": "loses",
+     "start": 10.317,
+     "end": 10.712,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 10.712,
+     "end": 10.949,
+     "stress": false
+    },
+    {
+     "text": "way",
+     "start": 10.949,
+     "end": 11.186,
+     "stress": false
+    },
+    {
+     "text": "home,",
+     "start": 11.186,
+     "end": 11.581,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 11.581,
+     "end": 11.818,
+     "stress": false
+    },
+    {
+     "text": "takes",
+     "start": 11.818,
+     "end": 12.213,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 12.213,
+     "end": 12.45,
+     "stress": false
+    },
+    {
+     "text": "crew's",
+     "start": 12.45,
+     "end": 12.923,
+     "stress": false
+    },
+    {
+     "text": "names",
+     "start": 12.923,
+     "end": 13.318,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 13.318,
+     "end": 13.634,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 13.634,
+     "end": 13.95,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "start": 14.32,
+   "dur": 4.49,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 14.69,
+     "end": 14.857,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 14.857,
+     "end": 15.107,
+     "stress": false
+    },
+    {
+     "text": "sixteen",
+     "start": 15.107,
+     "end": 15.691,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 15.691,
+     "end": 15.941,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 15.941,
+     "end": 16.108,
+     "stress": false
+    },
+    {
+     "text": "painted",
+     "start": 16.108,
+     "end": 16.692,
+     "stress": false
+    },
+    {
+     "text": "boats",
+     "start": 16.692,
+     "end": 17.109,
+     "stress": false
+    },
+    {
+     "text": "for",
+     "start": 17.109,
+     "end": 17.359,
+     "stress": false
+    },
+    {
+     "text": "money",
+     "start": 17.359,
+     "end": 17.776,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 17.776,
+     "end": 17.943,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 17.943,
+     "end": 18.193,
+     "stress": false
+    },
+    {
+     "text": "quay.",
+     "start": 18.193,
+     "end": 18.61,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "start": 18.81,
+   "dur": 4.805,
+   "stress": false,
+   "words": [
+    {
+     "text": "A",
+     "start": 19.01,
+     "end": 19.162,
+     "stress": false
+    },
+    {
+     "text": "man",
+     "start": 19.162,
+     "end": 19.389,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 19.389,
+     "end": 19.692,
+     "stress": false
+    },
+    {
+     "text": "up",
+     "start": 19.692,
+     "end": 19.843,
+     "stress": false
+    },
+    {
+     "text": "from",
+     "start": 19.843,
+     "end": 20.146,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 20.146,
+     "end": 20.374,
+     "stress": false
+    },
+    {
+     "text": "coast",
+     "start": 20.374,
+     "end": 20.753,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 20.753,
+     "end": 20.98,
+     "stress": false
+    },
+    {
+     "text": "bought",
+     "start": 20.98,
+     "end": 21.434,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 21.434,
+     "end": 21.662,
+     "stress": false
+    },
+    {
+     "text": "Mary",
+     "start": 21.662,
+     "end": 21.965,
+     "stress": false
+    },
+    {
+     "text": "Ellen,",
+     "start": 21.965,
+     "end": 22.419,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 22.419,
+     "end": 22.571,
+     "stress": false
+    },
+    {
+     "text": "uncle's",
+     "start": 22.571,
+     "end": 23.101,
+     "stress": false
+    },
+    {
+     "text": "boat.",
+     "start": 23.101,
+     "end": 23.48,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "start": 23.615,
+   "dur": 3.01,
+   "stress": false,
+   "words": [
+    {
+     "text": "He",
+     "start": 23.75,
+     "end": 23.889,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 23.889,
+     "end": 24.099,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 24.099,
+     "end": 24.308,
+     "stress": false
+    },
+    {
+     "text": "want",
+     "start": 24.308,
+     "end": 24.586,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 24.586,
+     "end": 24.796,
+     "stress": false
+    },
+    {
+     "text": "called",
+     "start": 24.796,
+     "end": 25.214,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 25.214,
+     "end": 25.423,
+     "stress": false
+    },
+    {
+     "text": "Mary",
+     "start": 25.423,
+     "end": 25.702,
+     "stress": false
+    },
+    {
+     "text": "Ellen.",
+     "start": 25.702,
+     "end": 26.12,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "start": 26.625,
+   "dur": 4.06,
+   "stress": false,
+   "words": [
+    {
+     "text": "He",
+     "start": 27.13,
+     "end": 27.283,
+     "stress": false
+    },
+    {
+     "text": "paid",
+     "start": 27.283,
+     "end": 27.59,
+     "stress": false
+    },
+    {
+     "text": "me",
+     "start": 27.59,
+     "end": 27.743,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 27.743,
+     "end": 27.897,
+     "stress": false
+    },
+    {
+     "text": "take",
+     "start": 27.897,
+     "end": 28.203,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 28.203,
+     "end": 28.433,
+     "stress": false
+    },
+    {
+     "text": "old",
+     "start": 28.433,
+     "end": 28.663,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 28.663,
+     "end": 28.97,
+     "stress": false
+    },
+    {
+     "text": "off",
+     "start": 28.97,
+     "end": 29.2,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 29.2,
+     "end": 29.43,
+     "stress": false
+    },
+    {
+     "text": "put",
+     "start": 29.43,
+     "end": 29.66,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 29.66,
+     "end": 29.89,
+     "stress": false
+    },
+    {
+     "text": "own",
+     "start": 29.89,
+     "end": 30.12,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 30.12,
+     "end": 30.273,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 30.273,
+     "end": 30.58,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "start": 30.685,
+   "dur": 3.355,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 30.79,
+     "end": 30.917,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 30.917,
+     "end": 31.109,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 31.109,
+     "end": 31.236,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 31.236,
+     "end": 31.363,
+     "stress": false
+    },
+    {
+     "text": "an",
+     "start": 31.363,
+     "end": 31.491,
+     "stress": false
+    },
+    {
+     "text": "afternoon,",
+     "start": 31.491,
+     "end": 32.128,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 32.128,
+     "end": 32.383,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 32.383,
+     "end": 32.51,
+     "stress": false
+    },
+    {
+     "text": "scraper",
+     "start": 32.51,
+     "end": 32.957,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 32.957,
+     "end": 33.148,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 33.148,
+     "end": 33.275,
+     "stress": false
+    },
+    {
+     "text": "tin.",
+     "start": 33.275,
+     "end": 33.53,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "start": 34.04,
+   "dur": 4.155,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 34.55,
+     "end": 34.745,
+     "stress": false
+    },
+    {
+     "text": "new",
+     "start": 34.745,
+     "end": 34.941,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 34.941,
+     "end": 35.201,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 35.201,
+     "end": 35.396,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 35.396,
+     "end": 35.592,
+     "stress": false
+    },
+    {
+     "text": "Sea",
+     "start": 35.592,
+     "end": 35.787,
+     "stress": false
+    },
+    {
+     "text": "Witch,",
+     "start": 35.787,
+     "end": 36.178,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 36.178,
+     "end": 36.373,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 36.373,
+     "end": 36.503,
+     "stress": false
+    },
+    {
+     "text": "thought",
+     "start": 36.503,
+     "end": 36.959,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 36.959,
+     "end": 37.089,
+     "stress": false
+    },
+    {
+     "text": "suited",
+     "start": 37.089,
+     "end": 37.48,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 37.48,
+     "end": 37.74,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "start": 38.195,
+   "dur": 4.15,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 38.65,
+     "end": 38.929,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 38.929,
+     "end": 39.3,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 39.3,
+     "end": 39.579,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 39.579,
+     "end": 39.95,
+     "stress": false
+    },
+    {
+     "text": "week",
+     "start": 39.95,
+     "end": 40.321,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 40.321,
+     "end": 40.693,
+     "stress": false
+    },
+    {
+     "text": "four",
+     "start": 40.693,
+     "end": 41.064,
+     "stress": false
+    },
+    {
+     "text": "men",
+     "start": 41.064,
+     "end": 41.343,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 41.343,
+     "end": 41.529,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 41.529,
+     "end": 41.9,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "start": 42.345,
+   "dur": 2.715,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 42.79,
+     "end": 42.926,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 42.926,
+     "end": 43.108,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 43.108,
+     "end": 43.29,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 43.29,
+     "end": 43.381,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 43.381,
+     "end": 43.518,
+     "stress": false
+    },
+    {
+     "text": "wrong",
+     "start": 43.518,
+     "end": 43.745,
+     "stress": false
+    },
+    {
+     "text": "tide,",
+     "start": 43.745,
+     "end": 43.972,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 43.972,
+     "end": 44.063,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 44.063,
+     "end": 44.2,
+     "stress": false
+    },
+    {
+     "text": "wrong",
+     "start": 44.2,
+     "end": 44.427,
+     "stress": false
+    },
+    {
+     "text": "berth.",
+     "start": 44.427,
+     "end": 44.7,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "start": 45.06,
+   "dur": 3.715,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 45.42,
+     "end": 45.748,
+     "stress": false
+    },
+    {
+     "text": "men",
+     "start": 45.748,
+     "end": 46.076,
+     "stress": false
+    },
+    {
+     "text": "got",
+     "start": 46.076,
+     "end": 46.403,
+     "stress": false
+    },
+    {
+     "text": "off",
+     "start": 46.403,
+     "end": 46.731,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 46.731,
+     "end": 47.059,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 47.059,
+     "end": 47.387,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 47.387,
+     "end": 47.605,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 47.605,
+     "end": 47.824,
+     "stress": false
+    },
+    {
+     "text": "time.",
+     "start": 47.824,
+     "end": 48.37,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "start": 48.775,
+   "dur": 2.31,
+   "stress": false,
+   "words": [
+    {
+     "text": "One",
+     "start": 49.18,
+     "end": 49.327,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 49.327,
+     "end": 49.425,
+     "stress": false
+    },
+    {
+     "text": "them",
+     "start": 49.425,
+     "end": 49.621,
+     "stress": false
+    },
+    {
+     "text": "asked",
+     "start": 49.621,
+     "end": 49.866,
+     "stress": false
+    },
+    {
+     "text": "me",
+     "start": 49.866,
+     "end": 49.964,
+     "stress": false
+    },
+    {
+     "text": "what",
+     "start": 49.964,
+     "end": 50.16,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 50.16,
+     "end": 50.258,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 50.258,
+     "end": 50.454,
+     "stress": false
+    },
+    {
+     "text": "was.",
+     "start": 50.454,
+     "end": 50.65,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "start": 51.085,
+   "dur": 3.75,
+   "stress": false,
+   "words": [
+    {
+     "text": "He",
+     "start": 51.52,
+     "end": 51.664,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 51.664,
+     "end": 51.951,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 51.951,
+     "end": 52.095,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 52.095,
+     "end": 52.383,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 52.383,
+     "end": 52.527,
+     "stress": false
+    },
+    {
+     "text": "me,",
+     "start": 52.527,
+     "end": 52.742,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 52.742,
+     "end": 52.958,
+     "stress": false
+    },
+    {
+     "text": "then",
+     "start": 52.958,
+     "end": 53.246,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 53.246,
+     "end": 53.605,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 53.605,
+     "end": 53.821,
+     "stress": false
+    },
+    {
+     "text": "say",
+     "start": 53.821,
+     "end": 54.037,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 54.037,
+     "end": 54.252,
+     "stress": false
+    },
+    {
+     "text": "own.",
+     "start": 54.252,
+     "end": 54.54,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "start": 54.835,
+   "dur": 4.405,
+   "stress": false,
+   "words": [
+    {
+     "text": "He",
+     "start": 55.13,
+     "end": 55.28,
+     "stress": false
+    },
+    {
+     "text": "stood",
+     "start": 55.28,
+     "end": 55.655,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 55.655,
+     "end": 55.805,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 55.805,
+     "end": 56.03,
+     "stress": false
+    },
+    {
+     "text": "quay",
+     "start": 56.03,
+     "end": 56.33,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 56.33,
+     "end": 56.63,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 56.63,
+     "end": 56.855,
+     "stress": false
+    },
+    {
+     "text": "mouth",
+     "start": 56.855,
+     "end": 57.23,
+     "stress": false
+    },
+    {
+     "text": "open,",
+     "start": 57.23,
+     "end": 57.605,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 57.605,
+     "end": 57.83,
+     "stress": false
+    },
+    {
+     "text": "then",
+     "start": 57.83,
+     "end": 58.13,
+     "stress": false
+    },
+    {
+     "text": "he",
+     "start": 58.13,
+     "end": 58.28,
+     "stress": false
+    },
+    {
+     "text": "laughed.",
+     "start": 58.28,
+     "end": 58.88,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "start": 59.24,
+   "dur": 6.13,
+   "stress": false,
+   "words": [
+    {
+     "text": "His",
+     "start": 59.6,
+     "end": 59.87,
+     "stress": false
+    },
+    {
+     "text": "wife",
+     "start": 59.87,
+     "end": 60.23,
+     "stress": false
+    },
+    {
+     "text": "called",
+     "start": 60.23,
+     "end": 60.77,
+     "stress": false
+    },
+    {
+     "text": "him",
+     "start": 60.77,
+     "end": 61.04,
+     "stress": false
+    },
+    {
+     "text": "by",
+     "start": 61.04,
+     "end": 61.22,
+     "stress": false
+    },
+    {
+     "text": "it,",
+     "start": 61.22,
+     "end": 61.49,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 61.49,
+     "end": 61.76,
+     "stress": false
+    },
+    {
+     "text": "he",
+     "start": 61.76,
+     "end": 61.94,
+     "stress": false
+    },
+    {
+     "text": "looked",
+     "start": 61.94,
+     "end": 62.48,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 62.48,
+     "end": 62.66,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 62.66,
+     "end": 62.93,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 62.93,
+     "end": 63.11,
+     "stress": false
+    },
+    {
+     "text": "if",
+     "start": 63.11,
+     "end": 63.29,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 63.29,
+     "end": 63.56,
+     "stress": false
+    },
+    {
+     "text": "were",
+     "start": 63.56,
+     "end": 63.92,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 63.92,
+     "end": 64.1,
+     "stress": false
+    },
+    {
+     "text": "stranger.",
+     "start": 64.1,
+     "end": 64.91,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "start": 65.37,
+   "dur": 3.17,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 65.83,
+     "end": 65.941,
+     "stress": false
+    },
+    {
+     "text": "told",
+     "start": 65.941,
+     "end": 66.162,
+     "stress": false
+    },
+    {
+     "text": "myself",
+     "start": 66.162,
+     "end": 66.494,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 66.494,
+     "end": 66.605,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 66.605,
+     "end": 66.771,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 66.771,
+     "end": 66.937,
+     "stress": false
+    },
+    {
+     "text": "weather",
+     "start": 66.937,
+     "end": 67.324,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 67.324,
+     "end": 67.49,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 67.49,
+     "end": 67.657,
+     "stress": false
+    },
+    {
+     "text": "long",
+     "start": 67.657,
+     "end": 67.878,
+     "stress": false
+    },
+    {
+     "text": "night.",
+     "start": 67.878,
+     "end": 68.21,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "start": 68.54,
+   "dur": 4.23,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 68.87,
+     "end": 69.079,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 69.079,
+     "end": 69.357,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 69.357,
+     "end": 69.566,
+     "stress": false
+    },
+    {
+     "text": "again",
+     "start": 69.566,
+     "end": 69.914,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 69.914,
+     "end": 70.123,
+     "stress": false
+    },
+    {
+     "text": "week",
+     "start": 70.123,
+     "end": 70.401,
+     "stress": false
+    },
+    {
+     "text": "after,",
+     "start": 70.401,
+     "end": 70.819,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 70.819,
+     "end": 71.027,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 71.027,
+     "end": 71.306,
+     "stress": false
+    },
+    {
+     "text": "back",
+     "start": 71.306,
+     "end": 71.584,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 71.584,
+     "end": 71.862,
+     "stress": false
+    },
+    {
+     "text": "three.",
+     "start": 71.862,
+     "end": 72.28,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "start": 72.77,
+   "dur": 4.03,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 73.26,
+     "end": 73.437,
+     "stress": false
+    },
+    {
+     "text": "man",
+     "start": 73.437,
+     "end": 73.613,
+     "stress": false
+    },
+    {
+     "text": "from",
+     "start": 73.613,
+     "end": 73.849,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 73.849,
+     "end": 74.025,
+     "stress": false
+    },
+    {
+     "text": "coast",
+     "start": 74.025,
+     "end": 74.32,
+     "stress": false
+    },
+    {
+     "text": "sold",
+     "start": 74.32,
+     "end": 74.555,
+     "stress": false
+    },
+    {
+     "text": "her,",
+     "start": 74.555,
+     "end": 74.791,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 74.791,
+     "end": 74.967,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 74.967,
+     "end": 75.144,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 75.144,
+     "end": 75.32,
+     "stress": false
+    },
+    {
+     "text": "hauled",
+     "start": 75.32,
+     "end": 75.674,
+     "stress": false
+    },
+    {
+     "text": "up",
+     "start": 75.674,
+     "end": 75.791,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 75.791,
+     "end": 75.909,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 75.909,
+     "end": 76.086,
+     "stress": false
+    },
+    {
+     "text": "hard.",
+     "start": 76.086,
+     "end": 76.38,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "start": 76.8,
+   "dur": 3.425,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 77.22,
+     "end": 77.323,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 77.323,
+     "end": 77.478,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 77.478,
+     "end": 77.633,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 77.633,
+     "end": 77.787,
+     "stress": false
+    },
+    {
+     "text": "who",
+     "start": 77.787,
+     "end": 77.942,
+     "stress": false
+    },
+    {
+     "text": "scraped",
+     "start": 77.942,
+     "end": 78.303,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 78.303,
+     "end": 78.458,
+     "stress": false
+    },
+    {
+     "text": "stern",
+     "start": 78.458,
+     "end": 78.715,
+     "stress": false
+    },
+    {
+     "text": "before",
+     "start": 78.715,
+     "end": 79.025,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 79.025,
+     "end": 79.18,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 79.18,
+     "end": 79.334,
+     "stress": false
+    },
+    {
+     "text": "sold",
+     "start": 79.334,
+     "end": 79.541,
+     "stress": false
+    },
+    {
+     "text": "again.",
+     "start": 79.541,
+     "end": 79.85,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "start": 80.225,
+   "dur": 5.13,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 80.6,
+     "end": 80.765,
+     "stress": false
+    },
+    {
+     "text": "put",
+     "start": 80.765,
+     "end": 81.012,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 81.012,
+     "end": 81.26,
+     "stress": false
+    },
+    {
+     "text": "chisel",
+     "start": 81.26,
+     "end": 81.754,
+     "stress": false
+    },
+    {
+     "text": "under",
+     "start": 81.754,
+     "end": 82.167,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 82.167,
+     "end": 82.414,
+     "stress": false
+    },
+    {
+     "text": "new",
+     "start": 82.414,
+     "end": 82.661,
+     "stress": false
+    },
+    {
+     "text": "paint",
+     "start": 82.661,
+     "end": 83.074,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 83.074,
+     "end": 83.321,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 83.321,
+     "end": 83.486,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 83.486,
+     "end": 83.816,
+     "stress": false
+    },
+    {
+     "text": "away",
+     "start": 83.816,
+     "end": 84.145,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 84.145,
+     "end": 84.31,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 84.31,
+     "end": 84.475,
+     "stress": false
+    },
+    {
+     "text": "sheet.",
+     "start": 84.475,
+     "end": 84.97,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "start": 85.355,
+   "dur": 4.005,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 85.74,
+     "end": 85.935,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 85.935,
+     "end": 86.259,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 86.259,
+     "end": 86.389,
+     "stress": false
+    },
+    {
+     "text": "was,",
+     "start": 86.389,
+     "end": 86.649,
+     "stress": false
+    },
+    {
+     "text": "cut",
+     "start": 86.649,
+     "end": 86.843,
+     "stress": false
+    },
+    {
+     "text": "into",
+     "start": 86.843,
+     "end": 87.103,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 87.103,
+     "end": 87.298,
+     "stress": false
+    },
+    {
+     "text": "wood,",
+     "start": 87.298,
+     "end": 87.622,
+     "stress": false
+    },
+    {
+     "text": "deep,",
+     "start": 87.622,
+     "end": 87.947,
+     "stress": false
+    },
+    {
+     "text": "letter",
+     "start": 87.947,
+     "end": 88.336,
+     "stress": false
+    },
+    {
+     "text": "by",
+     "start": 88.336,
+     "end": 88.466,
+     "stress": false
+    },
+    {
+     "text": "letter.",
+     "start": 88.466,
+     "end": 88.92,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "start": 89.36,
+   "dur": 1.605,
+   "stress": false,
+   "words": [
+    {
+     "text": "Mary",
+     "start": 89.8,
+     "end": 90.096,
+     "stress": false
+    },
+    {
+     "text": "Ellen.",
+     "start": 90.096,
+     "end": 90.54,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "start": 90.965,
+   "dur": 4.49,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 91.39,
+     "end": 91.578,
+     "stress": false
+    },
+    {
+     "text": "new",
+     "start": 91.578,
+     "end": 91.765,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 91.765,
+     "end": 92.015,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 92.015,
+     "end": 92.203,
+     "stress": false
+    },
+    {
+     "text": "never",
+     "start": 92.203,
+     "end": 92.516,
+     "stress": false
+    },
+    {
+     "text": "covered",
+     "start": 92.516,
+     "end": 92.954,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 92.954,
+     "end": 93.141,
+     "stress": false
+    },
+    {
+     "text": "It",
+     "start": 93.141,
+     "end": 93.266,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 93.266,
+     "end": 93.454,
+     "stress": false
+    },
+    {
+     "text": "been",
+     "start": 93.454,
+     "end": 93.704,
+     "stress": false
+    },
+    {
+     "text": "under",
+     "start": 93.704,
+     "end": 94.017,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 94.017,
+     "end": 94.204,
+     "stress": false
+    },
+    {
+     "text": "paint",
+     "start": 94.204,
+     "end": 94.517,
+     "stress": false
+    },
+    {
+     "text": "all",
+     "start": 94.517,
+     "end": 94.705,
+     "stress": false
+    },
+    {
+     "text": "along.",
+     "start": 94.705,
+     "end": 95.08,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "start": 95.455,
+   "dur": 5.945,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 95.83,
+     "end": 96.117,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 96.117,
+     "end": 96.594,
+     "stress": false
+    },
+    {
+     "text": "feel",
+     "start": 96.594,
+     "end": 96.977,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 96.977,
+     "end": 97.263,
+     "stress": false
+    },
+    {
+     "text": "Every",
+     "start": 97.263,
+     "end": 97.741,
+     "stress": false
+    },
+    {
+     "text": "mile,",
+     "start": 97.741,
+     "end": 98.219,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 98.219,
+     "end": 98.697,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 98.697,
+     "end": 99.174,
+     "stress": false
+    },
+    {
+     "text": "out,",
+     "start": 99.174,
+     "end": 99.557,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 99.557,
+     "end": 99.843,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 99.843,
+     "end": 100.321,
+     "stress": false
+    },
+    {
+     "text": "feel",
+     "start": 100.321,
+     "end": 100.703,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 100.703,
+     "end": 100.99,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "start": 101.4,
+   "dur": 2.42,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 101.81,
+     "end": 101.963,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 101.963,
+     "end": 102.116,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 102.116,
+     "end": 102.268,
+     "stress": false
+    },
+    {
+     "text": "forgetting",
+     "start": 102.268,
+     "end": 102.778,
+     "stress": false
+    },
+    {
+     "text": "where",
+     "start": 102.778,
+     "end": 103.032,
+     "stress": false
+    },
+    {
+     "text": "home",
+     "start": 103.032,
+     "end": 103.236,
+     "stress": false
+    },
+    {
+     "text": "was.",
+     "start": 103.236,
+     "end": 103.44,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "start": 103.82,
+   "dur": 1.51,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 104.2,
+     "end": 104.385,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 104.385,
+     "end": 104.57,
+     "stress": false
+    },
+    {
+     "text": "angry.",
+     "start": 104.57,
+     "end": 104.94,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "start": 105.33,
+   "dur": 2.16,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 105.72,
+     "end": 105.81,
+     "stress": false
+    },
+    {
+     "text": "paint",
+     "start": 105.81,
+     "end": 106.036,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 106.036,
+     "end": 106.172,
+     "stress": false
+    },
+    {
+     "text": "names",
+     "start": 106.172,
+     "end": 106.398,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 106.398,
+     "end": 106.488,
+     "stress": false
+    },
+    {
+     "text": "this",
+     "start": 106.488,
+     "end": 106.669,
+     "stress": false
+    },
+    {
+     "text": "quay",
+     "start": 106.669,
+     "end": 106.849,
+     "stress": false
+    },
+    {
+     "text": "now.",
+     "start": 106.849,
+     "end": 107.03,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "start": 107.49,
+   "dur": 5.77,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 107.95,
+     "end": 108.277,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 108.277,
+     "end": 108.495,
+     "stress": false
+    },
+    {
+     "text": "cut",
+     "start": 108.495,
+     "end": 108.821,
+     "stress": false
+    },
+    {
+     "text": "them",
+     "start": 108.821,
+     "end": 109.257,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 109.257,
+     "end": 109.475,
+     "stress": false
+    },
+    {
+     "text": "first,",
+     "start": 109.475,
+     "end": 110.128,
+     "stress": false
+    },
+    {
+     "text": "deep,",
+     "start": 110.128,
+     "end": 110.673,
+     "stress": false
+    },
+    {
+     "text": "before",
+     "start": 110.673,
+     "end": 111.326,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 111.326,
+     "end": 111.653,
+     "stress": false
+    },
+    {
+     "text": "paint",
+     "start": 111.653,
+     "end": 112.198,
+     "stress": false
+    },
+    {
+     "text": "goes",
+     "start": 112.198,
+     "end": 112.633,
+     "stress": false
+    },
+    {
+     "text": "on.",
+     "start": 112.633,
+     "end": 112.96,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "start": 113.26,
+   "dur": 4.57,
+   "stress": false,
+   "words": [
+    {
+     "text": "Because",
+     "start": 113.56,
+     "end": 114.12,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 114.12,
+     "end": 114.28,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 114.28,
+     "end": 114.6,
+     "stress": false
+    },
+    {
+     "text": "can",
+     "start": 114.6,
+     "end": 114.84,
+     "stress": false
+    },
+    {
+     "text": "live",
+     "start": 114.84,
+     "end": 115.16,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 115.16,
+     "end": 115.48,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 115.48,
+     "end": 115.64,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 115.64,
+     "end": 115.96,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 115.96,
+     "end": 116.2,
+     "stress": false
+    },
+    {
+     "text": "cannot",
+     "start": 116.2,
+     "end": 116.68,
+     "stress": false
+    },
+    {
+     "text": "say.",
+     "start": 116.68,
+     "end": 117,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "start": 117.83,
+   "dur": 3.33,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 118.66,
+     "end": 118.868,
+     "stress": false
+    },
+    {
+     "text": "cannot",
+     "start": 118.868,
+     "end": 119.284,
+     "stress": false
+    },
+    {
+     "text": "live",
+     "start": 119.284,
+     "end": 119.562,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 119.562,
+     "end": 119.839,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 119.839,
+     "end": 120.047,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 120.047,
+     "end": 120.255,
+     "stress": false
+    },
+    {
+     "text": "can",
+     "start": 120.255,
+     "end": 120.463,
+     "stress": false
+    },
+    {
+     "text": "feel.",
+     "start": 120.463,
+     "end": 120.81,
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "line": 1,
+   "start": 0.01,
+   "end": 2.892,
+   "dur": 2.882,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pan",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "start": 2.892,
+   "end": 5.775,
+   "dur": 2.882,
+   "rig": 36,
+   "rigName": "slipLow",
+   "subject": "slipLow",
+   "set": "built",
+   "pinned": true,
+   "move": "pan",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "start": 5.775,
+   "end": 7.013,
+   "dur": 1.237,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "start": 7.013,
+   "end": 8.25,
+   "dur": 1.237,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "start": 8.25,
+   "end": 9.768,
+   "dur": 1.518,
+   "rig": 29,
+   "rigName": "aerialTown",
+   "subject": "air-aerialTown",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "push": -0.6,
+   "state": null,
+   "fov": 37
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "start": 9.768,
+   "end": 11.285,
+   "dur": 1.518,
+   "rig": 1,
+   "rigName": "transomLetters",
+   "subject": "transomLetters",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "start": 11.285,
+   "end": 12.803,
+   "dur": 1.518,
+   "rig": 2,
+   "rigName": "towPair",
+   "subject": "towPair",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "start": 12.803,
+   "end": 14.32,
+   "dur": 1.518,
+   "rig": 3,
+   "rigName": "bowFigure",
+   "subject": "bowFigure",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "start": 14.32,
+   "end": 15.817,
+   "dur": 1.497,
+   "rig": 4,
+   "rigName": "towRope",
+   "subject": "towRope",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "start": 15.817,
+   "end": 17.313,
+   "dur": 1.497,
+   "rig": 5,
+   "rigName": "towStern",
+   "subject": "towStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "start": 17.313,
+   "end": 18.81,
+   "dur": 1.497,
+   "rig": 6,
+   "rigName": "mouthWater",
+   "subject": "mouthWater",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "start": 18.81,
+   "end": 21.212,
+   "dur": 2.402,
+   "rig": 36,
+   "rigName": "slipLow",
+   "subject": "slipLow",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "start": 21.212,
+   "end": 23.615,
+   "dur": 2.402,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "start": 23.615,
+   "end": 25.12,
+   "dur": 1.505,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "start": 25.12,
+   "end": 26.625,
+   "dur": 1.505,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "start": 26.625,
+   "end": 27.978,
+   "dur": 1.353,
+   "rig": 35,
+   "rigName": "nameOne",
+   "subject": "nameOne",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "start": 27.978,
+   "end": 29.332,
+   "dur": 1.353,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "start": 29.332,
+   "end": 30.685,
+   "dur": 1.353,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 18,
+   "line": 8,
+   "start": 30.685,
+   "end": 34.04,
+   "dur": 3.355,
+   "rig": 35,
+   "rigName": "nameOne",
+   "subject": "nameOne",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "start": 34.04,
+   "end": 35.425,
+   "dur": 1.385,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "start": 35.425,
+   "end": 36.81,
+   "dur": 1.385,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "sea"
+  },
+  {
+   "i": 21,
+   "line": 9,
+   "start": 36.81,
+   "end": 38.195,
+   "dur": 1.385,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 22,
+   "line": 10,
+   "start": 38.195,
+   "end": 39.578,
+   "dur": 1.383,
+   "rig": 30,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "push": -0.6,
+   "state": null,
+   "fov": 37
+  },
+  {
+   "i": 23,
+   "line": 10,
+   "start": 39.578,
+   "end": 40.962,
+   "dur": 1.383,
+   "rig": 8,
+   "rigName": "berthLow",
+   "subject": "berthLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 24,
+   "line": 10,
+   "start": 40.962,
+   "end": 42.345,
+   "dur": 1.383,
+   "rig": 9,
+   "rigName": "harbourWide",
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": null,
+   "fov": 34
+  },
+  {
+   "i": 25,
+   "line": 11,
+   "start": 42.345,
+   "end": 45.06,
+   "dur": 2.715,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 26,
+   "line": 12,
+   "start": 45.06,
+   "end": 46.918,
+   "dur": 1.858,
+   "rig": 10,
+   "rigName": "boatLine",
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 28
+  },
+  {
+   "i": 27,
+   "line": 12,
+   "start": 46.918,
+   "end": 48.775,
+   "dur": 1.858,
+   "rig": 11,
+   "rigName": "quayLamp",
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 40
+  },
+  {
+   "i": 28,
+   "line": 13,
+   "start": 48.775,
+   "end": 49.93,
+   "dur": 1.155,
+   "rig": 12,
+   "rigName": "quayMedium",
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 29,
+   "line": 13,
+   "start": 49.93,
+   "end": 51.085,
+   "dur": 1.155,
+   "rig": 13,
+   "rigName": "houseIn",
+   "subject": "houseIn",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0,
+   "state": null,
+   "fov": 59
+  },
+  {
+   "i": 30,
+   "line": 14,
+   "start": 51.085,
+   "end": 52.335,
+   "dur": 1.25,
+   "rig": 14,
+   "rigName": "houseOut",
+   "subject": "houseOut",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0,
+   "state": null,
+   "fov": 48
+  },
+  {
+   "i": 31,
+   "line": 14,
+   "start": 52.335,
+   "end": 53.585,
+   "dur": 1.25,
+   "rig": 15,
+   "rigName": "figureTest",
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 50
+  },
+  {
+   "i": 32,
+   "line": 14,
+   "start": 53.585,
+   "end": 54.835,
+   "dur": 1.25,
+   "rig": 31,
+   "rigName": "aerialRoofs",
+   "subject": "air-aerialRoofs",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "push": -0.6,
+   "state": null,
+   "fov": 37
+  },
+  {
+   "i": 33,
+   "line": 15,
+   "start": 54.835,
+   "end": 56.303,
+   "dur": 1.468,
+   "rig": 17,
+   "rigName": "boatStern",
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": 0.6,
+   "state": null,
+   "fov": 40
+  },
+  {
+   "i": 34,
+   "line": 15,
+   "start": 56.303,
+   "end": 57.772,
+   "dur": 1.468,
+   "rig": 18,
+   "rigName": "townFront",
+   "subject": "townFront",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 35,
+   "line": 15,
+   "start": 57.772,
+   "end": 59.24,
+   "dur": 1.468,
+   "rig": 19,
+   "rigName": "quayRun",
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 36,
+   "line": 16,
+   "start": 59.24,
+   "end": 60.773,
+   "dur": 1.532,
+   "rig": 20,
+   "rigName": "waterMirror",
+   "subject": "waterMirror",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 37,
+   "line": 16,
+   "start": 60.773,
+   "end": 62.305,
+   "dur": 1.532,
+   "rig": 24,
+   "rigName": "curtainOpen",
+   "subject": "curtainOpen",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 38,
+   "line": 16,
+   "start": 62.305,
+   "end": 63.838,
+   "dur": 1.533,
+   "rig": 25,
+   "rigName": "boathouseDoor",
+   "subject": "boathouseDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 39,
+   "line": 16,
+   "start": 63.838,
+   "end": 65.37,
+   "dur": 1.532,
+   "rig": 26,
+   "rigName": "tinInsert",
+   "subject": "tinInsert",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 40,
+   "line": 17,
+   "start": 65.37,
+   "end": 66.955,
+   "dur": 1.585,
+   "rig": 27,
+   "rigName": "fogBank",
+   "subject": "fogBank",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 41,
+   "line": 17,
+   "start": 66.955,
+   "end": 68.54,
+   "dur": 1.585,
+   "rig": 28,
+   "rigName": "nightWall",
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pull",
+   "push": 0.6,
+   "state": null,
+   "fov": 44
+  },
+  {
+   "i": 42,
+   "line": 18,
+   "start": 68.54,
+   "end": 69.95,
+   "dur": 1.41,
+   "rig": 37,
+   "rigName": "slipScrape",
+   "subject": "slipScrape",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 43,
+   "line": 18,
+   "start": 69.95,
+   "end": 71.36,
+   "dur": 1.41,
+   "rig": 29,
+   "rigName": "aerialTown",
+   "subject": "air-aerialTown",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "push": 0.6,
+   "state": null,
+   "fov": 43
+  },
+  {
+   "i": 44,
+   "line": 18,
+   "start": 71.36,
+   "end": 72.77,
+   "dur": 1.41,
+   "rig": 39,
+   "rigName": "slipWaterline",
+   "subject": "slipWaterline",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 45,
+   "line": 19,
+   "start": 72.77,
+   "end": 74.785,
+   "dur": 2.015,
+   "rig": 36,
+   "rigName": "slipLow",
+   "subject": "slipLow",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 46,
+   "line": 19,
+   "start": 74.785,
+   "end": 76.8,
+   "dur": 2.015,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "sea"
+  },
+  {
+   "i": 47,
+   "line": 20,
+   "start": 76.8,
+   "end": 78.513,
+   "dur": 1.713,
+   "rig": 37,
+   "rigName": "slipScrape",
+   "subject": "slipScrape",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 48,
+   "line": 20,
+   "start": 78.513,
+   "end": 80.225,
+   "dur": 1.712,
+   "rig": 38,
+   "rigName": "slipLetters",
+   "subject": "slipLetters",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "sea"
+  },
+  {
+   "i": 49,
+   "line": 21,
+   "start": 80.225,
+   "end": 81.935,
+   "dur": 1.71,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 50,
+   "line": 21,
+   "start": 81.935,
+   "end": 83.645,
+   "dur": 1.71,
+   "rig": 35,
+   "rigName": "nameOne",
+   "subject": "nameOne",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 51,
+   "line": 21,
+   "start": 83.645,
+   "end": 85.355,
+   "dur": 1.71,
+   "rig": 38,
+   "rigName": "slipLetters",
+   "subject": "slipLetters",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 52,
+   "line": 22,
+   "start": 85.355,
+   "end": 86.69,
+   "dur": 1.335,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 53,
+   "line": 22,
+   "start": 86.69,
+   "end": 88.025,
+   "dur": 1.335,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 54,
+   "line": 22,
+   "start": 88.025,
+   "end": 89.36,
+   "dur": 1.335,
+   "rig": 35,
+   "rigName": "nameOne",
+   "subject": "nameOne",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 55,
+   "line": 23,
+   "start": 89.36,
+   "end": 90.965,
+   "dur": 1.605,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 56,
+   "line": 24,
+   "start": 90.965,
+   "end": 92.462,
+   "dur": 1.497,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 57,
+   "line": 24,
+   "start": 92.462,
+   "end": 93.958,
+   "dur": 1.497,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 58,
+   "line": 24,
+   "start": 93.958,
+   "end": 95.455,
+   "dur": 1.497,
+   "rig": 37,
+   "rigName": "slipScrape",
+   "subject": "slipScrape",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 59,
+   "line": 25,
+   "start": 95.455,
+   "end": 96.941,
+   "dur": 1.486,
+   "rig": 36,
+   "rigName": "slipLow",
+   "subject": "slipLow",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 60,
+   "line": 25,
+   "start": 96.941,
+   "end": 98.427,
+   "dur": 1.486,
+   "rig": 37,
+   "rigName": "slipScrape",
+   "subject": "slipScrape",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 61,
+   "line": 25,
+   "start": 98.427,
+   "end": 99.914,
+   "dur": 1.486,
+   "rig": 38,
+   "rigName": "slipLetters",
+   "subject": "slipLetters",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 62,
+   "line": 25,
+   "start": 99.914,
+   "end": 101.4,
+   "dur": 1.486,
+   "rig": 39,
+   "rigName": "slipWaterline",
+   "subject": "slipWaterline",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "peel"
+  },
+  {
+   "i": 63,
+   "line": 26,
+   "start": 101.4,
+   "end": 102.61,
+   "dur": 1.21,
+   "rig": 30,
+   "rigName": "aerialQuay",
+   "subject": "air-aerialQuay",
+   "set": "built",
+   "pinned": false,
+   "move": "drone",
+   "push": 0.6,
+   "state": null,
+   "fov": 43
+  },
+  {
+   "i": 64,
+   "line": 26,
+   "start": 102.61,
+   "end": 103.82,
+   "dur": 1.21,
+   "rig": 1,
+   "rigName": "transomLetters",
+   "subject": "transomLetters",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 65,
+   "line": 27,
+   "start": 103.82,
+   "end": 105.33,
+   "dur": 1.51,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "peel"
+  },
+  {
+   "i": 66,
+   "line": 28,
+   "start": 105.33,
+   "end": 107.49,
+   "dur": 2.16,
+   "rig": 2,
+   "rigName": "towPair",
+   "subject": "towPair",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36
+  },
+  {
+   "i": 67,
+   "line": 29,
+   "start": 107.49,
+   "end": 108.932,
+   "dur": 1.442,
+   "rig": 35,
+   "rigName": "nameOne",
+   "subject": "nameOne",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 68,
+   "line": 29,
+   "start": 108.932,
+   "end": 110.375,
+   "dur": 1.443,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 69,
+   "line": 29,
+   "start": 110.375,
+   "end": 111.817,
+   "dur": 1.442,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": -0.6,
+   "state": "mary"
+  },
+  {
+   "i": 70,
+   "line": 29,
+   "start": 111.817,
+   "end": 113.26,
+   "dur": 1.442,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 71,
+   "line": 30,
+   "start": 113.26,
+   "end": 114.783,
+   "dur": 1.523,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 72,
+   "line": 30,
+   "start": 114.783,
+   "end": 116.307,
+   "dur": 1.523,
+   "rig": 34,
+   "rigName": "nameThree",
+   "subject": "nameThree",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "sea"
+  },
+  {
+   "i": 73,
+   "line": 30,
+   "start": 116.307,
+   "end": 117.83,
+   "dur": 1.523,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "sea"
+  },
+  {
+   "i": 74,
+   "line": 31,
+   "start": 117.83,
+   "end": 119.495,
+   "dur": 1.665,
+   "rig": 33,
+   "rigName": "nameMid",
+   "subject": "nameMid",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": 0.6,
+   "state": "mary"
+  },
+  {
+   "i": 75,
+   "line": 31,
+   "start": 119.495,
+   "end": 121.16,
+   "dur": 1.665,
+   "rig": 32,
+   "rigName": "nameWide",
+   "subject": "nameWide",
+   "set": "built",
+   "pinned": true,
+   "move": "pull",
+   "push": -0.6,
+   "state": "mary"
+  }
+ ]
+}

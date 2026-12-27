@@ -1,0 +1,318 @@
+{
+ "note": "Her name is the film. The rule carries the harbour, the selling and the scraping carry her stern, the men carry the quay, and the last third is her band at four distances because that is the only place the film's fact lives. States follow the story: mary until the new name goes on, sea while she sails under it, peel from the chisel to the end, and mary again on the last line because the cut is what she can feel.",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "slipLow",
+    "boatStern",
+    "harbourLow",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "mary"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "nameMid",
+    "nameThree"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "mary"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "harbourWide",
+    "boatLine",
+    "mouthWater",
+    "fogBank"
+   ],
+   "set": "built",
+   "move": "pull"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "quayMedium",
+    "quayRun",
+    "berthLow"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "slipLow",
+    "boatStern",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "mary"
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "nameMid",
+    "nameThree"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "mary"
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "nameThree",
+    "nameOne",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "mary"
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "quayMedium",
+    "nameOne"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "mary"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "nameMid",
+    "nameWide",
+    "nameThree"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "sea"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "boatLine",
+    "ownBow"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "boatStern",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "sea"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "quayMedium",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "figureTest",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "figureTest",
+    "quayMedium",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "pull"
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "quayMedium",
+    "figureTest",
+    "houseOut",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "fogBank",
+    "nightWall"
+   ],
+   "set": "built",
+   "move": "pull"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "boatLine",
+    "ownBow"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "slipLow",
+    "waterline",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "sea"
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "slipScrape",
+    "slipLetters"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "sea"
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "nameOne",
+    "slipLetters",
+    "nameThree"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "peel"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "nameThree",
+    "nameOne",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "peel"
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "peel"
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "nameMid",
+    "nameWide",
+    "slipScrape"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "peel"
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "waterline",
+    "boatStern",
+    "mouthWater",
+    "harbourWide"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "peel"
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "pan"
+  },
+  {
+   "line": 27,
+   "rigs": [
+    "boatStern"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "peel"
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "push"
+  },
+  {
+   "line": 29,
+   "rigs": [
+    "nameOne",
+    "nameThree",
+    "nameMid",
+    "nameWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "mary"
+  },
+  {
+   "line": 30,
+   "rigs": [
+    "nameWide",
+    "nameMid",
+    "nameThree"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "sea"
+  },
+  {
+   "line": 31,
+   "rigs": [
+    "nameWide",
+    "nameMid"
+   ],
+   "set": "built",
+   "move": "pull",
+   "state": "mary"
+  }
+ ]
+}

@@ -256,3 +256,18 @@ of it deep it turned the whole band into a white bar with the letters behind it,
 0.04 of the band it cut the new name in half instead of taking the paint off above it. The tear now sits
 below the letters and the strip is half the width and a tenth of the depth, and at `slipScrape` the
 state reads as what the line says: the paint off in a sheet and her own name coming up in the cut.
+
+## The cut exists: 76 shots, 121.16 s
+
+`cutmap.json` (31 lines, rigs and band state per line) and `timeline.json` built by `buildcut.mjs`:
+**76 shots, 121.16 s, average 1.59 s, longest 3.355 s, no two consecutive shots on the same rig, and
+every shot that carries a band state is on a rig that can see her band.**
+
+Getting there took a change to the shared tool, guarded so no other film changes. The schedule pass in
+`buildcut.mjs` spreads rigs over the whole list to stop repeats, and it was putting state shots on the
+aerials, the house and the two tow hulls, where her band is not in frame: 39 of 50 state shots. That is
+the fault this repo keeps making, a value set in the data and invisible in the picture. `STATE_RIGS`
+now names the rigs that can show the surface a state belongs to, and a shot with a state is pinned to
+one of its line's own rigs from that list. A state line also cannot be cut into more shots than it has
+band rigs, because two shots of her band from one camera are one picture with two states on it and the
+second state is never seen.

@@ -41,6 +41,13 @@ if (WORDS) {
 }
 const script = fs.readFileSync(path.join(DIR, 'narration.txt'), 'utf8').trim().split('\n').map(s => s.trim()).filter(Boolean);
 const rigNames = (process.env.RIGS ?? 'harbourWide,boatLine,quayLamp,quayMedium').split(',');
+// A SHOT WHOSE STATE IS A SURFACE HAS TO BE A SHOT THAT SHOWS THAT SURFACE. The name film carries the
+// same three band states through fifty of its shots, and the schedule below spread them over aerials,
+// the house and the two tow hulls, where the band is not in frame at all: the state would be set in
+// the data and invisible in the picture, which is this repo's most repeated fault. Where a film names
+// STATE_RIGS, a shot that carries a state is pinned to one of those rigs, taken from the line's own
+// list so the line still chooses its distance.
+const STATE_RIGS = (process.env.STATE_RIGS ?? '').split(',').filter(Boolean);
 const rigIndex = n => { const i = rigNames.indexOf(n); if (i < 0) throw new Error('unknown rig ' + n); return i; };
 // the rigs' own lenses, so a per-shot variation is a variation around the rig rather than a guess
 const RIG_FOV = { harbourWide: 38, boatLine: 32, quayLamp: 36, quayMedium: 40, houseIn: 55, houseOut: 52, figureTest: 46,
@@ -53,6 +60,7 @@ const syl = w => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').match(/[aei
 
 const lines = [], shots = [];
 let globalShot = 0;
+let lastShotRig = null;
 // THE VIEWS RULE. The picture gate refuses two shots inside 12 s that are the same picture, so a
 // location with V distinct views can carry shots no shorter than 12 / V seconds. A beat sheet that
 // asks for a faster cut than its location has views is asking for a cut made of repeats, and it is
@@ -92,7 +100,14 @@ for (const L of starts.lines) {
   // three seconds. The pace of this film is set by how many views exist, not by taste.
   // a line can be a HOLD even when its set exists: the town under the water is the film's biggest
   // image and eleven seconds on it is what the line is for, not seven shots of it
+  // a state shot cannot repeat its rig, so a line carrying a state cannot be cut into more shots than
+  // the line has band rigs: two shots of her band from the same camera are one picture with two states
+  // on it, and the second state is never seen
+  const statePool = (m.state && STATE_RIGS.length)
+    ? ((m.rigs || []).filter(n2 => STATE_RIGS.includes(n2)).length ? (m.rigs || []).filter(n2 => STATE_RIGS.includes(n2)) : STATE_RIGS)
+    : null;
   let n = m.hold === true ? 1 : (m.set === 'built' ? Math.max(1, Math.round(L.dur / SHOT)) : 1);
+  if (statePool) n = Math.min(n, statePool.length);
   for (let i = 0; i < n; i++) {
     globalShot++;
     const a = L.start + L.dur * i / n, z = L.start + L.dur * (i + 1) / n;
@@ -101,12 +116,22 @@ for (const L of starts.lines) {
     // seconds are the same picture
     const base = rigNames.indexOf(rigs[0]);
     // a held line keeps the rig its reason names; the rotation is for lines that cut
-    const rig = m.hold === true ? rigs[0] : rigNames[(base + globalShot) % rigNames.length];
+    const stateShot = !!(m.state && STATE_RIGS.length);
+    const pool = stateShot ? (rigs.filter(n => STATE_RIGS.includes(n)).length ? rigs.filter(n => STATE_RIGS.includes(n)) : STATE_RIGS) : null;
+    let rig = m.hold === true ? rigs[0]
+      : stateShot ? pool[globalShot % pool.length]
+      : rigNames[(base + globalShot) % rigNames.length];
+    // and never the rig the shot before it used: two shots from one static rig are the same picture,
+    // whatever the state on them says. A pinned shot is not in the schedule below, so it has to
+    // check for itself.
+    if (stateShot && rig === lastShotRig) rig = pool[(pool.indexOf(rig) + 1) % pool.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true, move: m.move || 'push',
+                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
+                 push: stateShot ? (globalShot % 2 ? 0.6 : -0.6) : undefined,
                  // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
                  // for the rest of the cut: they carry the film's own key light, and only they do
                  state: m.state || null });
+    lastShotRig = rig;
   }
 }
 // THE VIEWS RULE, ENFORCED AS A SCHEDULE: no rig is used twice inside 12 s, because the gate refuses
