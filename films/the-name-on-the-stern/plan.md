@@ -196,3 +196,19 @@ letters wide, the band never takes more than a ninth of the frame, and those sho
 on the hull and the carving around the name rather than on the letters alone. The wide beat holds her
 whole stern and her whole name; every beat that shows the *change* is a letter crop, and the change is
 carried by the surrounding board, not by a single letter.
+
+## The four name rigs, as built and as checked
+
+The band's centre is at y 1.20, not 1.27: measured off `nameWide`, where at 3.66 m the band lands at
+40.6% of frame height, which is 0.25 m above the wide rig's look point of y 0.95. Aiming the letter
+rigs at 1.27 put the name low in frame, which is what the first `nameThree` still showed.
+
+- `nameWide` 3.66 m, fov 40 - the whole stern and the whole name. Checked.
+- `nameMid` 1.60 m, fov 34 - about eight letters, name running out of both edges. Not yet checked.
+- `nameThree` 0.90 m, fov 34 - four or five letters across, band from 42% to 62% of frame height,
+  the cut letters under the paint reading as ghosts. Checked at `nameThree2`.
+- `nameOne` 0.60 m, fov 34 - about three letters. Not yet checked.
+
+Still missing before a cutmap can be honest: a rig set for the `street` beats (a line of sterns along
+the quay, which the harbour rigs do not give - they look at the water, not down a row of transoms),
+and rigs for `crew` and `wife`, which are two figures the page has but no camera for.
