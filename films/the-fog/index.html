@@ -654,8 +654,17 @@ function updatePeople() {
   // ON THE CREW RIGS THE BOAT THAT COMES OUT OF THE FOG IS THE ONLY THING ON THE WATER. The moored
   // hull sits a metre and a half from the quay's edge and at a long lens it is the whole frame, with
   // the boat in the fog a small shape under it.
-  if (ASSETS.ship) ASSETS.ship.visible = rig.subj !== 'crew';
+  // THE MOORED HULL IS NOT IN THE FOG SHOTS EITHER. The mouth is shot from the quay's edge beside her,
+  // so her masts and rigging stood across the right third of the opening frame at a metre and a half -
+  // first her stern lantern, then the gold rigging. This film's harbour is empty because nothing
+  // leaves it; she belongs to the quay shots, where the people are.
+  if (ASSETS.ship) ASSETS.ship.visible = rig.subj !== 'crew' && rig.subj !== 'fog';
   for (const b of BOATS) if (b.userData.stern) for (const o of b.userData.stern) o.visible = b.visible;
+  // AND THE MOORED HULL'S LAMP IS AT THE CAMERA'S SHOULDER ON THE MOUTH RIGS. The mouth is shot from
+  // the quay's edge beside her, so her stern lantern hung across the opening frame at a metre and a
+  // half: a brass lamp the size of the picture with the fog behind it. The hull stays, the lamp does not.
+  if (rig.subj === 'fog' && ASSETS.ship && ASSETS.ship.userData.stern)
+    for (const o of ASSETS.ship.userData.stern) o.visible = false;
 }
 setInterval(updatePeople, 100);
 

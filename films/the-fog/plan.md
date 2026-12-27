@@ -236,3 +236,22 @@ views now and the room eight, all of them distances on the same object rather th
 
 Five pairs still sit inside the gate's twelve seconds. They are aerials and one kitchen pair, and the
 gate measures picture distance rather than rig identity, so they may pass; I have not run it.
+
+## The opening frame, and what was standing in it
+
+Shot 1 of the cut, at 1.00 s, through the film's own renderer: the fog stands across the mouth as a
+flat grey band with a clean straight top edge, dark sky above it, the water in front and one boat at the
+left. That is the frame the film is built on and it is the first time the cut itself has produced it.
+
+Getting there took three passes, each one removing something that was in the way and nothing else:
+
+- an aerial. `buildcut` turns every fourth shot into a drone shot, so shot 1 of a film whose first line
+  is a wall of fog was a drone looking down at the quay at dusk. The aerial rigs are out of this film's
+  rig list; this is not a film that flies over anything.
+- the moored hull's stern lantern, which hung across the right of the frame at a metre and a half.
+- then the moored hull's own masts and gold rigging, in the same place. The mouth is shot from the
+  quay's edge beside her, so she is not in the fog shots at all: this harbour is empty because nothing
+  leaves it, and she belongs to the quay shots where the people are.
+
+One repeat still sits inside the gate's twelve seconds - kitchenPair at 11.5 s - and the gate measures
+picture distance rather than rig identity, so it may pass. It has not been run.
