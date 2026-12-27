@@ -1,0 +1,142 @@
+: 94 shots, 1.40-1.60s each, cut from the beats above ---
+Beat 1  ns_rule        7.0s  subject: street
+  001  1.40  street     the quay in daylight, boats at their berths, sterns to camera
+  002  1.40  street     a line of sterns along the quay, names painted on each
+  003  1.40  street     the names from an angle, letters foreshortened
+  004  1.40  street     a man on the quay touching a name with his hand as he passes
+  005  1.40  street     the quay from the water side, the boats, the town behind
+
+Beat 2  ns_names       6.0s  subject: pt:0,1.0,0
+  006  1.50  pt         a stern, square on, the name in white on dark paint
+  007  1.50  pt         the letters, hand-done, thick and uneven
+  008  1.50  pt         the paint film, the wood grain showing through it
+  009  1.50  pt         the name and the waterline below it, weed and salt
+
+Beat 3  ns_boy         6.0s  subject: narrator
+  010  1.50  narrator   the boy at sixteen on the quay with a scraper and a tin
+  011  1.50  narrator   he crouches at a stern and starts on a name
+  012  1.50  narrator   his hands, the scraper, the paint coming off in flakes
+  013  1.50  narrator   he stands and looks down the quay at the boats
+
+Beat 4  ns_sold        6.0s  subject: pt:0,0.8,0
+  014  1.50  pt         the Mary Ellen at the quay, her stern to the camera
+  015  1.50  pt         a man's case set down on the stones beside her
+  016  1.50  pt         her gunwale, her rope, the paint older than the others
+  017  1.50  pt         the stern, the name, and the man standing in front of it
+
+Beat 5  ns_scrape      7.0s  subject: pt:0,1.0,0
+  018  1.40  pt         the scraper laid flat against the paint
+  019  1.40  pt         the first flake lifting
+  020  1.40  pt         the name half gone, letters in pieces
+  021  1.40  pt         the bare wood under it, pale, the grain open
+  022  1.40  pt         the scraper set down, the stern bare
+
+Beat 6  ns_newname     6.0s  subject: pt:0,1.0,0
+  023  1.50  pt         the brush going on, a colder white than the boat
+  024  1.50  pt         the first letters of the new name
+  025  1.50  pt         the new name complete, wet, the old paint round it
+  026  1.50  pt         the stern, the new name, the boat's reflection in the water
+
+Beat 7  ns_out         6.0s  subject: pt:0,0.6,0
+  027  1.50  pt         four men stepping aboard, boots and hands
+  028  1.50  pt         the rope let go, the gap opening at the quay
+  029  1.50  pt         the stern going away, the new name shrinking
+  030  1.50  pt         the harbour mouth, the boat small, the water flat
+
+Beat 8  ns_wrongtide   7.0s  subject: pt:0,0.6,0
+  031  1.40  pt         the quay at dusk, the water high, wrong for the hour
+  032  1.40  pt         the boat coming in, low, off her line
+  033  1.40  pt         her bow swinging wide of the berth
+  034  1.40  pt         the rope thrown and missed, thrown again
+  035  1.40  pt         the stern against the wrong stones, the name upside down in the water
+
+Beat 9  ns_men         7.0s  subject: narrator
+  036  1.40  narrator   the boy on the quay, watching them come off
+  037  1.40  narrator   boots on the stones, one man, then another
+  038  1.40  narrator   a hand on the rail, holding too long
+  039  1.40  narrator   the men standing on the quay in a line, not moving
+  040  1.40  narrator   the boy's face turned up to them, from below
+
+Beat 10 ns_ask         6.0s  subject: crew
+  041  1.50  crew       a man in oilskins stopping in front of the boy
+  042  1.50  crew       he leans down, one hand on his knee
+  043  1.50  crew       his mouth moving, the question asked
+  044  1.50  crew       he waits for the answer, his head tilted
+
+Beat 11 ns_blank       6.0s  subject: crew
+  045  1.50  crew       he straightens up and looks at the others
+  046  1.50  crew       his shoulders, still, the quay behind him
+  047  1.50  crew       he puts a hand to his own chest, twice
+  048  1.50  crew       he laughs, head back, the sound of it, nobody else laughing
+
+Beat 12 ns_wife        6.0s  subject: wife
+  049  1.50  wife       a woman coming down the quay with a shawl round her
+  050  1.50  wife       she stops in front of the man and speaks to him
+  051  1.50  wife       she says it again, louder, her hand out
+  052  1.50  wife       the man looking at her the way you look at a stranger
+
+Beat 13 ns_again       6.0s  subject: pt:0,0.6,0
+  053  1.50  pt         the boat going out again a week later, four men in her
+  054  1.50  pt         the same berth, empty, the water moving
+  055  1.50  pt         the boat coming back, three men in her, one thwart empty
+  056  1.50  pt         the empty thwart, close, the wet board
+
+Beat 14 ns_hard        7.0s  subject: pt:0,1.0,0
+  057  1.40  pt         the boat hauled up the slip on a cradle
+  058  1.40  pt         her hull out of the water, weed, the waterline a stain
+  059  1.40  pt         the cradle creaking, the boat leaning on it
+  060  1.40  pt         her stern, out of the water, the new name at eye height
+  061  1.40  pt         the whole boat on the hard, the quay behind her
+
+Beat 15 ns_chisel      7.0s  subject: pt:0,1.0,0
+  062  1.40  pt         a chisel set against the paint at the top left of the name
+  063  1.40  pt         the mallet, light, one tap
+  064  1.40  pt         the chisel biting under the paint film
+  065  1.40  pt         a strip of new paint starting to lift
+  066  1.40  pt         the chisel held still, the strip standing up
+
+Beat 16 ns_find        8.0s  subject: pt:0,1.0,0
+  067  1.60  pt         the transom square on: the new name, and the old letters ghosting
+                         at the top and bottom of every stroke
+  068  1.60  pt         the ghost, close, the paint sunk into the cuts
+  069  1.60  pt         the strip of new paint peeling away in one piece
+  070  1.60  pt         the cut letters coming up clean and blue underneath
+  071  1.60  pt         the whole transom again, half scraped, both names legible at once
+
+Beat 17 ns_read        7.0s  subject: pt:0,1.0,0
+  072  1.40  pt         the old name, letter by letter, in the wood
+  073  1.40  pt         the new paint still on the right hand end, the old name running under it
+  074  1.40  pt         the chisel lying on the transom rail
+  075  1.40  pt         the transom, the two names, the harbour behind it out of focus
+  076  1.40  pt         the letters, close, the chisel marks in the bottom of every cut
+
+Beat 18 ns_truth       7.0s  subject: pt:0,1.0,0
+  077  1.40  pt         one letter, square on, an eighth of an inch deep
+  078  1.40  pt         the paint film at the cut's edge, a step down into the wood
+  079  1.40  pt         the name from the left, reading along it
+  080  1.40  pt         the name from the right, the last letter first
+  081  1.40  pt         the whole transom, the light flat on it, the name unmistakable
+
+Beat 19 ns_angry       6.0s  subject: pt:0,0.6,0
+  082  1.50  pt         the hull on the hard, from the bow, the keel on the cradle
+  083  1.50  pt         the boat from the shore, small, out of the water
+  084  1.50  pt         the stern from a distance, the scraped patch pale on it
+  085  1.50  pt         the boat, the slip, the harbour, the water she came out of
+
+Beat 20 ns_now         7.0s  subject: narrator
+  086  1.40  narrator   the man at a stern now, a chisel in his hand
+  087  1.40  narrator   he cuts a letter into the wood, mallet and chisel
+  088  1.40  narrator   he cuts the next, the wood opening clean
+  089  1.40  narrator   the brush going over the cuts, the paint filling them
+  090  1.40  narrator   he steps back from the finished name
+
+Beat 21 ns_last        6.0s  subject: narrator
+  091  1.50  narrator   the man on the quay, the transom behind him
+  092  1.50  narrator   he puts his hand flat on the name
+  093  1.50  narrator   he looks out at the harbour mouth
+  094  1.50  narrator   the quay, the boats, the man, the daylight going
+
+  Shots: 94. Total 137.0s of shot time (2:17), every shot inside 1.40-1.60s. Narration is 357
+  words, 2:17 at the house pace, so picture and voice end together. No camera move in this film. The
+  transom is always shot square on and at the same distance, so the ghost of the old name and the
+  cut letters are read at the same scale.

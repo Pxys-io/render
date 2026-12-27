@@ -1,0 +1,260 @@
+THE NAME ON THE STERN
+Target 2:20. Vertical 1080x1920, 24fps. First person, past tense, dark storybook.
+IMAGE: a boat's transom with a name painted over, the new paint a shade off, the old letters cut into
+the wood and showing through at the edges of every stroke.
+CAPTIONS: 31 lines, longest 83 characters, every one inside three lines at the shipped size.
+Narration: 357 words, `narration.txt`, one line per caption.
+
+--- script.md ---
+
+PREMISE: A harbour where every boat carries the name she was given at her launching, and no name is
+ever painted over, because a boat that loses her name loses her way home and takes her crew's names
+with her. A boy of sixteen is paid to take an old name off a boat and put a new one on, and finds
+out years later, with a chisel, what he actually did.
+
+LOCATIONS, IN ORDER, WITH WHAT EXISTS: the harbour and quay with the boats at their berths (EXISTS);
+a boat's stern at the quay, close (EXISTS); the boat hauled up on the hard, out of the water
+(EXISTS - the boat assets in a state they have not been used in yet, not a new place); the quay at
+dusk when she comes in wrong (EXISTS); the transom close, paint over paint (EXISTS, a close-up pass
+on the same boat). NEW: a daylight state. This is the only film of the three that wants day rather
+than dusk or dark, and day is the one state nothing else in the library needs yet - which is why it
+is third in the order. No new location. Cost: the day state, then 30 to 90 minutes of location work
+plus the cut.
+
+THE RULE, IN THE ONE SENTENCE THE LISTENER MUST BE ABLE TO REPEAT AFTER LINE 1: every boat carries
+the name she was given the day she was launched, and nobody paints over a name.
+
+THE REAL RULE (withheld until beat 18, and arrived at as an object he uncovers with his own hands):
+the name was never paint. It was cut into the transom with a chisel, and the new name went on over
+it, and the boat could feel it under the paint the whole time. She was not forgetting where home
+was. She was angry. So the rule was never about the harbour's feelings about tradition - it is that
+a boat can live with a name she cannot say and cannot live with one she can feel.
+
+THE TRANSOM, DECIDED, BECAUSE THIS FRAME IS THE FILM: the new name is painted in a flat white that
+is a shade colder than the old paint. The old name is cut into the wood, an eighth of an inch deep,
+letter by letter, in a chisel hand - and the paint film over it has sunk into every cut, so the old
+letters show as a shallow ghost at the top and bottom edge of every new stroke. The camera holds
+the transom square on, the whole width of it, so the audience reads the ghost of MARY ELLEN inside
+the new name before the narrator has scraped anything, and long before he says it. Then the chisel
+goes in at the top left, and a strip of the new paint lifts away in one piece, and the cut letters
+come up clean and blue under it. The audience must get there first.
+
+STRUCTURE: the rule and the names on the quay (1-3) / the boy who paints for money (4-6) / the sale,
+and the afternoon's work (7-10) / the wrong tide, and the man who cannot say his own name (11-16) /
+she goes out again and comes back short (17) / sold, and hauled up on the hard (18-19) / the chisel,
+and what was under the paint (20-23) / the real rule (24-26) / the life after, and the chisel first
+(27-31).
+
+NOTE: the crew who lose their names are never seen losing anything on their faces - the film is
+close on boots on the quay, a hand on a rail, a man's shoulders as he stops. What a man does when he
+cannot say his own name is stand still, and then laugh, and the laugh is the worst thing in the film
+and it is heard from behind. No boat is ever shown out of the harbour mouth except as a stern going
+away, and nothing is shown of whatever happens out there.
+
+--- narration.txt (this is the read, one line = one caption) ---
+Every boat in our harbour carries the name she was given the day she was launched.
+Nobody paints over a name. It is not done.
+A boat that loses her name loses her way home, and takes her crew's names with her.
+I was sixteen and I painted boats for money on the quay.
+A man came up from the coast and bought the Mary Ellen, my uncle's boat.
+He did not want her called the Mary Ellen.
+He paid me to take the old name off and put his own on her.
+I did it in an afternoon, with a scraper and a tin.
+The new name was the Sea Witch, and I thought it suited her.
+She went out that week with four men in her.
+She came back on the wrong tide, at the wrong berth.
+The men got off her one at a time.
+One of them asked me what my name was.
+He said it back to me, and then could not say his own.
+He stood on the quay with his mouth open, and then he laughed.
+His wife called him by it, and he looked at her as if she were a stranger.
+I told myself it was the weather and the long night.
+She went out again the week after, and came back with three.
+The man from the coast sold her, and she was hauled up on the hard.
+I was the one who scraped her stern before she was sold again.
+I put the chisel under the new paint and it came away in a sheet.
+And there it was, cut into the wood, deep, letter by letter.
+Mary Ellen.
+The new name had never covered it. It had been under the paint all along.
+She could feel it. Every mile, every night out, she could feel it.
+She was not forgetting where home was.
+She was angry.
+I paint the names on this quay now.
+And I cut them in first, deep, before the paint goes on.
+Because a boat can live with a name she cannot say.
+She cannot live with one she can feel.
+
+--- narration_style.txt ---
+Quiet, unhurried storyteller telling a true thing that happened years ago: low energy, long pauses
+at the paragraph breaks, no performance, British English.
+
+--- beats.json: the beat sheet, with the subject each beat is shot on ---
+  ns_rule        7.0s  subject: street        the quay in daylight, boats at their berths, sterns to camera
+  ns_names       6.0s  subject: pt:0,1.0,0     a stern with a painted name, close, the paint hand-done
+  ns_boy         6.0s  subject: narrator      the boy at sixteen on the quay with a scraper and a tin
+  ns_sold        6.0s  subject: pt:0,0.8,0     the Mary Ellen at the quay, and the man from the coast
+  ns_scrape      7.0s  subject: pt:0,1.0,0     the scraper taking the old name off, flake by flake
+  ns_newname     6.0s  subject: pt:0,1.0,0     the new name going on over the old paint, a colder white
+  ns_out         6.0s  subject: pt:0,0.6,0     she goes out, four men in her, the stern going away
+  ns_wrongtide   7.0s  subject: pt:0,0.6,0     she comes back on the wrong tide, at the wrong berth
+  ns_men         7.0s  subject: narrator      the men getting off her one at a time, boots on the stones
+  ns_ask         6.0s  subject: crew          a man stops and asks the boy what his name is
+  ns_blank       6.0s  subject: crew          he tries to say his own, cannot, and laughs - heard from behind
+  ns_wife        6.0s  subject: wife          his wife calls him by it, and he looks at her
+  ns_again       6.0s  subject: pt:0,0.6,0     she goes out again the week after, and comes back with three
+  ns_hard        7.0s  subject: pt:0,1.0,0     she is hauled up on the hard, out of the water
+  ns_chisel      7.0s  subject: pt:0,1.0,0     the chisel going in under the new paint
+  ns_find        8.0s  subject: pt:0,1.0,0     THE TRANSOM. New name legible, old letters ghosting at every
+                                               stroke, then a strip of new paint lifting away and the cut
+                                               letters coming up clean and blue under it. The audience reads
+                                               the old name before the narrator says it.
+  ns_read        7.0s  subject: pt:0,1.0,0     the whole transom, the ghost in the paint, the cuts in the wood
+  ns_truth       7.0s  subject: pt:0,1.0,0     the name, letter by letter, in a chisel hand, an eighth deep
+  ns_angry       6.0s  subject: pt:0,0.6,0     the hull on the hard, the stern, the boat out of her element
+  ns_now        7.0s  subject: narrator      the man painting a name now, chisel first, then the paint
+  ns_last        6.0s  subject: narrator      the last line, the transom behind him, the quay
+
+  Total: 21 beats, 137.0s of beat time (2:17).
+
+--- shots.json: 94 shots, 1.40-1.60s each, cut from the beats above ---
+Beat 1  ns_rule        7.0s  subject: street
+  001  1.40  street     the quay in daylight, boats at their berths, sterns to camera
+  002  1.40  street     a line of sterns along the quay, names painted on each
+  003  1.40  street     the names from an angle, letters foreshortened
+  004  1.40  street     a man on the quay touching a name with his hand as he passes
+  005  1.40  street     the quay from the water side, the boats, the town behind
+
+Beat 2  ns_names       6.0s  subject: pt:0,1.0,0
+  006  1.50  pt         a stern, square on, the name in white on dark paint
+  007  1.50  pt         the letters, hand-done, thick and uneven
+  008  1.50  pt         the paint film, the wood grain showing through it
+  009  1.50  pt         the name and the waterline below it, weed and salt
+
+Beat 3  ns_boy         6.0s  subject: narrator
+  010  1.50  narrator   the boy at sixteen on the quay with a scraper and a tin
+  011  1.50  narrator   he crouches at a stern and starts on a name
+  012  1.50  narrator   his hands, the scraper, the paint coming off in flakes
+  013  1.50  narrator   he stands and looks down the quay at the boats
+
+Beat 4  ns_sold        6.0s  subject: pt:0,0.8,0
+  014  1.50  pt         the Mary Ellen at the quay, her stern to the camera
+  015  1.50  pt         a man's case set down on the stones beside her
+  016  1.50  pt         her gunwale, her rope, the paint older than the others
+  017  1.50  pt         the stern, the name, and the man standing in front of it
+
+Beat 5  ns_scrape      7.0s  subject: pt:0,1.0,0
+  018  1.40  pt         the scraper laid flat against the paint
+  019  1.40  pt         the first flake lifting
+  020  1.40  pt         the name half gone, letters in pieces
+  021  1.40  pt         the bare wood under it, pale, the grain open
+  022  1.40  pt         the scraper set down, the stern bare
+
+Beat 6  ns_newname     6.0s  subject: pt:0,1.0,0
+  023  1.50  pt         the brush going on, a colder white than the boat
+  024  1.50  pt         the first letters of the new name
+  025  1.50  pt         the new name complete, wet, the old paint round it
+  026  1.50  pt         the stern, the new name, the boat's reflection in the water
+
+Beat 7  ns_out         6.0s  subject: pt:0,0.6,0
+  027  1.50  pt         four men stepping aboard, boots and hands
+  028  1.50  pt         the rope let go, the gap opening at the quay
+  029  1.50  pt         the stern going away, the new name shrinking
+  030  1.50  pt         the harbour mouth, the boat small, the water flat
+
+Beat 8  ns_wrongtide   7.0s  subject: pt:0,0.6,0
+  031  1.40  pt         the quay at dusk, the water high, wrong for the hour
+  032  1.40  pt         the boat coming in, low, off her line
+  033  1.40  pt         her bow swinging wide of the berth
+  034  1.40  pt         the rope thrown and missed, thrown again
+  035  1.40  pt         the stern against the wrong stones, the name upside down in the water
+
+Beat 9  ns_men         7.0s  subject: narrator
+  036  1.40  narrator   the boy on the quay, watching them come off
+  037  1.40  narrator   boots on the stones, one man, then another
+  038  1.40  narrator   a hand on the rail, holding too long
+  039  1.40  narrator   the men standing on the quay in a line, not moving
+  040  1.40  narrator   the boy's face turned up to them, from below
+
+Beat 10 ns_ask         6.0s  subject: crew
+  041  1.50  crew       a man in oilskins stopping in front of the boy
+  042  1.50  crew       he leans down, one hand on his knee
+  043  1.50  crew       his mouth moving, the question asked
+  044  1.50  crew       he waits for the answer, his head tilted
+
+Beat 11 ns_blank       6.0s  subject: crew
+  045  1.50  crew       he straightens up and looks at the others
+  046  1.50  crew       his shoulders, still, the quay behind him
+  047  1.50  crew       he puts a hand to his own chest, twice
+  048  1.50  crew       he laughs, head back, the sound of it, nobody else laughing
+
+Beat 12 ns_wife        6.0s  subject: wife
+  049  1.50  wife       a woman coming down the quay with a shawl round her
+  050  1.50  wife       she stops in front of the man and speaks to him
+  051  1.50  wife       she says it again, louder, her hand out
+  052  1.50  wife       the man looking at her the way you look at a stranger
+
+Beat 13 ns_again       6.0s  subject: pt:0,0.6,0
+  053  1.50  pt         the boat going out again a week later, four men in her
+  054  1.50  pt         the same berth, empty, the water moving
+  055  1.50  pt         the boat coming back, three men in her, one thwart empty
+  056  1.50  pt         the empty thwart, close, the wet board
+
+Beat 14 ns_hard        7.0s  subject: pt:0,1.0,0
+  057  1.40  pt         the boat hauled up the slip on a cradle
+  058  1.40  pt         her hull out of the water, weed, the waterline a stain
+  059  1.40  pt         the cradle creaking, the boat leaning on it
+  060  1.40  pt         her stern, out of the water, the new name at eye height
+  061  1.40  pt         the whole boat on the hard, the quay behind her
+
+Beat 15 ns_chisel      7.0s  subject: pt:0,1.0,0
+  062  1.40  pt         a chisel set against the paint at the top left of the name
+  063  1.40  pt         the mallet, light, one tap
+  064  1.40  pt         the chisel biting under the paint film
+  065  1.40  pt         a strip of new paint starting to lift
+  066  1.40  pt         the chisel held still, the strip standing up
+
+Beat 16 ns_find        8.0s  subject: pt:0,1.0,0
+  067  1.60  pt         the transom square on: the new name, and the old letters ghosting
+                         at the top and bottom of every stroke
+  068  1.60  pt         the ghost, close, the paint sunk into the cuts
+  069  1.60  pt         the strip of new paint peeling away in one piece
+  070  1.60  pt         the cut letters coming up clean and blue underneath
+  071  1.60  pt         the whole transom again, half scraped, both names legible at once
+
+Beat 17 ns_read        7.0s  subject: pt:0,1.0,0
+  072  1.40  pt         the old name, letter by letter, in the wood
+  073  1.40  pt         the new paint still on the right hand end, the old name running under it
+  074  1.40  pt         the chisel lying on the transom rail
+  075  1.40  pt         the transom, the two names, the harbour behind it out of focus
+  076  1.40  pt         the letters, close, the chisel marks in the bottom of every cut
+
+Beat 18 ns_truth       7.0s  subject: pt:0,1.0,0
+  077  1.40  pt         one letter, square on, an eighth of an inch deep
+  078  1.40  pt         the paint film at the cut's edge, a step down into the wood
+  079  1.40  pt         the name from the left, reading along it
+  080  1.40  pt         the name from the right, the last letter first
+  081  1.40  pt         the whole transom, the light flat on it, the name unmistakable
+
+Beat 19 ns_angry       6.0s  subject: pt:0,0.6,0
+  082  1.50  pt         the hull on the hard, from the bow, the keel on the cradle
+  083  1.50  pt         the boat from the shore, small, out of the water
+  084  1.50  pt         the stern from a distance, the scraped patch pale on it
+  085  1.50  pt         the boat, the slip, the harbour, the water she came out of
+
+Beat 20 ns_now         7.0s  subject: narrator
+  086  1.40  narrator   the man at a stern now, a chisel in his hand
+  087  1.40  narrator   he cuts a letter into the wood, mallet and chisel
+  088  1.40  narrator   he cuts the next, the wood opening clean
+  089  1.40  narrator   the brush going over the cuts, the paint filling them
+  090  1.40  narrator   he steps back from the finished name
+
+Beat 21 ns_last        6.0s  subject: narrator
+  091  1.50  narrator   the man on the quay, the transom behind him
+  092  1.50  narrator   he puts his hand flat on the name
+  093  1.50  narrator   he looks out at the harbour mouth
+  094  1.50  narrator   the quay, the boats, the man, the daylight going
+
+  Shots: 94. Total 137.0s of shot time (2:17), every shot inside 1.40-1.60s. Narration is 357
+  words, 2:17 at the house pace, so picture and voice end together. No camera move in this film. The
+  transom is always shot square on and at the same distance, so the ghost of the old name and the
+  cut letters are read at the same scale.

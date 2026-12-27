@@ -1,0 +1,44 @@
+# THE NAME ON THE STERN - build plan
+
+Source: `films/_queue/THE-NAME-ON-THE-STERN.txt` (kept here as `spec.txt`). 31 narration lines, 357
+words, 21 beats, 137 s of beat time, 94 shots of 1.40-1.60 s. The queue's note: no new location, and
+"NEW: a daylight state. This is the only film of the three that wants day rather than dusk or dark".
+
+## What is in place
+
+- `narration.txt` - the 31 lines as the script gives them. Checked against the spec: 31 lines, 357
+  words, longest line 83 characters.
+- `narration_style.txt` - the read: quiet, unhurried, British English, no performance.
+- `shots-from-queue.txt` - the 94-shot list exactly as the queue writes it, with the subject each
+  shot is on.
+- `spec.txt` - the whole queue file, so the beats and the intent travel with the film.
+
+## What it needs, in order
+
+1. **The day state.** It exists now: built for THE FIRST FISH (`applyState` has a `day` branch that
+   returns before the dusk defaults). This film is the second user of it and must not rebuild it. The
+   first thing to do is shoot the quay in day from this film's own rigs and judge the light, because
+   the fish judged day on props at 0.6-3.2 m and this film judges it on a harbour.
+2. **The transom, which is the film.** The frame the whole story hangs on: the new name in a flat
+   white a shade colder than the old paint, the old name cut into the wood an eighth of an inch deep,
+   and the paint film sunk into every cut so the old letters ghost at the top and bottom edge of every
+   new stroke. The audience must read MARY ELLEN inside SEA WITCH before the narrator scrapes
+   anything. This is an authored texture, drawn to a canvas and mapped on the transom, not a modelled
+   prop: two layers, a cut depth that shades, and a scrape mask that can be animated so a strip lifts
+   in one piece at the beat the script names.
+3. **The boat on the hard.** The boat assets in a state they have not been used in: hauled up a slip
+   on a cradle, hull out of the water, the waterline a stain. The script is explicit that this is not
+   a new place.
+4. **The voice** - the same way as THE TOW and THE FIRST FISH:
+   `node tools/narration.mjs the-name-on-the-stern --spec`, then `tools/align_words.py` straight off
+   the file, then check the line count, the gaps and that no caption window sits on silence.
+5. **The rigs and the cut.** The script says no camera move in this film and the transom is always
+   square on at the same distance, so the transom rigs are fixed and the variety comes from where on
+   the name the lens is pointed. `buildcut` from the shots in `shots-from-queue.txt`.
+6. Stills judged, then the cut, then a render tag.
+
+## Order against the other work
+
+Main, 27 Dec 02:43: the tow and the fish come first, and THE SEVENTH BOAT re-renders last, on the
+fixed move code, whenever the farm is otherwise idle. This film is the next new one and it starts
+now, on the design side, because that work does not need the farm.
