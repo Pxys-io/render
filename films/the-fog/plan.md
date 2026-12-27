@@ -88,3 +88,17 @@ film's opening image and it is one object.
 What it does not have yet is any variation along its length: it is a uniform slab, which is what "flat
 grey" asks for, but it is worth checking at the mouth itself and from a boat on the near side before the
 whole film is cut on it.
+
+## The two things that are not this film but that this film needs
+
+**`again:` in the cut map.** A line can name another line and take its rigs, lens, state and move.
+Tested on a two-line scratch cut: a second line given its own rig and move, with `again: 1`, came out on
+the first line's rig list and the first line's move, which is the whole point. Beats 15, 16 and 17 of
+this film are the same table, the same question and the same pause three times, and that repetition is
+the film's argument; now it is one word in the cut map instead of the same four values typed three times
+and hoping they match.
+
+**The father as one entry.** `films/_shared/characters.js` now exports `CAST`, and `fog_father_30` is a
+single config used in both halves of the film. The son has two entries, `fog_son_9` and `fog_son_50`, and
+the difference between him at nine and at fifty is the film's clock. If the two halves of the father were
+two sets of numbers typed twice they would drift; as one entry they cannot.

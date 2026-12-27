@@ -338,3 +338,36 @@ export function createCharacter(THREE, cfg = {}) {
     config: c
   };
 }
+
+
+// ---------------------------------------------------------------- NAMED CAST
+// A film that needs the same man twice says his name once. THE FOG is the case this exists for: the
+// father goes into the fog at thirty and comes out of it at thirty, eleven years of his son's life
+// later, and the film must show that plainly without a line of narration pointing at it. If the two
+// halves are two sets of numbers typed twice, they will drift; if they are one entry, they cannot.
+export const CAST = {
+  // THE FOG. The father is identical in both halves: same coat, same boots, same hair, same face.
+  fog_father_30: {
+    height: 1.79, build: 1.02, skin: 0xd7ae86,
+    hair: { style: 'cropped', color: 0x2b231d },
+    clothes: { type: 'coat', color: 0x3b4a55, color2: 0x8d8272, legs: 0x2b2d33 },
+    face: { state: 'neutral', variant: 1 },
+    pose: 'idle'
+  },
+  // the son at nine, on the quay till light
+  fog_son_9: {
+    height: 1.28, build: 0.92, skin: 0xd9b48c,
+    hair: { style: 'cropped', color: 0x33281f },
+    clothes: { type: 'jumper', color: 0x4c5560, color2: 0x2f363d, legs: 0x2b2d33 },
+    face: { state: 'neutral', variant: 0 },
+    pose: 'idle'
+  },
+  // the same son at fifty: the coat is the father's, worn, because it is the father's
+  fog_son_50: {
+    height: 1.76, build: 1.06, skin: 0xcfae8d,
+    hair: { style: 'cropped', color: 0x8d8a86 },
+    clothes: { type: 'coat', color: 0x39434c, color2: 0x7d7466, legs: 0x2b2d33 },
+    face: { state: 'grieving', variant: 2 },
+    pose: 'idle'
+  }
+};

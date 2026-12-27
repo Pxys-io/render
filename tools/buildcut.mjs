@@ -97,6 +97,15 @@ for (const L of starts.lines) {
 
   const m = map.lines.find(x => x.line === L.line);
   if (!m) throw new Error('cut map has no entry for line ' + L.line);
+  // THIS SHOT IS THAT SHOT AGAIN. A line can name another line and take its rigs, its lens, its state
+  // and its move, so a film whose argument is a repetition can say so once instead of typing the same
+  // four values a second and a third time and hoping they match. The queue asks for this in as many
+  // words: a beat entry needs an optional `again` and the builder has to honour it.
+  if (m.again) {
+    const src = map.lines.find(x => x.line === m.again);
+    if (!src) throw new Error('cut map line ' + L.line + ' says again: ' + m.again + ' and there is no such line');
+    m.rigs = src.rigs; m.state = src.state; m.move = src.move; m.hold = src.hold; m.fov = src.fov;
+  }
   const rigs = m.rigs && m.rigs.length ? m.rigs : [FALLBACK];
   // a line with no set is ONE HELD SHOT across the whole line, not a row of 1.5 s cuts over nothing:
   // a hold reads as a hold, and a cut with nothing in it reads as a mistake
