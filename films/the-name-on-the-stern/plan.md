@@ -374,3 +374,17 @@ paint. So now:
 Checked at the `nameThree` peel rig in three passes: the first hung it at the band's top edge and read
 as a lump, the second put the whole sheet inside the band but still behind the rail, the third drops it
 below the rail where the torn edge and the shadow are both in view.
+
+## The peel, second cut
+
+Run 52065827408 at 9649ada, gate passed, release updated at 07:10:03 UTC. 2908 frames, 121.166667 s
+against a timeline of 121.16, audio 121.160 s, decode clean, motion median 40.56 with the lowest shot at
+10.17 and the fifteen peel shots no lower than 21.90.
+
+Judged at full resolution on two rigs: at 81.08 s the sheet is a pale flap with a bright torn top edge
+under her rail, a curved free edge with a dark rim and a cast shadow on the board; at 97.68 s the band
+reads MAR[sheet]ELLEN across her whole stern, her name in bare wood either side of the sheet.
+
+What it does not have is a curl. The free edge curves and is dark, but there is no visible roll. If that
+is not enough the answer is not more drawing: it is the other route, a closer shot where the sheet
+leaves frame and the curl is never asked for.
