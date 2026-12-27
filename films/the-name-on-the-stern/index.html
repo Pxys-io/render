@@ -386,10 +386,12 @@ function paintBand(g2, k, S, state) {
   const F_M = fit('MARY ELLEN'), F_S = fit('SEA WITCH');
   const size = F_M.size, step = F_M.step;
   // the cut is in the board in every state: it was cut before it was ever painted
+  // a is how open the cut is: her own board reads it at 1, and under the new paint the same cut is
+  // filled and only shows as a shallow groove, which is why it takes 0.30 there and not 1
   const cut = (a) => {
-    drawName(g2, 'MARY ELLEN', cx, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(8,10,12,0.92)', a });
+    drawName(g2, 'MARY ELLEN', cx, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(8,10,12,0.92)', a: Math.min(1, a * 1.15) });
     drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.18, step, { c: '#6a5238', a });
-    drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(206,186,152,0.38)', a });
+    drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(206,186,152,0.38)', a: a * 0.55 });
   };
   if (state === 'mary') {
     // her given name: the same cut, painted in a warm white, no second name anywhere
@@ -398,33 +400,34 @@ function paintBand(g2, k, S, state) {
     drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.17, step, { c: '#efe7d6', a: 0.96 });
     return;
   }
-  cut(1);
-  drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.19, step, { c: '#33454f', a: 0.55 });
+  const newName = () => {
+    drawName(g2, 'SEA WITCH', cx, cy + 0.2 * k, F_S.size, F_S.size * 0.20, F_S.step, { c: '#e9eef2', a: 0.60 });
+    drawName(g2, 'SEA WITCH', cx, cy, F_S.size, F_S.size * 0.17, F_S.step, { c: '#eef3f6', a: 0.95 });
+    drawName(g2, 'SEA WITCH', cx, cy - 1.4 * k, F_S.size, F_S.size * 0.045, F_S.step, { c: '#5c6b74', a: 0.20 });
+    drawName(g2, 'SEA WITCH', cx, cy + 1.4 * k, F_S.size, F_S.size * 0.04, F_S.step, { c: '#8d9aa2', a: 0.16 });
+  };
+  cut(0.30);
+  newName();
   if (state === 'peel') {
-    // the strip: everything of the new name above the tear line goes, and the cuts under it come up
-    const tear = cy + bh * 0.10;
+    // the strip comes off the board above the tear: the new paint goes with it and her own name comes up
+    // in the cut, which reads blue in the open air, not the brown it reads under paint
+    const tear = cy + bh * 0.16;
     g2.save();
     g2.beginPath(); g2.rect(bx, by - 4 * k, bw, tear - by + 4 * k); g2.clip();
-    g2.fillStyle = '#3a464d'; g2.fillRect(bx, by - 4 * k, bw, tear - by + 4 * k);
+    // bare wood, pale, because blue on the dark board was invisible at any distance the frame allows
+    g2.fillStyle = '#c6b294'; g2.fillRect(bx, by - 4 * k, bw, tear - by + 4 * k);
+    drawName(g2, 'MARY ELLEN', cx, cy - 1.1 * k, size, size * 0.26, step, { c: 'rgba(28,22,16,0.55)', a: 1 });
+    drawName(g2, 'MARY ELLEN', cx, cy, size, size * 0.21, step, { c: '#2f4d63', a: 1 });
+    drawName(g2, 'MARY ELLEN', cx, cy + 1.0 * k, size, size * 0.05, step, { c: 'rgba(240,232,214,0.55)', a: 1 });
     g2.restore();
-    cut(1);
-    // the bare wood the strip came off, and the blue the cuts read in the open air
-    g2.save(); g2.globalAlpha = 0.55; g2.strokeStyle = '#7f6142';
-    drawName(g2, 'MARY ELLEN', cx, cy + 0.4 * k, size, size * 0.20, step, null); g2.restore();
-    g2.save(); g2.globalAlpha = 0.85; g2.strokeStyle = '#4d6b7a';
-    drawName(g2, 'MARY ELLEN', cx, cy + 0.2 * k, size, size * 0.13, step, null); g2.restore();
-    // the lifted strip itself, lying against the board below the tear
-    g2.save(); g2.translate(0, tear - by + 6 * k); g2.rotate(-0.012);
-    g2.fillStyle = '#e9eef2'; g2.fillRect(bx + bw * 0.10, by + bh * 0.52, bw * 0.80, bh * 0.30);
-    g2.fillStyle = 'rgba(60,72,80,0.25)'; g2.fillRect(bx + bw * 0.10, by + bh * 0.80, bw * 0.80, bh * 0.05);
+    // the lifted strip itself, its own face to us, lying against the board below the tear
+    g2.save(); g2.translate(bx + bw * 0.09, tear + 1.0 * k); g2.rotate(-0.020);
+    g2.fillStyle = '#dde5ea'; g2.fillRect(0, 0, bw * 0.82, bh * 0.26);
+    g2.fillStyle = 'rgba(58,72,82,0.30)'; g2.fillRect(0, bh * 0.22, bw * 0.82, bh * 0.04);
+    g2.fillStyle = 'rgba(255,255,255,0.55)'; g2.fillRect(0, 0, bw * 0.82, 1.4 * k);
     g2.restore();
     return;
   }
-  // sea: the new name over the cuts, the film's opening state of her stern
-  drawName(g2, 'SEA WITCH', cx, cy + 0.2 * k, F_S.size, F_S.size * 0.20, F_S.step, { c: '#e9eef2', a: 0.60 });
-  drawName(g2, 'SEA WITCH', cx, cy, F_S.size, F_S.size * 0.17, F_S.step, { c: '#eef3f6', a: 0.95 });
-  drawName(g2, 'SEA WITCH', cx, cy - 1.4 * k, F_S.size, F_S.size * 0.045, F_S.step, { c: '#5c6b74', a: 0.20 });
-  drawName(g2, 'SEA WITCH', cx, cy + 1.4 * k, F_S.size, F_S.size * 0.04, F_S.step, { c: '#8d9aa2', a: 0.16 });
 }
 const TRANSOM = { size: 0.55, step: 0.085, y: 0.30 };   // ten letters across the band
 window.TRANSOM = TRANSOM;
