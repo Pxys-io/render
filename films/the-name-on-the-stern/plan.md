@@ -87,3 +87,25 @@ against the hull and checked, not modelled from primitives.
 - **The rest is mine and needs no farm time:** the film's page (the fish page carries the day state this
   film needs, so it is a copy and a strip rather than a build), the transom on the kit boat's stern, the
   rig set for the 94 shots, and the boat on the hard.
+
+## The transom on her stern: the kit already has a name, and it is not ours
+
+Put the texture on the boat and looked at it (rigs `transomWide` and `transomLetters`, from down the
+quay, day state). The stern is a full ornate transom with windows, a taffrail and carving, and the
+texture lands on it at the right height with the ghost reading. Two things came out of it:
+
+1. **A flat plane on a carved stern has straight edges.** The board shows as a hard rectangle against
+   the hull, which is exactly the kind of thing that reads as a decal and not as paint. The plane is
+   the wrong instrument.
+2. **The kit's transom already carries a painted name: LEUSDEN.** It is baked into the aft texture
+   atlas, `films/the-seventh-boat/assets/ship/textures/ship_pinnace_aft_diff_1k.jpg` (1024 square), as
+   a band of letters at about x 380-700, y 210-280. A close-up of her stern shows it whatever this film
+   does, and the film is about the name on a stern.
+
+So the transom is painted the way the story says it was: on the boat's own texture, in the band where
+the kit put its name. Cover the kit's letters with her paint, put MARY ELLEN cut into the board and
+SEA WITCH over it inside that band, and the name then follows the transom's shape because it is on the
+transom. The plane comes out.
+
+Before that: the band's UV region has to be confirmed by painting it flat and rendering, not by reading
+the atlas by eye.
