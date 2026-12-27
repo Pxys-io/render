@@ -1170,6 +1170,14 @@ const RIGS = [
   { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
   { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
   { name: 'aerialRoofs', subj: 'air',    p: [ -7.00, 12.0,  -2.0], look: [ 2.00, 1.50,  5.00], fov: 40 },
+  // HER NAME AT FOUR DISTANCES. The band is 0.18 m tall and about 1.0 m wide on the transom, measured
+  // off the wide render, which makes it 6.6% of frame height at transomWide. A name that is 1 m wide
+  // cannot also be letters that read, so the film needs the four distances rather than one: the whole
+  // name, three letters, one letter, and the paint film itself.
+  { name: 'nameWide',   subj: 'name', p: [-9.95, 1.20, 1.10], look: [-6.29, 0.95, 1.10], fov: 40 },
+  { name: 'nameMid',    subj: 'name', p: [-8.10, 1.20, 1.10], look: [-6.29, 1.27, 1.10], fov: 34 },
+  { name: 'nameThree',  subj: 'name', p: [-7.35, 1.27, 1.10], look: [-6.29, 1.27, 1.10], fov: 34 },
+  { name: 'nameOne',    subj: 'name', p: [-6.85, 1.27, 1.10], look: [-6.29, 1.27, 1.10], fov: 34 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:

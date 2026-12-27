@@ -169,12 +169,30 @@ whichever is smaller, half the band or the step.
 
 ## How big her band is in frame, measured, and what that settles
 
-At the widest camera that fits her whole transom (`p` -10.35, `look` -6.29, fov 34), the band covers
-about 6.6% of frame height - 127 px of 1920. The name reads there, in all three states. The states do
-not all read there: `sea` reads, because the new name is what it shows. `peel` does not, because a
-strip of lifted paint and the cut letters under it are detail at 127 px, and two passes at it
-(pale board with blue cut letters, and blue on the dark board) were invisible at that size.
+**Correcting the number I committed an hour ago.** I wrote that the band covers 6.6% of frame height.
+That was read off a crop with the wrong frame bounds and it is wrong. Measured on the full-res
+`nameWide` still, in pixels, at the widest camera that holds her whole stern (`p` -10.35, `look`
+-6.29, fov 34 was that crop's camera; the canonical wide is `nameWide`, `p` -9.95, `look` -6.29,
+fov 40):
 
-So the wide beat holds her whole stern and her whole name, and every beat that shows the *change* has to
-be a close camera - a two or three letter crop, at a distance where one letter is a tenth of the frame.
-That is the letter-beat plan, and this is the measurement that requires it rather than a preference.
+- the painted band is 63 px tall of 1920, **3.3% of frame height**
+- the letters are 25 px cap height, **1.3% of frame height**
+- MARY ELLEN is 475 px wide, **44% of frame width**
+
+In the world, where the frame at that camera is 1.499 x 2.664 m: the band is **0.66 m x 0.088 m** and
+the letters are **3.5 cm** tall.
+
+That settles the composition question by arithmetic rather than by taste. The four name rigs, measured:
+
+- `nameWide` (3.66 m, fov 40): the whole stern and the whole name, name 44% of frame width. Reads.
+- `nameMid` (1.81 m, fov 34): the name runs off both edges. Already too close for the whole name.
+- `nameThree` (1.06 m, fov 34): four or five letters across the frame, cap height 5.4%, band a stripe
+  in the lower middle with hull above and below it.
+- at the closest distance that does not put the camera inside the wood, about 0.5 m, it is 2.6 letters
+  at 11% of frame height, and no closer rig exists.
+
+So there is no camera that makes one letter fill a 9:16 frame. The letter beats are three to five
+letters wide, the band never takes more than a ninth of the frame, and those shots have to be composed
+on the hull and the carving around the name rather than on the letters alone. The wide beat holds her
+whole stern and her whole name; every beat that shows the *change* is a letter crop, and the change is
+carried by the surrounding board, not by a single letter.
