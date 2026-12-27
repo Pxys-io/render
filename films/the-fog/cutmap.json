@@ -19,8 +19,17 @@
    "line": 1,
    "rigs": [
     "mouthWall",
+    "mouthEdge",
     "boatIntoFog",
-    "harbourLow"
+    "outOfFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "pan",
@@ -29,9 +38,18 @@
   {
    "line": 2,
    "rigs": [
-    "mouthWall",
     "mouthEdge",
-    "outOfFog"
+    "mouthWall",
+    "boatIntoFog",
+    "outOfFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -41,7 +59,16 @@
    "line": 3,
    "rigs": [
     "boatIntoFog",
-    "quayWatch",
+    "mouthWall",
+    "mouthEdge",
+    "outOfFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
     "boatCrewWide"
    ],
    "set": "built",
@@ -52,8 +79,21 @@
    "line": 4,
    "rigs": [
     "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "boatStern",
     "townFront",
-    "quayRun"
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "pan"
@@ -62,8 +102,21 @@
    "line": 5,
    "rigs": [
     "quayMedium",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
     "figureTest",
-    "boatLine"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -71,9 +124,18 @@
   {
    "line": 6,
    "rigs": [
-    "quayWatch",
+    "outOfFog",
     "mouthWall",
-    "harbourLow"
+    "mouthEdge",
+    "boatIntoFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -82,9 +144,18 @@
   {
    "line": 7,
    "rigs": [
+    "mouthFar",
     "mouthWall",
     "mouthEdge",
-    "harbourWide"
+    "boatIntoFog",
+    "outOfFog",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "pan",
@@ -95,7 +166,21 @@
    "rigs": [
     "mouthEdge",
     "harbourWide",
-    "boatStern"
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "pan"
@@ -104,8 +189,21 @@
    "line": 9,
    "rigs": [
     "boatStern",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
     "harbourLow",
-    "townFront"
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -114,8 +212,21 @@
    "line": 10,
    "rigs": [
     "boatStern",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "townFront",
+    "quayRun",
     "waterline",
-    "harbourLow"
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -124,8 +235,21 @@
    "line": 11,
    "rigs": [
     "townFront",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "boatStern",
     "quayRun",
-    "harbourWide"
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "pan"
@@ -134,8 +258,21 @@
    "line": 12,
    "rigs": [
     "quayMedium",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
     "figureTest",
-    "harbourWide"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -143,9 +280,18 @@
   {
    "line": 13,
    "rigs": [
+    "mouthNear",
     "mouthWall",
-    "harbourLow",
-    "mouthEdge"
+    "mouthEdge",
+    "boatIntoFog",
+    "outOfFog",
+    "mouthFar",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -154,9 +300,18 @@
   {
    "line": 14,
    "rigs": [
+    "mouthWall",
     "mouthEdge",
+    "boatIntoFog",
     "outOfFog",
-    "mouthWall"
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -165,9 +320,18 @@
   {
    "line": 15,
    "rigs": [
-    "boatCrewWide",
+    "mouthEdge",
+    "mouthWall",
+    "boatIntoFog",
     "outOfFog",
-    "mouthWall"
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "pan",
@@ -176,9 +340,18 @@
   {
    "line": 16,
    "rigs": [
+    "boatIntoFog",
+    "mouthWall",
+    "mouthEdge",
+    "outOfFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
     "boatCrew",
-    "quayWatch",
-    "mouthEdge"
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -187,9 +360,18 @@
   {
    "line": 17,
    "rigs": [
+    "outOfFog",
+    "mouthWall",
     "mouthEdge",
-    "harbourLow",
-    "boatStern"
+    "boatIntoFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -199,8 +381,21 @@
    "line": 18,
    "rigs": [
     "quayMedium",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
     "figureTest",
-    "harbourWide"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -208,8 +403,17 @@
   {
    "line": 19,
    "rigs": [
+    "mouthFar",
     "mouthWall",
+    "mouthEdge",
+    "boatIntoFog",
     "outOfFog",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
     "boatCrewWide"
    ],
    "set": "built",
@@ -219,9 +423,18 @@
   {
    "line": 20,
    "rigs": [
+    "mouthNear",
+    "mouthWall",
+    "mouthEdge",
+    "boatIntoFog",
+    "outOfFog",
+    "mouthFar",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
     "boatCrew",
-    "boatCrewWide",
-    "outOfFog"
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -231,8 +444,22 @@
    "line": 21,
    "rigs": [
     "quayWatch",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
     "figureTest",
-    "quayMedium"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -241,8 +468,21 @@
    "line": 22,
    "rigs": [
     "figureTest",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
     "quayMedium",
-    "harbourLow"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -251,8 +491,21 @@
    "line": 23,
    "rigs": [
     "quayMedium",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
     "figureTest",
-    "boatStern"
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "pull"
@@ -262,7 +515,12 @@
    "rigs": [
     "kitchenPair",
     "kitchenClose",
-    "kitchenWindow"
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
    ],
    "set": "built",
    "move": "push",
@@ -272,8 +530,13 @@
    "line": 25,
    "rigs": [
     "kitchenWindow",
+    "kitchenPair",
     "kitchenClose",
-    "kitchenPair"
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
    ],
    "set": "built",
    "move": "push",
@@ -284,7 +547,12 @@
    "rigs": [
     "kitchenPair",
     "kitchenClose",
-    "kitchenWindow"
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
    ],
    "set": "built",
    "move": "pan",
@@ -301,8 +569,22 @@
    "line": 28,
    "rigs": [
     "kitchenWindow",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "boatStern",
     "townFront",
-    "quayRun"
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "pan"
@@ -311,8 +593,22 @@
    "line": 29,
    "rigs": [
     "quayWatch",
-    "mouthEdge",
-    "harbourLow"
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "harbourLow",
+    "boatStern",
+    "townFront",
+    "quayRun",
+    "waterline",
+    "aerialTown",
+    "aerialQuay",
+    "aerialRoofs",
+    "boathouseDoor",
+    "fogBank",
+    "nightWall"
    ],
    "set": "built",
    "move": "push"
@@ -328,8 +624,17 @@
    "line": 31,
    "rigs": [
     "mouthWall",
-    "harbourLow",
-    "quayWatch"
+    "mouthEdge",
+    "boatIntoFog",
+    "outOfFog",
+    "mouthFar",
+    "mouthNear",
+    "edgeLow",
+    "edgeHigh",
+    "waterEdge",
+    "mouthEast",
+    "boatCrew",
+    "boatCrewWide"
    ],
    "set": "built",
    "move": "push",
@@ -339,8 +644,13 @@
    "line": 32,
    "rigs": [
     "firePair",
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
     "fireClose",
-    "kitchenWindow"
+    "fireWide"
    ],
    "set": "built",
    "move": "push",

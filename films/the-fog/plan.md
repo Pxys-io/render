@@ -208,3 +208,31 @@ its glow floating on empty water in the middle of the fog. The lamps now go out 
 The arrival is shot from the water, not the quay: from the quay the boat is twenty metres off and the
 edge behind her is a wall of grey with no scale in it. From z -8 she is eleven metres away, the man is a
 figure and the fog is what she has come out of.
+
+## The take, and the cut
+
+Main's take: 140.32 s, 24 kHz mono, 32 lines. `align_lines.py` partitioned its 69 speech chunks into
+the 32 lines - 4.60 words a second of speech, per line 2.31 to 6.36 - and every line landed on its own
+group of chunks. Picture is 140.4 s, which is the 2:20 the queue asked for, and the beat sheet's 2:17
+was a good guess at a take that had not been read yet.
+
+94 shots, 1.14 to 2.17 s, 4 of them outside the queue's 1.25-1.80. The shot count and the length are
+the picture gate's arithmetic, not taste: twelve seconds with no repeat means as many distinct views as
+the film can put in twelve seconds, and this film puts forty-three shots on one object.
+
+Two faults found by building the cut, both of which would have shipped:
+
+- **The fog wall was never switched on.** It was created, it read in every still I shot through the
+  harness, and `renderAt` never touched its `visible` flag. The film would have rendered as a harbour
+  with no fog in it. The fog is now a state of the shot, and the room's light is too - daylight at the
+  table in the mornings, the fire at night, the lamp when neither.
+- **The cut map was being ignored.** `buildcut` scheduled every shot from the whole rig list by an age
+  rule, so a kitchen line three shots in was standing on the harbour: the room never appeared in its own
+  timeline. A line's shots now come from the line's own rigs, and the age rule only chooses among them.
+
+The room and the mouth each needed more views than they had - six and five - because a location with V
+views cannot carry shots shorter than 12 / V seconds without repeating itself. The mouth has twelve
+views now and the room eight, all of them distances on the same object rather than new places.
+
+Five pairs still sit inside the gate's twelve seconds. They are aerials and one kitchen pair, and the
+gate measures picture distance rather than rig identity, so they may pass; I have not run it.

@@ -156,7 +156,7 @@ for (const L of starts.lines) {
       stateUse.set(rig, a);
     } else rig = rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
+                 rig: rigIndex(rig), rigName: rig, own: (m.rigs || []).slice(), subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
                  push: stateShot ? (PUSH_BY_RIG[rig] !== undefined ? (globalShot % 2 ? 1 : -1) * PUSH_BY_RIG[rig] : (globalShot % 2 ? 0.6 : -0.6)) : undefined,
                  // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
                  // for the rest of the cut: they carry the film's own key light, and only they do
@@ -184,6 +184,17 @@ for (const L of starts.lines) {
     // a pinned shot keeps the rig its line names: the schedule exists to stop repeats, not to
     // overrule the one line whose picture is a place no other line can show
     if (sh.pinned) { lastUse.set(sh.rigName, sh.start); continue; }
+    // A LINE'S SHOTS COME FROM THE LINE'S OWN RIGS. The age rule above walks the whole rig list, so a
+    // kitchen line three shots in was standing on the harbour and the cut map said one thing while the
+    // timeline said another: THE FOG's room never appeared in its own timeline at all. The line's rigs
+    // are the candidate set, the least recently used of them wins, and only a line that names no rig
+    // borrows from the film.
+    const ownList = (sh.own || []).filter(n => rigNames.includes(n));
+    if (ownList.length) {
+      const ageOf = (n) => sh.start - (lastUse.has(n) ? lastUse.get(n) : -1e9);
+      best = ownList.reduce((b, n) => ageOf(n) > ageOf(b) ? n : b, ownList[0]);
+      bestAge = ageOf(best);
+    }
     sh.rig = rigNames.indexOf(best); sh.rigName = best;
     sh.subject = sh.set === 'built' ? best : 'missing';
     sh.fov = +((RIG_FOV[best] ?? 40) + (sh.i % 2 ? 4 : -4)).toFixed(1);

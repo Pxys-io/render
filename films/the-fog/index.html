@@ -1083,6 +1083,16 @@ const RIGS = [
   // lump - so this is a long lens from the quay on the one boat that stands off the mouth.
   { name: 'boatCrew',    subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-6.50, 1.55, -18.00], fov: 26 },
   { name: 'boatCrewWide', subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-4.00, 1.60, -22.00], fov: 40 },
+  // THE WALL NEEDS MORE THAN TWO VIEWS. The picture gate refuses two shots inside twelve seconds that
+  // are the same picture, and this film puts forty-three shots on one object: with six views of the
+  // mouth the fog recurred every four seconds and the cut was refused before it was made. Six more
+  // distances on the same wall, all from the near side of the edge.
+  { name: 'mouthFar',    subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-1.40, 1.65, -27.00], fov: 52 },
+  { name: 'mouthNear',   subj: 'fog', p: [-4.20, 2.30,   1.80], look: [-2.60, 1.60, -27.00], fov: 44 },
+  { name: 'edgeLow',     subj: 'fog', p: [-3.00, 1.95,   1.60], look: [-2.20, 1.45, -27.00], fov: 40 },
+  { name: 'edgeHigh',    subj: 'fog', p: [-1.20, 3.60,   2.20], look: [-2.00, 2.10, -27.00], fov: 42 },
+  { name: 'waterEdge',   subj: 'fog', p: [-2.00, 1.60,  -4.00], look: [-2.00, 1.40, -27.00], fov: 34 },
+  { name: 'mouthEast',   subj: 'fog', p: [ 0.60, 2.30,   2.40], look: [-1.00, 1.60, -27.00], fov: 46 },
   // THE ROOM. The table is the film's whole second half: the same two men, the same question, three
   // times. The camera is the same camera each time and only the light changes, because the repetition
   // is the argument and a new angle would say it was a new scene.
@@ -1096,6 +1106,11 @@ const RIGS = [
   { name: 'kitchenWindow',subj: 'room', p: [ 0.90, 3.30, 10.90], look: [ 2.40, 2.95,  7.85], fov: 50, room: true },
   { name: 'firePair',     subj: 'room', p: [ 2.60, 3.20,  8.20], look: [ 2.65, 2.60, 10.55], fov: 58, room: true },
   { name: 'fireClose',    subj: 'room', p: [ 2.60, 3.00,  9.55], look: [ 2.65, 2.28, 10.58], fov: 45, room: true },
+  // and the room needs more than five views for the same reason the mouth did: fifteen shots in one
+  // four-metre room at a second and a half each is eight distinct framings or a repeat inside the gate
+  { name: 'kitchenDoor',  subj: 'room', p: [ 4.15, 3.25, 10.20], look: [ 1.60, 2.45,  9.20], fov: 58, room: true },
+  { name: 'tableTop',     subj: 'room', p: [ 3.00, 2.95, 10.05], look: [ 1.95, 2.10,  8.90], fov: 46, room: true },
+  { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
