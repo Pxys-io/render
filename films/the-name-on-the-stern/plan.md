@@ -109,3 +109,23 @@ transom. The plane comes out.
 
 Before that: the band's UV region has to be confirmed by painting it flat and rendering, not by reading
 the atlas by eye.
+
+## The transom, second pass: painted into her own band
+
+The band's texels were confirmed by painting that rectangle flat magenta and looking at her stern: the
+aft atlas (1024 square) carries the kit's name at x 380-700, y 210-280, a band under the windows that
+follows the transom's curve.
+
+The name is now painted there, on a copy of the atlas drawn at twice its size so a close-up of one
+letter is not a blur: her paint over the kit's letters, then MARY ELLEN cut into the board as a
+channel, a skin of the old paint inside the cut, then SEA WITCH over it in a flat cold white. The
+floating plane is gone, and the name follows the transom's shape because it is on the transom.
+
+Sized to the band, measured not guessed: the first attempt used a letter step of a fifth of the band
+and a ten-letter name came out at twice the band's width with the outer letters off its end. Ten
+letters across it, cap height a little under half the band, and it sits in the band.
+
+Judged at `transomWide` from down the quay in day: SEA WITCH reads on her stern with MARY ELLEN's cut
+letters showing behind the white. Still to do on this frame: the white letters touch the band's top
+edge, so the band needs to be a little deeper or the name a little smaller; and the kit's own painted
+name band above it (the taffrail carving) is untouched, which is right.
