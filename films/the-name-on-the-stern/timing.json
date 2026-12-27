@@ -1,0 +1,177 @@
+{
+ "voice_s": 121.2,
+ "total_s": 121.202,
+ "shots": 85,
+ "floor": 1.3,
+ "cap": 1.6,
+ "beats": [
+  {
+   "beat": "ns_rule",
+   "beat_no": 1,
+   "subject": "street",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_names",
+   "beat_no": 2,
+   "subject": "pt:0,1.0,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_boy",
+   "beat_no": 3,
+   "subject": "narrator",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_sold",
+   "beat_no": 4,
+   "subject": "pt:0,0.8,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_scrape",
+   "beat_no": 5,
+   "subject": "pt:0,1.0,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_newname",
+   "beat_no": 6,
+   "subject": "pt:0,1.0,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_out",
+   "beat_no": 7,
+   "subject": "pt:0,0.6,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_wrongtide",
+   "beat_no": 8,
+   "subject": "pt:0,0.6,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_men",
+   "beat_no": 9,
+   "subject": "narrator",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_ask",
+   "beat_no": 10,
+   "subject": "crew",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_blank",
+   "beat_no": 11,
+   "subject": "crew",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_wife",
+   "beat_no": 12,
+   "subject": "wife",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_again",
+   "beat_no": 13,
+   "subject": "pt:0,0.6,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_hard",
+   "beat_no": 14,
+   "subject": "pt:0,1.0,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_chisel",
+   "beat_no": 15,
+   "subject": "pt:0,1.0,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_find",
+   "beat_no": 16,
+   "subject": "pt:0,1.0,0",
+   "dur": 7.077,
+   "shots": 5,
+   "shot_dur": 1.415
+  },
+  {
+   "beat": "ns_read",
+   "beat_no": 17,
+   "subject": "pt:0,1.0,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_truth",
+   "beat_no": 18,
+   "subject": "pt:0,1.0,0",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_angry",
+   "beat_no": 19,
+   "subject": "pt:0,0.6,0",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  },
+  {
+   "beat": "ns_now",
+   "beat_no": 20,
+   "subject": "narrator",
+   "dur": 6.193,
+   "shots": 4,
+   "shot_dur": 1.548
+  },
+  {
+   "beat": "ns_last",
+   "beat_no": 21,
+   "subject": "narrator",
+   "dur": 5.308,
+   "shots": 4,
+   "shot_dur": 1.327
+  }
+ ]
+}

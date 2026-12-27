@@ -212,3 +212,22 @@ rigs at 1.27 put the name low in frame, which is what the first `nameThree` stil
 Still missing before a cutmap can be honest: a rig set for the `street` beats (a line of sterns along
 the quay, which the harbour rigs do not give - they look at the water, not down a row of transoms),
 and rigs for `crew` and `wife`, which are two figures the page has but no camera for.
+
+## Retimed to the voice: 85 shots, 2:01.2
+
+The queue was written to 137.0 s, which was the house pace for 357 words. The take is 121.20 s, so the
+picture is retimed to the voice and not the other way round: 121.20 / 137.0 = 0.885, every beat scaled,
+and each beat's shot count kept only if its shots still run at 1.30 s or longer. Nine beats lose a shot
+and the film is **85 shots, 121.202 s, every shot 1.327 to 1.548 s**. The queue's own footer saying the
+film is 2:17 and that a shot is never shorter than 1.40 s is wrong on both counts and is superseded by
+`timing.json`.
+
+Two more things the queue asks for that the film cannot have as written:
+
+- it says no camera move in this film, and every shot of every film in this repo is measured for motion
+  and fails the gate under 2. A static camera on a static stern is zero motion. The shots carry moves.
+- it asks for one letter square on (shot 077) and for her stern out of the water on a cradle (beats 14
+  and 19). The first is settled by measurement in the section above: no rig makes one letter fill the
+  frame. The second needs a cradle, and there is no cradle in any kit we have, so either the beat is
+  reframed with her still in the water at the slip, or the beat waits for a kit piece. It is not being
+  built from primitives.
