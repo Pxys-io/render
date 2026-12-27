@@ -271,3 +271,14 @@ now names the rigs that can show the surface a state belongs to, and a shot with
 one of its line's own rigs from that list. A state line also cannot be cut into more shots than it has
 band rigs, because two shots of her band from one camera are one picture with two states on it and the
 second state is never seen.
+
+## Where the cut stands
+
+`timeline.json` exists and the page plays it: a still at t=85.0 s comes out of the film's own renderer on
+the peel beat, showing the lifted strip and a cut letter coming up blue under the paint. That is the
+first frame of the cut that has been checked against the timeline rather than against a rig by name.
+
+Not yet done: stills across all 76 shots to judge them, the captions and the timeline for the captions,
+`voice_mix.wav` at 121.20 s, the render tag, and a check that no shot on a close band rig reads as a
+camera inside the wood. 13 of 76 shots fall outside 1.2-1.8 s, which is the same place the other films
+sit.
