@@ -291,3 +291,6 @@ slice. First pass found three pairs inside 12 s:
   11.6 s apart. Not fixed: the builder picks the least recently used of the line's own rigs, and a line
   that names one room rig gets it twice. The rule needs a floor - no rig inside 10 s - with the film's
   other room rigs as the fallback.
+
+Gate state at 70c2bfc, four slices: mouth (0-32) clean, harbour (31-64) clean after mouthFar, room
+(63-80) still failing on shots 7 and 15, room tail (79-94) clean. One pair left.
