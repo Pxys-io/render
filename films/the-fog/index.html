@@ -333,10 +333,18 @@ const crewReady = fogBoatReady.then(() => {
   if (!window.FOG_BOAT) return false;
   const crew = createCharacter(THREE, CAST.fog_father_30);
   const b = window.FOG_BOAT;
-  const deck = b.position.y + 0.72;
-  crew.group.position.set(b.position.x, deck, b.position.z);
+  // ON THE FORE DECK, NOT AMIDSHIPS. The kit pinnace carries a raised deckhouse amidships, so a figure
+  // placed at the hull's origin stands inside it and the frame is a boat with no man in it. He goes
+  // forward, where the deck is open and his silhouette is against the fog.
+  const deck = b.position.y + 0.92;
+  crew.group.position.set(b.position.x + 1.55, deck, b.position.z);
   crew.group.rotation.y = -Math.PI / 2;
   crew.group.userData.baseY = deck; crew.group.userData.baseRotY = -Math.PI / 2;
+  window.CREW_AT = [crew.group.position.x, deck, crew.group.position.z];
+  // HE IS A SILHOUETTE AND THAT IS NOT SOLVED. A 9-candela point light on the camera side of the boat
+  // moved the frame's mean by 2.4 levels and left the coat as dark as it was: at eleven metres with a
+  // 1.6 falloff it is not lighting him. The light is not in the page rather than in the page doing
+  // nothing - the crew's own light is an open problem for the arrival shots.
   scene.add(crew.group);
   SET_CAST.push({ person: crew, on: 'boat' });
   window.FOG_CREW = crew;
@@ -643,6 +651,11 @@ function updatePeople() {
     e.person.group.visible = (e.on === onSet) && (onSet !== 'quay' || d < 24);
   }
   PEOPLE.visible = onSet === 'quay' && d < 24;
+  // ON THE CREW RIGS THE BOAT THAT COMES OUT OF THE FOG IS THE ONLY THING ON THE WATER. The moored
+  // hull sits a metre and a half from the quay's edge and at a long lens it is the whole frame, with
+  // the boat in the fog a small shape under it.
+  if (ASSETS.ship) ASSETS.ship.visible = rig.subj !== 'crew';
+  for (const b of BOATS) if (b.userData.stern) for (const o of b.userData.stern) o.visible = b.visible;
 }
 setInterval(updatePeople, 100);
 
@@ -1607,6 +1620,8 @@ function buildSternLamps() {
     const light = new THREE.PointLight(0xffc07a, ship.userData.moored ? 2.4 : 1.2, 6, 2);
     scene.add(L); scene.add(light);
     const glow = glowSprite(ship.userData.moored ? 1.15 : 0.75);
+    // the lamp is part of the boat, so it goes out of the film with the boat
+    ship.userData.stern = (ship.userData.stern || []).concat([L, light, glow]);
     scene.add(glow);
     STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y, baseI: light.intensity, forcedOut: false });
   }

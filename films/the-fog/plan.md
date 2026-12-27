@@ -187,3 +187,24 @@ Still wrong: the boat that comes out of the fog is a clone of the same kit hull 
 -6.50, -18.00, and in the crew frame the moored hull at the quay fills the picture and the fog boat is a
 small shape below it. The IMAGE line is not yet a shot: the boat needs to be the only thing on the water
 in that frame, which means the moored hull goes out of the crew rigs too.
+
+## The man in the boat, measured
+
+The boat that comes out of the fog is at -6.50, -18.00: a six-metre clone of the kit hull. The crew is
+one figure from the shared cast, `fog_father_30`, placed on her at -4.95, 0.896, -18.00. Measured by
+projecting him through the arrival camera (-2.00, 2.00, -8.00 looking at -4.95, 1.70, -18.00 on fov 34)
+his feet land at 540, 1201 and his head at 540, 675: five hundred and twenty-six pixels of a 1920 frame,
+dead centre. He is a figure, not a lump.
+
+What he is not is a young man. Backlit against the mouth his coat is a dark mass and the audience cannot
+read his age, which is the one thing the return is about. A nine-candela point light on the camera side
+of the boat moved the frame's mean by 2.4 levels and changed nothing; it is out of the page again rather
+than left in doing nothing. The crew's light is an open problem and it belongs to the arrival shots,
+where he is close enough to the quay to be lit by the quay's own lamp.
+
+Also fixed: a boat's stern lamp is added to the scene on its own, so hiding a hull left its lantern and
+its glow floating on empty water in the middle of the fog. The lamps now go out with the boat.
+
+The arrival is shot from the water, not the quay: from the quay the boat is twenty metres off and the
+edge behind her is a wall of grey with no scale in it. From z -8 she is eleven metres away, the man is a
+figure and the fog is what she has come out of.
