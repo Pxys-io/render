@@ -61,11 +61,12 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (window.TIN_LIGHT) window.TIN_LIGHT.visible = !!rig.tin;
     if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = rig.tin ? 1.2 : 58;
     if (window.CURTAIN_FILL) window.CURTAIN_FILL.visible = !!rig.fill;
+    if (window.setPane) window.setPane(rig.glass || 'off');
     if (rig.reach && window.HOUSE && window.HOUSE.mum && window.HOUSE.mum.arms) {
       const a = window.HOUSE.mum.arms[0], b = window.HOUSE.mum.arms[1];
       a.rotation.set(-1.42, 0, 0.40); b.rotation.set(-0.20, 0, -0.16);
     }
-    if (rig.state && window.HOUSE) { const st = rig.state === 'curtainOpen' ? 'open' : 'closed';
+    if (rig.state && window.HOUSE) { const st = (/Open$/.test(rig.state) || rig.state === 'curtainOpen') ? 'open' : 'closed';
       window.HOUSE.setCurtains(st); if (window.HOUSE.stageCurtain) window.HOUSE.stageCurtain(st); }
     if (window.SCENE && window.SCENE.scene) { const cf = window.SCENE.scene.getObjectByProperty && null; }
     if (window.SUNLIGHT) window.SUNLIGHT.visible = !!rig.sunken;

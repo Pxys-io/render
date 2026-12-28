@@ -819,13 +819,76 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   bar(0.08, H.winH + 0.08, 0.10, H.x - H.winW / 2 - 0.03, sillY + H.winH / 2, z0 - 0.08);
   bar(0.08, H.winH + 0.08, 0.10, H.x + H.winW / 2 + 0.03, sillY + H.winH / 2, z0 - 0.08);
   bar(H.winW + 0.26, 0.07, 0.26, H.x, sillY - 0.06, z0 - 0.14);
-  if (/glass/.test(location.search)) {
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH),
-      new THREE.MeshStandardMaterial({ color: 0xcfe0ea, transparent: true, opacity: 0.16,
-        roughness: 0.04, metalness: 0.0, side: THREE.DoubleSide }));
-    pane.position.set(H.x, sillY + H.winH / 2, z0 - 0.005);
-    pane.name = 'windowGlass'; scene.add(pane);
-  }
+  // THE PANE IS A FLAG ON THE SHOT, NOT A CHANGE TO THE ROOM. It is built once and hidden; a shot that
+  // wants it says so. Two films in one: the haze with nothing in it, and the haze with one print in it.
+  const saltFilm = (withPrint) => {
+    const N = 1024, cv = document.createElement('canvas');
+    cv.width = cv.height = N;
+    const g = cv.getContext('2d');
+    const img = g.createImageData(N, N);
+    // the film: uneven, thicker at the bottom where it has run, and never twice the same
+    for (let y = 0; y < N; y++) {
+      const low = 0.22 + 0.20 * (y / N);                 // thin: the harbour has to read through it
+      for (let x = 0; x < N; x++) {
+        const i = (y * N + x) * 4;
+        const grain = Math.random();
+        const blotch = 0.5 + 0.5 * Math.sin(x * 0.011 + Math.sin(y * 0.007) * 2.1) * Math.sin(y * 0.013);
+        img.data[i] = 232; img.data[i + 1] = 238; img.data[i + 2] = 244;
+        img.data[i + 3] = 255 * Math.min(1, low * (0.55 + 0.45 * grain) * (0.70 + 0.30 * blotch));
+      }
+    }
+    g.putImageData(img, 0, 0);
+    if (withPrint) {
+      // ONE CLEAN PATCH: four fingers together, heel of the hand, thumb closed against the index.
+      // Wiped film, so the print is where the haze is gone, and the edges are soft because a hand
+      // pressed and lifted: no spread fingers, no drag, no streaks.
+      g.globalCompositeOperation = 'destination-out';
+      g.filter = 'blur(7px)';
+      const cx = N * 0.46, cy = N * 0.60, sc = N * 0.00125;   // ~0.13 m across, at the height a hand reaches
+      const cap = (x, y, w, h, rot) => {
+        g.save(); g.translate(x, y); g.rotate(rot);
+        g.beginPath();
+        const r = w / 2;
+        g.moveTo(-r, h / 2); g.lineTo(-r, -h / 2 + r);
+        g.quadraticCurveTo(-r, -h / 2, 0, -h / 2);
+        g.quadraticCurveTo(r, -h / 2, r, -h / 2 + r);
+        g.lineTo(r, h / 2); g.closePath();
+        g.fillStyle = 'rgba(0,0,0,0.94)'; g.fill(); g.restore();
+      };
+      // palm and heel
+      g.beginPath();
+      g.ellipse(cx, cy + 34 * sc, 46 * sc, 58 * sc, 0, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(0,0,0,0.86)'; g.fill();
+      g.beginPath();
+      g.ellipse(cx + 2 * sc, cy + 96 * sc, 38 * sc, 30 * sc, 0.06, 0, Math.PI * 2);
+      g.fill();
+      // four fingers, side by side, the index tallest and the little finger shortest
+      const f = [[-33, 84, 15], [-11, 96, 16], [11, 92, 15], [32, 76, 13]];
+      for (const [dx, len, w] of f) cap(cx + dx * sc, cy - 26 * sc - len * sc / 2, w * sc, len * sc, dx * 0.012);
+      // the thumb, closed along the side of the index and not standing out
+      cap(cx - 58 * sc, cy + 22 * sc, 19 * sc, 62 * sc, 0.42);
+      g.filter = 'none';
+      g.globalCompositeOperation = 'source-over';
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+  const paneMat = (withPrint) => new THREE.MeshStandardMaterial({
+    map: saltFilm(withPrint), transparent: true, roughness: 0.42, metalness: 0.0,
+    side: THREE.DoubleSide, depthWrite: false
+  });
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH), paneMat(false));
+  pane.position.set(H.x, sillY + H.winH / 2, z0 - 0.005);
+  pane.name = 'windowGlass'; pane.visible = false; scene.add(pane);
+  const PANE = { mesh: pane, haze: pane.material, print: paneMat(true) };
+  window.PANE = PANE;
+  const setPane = (mode) => {          // 'off' | 'haze' | 'print'
+    const on = mode === 'haze' || mode === 'print';
+    pane.visible = on;
+    if (on) { pane.material = mode === 'print' ? PANE.print : PANE.haze; pane.material.needsUpdate = true; }
+  };
+  window.setPane = setPane;
   // a wide sill board the lamp can stand on
   bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.19);   // fully inside the wall face
 
@@ -1534,6 +1597,7 @@ function renderAt(t) {
   for (const b of BOATS) b.visible = !clear && !b.userData.hidden;
   if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
   curtainFill.visible = rig.name === 'curtain';
+  if (window.setPane) window.setPane((rig && rig.glass) || (sh && sh.glass) || 'off');
   const doorway = !!(sh && sh.state === 'doorway');
   // the tin is the same doorway from a step closer in: the light and the opening stay, the tin arrives
   const tinShot = !!(sh && sh.state === 'tin');
@@ -1756,7 +1820,8 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // ONE PLACE THAT DECIDES THE ROOM'S LAMP. It was written twice - in the shot pass and in the still
 // harness - and the second copy put 14 on any state it did not recognise, which is why the dark state
 // measured the same as the night state: my value was set and then overwritten. Both call this now.
-window.ROOM_LAMP_INTENSITY = (st) => st === 'day' ? 2.5 : (st === 'fire' ? 5.0 : (st === 'curtainDark' ? 2.8 : 14.0));
+window.ROOM_LAMP_INTENSITY = (st) => st === 'day' ? 2.5 : (st === 'fire' ? 5.0
+  : (/^curtainDark/.test(st) ? 3.4 : 14.0));
 
 function applyCurtainDark() {
   applyState('night');
@@ -1788,6 +1853,11 @@ function applyCurtainDark() {
 
 function applyState(name = STATE) {
   if (name === 'curtainDark') return applyCurtainDark();
+  if (name === 'curtainDarkOpen') {
+    applyCurtainDark();
+    if (window.HOUSE && window.HOUSE.setCurtains) window.HOUSE.setCurtains('open');
+    return;
+  }
   // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
   // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
   const night = name === 'night' || name === 'tin';

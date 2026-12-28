@@ -60,3 +60,22 @@ curtain fill off, one cold point light outside the pane at the hem's height (0x9
 a varnished top 0.3 m under the lamp was a white blob across half the frame. Result: 70.9 then 68.3 on
 `cd1`, 51.9 then 48.6 on `cd2`; the curtain reads as cloth with the harbour light at the hem, the table
 carries the lamp without a clipped core. Still a still-harness frame, not the film's timeline render.
+
+## The pane and the print
+
+The pane is built once and hidden, and a shot turns it on: `setPane('off' | 'haze' | 'print')`, from
+`rig.glass` in the still harness and from the shot's own `glass` in the page. Two generated maps, both
+1024 square: the salt film as per-pixel noise, heavier low on the glass where it has run, and the same
+film with one patch wiped out of it - four fingers together, heel of the hand, thumb closed along the
+index, soft edges, no drag and no streaks.
+
+Measured from inside the room, curtain open, `curtainDarkOpen`, glass off vs print: with the pane off
+the window is black (mean 75.2, sd 64.8); with the print on it is a grey haze with a dark hand in it
+(87.7, sd 53.8). So the film and the print both render, and the print is in the middle of the pane,
+where a hand reaches.
+
+The sign is wrong. Wiped glass is *clearer* than the film, and clear at night from inside is black, so
+the print reads as a black smudge on a grey card instead of a clean patch. That is not a texture
+problem: the print has to be shot from the harbour side, where the film is lit by the quay lamp and
+the wiped patch shows the room's warm light through it. The next pass shoots it from outside with the
+quay lamp on, and if it still reads wrong the fix is in the lighting of that shot, not the map.
