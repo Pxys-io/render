@@ -1083,6 +1083,12 @@ const coilReady = loadGLTF('/films/the-tow/assets/coil.glb').then((g) => {
 // Placed as a chain of segments along a catenary, one asset gives the thrown line, the made-fast line
 // and the line dipping in the water. The rope is the kit piece; only its placement is ours.
 let ROPE = null, TOWLINE = null;
+// THE SAMPLE IS 16 mm AND A TOWLINE IS A HAWSER. Both samples in the kit (3-strand natural, 8-plait
+// blue) are 16 mm across, measured from the file: 0.3035 x 0.0159 x 0.0158 m. A rope that holds a boat
+// in tow is 30-40 mm, so the line is drawn at 34 mm, which is the kit piece at the gauge the thing is,
+// not a prop built by hand. It also decides whether the line exists in a still: 16 mm at 6.6 m is 3 px
+// of a 1080-wide frame, 34 mm is 6 px.
+const LINE_DIA = 0.034, ROPE_DIA = 0.016;
 const towlineReady = loadGLTF('/films/the-tow/assets/towline.glb').then((g) => {
   let best = null;
   g.scene.updateMatrixWorld(true);
@@ -1113,7 +1119,8 @@ function towLine(a, b, sag, N) {
     const seg = p1.clone().sub(p0), L = seg.length();
     const m = new THREE.Mesh(ROPE.geo, ROPE.mat);
     m.position.copy(p0).add(p1).multiplyScalar(0.5);
-    m.scale.setScalar(L / ROPE.len);
+    const kLen = L / ROPE.len, kDia = LINE_DIA / ROPE_DIA;
+    m.scale.set(ROPE.axis === 'x' ? kLen : kDia, ROPE.axis === 'y' ? kLen : kDia, ROPE.axis === 'z' ? kLen : kDia);
     m.quaternion.setFromUnitVectors(axis, seg.clone().normalize());
     m.castShadow = true; m.receiveShadow = true;
     grp.add(m);

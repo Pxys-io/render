@@ -244,3 +244,22 @@ Before another framing pass: measure the two rope samples in assets/towline.glb.
 16 mm; the file carries a second sample (8-plait) and if it is hawser weight, 30-40 mm, that is the
 piece a boat towing another boat would use, and it is a kit piece rather than a thicker prop built by
 hand. At 6.5 m a 35 mm rope is 6 px, which reads in a still.
+
+## 34 mm, and the line appears, 28 Dec
+
+Measured the two samples in assets/towline.glb rather than assuming: the 3-strand natural is
+0.3035 x 0.0159 x 0.0158 m and the 8-plait blue is 0.3028 x 0.016 x 0.016 m. Both are 16 mm. There is no
+hawser in the kit, and the line was being drawn at 16 mm scaled down to the span, about 12 mm at 2.19 m.
+
+So the line is now drawn at 34 mm: the kit piece at the gauge a line that tows a boat would be, with the
+cross-section scaled and the length still fitted to the span. Same piece, same lay, no hand-built prop.
+This is the placement decision the earlier framing passes were missing: at 34 mm the line reads at 6.6 m
+where 16 mm did not, and the eight failed cameras were all chasing a diameter problem with angles.
+
+On the `towSpan` camera (1.10, 1.35, -5.60 -> -3.85, 1.00, -10.00, f42) the line now reads as a pale
+twisted hawser leaving the towing boat's stern and running across the moon path to the towed boat, with
+both hulls in frame and the water across the foreground. What is still wrong is composition, not the
+line: the towed boat sits on the frame's right edge and its stern is outside it. Two wider versions were
+shot to fix that (1.60, 1.40, -5.60 -> -3.30, 1.00, -10.20 f44, and 2.10, 1.55, -5.30 -> -3.20, 1.00,
+-10.40 f46) and both push the two hulls onto the frame's edges instead, so the span is not settled yet.
+Next pass: move the second hull's mark or the camera's aim, not the lens, and re-shoot at 34 mm.
