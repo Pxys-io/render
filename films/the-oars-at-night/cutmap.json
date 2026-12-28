@@ -1,0 +1,490 @@
+{
+ "note": "THE OARS AT NIGHT: every line on a set that exists. The night state is the same named state THE FOG's lamp shots are lit in. Lines 4 and 5 are the boots on the stones: there is no boot model, so they are shot on the table top and the close room rigs, and the caption carries the boots until the model exists. Lines 18 and 19 are the mother asleep: there is no bed, so the door and the close rigs stand in for the room. Line 23 is the empty rowlocks: if the kit hull has none, it closes on the gunwale and the thwarts.",
+ "push_by_rig": {},
+ "lines": [
+  {
+   "line": 1,
+   "beat": "on_rule",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 2,
+   "beat": "on_rule",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 3,
+   "beat": "on_rule",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 4,
+   "beat": "on_brother",
+   "rigs": [
+    "tableTop",
+    "kitchenClose",
+    "kitchenWindow",
+    "quayRun",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 5,
+   "beat": "on_brother",
+   "rigs": [
+    "tableTop",
+    "kitchenClose",
+    "quayRun"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 6,
+   "beat": "on_mother",
+   "rigs": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 7,
+   "beat": "on_mother",
+   "rigs": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 8,
+   "beat": "on_rope",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 9,
+   "beat": "on_rope",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 10,
+   "beat": "on_rope",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 11,
+   "beat": "on_rope",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 12,
+   "beat": "on_nights",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 13,
+   "beat": "on_approach",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 14,
+   "beat": "on_thirdberth",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 15,
+   "beat": "on_past",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 16,
+   "beat": "on_abreast",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 17,
+   "beat": "on_door",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 18,
+   "beat": "on_motherbed",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 19,
+   "beat": "on_nights",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 20,
+   "beat": "on_down",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 21,
+   "beat": "on_boat",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "quayWatch",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 22,
+   "beat": "on_boat",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 23,
+   "beat": "on_nooars",
+   "rigs": [
+    "boatStern",
+    "boatLine"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 24,
+   "beat": "on_sound",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "quayMedium",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 25,
+   "beat": "on_sound",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "harbourLow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 26,
+   "beat": "on_sound",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "quayMedium"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 27,
+   "beat": "on_understand",
+   "rigs": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 28,
+   "beat": "on_stop",
+   "rigs": [
+    "boatStern",
+    "boatLine",
+    "harbourLow",
+    "waterline"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 29,
+   "beat": "on_years",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 30,
+   "beat": "on_years",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  },
+  {
+   "line": 31,
+   "beat": "on_pass",
+   "rigs": [
+    "kitchenDoor",
+    "quayWatch",
+    "quayMedium",
+    "kitchenWindow"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night"
+  },
+  {
+   "line": 32,
+   "beat": "on_last",
+   "rigs": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose",
+    "quayWatch"
+   ],
+   "set": "built",
+   "move": "pan",
+   "state": "night"
+  }
+ ]
+}
