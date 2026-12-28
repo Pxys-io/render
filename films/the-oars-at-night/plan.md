@@ -146,3 +146,13 @@ with its lamp, the houses, the moored boat and the lamp's reflection in the wate
 
 Still to do on this film: the rest of the rig pass (the berths and their rings, the head of the quay, the
 boat at his berth with the lamp in her bows, the house door), staging the three people, then the gate.
+
+Two more frames through the cut, and both are wrong in a way that has to be fixed before the rig pass is
+finished: 100.0 s measures 19.8 mean and 145.0 s measures 9.5 mean with a maximum of 133, which is a nearly
+black frame. At 145 s the film is on line 31 - the man on the step with his boots beside him - and the
+frame is a dark quay wall, water, and the roofs of the town with nothing lit in them: no door, no step, no
+man, no lamp.
+
+That is the same fault as quayWatch in a different place: the house rigs were built for THE FOG's kitchen
+and its fire, and the night state here has no light at the door at all. The rig pass needs a lamp at the
+door and a framing that has the step in it, or those last two lines are shot somewhere else.
