@@ -263,3 +263,15 @@ line: the towed boat sits on the frame's right edge and its stern is outside it.
 shot to fix that (1.60, 1.40, -5.60 -> -3.30, 1.00, -10.20 f44, and 2.10, 1.55, -5.30 -> -3.20, 1.00,
 -10.40 f46) and both push the two hulls onto the frame's edges instead, so the span is not settled yet.
 Next pass: move the second hull's mark or the camera's aim, not the lens, and re-shoot at 34 mm.
+
+## The span, taken at 34 mm, 28 Dec
+
+`towSpan` is now (2.60, 1.55, -4.60) -> (-3.55, 1.00, -10.30), f44: 8.5 m off the line, eye level,
+square on to it. Both hulls sit inside the frame, the moon path runs between them, the water fills the
+foreground, and the line crosses the gap from the towing boat's stern to the towed boat. At 8.5 m the
+34 mm line is 5 px across: it reads, and it is the thinnest thing in the frame.
+
+Still not right: the towed boat's stern runs off the right edge. A wider version from the same camera
+(f50) was shot and holds more water and sky but does not bring the stern inside, so the fix is the
+towed boat's mark or a small aim shift, not the lens. Also unjudged in motion: at 5 px the line will
+read as a taut thread against the moon path, and that has to be seen in a clip, not a still.

@@ -959,12 +959,12 @@ const RIGS = [
   { name: 'towRope',   subj: 'line',  p: [-3.55, 0.45, -10.55], look: [-3.40, 0.32, -13.20], fov: 50 },
   { name: 'towStern',  subj: 'boats', p: [-4.90, 1.15,  -8.00], look: [-4.20, 1.30, -11.00], fov: 38 },
   // THE CAMERA THAT HOLDS BOTH HULLS, THE LINE AND THE WATER. The line runs from (-4.45, 1.05, -9.10) to
-  // (-3.20, 0.95, -10.90): 2.19 m long, 16 mm across, so at 1080 wide a rope 6.5 m from the lens is about
-  // 3 px. This stands square on to it at 6.6 m, eye level, and holds both hulls, the moon path between
-  // them and the water across the foreground, with the line crossing the gap instead of running away from
-  // the lens. The near half of the line still crosses the towing hull's stern, where the boat's own
-  // rigging runs the same way; the line is legible over open water and lost over the hull.
-  { name: 'towSpan',   subj: 'line',  p: [ 1.10, 1.35,  -5.60], look: [-3.85, 1.00, -10.00], fov: 42 },
+  // (-3.20, 0.95, -10.90), 2.19 m, and is drawn at 34 mm. This stands square on to it 8.5 m off, eye
+  // level, with both hulls inside the frame, the moon path between them and the water across the
+  // foreground; the line crosses the gap instead of running away from the lens. The towed boat's stern
+  // still runs off the right edge, and at 8.5 m the line is 5 px across, which reads but is the thinnest
+  // thing in the frame.
+  { name: 'towSpan',   subj: 'line',  p: [ 2.60, 1.55,  -4.60], look: [-3.55, 1.00, -10.30], fov: 44 },
   { name: 'mouthWater',subj: 'mouth', p: [-3.00, 1.10, -12.00], look: [-1.00, 1.40, -24.00], fov: 40 },
   { name: 'ownBow',    subj: 'boats', p: [-3.10, 1.25, -11.00], look: [-2.90, 0.55, -17.00], fov: 46 },
   { name: 'berthLow',  subj: 'quay',  p: [-3.30, 0.85,  -6.50], look: [-2.60, 1.50,   1.10], fov: 44 },
