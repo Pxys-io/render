@@ -267,3 +267,15 @@ error instead of a number. The working path is stills-any at full size, which is
 
 Next run: sweep in batches of ten, fix whatever measures near the blank threshold (quayRun first), re-run the
 three gate slices, then the tag and the render.
+
+**waterline is out of the cut.** Measured at 36.0 s through the film's own renderer: mean 5.7, max 96.7, sd
+12.9 - a black frame with a lamp reflection in it, and the render's blank check refuses that shape of picture.
+It is THE FOG's rig (the eye a hand's width above the water, looking up a hull) and this film does not need
+it: dropped from the thirteen lines that named it, and the three gate slices pass again at 53 shots.
+
+The night's sky light went up (hemisphere 0.30 -> 0.62) and the water's night colour with it. That moved
+these two views by 0.1, which is the measurement saying the sky is not what they lack - they are dark because
+the geometry faces away from everything. Recorded so the next run does not repeat the change expecting more.
+
+**quayRun is still the dark one**: mean 9.9, sd 15.5, max 174. It has a lamp in it and it varies, so the blank
+check should hold it, but it is the shot to watch in the sweep.

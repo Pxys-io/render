@@ -617,7 +617,9 @@ const peopleReady = (() => {
 })();
 
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
+const hemi = new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30);
+scene.add(hemi);
+window.HEMI = hemi;
 // the last of the day is behind the camera's left, so the town face keeps a little of it: without
 // this the brick row is a silhouette and reads as untextured boxes again
 const townFill = new THREE.DirectionalLight(0x9fb6d4, 1.15);
@@ -1900,7 +1902,11 @@ function applyState(name = STATE) {
   // the water takes its brightness from the environment map, which is still the dusk sky: at night the
   // harbour turned into a sheet of silver. The env is what has to come down, not the lamps.
   waterMat.envMapIntensity = night ? 0.28 : 1.05;
-  waterMat.color.setHex(night ? 0x0b1622 : 0x243544);
+  // TWO VIEWS AT NIGHT MEASURED NEARLY BLACK, and a black frame is not a night frame: the waterline (5.7
+  // mean, max 96) and quayRun (9.8, max 174). The sky's own light is what a night harbour actually has, so
+  // the hemisphere comes up at night and the water stops being a void with a lamp on it.
+  if (window.HEMI) window.HEMI.intensity = night ? 0.62 : 0.30;
+  waterMat.color.setHex(night ? 0x16263a : 0x243544);
   waterMat.needsUpdate = true;
   for (const st of STERN) if (st.light) st.light.intensity = st.baseI * (night ? 1.5 : 1.0);
   // one boat short: the stern lamp out, which is the whole of "six lamps"

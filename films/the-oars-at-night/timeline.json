@@ -2421,7 +2421,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayMedium",
@@ -2449,7 +2448,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayRun",
@@ -2477,7 +2475,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayLamp",
@@ -2505,7 +2502,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "harbourLow",
@@ -2533,7 +2529,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "harbourWide",
@@ -2724,7 +2719,6 @@
    "own": [
     "boatStern",
     "boatLine",
-    "waterline",
     "nightWall",
     "quayLamp",
     "harbourLow"
@@ -2748,7 +2742,6 @@
    "own": [
     "boatStern",
     "boatLine",
-    "waterline",
     "nightWall",
     "quayLamp",
     "harbourLow"
@@ -2767,17 +2760,16 @@
    "start": 35.055,
    "end": 37.027,
    "dur": 1.972,
-   "rig": 22,
-   "rigName": "waterline",
+   "rig": 25,
+   "rigName": "nightWall",
    "own": [
     "boatStern",
     "boatLine",
-    "waterline",
     "nightWall",
     "quayLamp",
     "harbourLow"
    ],
-   "subject": "waterline",
+   "subject": "nightWall",
    "set": "built",
    "pinned": false,
    "move": "pan",
@@ -2791,12 +2783,103 @@
    "start": 37.027,
    "end": 39,
    "dur": 1.973,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "start": 39,
+   "end": 41.245,
+   "dur": 2.245,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "start": 41.245,
+   "end": 43.49,
+   "dur": 2.245,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "start": 43.49,
+   "end": 46.33,
+   "dur": 2.84,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 19,
+   "line": 11,
+   "start": 46.33,
+   "end": 49.17,
+   "dur": 2.84,
    "rig": 25,
    "rigName": "nightWall",
    "own": [
     "boatStern",
     "boatLine",
-    "waterline",
     "nightWall",
     "quayLamp",
     "harbourLow"
@@ -2808,102 +2891,6 @@
    "push": 0.6,
    "state": "night",
    "fov": 44
-  },
-  {
-   "i": 16,
-   "line": 10,
-   "start": 39,
-   "end": 41.245,
-   "dur": 2.245,
-   "rig": 15,
-   "rigName": "quayLamp",
-   "own": [
-    "boatStern",
-    "boatLine",
-    "waterline",
-    "nightWall",
-    "quayLamp",
-    "harbourLow"
-   ],
-   "subject": "quayLamp",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": -0.6,
-   "state": "night",
-   "fov": 32
-  },
-  {
-   "i": 17,
-   "line": 10,
-   "start": 41.245,
-   "end": 43.49,
-   "dur": 2.245,
-   "rig": 18,
-   "rigName": "harbourLow",
-   "own": [
-    "boatStern",
-    "boatLine",
-    "waterline",
-    "nightWall",
-    "quayLamp",
-    "harbourLow"
-   ],
-   "subject": "harbourLow",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": 0.6,
-   "state": "night",
-   "fov": 48
-  },
-  {
-   "i": 18,
-   "line": 11,
-   "start": 43.49,
-   "end": 46.33,
-   "dur": 2.84,
-   "rig": 19,
-   "rigName": "boatStern",
-   "own": [
-    "boatStern",
-    "boatLine",
-    "waterline",
-    "nightWall",
-    "quayLamp",
-    "harbourLow"
-   ],
-   "subject": "boatStern",
-   "set": "built",
-   "pinned": false,
-   "move": "pan",
-   "push": -0.6,
-   "state": "night",
-   "fov": 32
-  },
-  {
-   "i": 19,
-   "line": 11,
-   "start": 46.33,
-   "end": 49.17,
-   "dur": 2.84,
-   "rig": 14,
-   "rigName": "boatLine",
-   "own": [
-    "boatStern",
-    "boatLine",
-    "waterline",
-    "nightWall",
-    "quayLamp",
-    "harbourLow"
-   ],
-   "subject": "boatLine",
-   "set": "built",
-   "pinned": false,
-   "move": "pan",
-   "push": 0.6,
-   "state": "night",
-   "fov": 36
   },
   {
    "i": 20,
@@ -2966,7 +2953,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "figureTest",
@@ -2994,7 +2980,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayMedium",
@@ -3022,7 +3007,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayRun",
@@ -3050,7 +3034,6 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "harbourWide",
@@ -3067,62 +3050,6 @@
    "start": 65.07,
    "end": 67.39,
    "dur": 2.32,
-   "rig": 22,
-   "rigName": "waterline",
-   "own": [
-    "quayMedium",
-    "quayRun",
-    "quayLamp",
-    "harbourLow",
-    "harbourWide",
-    "boatLine",
-    "boatStern",
-    "nightWall",
-    "waterline",
-    "figureTest"
-   ],
-   "subject": "waterline",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": -0.6,
-   "state": "night",
-   "fov": 36
-  },
-  {
-   "i": 27,
-   "line": 15,
-   "start": 67.39,
-   "end": 69.71,
-   "dur": 2.32,
-   "rig": 25,
-   "rigName": "nightWall",
-   "own": [
-    "quayMedium",
-    "quayRun",
-    "quayLamp",
-    "harbourLow",
-    "harbourWide",
-    "boatLine",
-    "boatStern",
-    "nightWall",
-    "waterline",
-    "figureTest"
-   ],
-   "subject": "nightWall",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": 0.6,
-   "state": "night",
-   "fov": 44
-  },
-  {
-   "i": 28,
-   "line": 16,
-   "start": 69.71,
-   "end": 72.032,
-   "dur": 2.323,
    "rig": 15,
    "rigName": "quayLamp",
    "own": [
@@ -3134,10 +3061,63 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
    "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 27,
+   "line": 15,
+   "start": 67.39,
+   "end": 69.71,
+   "dur": 2.32,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "figureTest"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 48
+  },
+  {
+   "i": 28,
+   "line": 16,
+   "start": 69.71,
+   "end": 72.032,
+   "dur": 2.323,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "figureTest"
+   ],
+   "subject": "boatStern",
    "set": "built",
    "pinned": false,
    "move": "pan",
@@ -3151,8 +3131,8 @@
    "start": 72.032,
    "end": 74.355,
    "dur": 2.322,
-   "rig": 18,
-   "rigName": "harbourLow",
+   "rig": 14,
+   "rigName": "boatLine",
    "own": [
     "quayMedium",
     "quayRun",
@@ -3162,16 +3142,15 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
-   "subject": "harbourLow",
+   "subject": "boatLine",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": 0.6,
    "state": "night",
-   "fov": 48
+   "fov": 36
   },
   {
    "i": 30,
@@ -3255,8 +3234,8 @@
    "start": 88.25,
    "end": 91.185,
    "dur": 2.935,
-   "rig": 19,
-   "rigName": "boatStern",
+   "rig": 25,
+   "rigName": "nightWall",
    "own": [
     "quayMedium",
     "quayRun",
@@ -3266,16 +3245,15 @@
     "boatLine",
     "boatStern",
     "nightWall",
-    "waterline",
     "figureTest"
    ],
-   "subject": "boatStern",
+   "subject": "nightWall",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": -0.6,
    "state": "night",
-   "fov": 32
+   "fov": 36
   },
   {
    "i": 35,
@@ -3317,26 +3295,6 @@
    "start": 97.46,
    "end": 99.693,
    "dur": 2.233,
-   "rig": 17,
-   "rigName": "figureTest",
-   "own": [
-    "boatStern",
-    "boatLine"
-   ],
-   "subject": "figureTest",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": 0.6,
-   "state": "night",
-   "fov": 50
-  },
-  {
-   "i": 38,
-   "line": 23,
-   "start": 99.693,
-   "end": 101.927,
-   "dur": 2.233,
    "rig": 19,
    "rigName": "boatStern",
    "own": [
@@ -3347,9 +3305,29 @@
    "set": "built",
    "pinned": false,
    "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 38,
+   "line": 23,
+   "start": 99.693,
+   "end": 101.927,
+   "dur": 2.233,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
    "push": -0.6,
    "state": "night",
-   "fov": 32
+   "fov": 42
   },
   {
    "i": 39,
@@ -3421,27 +3399,6 @@
    "start": 109.045,
    "end": 110.99,
    "dur": 1.945,
-   "rig": 21,
-   "rigName": "quayRun",
-   "own": [
-    "boatStern",
-    "boatLine",
-    "harbourLow"
-   ],
-   "subject": "quayRun",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": -0.6,
-   "state": "night",
-   "fov": 36
-  },
-  {
-   "i": 43,
-   "line": 25,
-   "start": 110.99,
-   "end": 112.935,
-   "dur": 1.945,
    "rig": 19,
    "rigName": "boatStern",
    "own": [
@@ -3453,9 +3410,30 @@
    "set": "built",
    "pinned": false,
    "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 43,
+   "line": 25,
+   "start": 110.99,
+   "end": 112.935,
+   "dur": 1.945,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
    "push": 0.6,
    "state": "night",
-   "fov": 40
+   "fov": 44
   },
   {
    "i": 44,
@@ -3501,21 +3479,20 @@
    "start": 122.495,
    "end": 125.297,
    "dur": 2.802,
-   "rig": 22,
-   "rigName": "waterline",
+   "rig": 18,
+   "rigName": "harbourLow",
    "own": [
     "boatStern",
     "boatLine",
-    "harbourLow",
-    "waterline"
+    "harbourLow"
    ],
-   "subject": "waterline",
+   "subject": "harbourLow",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": -0.6,
    "state": "night",
-   "fov": 36
+   "fov": 40
   },
   {
    "i": 47,
@@ -3523,21 +3500,20 @@
    "start": 125.297,
    "end": 128.1,
    "dur": 2.802,
-   "rig": 18,
-   "rigName": "harbourLow",
+   "rig": 19,
+   "rigName": "boatStern",
    "own": [
     "boatStern",
     "boatLine",
-    "harbourLow",
-    "waterline"
+    "harbourLow"
    ],
-   "subject": "harbourLow",
+   "subject": "boatStern",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": 0.6,
    "state": "night",
-   "fov": 48
+   "fov": 40
   },
   {
    "i": 48,
