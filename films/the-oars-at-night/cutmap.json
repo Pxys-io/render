@@ -1,12 +1,11 @@
 {
- "note": "THE OARS AT NIGHT: every line on a set that exists, in the night state. Main's call on the two pieces the film does not have, 28 Dec: do not source either. The mother's room is shot without a bed in frame and the room is a room - lines 18 and 19 sit on the door and the close rigs. Beat 14 is shot without rowlocks; the oars read at night without them - line 23 closes on the gunwale and the thwarts. Lines 4 and 5 are the boots on the stones and there is no boot model either: they are shot on the table top and the close room rigs, and the caption carries the boots.",
+ "note": "THE OARS AT NIGHT: every line on a set that exists, in the night state. Main's call on the two pieces the film does not have, 28 Dec: do not source either. The mother's room is shot without a bed in frame and the room is a room - lines 18 and 19 sit on the door and the close rigs. Beat 14 is shot without rowlocks; the oars read at night without them - line 23 closes on the gunwale and the thwarts. Lines 4 and 5 are the boots on the stones and there is no boot model either: they are shot on the table top and the close room rigs, and the caption carries the boots. quayWatch is not used in this film: THE FOG's quayWatch stands a metre from the moored hull's quarterdeck, which was right when that film's quay shots were about the people on it, and here every frame it gave was a ship's stern at close range. The quay beats use harbourWide and harbourLow, which give the empty quay, the lamp and the water.",
  "push_by_rig": {},
  "lines": [
   {
    "line": 1,
    "beat": "on_rule",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -26,7 +25,6 @@
    "line": 2,
    "beat": "on_rule",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -46,7 +44,6 @@
    "line": 3,
    "beat": "on_rule",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -199,7 +196,6 @@
    "line": 13,
    "beat": "on_approach",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -219,7 +215,6 @@
    "line": 14,
    "beat": "on_thirdberth",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -239,7 +234,6 @@
    "line": 15,
    "beat": "on_past",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -259,7 +253,6 @@
    "line": 16,
    "beat": "on_abreast",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -314,7 +307,6 @@
    "line": 20,
    "beat": "on_down",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -336,7 +328,6 @@
    "rigs": [
     "boatStern",
     "boatLine",
-    "quayWatch",
     "quayMedium"
    ],
    "set": "built",
@@ -407,7 +398,6 @@
    "line": 27,
    "beat": "on_understand",
    "rigs": [
-    "quayWatch",
     "quayMedium",
     "quayRun",
     "quayLamp",
@@ -465,7 +455,6 @@
    "beat": "on_pass",
    "rigs": [
     "kitchenDoor",
-    "quayWatch",
     "quayMedium",
     "kitchenWindow"
    ],
@@ -479,8 +468,7 @@
    "rigs": [
     "kitchenDoor",
     "kitchenWindow",
-    "kitchenClose",
-    "quayWatch"
+    "kitchenClose"
    ],
    "set": "built",
    "move": "pan",

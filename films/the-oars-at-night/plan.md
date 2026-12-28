@@ -128,3 +128,21 @@ quay ones. Here the quay is meant to be empty and the only boat that matters is 
 So the next piece of work on this film is a rig pass of its own: an empty quay from the shore end, the
 berths with their rings and ropes, the head of the quay with its lamp, the boat at his berth with the lamp
 in her bows, and the house door. The sets are all there; the cameras are not.
+
+Two faults found by looking at the film's own frames, both inherited from the page it was copied from:
+
+- **THE FOG's two men were standing on this quay.** They are registered on the set 'quay', so every quay
+  shot had two men in daylight clothes, at night, on a quay the narration says is empty. The copy
+  registers them on a set this film never shoots.
+- **`quayWatch` is not a framing this film can use.** In THE FOG it stands a metre from the moored hull's
+  quarterdeck, which was right when the quay shots were about the people standing on it; here every frame
+  it gave was a ship's stern at close range with a spar across the top. It is out of the cut map - twelve
+  lines named it - and the quay beats run on `harbourWide`, `harbourLow`, `quayMedium`, `quayRun` and
+  `quayLamp`.
+
+With those two out, 1.0 s is what the film opens on: an empty quay at night, cobbles, a bollard in the
+foreground, the houses dark, the lamp's light lying on the stones. `harbourWide` at night gives the quay
+with its lamp, the houses, the moored boat and the lamp's reflection in the water.
+
+Still to do on this film: the rest of the rig pass (the berths and their rings, the head of the quay, the
+boat at his berth with the lamp in her bows, the house door), staging the three people, then the gate.

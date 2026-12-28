@@ -587,7 +587,10 @@ const peopleReady = (() => {
     person.group.rotation.y = p.ry;
     PEOPLE.add(person.group);
     ASSETS['person_' + p.key] = person;
-    SET_CAST.push({ person, on: p.on || 'quay' });
+    // THE FOG'S PEOPLE ARE NOT IN THIS FILM. They are registered on 'quay', so every quay shot here had
+    // two men standing in it, in daylight clothes, at night, on an empty quay. This film's cast is its
+    // own three people and they are not staged yet.
+    SET_CAST.push({ person, on: 'otherfilm' });
     // the same soft ellipse the hulls get, on the quay instead of the water: without it the people
     // sit on the cobbles instead of standing on them
     const t = tex(64, 64, (c, cw, ch) => {
