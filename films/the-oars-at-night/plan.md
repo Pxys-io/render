@@ -249,3 +249,21 @@ Getting there took three measurements, not a guess:
   the faster cut that still holds.
 
 render.json is written. Next run: the blank-frame sweep over the 53 shots, then the tag and the render.
+
+### The blank sweep, unfinished, 28 Dec 10:16
+
+Every shot has to be drawn. The picture gate compares pictures and a black frame compares to nothing, so
+this is a separate check and it is not done.
+
+Measured so far, through the film's own renderer at each shot's mid-time at full size: shot 0 quayMedium 30.4,
+shot 1 quayRun **9.8**, shot 2 quayLamp 22.8, shot 3 harbourLow 37.6. THE FOG's delivered master sits around
+26-30 mean on the frames that were checked, so 9.8 is the outlier: quayRun at night is a view along the quay
+from the water with one lamp in it and almost nothing else.
+
+tools/blanksweep.mjs was written to do all fifty-three cheaply at 270x480 and it does not survive the run: the
+renderer's target closes part way through, in one evaluate and in batches of six, and it reports a protocol
+error instead of a number. The working path is stills-any at full size, which is about 25 s a shot and about
+60-90 s of page load per process, so ten shots a process is the most that fits in one call.
+
+Next run: sweep in batches of ten, fix whatever measures near the blank threshold (quayRun first), re-run the
+three gate slices, then the tag and the render.
