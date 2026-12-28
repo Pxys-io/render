@@ -126,3 +126,33 @@ So the next piece of work is not the cut: it is staging the cast. The mother at 
 eleven, the man he becomes, the figure on the quay - built through `buildMannequin`, placed per rig, and
 switched on by the same rule the other films use. Then the same raised-table copy has to fail, and until
 it does the gate has not been proved on this film.
+
+## A shot declares its cast, and the gate fails it
+
+Main's rule, 23:36: every shot declares who it expects, and an expected member who is absent, non-finite
+or rendering no pixels inside the frustum fails the shot. A shot that declares nobody is valid; a shot
+that declares nobody because the staging forgot to switch them on must fail.
+
+So `timeline.json` shots carry `cast: [...]`, and `tools/presence-gate.mjs` now fails a shot that has no
+declaration at all (kind `undeclared`), a declared member with no entry in `window.CAST` (`absent`), one
+that is registered but invisible in that shot (`not-shown`), and one whose bounding box puts no rays on
+its own meshes (`no-pixels`: three rays through the projected box, first hit has to be the member or a
+child of it). The ray test is narrowed to the member, the other cast and the furniture, because raycasting
+the whole scene in software rendering timed out the gate at 115 s.
+
+First run on the clean page, six shots, 0.06 m tolerance: **52 faults**.
+- `floor` 8, dad at 0.355-0.364 m below the floor in every room shot. A real bug: the seated drop is
+  applied on top of a body that is already placed at the floor.
+- `frustum` 16, dad and mum outside the frame in `curtain`, `curtainOpen` and `houseOut`. The pair are
+  staged for the table shot; those three rigs are framed for a person at the glass and neither is there.
+- `not-shown` 12, declared members invisible in the shot that declared them.
+- `overlap` 16, dad and mum against the table at depth 0.07, which is exactly the table slab's thickness.
+
+That last number is the finding that matters for the gate's design: a whole-body AABB against a 7 cm slab
+reports the slab's own thickness whenever the boxes intersect at all, so it cannot tell a hand through the
+table from a person standing at it. The interpenetration test needs the parts that can actually pass
+through something - hands, feet, the head - not the bounding box of a whole body. Until then the overlap
+faults are noise and the raised-table copy cannot be said to fail for the right reason.
+
+Next, in order: the seated drop, the staging for the three window rigs, the per-part interpenetration
+test, then the raised-table copy has to fail with a depth that is not simply the slab's thickness.

@@ -9,21 +9,33 @@
    "start": 0,
    "end": 4,
    "rigName": "houseIn",
-   "state": "curtainDark"
+   "state": "curtainDark",
+   "cast": [
+    "dad",
+    "mum"
+   ]
   },
   {
    "i": 2,
    "start": 4,
    "end": 8,
    "rigName": "curtain",
-   "state": "curtainDark"
+   "state": "curtainDark",
+   "cast": [
+    "dad",
+    "mum"
+   ]
   },
   {
    "i": 3,
    "start": 8,
    "end": 12,
    "rigName": "curtainOpen",
-   "state": "curtainDarkOpen"
+   "state": "curtainDarkOpen",
+   "cast": [
+    "dad",
+    "mum"
+   ]
   },
   {
    "i": 4,
@@ -31,21 +43,35 @@
    "end": 16,
    "rigName": "houseOut",
    "state": "curtainDark",
-   "glass": "print"
+   "glass": "print",
+   "cast": [
+    "dad",
+    "mum"
+   ]
   },
   {
    "i": 5,
    "start": 16,
    "end": 20,
    "rigName": "figureTest",
-   "state": "curtainDark"
+   "state": "curtainDark",
+   "cast": [
+    "cast0@quay",
+    "cast2@quay",
+    "cast4@quay"
+   ]
   },
   {
    "i": 6,
    "start": 20,
    "end": 24,
    "rigName": "quayMedium",
-   "state": "curtainDark"
+   "state": "curtainDark",
+   "cast": [
+    "cast0@quay",
+    "cast2@quay",
+    "cast4@quay"
+   ]
   }
  ],
  "note": "PROVISIONAL. Six rigs over 24 s, written only so the presence gate and cutgate have shots to measure before the cut map exists. buildcut replaces this file; it is not the film cut.",

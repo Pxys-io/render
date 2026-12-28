@@ -42,10 +42,14 @@ const times = [];
 for (const s of shots) {
   const a = s.start ?? s.t0, z = s.end ?? s.t1;
   if (typeof a !== 'number') continue;
+  // WHO THE SHOT EXPECTS. A shot declares its cast, and a shot that declares nobody has to say so
+  // with an empty list: the failure this gate kept missing is a figure who should be there and is not,
+  // which looks exactly like a shot with no people in it unless the shot says who it wanted.
+  const declared = Array.isArray(s.cast) ? s.cast : null;
   for (const t of [a, (a + z) / 2]) {
     if (FROM !== null && t < FROM) continue;
     if (TO !== null && t >= TO) continue;
-    times.push({ t: +t.toFixed(3), rig: s.rigName || s.subject || '' });
+    times.push({ t: +t.toFixed(3), rig: s.rigName || s.subject || '', cast: declared });
   }
 }
 
@@ -68,11 +72,56 @@ const fails = await page.evaluate((times, TOL) => {
   const rigPlace = {};
   for (const r of (window.SCENE.RIGS || [])) rigPlace[r.name] = r.subj || '';
   const norm = (p) => (p === 'boats' ? 'boat' : p === 'quay' ? 'quay' : p);
+  const ray = new T3.Raycaster();
+  // MESHES ONLY. Raycasting the scene's children walks into sprites and lights whose parent is null in
+  // this page and throws on matrixWorld; a mesh list is also what "does it render" means.
+  // The ray test only needs the things that could hide a person from this camera: the other cast
+  // members, the furniture, and the member itself. Raycasting the whole scene is thousands of meshes a
+  // ray in software rendering and the gate timed out at 115 s doing it.
+  const castMeshes = [];
+  for (const c of cast) if (c.group) c.group.traverse(o => { if (o.isMesh) castMeshes.push(o); });
+  const propMeshes = [];
+  if (window.TABLE) window.TABLE.traverse(o => { if (o.isMesh) propMeshes.push(o); });
+  for (const s2 of (window.SOLIDS || [])) if (s2.mesh) s2.mesh.traverse(o => { if (o.isMesh) propMeshes.push(o); });
+  // DOES THE MEMBER PUT PIXELS IN THE FRAME. Nine rays through the projected box: the first thing each
+  // one hits has to be the member or a child of it, so a figure behind a wall, inside a table or off
+  // the back of the camera is a fault even when its bounding box is in frame.
+  const hitsFrame = (g, bb) => {
+    const pts = [];
+    for (const fx of [0.5, 0.25, 0.75]) for (const fy of [0.5]) {
+      pts.push(new T3.Vector3(bb.min.x + (bb.max.x - bb.min.x) * fx, bb.min.y + (bb.max.y - bb.min.y) * fy,
+        bb.min.z + (bb.max.z - bb.min.z) * 0.5));
+    }
+    let n = 0;
+    for (const pt of pts) {
+      const dir = pt.clone().sub(cam.position).normalize();
+      ray.set(cam.position, dir);
+      const own = [];
+      g.traverse(o => { if (o.isMesh) own.push(o); });
+      const hits = ray.intersectObjects(own.concat(castMeshes.filter(m => !own.includes(m)), propMeshes), false)
+        .filter(h => h.object.visible !== false);
+      if (!hits.length) continue;
+      let o = hits[0].object, mine = false;
+      while (o) { if (o === g) { mine = true; break; } o = o.parent; }
+      if (mine) n++;
+    }
+    return n;
+  };
   for (const fr of times) {
     const t = fr.t, place = norm(rigPlace[fr.rig] || '');
     if (typeof window.renderAt === 'function') window.renderAt(t);
     if (typeof window.updatePeople === 'function') window.updatePeople();
     cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    if (!fr.cast) out.bad.push({ t, kind: 'undeclared', a: fr.rig, b: '-', depth: 0 });
+    for (const want of (fr.cast || [])) {
+      const c = cast.find(x => x.name === want);
+      if (!c) { out.bad.push({ t, kind: 'absent', a: want, b: fr.rig, depth: 0 }); continue; }
+      const g = c.group;
+      if (!g) { out.bad.push({ t, kind: 'absent', a: want, b: fr.rig, depth: 0 }); continue; }
+      if (!g.visible) { out.bad.push({ t, kind: 'not-shown', a: want, b: fr.rig, depth: 0 }); continue; }
+      const wb = box(g);
+      if (hitsFrame(g, wb) === 0) out.bad.push({ t, kind: 'no-pixels', a: want, b: fr.rig, depth: 0 });
+    }
     for (const c of cast) {
       const g = c.group; if (!g) continue;
       if (!g.visible) continue;   // a person who is not in this shot is not a fault in this shot

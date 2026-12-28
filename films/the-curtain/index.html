@@ -685,7 +685,11 @@ function updatePeople() {
   // so every fog shot of the boat coming out of the edge was a boat with nobody in it - and the film's
   // image line is one man standing in her. A fog rig looks at the water past the mouth, and the only
   // people out there are the ones in the boat.
-  const onSet = subj === 'room' ? 'room' : ((subj === 'crew' || subj === 'fog') ? 'boat' : 'quay');
+  // 'window' IS THE ROOM. Every rig in this film that stands inside the house is marked subj:'window'
+  // (houseIn, houseOut, curtain, curtainOpen), and the mapping only knew 'room', so all four drew an
+  // empty room: the pair were built, seated and switched off.
+  const onSet = (subj === 'room' || subj === 'window') ? 'room'
+    : ((subj === 'crew' || subj === 'fog') ? 'boat' : 'quay');
   const d = cam.position.distanceTo(PEOPLE_FOCUS);
   for (const e of SET_CAST) {
     if (!e.person || !e.person.group) continue;

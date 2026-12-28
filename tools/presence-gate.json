@@ -1,7 +1,372 @@
 {
- "page": "films/the-curtain/_gatefail.html",
+ "page": "films/the-curtain/index.html",
  "tolerance": 0.06,
  "cast": 5,
  "solids": 8,
- "faults": []
+ "faults": [
+  {
+   "t": 0,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 0,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.355
+  },
+  {
+   "t": 0,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 0,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 0,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 2,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 2,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.364
+  },
+  {
+   "t": 2,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 2,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 2,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 4,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 4,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.358
+  },
+  {
+   "t": 4,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 4,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 4,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 6,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 6,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.361
+  },
+  {
+   "t": 6,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 6,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 6,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 8,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtainOpen",
+   "depth": 0
+  },
+  {
+   "t": 8,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.361
+  },
+  {
+   "t": 8,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 8,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "curtainOpen",
+   "depth": 0
+  },
+  {
+   "t": 8,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 10,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtainOpen",
+   "depth": 0
+  },
+  {
+   "t": 10,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.358
+  },
+  {
+   "t": 10,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 10,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "curtainOpen",
+   "depth": 0
+  },
+  {
+   "t": 10,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 12,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseOut",
+   "depth": 0
+  },
+  {
+   "t": 12,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.363
+  },
+  {
+   "t": 12,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 12,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "houseOut",
+   "depth": 0
+  },
+  {
+   "t": 12,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 14,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseOut",
+   "depth": 0
+  },
+  {
+   "t": 14,
+   "kind": "floor",
+   "a": "dad",
+   "b": "floor",
+   "depth": 0.355
+  },
+  {
+   "t": 14,
+   "kind": "overlap",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 14,
+   "kind": "frustum",
+   "a": "mum",
+   "b": "houseOut",
+   "depth": 0
+  },
+  {
+   "t": 14,
+   "kind": "overlap",
+   "a": "mum",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 16,
+   "kind": "not-shown",
+   "a": "cast0@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 16,
+   "kind": "not-shown",
+   "a": "cast2@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 16,
+   "kind": "not-shown",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 18,
+   "kind": "not-shown",
+   "a": "cast0@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 18,
+   "kind": "not-shown",
+   "a": "cast2@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 18,
+   "kind": "not-shown",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 20,
+   "kind": "not-shown",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 20,
+   "kind": "not-shown",
+   "a": "cast2@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 20,
+   "kind": "not-shown",
+   "a": "cast4@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 22,
+   "kind": "not-shown",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 22,
+   "kind": "not-shown",
+   "a": "cast2@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 22,
+   "kind": "not-shown",
+   "a": "cast4@quay",
+   "b": "quayMedium",
+   "depth": 0
+  }
+ ]
 }
