@@ -1,0 +1,4828 @@
+{
+ "film": "the-oars-at-night",
+ "fps": 24,
+ "duration": 147.25,
+ "total": 147.25,
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.01,
+   "dur": 5.25,
+   "stress": false,
+   "words": [
+    {
+     "text": "When",
+     "start": 0.01,
+     "end": 0.376,
+     "stress": false
+    },
+    {
+     "text": "you",
+     "start": 0.376,
+     "end": 0.65,
+     "stress": false
+    },
+    {
+     "text": "hear",
+     "start": 0.65,
+     "end": 1.016,
+     "stress": false
+    },
+    {
+     "text": "oars",
+     "start": 1.016,
+     "end": 1.381,
+     "stress": false
+    },
+    {
+     "text": "after",
+     "start": 1.381,
+     "end": 1.839,
+     "stress": false
+    },
+    {
+     "text": "dark,",
+     "start": 1.839,
+     "end": 2.296,
+     "stress": false
+    },
+    {
+     "text": "you",
+     "start": 2.296,
+     "end": 2.57,
+     "stress": false
+    },
+    {
+     "text": "do",
+     "start": 2.57,
+     "end": 2.753,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 2.753,
+     "end": 3.027,
+     "stress": false
+    },
+    {
+     "text": "go",
+     "start": 3.027,
+     "end": 3.21,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 3.21,
+     "end": 3.576,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 3.576,
+     "end": 3.759,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 3.759,
+     "end": 4.033,
+     "stress": false
+    },
+    {
+     "text": "quay.",
+     "start": 4.033,
+     "end": 4.49,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "start": 5.26,
+   "dur": 4.575,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 6.03,
+     "end": 6.213,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 6.213,
+     "end": 6.457,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 6.457,
+     "end": 6.7,
+     "stress": false
+    },
+    {
+     "text": "comes",
+     "start": 6.7,
+     "end": 7.005,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 7.005,
+     "end": 7.127,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 7.127,
+     "end": 7.432,
+     "stress": false
+    },
+    {
+     "text": "takes",
+     "start": 7.432,
+     "end": 7.736,
+     "stress": false
+    },
+    {
+     "text": "whoever",
+     "start": 7.736,
+     "end": 8.163,
+     "stress": false
+    },
+    {
+     "text": "comes",
+     "start": 8.163,
+     "end": 8.468,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 8.468,
+     "end": 8.712,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 8.712,
+     "end": 8.833,
+     "stress": false
+    },
+    {
+     "text": "meet",
+     "start": 8.833,
+     "end": 9.077,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 9.077,
+     "end": 9.26,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "start": 9.835,
+   "dur": 2.58,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 10.41,
+     "end": 10.58,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 10.58,
+     "end": 10.693,
+     "stress": false
+    },
+    {
+     "text": "takes",
+     "start": 10.693,
+     "end": 10.977,
+     "stress": false
+    },
+    {
+     "text": "them",
+     "start": 10.977,
+     "end": 11.203,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 11.203,
+     "end": 11.317,
+     "stress": false
+    },
+    {
+     "text": "crew.",
+     "start": 11.317,
+     "end": 11.6,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "start": 12.415,
+   "dur": 2.56,
+   "stress": false,
+   "words": [
+    {
+     "text": "My",
+     "start": 13.23,
+     "end": 13.343,
+     "stress": false
+    },
+    {
+     "text": "brother",
+     "start": 13.343,
+     "end": 13.739,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 13.739,
+     "end": 13.965,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 13.965,
+     "end": 14.191,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 14.191,
+     "end": 14.304,
+     "stress": false
+    },
+    {
+     "text": "seventeen.",
+     "start": 14.304,
+     "end": 14.87,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "start": 14.975,
+   "dur": 5.68,
+   "stress": false,
+   "words": [
+    {
+     "text": "They",
+     "start": 15.08,
+     "end": 15.437,
+     "stress": false
+    },
+    {
+     "text": "found",
+     "start": 15.437,
+     "end": 15.883,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 15.883,
+     "end": 16.151,
+     "stress": false
+    },
+    {
+     "text": "boots",
+     "start": 16.151,
+     "end": 16.597,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 16.597,
+     "end": 16.775,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 16.775,
+     "end": 17.043,
+     "stress": false
+    },
+    {
+     "text": "stones",
+     "start": 17.043,
+     "end": 17.578,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 17.578,
+     "end": 17.757,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 17.757,
+     "end": 18.025,
+     "stress": false
+    },
+    {
+     "text": "morning,",
+     "start": 18.025,
+     "end": 18.738,
+     "stress": false
+    },
+    {
+     "text": "side",
+     "start": 18.738,
+     "end": 19.095,
+     "stress": false
+    },
+    {
+     "text": "by",
+     "start": 19.095,
+     "end": 19.274,
+     "stress": false
+    },
+    {
+     "text": "side.",
+     "start": 19.274,
+     "end": 19.72,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "start": 20.655,
+   "dur": 3.685,
+   "stress": false,
+   "words": [
+    {
+     "text": "After",
+     "start": 21.59,
+     "end": 21.851,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 21.851,
+     "end": 22.06,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 22.06,
+     "end": 22.164,
+     "stress": false
+    },
+    {
+     "text": "mother",
+     "start": 22.164,
+     "end": 22.477,
+     "stress": false
+    },
+    {
+     "text": "would",
+     "start": 22.477,
+     "end": 22.738,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 22.738,
+     "end": 22.895,
+     "stress": false
+    },
+    {
+     "text": "have",
+     "start": 22.895,
+     "end": 23.104,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 23.104,
+     "end": 23.26,
+     "stress": false
+    },
+    {
+     "text": "subject",
+     "start": 23.26,
+     "end": 23.626,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 23.626,
+     "end": 23.73,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 23.73,
+     "end": 23.887,
+     "stress": false
+    },
+    {
+     "text": "house.",
+     "start": 23.887,
+     "end": 24.2,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "start": 24.34,
+   "dur": 5.46,
+   "stress": false,
+   "words": [
+    {
+     "text": "She",
+     "start": 24.48,
+     "end": 24.755,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 24.755,
+     "end": 25.122,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 25.122,
+     "end": 25.306,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 25.306,
+     "end": 25.581,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 25.581,
+     "end": 25.856,
+     "stress": false
+    },
+    {
+     "text": "tide.",
+     "start": 25.856,
+     "end": 26.315,
+     "stress": false
+    },
+    {
+     "text": "She",
+     "start": 26.315,
+     "end": 26.59,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 26.59,
+     "end": 26.957,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 26.957,
+     "end": 27.14,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 27.14,
+     "end": 27.415,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 27.415,
+     "end": 27.599,
+     "stress": false
+    },
+    {
+     "text": "rope",
+     "start": 27.599,
+     "end": 27.966,
+     "stress": false
+    },
+    {
+     "text": "against",
+     "start": 27.966,
+     "end": 28.608,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 28.608,
+     "end": 28.791,
+     "stress": false
+    },
+    {
+     "text": "mast.",
+     "start": 28.791,
+     "end": 29.25,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "start": 29.8,
+   "dur": 5.255,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 30.35,
+     "end": 30.606,
+     "stress": false
+    },
+    {
+     "text": "some",
+     "start": 30.606,
+     "end": 30.946,
+     "stress": false
+    },
+    {
+     "text": "nights",
+     "start": 30.946,
+     "end": 31.458,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 31.458,
+     "end": 31.628,
+     "stress": false
+    },
+    {
+     "text": "was.",
+     "start": 31.628,
+     "end": 31.969,
+     "stress": false
+    },
+    {
+     "text": "That",
+     "start": 31.969,
+     "end": 32.31,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 32.31,
+     "end": 32.48,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 32.48,
+     "end": 32.736,
+     "stress": false
+    },
+    {
+     "text": "thing",
+     "start": 32.736,
+     "end": 33.162,
+     "stress": false
+    },
+    {
+     "text": "nobody",
+     "start": 33.162,
+     "end": 33.673,
+     "stress": false
+    },
+    {
+     "text": "tells",
+     "start": 33.673,
+     "end": 34.099,
+     "stress": false
+    },
+    {
+     "text": "you.",
+     "start": 34.099,
+     "end": 34.44,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "start": 35.055,
+   "dur": 3.945,
+   "stress": false,
+   "words": [
+    {
+     "text": "There",
+     "start": 35.67,
+     "end": 35.974,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 35.974,
+     "end": 36.096,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 36.096,
+     "end": 36.217,
+     "stress": false
+    },
+    {
+     "text": "halyard",
+     "start": 36.217,
+     "end": 36.643,
+     "stress": false
+    },
+    {
+     "text": "across",
+     "start": 36.643,
+     "end": 37.008,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 37.008,
+     "end": 37.19,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 37.19,
+     "end": 37.616,
+     "stress": false
+    },
+    {
+     "text": "that",
+     "start": 37.616,
+     "end": 37.859,
+     "stress": false
+    },
+    {
+     "text": "taps",
+     "start": 37.859,
+     "end": 38.103,
+     "stress": false
+    },
+    {
+     "text": "all",
+     "start": 38.103,
+     "end": 38.285,
+     "stress": false
+    },
+    {
+     "text": "night.",
+     "start": 38.285,
+     "end": 38.65,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "start": 39,
+   "dur": 4.49,
+   "stress": false,
+   "words": [
+    {
+     "text": "Slow,",
+     "start": 39.35,
+     "end": 39.829,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 39.829,
+     "end": 40.117,
+     "stress": false
+    },
+    {
+     "text": "regular,",
+     "start": 40.117,
+     "end": 40.884,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 40.884,
+     "end": 41.172,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 41.172,
+     "end": 41.364,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 41.364,
+     "end": 41.555,
+     "stress": false
+    },
+    {
+     "text": "only",
+     "start": 41.555,
+     "end": 41.939,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 41.939,
+     "end": 42.131,
+     "stress": false
+    },
+    {
+     "text": "rope.",
+     "start": 42.131,
+     "end": 42.61,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "start": 43.49,
+   "dur": 5.68,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 44.37,
+     "end": 44.596,
+     "stress": false
+    },
+    {
+     "text": "town",
+     "start": 44.596,
+     "end": 44.896,
+     "stress": false
+    },
+    {
+     "text": "does",
+     "start": 44.896,
+     "end": 45.197,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 45.197,
+     "end": 45.422,
+     "stress": false
+    },
+    {
+     "text": "talk",
+     "start": 45.422,
+     "end": 45.723,
+     "stress": false
+    },
+    {
+     "text": "about",
+     "start": 45.723,
+     "end": 46.099,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 46.099,
+     "end": 46.324,
+     "stress": false
+    },
+    {
+     "text": "They",
+     "start": 46.324,
+     "end": 46.625,
+     "stress": false
+    },
+    {
+     "text": "say",
+     "start": 46.625,
+     "end": 46.851,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 46.851,
+     "end": 47.076,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 47.076,
+     "end": 47.602,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 47.602,
+     "end": 47.753,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 47.753,
+     "end": 47.903,
+     "stress": false
+    },
+    {
+     "text": "noisy",
+     "start": 47.903,
+     "end": 48.279,
+     "stress": false
+    },
+    {
+     "text": "place.",
+     "start": 48.279,
+     "end": 48.73,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "start": 49.17,
+   "dur": 5.185,
+   "stress": false,
+   "words": [
+    {
+     "text": "So",
+     "start": 49.61,
+     "end": 49.789,
+     "stress": false
+    },
+    {
+     "text": "when",
+     "start": 49.789,
+     "end": 50.147,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 50.147,
+     "end": 50.327,
+     "stress": false
+    },
+    {
+     "text": "heard",
+     "start": 50.327,
+     "end": 50.774,
+     "stress": false
+    },
+    {
+     "text": "it,",
+     "start": 50.774,
+     "end": 51.043,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 51.043,
+     "end": 51.222,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 51.222,
+     "end": 51.67,
+     "stress": false
+    },
+    {
+     "text": "believe",
+     "start": 51.67,
+     "end": 52.297,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 52.297,
+     "end": 52.656,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 52.656,
+     "end": 52.835,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 52.835,
+     "end": 53.103,
+     "stress": false
+    },
+    {
+     "text": "sixteen.",
+     "start": 53.103,
+     "end": 53.82,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "start": 54.355,
+   "dur": 5.05,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 54.89,
+     "end": 55.05,
+     "stress": false
+    },
+    {
+     "text": "started",
+     "start": 55.05,
+     "end": 55.612,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 55.612,
+     "end": 55.772,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 55.772,
+     "end": 56.013,
+     "stress": false
+    },
+    {
+     "text": "harbour",
+     "start": 56.013,
+     "end": 56.574,
+     "stress": false
+    },
+    {
+     "text": "mouth",
+     "start": 56.574,
+     "end": 56.975,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 56.975,
+     "end": 57.216,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 57.216,
+     "end": 57.536,
+     "stress": false
+    },
+    {
+     "text": "in,",
+     "start": 57.536,
+     "end": 57.777,
+     "stress": false
+    },
+    {
+     "text": "stroke",
+     "start": 57.777,
+     "end": 58.258,
+     "stress": false
+    },
+    {
+     "text": "by",
+     "start": 58.258,
+     "end": 58.419,
+     "stress": false
+    },
+    {
+     "text": "stroke.",
+     "start": 58.419,
+     "end": 58.98,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "start": 59.405,
+   "dur": 5.665,
+   "stress": false,
+   "words": [
+    {
+     "text": "Every",
+     "start": 59.83,
+     "end": 60.201,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 60.201,
+     "end": 60.571,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 60.571,
+     "end": 60.72,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 60.72,
+     "end": 61.016,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 61.016,
+     "end": 61.164,
+     "stress": false
+    },
+    {
+     "text": "far",
+     "start": 61.164,
+     "end": 61.387,
+     "stress": false
+    },
+    {
+     "text": "as",
+     "start": 61.387,
+     "end": 61.535,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 61.535,
+     "end": 61.757,
+     "stress": false
+    },
+    {
+     "text": "third",
+     "start": 61.757,
+     "end": 62.128,
+     "stress": false
+    },
+    {
+     "text": "berth,",
+     "start": 62.128,
+     "end": 62.573,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 62.573,
+     "end": 62.795,
+     "stress": false
+    },
+    {
+     "text": "turned,",
+     "start": 62.795,
+     "end": 63.314,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 63.314,
+     "end": 63.536,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 63.536,
+     "end": 63.833,
+     "stress": false
+    },
+    {
+     "text": "out",
+     "start": 63.833,
+     "end": 64.055,
+     "stress": false
+    },
+    {
+     "text": "again.",
+     "start": 64.055,
+     "end": 64.5,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "start": 65.07,
+   "dur": 4.64,
+   "stress": false,
+   "words": [
+    {
+     "text": "Then",
+     "start": 65.64,
+     "end": 65.977,
+     "stress": false
+    },
+    {
+     "text": "one",
+     "start": 65.977,
+     "end": 66.23,
+     "stress": false
+    },
+    {
+     "text": "night",
+     "start": 66.23,
+     "end": 66.651,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 66.651,
+     "end": 66.82,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 66.82,
+     "end": 67.072,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 67.072,
+     "end": 67.325,
+     "stress": false
+    },
+    {
+     "text": "turn",
+     "start": 67.325,
+     "end": 67.662,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 67.662,
+     "end": 67.831,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 67.831,
+     "end": 68.083,
+     "stress": false
+    },
+    {
+     "text": "third",
+     "start": 68.083,
+     "end": 68.505,
+     "stress": false
+    },
+    {
+     "text": "berth.",
+     "start": 68.505,
+     "end": 69.01,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "start": 69.71,
+   "dur": 4.645,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 70.41,
+     "end": 70.6,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 70.6,
+     "end": 70.979,
+     "stress": false
+    },
+    {
+     "text": "on,",
+     "start": 70.979,
+     "end": 71.264,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 71.264,
+     "end": 71.548,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 71.548,
+     "end": 71.738,
+     "stress": false
+    },
+    {
+     "text": "stopped",
+     "start": 71.738,
+     "end": 72.402,
+     "stress": false
+    },
+    {
+     "text": "abreast",
+     "start": 72.402,
+     "end": 73.066,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 73.066,
+     "end": 73.256,
+     "stress": false
+    },
+    {
+     "text": "ours.",
+     "start": 73.256,
+     "end": 73.73,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "start": 74.355,
+   "dur": 3.425,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 74.98,
+     "end": 75.101,
+     "stress": false
+    },
+    {
+     "text": "sat",
+     "start": 75.101,
+     "end": 75.283,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 75.283,
+     "end": 75.404,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 75.404,
+     "end": 75.586,
+     "stress": false
+    },
+    {
+     "text": "door",
+     "start": 75.586,
+     "end": 75.828,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 75.828,
+     "end": 76.071,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 76.071,
+     "end": 76.192,
+     "stress": false
+    },
+    {
+     "text": "boots",
+     "start": 76.192,
+     "end": 76.495,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 76.495,
+     "end": 76.616,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 76.616,
+     "end": 76.737,
+     "stress": false
+    },
+    {
+     "text": "hand.",
+     "start": 76.737,
+     "end": 77.04,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "start": 77.78,
+   "dur": 6.09,
+   "stress": false,
+   "words": [
+    {
+     "text": "My",
+     "start": 78.52,
+     "end": 78.679,
+     "stress": false
+    },
+    {
+     "text": "mother",
+     "start": 78.679,
+     "end": 79.155,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 79.155,
+     "end": 79.393,
+     "stress": false
+    },
+    {
+     "text": "asleep,",
+     "start": 79.393,
+     "end": 79.948,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 79.948,
+     "end": 80.186,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 80.186,
+     "end": 80.344,
+     "stress": false
+    },
+    {
+     "text": "did",
+     "start": 80.344,
+     "end": 80.582,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 80.582,
+     "end": 80.82,
+     "stress": false
+    },
+    {
+     "text": "wake",
+     "start": 80.82,
+     "end": 81.138,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 81.138,
+     "end": 81.455,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 81.455,
+     "end": 81.614,
+     "stress": false
+    },
+    {
+     "text": "knew",
+     "start": 81.614,
+     "end": 81.931,
+     "stress": false
+    },
+    {
+     "text": "what",
+     "start": 81.931,
+     "end": 82.248,
+     "stress": false
+    },
+    {
+     "text": "she",
+     "start": 82.248,
+     "end": 82.486,
+     "stress": false
+    },
+    {
+     "text": "would",
+     "start": 82.486,
+     "end": 82.883,
+     "stress": false
+    },
+    {
+     "text": "say.",
+     "start": 82.883,
+     "end": 83.2,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "start": 83.87,
+   "dur": 4.38,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 84.54,
+     "end": 84.686,
+     "stress": false
+    },
+    {
+     "text": "wanted",
+     "start": 84.686,
+     "end": 85.122,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 85.122,
+     "end": 85.268,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 85.268,
+     "end": 85.413,
+     "stress": false
+    },
+    {
+     "text": "be",
+     "start": 85.413,
+     "end": 85.559,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 85.559,
+     "end": 85.705,
+     "stress": false
+    },
+    {
+     "text": "brother.",
+     "start": 85.705,
+     "end": 86.287,
+     "stress": false
+    },
+    {
+     "text": "That",
+     "start": 86.287,
+     "end": 86.578,
+     "stress": false
+    },
+    {
+     "text": "is",
+     "start": 86.578,
+     "end": 86.724,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 86.724,
+     "end": 86.942,
+     "stress": false
+    },
+    {
+     "text": "whole",
+     "start": 86.942,
+     "end": 87.306,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 87.306,
+     "end": 87.452,
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 87.452,
+     "end": 87.67,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "start": 88.25,
+   "dur": 2.935,
+   "stress": false,
+   "words": [
+    {
+     "text": "So",
+     "start": 88.83,
+     "end": 88.948,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 88.948,
+     "end": 89.066,
+     "stress": false
+    },
+    {
+     "text": "put",
+     "start": 89.066,
+     "end": 89.243,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 89.243,
+     "end": 89.361,
+     "stress": false
+    },
+    {
+     "text": "boots",
+     "start": 89.361,
+     "end": 89.656,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 89.656,
+     "end": 89.774,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 89.774,
+     "end": 89.951,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 89.951,
+     "end": 90.069,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 90.069,
+     "end": 90.305,
+     "stress": false
+    },
+    {
+     "text": "down.",
+     "start": 90.305,
+     "end": 90.6,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "start": 91.185,
+   "dur": 4.065,
+   "stress": false,
+   "words": [
+    {
+     "text": "There",
+     "start": 91.77,
+     "end": 92.079,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 92.079,
+     "end": 92.264,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 92.264,
+     "end": 92.387,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 92.387,
+     "end": 92.634,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 92.634,
+     "end": 92.757,
+     "stress": false
+    },
+    {
+     "text": "our",
+     "start": 92.757,
+     "end": 92.942,
+     "stress": false
+    },
+    {
+     "text": "berth",
+     "start": 92.942,
+     "end": 93.251,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 93.251,
+     "end": 93.498,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 93.498,
+     "end": 93.621,
+     "stress": false
+    },
+    {
+     "text": "lamp",
+     "start": 93.621,
+     "end": 93.868,
+     "stress": false
+    },
+    {
+     "text": "lit",
+     "start": 93.868,
+     "end": 94.053,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 94.053,
+     "end": 94.176,
+     "stress": false
+    },
+    {
+     "text": "her",
+     "start": 94.176,
+     "end": 94.361,
+     "stress": false
+    },
+    {
+     "text": "bows.",
+     "start": 94.361,
+     "end": 94.67,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 22,
+   "start": 95.25,
+   "dur": 2.21,
+   "stress": false,
+   "words": [
+    {
+     "text": "There",
+     "start": 95.83,
+     "end": 96.097,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 96.097,
+     "end": 96.258,
+     "stress": false
+    },
+    {
+     "text": "nobody",
+     "start": 96.258,
+     "end": 96.579,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 96.579,
+     "end": 96.686,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 96.686,
+     "end": 96.9,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "start": 97.46,
+   "dur": 6.7,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 98.02,
+     "end": 98.346,
+     "stress": false
+    },
+    {
+     "text": "there",
+     "start": 98.346,
+     "end": 98.889,
+     "stress": false
+    },
+    {
+     "text": "were",
+     "start": 98.889,
+     "end": 99.323,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 99.323,
+     "end": 99.54,
+     "stress": false
+    },
+    {
+     "text": "oars",
+     "start": 99.54,
+     "end": 99.975,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 99.975,
+     "end": 100.192,
+     "stress": false
+    },
+    {
+     "text": "her.",
+     "start": 100.192,
+     "end": 100.626,
+     "stress": false
+    },
+    {
+     "text": "Not",
+     "start": 100.626,
+     "end": 100.952,
+     "stress": false
+    },
+    {
+     "text": "shipped,",
+     "start": 100.952,
+     "end": 101.821,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 101.821,
+     "end": 102.147,
+     "stress": false
+    },
+    {
+     "text": "stowed.",
+     "start": 102.147,
+     "end": 102.907,
+     "stress": false
+    },
+    {
+     "text": "None.",
+     "start": 102.907,
+     "end": 103.45,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "start": 104.16,
+   "dur": 4.885,
+   "stress": false,
+   "words": [
+    {
+     "text": "The",
+     "start": 104.87,
+     "end": 105.136,
+     "stress": false
+    },
+    {
+     "text": "sound",
+     "start": 105.136,
+     "end": 105.58,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 105.58,
+     "end": 105.936,
+     "stress": false
+    },
+    {
+     "text": "on.",
+     "start": 105.936,
+     "end": 106.202,
+     "stress": false
+    },
+    {
+     "text": "Stroke,",
+     "start": 106.202,
+     "end": 106.824,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 106.824,
+     "end": 107.09,
+     "stress": false
+    },
+    {
+     "text": "stroke,",
+     "start": 107.09,
+     "end": 107.712,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 107.712,
+     "end": 107.978,
+     "stress": false
+    },
+    {
+     "text": "stroke.",
+     "start": 107.978,
+     "end": 108.6,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "start": 109.045,
+   "dur": 3.89,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 109.49,
+     "end": 109.733,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 109.733,
+     "end": 110.096,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 110.096,
+     "end": 110.46,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 110.46,
+     "end": 110.824,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 110.824,
+     "end": 111.309,
+     "stress": false
+    },
+    {
+     "text": "coming",
+     "start": 111.309,
+     "end": 112.036,
+     "stress": false
+    },
+    {
+     "text": "in.",
+     "start": 112.036,
+     "end": 112.4,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "start": 112.935,
+   "dur": 2.78,
+   "stress": false,
+   "words": [
+    {
+     "text": "It",
+     "start": 113.47,
+     "end": 113.588,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 113.588,
+     "end": 113.765,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 113.765,
+     "end": 113.941,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 113.941,
+     "end": 114.177,
+     "stress": false
+    },
+    {
+     "text": "asking",
+     "start": 114.177,
+     "end": 114.531,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 114.531,
+     "end": 114.649,
+     "stress": false
+    },
+    {
+     "text": "be",
+     "start": 114.649,
+     "end": 114.766,
+     "stress": false
+    },
+    {
+     "text": "rowed.",
+     "start": 114.766,
+     "end": 115.12,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "start": 115.715,
+   "dur": 6.78,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 116.31,
+     "end": 116.578,
+     "stress": false
+    },
+    {
+     "text": "stood",
+     "start": 116.578,
+     "end": 117.247,
+     "stress": false
+    },
+    {
+     "text": "at",
+     "start": 117.247,
+     "end": 117.514,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 117.514,
+     "end": 117.916,
+     "stress": false
+    },
+    {
+     "text": "head",
+     "start": 117.916,
+     "end": 118.451,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 118.451,
+     "end": 118.719,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 118.719,
+     "end": 119.12,
+     "stress": false
+    },
+    {
+     "text": "quay",
+     "start": 119.12,
+     "end": 119.655,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 119.655,
+     "end": 120.057,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 120.057,
+     "end": 120.592,
+     "stress": false
+    },
+    {
+     "text": "no",
+     "start": 120.592,
+     "end": 120.86,
+     "stress": false
+    },
+    {
+     "text": "further.",
+     "start": 120.86,
+     "end": 121.93,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 28,
+   "start": 122.495,
+   "dur": 5.605,
+   "stress": false,
+   "words": [
+    {
+     "text": "Then",
+     "start": 123.06,
+     "end": 123.403,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 123.403,
+     "end": 123.575,
+     "stress": false
+    },
+    {
+     "text": "stopped,",
+     "start": 123.575,
+     "end": 124.261,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 124.261,
+     "end": 124.518,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 124.518,
+     "end": 124.775,
+     "stress": false
+    },
+    {
+     "text": "lamp",
+     "start": 124.775,
+     "end": 125.118,
+     "stress": false
+    },
+    {
+     "text": "went",
+     "start": 125.118,
+     "end": 125.462,
+     "stress": false
+    },
+    {
+     "text": "out,",
+     "start": 125.462,
+     "end": 125.805,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 125.805,
+     "end": 126.062,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 126.062,
+     "end": 126.319,
+     "stress": false
+    },
+    {
+     "text": "water",
+     "start": 126.319,
+     "end": 126.748,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 126.748,
+     "end": 127.005,
+     "stress": false
+    },
+    {
+     "text": "empty.",
+     "start": 127.005,
+     "end": 127.52,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 29,
+   "start": 128.1,
+   "dur": 4.8,
+   "stress": false,
+   "words": [
+    {
+     "text": "My",
+     "start": 128.68,
+     "end": 128.894,
+     "stress": false
+    },
+    {
+     "text": "mother",
+     "start": 128.894,
+     "end": 129.394,
+     "stress": false
+    },
+    {
+     "text": "died",
+     "start": 129.394,
+     "end": 129.751,
+     "stress": false
+    },
+    {
+     "text": "without",
+     "start": 129.751,
+     "end": 130.322,
+     "stress": false
+    },
+    {
+     "text": "ever",
+     "start": 130.322,
+     "end": 130.678,
+     "stress": false
+    },
+    {
+     "text": "saying",
+     "start": 130.678,
+     "end": 131.178,
+     "stress": false
+    },
+    {
+     "text": "his",
+     "start": 131.178,
+     "end": 131.464,
+     "stress": false
+    },
+    {
+     "text": "name",
+     "start": 131.464,
+     "end": 131.82,
+     "stress": false
+    },
+    {
+     "text": "again.",
+     "start": 131.82,
+     "end": 132.32,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 30,
+   "start": 132.9,
+   "dur": 3.855,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 133.48,
+     "end": 133.616,
+     "stress": false
+    },
+    {
+     "text": "have",
+     "start": 133.616,
+     "end": 133.887,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 133.887,
+     "end": 134.091,
+     "stress": false
+    },
+    {
+     "text": "gone",
+     "start": 134.091,
+     "end": 134.362,
+     "stress": false
+    },
+    {
+     "text": "down",
+     "start": 134.362,
+     "end": 134.633,
+     "stress": false
+    },
+    {
+     "text": "since.",
+     "start": 134.633,
+     "end": 135.04,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 135.04,
+     "end": 135.176,
+     "stress": false
+    },
+    {
+     "text": "am",
+     "start": 135.176,
+     "end": 135.312,
+     "stress": false
+    },
+    {
+     "text": "fifty-one.",
+     "start": 135.312,
+     "end": 135.99,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 31,
+   "start": 136.755,
+   "dur": 6.65,
+   "stress": false,
+   "words": [
+    {
+     "text": "I",
+     "start": 137.52,
+     "end": 137.715,
+     "stress": false
+    },
+    {
+     "text": "sit",
+     "start": 137.715,
+     "end": 138.007,
+     "stress": false
+    },
+    {
+     "text": "by",
+     "start": 138.007,
+     "end": 138.201,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 138.201,
+     "end": 138.493,
+     "stress": false
+    },
+    {
+     "text": "door",
+     "start": 138.493,
+     "end": 138.882,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 138.882,
+     "end": 139.272,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 139.272,
+     "end": 139.466,
+     "stress": false
+    },
+    {
+     "text": "boots",
+     "start": 139.466,
+     "end": 139.953,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 139.953,
+     "end": 140.147,
+     "stress": false
+    },
+    {
+     "text": "until",
+     "start": 140.147,
+     "end": 140.634,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 140.634,
+     "end": 140.926,
+     "stress": false
+    },
+    {
+     "text": "sound",
+     "start": 140.926,
+     "end": 141.412,
+     "stress": false
+    },
+    {
+     "text": "has",
+     "start": 141.412,
+     "end": 141.704,
+     "stress": false
+    },
+    {
+     "text": "gone",
+     "start": 141.704,
+     "end": 142.093,
+     "stress": false
+    },
+    {
+     "text": "past.",
+     "start": 142.093,
+     "end": 142.58,
+     "stress": false
+    }
+   ]
+  },
+  {
+   "line": 32,
+   "start": 143.405,
+   "dur": 3.845,
+   "stress": false,
+   "words": [
+    {
+     "text": "And",
+     "start": 144.23,
+     "end": 144.473,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 144.473,
+     "end": 144.635,
+     "stress": false
+    },
+    {
+     "text": "goes",
+     "start": 144.635,
+     "end": 144.958,
+     "stress": false
+    },
+    {
+     "text": "past",
+     "start": 144.958,
+     "end": 145.282,
+     "stress": false
+    },
+    {
+     "text": "more",
+     "start": 145.282,
+     "end": 145.605,
+     "stress": false
+    },
+    {
+     "text": "slowly",
+     "start": 145.605,
+     "end": 146.091,
+     "stress": false
+    },
+    {
+     "text": "every",
+     "start": 146.091,
+     "end": 146.495,
+     "stress": false
+    },
+    {
+     "text": "year.",
+     "start": 146.495,
+     "end": 146.9,
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "line": 1,
+   "start": 0.01,
+   "end": 1.323,
+   "dur": 1.313,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "start": 1.323,
+   "end": 2.635,
+   "dur": 1.312,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "start": 2.635,
+   "end": 3.947,
+   "dur": 1.313,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "start": 3.947,
+   "end": 5.26,
+   "dur": 1.313,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "start": 5.26,
+   "end": 6.785,
+   "dur": 1.525,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "start": 6.785,
+   "end": 8.31,
+   "dur": 1.525,
+   "rig": 13,
+   "rigName": "harbourWide",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 42
+  },
+  {
+   "i": 6,
+   "line": 2,
+   "start": 8.31,
+   "end": 9.835,
+   "dur": 1.525,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "start": 9.835,
+   "end": 11.125,
+   "dur": 1.29,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "start": 11.125,
+   "end": 12.415,
+   "dur": 1.29,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "start": 12.415,
+   "end": 13.695,
+   "dur": 1.28,
+   "rig": 30,
+   "rigName": "tableTop",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "kitchenWindow",
+    "quayRun",
+    "harbourLow"
+   ],
+   "subject": "tableTop",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "start": 13.695,
+   "end": 14.975,
+   "dur": 1.28,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "kitchenWindow",
+    "quayRun",
+    "harbourLow"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "start": 14.975,
+   "end": 16.395,
+   "dur": 1.42,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "quayRun"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "start": 16.395,
+   "end": 17.815,
+   "dur": 1.42,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "quayRun"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 13,
+   "line": 5,
+   "start": 17.815,
+   "end": 19.235,
+   "dur": 1.42,
+   "rig": 26,
+   "rigName": "kitchenPair",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "quayRun"
+   ],
+   "subject": "kitchenPair",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 14,
+   "line": 5,
+   "start": 19.235,
+   "end": 20.655,
+   "dur": 1.42,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "tableTop",
+    "kitchenClose",
+    "quayRun"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "start": 20.655,
+   "end": 22.498,
+   "dur": 1.843,
+   "rig": 31,
+   "rigName": "firePair",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "firePair",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 16,
+   "line": 6,
+   "start": 22.498,
+   "end": 24.34,
+   "dur": 1.842,
+   "rig": 32,
+   "rigName": "fireClose",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "fireClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "start": 24.34,
+   "end": 25.705,
+   "dur": 1.365,
+   "rig": 33,
+   "rigName": "fireWide",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "fireWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 18,
+   "line": 7,
+   "start": 25.705,
+   "end": 27.07,
+   "dur": 1.365,
+   "rig": 30,
+   "rigName": "tableTop",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "tableTop",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 19,
+   "line": 7,
+   "start": 27.07,
+   "end": 28.435,
+   "dur": 1.365,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 20,
+   "line": 7,
+   "start": 28.435,
+   "end": 29.8,
+   "dur": 1.365,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "kitchenPair",
+    "kitchenClose",
+    "kitchenWindow",
+    "kitchenDoor",
+    "tableTop",
+    "firePair",
+    "fireClose",
+    "fireWide"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 21,
+   "line": 8,
+   "start": 29.8,
+   "end": 31.114,
+   "dur": 1.314,
+   "rig": 22,
+   "rigName": "waterline",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "waterline",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 22,
+   "line": 8,
+   "start": 31.114,
+   "end": 32.428,
+   "dur": 1.314,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 23,
+   "line": 8,
+   "start": 32.428,
+   "end": 33.741,
+   "dur": 1.314,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 48
+  },
+  {
+   "i": 24,
+   "line": 8,
+   "start": 33.741,
+   "end": 35.055,
+   "dur": 1.314,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 25,
+   "line": 9,
+   "start": 35.055,
+   "end": 36.37,
+   "dur": 1.315,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 26,
+   "line": 9,
+   "start": 36.37,
+   "end": 37.685,
+   "dur": 1.315,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 27,
+   "line": 9,
+   "start": 37.685,
+   "end": 39,
+   "dur": 1.315,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 50
+  },
+  {
+   "i": 28,
+   "line": 10,
+   "start": 39,
+   "end": 40.497,
+   "dur": 1.497,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 29,
+   "line": 10,
+   "start": 40.497,
+   "end": 41.993,
+   "dur": 1.497,
+   "rig": 22,
+   "rigName": "waterline",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "waterline",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 30,
+   "line": 10,
+   "start": 41.993,
+   "end": 43.49,
+   "dur": 1.497,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 31,
+   "line": 11,
+   "start": 43.49,
+   "end": 44.91,
+   "dur": 1.42,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 48
+  },
+  {
+   "i": 32,
+   "line": 11,
+   "start": 44.91,
+   "end": 46.33,
+   "dur": 1.42,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 33,
+   "line": 11,
+   "start": 46.33,
+   "end": 47.75,
+   "dur": 1.42,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 34,
+   "line": 11,
+   "start": 47.75,
+   "end": 49.17,
+   "dur": 1.42,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "waterline",
+    "nightWall",
+    "quayLamp",
+    "harbourLow"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 35,
+   "line": 12,
+   "start": 49.17,
+   "end": 50.898,
+   "dur": 1.728,
+   "rig": 26,
+   "rigName": "kitchenPair",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "kitchenPair",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 36,
+   "line": 12,
+   "start": 50.898,
+   "end": 52.627,
+   "dur": 1.728,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 37,
+   "line": 12,
+   "start": 52.627,
+   "end": 54.355,
+   "dur": 1.728,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 38,
+   "line": 13,
+   "start": 54.355,
+   "end": 56.038,
+   "dur": 1.683,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 39,
+   "line": 13,
+   "start": 56.038,
+   "end": 57.722,
+   "dur": 1.683,
+   "rig": 13,
+   "rigName": "harbourWide",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 42
+  },
+  {
+   "i": 40,
+   "line": 13,
+   "start": 57.722,
+   "end": 59.405,
+   "dur": 1.683,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 41,
+   "line": 14,
+   "start": 59.405,
+   "end": 60.821,
+   "dur": 1.416,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 50
+  },
+  {
+   "i": 42,
+   "line": 14,
+   "start": 60.821,
+   "end": 62.238,
+   "dur": 1.416,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 43,
+   "line": 14,
+   "start": 62.238,
+   "end": 63.654,
+   "dur": 1.416,
+   "rig": 22,
+   "rigName": "waterline",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "waterline",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 44,
+   "line": 14,
+   "start": 63.654,
+   "end": 65.07,
+   "dur": 1.416,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 45,
+   "line": 15,
+   "start": 65.07,
+   "end": 66.617,
+   "dur": 1.547,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 48
+  },
+  {
+   "i": 46,
+   "line": 15,
+   "start": 66.617,
+   "end": 68.163,
+   "dur": 1.547,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 47,
+   "line": 15,
+   "start": 68.163,
+   "end": 69.71,
+   "dur": 1.547,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 48,
+   "line": 16,
+   "start": 69.71,
+   "end": 71.258,
+   "dur": 1.548,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 49,
+   "line": 16,
+   "start": 71.258,
+   "end": 72.807,
+   "dur": 1.548,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 50,
+   "line": 16,
+   "start": 72.807,
+   "end": 74.355,
+   "dur": 1.548,
+   "rig": 13,
+   "rigName": "harbourWide",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 34
+  },
+  {
+   "i": 51,
+   "line": 17,
+   "start": 74.355,
+   "end": 76.068,
+   "dur": 1.713,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 52,
+   "line": 17,
+   "start": 76.068,
+   "end": 77.78,
+   "dur": 1.712,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 53,
+   "line": 18,
+   "start": 77.78,
+   "end": 79.302,
+   "dur": 1.522,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 54,
+   "line": 18,
+   "start": 79.302,
+   "end": 80.825,
+   "dur": 1.523,
+   "rig": 31,
+   "rigName": "firePair",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose"
+   ],
+   "subject": "firePair",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 55,
+   "line": 18,
+   "start": 80.825,
+   "end": 82.347,
+   "dur": 1.522,
+   "rig": 32,
+   "rigName": "fireClose",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose"
+   ],
+   "subject": "fireClose",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 56,
+   "line": 18,
+   "start": 82.347,
+   "end": 83.87,
+   "dur": 1.523,
+   "rig": 33,
+   "rigName": "fireWide",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose"
+   ],
+   "subject": "fireWide",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 57,
+   "line": 19,
+   "start": 83.87,
+   "end": 85.33,
+   "dur": 1.46,
+   "rig": 26,
+   "rigName": "kitchenPair",
+   "own": [
+    "kitchenDoor",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "kitchenPair",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 58,
+   "line": 19,
+   "start": 85.33,
+   "end": 86.79,
+   "dur": 1.46,
+   "rig": 30,
+   "rigName": "tableTop",
+   "own": [
+    "kitchenDoor",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "tableTop",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 59,
+   "line": 19,
+   "start": 86.79,
+   "end": 88.25,
+   "dur": 1.46,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "kitchenDoor",
+    "kitchenPair",
+    "kitchenClose"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 60,
+   "line": 20,
+   "start": 88.25,
+   "end": 89.718,
+   "dur": 1.468,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 61,
+   "line": 20,
+   "start": 89.718,
+   "end": 91.185,
+   "dur": 1.468,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 50
+  },
+  {
+   "i": 62,
+   "line": 21,
+   "start": 91.185,
+   "end": 92.54,
+   "dur": 1.355,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayWatch",
+    "quayMedium"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 63,
+   "line": 21,
+   "start": 92.54,
+   "end": 93.895,
+   "dur": 1.355,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayWatch",
+    "quayMedium"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 64,
+   "line": 21,
+   "start": 93.895,
+   "end": 95.25,
+   "dur": 1.355,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayWatch",
+    "quayMedium"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 65,
+   "line": 22,
+   "start": 95.25,
+   "end": 97.46,
+   "dur": 2.21,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 66,
+   "line": 23,
+   "start": 97.46,
+   "end": 99.135,
+   "dur": 1.675,
+   "rig": 22,
+   "rigName": "waterline",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "waterline",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 67,
+   "line": 23,
+   "start": 99.135,
+   "end": 100.81,
+   "dur": 1.675,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 68,
+   "line": 23,
+   "start": 100.81,
+   "end": 102.485,
+   "dur": 1.675,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 69,
+   "line": 23,
+   "start": 102.485,
+   "end": 104.16,
+   "dur": 1.675,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 70,
+   "line": 24,
+   "start": 104.16,
+   "end": 105.788,
+   "dur": 1.628,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium",
+    "harbourLow"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 71,
+   "line": 24,
+   "start": 105.788,
+   "end": 107.417,
+   "dur": 1.628,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium",
+    "harbourLow"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 72,
+   "line": 24,
+   "start": 107.417,
+   "end": 109.045,
+   "dur": 1.628,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium",
+    "harbourLow"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 73,
+   "line": 25,
+   "start": 109.045,
+   "end": 110.342,
+   "dur": 1.297,
+   "rig": 13,
+   "rigName": "harbourWide",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow"
+   ],
+   "subject": "harbourWide",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 42
+  },
+  {
+   "i": 74,
+   "line": 25,
+   "start": 110.342,
+   "end": 111.638,
+   "dur": 1.297,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 75,
+   "line": 25,
+   "start": 111.638,
+   "end": 112.935,
+   "dur": 1.297,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 48
+  },
+  {
+   "i": 76,
+   "line": 26,
+   "start": 112.935,
+   "end": 114.325,
+   "dur": 1.39,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 77,
+   "line": 26,
+   "start": 114.325,
+   "end": 115.715,
+   "dur": 1.39,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "quayMedium"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 78,
+   "line": 27,
+   "start": 115.715,
+   "end": 117.071,
+   "dur": 1.356,
+   "rig": 21,
+   "rigName": "quayRun",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayRun",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 79,
+   "line": 27,
+   "start": 117.071,
+   "end": 118.427,
+   "dur": 1.356,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 50
+  },
+  {
+   "i": 80,
+   "line": 27,
+   "start": 118.427,
+   "end": 119.783,
+   "dur": 1.356,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 81,
+   "line": 27,
+   "start": 119.783,
+   "end": 121.139,
+   "dur": 1.356,
+   "rig": 22,
+   "rigName": "waterline",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "waterline",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 82,
+   "line": 27,
+   "start": 121.139,
+   "end": 122.495,
+   "dur": 1.356,
+   "rig": 15,
+   "rigName": "quayLamp",
+   "own": [
+    "quayWatch",
+    "quayMedium",
+    "quayRun",
+    "quayLamp",
+    "harbourLow",
+    "harbourWide",
+    "boatLine",
+    "boatStern",
+    "nightWall",
+    "waterline",
+    "figureTest"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 32
+  },
+  {
+   "i": 83,
+   "line": 28,
+   "start": 122.495,
+   "end": 123.896,
+   "dur": 1.401,
+   "rig": 19,
+   "rigName": "boatStern",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow",
+    "waterline"
+   ],
+   "subject": "boatStern",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 84,
+   "line": 28,
+   "start": 123.896,
+   "end": 125.297,
+   "dur": 1.401,
+   "rig": 18,
+   "rigName": "harbourLow",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow",
+    "waterline"
+   ],
+   "subject": "harbourLow",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 40
+  },
+  {
+   "i": 85,
+   "line": 28,
+   "start": 125.297,
+   "end": 126.699,
+   "dur": 1.401,
+   "rig": 14,
+   "rigName": "boatLine",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow",
+    "waterline"
+   ],
+   "subject": "boatLine",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 86,
+   "line": 28,
+   "start": 126.699,
+   "end": 128.1,
+   "dur": 1.401,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "boatStern",
+    "boatLine",
+    "harbourLow",
+    "waterline"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 87,
+   "line": 29,
+   "start": 128.1,
+   "end": 129.7,
+   "dur": 1.6,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 88,
+   "line": 29,
+   "start": 129.7,
+   "end": 131.3,
+   "dur": 1.6,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 89,
+   "line": 29,
+   "start": 131.3,
+   "end": 132.9,
+   "dur": 1.6,
+   "rig": 31,
+   "rigName": "firePair",
+   "own": [
+    "kitchenDoor",
+    "kitchenClose",
+    "kitchenWindow"
+   ],
+   "subject": "firePair",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 90,
+   "line": 30,
+   "start": 132.9,
+   "end": 134.185,
+   "dur": 1.285,
+   "rig": 32,
+   "rigName": "fireClose",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose"
+   ],
+   "subject": "fireClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 91,
+   "line": 30,
+   "start": 134.185,
+   "end": 135.47,
+   "dur": 1.285,
+   "rig": 33,
+   "rigName": "fireWide",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose"
+   ],
+   "subject": "fireWide",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 92,
+   "line": 30,
+   "start": 135.47,
+   "end": 136.755,
+   "dur": 1.285,
+   "rig": 26,
+   "rigName": "kitchenPair",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose"
+   ],
+   "subject": "kitchenPair",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 93,
+   "line": 31,
+   "start": 136.755,
+   "end": 138.417,
+   "dur": 1.662,
+   "rig": 16,
+   "rigName": "quayMedium",
+   "own": [
+    "kitchenDoor",
+    "quayWatch",
+    "quayMedium",
+    "kitchenWindow"
+   ],
+   "subject": "quayMedium",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 94,
+   "line": 31,
+   "start": 138.417,
+   "end": 140.08,
+   "dur": 1.662,
+   "rig": 12,
+   "rigName": "quayWatch",
+   "own": [
+    "kitchenDoor",
+    "quayWatch",
+    "quayMedium",
+    "kitchenWindow"
+   ],
+   "subject": "quayWatch",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 95,
+   "line": 31,
+   "start": 140.08,
+   "end": 141.743,
+   "dur": 1.663,
+   "rig": 28,
+   "rigName": "kitchenWindow",
+   "own": [
+    "kitchenDoor",
+    "quayWatch",
+    "quayMedium",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenWindow",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 96,
+   "line": 31,
+   "start": 141.743,
+   "end": 143.405,
+   "dur": 1.662,
+   "rig": 29,
+   "rigName": "kitchenDoor",
+   "own": [
+    "kitchenDoor",
+    "quayWatch",
+    "quayMedium",
+    "kitchenWindow"
+   ],
+   "subject": "kitchenDoor",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 97,
+   "line": 32,
+   "start": 143.405,
+   "end": 144.687,
+   "dur": 1.282,
+   "rig": 27,
+   "rigName": "kitchenClose",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose",
+    "quayWatch"
+   ],
+   "subject": "kitchenClose",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  },
+  {
+   "i": 98,
+   "line": 32,
+   "start": 144.687,
+   "end": 145.968,
+   "dur": 1.282,
+   "rig": 30,
+   "rigName": "tableTop",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose",
+    "quayWatch"
+   ],
+   "subject": "tableTop",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": -0.6,
+   "state": "night",
+   "fov": 36
+  },
+  {
+   "i": 99,
+   "line": 32,
+   "start": 145.968,
+   "end": 147.25,
+   "dur": 1.282,
+   "rig": 25,
+   "rigName": "nightWall",
+   "own": [
+    "kitchenDoor",
+    "kitchenWindow",
+    "kitchenClose",
+    "quayWatch"
+   ],
+   "subject": "nightWall",
+   "set": "built",
+   "pinned": false,
+   "move": "pan",
+   "push": 0.6,
+   "state": "night",
+   "fov": 44
+  }
+ ]
+}

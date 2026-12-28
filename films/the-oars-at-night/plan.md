@@ -95,5 +95,20 @@ built for this list; where a beat has no rig, it says so.
   it has none, beat 14 is a close on the gunwale and the thwarts, and the line about no oars is carried by
   the caption and the empty boat rather than by a rowlock in frame.
 
-So: the film is buildable on what exists, with beat 11 needing a bed and beat 14 losing its rowlock
-close-ups. Both are decisions for the next pass, not for tonight.
+**Main's call, 28 Dec: source neither.** The mother's room is shot without a bed in frame and the room is
+a room; beat 14 is shot without rowlocks, because the oars read at night without them. If a beat cannot be
+shot without the piece, the beat is cut and the line that lost a shot is reported. Nothing so far needs
+cutting: the bed was only ever in beat 11's shots as furniture, and beat 14's close is the gunwale and the
+thwarts.
+
+## The cut, built
+
+`line_starts.json` from the alignment (32 lines, 147.48 s) and `cutmap.json` with all 32 lines on sets that
+exist. `buildcut` gives **100 shots, 147.25 s, 3,534 frames, no missing set**, on 19 rigs: boatLine 8,
+harbourLow 7, boatStern 7, kitchenDoor 7, quayWatch / quayMedium / quayLamp / nightWall / kitchenClose /
+kitchenWindow 6 each, quayRun / waterline 5, harbourWide / tableTop / kitchenPair / figureTest 4,
+firePair / fireClose / fireWide 3. No fog rig leaked into the cut.
+
+The film has no page yet, so this timeline is the cut's arithmetic and not its picture. The page is the
+next piece of work: the harbour, the quay, the house and the boat all come from THE FOG's page, and what
+this film adds is the night state over more of the harbour and the mother's room.
