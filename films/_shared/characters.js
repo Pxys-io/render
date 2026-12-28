@@ -397,5 +397,32 @@ export const CAST = {
     clothes: { type: 'coat', color: 0x39434c, color2: 0x7d7466, legs: 0x2b2d33 },
     face: { state: 'grieving', variant: 2 },
     pose: 'idle'
+  },
+  // THE OARS AT NIGHT. The narrator at sixteen and the same man at fifty-one: same skin, same hair
+  // colour gone grey, the same jumper under a coat he has had for thirty-five years. If these were two
+  // sets of numbers typed twice they would drift apart, and the film's last line is a man sitting down
+  // in the boots he wore as a boy - it has to be the same person, not two people who resemble each
+  // other.
+  oars_boy_16: {
+    height: 1.72, build: 0.94, skin: 0xd9b48c,
+    hair: { style: 'cropped', color: 0x33281f },
+    clothes: { type: 'jumper', color: 0x3f4a55, color2: 0x2b3239, legs: 0x2b2d33 },
+    face: { state: 'neutral', variant: 0 },
+    pose: 'idle'
+  },
+  oars_man_51: {
+    height: 1.75, build: 1.00, skin: 0xd3ae88,
+    hair: { style: 'cropped', color: 0x8a8782 },
+    clothes: { type: 'coat', color: 0x38434d, color2: 0x6f6a5f, legs: 0x2b2d33 },
+    face: { state: 'grieving', variant: 2 },
+    pose: 'idle'
+  },
+  // the mother, who says it is the tide and says it often enough to believe it
+  oars_mother: {
+    height: 1.63, build: 0.96, skin: 0xd6b089,
+    hair: { style: 'bun', color: 0x4a3b2e },
+    clothes: { type: 'apron', color: 0x4a4a52, color2: 0x8d8578, legs: 0x3a3a40 },
+    face: { state: 'grieving', variant: 1 },
+    pose: 'idle'
   }
 };

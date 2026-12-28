@@ -35,3 +35,12 @@ audience has to believe the mother for twelve lines. Three ordinary harbour soun
 a halyard on a mast, a fender between hulls, water under a pontoon - and only then the same tapping
 moving berth by berth. If the mix gives the game away early the film is a ghost story; if it never does,
 the turn has nothing to turn.
+
+## The cast
+
+Three entries in `films/_shared/characters.js`: `oars_boy_16`, `oars_man_51` and `oars_mother`. The boy
+and the man are one person thirty-five years apart - same skin, the same hair colour gone grey, the same
+jumper under a coat - because the last line of the film is a man sitting down with the boots he wore as a
+boy and the audience has to be looking at the same person. The mother is an apron and a bun.
+
+Nothing is staged on them yet: the film has no page.
