@@ -72,3 +72,28 @@ The global aligner then mis-partitioned around the splice: it gave the first bre
 line 28 and read line 29 as 130.31-132.32. The lines either side of a splice are not a matter of opinion,
 so the timing is fixed by hand where the splice is: line 29 runs 128.68-132.32, 9 words at 2.47 words a
 second, and nothing else moves except the shift. All 32 lines are inside 2.0 to 6.5 words a second.
+
+## The rigs each beat can have, and the two pieces that do not exist
+
+Read against THE FOG's rig list, which is the harbour and the house this film inherits. Nothing new is
+built for this list; where a beat has no rig, it says so.
+
+- **The quay and the berths** (beats 1, 6, 7, 8, 9, 12, 15, 17, 20): `quayWatch`, `quayMedium`, `quayRun`,
+  `quayLamp`, `harbourLow`, `harbourWide`, `boatLine`, `boatStern`, `nightWall`, `waterline`,
+  `figureTest`. Nine beats and eleven rigs, which is enough for the picture gate's twelve seconds.
+- **The rope and the sound** (beat 4): `boatStern`, `boatLine`, `waterline`, `nightWall`. A halyard on a
+  mast is in the kit; a fender between two hulls is not a piece this repo has, and beat 4's second shot
+  asks for one. Either it is shot on the halyard and the water, or the fender is named as missing.
+- **The house** (beats 3, 5, 10, 11, 18, 19): `kitchenPair`, `kitchenClose`, `kitchenWindow`,
+  `kitchenDoor`, `tableTop`, `firePair`, `fireClose`, `fireWide`. The door, the hall and the boots work.
+  **The mother's bed does not exist**: there is no bed in the house kit list and the room in this film is
+  not the kitchen. Beat 11 is four shots of her asleep, and building a bed from primitives is the thing I
+  am not allowed to do. That beat needs a bed model or a different shot of the same fact.
+- **The boat at the berth with one lamp** (beats 13, 14, 15): `boatStern` and `boatLine` are the moored
+  hull; the lamp is a light and a glow sprite, both of which exist. **The rowlocks do not exist as a
+  piece**: beat 14 is five shots of empty rowlocks and the kit hull has thwarts but no rowlock model. If
+  it has none, beat 14 is a close on the gunwale and the thwarts, and the line about no oars is carried by
+  the caption and the empty boat rather than by a rowlock in frame.
+
+So: the film is buildable on what exists, with beat 11 needing a bed and beat 14 losing its rowlock
+close-ups. Both are decisions for the next pass, not for tonight.
