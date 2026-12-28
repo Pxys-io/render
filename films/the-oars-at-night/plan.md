@@ -205,3 +205,10 @@ lantern all measure right; the arms are the next pass.
 go: with four door rigs on it, the frame at 120.6 s was the side of an empty stoop at night with no figure
 in it, because the boy is at the head of the quay and the seated man is not in this era. The line is back on
 headQuay, quayMedium, harbourLow and boatLine.
+
+**Open fault, 09:26.** `ownRigs: true` is set on the eight lines that name their own rigs and the branch is
+in tools/buildcut.mjs (line 157), and the built timeline still rotates line 27 through the whole rig list:
+it comes out headQuay, harbourLow, houseStepWide, houseStep, houseDoor, which is the global rotation and not
+the four rigs the line names. STATE_RIGS is empty in this build, so the state branch is not the cause.
+Unresolved; the next run starts here. Until it is fixed the timeline on lines 18, 22 and 27 does not match
+the cut map, and line 27 carries two door shots it should not have.

@@ -139,7 +139,11 @@ for (const L of starts.lines) {
     // seconds, so the choice has to be made against the clock and not against a counter. The line's
     // own rigs are preferred while they are old enough; past that the whole band list is fair game.
     let rig;
+    // A LINE THAT PINS ITS OWN RIGS IS PINNED FIRST. The state branch below chooses a rig by the clock
+    // across the whole band list, which overrode the line's own list and put the harbour and the berths
+    // back into the four lines about a man at his own door.
     if (m.hold === true) rig = rigs[0];
+    else if (m.ownRigs === true && rigs.length) rig = rigs[i % rigs.length];
     else if (stateShot) {
       const a = L.start + L.dur * i / n;
       const age = (nm) => a - (stateUse.has(nm) ? stateUse.get(nm) : -1e9);
