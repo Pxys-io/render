@@ -44,3 +44,17 @@ jumper under a coat - because the last line of the film is a man sitting down wi
 boy and the audience has to be looking at the same person. The mother is an apron and a bun.
 
 Nothing is staged on them yet: the film has no page.
+
+## The take, and the end of it
+
+`voice_synth.wav`: mono, 24 kHz, 137.84 s, written from main's take. `align_lines.py` reads 32 lines and
+4.56 words a second overall, and every line is inside 2.4 to 6.5 words a second except the last one.
+
+**The last line is 0.61 s for 8 words, 13.1 words a second.** That is not a reading of "And it goes past
+more slowly every year." Measured straight off the audio in quarter-second windows, the speech after
+134.5 s is two bursts: 134.5-136.25 and 136.75-137.4, and then the file ends at 137.84. The line before it
+is 15 words and needs about 4.5 s, which puts it at 131.6-136.2 and leaves 0.65 s for the last line.
+
+So either the take stops before the last line is finished, or the last line was read at a pace the rest of
+the take does not have. It is the film's closing line, so it is not a thing to paper over with a stretched
+caption: the take needs its last line checked.
