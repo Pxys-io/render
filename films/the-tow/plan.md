@@ -275,3 +275,17 @@ Still not right: the towed boat's stern runs off the right edge. A wider version
 (f50) was shot and holds more water and sky but does not bring the stern inside, so the fix is the
 towed boat's mark or a small aim shift, not the lens. Also unjudged in motion: at 5 px the line will
 read as a taut thread against the moon path, and that has to be seen in a clip, not a still.
+
+## The cut, rebuilt on the 34 mm line, 28 Dec
+
+Built with VIEWS=6 over the film's 31 rigs: 62 shots, 3577 frames, 149.055 s, no line falling on a set
+that is not built. Pace 2.40 s average, 1.45-3.50 s range, which is the oars cut's pace.
+
+The picture gate caught a real fault: line 22 ("back at his own mooring: the lamp on the quay") was cut
+as three views of one rig and the build alternates them A, B, A, so shot 38 and shot 40 were the same
+picture 4.7 s apart (dhash distance 5.2 against a threshold of 12). Two rigs still alternate A, B, A. A
+third rig fixes it: the line now runs quayLamp, quayMedium, boatStern, so the lamp, the quay and his own
+boat's stern are three different pictures and the camera lets go of him across them.
+
+Gate clean over shots 0-43 (eight chunks, 0 pairs inside the threshold). Shots 44-62 were not gated when
+this run ended: the tail is the next run's first job, before any render.

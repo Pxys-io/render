@@ -193,10 +193,12 @@
   {
    "line": 22,
    "rigs": [
-    "quayLamp"
+    "quayLamp",
+    "quayMedium",
+    "boatStern"
    ],
    "set": "built",
-   "reason": "back at his own mooring: the lamp on the quay, and the camera lets go of him",
+   "reason": "back at his own mooring: the lamp on the quay, and the camera lets go of him The second view stands lower and further off, so the lamp is a light on a quay and the mooring is water, not the same frame twice.",
    "move": "pull"
   },
   {
