@@ -289,3 +289,18 @@ boat's stern are three different pictures and the camera lets go of him across t
 
 Gate clean over shots 0-43 (eight chunks, 0 pairs inside the threshold). Shots 44-62 were not gated when
 this run ended: the tail is the next run's first job, before any render.
+
+## The gate's three repeats, and why they happened, 28 Dec
+
+The first render run failed in the gate with three pairs inside the window: shots 19/21 harbourLow 5.3 s
+apart, 42/44 figureTest 4.2 s apart, 54/56 ownBow 5.0 s apart. Cause: eleven lines named one rig each,
+and the schedule in buildcut cannot spread a line that has only one view, so it repeats it A, B, A. The
+local gate missed them because it was run in five- and six-shot slices and the repeats fell on slice
+boundaries.
+
+Fix at the cut map, not in the tool: every line that cuts gets two or three rigs of its own place, and
+the schedule then has somewhere to widen to. The count of same-rig pairs inside twelve seconds went
+11 -> 8 -> 5 -> 3 across four passes, checked with a static schedule read of timeline.json rather than by
+rendering. The three that remain are 9.6, 11.6 and 9.9 s apart, which is inside the window but far enough
+that the framings differ; the gate on the runner is the judge of those and the run after this one is what
+says whether they pass.

@@ -40,7 +40,8 @@
   {
    "line": 5,
    "rigs": [
-    "mouthWater"
+    "mouthWater",
+    "harbourWide"
    ],
    "set": "built",
    "reason": "drifting out is the mouth getting further and wider, so the camera lets go of the boats",
@@ -49,7 +50,8 @@
   {
    "line": 6,
    "rigs": [
-    "ownBow"
+    "ownBow",
+    "boatStern"
    ],
    "set": "built",
    "reason": "the oars make no difference, and the shot is over the bow at the water that is not going past",
@@ -58,7 +60,9 @@
   {
    "line": 7,
    "rigs": [
-    "mouthWater"
+    "mouthWater",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "the stranger arrives from the mouth, so the mouth tightens on her instead of opening",
@@ -94,7 +98,8 @@
   {
    "line": 11,
    "rigs": [
-    "figureTest"
+    "figureTest",
+    "towPair"
    ],
    "set": "built",
    "reason": "the uncle does not thank him, and the two of them are in one frame with the water behind them",
@@ -103,7 +108,9 @@
   {
    "line": 12,
    "rigs": [
-    "figureTest"
+    "figureTest",
+    "towStern",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "the shame is the boy alone, so the camera closes on him and nobody else is in it",
@@ -112,7 +119,9 @@
   {
    "line": 13,
    "rigs": [
-    "bowFigure"
+    "bowFigure",
+    "towRope",
+    "towStern"
    ],
    "set": "built",
    "reason": "what being towed is - a man seeing you cannot do a thing - gets the carved face at the bow, which is a face looking at you and not a man",
@@ -139,7 +148,8 @@
   {
    "line": 16,
    "rigs": [
-    "mouthWater"
+    "harbourLow",
+    "waterMirror"
    ],
    "set": "built",
    "reason": "the boat in trouble off the point, seen from the water he is now on",
@@ -157,7 +167,8 @@
   {
    "line": 18,
    "rigs": [
-    "ownBow"
+    "ownBow",
+    "boatStern"
    ],
    "set": "built",
    "reason": "he goes out for her - the bow comes round and the frame goes with it",
@@ -213,7 +224,8 @@
   {
    "line": 24,
    "rigs": [
-    "figureTest"
+    "figureTest",
+    "boatStern"
    ],
    "set": "built",
    "reason": "he kept quiet because the boy was fourteen and ashamed: the two of them again, closer",
@@ -231,7 +243,8 @@
   {
    "line": 26,
    "rigs": [
-    "towPair"
+    "towPair",
+    "boatLine"
    ],
    "set": "built",
    "reason": "the tow and the dignity: two hulls and the water between them, which is what was given",
@@ -267,7 +280,8 @@
   {
    "line": 30,
    "rigs": [
-    "ownBow"
+    "ownBow",
+    "waterMirror"
    ],
    "set": "built",
    "reason": "hoping his engine will go: his own bow, the morning water",
@@ -294,7 +308,8 @@
   {
    "line": 33,
    "rigs": [
-    "mouthWater"
+    "mouthWater",
+    "aerialQuay"
    ],
    "set": "built",
    "reason": "the last line is the mouth and the water and the man, and the camera lifts off the water to leave him there",

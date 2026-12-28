@@ -2480,18 +2480,18 @@
    "start": 5.686,
    "end": 7.699,
    "dur": 2.013,
-   "rig": 10,
-   "rigName": "quayLamp",
+   "rig": 0,
+   "rigName": "towPair",
    "own": [
     "boatLine"
    ],
-   "subject": "quayLamp",
+   "subject": "towPair",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 31
+   "fov": 36
   },
   {
    "i": 3,
@@ -2537,18 +2537,18 @@
    "start": 13.195,
    "end": 15.944,
    "dur": 2.749,
-   "rig": 0,
-   "rigName": "towPair",
+   "rig": 14,
+   "rigName": "figureTest",
    "own": [
     "towPair"
    ],
-   "subject": "towPair",
+   "subject": "figureTest",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": 0.6,
    "state": null,
-   "fov": 44
+   "fov": 50
   },
   {
    "i": 6,
@@ -2565,7 +2565,7 @@
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
    "fov": 37
   },
@@ -2578,7 +2578,8 @@
    "rig": 5,
    "rigName": "mouthWater",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "harbourWide"
    ],
    "subject": "mouthWater",
    "set": "built",
@@ -2597,7 +2598,8 @@
    "rig": 6,
    "rigName": "ownBow",
    "own": [
-    "ownBow"
+    "ownBow",
+    "boatStern"
    ],
    "subject": "ownBow",
    "set": "built",
@@ -2613,18 +2615,19 @@
    "start": 23.433,
    "end": 25.774,
    "dur": 2.341,
-   "rig": 7,
-   "rigName": "berthLow",
+   "rig": 16,
+   "rigName": "boatStern",
    "own": [
-    "ownBow"
+    "ownBow",
+    "boatStern"
    ],
-   "subject": "berthLow",
+   "subject": "boatStern",
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 40
   },
   {
    "i": 10,
@@ -2632,12 +2635,14 @@
    "start": 25.774,
    "end": 28.231,
    "dur": 2.457,
-   "rig": 5,
-   "rigName": "mouthWater",
+   "rig": 17,
+   "rigName": "townFront",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "townFront",
+    "harbourLow"
    ],
-   "subject": "mouthWater",
+   "subject": "townFront",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2651,18 +2656,20 @@
    "start": 28.231,
    "end": 30.689,
    "dur": 2.457,
-   "rig": 6,
-   "rigName": "ownBow",
+   "rig": 15,
+   "rigName": "harbourLow",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "townFront",
+    "harbourLow"
    ],
-   "subject": "ownBow",
+   "subject": "harbourLow",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 48
   },
   {
    "i": 12,
@@ -2673,7 +2680,9 @@
    "rig": 5,
    "rigName": "mouthWater",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "townFront",
+    "harbourLow"
    ],
    "subject": "mouthWater",
    "set": "built",
@@ -2708,18 +2717,18 @@
    "start": 35.059,
    "end": 36.972,
    "dur": 1.913,
-   "rig": 3,
-   "rigName": "towStern",
+   "rig": 1,
+   "rigName": "bowFigure",
    "own": [
     "towRope"
    ],
-   "subject": "towStern",
+   "subject": "bowFigure",
    "set": "built",
    "pinned": false,
    "move": "lens",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 35
+   "fov": 36
   },
   {
    "i": 15,
@@ -2727,18 +2736,18 @@
    "start": 36.972,
    "end": 40.248,
    "dur": 3.276,
-   "rig": 4,
-   "rigName": "towSpan",
+   "rig": 3,
+   "rigName": "towStern",
    "own": [
     "towStern"
    ],
-   "subject": "towSpan",
+   "subject": "towStern",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 44
   },
   {
    "i": 16,
@@ -2787,7 +2796,8 @@
    "rig": 14,
    "rigName": "figureTest",
    "own": [
-    "figureTest"
+    "figureTest",
+    "towPair"
    ],
    "subject": "figureTest",
    "set": "built",
@@ -2803,18 +2813,19 @@
    "start": 47.337,
    "end": 49.859,
    "dur": 2.522,
-   "rig": 15,
-   "rigName": "harbourLow",
+   "rig": 0,
+   "rigName": "towPair",
    "own": [
-    "figureTest"
+    "figureTest",
+    "towPair"
    ],
-   "subject": "harbourLow",
+   "subject": "towPair",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 49
+   "fov": 44
   },
   {
    "i": 20,
@@ -2825,7 +2836,9 @@
    "rig": 28,
    "rigName": "aerialTown",
    "own": [
-    "figureTest"
+    "figureTest",
+    "towStern",
+    "harbourLow"
    ],
    "subject": "air-aerialTown",
    "set": "built",
@@ -2841,18 +2854,20 @@
    "start": 52.559,
    "end": 55.259,
    "dur": 2.7,
-   "rig": 15,
-   "rigName": "harbourLow",
+   "rig": 3,
+   "rigName": "towStern",
    "own": [
-    "figureTest"
+    "figureTest",
+    "towStern",
+    "harbourLow"
    ],
-   "subject": "harbourLow",
+   "subject": "towStern",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 49
+   "fov": 44
   },
   {
    "i": 22,
@@ -2860,12 +2875,14 @@
    "start": 55.258,
    "end": 57.421,
    "dur": 2.163,
-   "rig": 1,
-   "rigName": "bowFigure",
+   "rig": 2,
+   "rigName": "towRope",
    "own": [
-    "bowFigure"
+    "bowFigure",
+    "towRope",
+    "towStern"
    ],
-   "subject": "bowFigure",
+   "subject": "towRope",
    "set": "built",
    "pinned": false,
    "move": "lens",
@@ -2879,18 +2896,20 @@
    "start": 57.421,
    "end": 59.584,
    "dur": 2.163,
-   "rig": 2,
-   "rigName": "towRope",
+   "rig": 1,
+   "rigName": "bowFigure",
    "own": [
-    "bowFigure"
+    "bowFigure",
+    "towRope",
+    "towStern"
    ],
-   "subject": "towRope",
+   "subject": "bowFigure",
    "set": "built",
    "pinned": false,
    "move": "lens",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 44
   },
   {
    "i": 24,
@@ -2898,18 +2917,20 @@
    "start": 59.584,
    "end": 61.747,
    "dur": 2.163,
-   "rig": 1,
-   "rigName": "bowFigure",
+   "rig": 14,
+   "rigName": "figureTest",
    "own": [
-    "bowFigure"
+    "bowFigure",
+    "towRope",
+    "towStern"
    ],
-   "subject": "bowFigure",
+   "subject": "figureTest",
    "set": "built",
    "pinned": false,
    "move": "lens",
    "push": -0.6,
    "state": null,
-   "fov": 36
+   "fov": 42
   },
   {
    "i": 25,
@@ -2936,18 +2957,18 @@
    "start": 63.784,
    "end": 65.82,
    "dur": 2.036,
-   "rig": 9,
-   "rigName": "boatLine",
+   "rig": 5,
+   "rigName": "mouthWater",
    "own": [
     "harbourWide"
    ],
-   "subject": "boatLine",
+   "subject": "mouthWater",
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 27
+   "fov": 36
   },
   {
    "i": 27,
@@ -2974,18 +2995,18 @@
    "start": 68.071,
    "end": 70.323,
    "dur": 2.252,
-   "rig": 7,
-   "rigName": "berthLow",
+   "rig": 19,
+   "rigName": "waterMirror",
    "own": [
     "ownBow"
    ],
-   "subject": "berthLow",
+   "subject": "waterMirror",
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 35
+   "fov": 36
   },
   {
    "i": 29,
@@ -2993,18 +3014,19 @@
    "start": 70.323,
    "end": 72.914,
    "dur": 2.591,
-   "rig": 5,
-   "rigName": "mouthWater",
+   "rig": 15,
+   "rigName": "harbourLow",
    "own": [
-    "mouthWater"
+    "harbourLow",
+    "waterMirror"
    ],
-   "subject": "mouthWater",
+   "subject": "harbourLow",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": 0.6,
    "state": null,
-   "fov": 44
+   "fov": 48
   },
   {
    "i": 30,
@@ -3012,18 +3034,19 @@
    "start": 72.914,
    "end": 75.506,
    "dur": 2.592,
-   "rig": 6,
-   "rigName": "ownBow",
+   "rig": 17,
+   "rigName": "townFront",
    "own": [
-    "mouthWater"
+    "harbourLow",
+    "waterMirror"
    ],
-   "subject": "ownBow",
+   "subject": "townFront",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 35
+   "fov": 36
   },
   {
    "i": 31,
@@ -3053,7 +3076,8 @@
    "rig": 6,
    "rigName": "ownBow",
    "own": [
-    "ownBow"
+    "ownBow",
+    "boatStern"
    ],
    "subject": "ownBow",
    "set": "built",
@@ -3097,7 +3121,7 @@
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
    "fov": 37
   },
@@ -3107,18 +3131,18 @@
    "start": 85.414,
    "end": 87.376,
    "dur": 1.962,
-   "rig": 4,
-   "rigName": "towSpan",
+   "rig": 1,
+   "rigName": "bowFigure",
    "own": [
     "towStern"
    ],
-   "subject": "towSpan",
+   "subject": "bowFigure",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 44
   },
   {
    "i": 36,
@@ -3126,18 +3150,18 @@
    "start": 87.376,
    "end": 89.338,
    "dur": 1.962,
-   "rig": 3,
-   "rigName": "towStern",
+   "rig": 14,
+   "rigName": "figureTest",
    "own": [
     "towStern"
    ],
-   "subject": "towStern",
+   "subject": "figureTest",
    "set": "built",
    "pinned": false,
    "move": "pull",
    "push": -0.6,
    "state": null,
-   "fov": 36
+   "fov": 42
   },
   {
    "i": 37,
@@ -3249,7 +3273,8 @@
    "rig": 14,
    "rigName": "figureTest",
    "own": [
-    "figureTest"
+    "figureTest",
+    "boatStern"
    ],
    "subject": "figureTest",
    "set": "built",
@@ -3265,18 +3290,19 @@
    "start": 103.109,
    "end": 105.232,
    "dur": 2.122,
-   "rig": 15,
-   "rigName": "harbourLow",
+   "rig": 0,
+   "rigName": "towPair",
    "own": [
-    "figureTest"
+    "figureTest",
+    "boatStern"
    ],
-   "subject": "harbourLow",
+   "subject": "towPair",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 49
+   "fov": 44
   },
   {
    "i": 44,
@@ -3284,18 +3310,19 @@
    "start": 105.232,
    "end": 107.354,
    "dur": 2.122,
-   "rig": 14,
-   "rigName": "figureTest",
+   "rig": 15,
+   "rigName": "harbourLow",
    "own": [
-    "figureTest"
+    "figureTest",
+    "boatStern"
    ],
-   "subject": "figureTest",
+   "subject": "harbourLow",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": -0.6,
    "state": null,
-   "fov": 42
+   "fov": 40
   },
   {
    "i": 45,
@@ -3322,18 +3349,19 @@
    "start": 110.853,
    "end": 113.044,
    "dur": 2.191,
-   "rig": 0,
-   "rigName": "towPair",
+   "rig": 9,
+   "rigName": "boatLine",
    "own": [
-    "towPair"
+    "towPair",
+    "boatLine"
    ],
-   "subject": "towPair",
+   "subject": "boatLine",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": -0.6,
    "state": null,
-   "fov": 36
+   "fov": 28
   },
   {
    "i": 47,
@@ -3341,18 +3369,19 @@
    "start": 113.044,
    "end": 115.236,
    "dur": 2.191,
-   "rig": 1,
-   "rigName": "bowFigure",
+   "rig": 14,
+   "rigName": "figureTest",
    "own": [
-    "towPair"
+    "towPair",
+    "boatLine"
    ],
-   "subject": "bowFigure",
+   "subject": "figureTest",
    "set": "built",
    "pinned": false,
    "move": "pan",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
-   "fov": 45
+   "fov": 50
   },
   {
    "i": 48,
@@ -3363,7 +3392,8 @@
    "rig": 29,
    "rigName": "aerialQuay",
    "own": [
-    "towPair"
+    "towPair",
+    "boatLine"
    ],
    "subject": "air-aerialQuay",
    "set": "built",
@@ -3474,12 +3504,13 @@
    "start": 129.84,
    "end": 132.358,
    "dur": 2.518,
-   "rig": 6,
-   "rigName": "ownBow",
+   "rig": 19,
+   "rigName": "waterMirror",
    "own": [
-    "ownBow"
+    "ownBow",
+    "waterMirror"
    ],
-   "subject": "ownBow",
+   "subject": "waterMirror",
    "set": "built",
    "pinned": false,
    "move": "pan",
@@ -3496,13 +3527,14 @@
    "rig": 30,
    "rigName": "aerialRoofs",
    "own": [
-    "ownBow"
+    "ownBow",
+    "waterMirror"
    ],
    "subject": "air-aerialRoofs",
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": 0.7,
+   "push": 0.6,
    "state": null,
    "fov": 43
   },
@@ -3512,18 +3544,19 @@
    "start": 134.875,
    "end": 137.393,
    "dur": 2.518,
-   "rig": 6,
-   "rigName": "ownBow",
+   "rig": 16,
+   "rigName": "boatStern",
    "own": [
-    "ownBow"
+    "ownBow",
+    "waterMirror"
    ],
-   "subject": "ownBow",
+   "subject": "boatStern",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": -0.6,
    "state": null,
-   "fov": 36
+   "fov": 32
   },
   {
    "i": 57,
@@ -3531,18 +3564,18 @@
    "start": 137.393,
    "end": 138.838,
    "dur": 1.445,
-   "rig": 16,
-   "rigName": "boatStern",
+   "rig": 14,
+   "rigName": "figureTest",
    "own": [
     "boatStern"
    ],
-   "subject": "boatStern",
+   "subject": "figureTest",
    "set": "built",
    "pinned": false,
    "move": "pull",
    "push": 0.6,
    "state": null,
-   "fov": 40
+   "fov": 50
   },
   {
    "i": 58,
@@ -3550,18 +3583,18 @@
    "start": 138.839,
    "end": 142.048,
    "dur": 3.209,
-   "rig": 14,
-   "rigName": "figureTest",
+   "rig": 15,
+   "rigName": "harbourLow",
    "own": [
     "figureTest"
    ],
-   "subject": "figureTest",
+   "subject": "harbourLow",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": -0.6,
    "state": null,
-   "fov": 42
+   "fov": 40
   },
   {
    "i": 59,
@@ -3569,12 +3602,13 @@
    "start": 142.048,
    "end": 144.384,
    "dur": 2.336,
-   "rig": 5,
-   "rigName": "mouthWater",
+   "rig": 29,
+   "rigName": "aerialQuay",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "aerialQuay"
    ],
-   "subject": "mouthWater",
+   "subject": "aerialQuay",
    "set": "built",
    "pinned": false,
    "move": "drone",
@@ -3588,18 +3622,19 @@
    "start": 144.384,
    "end": 146.719,
    "dur": 2.336,
-   "rig": 6,
-   "rigName": "ownBow",
+   "rig": 5,
+   "rigName": "mouthWater",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "aerialQuay"
    ],
-   "subject": "ownBow",
+   "subject": "mouthWater",
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": -0.7,
+   "push": -0.6,
    "state": null,
-   "fov": 35
+   "fov": 36
   },
   {
    "i": 61,
@@ -3607,18 +3642,19 @@
    "start": 146.719,
    "end": 149.055,
    "dur": 2.336,
-   "rig": 5,
-   "rigName": "mouthWater",
+   "rig": 8,
+   "rigName": "harbourWide",
    "own": [
-    "mouthWater"
+    "mouthWater",
+    "aerialQuay"
    ],
-   "subject": "mouthWater",
+   "subject": "harbourWide",
    "set": "built",
    "pinned": false,
    "move": "drone",
    "push": 0.6,
    "state": null,
-   "fov": 44
+   "fov": 42
   }
  ]
 }
