@@ -1063,10 +1063,17 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // returns how far the body drops, and the drop is applied here so the feet are not through the floor
   // A SEATED BODY GOES DOWN, NOT UP. The group's origin is at the feet, so a hip at seat height puts
   // the origin BELOW the floor by the amount a standing figure had its hip above it.
+  // THE DROP IS A GUESS, THE FLOOR IS A MEASUREMENT. SIT put the group's origin below the floor and the
+  // gate measured the seated man's lowest geometry 0.355-0.364 m through it in every room shot. The drop
+  // is applied first, then the posed body is measured and lifted by whatever part of it is still under
+  // the floor, so the feet land on the boards whatever the pose does.
   const seatAt = (ch, x, z, ry) => { if (!ch) return;
     ch.group.position.set(x, H.floorY - SIT, z);
     ch.group.rotation.y = ry;
-    ch.group.userData.baseY = H.floorY - SIT; ch.group.userData.baseRotY = ry; };
+    ch.group.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(ch.group);
+    if (isFinite(b.min.y) && b.min.y < H.floorY) ch.group.position.y += (H.floorY - b.min.y);
+    ch.group.userData.baseY = ch.group.position.y; ch.group.userData.baseRotY = ry; };
   const standAt = (ch, x, z, ry) => { if (!ch) return;
     ch.group.position.set(x, H.floorY, z);
     ch.group.rotation.y = ry;

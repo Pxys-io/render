@@ -156,3 +156,12 @@ faults are noise and the raised-table copy cannot be said to fail for the right 
 
 Next, in order: the seated drop, the staging for the three window rigs, the per-part interpenetration
 test, then the raised-table copy has to fail with a depth that is not simply the slab's thickness.
+
+### The floor fault, fixed and measured
+
+`seatAt` put the group's origin at `floorY - SIT` and nothing measured what the posed body did after that.
+The drop is applied first now, then the posed body is measured and lifted by whatever part of it is still
+under the floor. Gate, same six shots, same 0.06 m: the 8 `floor` faults at 0.355-0.364 m are gone, 52
+faults down to 44. What is left is the three window rigs' staging (`frustum` 16, `not-shown` 12) and the
+`overlap` 16 at exactly the table slab's thickness, which is the whole-body-box problem and not a fault
+until the test runs on parts.
