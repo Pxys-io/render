@@ -59,7 +59,16 @@ Main confirmed the take was cut short and sent a second one, 144.20 s. Aligned: 
 140.95-143.62, 2.67 s for 8 words at 3.00 words a second, which is the pace of the rest of the film. The
 first take is discarded.
 
-One line still reads fast: line 29, "My mother died without ever saying his name again", comes out at
-128.79-129.90 for 9 words. The speech detector puts one chunk there and no more, so it is not an
-alignment fault like the last line was - that line is read quickly. Noted rather than fixed: a caption
-timed to it will sit on screen for a second, and the shot under it will be short.
+One line read fast: line 29, "My mother died without ever saying his name again", came out at
+128.79-129.90 for 9 words. The speech detector found one chunk there, so it was a quick read and not a
+missing tail.
+
+Main re-read that line on its own (4.44 s, speech 0.32-3.96 of it) and it is spliced in place of the old
+one: head to the end of line 28, a 1.16 s gap - the median gap between lines in this take - the new line,
+another 1.16 s, then the old audio from the start of line 30. Duration 147.48 s, and every line after 29
+is the old timing shifted by 3.28 s.
+
+The global aligner then mis-partitioned around the splice: it gave the first breath of the new line to
+line 28 and read line 29 as 130.31-132.32. The lines either side of a splice are not a matter of opinion,
+so the timing is fixed by hand where the splice is: line 29 runs 128.68-132.32, 9 words at 2.47 words a
+second, and nothing else moves except the shift. All 32 lines are inside 2.0 to 6.5 words a second.

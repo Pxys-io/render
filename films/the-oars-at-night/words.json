@@ -1,6 +1,6 @@
 {
  "audio": "films/the-oars-at-night/voice_synth.wav",
- "duration": 144.2,
+ "duration": 147.48,
  "lines": [
   {
    "i": 0,
@@ -2181,127 +2181,127 @@
   {
    "i": 28,
    "text": "My mother died without ever saying his name again.",
-   "start": 128.75,
-   "end": 129.92,
+   "start": 128.68,
+   "end": 132.32,
    "mode": "measured",
    "chunks": 1,
    "words": [
     {
      "text": "My",
-     "start": 128.75,
-     "end": 128.806,
-     "dur": 0.056
+     "start": 128.68,
+     "end": 128.894,
+     "dur": 0.214
     },
     {
      "text": "mother",
-     "start": 128.806,
-     "end": 128.973,
-     "dur": 0.167
+     "start": 128.894,
+     "end": 129.394,
+     "dur": 0.5
     },
     {
      "text": "died",
-     "start": 128.973,
-     "end": 129.084,
-     "dur": 0.111
+     "start": 129.394,
+     "end": 129.751,
+     "dur": 0.357
     },
     {
      "text": "without",
-     "start": 129.084,
-     "end": 129.279,
-     "dur": 0.195
+     "start": 129.751,
+     "end": 130.322,
+     "dur": 0.571
     },
     {
      "text": "ever",
-     "start": 129.279,
-     "end": 129.391,
-     "dur": 0.111
+     "start": 130.322,
+     "end": 130.678,
+     "dur": 0.357
     },
     {
      "text": "saying",
-     "start": 129.391,
-     "end": 129.558,
-     "dur": 0.167
+     "start": 130.678,
+     "end": 131.178,
+     "dur": 0.5
     },
     {
      "text": "his",
-     "start": 129.558,
-     "end": 129.641,
-     "dur": 0.084
+     "start": 131.178,
+     "end": 131.464,
+     "dur": 0.285
     },
     {
      "text": "name",
-     "start": 129.641,
-     "end": 129.753,
-     "dur": 0.111
+     "start": 131.464,
+     "end": 131.82,
+     "dur": 0.357
     },
     {
      "text": "again.",
-     "start": 129.753,
-     "end": 129.92,
-     "dur": 0.167
+     "start": 131.82,
+     "end": 132.32,
+     "dur": 0.5
     }
    ]
   },
   {
    "i": 29,
    "text": "I have not gone down since. I am fifty-one.",
-   "start": 130.2,
-   "end": 132.71,
+   "start": 133.48,
+   "end": 135.99,
    "mode": "measured",
    "chunks": 2,
    "words": [
     {
      "text": "I",
-     "start": 130.2,
-     "end": 130.336,
+     "start": 133.48,
+     "end": 133.616,
      "dur": 0.136
     },
     {
      "text": "have",
-     "start": 130.336,
-     "end": 130.607,
+     "start": 133.616,
+     "end": 133.887,
      "dur": 0.271
     },
     {
      "text": "not",
-     "start": 130.607,
-     "end": 130.811,
+     "start": 133.887,
+     "end": 134.091,
      "dur": 0.204
     },
     {
      "text": "gone",
-     "start": 130.811,
-     "end": 131.082,
+     "start": 134.091,
+     "end": 134.362,
      "dur": 0.271
     },
     {
      "text": "down",
-     "start": 131.082,
-     "end": 131.353,
+     "start": 134.362,
+     "end": 134.633,
      "dur": 0.271
     },
     {
      "text": "since.",
-     "start": 131.353,
-     "end": 131.76,
+     "start": 134.633,
+     "end": 135.04,
      "dur": 0.407
     },
     {
      "text": "I",
-     "start": 131.76,
-     "end": 131.896,
+     "start": 135.04,
+     "end": 135.176,
      "dur": 0.136
     },
     {
      "text": "am",
-     "start": 131.896,
-     "end": 132.032,
+     "start": 135.176,
+     "end": 135.312,
      "dur": 0.136
     },
     {
      "text": "fifty-one.",
-     "start": 132.032,
-     "end": 132.71,
+     "start": 135.312,
+     "end": 135.99,
      "dur": 0.678
     }
    ]
@@ -2309,99 +2309,99 @@
   {
    "i": 30,
    "text": "I sit by the door with my boots on until the sound has gone past.",
-   "start": 134.24,
-   "end": 139.3,
+   "start": 137.52,
+   "end": 142.58,
    "mode": "measured",
    "chunks": 3,
    "words": [
     {
      "text": "I",
-     "start": 134.24,
-     "end": 134.435,
+     "start": 137.52,
+     "end": 137.715,
      "dur": 0.195
     },
     {
      "text": "sit",
-     "start": 134.435,
-     "end": 134.727,
+     "start": 137.715,
+     "end": 138.007,
      "dur": 0.292
     },
     {
      "text": "by",
-     "start": 134.727,
-     "end": 134.921,
+     "start": 138.007,
+     "end": 138.201,
      "dur": 0.195
     },
     {
      "text": "the",
-     "start": 134.921,
-     "end": 135.213,
+     "start": 138.201,
+     "end": 138.493,
      "dur": 0.292
     },
     {
      "text": "door",
-     "start": 135.213,
-     "end": 135.602,
+     "start": 138.493,
+     "end": 138.882,
      "dur": 0.389
     },
     {
      "text": "with",
-     "start": 135.602,
-     "end": 135.992,
+     "start": 138.882,
+     "end": 139.272,
      "dur": 0.389
     },
     {
      "text": "my",
-     "start": 135.992,
-     "end": 136.186,
+     "start": 139.272,
+     "end": 139.466,
      "dur": 0.195
     },
     {
      "text": "boots",
-     "start": 136.186,
-     "end": 136.673,
+     "start": 139.466,
+     "end": 139.953,
      "dur": 0.487
     },
     {
      "text": "on",
-     "start": 136.673,
-     "end": 136.867,
+     "start": 139.953,
+     "end": 140.147,
      "dur": 0.195
     },
     {
      "text": "until",
-     "start": 136.867,
-     "end": 137.354,
+     "start": 140.147,
+     "end": 140.634,
      "dur": 0.487
     },
     {
      "text": "the",
-     "start": 137.354,
-     "end": 137.646,
+     "start": 140.634,
+     "end": 140.926,
      "dur": 0.292
     },
     {
      "text": "sound",
-     "start": 137.646,
-     "end": 138.132,
+     "start": 140.926,
+     "end": 141.412,
      "dur": 0.487
     },
     {
      "text": "has",
-     "start": 138.132,
-     "end": 138.424,
+     "start": 141.412,
+     "end": 141.704,
      "dur": 0.292
     },
     {
      "text": "gone",
-     "start": 138.424,
-     "end": 138.813,
+     "start": 141.704,
+     "end": 142.093,
      "dur": 0.389
     },
     {
      "text": "past.",
-     "start": 138.813,
-     "end": 139.3,
+     "start": 142.093,
+     "end": 142.58,
      "dur": 0.487
     }
    ]
@@ -2409,63 +2409,63 @@
   {
    "i": 31,
    "text": "And it goes past more slowly every year.",
-   "start": 140.95,
-   "end": 143.62,
+   "start": 144.23,
+   "end": 146.9,
    "mode": "measured",
    "chunks": 1,
    "words": [
     {
      "text": "And",
-     "start": 140.95,
-     "end": 141.193,
+     "start": 144.23,
+     "end": 144.473,
      "dur": 0.243
     },
     {
      "text": "it",
-     "start": 141.193,
-     "end": 141.355,
+     "start": 144.473,
+     "end": 144.635,
      "dur": 0.162
     },
     {
      "text": "goes",
-     "start": 141.355,
-     "end": 141.678,
+     "start": 144.635,
+     "end": 144.958,
      "dur": 0.324
     },
     {
      "text": "past",
-     "start": 141.678,
-     "end": 142.002,
+     "start": 144.958,
+     "end": 145.282,
      "dur": 0.324
     },
     {
      "text": "more",
-     "start": 142.002,
-     "end": 142.325,
+     "start": 145.282,
+     "end": 145.605,
      "dur": 0.324
     },
     {
      "text": "slowly",
-     "start": 142.325,
-     "end": 142.811,
+     "start": 145.605,
+     "end": 146.091,
      "dur": 0.485
     },
     {
      "text": "every",
-     "start": 142.811,
-     "end": 143.215,
+     "start": 146.091,
+     "end": 146.495,
      "dur": 0.405
     },
     {
      "text": "year.",
-     "start": 143.215,
-     "end": 143.62,
+     "start": 146.495,
+     "end": 146.9,
      "dur": 0.405
     }
    ]
   }
  ],
- "words_per_second": 4.33,
+ "words_per_second": 3.24,
  "rate_min": 2.14,
  "rate_max": 7.69,
  "chunks": 64,
