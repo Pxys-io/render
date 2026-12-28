@@ -304,3 +304,23 @@ the schedule then has somewhere to widen to. The count of same-rig pairs inside 
 rendering. The three that remain are 9.6, 11.6 and 9.9 s apart, which is inside the window but far enough
 that the framings differ; the gate on the runner is the judge of those and the run after this one is what
 says whether they pass.
+
+## The cut that came back from the renderer, 28 Dec
+
+The first full render (run 52306024056) passed the gate, ran 96 shards with no failures, composed and
+released: 1080x1920, 24 fps, 3577 frames, 149.04 s, -21.2 LUFS, true peak +0.1 dBTP, no black frames.
+
+Two lines were mis-cast, seen on frames out of the delivered file. Line 9 ("He did not say anything")
+is the man's back and the camera pulling off him; it came out on a close view of sails and rigging.
+Line 13 ("That is what being towed is. A man seeing you cannot do a thing") is the carved face at the
+bow; it came out on a stern gallery. And the span camera built this morning was not in the cut at all:
+the schedule picks rigs from each line's own list, and no line named `towSpan`.
+
+Fixed in the cut map: line 9 takes towStern and towSpan, line 13 holds bowFigure for its whole line, so
+the face is the shot and it sits long enough to be looked at, line 25 holds towStern for the back that
+does not turn. Checked in stills from the page's own renderer at 38.5 s, 58.0 s and 108.5 s: the span
+now reads as two hulls, the line and the moon path between them, and the bow figure reads as a carved
+face looking back at the lens.
+
+The master's audio was remuxed with the oars limiter chain (alimiter=limit=0.84, -c:v copy): true peak
++0.1 -> -1.4 dBTP, loudness unchanged at -21.2 LUFS, 3577 frames, no black frames.

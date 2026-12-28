@@ -2717,18 +2717,18 @@
    "start": 35.059,
    "end": 36.972,
    "dur": 1.913,
-   "rig": 1,
-   "rigName": "bowFigure",
+   "rig": 3,
+   "rigName": "towStern",
    "own": [
     "towRope"
    ],
-   "subject": "bowFigure",
+   "subject": "towStern",
    "set": "built",
    "pinned": false,
    "move": "lens",
-   "push": -0.6,
+   "push": -0.7,
    "state": null,
-   "fov": 36
+   "fov": 35
   },
   {
    "i": 15,
@@ -2736,18 +2736,19 @@
    "start": 36.972,
    "end": 40.248,
    "dur": 3.276,
-   "rig": 3,
-   "rigName": "towStern",
+   "rig": 4,
+   "rigName": "towSpan",
    "own": [
-    "towStern"
+    "towStern",
+    "towSpan"
    ],
-   "subject": "towStern",
+   "subject": "towSpan",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.7,
    "state": null,
-   "fov": 44
+   "fov": 45
   },
   {
    "i": 16,
@@ -2873,67 +2874,21 @@
    "i": 22,
    "line": 13,
    "start": 55.258,
-   "end": 57.421,
-   "dur": 2.163,
-   "rig": 2,
-   "rigName": "towRope",
-   "own": [
-    "bowFigure",
-    "towRope",
-    "towStern"
-   ],
-   "subject": "towRope",
-   "set": "built",
-   "pinned": false,
-   "move": "lens",
-   "push": -0.6,
-   "state": null,
-   "fov": 36
-  },
-  {
-   "i": 23,
-   "line": 13,
-   "start": 57.421,
-   "end": 59.584,
-   "dur": 2.163,
+   "end": 61.747,
+   "dur": 6.489,
    "rig": 1,
    "rigName": "bowFigure",
    "own": [
-    "bowFigure",
-    "towRope",
-    "towStern"
+    "bowFigure"
    ],
    "subject": "bowFigure",
    "set": "built",
-   "pinned": false,
+   "pinned": true,
    "move": "lens",
-   "push": 0.6,
-   "state": null,
-   "fov": 44
+   "state": null
   },
   {
-   "i": 24,
-   "line": 13,
-   "start": 59.584,
-   "end": 61.747,
-   "dur": 2.163,
-   "rig": 14,
-   "rigName": "figureTest",
-   "own": [
-    "bowFigure",
-    "towRope",
-    "towStern"
-   ],
-   "subject": "figureTest",
-   "set": "built",
-   "pinned": false,
-   "move": "lens",
-   "push": -0.6,
-   "state": null,
-   "fov": 42
-  },
-  {
-   "i": 25,
+   "i": 23,
    "line": 14,
    "start": 61.748,
    "end": 63.784,
@@ -2952,7 +2907,7 @@
    "fov": 42
   },
   {
-   "i": 26,
+   "i": 24,
    "line": 14,
    "start": 63.784,
    "end": 65.82,
@@ -2971,7 +2926,7 @@
    "fov": 36
   },
   {
-   "i": 27,
+   "i": 25,
    "line": 15,
    "start": 65.82,
    "end": 68.071,
@@ -2990,7 +2945,7 @@
    "fov": 43
   },
   {
-   "i": 28,
+   "i": 26,
    "line": 15,
    "start": 68.071,
    "end": 70.323,
@@ -3009,7 +2964,7 @@
    "fov": 36
   },
   {
-   "i": 29,
+   "i": 27,
    "line": 16,
    "start": 70.323,
    "end": 72.914,
@@ -3029,7 +2984,7 @@
    "fov": 48
   },
   {
-   "i": 30,
+   "i": 28,
    "line": 16,
    "start": 72.914,
    "end": 75.506,
@@ -3049,7 +3004,7 @@
    "fov": 36
   },
   {
-   "i": 31,
+   "i": 29,
    "line": 17,
    "start": 75.507,
    "end": 77.902,
@@ -3068,7 +3023,7 @@
    "fov": 40
   },
   {
-   "i": 32,
+   "i": 30,
    "line": 18,
    "start": 77.901,
    "end": 80.032,
@@ -3088,7 +3043,7 @@
    "fov": 36
   },
   {
-   "i": 33,
+   "i": 31,
    "line": 19,
    "start": 80.032,
    "end": 82.723,
@@ -3107,7 +3062,7 @@
    "fov": 44
   },
   {
-   "i": 34,
+   "i": 32,
    "line": 19,
    "start": 82.723,
    "end": 85.414,
@@ -3121,50 +3076,50 @@
    "set": "built",
    "pinned": false,
    "move": "drone",
-   "push": -0.6,
+   "push": -0.7,
    "state": null,
    "fov": 37
   },
   {
-   "i": 35,
+   "i": 33,
    "line": 20,
    "start": 85.414,
    "end": 87.376,
    "dur": 1.962,
-   "rig": 1,
-   "rigName": "bowFigure",
+   "rig": 4,
+   "rigName": "towSpan",
    "own": [
     "towStern"
    ],
-   "subject": "bowFigure",
+   "subject": "towSpan",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": 0.6,
+   "push": 0.7,
    "state": null,
-   "fov": 44
+   "fov": 45
   },
   {
-   "i": 36,
+   "i": 34,
    "line": 20,
    "start": 87.376,
    "end": 89.338,
    "dur": 1.962,
-   "rig": 14,
-   "rigName": "figureTest",
+   "rig": 5,
+   "rigName": "mouthWater",
    "own": [
     "towStern"
    ],
-   "subject": "figureTest",
+   "subject": "mouthWater",
    "set": "built",
    "pinned": false,
    "move": "pull",
-   "push": -0.6,
+   "push": -0.7,
    "state": null,
-   "fov": 42
+   "fov": 35
   },
   {
-   "i": 37,
+   "i": 35,
    "line": 21,
    "start": 89.338,
    "end": 91.222,
@@ -3183,7 +3138,7 @@
    "fov": 44
   },
   {
-   "i": 38,
+   "i": 36,
    "line": 22,
    "start": 91.222,
    "end": 93.576,
@@ -3204,7 +3159,7 @@
    "fov": 32
   },
   {
-   "i": 39,
+   "i": 37,
    "line": 22,
    "start": 93.576,
    "end": 95.931,
@@ -3225,7 +3180,7 @@
    "fov": 44
   },
   {
-   "i": 40,
+   "i": 38,
    "line": 22,
    "start": 95.931,
    "end": 98.285,
@@ -3246,7 +3201,7 @@
    "fov": 32
   },
   {
-   "i": 41,
+   "i": 39,
    "line": 23,
    "start": 98.285,
    "end": 100.987,
@@ -3265,7 +3220,7 @@
    "fov": 43
   },
   {
-   "i": 42,
+   "i": 40,
    "line": 24,
    "start": 100.987,
    "end": 103.109,
@@ -3285,7 +3240,7 @@
    "fov": 42
   },
   {
-   "i": 43,
+   "i": 41,
    "line": 24,
    "start": 103.109,
    "end": 105.232,
@@ -3305,7 +3260,7 @@
    "fov": 44
   },
   {
-   "i": 44,
+   "i": 42,
    "line": 24,
    "start": 105.232,
    "end": 107.354,
@@ -3325,7 +3280,7 @@
    "fov": 40
   },
   {
-   "i": 45,
+   "i": 43,
    "line": 25,
    "start": 107.354,
    "end": 110.853,
@@ -3337,14 +3292,12 @@
    ],
    "subject": "towStern",
    "set": "built",
-   "pinned": false,
+   "pinned": true,
    "move": "pull",
-   "push": 0.6,
-   "state": null,
-   "fov": 44
+   "state": null
   },
   {
-   "i": 46,
+   "i": 44,
    "line": 26,
    "start": 110.853,
    "end": 113.044,
@@ -3364,7 +3317,7 @@
    "fov": 28
   },
   {
-   "i": 47,
+   "i": 45,
    "line": 26,
    "start": 113.044,
    "end": 115.236,
@@ -3384,7 +3337,7 @@
    "fov": 50
   },
   {
-   "i": 48,
+   "i": 46,
    "line": 26,
    "start": 115.236,
    "end": 117.427,
@@ -3404,7 +3357,7 @@
    "fov": 37
   },
   {
-   "i": 49,
+   "i": 47,
    "line": 27,
    "start": 117.427,
    "end": 119.743,
@@ -3423,7 +3376,7 @@
    "fov": 44
   },
   {
-   "i": 50,
+   "i": 48,
    "line": 27,
    "start": 119.743,
    "end": 122.059,
@@ -3442,7 +3395,7 @@
    "fov": 35
   },
   {
-   "i": 51,
+   "i": 49,
    "line": 28,
    "start": 122.058,
    "end": 124.671,
@@ -3461,7 +3414,7 @@
    "fov": 44
   },
   {
-   "i": 52,
+   "i": 50,
    "line": 29,
    "start": 124.672,
    "end": 127.256,
@@ -3480,7 +3433,7 @@
    "fov": 36
   },
   {
-   "i": 53,
+   "i": 51,
    "line": 29,
    "start": 127.256,
    "end": 129.84,
@@ -3499,7 +3452,7 @@
    "fov": 40
   },
   {
-   "i": 54,
+   "i": 52,
    "line": 30,
    "start": 129.84,
    "end": 132.358,
@@ -3519,7 +3472,7 @@
    "fov": 36
   },
   {
-   "i": 55,
+   "i": 53,
    "line": 30,
    "start": 132.358,
    "end": 134.875,
@@ -3539,7 +3492,7 @@
    "fov": 43
   },
   {
-   "i": 56,
+   "i": 54,
    "line": 30,
    "start": 134.875,
    "end": 137.393,
@@ -3559,7 +3512,7 @@
    "fov": 32
   },
   {
-   "i": 57,
+   "i": 55,
    "line": 31,
    "start": 137.393,
    "end": 138.838,
@@ -3578,7 +3531,7 @@
    "fov": 50
   },
   {
-   "i": 58,
+   "i": 56,
    "line": 32,
    "start": 138.839,
    "end": 142.048,
@@ -3597,7 +3550,7 @@
    "fov": 40
   },
   {
-   "i": 59,
+   "i": 57,
    "line": 33,
    "start": 142.048,
    "end": 144.384,
@@ -3617,7 +3570,7 @@
    "fov": 44
   },
   {
-   "i": 60,
+   "i": 58,
    "line": 33,
    "start": 144.384,
    "end": 146.719,
@@ -3637,7 +3590,7 @@
    "fov": 36
   },
   {
-   "i": 61,
+   "i": 59,
    "line": 33,
    "start": 146.719,
    "end": 149.055,

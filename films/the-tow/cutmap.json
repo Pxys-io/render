@@ -80,7 +80,8 @@
   {
    "line": 9,
    "rigs": [
-    "towStern"
+    "towStern",
+    "towSpan"
    ],
    "set": "built",
    "reason": "THE FIRST SILENCE: the man's back, half turned, and the camera pulls off him because he is not going to turn round",
@@ -119,13 +120,12 @@
   {
    "line": 13,
    "rigs": [
-    "bowFigure",
-    "towRope",
-    "towStern"
+    "bowFigure"
    ],
    "set": "built",
    "reason": "what being towed is - a man seeing you cannot do a thing - gets the carved face at the bow, which is a face looking at you and not a man",
-   "move": "lens"
+   "move": "lens",
+   "hold": true
   },
   {
    "line": 14,
@@ -238,7 +238,8 @@
    ],
    "set": "built",
    "reason": "a word would have made it worse, and the shot is the back that does not turn",
-   "move": "pull"
+   "move": "pull",
+   "hold": true
   },
   {
    "line": 26,
