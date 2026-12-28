@@ -297,3 +297,15 @@ Two beats in it are wrong, and both are framing rather than engine:
   right yet - he is still a flat pale block - but he is a man at the head of the quay and not a speck.
 
 The first render is superseded by these two framings; the next tag renders the fixed cut.
+
+### Line 27, reframed to main's note, 28 Dec 11:54
+
+His note on the first attempt: at 2.2 m the boy filled a third of the frame as a pale slab with a sail across
+him - a monument, not a boy who stopped walking. The line is distance and refusal: the quay going on without
+him.
+
+Measured after six more framings, the one that reads is from the water at 14.5 m, fov 34, at 116.5 s: he
+stands small under the harbour lamp with the water and its reflections in the lower third and the moored
+ship's bow to the right, nothing between him and the lens. Two of the rejects are worth recording because
+they are the same fault twice - from the quay a bollard or a lamp post stood in the sightline, and the one
+that put the camera inside the house at z 8.5 came back as a plaster wall.
