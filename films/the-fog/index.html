@@ -338,8 +338,12 @@ const crewReady = fogBoatReady.then(() => {
   // forward, where the deck is open and his silhouette is against the fog.
   const deck = b.position.y + 0.92;
   crew.group.position.set(b.position.x + 1.55, deck, b.position.z);
-  crew.group.rotation.y = -Math.PI / 2;
-  crew.group.userData.baseY = deck; crew.group.userData.baseRotY = -Math.PI / 2;
+  // THREE-QUARTERS, AND ONE HAND OUT. Facing straight down the hull he is a flat back edge-on to the
+  // quay, and a flat back at a hundred and twenty pixels is a post. Turned towards the camera and with
+  // his near hand out on the rail he has a shoulder, an arm and a head against the fog.
+  crew.group.rotation.y = -Math.PI / 2 + 1.05;
+  crew.setPose('oar');
+  crew.group.userData.baseY = deck; crew.group.userData.baseRotY = -Math.PI / 2 + 1.05;
   window.CREW_AT = [crew.group.position.x, deck, crew.group.position.z];
   // HE IS A SILHOUETTE AND THAT IS NOT SOLVED. A 9-candela point light on the camera side of the boat
   // moved the frame's mean by 2.4 levels and left the coat as dark as it was: at eleven metres with a
@@ -348,6 +352,16 @@ const crewReady = fogBoatReady.then(() => {
   scene.add(crew.group);
   SET_CAST.push({ person: crew, on: 'boat' });
   window.FOG_CREW = crew;
+  // THE MAN HAS TO READ AS A MAN. He is a dark coat against a fog card two hundred and thirty levels
+  // bright, at twenty metres, with no light on his front: a column, not a person. The earlier attempt
+  // put a lamp at the camera eleven metres away and moved the frame by 2.4 levels, which is nothing at
+  // that distance. This one stands on the boat's rail a metre and a half in front of him, warm, with a
+  // short falloff - it lights him and leaves the fog behind him alone, and it is the lamp a boat coming
+  // out of the fog would be carrying anyway.
+  const crewLight = new THREE.PointLight(0xffd2a0, 16.0, 6.5, 1.5);
+  crewLight.position.set(crew.group.position.x + 1.30, deck + 1.45, crew.group.position.z + 1.80);
+  scene.add(crewLight);
+  window.CREW_LIGHT = crewLight;
   return true;
 }).catch(e => { console.error('CREW FAILED', e); return false; });
 

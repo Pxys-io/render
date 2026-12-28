@@ -17,6 +17,8 @@ const out=await page.evaluate((t)=>{
   if(fb){ const b=new T3.Box3().setFromObject(fb); const ctr=b.getCenter(new T3.Vector3());
     r.fogBoat={visible:fb.visible, pos:[+fb.position.x.toFixed(2),+fb.position.y.toFixed(2),+fb.position.z.toFixed(2)],
       ctr_px:px(ctr), min_px:px(b.min), max_px:px(b.max), size:[+(b.max.x-b.min.x).toFixed(2),+(b.max.y-b.min.y).toFixed(2)]}; }
+  if(fb){ const b=new T3.Box3().setFromObject(fb);
+    r.boatBox={min:[+b.min.x.toFixed(2),+b.min.y.toFixed(2),+b.min.z.toFixed(2)], max:[+b.max.x.toFixed(2),+b.max.y.toFixed(2),+b.max.z.toFixed(2)]}; }
   const cr=window.FOG_CREW;
   if(cr){ const g=cr.group; g.updateMatrixWorld(true); const head=g.localToWorld(new T3.Vector3(0,1.72,0));
     r.crew={visible:g.visible, foot_px:px(new T3.Vector3().setFromMatrixPosition(g.matrixWorld)), head_px:px(head)}; }

@@ -355,3 +355,21 @@ Checked on the file itself, not on the job list: 1080 x 1920, 24 fps, video 140.
 pulled at 1.0, 5.67, 60.0, 93.96, 118.6 and 139.0 s all draw; blackdetect finds nothing.
 
 Open: the man in the boat still reads as a dark slab at twenty metres, and that is the crew's light.
+
+## The man in the boat, fixed
+
+He was there all along and he was not readable, for two reasons and neither of them was brightness.
+
+**He was edge-on.** He faced straight down the hull with his arms at his sides, so from the quay he was a
+flat dark back: at the size the shot puts him that is a post, not a person. He stands three-quarters to
+the camera now, with his near hand out on the rail (`oar` pose), and the silhouette has a shoulder, an
+arm and a head in it.
+
+**He had no light on his front.** The fog card behind him measures 230 and his coat measured 42. A lamp
+stands on the boat's rail a metre and a half in front of him, warm, with a short falloff so it lights him
+and leaves the fog alone. Measured on the same box of pixels: 41.9 before, 84.8 after.
+
+**And line 21 was on the wrong hull.** "He asked me where his son was" was shot on `quayWatch` - the
+moored pinnace's quarterdeck at close range, warm-lit, no fog, no man. The question the father asks in the
+boat was answered by a cut to a ship that is not in the fog at all. Lines 21 and 22 carry the fog state
+and the mouth rigs now.

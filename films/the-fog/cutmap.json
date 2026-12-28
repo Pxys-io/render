@@ -419,43 +419,30 @@
   {
    "line": 21,
    "rigs": [
-    "quayWatch",
-    "harbourWide",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "harbourLow",
-    "boatStern",
-    "townFront",
-    "quayRun",
-    "waterline",
-    "boathouseDoor",
-    "fogBank",
-    "nightWall"
+    "boatCrew",
+    "boatCrewWide",
+    "mouthEdge",
+    "boatIntoFog",
+    "outOfFog",
+    "mouthNear"
    ],
    "set": "built",
-   "move": "push"
+   "move": "push",
+   "state": "fog"
   },
   {
    "line": 22,
    "rigs": [
-    "figureTest",
-    "harbourWide",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "harbourLow",
-    "boatStern",
-    "townFront",
-    "quayRun",
-    "waterline",
-    "boathouseDoor",
-    "fogBank",
-    "nightWall"
+    "boatCrewWide",
+    "boatCrew",
+    "mouthNear",
+    "outOfFog",
+    "mouthEdge",
+    "edgeLow"
    ],
    "set": "built",
-   "move": "push"
+   "move": "pan",
+   "state": "fog"
   },
   {
    "line": 23,
