@@ -190,3 +190,36 @@ either move, so a `pull` ended nearer its aim point than it started: in this cut
 pushes with a different starting point. The span is also capped now at 1.4 x the distance to the aim
 point, so no move can drive through its subject. Recomputed over this cut: 0 wrong-direction moves,
 0 crossings, closest approach 1.75 m.
+
+## The span camera, 28 Dec
+
+Measured before framing: the line runs from the towing boat's stern at (-4.45, 1.05, -9.10) to the towed
+boat's bow at (-3.20, 0.95, -10.90). That is 2.19 m long, 16 mm across, with 0.35 m of sag over ten
+segments. At 1080 wide and a 42 deg lens, a 16 mm rope 6.5 m from the lens is about 3 px across; at
+3.5 m it is about 6 px. The number sets the framing: the camera has to be close enough to the line for
+the line to be a line, and far enough to hold both hulls.
+
+Six cameras shot at 1080x1920 from the page's own renderer, each with its reason for failing:
+
+1. (-0.20, 1.30, -7.30) -> (-3.85, 0.92, -10.00), f40. The line reads as a pale line across mid-frame,
+   but the near hull fills the left half of the frame and the rope crosses rather than spans.
+2. (1.60, 2.80, -4.20) -> (-3.85, 1.00, -10.00), f42. Both hulls, the moon path, the water. The line is
+   invisible: from above the rail it is seen against the hull's deck, not against water.
+3. (0.90, 5.20, -6.20), f44, and 4. (1.90, 5.40, -8.80), f46. High and looking down: the hulls fill the
+   lower frame, the water is a strip at the top, and the line is lost among the boats' own rigging.
+5. (2.30, 1.15, -11.60) -> (-4.20, 1.00, -9.40), f42. From the towed boat's quarter: the towing boat
+   broadside, the line behind the near hull.
+6. (-0.97, 0.55, -8.01) -> (-3.83, 0.95, -10.00), f45. Low on the water 3.5 m out: the towed boat's bow
+   rail fills the frame and the line is behind it.
+
+A seventh was checked by projection and not shot: from the line's open side, nearly in line with it
+(-6.20, 1.15, -6.40), the whole line collapses to 19 px of frame width, so the camera would have to be
+looking along it, which is the failure every earlier camera had.
+
+Current candidate is `towSpan` at (1.10, 1.35, -5.60) looking at (-3.85, 1.00, -10.00), f42. It holds
+both hulls, the moon path between them and the water across the foreground, with the line crossing the
+gap. What it does not do: the near half of the line crosses the towing hull's stern, where the boat's
+own rigging runs the same direction, so the line is legible over open water and lost over the hull.
+Not the shot yet. Next: a camera standing inside the gap between the hulls, below the line's sag,
+looking up along the water, so the line is silhouetted against the moon path with both sterns at the
+frame's edges.
