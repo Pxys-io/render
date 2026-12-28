@@ -112,3 +112,19 @@ firePair / fireClose / fireWide 3. No fog rig leaked into the cut.
 The film has no page yet, so this timeline is the cut's arithmetic and not its picture. The page is the
 next piece of work: the harbour, the quay, the house and the boat all come from THE FOG's page, and what
 this film adds is the night state over more of the harbour and the mother's room.
+
+## The page, first load
+
+`index.html` is copied from THE FOG's page on 28 Dec and changed in four places: it fetches this film's
+timeline, the default state is night rather than dusk, the boat in the fog and the man in her are switched
+off (they are the other film's image), and the header says what it is. It loads, it renders, and `renderAt`
+drives the cut.
+
+What it does not have yet is its own framings. Three frames pulled through `renderAt` at 1.0, 60.0 and
+140.0 s all come back as the moored hull's quarterdeck at close range with a spar across the top: THE FOG's
+quay rigs stand against that hull, which in that film was hidden on the fog shots and was the point on the
+quay ones. Here the quay is meant to be empty and the only boat that matters is the one at his own berth.
+
+So the next piece of work on this film is a rig pass of its own: an empty quay from the shore end, the
+berths with their rings and ropes, the head of the quay with its lamp, the boat at his berth with the lamp
+in her bows, and the house door. The sets are all there; the cameras are not.
