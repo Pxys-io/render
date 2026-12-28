@@ -309,3 +309,23 @@ stands small under the harbour lamp with the water and its reflections in the lo
 ship's bow to the right, nothing between him and the lens. Two of the rejects are worth recording because
 they are the same fault twice - from the quay a bollard or a lamp post stood in the sightline, and the one
 that put the camera inside the house at z 8.5 came back as a plaster wall.
+
+### The audio limiter, measured on the first master, 28 Dec 13:21
+
+Main's note: +0.2 dBTP is over full scale, put a limiter on the remux with no picture change.
+
+The chain, run and measured on the first master before the new render landed:
+
+  ffmpeg -i master.mp4 -c:v copy -af "alimiter=limit=0.84:level=false:attack=5:release=50" \
+         -c:a aac -b:a 128k -ar 24000 -movflags +faststart out.mp4
+
+Result: video 3534 frames copied untouched, 1080x1920, 24 fps; audio mono at the source's own 24 kHz;
+integrated -21.8 LUFS before and after; true peak +0.2 -> **-1.2 dBTP**. Duration 147.285 s against 147.25,
+which is the aac frame padding and not a picture change.
+
+limit=0.89 was tried first and measured -0.7 dBTP, which is under full scale but not under the -1 dBTP the
+repo's own master_audio.sh targets, so the limit is 0.84.
+
+Worth recording: tools/master_audio.sh targets -14.0 LUFS with true peak under -1.0, and both delivered
+masters measured about -22 LUFS, so the narration is not going through that target on this pipeline. That is
+a separate question from this film and not one to answer in the last minutes of a run.
