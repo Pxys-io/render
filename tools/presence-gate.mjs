@@ -98,8 +98,9 @@ const fails = await page.evaluate((times, TOL) => {
       if (!inside && mine) out.bad.push({ t, kind: 'frustum', a: c.name, b: fr.rig, depth: 0 });
       if (typeof floorY === 'number' && bb.min.y < floorY - TOL) out.bad.push({ t, kind: 'floor', a: c.name, b: 'floor', depth: +(floorY - bb.min.y).toFixed(3) });
       for (const s of solids) {
-        if (!s.mesh) continue;
-        const sb = box(s.mesh); if (sb.isEmpty()) continue;
+        // a solid is either a mesh or a box the page cut down to the slab a body would hit
+        const sb = s.box ? s.box.clone() : (s.mesh ? box(s.mesh) : null);
+        if (!sb || sb.isEmpty()) continue;
         const d = overlap(bb, sb);
         if (d > TOL) out.bad.push({ t, kind: 'overlap', a: c.name, b: s.name, depth: +d.toFixed(3) });
       }

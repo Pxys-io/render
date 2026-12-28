@@ -1,0 +1,53 @@
+{
+ "film": "the-curtain",
+ "fps": 24,
+ "duration": 24,
+ "total": 24,
+ "shots": [
+  {
+   "i": 1,
+   "start": 0,
+   "end": 4,
+   "rigName": "houseIn",
+   "state": "curtainDark"
+  },
+  {
+   "i": 2,
+   "start": 4,
+   "end": 8,
+   "rigName": "curtain",
+   "state": "curtainDark"
+  },
+  {
+   "i": 3,
+   "start": 8,
+   "end": 12,
+   "rigName": "curtainOpen",
+   "state": "curtainDarkOpen"
+  },
+  {
+   "i": 4,
+   "start": 12,
+   "end": 16,
+   "rigName": "houseOut",
+   "state": "curtainDark",
+   "glass": "print"
+  },
+  {
+   "i": 5,
+   "start": 16,
+   "end": 20,
+   "rigName": "figureTest",
+   "state": "curtainDark"
+  },
+  {
+   "i": 6,
+   "start": 20,
+   "end": 24,
+   "rigName": "quayMedium",
+   "state": "curtainDark"
+  }
+ ],
+ "note": "PROVISIONAL. Six rigs over 24 s, written only so the presence gate and cutgate have shots to measure before the cut map exists. buildcut replaces this file; it is not the film cut.",
+ "provisional": true
+}

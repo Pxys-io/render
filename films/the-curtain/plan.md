@@ -98,3 +98,31 @@ needs `day` with the curtain open, and in that state the pane did not read at al
 harbour was crisp through the window with no film on it. Either the pane is off in that path or the
 daylight fill behind it leaves the film's camera-facing side unlit. Probe `window.PANE.mesh.visible`
 after the state is applied before changing any material.
+
+## The voice, and what it exposed
+
+`voice_synth.wav` landed from main: 142.000 s, 24 kHz mono 16-bit, 6,823,760 bytes, Achird, the 34-line
+block and nothing else spoken. Aligned with `tools/align_words.py`: 34 lines measured against 34 in the
+script, max drift 0.895 s against proportional placement, 150 words flagged as having no audio under
+them at the -40 dB threshold. Spot-checked line 1 (0.20-2.47 s) and line 34 (135.81-141.44 s) against the
+waveform's own envelope: every word in line 1 except one quiet "the" sits on speech, and the last line
+ends 0.56 s before the file does. The flags are quiet words, not missing ones, but the alignment has not
+been checked line by line by ear and main has been told so.
+
+## The room has nobody in it
+
+The gate now has real solids in this film - the table top as a 7 cm slab, three seats, four walls, all
+built from the placed objects rather than the kit's unplaced asset roots - and five cast members, because
+the room pair are registered now.
+
+And the gate still passes everything. Measured: `renderAt` + `updatePeople` at 2.0 s (houseIn), 10.0 s
+(curtainOpen) and 14.0 s (houseOut) leave `HOUSE.dad.group.visible` and `HOUSE.mum.group.visible` false,
+and the three quay figures false with them. A copy of the page with the table raised 30 cm into a seated
+body reports 0 faults at 0.06 m tolerance, because the gate skips a cast member who is not in the shot
+and nobody is in the shot. The pass is not evidence the collision path works; it is evidence the film
+has no people in frame.
+
+So the next piece of work is not the cut: it is staging the cast. The mother at the curtain, the boy at
+eleven, the man he becomes, the figure on the quay - built through `buildMannequin`, placed per rig, and
+switched on by the same rule the other films use. Then the same raised-table copy has to fail, and until
+it does the gate has not been proved on this film.

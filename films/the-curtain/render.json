@@ -1,0 +1,10 @@
+{
+  "page": "films/the-curtain/index.html",
+  "timeline": "films/the-curtain/timeline.json",
+  "voice_lines": "films/the-curtain/voice_mix.wav",
+  "voice_mix": "films/the-curtain/voice_mix.wav",
+  "captions": "films/the-curtain/the-curtain.ass",
+  "output": "the-curtain.mp4",
+  "caption_at": 6.0,
+  "audio": "voice"
+}

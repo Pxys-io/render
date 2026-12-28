@@ -1015,11 +1015,37 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   SET_CAST.push({ person: dad, on: 'room' }, { person: mum, on: 'room' });
   // the chairs: kit furniture, placed. He sits on one at the table; the other two face each other at
   // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
+  const CHAIRS = [];
   if (ASSETS.chair) {
-    place(ASSETS.chair, 1.12, 9.05,  Math.PI / 2, 0.92, H.floorY);
-    place(ASSETS.chair, 2.20, 10.60,  Math.PI / 2, 0.92, H.floorY);
-    place(ASSETS.chair, 3.10, 10.60, -Math.PI / 2, 0.92, H.floorY);
+    CHAIRS.push(place(ASSETS.chair, 1.12, 9.05,  Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 2.20, 10.60,  Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 3.10, 10.60, -Math.PI / 2, 0.92, H.floorY));
   }
+  // THE THINGS A BODY MUST NOT PASS THROUGH, AS SLABS. The gate was wired to the kit's asset roots,
+  // which sit unplaced at the origin, so it had nothing to test against in this film and only the floor
+  // path ever ran. These are the placed objects, cut down to the slab a body would actually hit: the
+  // table top rather than the whole table, each seat rather than the whole chair, and the four walls. A
+  // whole-prop box swallows a figure who is merely sitting at it, and a gate that fails on sitting is a
+  // gate that gets switched off.
+  window.SOLIDS = [];
+  const topSlab = (name, obj, thick, inset) => {
+    obj.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(obj);
+    if (b.isEmpty()) return;
+    const i = inset || 0;
+    window.SOLIDS.push({ name, box: new THREE.Box3(
+      new THREE.Vector3(b.min.x + i, b.max.y - thick, b.min.z + i),
+      new THREE.Vector3(b.max.x - i, b.max.y, b.max.z - i)) });
+  };
+  if (window.TABLE) topSlab('table', window.TABLE, 0.07, 0.02);
+  CHAIRS.forEach((c, k) => topSlab('chair' + (k + 1), c, 0.05, 0.03));
+  const wall = (name, x, z, sx, sz) => window.SOLIDS.push({ name, box: new THREE.Box3(
+    new THREE.Vector3(x - sx / 2, H.floorY, z - sz / 2),
+    new THREE.Vector3(x + sx / 2, H.floorY + H.h, z + sz / 2)) });
+  wall('wallBack', H.x, z0 - 0.10, H.w, 0.20);
+  wall('wallFront', H.x, z1 + 0.10, H.w, 0.20);
+  wall('wallLeft', H.x - H.w / 2 - 0.10, H.z, 0.20, H.d);
+  wall('wallRight', H.x + H.w / 2 + 0.10, H.z, 0.20, H.d);
   // THE FIRE IS LIGHT. There is no hearth, no grate and no flame model anywhere in this repo, and a
   // fire built from primitives is a prop I am not allowed to hand-model. So the fire is the room's
   // warm source at the hearth end, low and orange, and the two chairs are drawn up to it: the film
@@ -1068,6 +1094,13 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     if (near && (o.name === 'roof' || o.position.y > H.floorY + H.h + 0.05)) o.visible = false;
   });
   window.HOUSE = { HOUSE, setCurtains, stageCurtain, stageRoom, lampAt, panels, dad, mum };
+  // THE ROOM PAIR ARE CAST MEMBERS. They were built and staged but never registered, so the gate saw
+  // three quay figures and nobody in the room: it reported a clean pass with the table raised 30 cm into
+  // a seated body, because the only bodies it was checking were twenty metres away on the quay.
+  window.CAST = window.CAST || [];
+  for (const [nm, rig2] of [['dad', dad], ['mum', mum]]) {
+    if (rig2 && rig2.group) window.CAST.push({ name: nm, group: rig2.group, on: 'window' });
+  }
   return true;
 
   CP('house built');
@@ -1735,7 +1768,7 @@ let TL = null;
 // a check must be able to test the timeline it was given, not whichever one the page happened to
 // fetch: a preflight that measures a different cut than the one named is worse than no preflight
 window.__setTimeline = (o) => { TL = o; };
-fetch('/films/the-fog/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
+fetch('/films/the-curtain/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
 function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
 
 // every render decides the people's visibility from the camera that is about to draw them: a
@@ -1747,7 +1780,8 @@ renderer.render = (sc, c) => { updatePeople(); _render(sc, c); };
 // it reads these three names and nothing else. A page that exposes no cast fails the gate, because an
 // empty cast is a film with no people in it, not a pass.
 window.CAST = SET_CAST.filter(e => e.person && e.person.group).map((e, i) => ({ name: (e.person.name || ('cast' + i)) + '@' + (e.on || 'set'), group: e.person.group, on: e.on || 'set' }));
-window.SOLIDS = [ASSETS.table, ASSETS.chair].filter(Boolean).map((m, i) => ({ name: i ? 'chair' : 'table', mesh: m }));
+// window.SOLIDS is built where the furniture is placed, from the placed objects and as slabs; the
+// kit's asset roots sat unplaced at the origin and tested nothing.
 window.FLOOR_Y = HOUSE.floorY;
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 // ---------------------------------------------------------------- THE FOG, AS A WALL
