@@ -200,3 +200,8 @@ before and after: the water with a lamp on it, then the lit door and the man on 
 **Still wrong at 145 s**: his arms. The shared sit pose puts the hands on a table, and there is no table on
 a doorstep, so he sits with both arms out in front of him at nothing. The seat, the step, the light and the
 lantern all measure right; the arms are the next pass.
+
+**Line 27 took the door rigs.** It is the head of the quay, where he stops, and the door is where he did not
+go: with four door rigs on it, the frame at 120.6 s was the side of an empty stoop at night with no figure
+in it, because the boy is at the head of the quay and the seated man is not in this era. The line is back on
+headQuay, quayMedium, harbourLow and boatLine.
