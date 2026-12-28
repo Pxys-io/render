@@ -343,3 +343,15 @@ The crew was not drawn at all: he belongs to the set 'boat' and the fog rigs res
 fog shot of the boat coming out of the edge was a boat with nobody in her. Fog rigs show the boat's set
 now, and he stands on the deck at (308, 621) of the same frame. He still reads as a dark slab rather than
 a man at twenty metres, which is the crew's light - still open.
+
+## Rendered
+
+Run 52195822536 on ec5215a. Every frame shard passed, the gate job passed, the preflight job was
+cancelled and the run is therefore marked cancelled, and compose ran anyway: release `render-the-fog`
+carries `the-fog.mp4`, 79,469,329 bytes.
+
+Checked on the file itself, not on the job list: 1080 x 1920, 24 fps, video 140.416667 s, audio AAC
+48 kHz mono 140.400 s at -22.4 LUFS integrated and -0.6 dBFS peak, which is the mix unchanged. Frames
+pulled at 1.0, 5.67, 60.0, 93.96, 118.6 and 139.0 s all draw; blackdetect finds nothing.
+
+Open: the man in the boat still reads as a dark slab at twenty metres, and that is the crew's light.
