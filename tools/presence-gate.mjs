@@ -146,12 +146,27 @@ const fails = await page.evaluate((times, TOL) => {
       const mine = c.on && place && norm(c.on) === place;
       if (!inside && mine) out.bad.push({ t, kind: 'frustum', a: c.name, b: fr.rig, depth: 0 });
       if (typeof floorY === 'number' && bb.min.y < floorY - TOL) out.bad.push({ t, kind: 'floor', a: c.name, b: 'floor', depth: +(floorY - bb.min.y).toFixed(3) });
-      for (const s of solids) {
+      // THE PARTS, NOT THE BODY. A whole-body box against a 7 cm slab reports the slab's own thickness
+      // whenever they touch at all, which cannot tell a hand through the table from a person standing at
+      // it. A rig that exposes named parts (head, arms, forearms, legs, knees) is tested part by part and
+      // the fault names the part.
+      const PART_KEYS = ['head', 'arms', 'forearms', 'legs', 'knees', 'torso'];
+      const parts = [];
+      if (c.rig) for (const k of PART_KEYS) {
+        const pg = c.rig[k];
+        const pgGroup = (pg && pg.isObject3D) ? pg : (pg && pg.group);
+        if (pgGroup && pgGroup.isObject3D) {
+          const pb = box(pgGroup);
+          if (!pb.isEmpty() && isFinite(pb.min.x)) parts.push({ label: c.name + ':' + k, b: pb });
+        }
+      }
+      const probes = parts.length ? parts : [{ label: c.name, b: bb }];
+      for (const pr of probes) for (const s of solids) {
         // a solid is either a mesh or a box the page cut down to the slab a body would hit
         const sb = s.box ? s.box.clone() : (s.mesh ? box(s.mesh) : null);
         if (!sb || sb.isEmpty()) continue;
-        const d = overlap(bb, sb);
-        if (d > TOL) out.bad.push({ t, kind: 'overlap', a: c.name, b: s.name, depth: +d.toFixed(3) });
+        const d = overlap(pr.b, sb);
+        if (d > TOL) out.bad.push({ t, kind: 'overlap', a: pr.label, b: s.name, depth: +d.toFixed(3) });
       }
     }
   }

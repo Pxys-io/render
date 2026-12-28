@@ -165,3 +165,14 @@ under the floor. Gate, same six shots, same 0.06 m: the 8 `floor` faults at 0.35
 faults down to 44. What is left is the three window rigs' staging (`frustum` 16, `not-shown` 12) and the
 `overlap` 16 at exactly the table slab's thickness, which is the whole-body-box problem and not a fault
 until the test runs on parts.
+
+### The overlap test runs on parts now, and it found the mother standing in the table
+
+`window.CAST` entries carry the rig, so the gate tests the rig's named parts (head, arms, forearms,
+legs, knees, torso) against the solids and names the part in the fault. Same six shots, 0.06 m: 44
+faults, of which `overlap` 16 are now `dad:torso` 8 and `mum:torso` 8, all at 0.07.
+
+`dad:torso` is a seated man whose torso box spans the table top's plane: contact, and the tolerance is
+what decides whether that is a fault. `mum:torso` is not contact. She is staged standing at (2.85, 9.05)
+and the table's top runs x 0.80-3.40, z 8.15-9.95, so she is standing inside the table. That is a staging
+error the whole-body test could not have named and the part test did.

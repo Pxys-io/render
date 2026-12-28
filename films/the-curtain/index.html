@@ -1110,7 +1110,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // a seated body, because the only bodies it was checking were twenty metres away on the quay.
   window.CAST = window.CAST || [];
   for (const [nm, rig2] of [['dad', dad], ['mum', mum]]) {
-    if (rig2 && rig2.group) window.CAST.push({ name: nm, group: rig2.group, on: 'window' });
+    if (rig2 && rig2.group) window.CAST.push({ name: nm, group: rig2.group, rig: rig2, on: 'window' });
   }
   return true;
 
