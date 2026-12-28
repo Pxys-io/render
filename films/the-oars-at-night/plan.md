@@ -55,6 +55,11 @@ more slowly every year." Measured straight off the audio in quarter-second windo
 134.5 s is two bursts: 134.5-136.25 and 136.75-137.4, and then the file ends at 137.84. The line before it
 is 15 words and needs about 4.5 s, which puts it at 131.6-136.2 and leaves 0.65 s for the last line.
 
-So either the take stops before the last line is finished, or the last line was read at a pace the rest of
-the take does not have. It is the film's closing line, so it is not a thing to paper over with a stretched
-caption: the take needs its last line checked.
+Main confirmed the take was cut short and sent a second one, 144.20 s. Aligned: the closing line runs
+140.95-143.62, 2.67 s for 8 words at 3.00 words a second, which is the pace of the rest of the film. The
+first take is discarded.
+
+One line still reads fast: line 29, "My mother died without ever saying his name again", comes out at
+128.79-129.90 for 9 words. The speech detector puts one chunk there and no more, so it is not an
+alignment fault like the last line was - that line is read quickly. Noted rather than fixed: a caption
+timed to it will sit on screen for a second, and the shot under it will be short.
