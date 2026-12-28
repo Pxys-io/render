@@ -373,3 +373,6 @@ and leaves the fog alone. Measured on the same box of pixels: 41.9 before, 84.8 
 moored pinnace's quarterdeck at close range, warm-lit, no fog, no man. The question the father asks in the
 boat was answered by a cut to a ship that is not in the fog at all. Lines 21 and 22 carry the fog state
 and the mouth rigs now.
+
+Gate re-run on all four slices against d340f8b (the crew pose, the crew lamp and lines 21-22 on the fog
+rigs): 0-32 clean, 31-64 clean, 63-80 clean, 79-93 clean. 93 shots.
