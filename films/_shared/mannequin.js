@@ -144,5 +144,10 @@ export function buildMannequin(T, cfg) {
       o.material = torsoMat.clone(); o.material.color = new T.Color(b.topColor); o.material.needsUpdate = true; } });
   }
   if (cfg.pose) poseMannequin(a, cfg.pose);
+  // THE GATE'S REGISTER. The shared character pack publishes every actor it builds; a film built on the
+  // mannequin instead has to publish too, or the presence gate fails the page as one that never declared
+  // its cast - which is the right answer for a page that forgot, and the wrong answer here.
+  a.name = b.name;
+  (window.__CAST = window.__CAST || []).push({ name: a.name, group: a.group, on: cfg.on || '' });
   return a;
 }
