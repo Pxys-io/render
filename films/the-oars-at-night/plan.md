@@ -168,3 +168,35 @@ in the room at 75.2 mean.
 
 The room at night is an orange wall and two chairs with nothing in it: correct for a film whose own three
 people are not staged yet, and not a frame yet either. That and the door are the next pass.
+
+### The rig pass, 28 Dec 09:15-09:30
+
+**The house's own door is built.** Until now the only doorway in the page was the boathouse's on the far
+side of the quay, and the house the film ends at was a plaster wall: the last four lines had no step to sit
+on and no light to sit in. There is a door on the harbour face at x 3.62, z 7.85 - jamb, leaf folded back
+against the wall, a stoop, a lantern on the wall beside it and a pool on the cobbles - all of it built from
+the same pieces as the boathouse doorway, because the kit has no door in it.
+
+**The stoop is 42 cm, not 17.** A man sitting on a doorstep has his knees up round his ears; the shared sit
+pose puts the thighs forward and the shins down, so the seat has to be about a chair's height or the figure
+is a crouch. Measured on the figure after the change: hips at 2.04, stoop top at 2.02, lowest point 1.599
+against a ground of 1.60. He is seated on it, with his boots on the stones.
+
+**Three rigs on the door and one at the head of the quay**: houseStep, houseStepWide, houseDoor, headQuay.
+
+**The three people are in.** oars_boy_16 at the head of the quay facing the water, oars_man_51 seated on the
+stoop, oars_mother asleep in the chair by the fire (no bed - main's call). The boy and the man are one
+person forty years apart and are never drawn in the same shot: the era comes from the line, 29 and after is
+the man.
+
+**The lamp in her bows** is on the moored hull at her forward end, and it goes out at line 28, which is the
+line that says so.
+
+**A line that names its own rigs now shoots them.** buildcut rotated every shot through the whole rig list
+by shot number, so the last four lines - a man at his own door - cut to the harbour, the berths and the open
+water. `ownRigs: true` on a cut-map line keeps the rotation inside that line's own rigs. Measured at 145.2 s
+before and after: the water with a lamp on it, then the lit door and the man on the step.
+
+**Still wrong at 145 s**: his arms. The shared sit pose puts the hands on a table, and there is no table on
+a doorstep, so he sits with both arms out in front of him at nothing. The seat, the step, the light and the
+lantern all measure right; the arms are the next pass.

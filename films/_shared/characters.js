@@ -363,6 +363,10 @@ export function createCharacter(THREE, cfg = {}) {
     // how far a seated body drops from standing: the hip is at LEG_H and a chair seat is 45 cm, so a
     // caller that puts a figure on a chair puts it down by this and its feet stay on the floor
     sitDrop: Math.max(0, hipY - 0.45 * k),
+    // AND HOW FAR THE SEAT IS ABOVE THE FLOOR, which is the number a caller needs when the thing being
+    // sat on is not the floor: a man on a 42 cm stoop is not a man on a chair, and placing his origin
+    // at the floor under the stoop puts him a hand's width in the air above it.
+    seatH: 0.45 * k,
     config: c
   };
 }

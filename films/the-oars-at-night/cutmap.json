@@ -273,24 +273,27 @@
    "line": 17,
    "beat": "on_door",
    "rigs": [
-    "kitchenDoor",
-    "kitchenClose",
-    "kitchenWindow"
+    "houseStep",
+    "houseDoor",
+    "houseStepWide",
+    "headQuay"
    ],
    "set": "built",
    "move": "push",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 18,
    "beat": "on_motherbed",
    "rigs": [
-    "kitchenDoor",
-    "kitchenClose"
+    "houseDoor",
+    "houseStep"
    ],
    "set": "built",
    "move": "push",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 19,
@@ -327,25 +330,27 @@
    "line": 21,
    "beat": "on_boat",
    "rigs": [
-    "boatStern",
     "boatLine",
-    "quayMedium"
+    "headQuay",
+    "boatStern"
    ],
    "set": "built",
    "move": "push",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 22,
    "beat": "on_boat",
    "rigs": [
+    "headQuay",
     "boatStern",
-    "boatLine",
-    "quayMedium"
+    "boatLine"
    ],
    "set": "built",
    "move": "pan",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 23,
@@ -399,20 +404,15 @@
    "line": 27,
    "beat": "on_understand",
    "rigs": [
+    "headQuay",
     "quayMedium",
-    "quayRun",
-    "quayLamp",
     "harbourLow",
-    "harbourWide",
-    "boatLine",
-    "boatStern",
-    "nightWall",
-    "waterline",
-    "figureTest"
+    "boatLine"
    ],
    "set": "built",
    "move": "push",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 28,
@@ -443,41 +443,41 @@
    "line": 30,
    "beat": "on_years",
    "rigs": [
-    "kitchenDoor",
-    "kitchenWindow",
-    "kitchenClose"
+    "houseStep",
+    "houseDoor",
+    "houseStepWide",
+    "headQuay"
    ],
    "set": "built",
    "move": "pan",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 31,
    "beat": "on_pass",
    "rigs": [
-    "kitchenDoor",
-    "kitchenWindow",
-    "kitchenClose",
-    "kitchenPair",
-    "tableTop"
+    "houseDoor",
+    "houseStep",
+    "houseStepWide"
    ],
    "set": "built",
    "move": "push",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   },
   {
    "line": 32,
    "beat": "on_last",
    "rigs": [
-    "kitchenDoor",
-    "kitchenClose",
-    "kitchenWindow",
-    "kitchenPair",
-    "tableTop"
+    "houseStepWide",
+    "houseDoor",
+    "houseStep"
    ],
    "set": "built",
    "move": "pan",
-   "state": "night"
+   "state": "night",
+   "ownRigs": true
   }
  ]
 }

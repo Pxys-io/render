@@ -681,6 +681,21 @@ function updatePeople() {
     e.person.group.visible = (e.on === onSet) && (onSet !== 'quay' || d < 24);
   }
   PEOPLE.visible = onSet === 'quay' && d < 24;
+  // THE BOY AND THE MAN ARE ONE PERSON. Every line before 29 is the sixteen-year-old telling it from
+  // where he stood; 29 to 32 are the same man at fifty-one sitting at the door he never went down from.
+  // Both are on the quay set, so without this they stand in the same frame as two different men.
+  const era = (window.__shotLine || 1) >= 29 ? 'man' : 'boy';
+  for (const e of SET_CAST) {
+    if (e.era && e.person && e.person.group && e.era !== era) e.person.group.visible = false;
+  }
+  // THE HOUSE'S DOOR IS OUTSIDE. Its lantern stands a hand's width from the room's own south wall, so
+  // on the room rigs it would be a second lamp on the inside of that wall.
+  if (window.HOUSE_DOOR) for (const o of window.HOUSE_DOOR.kit) o.visible = !rig.room;
+  // AND THE LAMP IN HER BOWS GOES OUT AT LINE 28, which is the line that says so.
+  if (window.BOW_LAMP) {
+    const lit = (window.__shotLine || 1) < 28;
+    window.BOW_LAMP.glass.visible = lit; window.BOW_LAMP.gl.visible = lit; window.BOW_LAMP.L.visible = lit;
+  }
   // ON THE CREW RIGS THE BOAT THAT COMES OUT OF THE FOG IS THE ONLY THING ON THE WATER. The moored
   // hull sits a metre and a half from the quay's edge and at a long lens it is the whole frame, with
   // the boat in the fog a small shape under it.
@@ -934,6 +949,39 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // shots here had two men at a table this film does not have: at 145 s, the beat where the man sits on
   // the step, the frame was the father's and the son's faces at close range.
   SET_CAST.push({ person: dad, on: 'otherfilm' }, { person: mum, on: 'otherfilm' });
+  // THIS FILM'S THREE PEOPLE. The boy who goes down at sixteen, the same man at fifty-one sitting at
+  // his own door, and his mother in the room. The boy and the man are one person forty years apart and
+  // are never in the same frame: which one is drawn comes from the line, not from the camera.
+  const oarsBoy = createCharacter(THREE, { ...CAST.oars_boy_16 });
+  const oarsMan = createCharacter(THREE, { ...CAST.oars_man_51, pose: 'sit' });
+  const oarsMum = createCharacter(THREE, { ...CAST.oars_mother });
+  scene.add(oarsBoy.group); scene.add(oarsMan.group); scene.add(oarsMum.group);
+  // the boy at the head of the quay, where line 27 stops him, facing the water he does not step into
+  oarsBoy.group.position.set(-1.55, HOUSE.floorY, 2.30);
+  oarsBoy.group.rotation.y = Math.PI;
+  oarsBoy.group.userData.baseY = HOUSE.floorY; oarsBoy.group.userData.baseRotY = Math.PI;
+  // the man on his own step: hips on the stone, feet on the cobbles, facing out at the water
+  const MANSIT = oarsMan.sitDrop || 0;
+  // THE SEAT IS THE HIPS, NOT THE ORIGIN. The figure's origin is at its feet and the hip is hipY above
+  // it, so a body put at the height of the stone stands in the air above it by the whole of hipY minus
+  // the seat height - which is exactly the hand's width of float the first still of this beat had.
+  const SEAT_Y = STEP.top + 0.02 - MANSIT - (oarsMan.seatH || 0.45);
+  oarsMan.group.position.set(3.55, SEAT_Y, 7.50);
+  oarsMan.group.rotation.y = Math.PI + 0.34;
+  oarsMan.group.userData.baseY = SEAT_Y;
+  oarsMan.group.userData.baseRotY = Math.PI + 0.34;
+  oarsMan.group.userData.seated = true;
+  // his mother, asleep in the chair by the fire, which is the one chair in this room that is not at
+  // the table. No bed: main's call on 28 Dec, the room is a room.
+  oarsMum.group.position.set(3.10, HOUSE.floorY - (oarsMum.sitDrop || 0), 10.60);
+  oarsMum.group.rotation.y = -Math.PI / 2;
+  oarsMum.group.userData.baseY = HOUSE.floorY - (oarsMum.sitDrop || 0);
+  oarsMum.group.userData.baseRotY = -Math.PI / 2;
+  oarsMum.group.userData.seated = true;
+  window.OARS = { boy: oarsBoy, man: oarsMan, mum: oarsMum, seatY: SEAT_Y, sitDrop: MANSIT };
+  SET_CAST.push({ person: oarsBoy, on: 'quay', era: 'boy' },
+                { person: oarsMan, on: 'quay', era: 'man' },
+                { person: oarsMum, on: 'room' });
   // the chairs: kit furniture, placed. He sits on one at the table; the other two face each other at
   // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
   if (ASSETS.chair) {
@@ -1170,6 +1218,15 @@ const RIGS = [
   // happens. Aimed between the two men it was a photograph of a table top and nothing else.
   { name: 'tableTop',     subj: 'room', p: [ 3.10, 3.10, 10.75], look: [ 1.40, 2.30,  9.00], fov: 44, room: true },
   { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
+  // THE DOOR THE FILM ENDS ON. His own door, on the house's harbour face, with the room's light on the
+  // step and the man sitting on it. The room rigs are the same house seen from inside; these are the
+  // outside of it, and the last four lines of the film are a man who has not gone down since.
+  { name: 'houseStep',     subj: 'people', p: [ 5.30, 2.16,  5.60], look: [ 3.58, 1.80,  7.66], fov: 34 },
+  { name: 'houseStepWide', subj: 'people', p: [ 6.55, 2.72,  3.00], look: [ 3.60, 1.95,  7.62], fov: 42 },
+  { name: 'houseDoor',     subj: 'people', p: [ 4.55, 2.05,  6.55], look: [ 3.58, 1.86,  7.60], fov: 30 },
+  // THE HEAD OF THE QUAY, where line 27 stops: the boy at the edge with the berth and the boat in
+  // front of him and the town behind the lens.
+  { name: 'headQuay',      subj: 'people', p: [ 1.45, 2.55,  6.20], look: [-1.75, 1.70,  2.10], fov: 38 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -1400,6 +1457,90 @@ window.DOOR_LAMP = doorLamp; window.DOOR_POOL = doorPool;
 }
 window.DOOR_PANES = doorPanes;
 
+// ---------------------------------------------------------------- the house's own door
+// THE DOORWAY ABOVE IS THE BOATHOUSE'S, on the far side of the quay. The man in this film sits at HIS
+// door, on the house's harbour face, and until this block existed that door was a plaster wall: the
+// last four lines of the film had no step to sit on and no light to sit in. Built from the same pieces
+// as the boathouse doorway - jamb, leaf, threshold, step - because a doorway is a hole, a light and a
+// step, and the kit has no door in it. Nothing here is a prop: it is the house's own face.
+const HDOOR = { x: 3.62, z: HOUSE.z - HOUSE.d / 2 };          // z 7.85, the wall the harbour is on
+const houseDoorKit = [];
+const doorWood = new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.90 });
+// the opening: what a lit room looks like through an open door at night. Basic, so it is the same
+// value whatever the shot's light is doing - it is a hole with a lamp behind it, not a surface.
+const opening = new THREE.Mesh(new THREE.PlaneGeometry(0.94, 1.96),
+  new THREE.MeshBasicMaterial({ color: 0x7d5530 }));
+opening.position.set(HDOOR.x, HOUSE.floorY + 0.98, HDOOR.z - 0.008);
+scene.add(opening); houseDoorKit.push(opening);
+// the leaf, swung out into the quay: a door standing open is a door with its edge in the frame, and
+// an opening with no leaf is a lit rectangle painted on a wall
+{
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.96, 0.06), doorWood);
+  const hinge = new THREE.Group();
+  hinge.position.set(HDOOR.x + 0.47, HOUSE.floorY + 0.98, HDOOR.z - 0.03);
+  hinge.rotation.y = -2.45;                                    // folded back against the wall, out of the doorway
+  leaf.position.set(-0.46, 0, 0);
+  leaf.castShadow = true; leaf.receiveShadow = true;
+  hinge.add(leaf); scene.add(hinge); houseDoorKit.push(hinge);
+}
+// the jamb: three bars proud of the wall, so the opening has edges and the lantern has a shadow
+{
+  const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.09), doorWood);
+    m.position.set(x, y, HDOOR.z - 0.055); m.castShadow = true; m.receiveShadow = true;
+    scene.add(m); houseDoorKit.push(m); };
+  bar(0.11, 2.10, HDOOR.x - 0.47, HOUSE.floorY + 1.01);
+  bar(0.11, 2.10, HDOOR.x + 0.47, HOUSE.floorY + 1.01);
+  bar(1.06, 0.12, HDOOR.x, HOUSE.floorY + 2.06);
+}
+// the step he sits on: one stone course out of the wall, the width of the door
+const STEP = { top: HOUSE.floorY + 0.42, z: HDOOR.z - 0.31 };
+{
+  const st = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.42, 0.62),
+    new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
+  st.position.set(HDOOR.x, HOUSE.floorY + 0.21, STEP.z);
+  st.castShadow = true; st.receiveShadow = true;
+  scene.add(st); houseDoorKit.push(st);
+}
+// the lantern over the door: the source visible, which is what makes the step fall away from it
+const houseDoorLight = new THREE.PointLight(0xffb066, 14.0, 6.5, 1.8);
+houseDoorLight.position.set(HDOOR.x - 0.78, HOUSE.floorY + 1.30, HDOOR.z - 0.26);
+houseDoorLight.castShadow = true; houseDoorLight.shadow.mapSize.set(512, 512);
+houseDoorLight.shadow.bias = -0.003;
+scene.add(houseDoorLight); houseDoorKit.push(houseDoorLight);
+{
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe0b4 }));
+  glass.position.set(HDOOR.x - 0.78, HOUSE.floorY + 1.30, HDOOR.z - 0.24);
+  scene.add(glass); houseDoorKit.push(glass);
+  const gl = glowSprite(0.62); gl.position.copy(glass.position);
+  scene.add(gl); houseDoorKit.push(gl);
+}
+// and the pool it throws on the stones, short reach, so it dies inside two metres of the step
+const houseDoorPool = new THREE.PointLight(0xffb066, 9.0, 3.2, 2.0);
+houseDoorPool.position.set(HDOOR.x, HOUSE.floorY - 0.55, HDOOR.z - 0.70);
+scene.add(houseDoorPool); houseDoorKit.push(houseDoorPool);
+window.HOUSE_DOOR = { HDOOR, STEP, kit: houseDoorKit, light: houseDoorLight, pool: houseDoorPool };
+
+// ---------------------------------------------------------------- the lamp in her bows
+// LINE 21 IS THE BOAT AT HIS BERTH WITH A LAMP LIT IN HER BOWS, and it is the only light out on the
+// water: without it the berth is a black hull. The same two pieces the harbour's other lanterns are
+// made of - a small glass sphere and a glow sprite - at the end of her away from the stern lantern,
+// so the source is in the frame and not only its glow on the water.
+shipReady.then(() => {
+  const S = ASSETS.ship;
+  if (!S) return;
+  S.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(S);
+  const bx = (bb.min.x + bb.max.x) / 2, bz = bb.min.z + 0.55, by = 1.34;
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe2b8 }));
+  glass.position.set(bx, by, bz); scene.add(glass);
+  const gl = glowSprite(0.95); gl.position.copy(glass.position); scene.add(gl);
+  const L = new THREE.PointLight(0xffb066, 24.0, 11.0, 1.7);
+  L.position.set(bx, by + 0.06, bz); scene.add(L);
+  window.BOW_LAMP = { glass, gl, L };
+}).catch(e => console.error('BOW LAMP FAILED', e));
+
 // ---------------------------------------------------------------- the figures move
 // A camera move on a statue is a moving photograph. The parts were always separate objects - a head
 // group, two arm pivots, two leg pivots - and nothing ever turned them, so every figure was a statue
@@ -1540,6 +1681,7 @@ function renderAt(t) {
   // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
   // and the picture gate refuses a cut made of those
   window.__rigName = rig.name;
+  window.__shotLine = (sh && sh.line) || 1;   // which of the two men this shot is
   if (sh && typeof sh.fov === 'number') rig.fov = sh.fov;
   // A LOCKED-OFF CAMERA IS A PHOTOGRAPH. Measured on the last cut, half the shots had a first frame
   // and a last frame that differed by less than 2/255, and every shot that did move only moved because

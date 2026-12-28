@@ -154,6 +154,12 @@ for (const L of starts.lines) {
       rig = cand.reduce((best, nm) => age(nm) > age(best) ? nm : best, cand[0]);
       if (rig === lastShotRig && cand.length > 1) rig = cand.filter(nm => nm !== rig).reduce((b, nm) => age(nm) > age(b) ? nm : b, cand.filter(nm => nm !== rig)[0]);
       stateUse.set(rig, a);
+    } else if (m.ownRigs === true && rigs.length) {
+      // A LINE THAT NAMES ITS OWN RIGS SHOOTS THEM. The rotation below walks the whole rig list by
+      // shot number, which is what a location with a handful of views wants and what a scene in one
+      // place cannot have: the last four lines of THE OARS AT NIGHT are a man at his own door, and the
+      // rotation put the harbour, the berths and the water between them.
+      rig = rigs[i % rigs.length];
     } else rig = rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
                  rig: rigIndex(rig), rigName: rig, own: (m.rigs || []).slice(), subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
