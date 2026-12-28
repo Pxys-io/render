@@ -79,3 +79,22 @@ the print reads as a black smudge on a grey card instead of a clean patch. That 
 problem: the print has to be shot from the harbour side, where the film is lit by the quay lamp and
 the wiped patch shows the room's warm light through it. The next pass shoots it from outside with the
 quay lamp on, and if it still reads wrong the fix is in the lighting of that shot, not the map.
+
+## The print, measured from the harbour side
+
+The print is drawn in millimetres on a 1024 canvas over the pane, because the first version was drawn
+in fractions of the pane and came out as a mitten: palm 78 mm across and 95 mm down, four fingers
+18-15 mm wide and 78-60 mm long with a couple of millimetres between them, the thumb closed along the
+side of the index. Blur 2 px, because 3 px welded the fingers into one slab.
+
+From outside at 1.9 m, curtain open: pane off 52.5 mean, film alone 84.7, film with the print 63.5-64.
+The print sits at 0.36 of the pane's width and 0.62 down, which is where the lamp is behind it, so the
+wiped patch is the one place the room's warm light comes through and the hand reads as a hand against
+the cold film. The film's colour is held at 0x8e98a2-0xaab4be with roughness 0.88, because at full white
+the quay lamp blew it out and the print became the dark thing in the picture.
+
+Open question, for the next pass: the morning shot (line 14, "a mark on the outside of the glass")
+needs `day` with the curtain open, and in that state the pane did not read at all in the still - the
+harbour was crisp through the window with no film on it. Either the pane is off in that path or the
+daylight fill behind it leaves the film's camera-facing side unlit. Probe `window.PANE.mesh.visible`
+after the state is applied before changing any material.

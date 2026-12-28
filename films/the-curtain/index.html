@@ -843,30 +843,37 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
       // Wiped film, so the print is where the haze is gone, and the edges are soft because a hand
       // pressed and lifted: no spread fingers, no drag, no streaks.
       g.globalCompositeOperation = 'destination-out';
-      g.filter = 'blur(7px)';
-      const cx = N * 0.46, cy = N * 0.60, sc = N * 0.00125;   // ~0.13 m across, at the height a hand reaches
-      const cap = (x, y, w, h, rot) => {
-        g.save(); g.translate(x, y); g.rotate(rot);
+      g.filter = 'blur(2px)';
+      // IN MILLIMETRES, because a hand drawn in fractions of the pane came out as a mitten. The pane is
+      // H.winW across and the canvas is N wide, so one millimetre is N/(winW*1000) pixels.
+      const mm = (N / (H.winW * 1000));
+      const cx = N * 0.36, cy = N * 0.62;
+      const ink = (a = 0.94) => 'rgba(0,0,0,' + a + ')';
+      const roundRect = (x, y, w, h, r) => {
         g.beginPath();
-        const r = w / 2;
-        g.moveTo(-r, h / 2); g.lineTo(-r, -h / 2 + r);
-        g.quadraticCurveTo(-r, -h / 2, 0, -h / 2);
-        g.quadraticCurveTo(r, -h / 2, r, -h / 2 + r);
-        g.lineTo(r, h / 2); g.closePath();
-        g.fillStyle = 'rgba(0,0,0,0.94)'; g.fill(); g.restore();
+        g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+        g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+        g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
       };
-      // palm and heel
-      g.beginPath();
-      g.ellipse(cx, cy + 34 * sc, 46 * sc, 58 * sc, 0, 0, Math.PI * 2);
-      g.fillStyle = 'rgba(0,0,0,0.86)'; g.fill();
-      g.beginPath();
-      g.ellipse(cx + 2 * sc, cy + 96 * sc, 38 * sc, 30 * sc, 0.06, 0, Math.PI * 2);
-      g.fill();
-      // four fingers, side by side, the index tallest and the little finger shortest
-      const f = [[-33, 84, 15], [-11, 96, 16], [11, 92, 15], [32, 76, 13]];
-      for (const [dx, len, w] of f) cap(cx + dx * sc, cy - 26 * sc - len * sc / 2, w * sc, len * sc, dx * 0.012);
-      // the thumb, closed along the side of the index and not standing out
-      cap(cx - 58 * sc, cy + 22 * sc, 19 * sc, 62 * sc, 0.42);
+      const capsule = (x, y, len, w, rot) => {   // y is the top of the finger; it hangs downward
+        g.save(); g.translate(x, y); g.rotate(rot);
+        roundRect(-w / 2, 0, w, len, w / 2);
+        g.fillStyle = ink(); g.fill(); g.restore();
+      };
+      // the palm: 78 mm across, 95 mm down, and the heel narrower than the knuckles
+      const pw = 78 * mm, pl = 95 * mm;
+      g.fillStyle = ink();
+      roundRect(cx - pw / 2, cy - pl * 0.42, pw, pl, 16 * mm); g.fill();
+      g.beginPath();                                   // the heel, a little narrower and softer
+      g.ellipse(cx, cy + pl * 0.34, pw * 0.40, pl * 0.24, 0, 0, Math.PI * 2); g.fill();
+      // four fingers, together, index tallest on the left, little finger shortest on the right
+      const fw = [18, 18, 17, 15];
+      const fl = [78, 84, 78, 60];
+      const fx = [-30, -9, 12, 32];   // a couple of millimetres apart, or the blur welds them into a slab
+      for (let i = 0; i < 4; i++) capsule(cx + fx[i] * mm, cy - pl * 0.42 - fl[i] * mm + 8 * mm, fl[i] * mm, fw[i] * mm, fx[i] * 0.004);
+      // the thumb, closed along the side of the index instead of standing out from it
+      capsule(cx - 40 * mm, cy - 24 * mm, 54 * mm, 20 * mm, 0.18);
       g.filter = 'none';
       g.globalCompositeOperation = 'source-over';
     }
@@ -875,7 +882,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     return tex;
   };
   const paneMat = (withPrint) => new THREE.MeshStandardMaterial({
-    map: saltFilm(withPrint), transparent: true, roughness: 0.42, metalness: 0.0,
+    map: saltFilm(withPrint), color: 0xaab4be, transparent: true, roughness: 0.88, metalness: 0.0,
     side: THREE.DoubleSide, depthWrite: false
   });
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH), paneMat(false));
@@ -1853,6 +1860,10 @@ function applyCurtainDark() {
 
 function applyState(name = STATE) {
   if (name === 'curtainDark') return applyCurtainDark();
+  // any state that says Open has the curtain drawn back, whatever else the state is
+  if (/Open$/.test(name) && name !== 'curtainDarkOpen' && window.HOUSE && window.HOUSE.setCurtains) {
+    window.HOUSE.setCurtains('open');
+  }
   if (name === 'curtainDarkOpen') {
     applyCurtainDark();
     if (window.HOUSE && window.HOUSE.setCurtains) window.HOUSE.setCurtains('open');
