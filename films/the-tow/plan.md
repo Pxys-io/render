@@ -223,3 +223,24 @@ own rigging runs the same direction, so the line is legible over open water and 
 Not the shot yet. Next: a camera standing inside the gap between the hulls, below the line's sag,
 looking up along the water, so the line is silhouetted against the moon path with both sterns at the
 frame's edges.
+
+## Why the span camera keeps failing, 28 Dec
+
+Two more cameras inside the gap: (-1.70, 0.85, -8.52) -> (-3.83, 0.85, -10.00) f52 and
+(-1.10, 0.70, -9.30) -> (-3.83, 0.90, -10.10) f50. Both put the lens 2.5-3.2 m from the line, where the
+rope projects 815 px and 856 px of frame width, and both end up on top of the towing boat's stern: the
+hull fills the frame and the second hull leaves it. Eight cameras now.
+
+The constraint is physical, not a matter of taste. Holding both hulls means standing 5-7 m off the line,
+where a 16 mm rope is 3 px across; making the rope a rope means standing 2.5-3.5 m off it, where one
+hull fills the frame. A 3 px line is invisible in a still and reads only in motion against the moon path.
+
+The line's own close rig (`towRope`, 0.9 m from the rope) does read unmistakably as a rope under load.
+So the shot has two honest forms and they are different shots: the wide span where the line is a thread
+of light between two dark hulls, and the close line where the rope is the subject and the hulls are
+edges. Trying to get both in one frame is what eight cameras have failed at.
+
+Before another framing pass: measure the two rope samples in assets/towline.glb. The one in use is
+16 mm; the file carries a second sample (8-plait) and if it is hawser weight, 30-40 mm, that is the
+piece a boat towing another boat would use, and it is a kit piece rather than a thicker prop built by
+hand. At 6.5 m a 35 mm rope is 6 px, which reads in a still.
