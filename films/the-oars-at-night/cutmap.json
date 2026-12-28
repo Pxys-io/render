@@ -1,5 +1,5 @@
 {
- "note": "THE OARS AT NIGHT: every line on a set that exists, in the night state. Main's call on the two pieces the film does not have, 28 Dec: do not source either. The mother's room is shot without a bed in frame and the room is a room - lines 18 and 19 sit on the door and the close rigs. Beat 14 is shot without rowlocks; the oars read at night without them - line 23 closes on the gunwale and the thwarts. Lines 4 and 5 are the boots on the stones and there is no boot model either: they are shot on the table top and the close room rigs, and the caption carries the boots. quayWatch is not used in this film: THE FOG's quayWatch stands a metre from the moored hull's quarterdeck, which was right when that film's quay shots were about the people on it, and here every frame it gave was a ship's stern at close range. The quay beats use harbourWide and harbourLow, which give the empty quay, the lamp and the water.",
+ "note": "THE OARS AT NIGHT: every line on a set that exists, in the night state. Main's call on the two pieces the film does not have, 28 Dec: do not source either. The mother's room is shot without a bed in frame and the room is a room - lines 18 and 19 sit on the door and the close rigs. Beat 14 is shot without rowlocks; the oars read at night without them - line 23 closes on the gunwale and the thwarts. Lines 4 and 5 are the boots on the stones and there is no boot model either: they are shot on the table top and the close room rigs, and the caption carries the boots. quayWatch is not used in this film: THE FOG's quayWatch stands a metre from the moored hull's quarterdeck, which was right when that film's quay shots were about the people on it, and here every frame it gave was a ship's stern at close range. The quay beats use harbourWide and harbourLow, which give the empty quay, the lamp and the water. Lines 4, 5, 31 and 32 are house-only: they used to name a quay rig as well, and the co-named widening then pulled harbour rigs into the room's lines - 145 s, the beat where the man sits on the step, was shot on harbourLow and came out as a dark quay wall with nothing lit in it.",
  "push_by_rig": {},
  "lines": [
   {
@@ -66,8 +66,8 @@
     "tableTop",
     "kitchenClose",
     "kitchenWindow",
-    "quayRun",
-    "harbourLow"
+    "kitchenDoor",
+    "kitchenPair"
    ],
    "set": "built",
    "move": "push",
@@ -79,7 +79,8 @@
    "rigs": [
     "tableTop",
     "kitchenClose",
-    "quayRun"
+    "kitchenDoor",
+    "kitchenPair"
    ],
    "set": "built",
    "move": "pan",
@@ -455,8 +456,10 @@
    "beat": "on_pass",
    "rigs": [
     "kitchenDoor",
-    "quayMedium",
-    "kitchenWindow"
+    "kitchenWindow",
+    "kitchenClose",
+    "kitchenPair",
+    "tableTop"
    ],
    "set": "built",
    "move": "push",
@@ -467,8 +470,10 @@
    "beat": "on_last",
    "rigs": [
     "kitchenDoor",
+    "kitchenClose",
     "kitchenWindow",
-    "kitchenClose"
+    "kitchenPair",
+    "tableTop"
    ],
    "set": "built",
    "move": "pan",

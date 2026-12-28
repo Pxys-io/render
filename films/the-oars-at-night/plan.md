@@ -156,3 +156,15 @@ man, no lamp.
 That is the same fault as quayWatch in a different place: the house rigs were built for THE FOG's kitchen
 and its fire, and the night state here has no light at the door at all. The rig pass needs a lamp at the
 door and a framing that has the step in it, or those last two lines are shot somewhere else.
+
+**The fog's room pair was in this film too.** They are registered on the room set, so the room shots here
+were two men at a table this film does not have - at 145 s, the beat where the man sits on the step, the
+frame was the father's and the son's faces at close range. Out, the same way the quay pair went.
+
+**And the widening bridged the two sets.** Lines 4, 5, 31 and 32 named a quay rig alongside the house rigs,
+and the co-named widening then pulled harbour rigs into the room's lines: 145 s was shot on `harbourLow`
+and measured 9.5 mean - a dark quay wall with nothing lit in it. With those four lines house-only, 145 s is
+in the room at 75.2 mean.
+
+The room at night is an orange wall and two chairs with nothing in it: correct for a film whose own three
+people are not staged yet, and not a frame yet either. That and the door are the next pass.
