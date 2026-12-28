@@ -330,3 +330,16 @@ ray in the frame hit that cylinder at 0.1 m - so it moved 2 m west of it.
 What is in that frame is the harbour's pinnace, standing 10 m out. The rule that hides the moored hull on
 fog rigs did not hide it here, and the frame is better for it: the line is a ship out of the fog. Whether
 it should be the pinnace or the boat the film puts in the fog is a question for the next pass.
+
+## The boat in the fog is her, and the man is in her
+
+He asked whether the return beat was the film's own boat. It is: line 2 is "my father went into it the
+year I was nine" and line 20 is "he was standing in her, and he was thirty", and both of the `outOfFog`
+shots are those lines. Measured through the shot's own camera, the hull in the frame is `FOG_BOAT` - the
+clone of the kit hull that the film puts in the fog - centred at (226, 552) of a 540 x 960 frame. The
+pinnace is not in it; what made the silhouette look like a ship is that `FOG_BOAT` is a clone of her.
+
+The crew was not drawn at all: he belongs to the set 'boat' and the fog rigs resolved to 'quay', so every
+fog shot of the boat coming out of the edge was a boat with nobody in her. Fog rigs show the boat's set
+now, and he stands on the deck at (308, 621) of the same frame. He still reads as a dark slab rather than
+a man at twenty metres, which is the crew's light - still open.

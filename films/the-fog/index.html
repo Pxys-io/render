@@ -648,7 +648,11 @@ function updatePeople() {
   // being tried out - and a rig the list does not know has no set, so the room drew no men at all and
   // a test frame of the table was a photograph of an empty room.
   const subj = window.__rigSubj || rig.subj;
-  const onSet = subj === 'room' ? 'room' : (subj === 'crew' ? 'boat' : 'quay');
+  // THE MAN IN THE BOAT BELONGS TO THE FOG SHOTS TOO. He was drawn only on the rigs whose set is 'crew',
+  // so every fog shot of the boat coming out of the edge was a boat with nobody in it - and the film's
+  // image line is one man standing in her. A fog rig looks at the water past the mouth, and the only
+  // people out there are the ones in the boat.
+  const onSet = subj === 'room' ? 'room' : ((subj === 'crew' || subj === 'fog') ? 'boat' : 'quay');
   const d = cam.position.distanceTo(PEOPLE_FOCUS);
   for (const e of SET_CAST) {
     if (!e.person || !e.person.group) continue;
