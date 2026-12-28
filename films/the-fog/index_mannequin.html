@@ -1,0 +1,1869 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// THE SEVENTH BOAT. First pass at the set: the harbour on the last night of summer, the quay wall,
+// seven boats pulling out with a lamp in each stern, and the water they are pulling across.
+//
+// Contract with render.mjs: window.READY, window.SCENE {THREE, scene, cam, renderer, RIGS},
+// window.renderAt(t). Everything that moves is a function of t, so any frame renders on its own.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createCharacter as realCharacter, CAST } from '/films/_shared/characters.js';
+// COMPARISON PAGE ONLY. The pack's figure is still built and still placed: it owns the transform, the
+// sit drop and the pose channels. Its meshes are hidden and the mannequin from the in-this-town films
+// is grafted into the same group with its feet on the same floor. Geometry and materials differ; the
+// placement path is the pack's, unchanged.
+import { makeBlockActor } from '/src_shared/blockbody.js';
+import * as HR from '/src_shared/hair_real.js';
+await HR.loadHairLibrary('/assets/hair/');
+
+function mannequinCfg(cfg) {
+  const hex = (n) => '#' + ((n >>> 0) & 0xffffff).toString(16).padStart(6, '0');
+  return {
+    top: 'coat', pattern: 'plain',
+    topColor: hex(cfg.clothes && cfg.clothes.color != null ? cfg.clothes.color : 0x3b4a55),
+    topAccent: hex(cfg.clothes && cfg.clothes.color2 != null ? cfg.clothes.color2 : 0x8d8272),
+    bottomColor: hex(cfg.clothes && cfg.clothes.legs != null ? cfg.clothes.legs : 0x2b2d33),
+    hair: 'none', hairColor: hex(cfg.hair && cfg.hair.color != null ? cfg.hair.color : 0x2b231d),
+    shoes: 'boots', shoeColor: '#1e1e22',
+    skin: hex(cfg.skin != null ? cfg.skin : 0xd7ae86),
+    bodyShape: 'classic', headShape: 'classicCyl',
+    torsoW: 0.85, limbT: 1.0, headS: 1.4, x: 0, z: 0, rotY: 0, height: cfg.height || 1.75,
+    name: 'fogman', bottom: 'pants', hairTip: hex(cfg.hair && cfg.hair.color != null ? cfg.hair.color : 0x2b231d),
+    mouthShape: 'serious', browShape: 'none', noseShape: 'none',
+    hat: 'none', hatColor: '#2f3b4a', hatAccent: '#e8e2d4'
+  };
+}
+
+function poseMannequin(a, pose) {
+  const rx = (g, x) => { if (g) g.rotation.x = x; };
+  if (pose === 'sit') {
+    rx(a.legL, -1.45); rx(a.legR, -1.45);
+    if (a.kneeL) a.kneeL.rotation.x = 1.4; if (a.kneeR) a.kneeR.rotation.x = 1.4;
+    rx(a.armL, -0.35); rx(a.armR, -0.35);
+  } else if (pose === 'oar') { rx(a.armL, -0.9); rx(a.armR, -0.7); }
+}
+
+function createCharacter(T, cfg) {
+  const block = realCharacter(T, cfg);
+  let man = null;
+  try { man = makeBlockActor(mannequinCfg(cfg), { height: cfg.height || 1.75 }); } catch (e) { console.error('MAN BUILD ' + e.message); return block; }
+  if (!isFinite(man.group.scale.x) || man.group.scale.x === 0) man.group.scale.setScalar(1);
+  { const bad = [];
+    man.group.traverse(o => { if (!o.isMesh) return; const pos = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
+      if (!pos) { bad.push('nopos'); return; }
+      let nan = false; for (let i = 0; i < pos.array.length; i += 97) if (!isFinite(pos.array[i])) { nan = true; break; }
+      if (nan) bad.push(o.name || o.geometry.type); });
+    console.error('MANMESH bad=' + bad.length + ' [' + bad.slice(0,6).join('|') + ']'); }
+  block.group.traverse(o => { if (o.isMesh) o.visible = false; });
+  block.group.add(man.group);
+  const bb = new T.Box3().setFromObject(man.group);
+  if (isFinite(bb.min.y)) man.group.position.y -= bb.min.y;
+  const wrap = block.setPose ? block.setPose.bind(block) : () => {};
+  block.setPose = (p) => { wrap(p); poseMannequin(man, p); };
+  if (cfg.pose) block.setPose(cfg.pose);
+  try {
+    let skull = null;
+    man.head.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type !== 'SphereGeometry') skull = skull || o; });
+    if (skull) {
+      const sb = new T.Box3().setFromObject(skull);
+      man.head.userData.headSize = sb.max.y - sb.min.y;
+      man.head.userData.headWidth = sb.max.x - sb.min.x;
+      man.head.userData.headDepth = sb.max.z - sb.min.z;
+      man.head.userData.hairColor = cfg.hair && cfg.hair.color != null ? cfg.hair.color : 0x2b231d;
+      const hg = HR.hairReady() ? HR.applyHair(man.head, 'side_parting', 1) : 'notready';
+      console.error('HAIRAPPLY ' + (hg === null ? 'null' : (hg === 'notready' ? 'notready' : 'ok')) + ' headSize=' + (man.head.userData.headSize||'?'));
+    }
+  } catch (e) { console.error('HAIR ' + e.message); }
+  return block;
+}
+
+console.log('MODULE START');
+const CP = (n) => console.log('CP ' + n);
+// A HEARTBEAT, BECAUSE SILENCE HAS TWO MEANINGS. When the page stopped printing after 'LOADED
+// buildings' on runner 51800756798, that could have been a main thread stuck in a loop or a tab that
+// had died, and the log looked the same either way. The timer says which: a blocked thread stops
+// printing, a dead tab stops printing too, but a blocked thread still answers once it comes back.
+let HB = 0;
+setInterval(() => { console.log('HEARTBEAT ' + (++HB) + ' at ' + Math.round(performance.now() / 1000) + 's'); }, 5000);
+const P = new URLSearchParams(location.search);
+const SCALE = Number(P.get('scale') || 1);
+const cv = document.getElementById('c');
+cv.width = Math.round(1080 * SCALE); cv.height = Math.round(1920 * SCALE);
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(cv.width, cv.height, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x22304a);
+const cam = new THREE.PerspectiveCamera(38, 9 / 16, 0.05, 400);
+
+function tex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function noise(g, w, h, n, a) {
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = 'rgba(' + (Math.random() * 255 | 0) + ',' + (Math.random() * 255 | 0) + ',' + (Math.random() * 255 | 0) + ',' + a + ')';
+    g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+}
+
+// ---------------------------------------------------------------- sky
+// A dusk gradient with the last light still on the water's edge. Drawn as a texture on a big sphere
+// so every rig looks at the same sky, whichever way it faces.
+const skyTex = tex(64, 512, (g, w, h) => {
+  const grad = g.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0.00, '#16243c');
+  grad.addColorStop(0.42, '#26405f');
+  grad.addColorStop(0.62, '#4a5a6b');
+  grad.addColorStop(0.74, '#8d7a68');
+  grad.addColorStop(0.82, '#c79a72');
+  grad.addColorStop(1.00, '#2a2a2e');
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 24),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, depthWrite: false }));
+sky.name = 'sky';
+scene.add(sky);
+// the same sky, prefiltered, is the environment: this is what makes the water read as water and
+// puts a horizon line on a wet hull. Without it every surface in this scene is a matte card.
+{
+  const pm = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  const envSphere = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24),
+    new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide }));
+  envScene.add(envSphere);
+  scene.environment = pm.fromScene(envScene, 0.04).texture;
+  pm.dispose();
+}
+
+// a glow with no boundary: a radial falloff sprite, never a lit sphere with an edge
+function glowSprite(size, tint) {
+  const t = tex(128, 128, (c, w, h) => {
+    const rad = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rad.addColorStop(0.00, 'rgba(255,236,200,0.95)');
+    rad.addColorStop(0.18, 'rgba(255,214,150,0.55)');
+    rad.addColorStop(0.45, 'rgba(255,190,120,0.18)');
+    rad.addColorStop(1.00, 'rgba(255,180,110,0.00)');
+    c.fillStyle = rad; c.fillRect(0, 0, w, h);
+  });
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: t, color: tint || 0xffffff, transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending
+  }));
+  sp.scale.set(size, size, 1);
+  return sp;
+}
+
+// ---------------------------------------------------------------- water
+const waterTex = tex(512, 512, (g, w, h) => {
+  g.fillStyle = '#16222e'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) {
+    const y = Math.random() * h, x = Math.random() * w;
+    const len = 8 + Math.random() * 46;
+    g.strokeStyle = 'rgba(' + (150 + Math.random() * 80 | 0) + ',' + (170 + Math.random() * 60 | 0) + ',' + (190 + Math.random() * 50 | 0) + ',' + (0.02 + Math.random() * 0.06) + ')';
+    g.lineWidth = 0.6 + Math.random() * 1.4;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (Math.random() - 0.5) * 3); g.stroke();
+  }
+}, 12, 12);
+const rippleNormal = tex(256, 256, (g, w, h) => {
+  // a normal map built from sine ripples: flat blue, with the x and y slopes written into r and g
+  const img = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = (y * w + x) * 4;
+    const nx = Math.sin(x * 0.20) * 0.5 + Math.sin((x + y) * 0.11) * 0.5;
+    const ny = Math.sin(y * 0.17) * 0.5 + Math.sin((x - y) * 0.09) * 0.5;
+    img.data[k] = 128 + nx * 46; img.data[k + 1] = 128 + ny * 46; img.data[k + 2] = 255; img.data[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}, 40, 40);
+rippleNormal.colorSpace = THREE.NoColorSpace;
+const waterGeo = new THREE.PlaneGeometry(400, 400, 160, 160);
+const waterMat = new THREE.MeshStandardMaterial({
+  map: waterTex, normalMap: rippleNormal, color: 0x1b2836, roughness: 0.20, metalness: 0.34,
+  envMapIntensity: 1.05
+});
+waterMat.normalScale.set(0.35, 0.35);
+const water = new THREE.Mesh(waterGeo, waterMat);
+water.rotation.x = -Math.PI / 2; water.position.y = 0; water.receiveShadow = true; water.name = 'water';
+scene.add(water);
+const WATER0 = waterGeo.attributes.position.array.slice();
+
+// ---------------------------------------------------------------- the quay
+const stoneTex = tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#5b5a55'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 32) {
+    for (let x = 0; x < w; x += 48) {
+      const off = (y / 32) % 2 ? 24 : 0;
+      g.fillStyle = 'rgb(' + (86 + Math.random() * 26 | 0) + ',' + (84 + Math.random() * 24 | 0) + ',' + (78 + Math.random() * 22 | 0) + ')';
+      g.fillRect(x + off + 1, y + 1, 46, 30);
+    }
+  }
+  noise(g, w, h, 4000, 0.08);
+}, 6, 2);
+function box(w, h, d, mat, x, y, z, ry = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true;
+  scene.add(m); return m;
+}
+const texLoader = new THREE.TextureLoader();
+function loadTex(url, srgb) {
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+// a real water normal map, tiled and scrolled, so the surface the reflections sit on is a moving
+// surface and not a painted band. three.js ships this one in its examples (MIT).
+const waterNorTex = loadTex('/films/the-seventh-boat/assets/water/waternormals.jpg', false);
+waterNorTex.repeat.set(26, 26);
+waterMat.normalMap = waterNorTex;
+waterMat.normalScale.set(0.85, 0.85);
+waterMat.color = new THREE.Color(0x243544);
+waterMat.needsUpdate = true;
+
+const quayDiff = loadTex('/films/the-seventh-boat/assets/quay/Diffuse.jpg', true);
+const quayNor = loadTex('/films/the-seventh-boat/assets/quay/nor_gl.jpg', false);
+const quayArm = loadTex('/films/the-seventh-boat/assets/quay/arm.jpg', false);
+quayDiff.repeat.set(18, 2); quayNor.repeat.set(18, 2); quayArm.repeat.set(18, 2);
+// roof tiles from the same library, for the one plane the kit does not ship
+const roofDiff = loadTex('/films/the-seventh-boat/assets/roof/clay_roof_tiles_diff.jpg', true);
+const roofNor = loadTex('/films/the-seventh-boat/assets/roof/clay_roof_tiles_nor_gl.jpg', false);
+const stone = new THREE.MeshStandardMaterial({
+  map: quayDiff, normalMap: quayNor, roughnessMap: quayArm, roughness: 0.95
+});
+const wood = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.8 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.9 });
+
+// the quay runs along +x, its face to the water at z = 0
+box(60, 2.2, 12.0, stone, 0, 0.5, 8.1).name = 'quay';
+box(60, 0.25, 0.4, stone, 0, 1.72, 2.2).name = 'quayCopings';
+for (let i = -6; i <= 6; i++) {
+  box(0.16, 0.9, 0.16, wood, i * 2.2, 1.6, 2.6).name = 'bollard';   // bollards along the edge
+}
+
+// The harbour town is the kit's now. The hand-built row of boxes with drawn windows is gone:
+// main's call, and right, because next to a kit building a hand-built house is the mock-up showing.
+
+// ---------------------------------------------------------------- the boats
+// Seven boats pulling out, and the lamp in each stern is what the eye follows. The hulls are the
+// kit model (below, once it has loaded); nothing here is built out of primitives.
+const BOATS = [];
+const STERN = [];
+
+// a lamp on the quay, on a post: it is what lights the stone and the nearest hull, and it is why the
+// foreground is warm while everything past it is the last of the day
+{
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.2, 10), dark);
+  post.position.set(-1.4, 1.6 + 2.1, 2.5); post.castShadow = true; scene.add(post);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.30, 12, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.6, side: THREE.DoubleSide }));
+  head.position.set(-1.4, 5.85, 2.5); scene.add(head);
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe6bf }));
+  glass.position.set(-1.4, 5.70, 2.5); scene.add(glass);
+  const glow = glowSprite(1.6); glow.position.set(-1.4, 5.70, 2.5); scene.add(glow);
+  // A downward cone, not a bare omni. An omni at 26 candela put a white hole in any sail within
+  // three metres of it; a harbour lamp throws its light at the stone, and a sail above it keeps
+  // its weave. Measured after the change: the sail's brightest pixel drops from 255 (clipped) to
+  // a value the tone map can still shade.
+  const lampLight = new THREE.SpotLight(0xffc07a, 58, 26, 0.78, 0.55, 2);
+  window.QUAY_LAMP = lampLight;
+  lampLight.position.set(-1.4, 5.60, 2.5);
+  lampLight.target.position.set(-2.0, 0.0, 1.4);
+  scene.add(lampLight.target);
+  lampLight.castShadow = true;
+  lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.002;
+  scene.add(lampLight);
+}
+
+// ---------------------------------------------------------------- assets
+// Hand-modelled props stop here. This is a CC0 model from Poly Haven, loaded as gltf with its own
+// textures and normal map, lit by the same lamps as everything else in the set.
+const ASSETS = {};
+const gltfLoader = new GLTFLoader();
+function loadGLTF(url) {
+  return new Promise((res, rej) => gltfLoader.load(url, res, undefined, rej));
+}
+const assetReady = new Promise((resolve) => {
+  new GLTFLoader().load('/films/the-seventh-boat/assets/lantern/Lantern_01_1k.gltf', (g) => {
+    const m = g.scene;
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const bb = new THREE.Box3().setFromObject(m);
+    const size = bb.getSize(new THREE.Vector3());
+    const scale = 0.62 / Math.max(size.x, size.y, size.z);   // a harbour lantern is about 60 cm tall
+    m.scale.setScalar(scale);
+    bb.setFromObject(m);
+    m.position.set(-2.20, 1.72 - bb.min.y, 2.10);            // on the quay coping
+    m.name = 'lantern_asset';
+    scene.add(m);
+    ASSETS.lantern = m;
+    resolve(true);
+  }, undefined, (e) => { console.error('ASSET LOAD FAILED', e); window.ASSET_ERROR = String(e); resolve(false); });
+});
+
+// the boat is a kit model: a pinnace from Poly Haven, with its hull, deck, sails, rigging and
+// interior materials as delivered. One load, then clones along the line, because seven hand-built
+// hulls were seven boxes and this is one real boat.
+const SAILS = [];
+const shipReady = loadGLTF('/films/the-seventh-boat/assets/ship/ship.gltf').then((g) => {
+  const src = g.scene;
+  src.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  // cloth is not a painted surface: a sail takes the sky, so it is rougher and darker than the
+  // kit ships it with, and it does not take the environment at full strength. (Layers cannot do
+  // this in three.js - a light's layer is tested against the camera, not against the object - so
+  // the lamp is a cone aimed at the stone instead, and the sail material is set here.)
+  src.traverse(o => {
+    if (!o.isMesh || !/sail/i.test((o.material && o.material.name || '') + ' ' + (o.name || ''))) return;
+    o.material = o.material.clone();
+    o.material.roughness = 0.98; o.material.metalness = 0.0;
+    o.material.envMapIntensity = 0.22;
+    o.material.side = THREE.DoubleSide;
+    o.material.color = new THREE.Color(0xa89c85);
+    o.material.needsUpdate = true;
+    SAILS.push(o);
+  });
+  const bb = new THREE.Box3().setFromObject(src);
+  const size = bb.getSize(new THREE.Vector3());
+  const k = 7.4 / Math.max(size.x, size.z);
+  const moored = src.clone(true);
+  moored.scale.setScalar(k);
+  moored.rotation.y = Math.PI / 2;
+  const bb2 = new THREE.Box3().setFromObject(moored);
+  moored.position.set(-3.20, -bb2.min.y - 0.35, 1.10);
+  moored.name = 'ship_moored';
+  scene.add(moored);
+  ASSETS.ship = moored;
+  moored.userData.seed = 0; moored.userData.moored = true;
+  moored.userData.baseY = moored.position.y; moored.userData.baseZ = moored.position.z;
+  moored.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
+  BOATS.push(moored);
+  SHADOWS.push({ boat: moored, mesh: contactShadow(8.6, 3.6, 1.0, moored.position.x, moored.position.z, moored.rotation.y) });
+  // the line of boats pulling out: the same model, smaller, receding
+  for (let i = 1; i < 7; i++) {
+    const c = src.clone(true);
+    c.scale.setScalar(k * 0.62);
+    c.rotation.y = (i % 2 ? 1 : -1) * 0.08;
+    c.position.set(-6 + i * 1.55, -0.10, -6 - i * 3.1);
+    c.name = 'ship' + i;
+    c.userData.seed = i; c.userData.moored = false;
+    c.userData.baseY = c.position.y; c.userData.baseZ = c.position.z;
+    c.userData.sternLocal = new THREE.Vector3(0, bb.max.y * 0.62, bb.max.z * 0.40);
+    scene.add(c); BOATS.push(c);
+    SHADOWS.push({ boat: c, mesh: contactShadow(5.4, 2.3, 0.85, c.position.x, c.position.z, c.rotation.y) });
+  }
+  return true;
+}).catch(e => { console.error('SHIP LOAD FAILED', e); window.ASSET_ERROR = String(e); return false; });
+
+// THE BOAT THAT COMES OUT OF THE FOG. One clone of the kit hull, smaller, standing off the mouth, so
+// that a man in a boat is a man in a boat: the film's image line is a boat coming out of the edge
+// with one man standing in her, and a man standing on the quay is not that shot.
+const fogBoatReady = shipReady.then(() => {
+  if (!ASSETS.ship) return false;
+  // THE LINE OF SEVEN IS THE OTHER FILM. Seven boats pulling out is the-seventh-boat's opening image;
+  // this film's rule is that no boat leaves the harbour when the fog comes down, so the line is not in
+  // this film at all - and with it gone the mouth is water, one moored hull, one boat coming out of the
+  // edge, which is the picture the spec asks for. Measured: with the seven in, every view of the mouth
+  // was a forest of rigging and the boat in the fog was one more hull in a row.
+  for (const b of BOATS.slice(1)) { b.visible = false; b.userData.hidden = true; }
+  for (const sh of SHADOWS) if (sh.boat && sh.boat.userData.hidden) sh.mesh.visible = false;
+  const B = ASSETS.ship.clone(true);
+  B.scale.multiplyScalar(6.0 / 7.4);
+  B.rotation.y = Math.PI / 2 + 0.10;
+  B.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(B);
+  B.position.set(-6.50, -0.28 - bb.min.y, -18.00);
+  B.name = 'fogBoat';
+  scene.add(B);
+  window.FOG_BOAT = B;
+  return true;
+}).catch(e => { console.error('FOG BOAT FAILED', e); return false; });
+
+// THE MAN IN HER. Placed on the fog boat's deck, in the boat's own frame of reference, and moved to
+// the moored hull on the arrival shots - one figure and two places, because it is the same man.
+const crewReady = fogBoatReady.then(() => {
+  if (!window.FOG_BOAT) return false;
+  const crew = createCharacter(THREE, CAST.fog_father_30);
+  const b = window.FOG_BOAT;
+  // ON THE FORE DECK, NOT AMIDSHIPS. The kit pinnace carries a raised deckhouse amidships, so a figure
+  // placed at the hull's origin stands inside it and the frame is a boat with no man in it. He goes
+  // forward, where the deck is open and his silhouette is against the fog.
+  const deck = b.position.y + 0.92;
+  crew.group.position.set(b.position.x + 1.55, deck, b.position.z);
+  // THREE-QUARTERS, AND ONE HAND OUT. Facing straight down the hull he is a flat back edge-on to the
+  // quay, and a flat back at a hundred and twenty pixels is a post. Turned towards the camera and with
+  // his near hand out on the rail he has a shoulder, an arm and a head against the fog.
+  crew.group.rotation.y = -Math.PI / 2 + 1.05;
+  crew.setPose('oar');
+  crew.group.userData.baseY = deck; crew.group.userData.baseRotY = -Math.PI / 2 + 1.05;
+  window.CREW_AT = [crew.group.position.x, deck, crew.group.position.z];
+  // HE IS A SILHOUETTE AND THAT IS NOT SOLVED. A 9-candela point light on the camera side of the boat
+  // moved the frame's mean by 2.4 levels and left the coat as dark as it was: at eleven metres with a
+  // 1.6 falloff it is not lighting him. The light is not in the page rather than in the page doing
+  // nothing - the crew's own light is an open problem for the arrival shots.
+  scene.add(crew.group);
+  SET_CAST.push({ person: crew, on: 'boat' });
+  window.FOG_CREW = crew;
+  // THE MAN HAS TO READ AS A MAN. He is a dark coat against a fog card two hundred and thirty levels
+  // bright, at twenty metres, with no light on his front: a column, not a person. The earlier attempt
+  // put a lamp at the camera eleven metres away and moved the frame by 2.4 levels, which is nothing at
+  // that distance. This one stands on the boat's rail a metre and a half in front of him, warm, with a
+  // short falloff - it lights him and leaves the fog behind him alone, and it is the lamp a boat coming
+  // out of the fog would be carrying anyway.
+  const crewLight = new THREE.PointLight(0xffd2a0, 16.0, 6.5, 1.5);
+  crewLight.position.set(crew.group.position.x + 1.30, deck + 1.45, crew.group.position.z + 1.80);
+  scene.add(crewLight);
+  window.CREW_LIGHT = crewLight;
+  return true;
+}).catch(e => { console.error('CREW FAILED', e); return false; });
+
+// the buildings: Kenney's city kit, which is a real model with a roof, windows and a door
+const buildingsReady = Promise.all([
+  loadGLTF('/films/the-seventh-boat/assets/building/building-small-a.glb'),
+  loadGLTF('/films/the-seventh-boat/assets/building/building-small-c.glb')
+]).then(([a, c]) => {
+  // the kit ships flat colours; a real wall and roof need a texture library, so the kit's own
+  // meshes keep their geometry and take a CC0 brick and plaster material with its normal map
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: quayDiff, normalMap: quayNor, roughnessMap: quayArm, color: 0xb8a894, roughness: 0.95
+  });
+  const roofMat = new THREE.MeshStandardMaterial({
+    map: quayDiff, normalMap: quayNor, color: 0x4a3b34, roughness: 0.9
+  });
+  // a brick is a brick on every face: the repeat comes from the face's real size in metres, per
+  // mesh, after the building is scaled and placed. One tile stretched over a whole wall is what
+  // made the last frame read as a brick crate.
+  const BRICK_M = 0.95, ROOF_M = 0.6;
+  // A gabled roof: two planes, and the UVs are in metres, so a tile is the same size on every roof
+  // whatever the building's footprint. This is the one volume the kit does not ship.
+  const gableRoof = (bb) => {
+    const sz = bb.getSize(new THREE.Vector3());
+    const w = sz.x * 1.06, d = sz.z * 1.16;
+    const rise = Math.min(1.6, d * 0.40);
+    const top = bb.max.y;
+    const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    const slope = Math.hypot(d / 2, rise);
+    const P = [], UV = [], N = [];
+    const quad = (a, b, c, e, ua, ub, uc, ue) => {
+      const tri = [[a, ua], [b, ub], [c, uc], [a, ua], [c, uc], [e, ue]];
+      for (const [v, uv] of tri) { P.push(v[0], v[1], v[2]); UV.push(uv[0], uv[1]); }
+    };
+    const uW = w / ROOF_M, uS = slope / ROOF_M;
+    // +z slope, eave to ridge
+    quad([-w/2, top,  d/2], [ w/2, top,  d/2], [ w/2, top+rise, 0], [-w/2, top+rise, 0],
+         [0,0], [uW,0], [uW,uS], [0,uS]);
+    // -z slope
+    quad([ w/2, top, -d/2], [-w/2, top, -d/2], [-w/2, top+rise, 0], [ w/2, top+rise, 0],
+         [0,0], [uW,0], [uW,uS], [0,uS]);
+    // normals are set by hand: a gable is two planes and the winding of a hand-built quad is
+    // exactly where a roof ends up lit from underneath and reads as a black plane
+    const ny = d / 2, nz = rise, ln = Math.hypot(ny, nz);
+    const NRM = [];
+    for (let i = 0; i < P.length / 3; i++) {
+      const front = i < P.length / 6;                     // first quad is the +z slope
+      NRM.push(0, ny / ln, (front ? nz : -nz) / ln);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(NRM, 3));
+    const mat = new THREE.MeshStandardMaterial({
+      map: roofDiff, normalMap: roofNor, color: 0x9c8b80, roughness: 0.92, side: THREE.DoubleSide
+    });
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(cx, 0, cz);
+    m.castShadow = true; m.receiveShadow = true; m.name = 'roof';
+    scene.add(m);
+    // a chimney or two on the ridge: the silhouette needs something on it that is not a straight line
+    const nCh = sz.x > 4 ? 2 : 1;
+    for (let i = 0; i < nCh; i++) {
+      const chx = cx + (i === 0 ? -w * 0.22 : w * 0.26);
+      const ch = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.25 + i * 0.3, 0.55), wallMat);
+      ch.position.set(chx, top + rise * 0.62, cz);
+      ch.castShadow = true; ch.receiveShadow = true;
+      scene.add(ch);
+    }
+    return m;
+  };
+  const place = (g, x, z, ry, k) => {
+    const m = g.scene.clone(true);
+    m.scale.setScalar(k); m.rotation.y = ry; m.position.set(x, 0, z);
+    m.updateMatrixWorld(true);
+    m.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      const n = (o.name || '').toLowerCase();
+      const isRoof = /roof|top|chimney/.test(n);
+      o.material = (isRoof ? roofMat : wallMat).clone();
+      const bb = new THREE.Box3().setFromObject(o);
+      const sz = bb.getSize(new THREE.Vector3());
+      const tx = Math.max(1, Math.round(Math.max(sz.x, sz.z) / (isRoof ? ROOF_M : BRICK_M)));
+      const ty = Math.max(1, Math.round(sz.y / (isRoof ? ROOF_M : BRICK_M)));
+      o.material.map = quayDiff.clone();
+      o.material.map.repeat.set(tx, ty);
+      o.material.map.needsUpdate = true;
+      o.material.color = new THREE.Color(isRoof ? 0x4a3b34 : 0xb8a894);
+    });
+    scene.add(m);
+    gableRoof(new THREE.Box3().setFromObject(m));
+    return m;
+  };
+  // the kit buildings stand on the quay front, where the camera actually sees them, and the
+  // hand-built row behind them is pushed back so it is a backdrop and not the subject
+  // the row along the quay, front to back, so the town has depth instead of one crate on a wall
+  // the front rank stands 4.5 m back from the water edge, so there is a working quay in front of it
+  ASSETS.bldA  = place(a,  -6.2,  9.4,  Math.PI, 2.60);
+  // THE DOOR HOLE IS CUT, NOT PAINTED. The kit building is one closed mesh with no opening in it,
+  // which is why every room built behind the face was occluded by the face itself. This discards the
+  // fragments of the harbour face that fall inside the door rectangle, in world space, so there is a
+  // real hole: the interior built behind it is what the camera sees through it, and it holds when the
+  // camera moves. The face is at z 8.10; the x window keeps the discard off the side walls.
+  {
+    let body = null;
+    ASSETS.bldA.traverse(o => { if (o.isMesh && !body && !/roof|chimney/i.test(o.name || '')) body = o; });
+    if (body) {
+      const mat = body.material;
+      mat.onBeforeCompile = (sh) => {
+        sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = 'varying vec3 vWPos;\n' + sh.fragmentShader.replace(
+          'void main() {',
+          'void main() {\n' +
+          '  if (abs(vWPos.z - 8.36) < 0.06 && vWPos.y > 0.50 && vWPos.y < 2.40 &&\n' +
+          '      abs(vWPos.x + 6.20) < 0.44) discard;');
+      };
+      mat.needsUpdate = true;
+      window.DOOR_HOLE_MESH = body;
+      console.log('DOOR HOLE set on mesh ' + (body.name || '(unnamed)') + ' mat ' + mat.type + ' map ' + (!!mat.map));
+    }
+  }
+  ASSETS.bldC  = place(c,   2.4,  9.6,  Math.PI, 2.45);
+  ASSETS.bldA2 = place(a, -13.0,  9.9,  Math.PI, 2.30);
+  ASSETS.bldC2 = place(c,   9.6,  9.8,  Math.PI, 2.20);
+  ASSETS.bldA3 = place(a,  16.0, 10.1,  Math.PI, 2.10);
+  ASSETS.bldA6 = place(a, -24.0, 10.4,  Math.PI, 2.25);
+  // second rank
+  ASSETS.bldC3 = place(c,  -1.6, 14.3,  Math.PI, 2.20);
+  ASSETS.bldA4 = place(a,   6.8, 14.6,  Math.PI, 2.35);
+  ASSETS.bldC4 = place(c, -17.0, 15.5,  Math.PI, 2.45);
+  ASSETS.bldA5 = place(a, -21.5, 17.1,  Math.PI, 2.30);
+  ASSETS.bldC5 = place(c, -10.2, 16.9,  Math.PI, 2.35);
+  // the back rank, tall, so the top of the frame is town and not sky
+  ASSETS.bldC6 = place(c,   0.2, 18.9, Math.PI, 1.75);
+  ASSETS.bldA7 = place(a,  -6.8, 20.1, Math.PI, 1.90);
+  ASSETS.bldTower = (() => { const t = place(c, 2.2, 17.1, Math.PI, 1.55); t.scale.set(1.05, 2.8, 1.05); return t; })();
+  ASSETS.bldB1 = (() => { const t = place(a, -9.5, 19.2, Math.PI, 2.1); t.scale.y = 4.2; return t; })();
+  ASSETS.bldB2 = (() => { const t = place(c, -3.0, 20.7, Math.PI, 2.0); t.scale.y = 3.6; return t; })();
+  ASSETS.bldB3 = (() => { const t = place(a,  7.8, 19.9, Math.PI, 2.0); t.scale.y = 3.9; return t; })();
+  ASSETS.bldB4 = (() => { const t = place(c, -15.0, 21.2, Math.PI, 2.0); t.scale.y = 3.4; return t; })();
+  return true;
+}).catch(e => { console.error('BUILDING LOAD FAILED', e); return false; });
+
+// ---------------------------------------------------------------- the yard
+// the silhouette needs one thing that is not a building: a mast yard at the far end of the quay,
+// two spars, a crossbeam and a stay
+{
+  const yardMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 0.85 });
+  const x0 = 12.4, z0 = 13.6;
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 15, 8), yardMat);
+  mast.position.set(x0, 1.6 + 7.5, z0); mast.castShadow = true; scene.add(mast);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 9.5, 8), yardMat);
+  beam.rotation.z = Math.PI / 2; beam.position.set(x0, 1.6 + 11.2, z0); beam.castShadow = true; scene.add(beam);
+  // the stays come off the beam and go down to the quay, not into the sky
+  // the stays go down the mast's own side, not across the frame: a line that crosses the lens owns
+  // the corner and reads as a mistake
+  for (const sgn of [-1, 1]) {
+    const len = 6.4;
+    const stay = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, len, 6), yardMat);
+    stay.position.set(x0 + sgn * 0.55, 1.6 + 12.6, z0 - 0.4);
+    stay.rotation.z = sgn * 0.16; stay.rotation.x = 0.10; scene.add(stay);
+  }
+}
+
+// ---------------------------------------------------------------- contact shadows
+// The sun is low and behind the town, so a hull's cast shadow falls away from camera and the water
+// directly under the boat gets none: measured, the water below the moored hull was 1.6 levels
+// BRIGHTER with the ships in than with them hidden, which is reflection and no occlusion at all.
+// Every game answers this with a soft ellipse under the hull, and so does this one.
+const SHADOWS = [];
+function contactShadow(w, d, strength, x, z, ry) {
+  const t = tex(128, 128, (c, cw, ch) => {
+    const r = c.createRadialGradient(cw / 2, ch / 2, 0, cw / 2, ch / 2, cw / 2);
+    r.addColorStop(0.00, 'rgba(0,0,0,' + (0.62 * strength).toFixed(2) + ')');
+    r.addColorStop(0.45, 'rgba(0,0,0,' + (0.40 * strength).toFixed(2) + ')');
+    r.addColorStop(0.78, 'rgba(0,0,0,' + (0.14 * strength).toFixed(2) + ')');
+    r.addColorStop(1.00, 'rgba(0,0,0,0.00)');
+    c.fillStyle = r; c.fillRect(0, 0, cw, ch);
+  });
+  // a flat decal under a boat that yaws: the yaw has to be on a parent, or the plane tilts out of
+  // the water and the shadow is an invisible vertical card
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 2;
+  g.add(m); g.name = 'contactShadow';
+  g.position.set(x || 0, 0.035, z || 0);
+  g.rotation.y = ry || 0;
+  scene.add(g);
+  return g;
+}
+
+// ---------------------------------------------------------------- people
+// A Kenney blocky character from the Starter-Kit-3D-Platformer GitHub mirror: legs, torso and arms
+// as separate parts, one colormap, no rig needed for two people standing on a quay. 1.70 m tall,
+// which is what makes the ships and the bollards read at their real size.
+const PEOPLE = new THREE.Group(); PEOPLE.visible = false; scene.add(PEOPLE);
+// every figure in the film, and which set it belongs to. One list, so visibility is decided in one
+// place: a figure that belongs to the quay is not drawn on the water or in the room.
+const SET_CAST = [];
+const peopleReady = (() => {
+  // THE FOG's cast, from the shared module. The father is one entry and is used in both halves of the
+  // film, so he cannot age between them. Each figure names the set it belongs to and is drawn only on
+  // that set's rigs: a quay figure in a room shot is the fault this prevents.
+  const cast = [
+    { key: 'fog_father_q', on: 'quay', x: -2.55, z: 4.35, ry: Math.PI * 0.62, cfg: CAST.fog_father_30 },
+    { key: 'fog_son9',     on: 'quay', x: -1.25, z: 4.75, ry: Math.PI * 0.80, cfg: CAST.fog_son_9 },
+    { key: 'fog_son50',    on: 'quay', x: -2.10, z: 4.10, ry: Math.PI * 0.70, cfg: CAST.fog_son_50 }
+  ];
+  for (const p of cast) {
+    console.log('CHARACTER BUILD ' + p.key);
+    const person = createCharacter(THREE, p.cfg);
+    console.log('CHARACTER BUILT ' + p.key);
+    person.group.position.set(p.x, 1.60, p.z);
+    person.group.rotation.y = p.ry;
+    PEOPLE.add(person.group);
+    ASSETS['person_' + p.key] = person;
+    SET_CAST.push({ person, on: p.on || 'quay' });
+    // the same soft ellipse the hulls get, on the quay instead of the water: without it the people
+    // sit on the cobbles instead of standing on them
+    const t = tex(64, 64, (c, cw, ch) => {
+      const r = c.createRadialGradient(cw / 2, ch / 2, 0, cw / 2, ch / 2, cw / 2);
+      r.addColorStop(0.00, 'rgba(0,0,0,1.00)');
+      r.addColorStop(0.38, 'rgba(0,0,0,0.78)');
+      r.addColorStop(0.70, 'rgba(0,0,0,0.34)');
+      r.addColorStop(1.00, 'rgba(0,0,0,0.00)');
+      c.fillStyle = r; c.fillRect(0, 0, cw, ch);
+    });
+    // the yaw goes on a parent group, not on the plane: a rotation.z on a plane already laid flat
+    // tilts it upright, and the decal is then an invisible vertical card
+    const decal = new THREE.Group();
+    const dm = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.90),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    dm.rotation.x = -Math.PI / 2; dm.renderOrder = 2;
+    decal.add(dm);
+    decal.position.set(p.x, 1.606, p.z); decal.rotation.y = p.ry;
+    decal.name = 'contactShadow';
+    decal.visible = !/noshadow/.test(location.search);
+    PEOPLE.add(decal);
+  }
+  return true;
+})();
+
+// ---------------------------------------------------------------- light
+scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
+// the last of the day is behind the camera's left, so the town face keeps a little of it: without
+// this the brick row is a silhouette and reads as untextured boxes again
+const townFill = new THREE.DirectionalLight(0x9fb6d4, 1.15);
+townFill.position.set(9, 10, -18); townFill.target.position.set(-2, 2.5, 5);
+scene.add(townFill); scene.add(townFill.target);
+// the left edge was going to dead black: a second, weaker sky fill from that side, aimed at the
+// buildings the main fill cannot see
+const edgeFill = new THREE.DirectionalLight(0x8fa8c8, 0.55);
+edgeFill.position.set(-18, 6, -8); edgeFill.target.position.set(-15, 2.5, 7);
+scene.add(edgeFill); scene.add(edgeFill.target);
+const dusk = new THREE.DirectionalLight(0xffa968, 1.35);
+dusk.position.set(-28, 6, -34); dusk.target.position.set(0, 0, 0);
+dusk.castShadow = true; dusk.shadow.mapSize.set(2048, 2048);
+dusk.shadow.camera.left = -30; dusk.shadow.camera.right = 30;
+dusk.shadow.camera.top = 20; dusk.shadow.camera.bottom = -20;
+dusk.shadow.camera.far = 120;
+scene.add(dusk); scene.add(dusk.target);
+
+// A FILL FROM THE CAMERA SIDE. A floor value on the material keeps a black out of the picture and
+// flattens every surface above it to the same number, which is worse: a figure whose near side and far
+// side are the same value is a box whatever its average says. The form comes from light, so the fill
+// comes from the camera, low enough to keep the harbour's dusk intact and warm enough not to paint the
+// skin. It moves with the camera because it is the camera's light.
+// A POINT LIGHT AND NOT A DIRECTIONAL ONE, because a directional light gives a flat box one value:
+// every point on a flat face has the same normal, so the face is painted one number however bright the
+// light is. A point light close to the figure falls off across it, so the near shoulder and the far
+// shoulder are different values and the body has a gradient to read. That is the difference between a
+// carton and a person and it cannot be done with a colour.
+const charFill = new THREE.PointLight(0xc9b49a, 2.4, 9, 2);
+scene.add(charFill);
+window.CHAR_FILL = charFill;   // so a still harness puts the camera's light where the camera is
+
+// the lantern on the quay coping has a light of its own: without it the wall it stands against is a
+// black diagonal in the quayRun view, and a cutaway that reads as black on a phone is not a cutaway
+{
+  const lanternFill = new THREE.PointLight(0xffc07a, 45.0, 18, 1.7);
+  lanternFill.position.set(-2.20, 2.10, 2.10);
+  scene.add(lanternFill);
+}
+
+// the rule as a distance: past this the figures are lumps behind rigging and they stay out
+const PEOPLE_FOCUS = new THREE.Vector3(-1.90, 1.80, 4.55);
+function updatePeople() {
+  // A FIGURE BELONGS TO A SET. The rig says which set it is shooting, and only that set's figures are
+  // drawn: the quay group would otherwise stand on the stones in every harbour view, and the room
+  // pair would stand in the water outside the house.
+  const rigNow = (window.__rigName || '');
+  const rig = RIGS.find(r => r.name === rigNow) || {};
+  // A STILL SHOOTS THE SET IT NAMES. The harness shoots rigs that are not in this list - a new framing
+  // being tried out - and a rig the list does not know has no set, so the room drew no men at all and
+  // a test frame of the table was a photograph of an empty room.
+  const subj = window.__rigSubj || rig.subj;
+  // THE MAN IN THE BOAT BELONGS TO THE FOG SHOTS TOO. He was drawn only on the rigs whose set is 'crew',
+  // so every fog shot of the boat coming out of the edge was a boat with nobody in it - and the film's
+  // image line is one man standing in her. A fog rig looks at the water past the mouth, and the only
+  // people out there are the ones in the boat.
+  const onSet = subj === 'room' ? 'room' : ((subj === 'crew' || subj === 'fog') ? 'boat' : 'quay');
+  const d = cam.position.distanceTo(PEOPLE_FOCUS);
+  for (const e of SET_CAST) {
+    if (!e.person || !e.person.group) continue;
+    e.person.group.visible = (e.on === onSet) && (onSet !== 'quay' || d < 24);
+  }
+  PEOPLE.visible = onSet === 'quay' && d < 24;
+  // ON THE CREW RIGS THE BOAT THAT COMES OUT OF THE FOG IS THE ONLY THING ON THE WATER. The moored
+  // hull sits a metre and a half from the quay's edge and at a long lens it is the whole frame, with
+  // the boat in the fog a small shape under it.
+  // THE MOORED HULL IS NOT IN THE FOG SHOTS EITHER. The mouth is shot from the quay's edge beside her,
+  // so her masts and rigging stood across the right third of the opening frame at a metre and a half -
+  // first her stern lantern, then the gold rigging. This film's harbour is empty because nothing
+  // leaves it; she belongs to the quay shots, where the people are.
+  if (ASSETS.ship) ASSETS.ship.visible = rig.subj !== 'crew' && rig.subj !== 'fog';
+  for (const b of BOATS) if (b.userData.stern) for (const o of b.userData.stern) o.visible = b.visible;
+  // AND THE MOORED HULL'S LAMP IS AT THE CAMERA'S SHOULDER ON THE MOUTH RIGS. The mouth is shot from
+  // the quay's edge beside her, so her stern lantern hung across the opening frame at a metre and a
+  // half: a brass lamp the size of the picture with the fog behind it. The hull stays, the lamp does not.
+  if (subj === 'fog' && ASSETS.ship && ASSETS.ship.userData.stern)
+    for (const o of ASSETS.ship.userData.stern) o.visible = false;
+}
+setInterval(updatePeople, 100);
+window.updatePeople = updatePeople;   // a still renders synchronously: it cannot wait for the tick
+
+// ---------------------------------------------------------------- the house interior
+// Lines 6 and 20: she closes the curtains on the harbour side, he keeps them open. One location,
+// two states, one rig. The kit building at (9.6, 9.8) is a closed shell - one mesh, one material,
+// no interior and no window hole - so the room is inward-facing surfaces with real textures built
+// inside it, the same pattern the quay set. The shell's material is single sided, so from inside
+// the room its walls are not drawn and the window looks out at the real harbour.
+// the room is sized to fit inside the kit building that is already standing at (9.6, 9.8), which is
+// 2.45 m square: a room bigger than its own house would have the house's outside wall across the
+// window. Measured from the building's own bounding box, not guessed.
+// a real room, not a footprint: 4.0 x 3.5 m, the window in the long wall. The kit building that stood
+// here is hidden and the room's own walls are the house, because an interior that inherits a 2.45 m
+// footprint is a cupboard and every shot in it is a close-up.
+const HOUSE = { x: 2.4, z: 9.6, w: 4.0, d: 3.5, h: 2.50, floorY: 1.60,
+                winW: 1.30, winSill: 0.95, winH: 1.10 };
+const HOUSE_STATE = (new URLSearchParams(location.search).get('curtains') || 'open');
+
+const named = (url, tag) => loadGLTF(url).then((g) => { console.log('PROP LOADED ' + tag); return g; });
+const propReady = Promise.all([
+  named('/films/the-seventh-boat/assets/house/props/WoodenTable_01/WoodenTable_01_1k.gltf', 'table'),
+  named('/films/the-seventh-boat/assets/house/props/WoodenChair_01/WoodenChair_01_1k.gltf', 'chair'),
+  named('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf', 'shelf'),
+  named('/films/the-seventh-boat/assets/house/props/vintage_oil_lamp/vintage_oil_lamp_1k.gltf', 'oillamp')
+]).then(([t, c, sh, o]) => {
+  ASSETS.table = t.scene; ASSETS.chair = c.scene; ASSETS.shelf = sh.scene; ASSETS.oillamp = o.scene;
+  return true;
+}).catch(e => { console.error('PROP LOAD FAILED', e); return false; });
+CP('props defined');
+const tableReady = propReady;
+const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(() => {
+  try {
+  CP('house build start');
+  const M_PER_TILE = 1.25;                       // one plaster tile is 1.25 m, so the wall is not stretched
+  const matFor = (d, n, a, w, h, color, rough) => {
+    const map = d.clone(); map.repeat.set(w / M_PER_TILE, h / M_PER_TILE); map.needsUpdate = true;
+    const nor = n.clone(); nor.repeat.copy(map.repeat); nor.needsUpdate = true;
+    const arm = a.clone(); arm.repeat.copy(map.repeat); arm.needsUpdate = true;
+    // double sided: the room's walls are the house's walls, and a single-sided plane is invisible
+    // from the quay, which left the room standing open like a stage set with a window in it
+    return new THREE.MeshStandardMaterial({ map, normalMap: nor, roughnessMap: arm, color, roughness: rough,
+      side: THREE.DoubleSide });
+  };
+  const plasterD = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_diff_1k.jpg', true);
+  const plasterN = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_nor_gl_1k.jpg', false);
+  const plasterA = loadTex('/films/the-seventh-boat/assets/house/clay_plaster/clay_plaster_arm_1k.jpg', false);
+  const floorD   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_diff_1k.jpg', true);
+  const floorN   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_nor_gl_1k.jpg', false);
+  const floorA   = loadTex('/films/the-seventh-boat/assets/house/old_wood_floor/old_wood_floor_arm_1k.jpg', false);
+  const linenD   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_diff_2k.jpg', true);
+  const linenN   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_nor_gl_2k.jpg', false);
+  const linenP   = loadTex('/films/the-seventh-boat/assets/house/rough_linen/rough_linen_disp_2k.jpg', false);
+
+  CP('house textures');
+  const H = HOUSE, x0 = H.x - H.w / 2, x1 = H.x + H.w / 2, z0 = H.z - H.d / 2, z1 = H.z + H.d / 2;
+  const y0 = H.floorY, y1 = H.floorY + H.h;
+  const surface = (w, h, mat, px, py, pz, ry) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    m.position.set(px, py, pz); m.rotation.y = ry; m.receiveShadow = true;
+    scene.add(m); return m;
+  };
+  // floor and ceiling: a plane is a surface, and the texture is a metre-sized tile on both
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(H.w, H.d),
+    matFor(floorD, floorN, floorA, H.w, H.d, 0xa89684, 0.82));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(H.x, y0 + 0.001, H.z); fl.receiveShadow = true; scene.add(fl);
+  const ce = new THREE.Mesh(new THREE.PlaneGeometry(H.w, H.d),
+    matFor(plasterD, plasterN, plasterA, H.w, H.d, 0x8f8577, 0.98));
+  ce.rotation.x = Math.PI / 2; ce.position.set(H.x, y1, H.z); ce.receiveShadow = true; scene.add(ce);
+  // back and side walls
+  surface(H.w, H.h, matFor(plasterD, plasterN, plasterA, H.w, H.h, 0xd2c7b2, 0.96), H.x, y0 + H.h / 2, z1, Math.PI);
+  surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xcabfab, 0.96), x0, y0 + H.h / 2, H.z, Math.PI / 2);
+  surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96), x1, y0 + H.h / 2, H.z, -Math.PI / 2);
+  // the window wall, four pieces around a real hole: the hole is what the harbour comes through
+  const sillY = y0 + H.winSill, headY = sillY + H.winH, side = (H.w - H.winW) / 2;
+  surface(H.w, H.winSill, matFor(plasterD, plasterN, plasterA, H.w, H.winSill, 0xcfc4af, 0.96),
+          H.x, y0 + H.winSill / 2, z0, 0);
+  surface(H.w, y1 - headY, matFor(plasterD, plasterN, plasterA, H.w, y1 - headY, 0xcfc4af, 0.96),
+          H.x, headY + (y1 - headY) / 2, z0, 0);
+  surface(side, H.winH, matFor(plasterD, plasterN, plasterA, side, H.winH, 0xcfc4af, 0.96),
+          x0 + side / 2, sillY + H.winH / 2, z0, 0);
+  surface(side, H.winH, matFor(plasterD, plasterN, plasterA, side, H.winH, 0xcfc4af, 0.96),
+          x1 - side / 2, sillY + H.winH / 2, z0, 0);
+  // the wall has thickness: four reveals lining the hole from the outside face back to the room, so
+  // from the quay the window is a hole in a wall and not a picture frame on a flat card
+  const revealMat = matFor(plasterD, plasterN, plasterA, 0.6, 0.6, 0xbfb49f, 0.97);
+  const reveal = (w, h, d, px, py, pz) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), revealMat);
+    m.position.set(px, py, pz); m.receiveShadow = true; scene.add(m); return m;
+  };
+  reveal(H.winW + 0.02, 0.02, 0.26, H.x, headY + 0.01, z0 - 0.13);          // head
+  reveal(H.winW + 0.02, 0.02, 0.26, H.x, sillY - 0.01, z0 - 0.13);          // sill
+  reveal(0.02, H.winH + 0.02, 0.26, H.x - H.winW / 2 - 0.01, sillY + H.winH / 2, z0 - 0.13);
+  reveal(0.02, H.winH + 0.02, 0.26, H.x + H.winW / 2 + 0.01, sillY + H.winH / 2, z0 - 0.13);
+  // the frame and the sill board: timber, not plaster, and the sill is where the lamp stands
+  const timber = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 0.85 });
+  const bar = (w, h, d, px, py, pz) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), timber);
+    m.position.set(px, py, pz); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+  };
+  bar(H.winW + 0.10, 0.07, 0.10, H.x, sillY - 0.02, z0 - 0.03);      // sill
+  bar(H.winW + 0.10, 0.07, 0.10, H.x, headY + 0.02, z0 - 0.03);      // head
+  bar(0.07, H.winH, 0.10, H.x - H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
+  bar(0.07, H.winH, 0.10, H.x + H.winW / 2, sillY + H.winH / 2, z0 - 0.03);
+  bar(0.05, H.winH, 0.05, H.x, sillY + H.winH / 2, z0 - 0.03);       // centre mullion
+  // the outside face, so the window can be shot square on from the quay: frame and sill on the
+  // harbour side, and a pane that is a per-shot flag, because the boat film looks through a hole
+  bar(H.winW + 0.14, 0.08, 0.12, H.x, sillY - 0.03, z0 - 0.09);
+  bar(H.winW + 0.14, 0.08, 0.10, H.x, headY + 0.03, z0 - 0.08);
+  bar(0.08, H.winH + 0.08, 0.10, H.x - H.winW / 2 - 0.03, sillY + H.winH / 2, z0 - 0.08);
+  bar(0.08, H.winH + 0.08, 0.10, H.x + H.winW / 2 + 0.03, sillY + H.winH / 2, z0 - 0.08);
+  bar(H.winW + 0.26, 0.07, 0.26, H.x, sillY - 0.06, z0 - 0.14);
+  if (/glass/.test(location.search)) {
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(H.winW, H.winH),
+      new THREE.MeshStandardMaterial({ color: 0xcfe0ea, transparent: true, opacity: 0.16,
+        roughness: 0.04, metalness: 0.0, side: THREE.DoubleSide }));
+    pane.position.set(H.x, sillY + H.winH / 2, z0 - 0.005);
+    pane.name = 'windowGlass'; scene.add(pane);
+  }
+  // a wide sill board the lamp can stand on
+  bar(H.winW + 0.30, 0.06, 0.18, H.x, sillY - 0.02, z0 + 0.19);   // fully inside the wall face
+
+  // ---- the curtain: cloth, not a card. Fold geometry gives the silhouette, the linen's own normal
+  // and displacement maps give the creases, and open/closed is one rig with a parameter, never two
+  // models, because the pair of lines is the whole point.
+  const linenMat = new THREE.MeshStandardMaterial({
+    map: linenD, normalMap: linenN, displacementMap: linenP, displacementScale: 0.006,
+    color: 0x7b7263, roughness: 0.98, side: THREE.DoubleSide
+  });
+  linenD.repeat.set(2.2, 2.0); linenN.repeat.set(2.2, 2.0); linenP.repeat.set(2.2, 2.0);
+  linenMat.normalScale.set(0.55, 0.55);
+  const panelW = H.winW / 2 + 0.10, panelH = H.winH + 0.16;
+  const foldGeo = (w, h) => {
+    const g = new THREE.PlaneGeometry(w, h, 34, 8);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const u = (p.getX(i) / w + 0.5) * Math.PI * 4.0;
+      const v = (p.getY(i) / h + 0.5);
+      // folds are deeper at the hem than at the heading, the way a hanging curtain actually falls
+      const bow = 0.035 * Math.sin(Math.PI * (p.getX(i) / w + 0.5));
+      p.setZ(i, bow + Math.sin(u) * 0.075 * (0.40 + 0.60 * (1 - v)));
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const panels = [];
+  for (let i = 0; i < 2; i++) {
+    const m = new THREE.Mesh(foldGeo(panelW, panelH), linenMat);
+    m.position.set(H.x, sillY + H.winH / 2 + 0.02, z0 + 0.30);
+    m.castShadow = true; m.receiveShadow = true; m.name = 'curtain' + i;
+    scene.add(m); panels.push(m);
+  }
+  const setCurtains = (state) => {
+    const closed = state !== 'open';
+    const k = closed ? 1.0 : 0.42;                 // how much of its width the panel keeps when gathered
+    panels.forEach((p, i) => {
+      const s = i === 0 ? -1 : 1;
+      p.scale.x = k;
+      p.position.x = H.x + s * (closed ? panelW / 2 - 0.03 : H.winW / 2 - panelW * k / 2 + 0.01);
+    });
+  };
+  setCurtains(HOUSE_STATE);
+
+  // ---- the lamp: the existing kit lantern, lit, warm and low, close enough that the linen catches
+  // it. Without it the room is a black box with a bright rectangle and the curtain is a silhouette
+  // against nothing.
+  const tableAt = new THREE.Vector3(H.x - 0.30, H.floorY, z0 + 1.20);
+  const tableTop = H.floorY + 0.76;
+  if (ASSETS.table) {
+    const T = ASSETS.table.clone(true);
+    const tb = new THREE.Box3().setFromObject(T);
+    const ts = tb.getSize(new THREE.Vector3());
+    T.scale.multiplyScalar(0.76 / ts.y);                 // a table is 76 cm at the top
+    T.updateMatrixWorld(true);
+    const tb2 = new THREE.Box3().setFromObject(T);
+    T.position.set(tableAt.x, H.floorY - tb2.min.y, tableAt.z);
+    T.rotation.y = 0.42;
+    T.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(T);
+  }
+  const place = (obj, x, z, ry, height, yBase) => {
+    const O = obj.clone(true);
+    const b0 = new THREE.Box3().setFromObject(O);
+    const sz0 = b0.getSize(new THREE.Vector3());
+    O.scale.multiplyScalar(height / sz0.y);
+    O.updateMatrixWorld(true);
+    const b1 = new THREE.Box3().setFromObject(O);
+    O.position.set(x, yBase - b1.min.y, z);
+    O.rotation.y = ry;
+    O.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(O); return O;
+  };
+  if (ASSETS.shelf) place(ASSETS.shelf, H.x + 1.55, z1 - 0.16, Math.PI, 1.75, H.floorY);
+  if (ASSETS.oillamp) place(ASSETS.oillamp, H.x + 1.35, z1 - 0.30, 0.2, 0.34, H.floorY + 0.86);
+  const lampAt = new THREE.Vector3(tableAt.x, tableTop, tableAt.z);
+  if (ASSETS.lantern) {
+    const L = ASSETS.lantern.clone(true);
+    const bb = new THREE.Box3().setFromObject(L);
+    const sz = bb.getSize(new THREE.Vector3());
+    L.scale.multiplyScalar(0.30 / Math.max(sz.x, sz.y, sz.z));
+    const bb2 = new THREE.Box3().setFromObject(L);
+    L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
+    scene.add(L);
+  }
+  const lampLight = new THREE.PointLight(0xffb066, 14.0, 9.0, 1.6);
+  lampLight.position.set(lampAt.x, lampAt.y + 0.28, lampAt.z);
+  scene.add(lampLight);
+  window.LAMP_LIGHT = lampLight;
+  // DAYLIGHT IS A STATE. The lamp is the room's night light; in the morning the room is lit by the
+  // window, and a kitchen at breakfast lit by an oil lamp is a kitchen at night.
+  // IN THE WINDOW, NOT OVER THE TABLE. At 1.70 m above the floor and 0.35 m inside the room the fill
+  // sat directly above the table top, a metre from it: the table measured 162 mean and blew to white
+  // in every morning shot. It stands in the window opening now, higher and further back, and weaker.
+  const windowFill = new THREE.PointLight(0xdfe8f0, 13.0, 9.0, 1.5);
+  windowFill.position.set(2.40, H.floorY + 1.95, z0 - 0.05);
+  windowFill.visible = false;
+  scene.add(windowFill);
+  window.WINDOW_FILL = windowFill;
+  const lampGlow = glowSprite(0.34);
+  lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
+  // a low warm bounce off the floor so the far wall is a room and not a void
+  const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
+  bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
+
+  // THE FOG's room pair. The father is the shared module's one entry and he is seated at the table;
+  // the son is the same man at fifty, standing, serving him. The film's arithmetic is in the fact that
+  // the two men at this table are the same age as each other and forty years apart, so the father is
+  // not a second set of numbers with grey hair - he is the same man, and he is younger than his son.
+  const dad = createCharacter(THREE, { ...CAST.fog_father_30, pose: 'sit' });
+  const mum = createCharacter(THREE, CAST.fog_son_50);
+  const SIT = dad.sitDrop || 0;
+  dad.group.userData.seated = true;
+  scene.add(dad.group);
+  scene.add(mum.group);
+  SET_CAST.push({ person: dad, on: 'room' }, { person: mum, on: 'room' });
+  // the chairs: kit furniture, placed. He sits on one at the table; the other two face each other at
+  // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
+  if (ASSETS.chair) {
+    place(ASSETS.chair, 1.12, 9.05,  Math.PI / 2, 0.92, H.floorY);
+    place(ASSETS.chair, 2.20, 10.60,  Math.PI / 2, 0.92, H.floorY);
+    place(ASSETS.chair, 3.10, 10.60, -Math.PI / 2, 0.92, H.floorY);
+  }
+  // THE FIRE IS LIGHT. There is no hearth, no grate and no flame model anywhere in this repo, and a
+  // fire built from primitives is a prop I am not allowed to hand-model. So the fire is the room's
+  // warm source at the hearth end, low and orange, and the two chairs are drawn up to it: the film
+  // never needs to see the fire itself, only what it does to the two men and the room.
+  const fire = new THREE.PointLight(0xff8a3c, 26.0, 7.0, 1.7);
+  fire.position.set(2.65, H.floorY + 0.42, 10.95);
+  fire.visible = false;
+  scene.add(fire);
+  window.FIRE_LIGHT = fire;
+  // a figure in a chair is a figure with its legs forward and its hips at the seat: the pose module
+  // returns how far the body drops, and the drop is applied here so the feet are not through the floor
+  // A SEATED BODY GOES DOWN, NOT UP. The group's origin is at the feet, so a hip at seat height puts
+  // the origin BELOW the floor by the amount a standing figure had its hip above it.
+  const seatAt = (ch, x, z, ry) => { if (!ch) return;
+    ch.group.position.set(x, H.floorY - SIT, z);
+    ch.group.rotation.y = ry;
+    ch.group.userData.baseY = H.floorY - SIT; ch.group.userData.baseRotY = ry; };
+  const standAt = (ch, x, z, ry) => { if (!ch) return;
+    ch.group.position.set(x, H.floorY, z);
+    ch.group.rotation.y = ry;
+    ch.group.userData.baseY = H.floorY; ch.group.userData.baseRotY = ry; };
+  // TWO STAGINGS, ONE PAIR. The table and the fire are the same two men in the same room, so the same
+  // two figures are moved between them rather than four figures existing and two of them being wrong
+  // in every shot.
+  const stageRoom = (name) => {
+    const n = String(name || '');
+    if (/^fire/.test(n)) {
+      seatAt(dad, 2.20, 10.60,  Math.PI / 2);
+      seatAt(mum, 3.10, 10.60, -Math.PI / 2);
+    } else {
+      seatAt(dad, 1.35, 9.05,  Math.PI / 2);
+      standAt(mum, 2.85, 9.05, -Math.PI / 2);
+    }
+  };
+  const stageCurtain = () => {};
+  stageRoom('kitchen');
+  if (ASSETS.bldC) ASSETS.bldC.visible = false;    // the room's own walls are the house now
+  // the gable roof is added to the scene on its own, not as a child of the building, so hiding the
+  // building left its roof floating over the room
+  // the roof and its chimney are added to the scene on their own rather than as children of the
+  // building, so hiding the building left both floating over the room: anything of that building
+  // above the room's own ceiling goes with it
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const near = Math.abs(o.position.x - 2.4) < 1.6 && Math.abs(o.position.z - 9.6) < 1.6;
+    if (near && (o.name === 'roof' || o.position.y > H.floorY + H.h + 0.05)) o.visible = false;
+  });
+  window.HOUSE = { HOUSE, setCurtains, stageCurtain, stageRoom, lampAt, panels, dad, mum };
+  return true;
+
+  CP('house built');
+  } catch (e) { console.log('HOUSE BUILD THREW: ' + ((e && e.stack) || e)); throw e; }
+}).catch(e => { console.error('HOUSE BUILD FAILED', e); window.HOUSE_ERROR = String(e); return false; });
+
+// ---------------------------------------------------------------- the town under the water
+// Not a reflection. The line says there was a town down there, lit, so there is a town down there:
+// a dozen boxes standing on the bed, dim warm windows in some of them, and the water between the
+// camera and the town is what makes it water rather than a picture of a town.
+function buildSunkenTown() {
+  const G = new THREE.Group(); G.name = 'sunkenTown';
+  const bedY = -10.6;
+  // a town under water is a skyline first and lit windows second: the walls have to be lighter than
+  // the murk behind them or the windows float in nothing
+  const lit = new THREE.MeshStandardMaterial({ color: 0x5d6b74, roughness: 1.0 });
+  const roofM = new THREE.MeshStandardMaterial({ color: 0x39434a, roughness: 1.0 });
+  const winMat = new THREE.MeshStandardMaterial({
+    color: 0x120b06, emissive: new THREE.Color(0xff8a2a), emissiveIntensity: 1.15, roughness: 0.7
+  });
+  // fixed layout, not random: a film is rebuilt from the repo and must come out the same
+  const PLAN = [
+    [-9.2, -23.0, 4.2, 8.4, 3.4], [-3.4, -26.6, 5.2, 9.2, 3.9], [ 2.8, -22.6, 4.4, 7.4, 3.6],
+    [ 8.4, -28.4, 5.0, 8.9, 4.2], [-7.6, -32.2, 3.9, 6.8, 3.1], [ 0.2, -34.8, 5.5, 9.4, 4.4],
+    [ 6.6, -38.0, 4.2, 7.9, 3.4], [-11.4, -37.6, 4.7, 8.1, 3.9], [-1.2, -42.6, 5.7, 9.9, 4.7],
+    [ 10.2, -33.2, 3.9, 7.1, 3.1], [ 3.6, -45.4, 5.0, 8.6, 3.9], [-8.8, -46.2, 4.4, 7.8, 3.6],
+    // a nearer rank, so the shot does not give its lower third away to empty water
+    [-5.6, -13.4, 3.6, 6.8, 3.0], [ 1.4, -12.2, 4.0, 7.4, 3.2], [ 7.8, -15.0, 3.4, 6.2, 2.9],
+    [-1.8, -17.8, 4.6, 8.0, 3.6]
+  ];
+  PLAN.forEach(([x, z, w, h, d], i) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lit);
+    m.position.set(x, bedY + h / 2, z);
+    m.rotation.y = (i % 3 - 1) * 0.12;
+    m.name = 'sunken_' + i;
+    G.add(m);
+    // a roof, so the outline is a skyline and not a row of slabs
+    const rf = new THREE.Mesh(new THREE.BoxGeometry(w * 1.06, 0.55, d * 1.06), roofM);
+    rf.position.set(x, bedY + h + 0.27, z);
+    rf.rotation.y = m.rotation.y;
+    rf.name = 'sunkenRoof';
+    G.add(rf);
+    // windows on the face the camera looks at, two rows, only some of them lit
+    const rows = h > 6.2 ? 3 : 2;
+    for (let r = 0; r < rows; r++) for (let c = -1; c <= 1; c++) {
+      if ((i * 7 + r * 3 + c + 3) % 4 === 0) continue;          // a dark window here and there
+      const wm = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.62), winMat);
+      wm.position.set(x + c * (w * 0.26), bedY + h * (0.30 + r * 0.26), z + d / 2 + 0.03);
+      wm.name = 'sunkenWin';
+      G.add(wm);
+    }
+  });
+  // the murk is lit from inside it, not from above: two small warm lights over the roofs
+  for (const [lx, lz] of [[-4.0, -26.0], [3.2, -36.0]]) {
+    const L = new THREE.PointLight(0xffa04a, 22, 26, 2.0);
+    L.position.set(lx, -4.0, lz);
+    G.add(L);
+  }
+  // the light a sunken town actually has: daylight coming down through the surface, cool and faint,
+  // which is what makes the walls read as walls and puts the town in water rather than in a void
+  const sun = new THREE.DirectionalLight(0x9fc4e8, 0.85);
+  sun.position.set(4.0, 12.0, 6.0);
+  sun.target.position.set(0.0, -6.0, -30.0);
+  G.add(sun); G.add(sun.target);
+  window.SUNLIGHT = sun;
+  scene.add(G);
+  return G;
+}
+window.buildSunkenTown = buildSunkenTown;
+
+// ---------------------------------------------------------------- the rigs
+const RIGS = [
+  { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
+  { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
+  { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
+  { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
+  { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55, room: true },
+  { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
+  // MOVED OUT OF THE ROOM. This rig stood at z 10.90, inside the four-by-three-and-a-half-metre room
+  // built for line 7 (x 0.40..4.40, z 7.85..11.35), so all four of its shots were a cream plaster wall
+  // filling the frame. It now stands on the quay in front of the room, looking across at the two
+  // figures with the water and the boats behind them.
+  { name: 'figureTest',  subj: 'people', p: [ 2.40, 2.70,  7.40], look: [-1.60, 2.05,  4.60], fov: 46 },
+  // the four views that take the harbour from four to eight: a view is a camera position and a
+  // framing, and the pace of every film in this location is set by how many of them exist
+  { name: 'harbourLow',  subj: 'quay',   p: [-2.00, 1.05, -3.00], look: [ 1.00, 2.20,  6.00], fov: 44 },
+  { name: 'boatStern',   subj: 'boats',  p: [ 2.50, 1.20, -9.00], look: [-3.00, 0.90, -16.00], fov: 36 },
+  { name: 'townFront',   subj: 'town',   p: [ 0.50, 2.20, -6.00], look: [ 0.50, 3.00,  10.00], fov: 40 },
+  // the eighth view: a second way to see the TOWN, not another way to see the water - along the quay
+  // from the water, boats on one side and the lamps going down the wall
+  { name: 'quayRun',     subj: 'quay',   p: [-6.50, 2.10, -4.50], look: [ 8.00, 2.60,  3.20], fov: 40 },
+  // the town below the water: the camera sits on the surface, so the real town is the top of the
+  // frame and the same town turned over about the waterline is the bottom of it
+  { name: 'waterMirror', subj: 'town',   p: [-1.00, 0.42, -6.00], look: [ 0.80, 0.55,  8.00], fov: 42 },
+  // the town under the water: shot from the deck of the moored hull, over its bow, down at the bed
+  { name: 'sunkenTown',  subj: 'town',   p: [ 0.00, 2.40, -2.00], look: [ 0.00,-3.20, -16.00], fov: 46 },
+  // the waterline: the eye a hand's width above the water beside a hull, looking up its planking.
+  // The voice comes from under the boat, so the camera is where the voice is.
+  { name: 'waterline',   subj: 'boats',  p: [ -0.60, 0.24, -15.20], look: [ -2.90, 1.30, -12.20], fov: 50 },
+  // the curtain: from across the room and off her shoulder, so she is a person at the glass and the
+  // cloth is what she is reaching for rather than the subject. Close enough to read her face, far
+  // enough to hold the room. The same camera serves the pair at lines 6 and 20; the state is the
+  // difference between them, and the camera is not.
+  { name: 'curtain',     subj: 'window', p: [  4.02, 2.98,  9.02], look: [ 2.35, 2.86,  8.45], fov: 52, room: true },
+  // the open state is his shot and he is a head taller than she is and stands nearer the lens, so the
+  // same camera made him a black mass. Two distances, not two rooms: the light and the staging are the
+  // same and only the camera has moved, because a man at a window and a woman at a window are two
+  // people and not a continuity error.
+  { name: 'curtainOpen', subj: 'window', p: [  1.15, 3.05, 10.75], look: [ 2.20, 2.75,  8.35], fov: 48, room: true },
+  // THE CAMERA KIT NEEDS A CAMERA THAT IS NOT ON THE GROUND. He watched a film that was 45 pans and said
+  // so in four words: have drone shots, not just pan. These are the aerials: high, over the water and the
+  // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
+  // steep, so the frame is mostly ground and water rather than sky: a shallow aerial is a skyline, and a
+  // skyline from the air is the same picture as a skyline from the quay, which is what the gate caught
+  { name: 'boathouseDoor', subj: 'door', p: [ -7.10, 2.45,  6.30], look: [ -6.20, 1.70,  9.40], fov: 42 },
+  { name: 'tinInsert',     subj: 'tin',  p: [ -1.95, 2.32,  4.10], look: [ -1.95, 1.920, 2.28], fov: 30 },
+  { name: 'fogBank',     subj: 'boats',  p: [ -4.60, 3.60,  1.20], look: [ -1.20, 1.30, -10.00], fov: 42 },
+  { name: 'nightWall',   subj: 'lamps',  p: [ -6.00, 3.40,  6.50], look: [ 0.50, 0.60, -12.00], fov: 44 },
+  { name: 'aerialTown',  subj: 'air',    p: [  0.00, 11.0, -16.0], look: [ 0.00, 0.00, -2.00], fov: 42 },
+  { name: 'aerialQuay',  subj: 'air',    p: [  8.00,  9.5,  -6.0], look: [ 0.50, 0.20,  1.50], fov: 46 },
+  { name: 'aerialRoofs', subj: 'air',    p: [ -7.00, 12.0,  -2.0], look: [ 2.00, 1.50,  5.00], fov: 40 },
+  // THE FOG'S OWN VIEWS. This film is one object seen from different distances: the wall at the mouth,
+  // and what comes out of it. Nothing here looks at the inside of the fog, and no camera crosses the
+  // edge - the queue is explicit that there is no shot inside it and nothing moving in it.
+  { name: 'mouthWall',   subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-1.40, 1.65, -27.00], fov: 40 },
+  { name: 'mouthEdge',   subj: 'fog', p: [-3.00, 1.60, -14.00], look: [-1.50, 1.60, -27.00], fov: 36 },
+  // FROM THE QUAY, NOT FROM THE WATER. Standing on the water 17 m off the wall, its top is 6.6 m above
+  // the camera and 21 degrees up against a 17 degree half-frame: the fog fills everything above the
+  // waterline and there is no edge in the shot at all, which is the one thing the film is about. Both
+  // of these stand back on the quay instead, where the edge is in frame and a boat has somewhere to go.
+  // and not at z 10 either: that stands inside the town's buildings and the frame is brick. The quay
+  // this harbour is shot from is z 0 to 8, and the verified mouth frame came from z 6.
+  { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-2.00, 1.70, -26.00], fov: 42 },
+  // OUT OF THE FOG LOOKED INTO NOTHING. Its aim point was 28 m out over open water in a 0.03 density
+  // fog, so the whole frame was fog-coloured to within two levels and the render's blank check refused
+  // it - twice, on two different lines. It aims at the boat coming out of the wall now: the hull and
+  // the crew are 21 m out, in front of the wall, and the frame has a subject in it.
+  { name: 'outOfFog',    subj: 'fog', p: [-3.30, 2.35,   2.30], look: [-5.60, 3.30, -18.00], fov: 42 },
+  { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
+  // THE MAN IN THE BOAT. The spec's IMAGE line is a boat coming out of the fog with one man standing
+  // in her, and a man at twenty-seven metres is a hundred and fifty pixels tall - a figure, not a
+  // lump - so this is a long lens from the quay on the one boat that stands off the mouth.
+  { name: 'boatCrew',    subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-6.50, 1.55, -18.00], fov: 26 },
+  { name: 'boatCrewWide', subj: 'crew', p: [-2.00, 2.40,   2.60], look: [-4.00, 1.60, -22.00], fov: 40 },
+  // THE WALL NEEDS MORE THAN TWO VIEWS. The picture gate refuses two shots inside twelve seconds that
+  // are the same picture, and this film puts forty-three shots on one object: with six views of the
+  // mouth the fog recurred every four seconds and the cut was refused before it was made. Six more
+  // distances on the same wall, all from the near side of the edge.
+  // MOUTH FAR IS NOT MOUTH WALL AT A LONGER LENS. It was the same camera with the fov opened from 40
+  // to 52, and the picture gate called it: 6.2 s apart, distance 10.6, the same wall in the same place.
+  // It is shot from the water now, low and off to the west, so the wall is met at eye level with the
+  // water in front of it and its eastern edge out of frame.
+  { name: 'mouthFar',    subj: 'fog', p: [-5.60, 1.30, -12.00], look: [-2.20, 1.75, -27.00], fov: 46 },
+  { name: 'mouthNear',   subj: 'fog', p: [-4.20, 2.30,   1.80], look: [-2.60, 1.60, -27.00], fov: 44 },
+  { name: 'edgeLow',     subj: 'fog', p: [-3.00, 1.95,   1.60], look: [-2.20, 1.45, -27.00], fov: 40 },
+  { name: 'edgeHigh',    subj: 'fog', p: [-1.20, 3.60,   2.20], look: [-2.00, 2.10, -27.00], fov: 42 },
+  { name: 'waterEdge',   subj: 'fog', p: [-2.00, 1.60,  -4.00], look: [-2.00, 1.40, -27.00], fov: 34 },
+  { name: 'mouthEast',   subj: 'fog', p: [ 0.60, 2.30,   2.40], look: [-1.00, 1.60, -27.00], fov: 46 },
+  // THE ROOM. The table is the film's whole second half: the same two men, the same question, three
+  // times. The camera is the same camera each time and only the light changes, because the repetition
+  // is the argument and a new angle would say it was a new scene.
+  { name: 'kitchenPair',  subj: 'room', p: [ 0.62, 3.42, 11.18], look: [ 2.20, 2.30,  9.05], fov: 62, room: true },
+  // the close is on the father, not on the son's back: from 2.55 the camera stood half a metre from the
+  // son's shoulder and the frame was his torso at point-blank range
+  { name: 'kitchenClose', subj: 'room', p: [ 2.45, 3.10, 10.10], look: [ 1.35, 2.38,  9.00], fov: 36, room: true },
+  // THE WINDOW HAS TO BE THE SHOT, NOT THE BACK OF SOMEBODY'S HEAD. From the right-hand corner the
+  // line to the glass passes straight through the son standing at the table, and the frame was his
+  // head with a window round it. From the left-hand corner the line passes between the two men.
+  // THE WINDOW RIG WAS THE PAIR RIG. It stood 0.4 m from kitchenPair and looked the same way: the
+  // picture gate measured the two frames 1.1 apart, which is the same photograph. It is at the table
+  // now, low, looking up into the glass, so the window is the subject and the men are out of the line.
+  { name: 'kitchenWindow',subj: 'room', p: [ 1.55, 2.45,  9.80], look: [ 2.40, 3.10,  7.75], fov: 46, room: true },
+  { name: 'firePair',     subj: 'room', p: [ 2.60, 3.20,  8.20], look: [ 2.65, 2.60, 10.55], fov: 58, room: true },
+  { name: 'fireClose',    subj: 'room', p: [ 2.60, 3.00,  9.55], look: [ 2.65, 2.28, 10.58], fov: 45, room: true },
+  // and the room needs more than five views for the same reason the mouth did: fifteen shots in one
+  // four-metre room at a second and a half each is eight distinct framings or a repeat inside the gate
+  { name: 'kitchenDoor',  subj: 'room', p: [ 4.15, 3.25, 10.20], look: [ 1.60, 2.45,  9.20], fov: 58, room: true },
+  // an insert, not a table: aimed at the father's hands on the cloth, which is where the line's decision
+  // happens. Aimed between the two men it was a photograph of a table top and nothing else.
+  { name: 'tableTop',     subj: 'room', p: [ 3.10, 3.10, 10.75], look: [ 1.40, 2.30,  9.00], fov: 44, room: true },
+  { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
+];
+
+// the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
+// standing on the deck, the near gunwale at the bottom of the frame, looking down and out at the
+// water where the town is, and the real town out of shot because the horizon is out of shot
+function sunkenCamera(rig) {
+  // the eye is IN the water, not on a boat above it: the surface is then the last thing at the top of
+  // the frame and the town fills the rest, which is what looking down into it means
+  return { p: [0.60, -1.20, 0.50], look: [0.00, -7.00, -34.00], fov: 58 };
+}
+window.sunkenCamera = sunkenCamera;
+
+function mirrorCamera(rig) {
+  // a boat out on the water, not the one tied to the quay: from the moored hull the quay is a metre
+  // away and the shot is a brick wall again. From a drifting boat the water is the frame and the
+  // town is under it.
+  // low and close to the quay: a reflection is only large in frame when the eye is near the water
+  // it is reflected in. The moored hull sits at the left edge, which is the boat the line is
+  // spoken from without needing a gunwale across the whole frame.
+  return { p: [-1.20, 1.15, -3.20], look: [-0.20, -1.90, 7.00], fov: 50 };
+}
+window.mirrorCamera = mirrorCamera;
+
+// the room has one lamp and it is across the room from the window, so the curtain's own face is the
+// darkest surface in the film. A small warm fill at the glass, on the curtain shots only, is the light
+// the window would actually throw back into the room.
+const curtainFill = new THREE.PointLight(0xffc98a, 14, 7, 2.0);
+curtainFill.position.set(2.45, 3.15, 8.75);
+curtainFill.visible = false;
+scene.add(curtainFill);
+window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth the way the film does
+
+// LINE 8: the tin the names go in. A kit tin, not a box meant to be one: a CC0 button tin from
+// 3dassets.dev (assets/tin.glb, 608 triangles, no textures, metal body and an ivory inner), which is
+// the small metal box the line is about. It sits on the boathouse threshold with the lit doorway
+// behind it, because that is the room where the names are read out.
+const TIN_AT = { x: -1.95, y: 1.845, z: 2.40 };
+let TIN = null, TIN_PAPERS = null;
+const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    if (o.material) { o.material = o.material.clone();
+      o.material.roughness = Math.min(1, (o.material.roughness ?? 0.6) + 0.20); o.material.envMapIntensity = 0.45;
+      // a name tin is old metal, not polished steel: the kit's body is near-white out of the box, and
+      // on a night shot that reads as a plastic tub
+      if (/metal/i.test(o.material.name || '')) { o.material.color = new THREE.Color(0x35322c); o.material.envMapIntensity = 0.25; }
+      else o.material.color = new THREE.Color(0xd9cfb4); } } });
+  const bb = new THREE.Box3().setFromObject(m);
+  const size = bb.getSize(new THREE.Vector3());
+  const k = 0.16 / Math.max(size.x, size.z);      // a tin the size of a hand, as a name tin is
+  m.scale.setScalar(k);
+  bb.setFromObject(m);
+  // on the quay coping under the lamp, not in the doorway: the lit opening is a flat fill behind a
+  // close object and it flattens the insert into a tin on a brown field. The lamp gives it a cast
+  // shadow and the harbour gives it a background with depth.
+  m.position.set(TIN_AT.x, TIN_AT.y - bb.min.y, TIN_AT.z);
+  m.rotation.y = 0.50;
+  m.visible = false;
+  m.name = 'tin_asset';
+  scene.add(m);
+  TIN = m; window.TIN = m;
+  // the kit's inner is three white discs, which read as buttons because that is what they are. The
+  // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
+  // glowing. The discs come out, the slips go in.
+  m.traverse(o => { if (o.isMesh && /ivory/i.test((o.material && o.material.name) || '')) o.visible = false; });
+  const slipMat = new THREE.MeshStandardMaterial({ color: 0xf7eed8, roughness: 0.96, side: THREE.DoubleSide });
+  const slip = (w, h) => {
+    const g = new THREE.PlaneGeometry(w, h, 2, 1);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < 1e-6) p.setZ(i, 0.0018);  // the fold
+    g.computeVertexNormals();
+    return g;
+  };
+  m.updateMatrixWorld(true);              // the bbox is read after the tin is placed, not before
+  const wb = new THREE.Box3().setFromObject(m);
+  const cx = (wb.min.x + wb.max.x) / 2, cz = (wb.min.z + wb.max.z) / 2;
+  TIN_PAPERS = new THREE.Group(); TIN_PAPERS.visible = false; scene.add(TIN_PAPERS);
+  // from a camera at the rim the inside of the tin is not the read, and a slip placed inside it was
+  // landing on the deck instead. The shot is the tin in profile with one slip standing proud. So the
+  // inside poses are gone and the proud slip is the only paper in the shot.
+  // and one stands proud of the rim, leaning out: from a camera at the rim that paper corner is the
+  // whole read - a name tin with a slip in it - and it does not depend on seeing what is in the tin
+  {
+    const q = new THREE.Mesh(slip(0.050, 0.062), slipMat);
+    q.position.set(cx + 0.020, wb.max.y + 0.006, cz - 0.004);
+    q.rotation.set(-1.22, 0.55, 0.30);
+    q.castShadow = true; q.receiveShadow = true;
+    TIN_PAPERS.add(q);
+  }
+  window.TIN_PAPERS = TIN_PAPERS;
+  return true;
+}, undefined, (e) => { console.error('ASSET LOAD FAILED tin', e); window.ASSET_ERROR = String(e); return false; });
+
+// LINE 7: the boathouse doorway with light in it. The kit building already has a door on its harbour face;
+// what it does not have is a room behind it, so the light is a lamp inside the doorway and the spill on the
+// step in front of it. A doorway is a camera and a light, not a new asset.
+// measured, not guessed: the kit building at (-6.2, 9.4) has its harbour face at z = 8.10, so the light
+// stands outside that face and the opening is set into it
+// measured from the kit mesh, not from its bounding box: the visible wall of building-small-a is the
+// face at local z 0.400, which at the building's scale 2.60 and position z 9.40 is world z 8.36. The
+// bbox min (8.10) is a plinth strip 10 cm proud of the wall, and the first version put the door 26 cm
+// in front of the wall because of it.
+const DOOR = { x: -6.20, z: 8.36 };
+const doorLight = new THREE.PointLight(0xffb877, 12.0, 7.5, 2.0);
+doorLight.position.set(DOOR.x, 1.35, DOOR.z - 0.30);
+doorLight.visible = false;
+scene.add(doorLight);
+const doorGlow = glowSprite(0.9);
+doorGlow.position.set(DOOR.x, 1.30, DOOR.z - 0.28);
+doorGlow.visible = false;
+scene.add(doorGlow);
+window.DOOR_LIGHT = doorLight;
+// THE OPENING IS A ROOM, NOT A FILL - and the room is not landing. Measured on doorK: the threshold
+// light does its job (mean brightness across the stone at the threshold 141, falling to 30 within two
+// metres), but the interior surfaces put inside the opening are occluded: the kit building's harbour
+// face at z 8.10 is solid, so what the frame shows through the opening is that face itself lit from
+// outside, not a room. A real room needs either a hole in the building or a stage flat built in front
+// of the wall. Named here, not fixed. The first version was one flat plane of colour behind the
+// door, and it read as exactly that: the same value at the jamb as at the centre, no falloff, no
+// depth, and no light on the stones in front of it. What a lit room does that a fill cannot: its
+// surfaces fall off from the lamp, the opening has edges, and the ground outside catches a pool that
+// dies within a couple of metres. So: four interior surfaces lit by a real point light, a lamp
+// standing inside the room, a second light at the threshold for the pool, and a jamb that casts.
+const doorPanes = [];
+const interiorMat = new THREE.MeshStandardMaterial({ color: 0x6a5943, roughness: 0.97, side: THREE.DoubleSide });
+const inner = new THREE.Group(); inner.visible = false; scene.add(inner); doorPanes.push(inner);
+const DEPTH = 1.45;                                   // how far the room runs back from the door face
+const sideMat = new THREE.MeshStandardMaterial({ color: 0x41362a, roughness: 0.98, side: THREE.DoubleSide });
+const inPlane = (w, h, x, y, z, ry, rx, mat) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat || interiorMat);
+  m.position.set(x, y, z); m.rotation.y = ry || 0; m.rotation.x = rx || 0;
+  m.receiveShadow = true; inner.add(m); return m;
+};
+// back wall, two side walls and the floor of the room: the depth cue is these surfaces, not a texture
+inPlane(0.88, 1.94, DOOR.x, 1.45, DOOR.z + DEPTH, 0);
+inPlane(DEPTH, 2.12, DOOR.x - 0.47, 1.46, DOOR.z + DEPTH / 2, Math.PI / 2, 0, sideMat);
+inPlane(DEPTH, 2.12, DOOR.x + 0.47, 1.46, DOOR.z + DEPTH / 2, -Math.PI / 2, 0, sideMat);
+inPlane(0.88, DEPTH, DOOR.x, 0.50, DOOR.z + DEPTH / 2, 0, -Math.PI / 2);
+inPlane(0.88, DEPTH, DOOR.x, 2.42, DOOR.z + DEPTH / 2, 0, Math.PI / 2);
+// the things in the room are kit, not carpentry: the house's own Shelf_01 on the back wall, and the
+// harbour lantern hung from the ceiling as the lamp in the room. A plank and a cylinder were what I
+// had here first, and they read as exactly that.
+loadGLTF('/films/the-seventh-boat/assets/house/props/Shelf_01/Shelf_01_1k.gltf').then((g) => {
+  const m = g.scene;
+  m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    // the house's shelf ships pale, and pale timber in a lamp-lit room blows out to a white panel:
+    // this is the same timber, dark
+    if (o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x4a3a2a); } } });
+  const bb = new THREE.Box3().setFromObject(m);
+  const sz = bb.getSize(new THREE.Vector3());
+  m.scale.setScalar(0.62 / Math.max(sz.x, sz.y, sz.z));
+  bb.setFromObject(m);
+  m.position.set(DOOR.x - 0.16, 1.50 - bb.min.y, DOOR.z + DEPTH - 0.02 - bb.max.z);
+  inner.add(m);
+  // things on the shelf: a shelf with nothing on it is a slab standing against a wall. The tin is the
+  // film's own object; the rest are the same kit at smaller sizes, which is what a shelf of odd tins
+  // looks like from four metres away.
+  tinReady.then(() => {
+    if (!TIN) return;
+    const sb = new THREE.Box3().setFromObject(m);
+    const top = sb.max.y, cx = (sb.min.x + sb.max.x) / 2, cz = (sb.min.z + sb.max.z) / 2;
+    const spots = [[-0.16, 1.0, 0.4], [0.02, 0.78, -0.3], [0.17, 0.62, 1.1]];
+    for (const [dx, k, ry] of spots) {
+      const o = TIN.clone(true);
+      o.scale.multiplyScalar(k * 0.85);
+      o.position.set(cx + dx, top, cz);
+      o.rotation.y = ry;
+      // the bbox is measured with the clone already at y=top, so the offset is what stands it on the
+      // shelf; using it as an absolute put all three on the floor behind the room's front
+      const ob = new THREE.Box3().setFromObject(o);
+      o.position.y = top - (ob.min.y - top);
+      o.visible = false;                      // the shot state turns the room on
+      inner.add(o); doorPanes.push(o);
+    }
+  });
+}).catch(e => console.error('SHELF LOAD FAILED', e));
+// the lamp inside the room: close to the back wall so the falloff runs from the wall toward the door
+const LAMP_Y = 2.02, LAMP_Z = DOOR.z + DEPTH - 0.40;
+const doorLamp = new THREE.PointLight(0xffb877, 2.2, 3.0, 2.0);
+doorLamp.position.set(DOOR.x + 0.24, LAMP_Y - 0.05, LAMP_Z);
+doorLamp.visible = false;
+scene.add(doorLamp);
+// and the pool on the stones: a light at the threshold, short reach, so it dies inside two metres
+// the tin's own light: close, short reach, so the tin is the brightest thing in the shot and the
+// coping around it falls away into dark stone instead of glowing white under the quay lamp
+const tinLight = new THREE.PointLight(0xffd2a0, 1.2, 1.4, 2.0);
+tinLight.position.set(TIN_AT.x + 0.20, TIN_AT.y + 0.02, TIN_AT.z + 0.55);
+tinLight.visible = false;
+scene.add(tinLight);
+window.TIN_LIGHT = tinLight;
+const doorPool = new THREE.PointLight(0xffb066, 16.0, 3.4, 2.0);
+doorPool.position.set(DOOR.x, 0.95, DOOR.z - 0.55);
+doorPool.castShadow = true;
+doorPool.shadow.mapSize.set(512, 512); doorPool.shadow.bias = -0.003;
+doorPool.visible = false;
+scene.add(doorPool);
+window.DOOR_LAMP = doorLamp; window.DOOR_POOL = doorPool;
+// the lantern the harbour already uses, hung in the room: the source is visible, which is what makes
+// the walls fall away from it instead of sitting at one value
+// the source is visible, which is what makes the walls fall away from it: the same two pieces the
+// quay lamp is made of, a small glass sphere and a glow sprite, hung from a cord. A cloned kit lantern
+// went in first and read as a white panel in the doorway, because its glass is a bright sheet at this
+// size and this distance.
+{
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe0b4 }));
+  glass.position.set(DOOR.x + 0.24, LAMP_Y - 0.05, LAMP_Z); inner.add(glass);
+  const gl = glowSprite(0.55); gl.position.copy(glass.position); inner.add(gl);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.40, 6),
+    new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.9 }));
+  cord.position.set(DOOR.x + 0.24, LAMP_Y + 0.20, LAMP_Z); inner.add(cord);
+}
+
+// the jamb: the building's own dark timber standing proud of the opening on three sides. It casts, so
+// the pool outside has a shadow of the frame across it and the opening has edges.
+{
+  const jambMat = new THREE.MeshStandardMaterial({ color: 0x241b14, roughness: 0.92 });
+  const bar3 = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.07), jambMat);
+    m.position.set(x, y, DOOR.z - 0.07); m.visible = false; m.castShadow = true; m.receiveShadow = true;
+    scene.add(m); doorPanes.push(m); return m; };
+  bar3(0.12, 2.06, DOOR.x - 0.47, 1.46);
+  bar3(0.12, 2.06, DOOR.x + 0.47, 1.46);
+  bar3(1.06, 0.13, DOOR.x, 2.46);
+  const st = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.15, 0.46),
+    new THREE.MeshStandardMaterial({ color: 0x6b6156, roughness: 0.95 }));
+  st.position.set(DOOR.x, 0.44, DOOR.z - 0.22); st.visible = false; st.castShadow = true; st.receiveShadow = true;
+  scene.add(st); doorPanes.push(st);
+}
+window.DOOR_PANES = doorPanes;
+
+// ---------------------------------------------------------------- the figures move
+// A camera move on a statue is a moving photograph. The parts were always separate objects - a head
+// group, two arm pivots, two leg pivots - and nothing ever turned them, so every figure was a statue
+// for the whole film. This turns them, driven by the shot's own time, and on the lines where a hand
+// does something the hand does it.
+const figures = () => SET_CAST.map(e => e.person).filter(Boolean);
+function poseFigures(t, sh) {
+  const u = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
+  figures().forEach((ch, i) => {
+    if (!ch || !ch.group) return;
+    const ph = i * 1.7;
+    const g = ch.group;
+    if (g.userData.baseY === undefined) { g.userData.baseY = g.position.y; g.userData.baseRotY = g.rotation.y; }
+    // breathing: the body rises and falls, and the head leads it
+    const br = Math.sin(t * 1.5 + ph);
+    g.position.y = g.userData.baseY + br * 0.010;
+    if (ch.head) {
+      ch.head.rotation.x = br * 0.04;
+      // a head turn that never repeats exactly, so he is looking rather than scanning
+      ch.head.rotation.y = Math.sin(t * 0.47 + ph * 2.1) * 0.26 + Math.sin(t * 0.19 + ph) * 0.11;
+    }
+    if (ch.arms && ch.arms.length === 2) {
+      ch.arms[0].rotation.z = 0.10 + Math.sin(t * 1.15 + ph) * 0.06;
+      ch.arms[1].rotation.z = -0.10 - Math.sin(t * 1.15 + ph + 0.9) * 0.06;
+    }
+    if (ch.legs && ch.legs.length === 2) {
+      // a step in place: the weight goes from one leg to the other
+      ch.legs[0].rotation.x = Math.sin(t * 0.9 + ph) * 0.05;
+      ch.legs[1].rotation.x = -Math.sin(t * 0.9 + ph) * 0.05;
+    }
+    g.rotation.y = g.userData.baseRotY + Math.sin(t * 0.33 + ph) * 0.05;
+  });
+  // a seated figure keeps its legs: the walk-in-place below is for a man standing, and it un-sits
+  // anyone in a chair by putting their legs back under them
+  figures().forEach((ch) => { if (ch && ch.group && ch.group.userData.seated && ch.legs) {
+    ch.legs[0].rotation.x = -1.45; ch.legs[1].rotation.x = -1.45;
+    if (ch.knees) { ch.knees[0].rotation.x = 1.45; ch.knees[1].rotation.x = 1.45; } } });
+}
+
+const _gp = new THREE.Vector3();
+function renderAt(t) {
+  // the swell: a slow, low displacement, so the lamps move a little against the sky
+  const pos = waterGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = WATER0[i * 3], y = WATER0[i * 3 + 1];
+    pos.setZ(i, Math.sin(x * 0.18 + t * 0.9) * 0.10 + Math.sin(y * 0.23 - t * 0.7) * 0.07);
+  }
+  pos.needsUpdate = true; waterGeo.computeVertexNormals();
+  if (waterMat.normalMap) waterMat.normalMap.offset.set(t * 0.006, t * 0.009);
+  // the boats pull away from the quay over the first beat
+  const drift = Math.min(1, Math.max(0, (t - 1.0) / 30));
+  for (const b of BOATS) {
+    const s = b.userData.seed;
+    if (b.userData.moored) {
+      b.position.y = b.userData.baseY + Math.sin(t * 0.9) * 0.04;
+      b.rotation.z = Math.sin(t * 0.7) * 0.014;
+    } else {
+      b.position.z = b.userData.baseZ - drift * (1.2 + s * 0.25);
+      b.position.y = b.userData.baseY + Math.sin(t * 0.8 + s) * 0.035;
+      b.rotation.z = Math.sin(t * 0.6 + s * 1.7) * 0.012;
+    }
+    b.updateMatrixWorld(true);
+  }
+  for (const sh of SHADOWS) {
+    const p = new THREE.Vector3();
+    sh.boat.getWorldPosition(p);
+    sh.mesh.position.set(p.x, 0.035, p.z);
+    sh.mesh.rotation.y = sh.boat.rotation.y;
+  }
+  // every glow on the water has a lamp under it: the kit lantern, hung on the stern of each boat
+  for (const st of STERN) {
+    const p = st.ship.localToWorld(st.ship.userData.sternLocal.clone());
+    st.obj.position.copy(p); st.obj.position.y += st.lift;
+    st.light.position.copy(p); st.light.position.y += st.lift + 0.10;
+    st.glow.position.copy(p); st.glow.position.y += st.lift + 0.16;
+  }
+  const sh = TL ? shotAt(t) : null;
+  const rig = sh ? (RIGS.find(r => r.name === sh.rigName) || RIGS[sh.rig % RIGS.length]) : RIGS[0];
+  // a reflection is not a picture of water, it is a picture of the thing the water holds: on the
+  // mirror rig the surface comes out and the turned-over town goes in
+  if (rig.name === 'waterMirror') { const m = mirrorCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
+  if (rig.name === 'sunkenTown') { const m = sunkenCamera(rig); rig.p = m.p; rig.look = m.look; rig.fov = m.fov; }
+  // a shot can carry a state as well as a camera: lines 6 and 20 are the same room and the same glass
+  // by design, and the only thing that should differ between them is whether the curtain is across it
+  if (window.HOUSE) {
+    const st = sh && sh.state === 'curtainOpen' ? 'open'
+             : sh && sh.state === 'curtainClosed' ? 'closed' : HOUSE_STATE;
+    window.HOUSE.setCurtains(st);
+    if (window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);
+  }
+  const mir = rig.name === 'waterMirror';
+  if (mir && !window.MIRROR) window.MIRROR = buildMirror();
+  if (window.MIRROR) window.MIRROR.visible = mir;
+  // the surface stays: a reflection with the water taken out is a town upside down in the sky. The
+  // surface goes translucent instead, so the turned-over town sits under real ripples.
+  // a lit town seen through dark water is the image; a bright town in clear water is a diagram, so
+  // the clarity moves rather than the town's brightness
+  const clear = rig.name === 'sunkenTown';
+  waterMat.transparent = mir || clear;
+  waterMat.opacity = mir ? 0.52 : (clear ? 0.85 : 1);
+  // seen from below, the surface is the underside of the ceiling: it only exists if it is two-sided
+  waterMat.side = clear ? THREE.DoubleSide : THREE.FrontSide;
+  waterMat.needsUpdate = true;
+  // the murk is a property of being in the water, so it belongs to this rig and no other
+  // the murk is a property of being in the water, and the fog is a property of midnight: both belong to
+  // the shot that carries them and to no other shot
+  scene.fog = clear ? new THREE.FogExp2(0x0b1c28, 0.030)
+            : (sh && sh.state === 'fog' ? new THREE.FogExp2(0x2b3a49, 0.030) : null);
+  // THE FOG IS A STATE OF THE SHOT, and until this line existed the wall was never drawn in the film
+  // at all: it was created, it read in every still, and the renderer never switched it on. A shot
+  // whose state is 'fog' has it down, and so does any rig whose subject is the fog or the boat in it.
+  const fogShot = !!(sh && sh.state === 'fog') || rig.subj === 'fog' || rig.subj === 'crew';
+  if (window.FOGWALL) window.FOGWALL.visible = fogShot;
+  // the room's light is a state as well: daylight at the table in the mornings, the fire at night
+  const rstate = (sh && sh.state) || '';
+  if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = rstate === 'day' ? 2.5 : (rstate === 'fire' ? 5.0 : 14.0);
+  if (window.WINDOW_FILL) window.WINDOW_FILL.visible = rstate === 'day';
+  if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
+    window.FIRE_LIGHT.intensity = rstate === 'fire' ? 26.0 : 0; }
+  // and the boats are above the surface, so under it they are not in the shot at all
+  // and a boat this film has taken out of the harbour stays out: the line of seven belongs to the
+  // other film, and a per-render pass that turns every hull back on put it back in every frame
+  for (const b of BOATS) b.visible = !clear && !b.userData.hidden;
+  if (window.SUNLIGHT) window.SUNLIGHT.visible = clear;
+  curtainFill.visible = rig.name === 'curtain';
+  const doorway = !!(sh && sh.state === 'doorway');
+  // the tin is the same doorway from a step closer in: the light and the opening stay, the tin arrives
+  const tinShot = !!(sh && sh.state === 'tin');
+  doorLight.visible = doorway; doorGlow.visible = doorway;
+  doorLamp.visible = doorway; doorPool.visible = doorway;
+  for (const pn of doorPanes) pn.visible = doorway;
+  if (TIN) TIN.visible = tinShot;
+  if (TIN_PAPERS) TIN_PAPERS.visible = tinShot;
+  if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
+  // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
+  // shot the lamp comes down and the tin's own light carries it.
+  if (window.QUAY_LAMP) window.QUAY_LAMP.intensity = tinShot ? 1.2 : 58;
+  // a shot can carry its own lens: two shots on the same rig with the same lens are the same picture,
+  // and the picture gate refuses a cut made of those
+  window.__rigName = rig.name;
+  if (sh && typeof sh.fov === 'number') rig.fov = sh.fov;
+  // A LOCKED-OFF CAMERA IS A PHOTOGRAPH. Measured on the last cut, half the shots had a first frame
+  // and a last frame that differed by less than 2/255, and every shot that did move only moved because
+  // the sea moved. So every shot now carries a move of its own, chosen by what the line does rather
+  // than by a counter: a push when the line tightens, a pull when it lands, a pan when the frame is a
+  // pan shape, a lens ramp when the subject is the point rather than the room.
+  const u = sh ? Math.min(1, Math.max(0, (t - sh.start) / Math.max(0.001, sh.dur))) : 0;
+  const ease = u * u * (3 - 2 * u);                       // smoothstep, so a move starts and ends at rest
+  const mv = (sh && sh.move) || 'push';
+  // sizes are varied by an irrational step, so no two consecutive moves are the same size and the
+  // variation never lines up into a cycle the eye can learn
+  const sizeK = 0.62 + 0.76 * (((sh ? sh.line : 1) * 0.6180339887) % 1);
+  const dir = new THREE.Vector3(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]).normalize();
+  let camP = rig.p.slice();
+  let lookAt = rig.look.slice();
+  let fov = rig.fov;
+  if (mv === 'push' || mv === 'pull') {
+    // A PULL IS NOT A PUSH, AND A MOVE CANNOT DRIVE THROUGH ITS SUBJECT. Both faults were measured
+    // in this block. The span was ADDED for either move, so a 'pull' ended NEARER its aim point than
+    // it started: push and pull were the same move with two names. And the span came from the shot's
+    // length alone, so on a close rig it was longer than the distance to the subject and the camera
+    // went through the thing it was aimed at - on the fish's iced box, 1.2 m away with a 1.5 m move,
+    // two frames of the cut came out as the inside of the box, uniform white.
+    const L = Math.hypot(rig.look[0] - rig.p[0], rig.look[1] - rig.p[1], rig.look[2] - rig.p[2]);
+    const want = 1.5 * sizeK * (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
+    const span = Math.min(want, 1.4 * L);   // the closest approach stays a quarter of the way out
+    const d = mv === 'push' ? -span * 0.5 + span * ease : span * 0.5 - span * ease;
+    camP = [rig.p[0] + dir.x * d, rig.p[1] + dir.y * d, rig.p[2] + dir.z * d];
+  } else if (mv === 'pan') {
+    // A PAN IS THE CAMERA TURNING, NOT THE SUBJECT SLIDING, AND IT IS SLOW. He watched the shipped cut
+    // and the pans made him dizzy: a 22 degree sweep in a 1.4 s shot crosses more than the full width of
+    // a portrait frame, which is 80% of the frame per second. The rule is a quarter of the frame width
+    // per second and no more, worked out from the shot's own lens and length, and a pan that would need
+    // more than that is not a faster pan, it is a shorter one. This holds for every film.
+    const hfov = 2 * Math.atan(Math.tan((fov * Math.PI / 180) / 2) * (1080 / 1920)) * 180 / Math.PI;
+    const maxTotal = 0.25 * hfov * (sh && sh.dur ? sh.dur : 1.5);        // degrees at 25% of frame per second
+    const want = 0.15 * sizeK * 180 / Math.PI;                            // half the old sweep, in degrees
+    const a = ((ease - 0.5) * Math.min(want, maxTotal)) * Math.PI / 180;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const vx = rig.look[0] - rig.p[0], vz = rig.look[2] - rig.p[2];
+    lookAt = [rig.p[0] + vx * ca - vz * sa, rig.look[1], rig.p[2] + vx * sa + vz * ca];
+  } else if (mv === 'drone') {
+    // A DRONE FLIES. It moves forward and it climbs, so the ground travels under the lens and the frame
+    // changes shape because the camera is going somewhere. Slow, because he gets dizzy from fast camera
+    // movement of any kind and a whipping drone is the same fault as a whipping pan. The look target
+    // travels a little with the camera so the horizon does not swing.
+    const k2 = (sh && sh.dur ? Math.min(2.2, sh.dur) / 1.7 : 1);
+    const fwd = 1.7 * sizeK * k2;                       // metres forward over the shot
+    const rise = 0.95 * sizeK * k2;                     // metres up over the shot
+    camP = [rig.p[0] + dir.x * fwd * ease, rig.p[1] + rise * ease, rig.p[2] + dir.z * fwd * ease];
+    lookAt = [rig.look[0] + dir.x * fwd * ease * 0.55, rig.look[1] + rise * ease * 0.25,
+              rig.look[2] + dir.z * fwd * ease * 0.55];
+  } else if (mv === 'truck') {
+    // a truck is the camera sliding sideways without turning: the frame stays square to what it was
+    // looking at and the parallax does the work. Capped at the same quarter of a frame per second.
+    const side = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
+    const hfovT = 2 * Math.atan(Math.tan((fov * Math.PI / 180) / 2) * (1080 / 1920)) * 180 / Math.PI;
+    const room = (sh && sh.dur ? sh.dur : 1.5) * 1.4;   // metres, a slow slide
+    const travel = Math.min(1.4 * sizeK, 0.25 * (hfovT / 40) * room);
+    camP = [rig.p[0] + side.x * travel * ease, rig.p[1], rig.p[2] + side.z * travel * ease];
+    lookAt = [rig.look[0] + side.x * travel * ease, rig.look[1], rig.look[2] + side.z * travel * ease];
+  } else if (mv === 'lens') {
+    // a focal length that changes across the shot: the subject holds, the frame breathes around it
+    fov = rig.fov * (0.88 + 0.26 * ease * sizeK);
+  }
+  if (sh && sh.push && mv !== 'push' && mv !== 'pull') {
+    camP = [camP[0] + dir.x * sh.push, camP[1] + dir.y * sh.push, camP[2] + dir.z * sh.push];
+  }
+  // A CAMERA IN A ROOM CANNOT STAND OUTSIDE THE ROOM. Run 51633145612 died on this: the push on
+  // line 12 shot 34 started 0.44 m behind the back wall, and thirteen frames of the film were the
+  // inside face of that wall. The move is not the fault and the room is not the fault; nothing was
+  // checking that the camera the move produced was still in the set. So the set is a box and the
+  // camera is kept inside it, for every move, including moves written later.
+  if (rig.room && window.HOUSE && window.HOUSE.HOUSE) {
+    const R = window.HOUSE.HOUSE, m = 0.12;
+    camP[0] = Math.min(R.x + R.w / 2 - m, Math.max(R.x - R.w / 2 + m, camP[0]));
+    camP[1] = Math.min(R.floorY + R.h - m, Math.max(R.floorY + m, camP[1]));
+    camP[2] = Math.min(R.z + R.d / 2 - m, Math.max(R.z - R.d / 2 + m, camP[2]));
+  }
+  // a figure that does not read as a person at the size it appears does not go in the frame, so
+  // the people exist only inside the distance at which a person is a person
+  // a shot can carry a state: dusk is the film, night is the line where he counts the lamps
+  applyState(sh && sh.state === 'night' ? 'night' : STATE);
+  // LINE 21: he counts the lamps going out, so they go out, one at a time, across the shot. This is the
+  // line's whole picture and it is why it is a state and not a camera move.
+  if (STERN.length) {
+    const n = STERN.length;
+    STERN.forEach((st, i) => {
+      const out = st.forcedOut || (sh && sh.line === 21 && u >= 0.06 + 0.80 * (i / Math.max(1, n - 1)));
+      if (st.light) st.light.visible = !out;
+      if (st.obj) st.obj.visible = !out;
+      if (st.glow) st.glow.visible = !out;
+    });
+  }
+  updatePeople();
+  poseFigures(t, sh);
+  cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
+  charFill.position.copy(cam.position);
+  // A GLOW SPRITE A METRE AND A HALF FROM THE LENS IS A WHITE WASH, NOT A LAMP. The render died on two
+  // frames, at 5.67 s and at 93.96 s, both a flat 230 mean and a standard deviation under 2: the blank
+  // check called them and it was right. The cause was the moored hull's stern lantern glow, 1.15 m wide
+  // and 1.6 m from the camera on a rig that stands at the quay's edge - the sprite covered the frame.
+  // A glow is a light seen from a distance; inside 2.5 m it is a lens wipe, so it goes.
+  if (!window.__GLOWS) { window.__GLOWS = []; scene.traverse(o => { if (o.isSprite) window.__GLOWS.push(o); }); }
+  for (const g of window.__GLOWS) {
+    if (g.visible && cam.position.distanceTo(g.getWorldPosition(_gp)) < 2.5) g.visible = false;
+  }
+  cam.updateProjectionMatrix();
+  renderer.render(scene, cam);
+  return rig.name;
+}
+let TL = null;
+// a check must be able to test the timeline it was given, not whichever one the page happened to
+// fetch: a preflight that measures a different cut than the one named is worse than no preflight
+window.__setTimeline = (o) => { TL = o; };
+fetch('/films/the-fog/timeline.json').then(r => r.ok ? r.json() : null).then(j => { TL = j; window.TIMELINE = j; }).catch(() => { TL = null; });
+function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.start && t < s.end) return s; return TL.shots[TL.shots.length - 1]; }
+
+// every render decides the people's visibility from the camera that is about to draw them: a
+// figure that does not read as a person at the size it appears does not go in the frame
+const _render = renderer.render.bind(renderer);
+renderer.render = (sc, c) => { updatePeople(); _render(sc, c); };
+
+window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
+// ---------------------------------------------------------------- THE FOG, AS A WALL
+// Not a volume and not a swirl. The queue is specific: it sits at the harbour mouth with a clean
+// straight edge, flat grey, and does not move for days at a time, and the film never goes inside it.
+// FogExp2 is the opposite of that - the camera is always inside it and its edge is wherever the
+// density says - so this film's fog is an object with an edge you can point a camera at.
+//
+// It is a card, and the card is the point. Two things stop it reading as a rectangle: the density
+// thins with height, so the top of it is not a line across the sky, and its foot sits in the water
+// rather than on it, so the reflection carries it up.
+const FOGWALL = (() => {
+  const c = document.createElement('canvas'); c.width = 8; c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  // THE TOP OF THE CARD IS AN EDGE, NOT A FADE. The first version thinned to nothing at the top, on
+  // the reasoning that a hard line across the sky would look painted - and it made a haze, which is
+  // exactly what this fog is not. The queue is explicit: a wall with a clean straight edge that does
+  // not move. So the density is near-constant from the top row down, and the card ends in a line.
+  grad.addColorStop(0.00, 'rgba(152,161,169,0.90)');
+  grad.addColorStop(0.05, 'rgba(155,164,172,0.96)');
+  grad.addColorStop(0.50, 'rgba(166,175,183,0.98)');
+  grad.addColorStop(1.00, 'rgba(180,188,195,1.00)');
+  g.fillStyle = grad; g.fillRect(0, 0, 8, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  // TEN METRES HIGH, NOT THIRTY-FOUR. At 34 the top of the card was twenty-eight metres above the
+  // camera and thirty-three metres away, which puts it off the top of the frame: the fog then fills the
+  // whole background and there is no edge to see, which is the one thing this film is about. At ten the
+  // top of it lands about a fifth of the way down the frame with sky above it.
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(150, 10),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false })
+  );
+  m.position.set(-2.0, 4.0, -27.0);
+  m.name = 'fogwall';
+  m.renderOrder = 5;
+  m.visible = false;
+  scene.add(m);
+  return m;
+})();
+window.FOGWALL = FOGWALL;
+
+window.APPLY_STATE = applyState;   // so a still harness can put the harbour at night without a timeline
+window.renderAt = renderAt;
+// one lantern model, cloned into every stern: the glow on the water always has the thing that
+// makes it, and it is the same CC0 lantern that stands on the quay
+function buildSternLamps() {
+  if (!ASSETS.lantern || !BOATS.length) return;
+  for (const ship of BOATS) {
+    const L = ASSETS.lantern.clone(true);
+    const bb = new THREE.Box3().setFromObject(L);
+    const sz = bb.getSize(new THREE.Vector3());
+    const want = ship.userData.moored ? 0.42 : 0.26;          // metres tall
+    L.scale.multiplyScalar(want / Math.max(sz.x, sz.y, sz.z));
+    const bb2 = new THREE.Box3().setFromObject(L);
+    const light = new THREE.PointLight(0xffc07a, ship.userData.moored ? 2.4 : 1.2, 6, 2);
+    scene.add(L); scene.add(light);
+    const glow = glowSprite(ship.userData.moored ? 1.15 : 0.75);
+    // the lamp is part of the boat, so it goes out of the film with the boat
+    ship.userData.stern = (ship.userData.stern || []).concat([L, light, glow]);
+    scene.add(glow);
+    STERN.push({ ship, obj: L, light, glow, lift: -bb2.min.y, baseI: light.intensity, forcedOut: false });
+  }
+}
+// ---------------------------------------------------------------- the states
+// One page, several hours of the day. A state is a flag on the page and a value a shot can carry,
+// not a second page: dusk is the default, night is the same harbour with the sky down and the lamps
+// carrying the picture, and six lamps is the night with one stern lamp out.
+const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
+// ABSOLUTE, NOT ACCUMULATING. This used to multiply the stern lamps by 1.5 every time it ran, which is
+// fine for a page flag set once at load and fatal for a state a shot carries, because renderAt runs it
+// once per frame and the lamps would climb until the harbour was white. Every value below is set, not
+// adjusted, so the same state applied twice is the same picture.
+function applyState(name = STATE) {
+  // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
+  // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
+  const night = name === 'night' || name === 'tin';
+  if (sky.material) sky.material.color.setHex(night ? 0x1a2436 : 0xffffff);
+  scene.background.setHex(night ? 0x060a12 : 0x22304a);
+  dusk.intensity = night ? 0.10 : 1.35;
+  townFill.intensity = night ? 0.30 : 1.15;
+  edgeFill.intensity = night ? 0.14 : 0.55;
+  renderer.toneMappingExposure = night ? 1.20 : 1.06;
+  // the water takes its brightness from the environment map, which is still the dusk sky: at night the
+  // harbour turned into a sheet of silver. The env is what has to come down, not the lamps.
+  waterMat.envMapIntensity = night ? 0.28 : 1.05;
+  waterMat.color.setHex(night ? 0x0b1622 : 0x243544);
+  waterMat.needsUpdate = true;
+  for (const st of STERN) if (st.light) st.light.intensity = st.baseI * (night ? 1.5 : 1.0);
+  // one boat short: the stern lamp out, which is the whole of "six lamps"
+  if (/sixlamp/.test(location.search) && STERN.length > 3) STERN[3].forcedOut = true;
+}
+function buildMirror() {
+  const M = new THREE.Group(); M.name = 'mirror'; M.visible = false;
+  const skip = new Set(['sky', 'water', 'mirror']);
+  for (const o of scene.children.slice()) {
+    if (!(o.isMesh || o.isGroup)) continue;          // lights and empties have nothing to reflect
+    if (skip.has(o.name) || o.name === '') continue;
+    const c = o.clone(true);
+    c.scale.y *= -1;                                  // turned over about the waterline at y = 0
+    c.traverse(n => {
+      if (!n.isMesh) return;
+      const m = n.material.clone();
+      // a reflection is darker than the thing it reflects, and its faces point the other way
+      if (m.color) m.color.multiplyScalar(0.62);
+      m.side = THREE.DoubleSide;
+      if ('metalness' in m) m.metalness = Math.min(m.metalness, 0.15);
+      if ('roughness' in m) m.roughness = Math.max(m.roughness, 0.55);
+      n.material = m;
+    });
+    M.add(c);
+  }
+  scene.add(M);
+  return M;
+}
+// A REJECTION HERE USED TO BE SILENT. If any load or any of the build steps threw, the .then never
+// ran, window.READY never went true, and every harness that waits on READY sat there until it timed
+// out - so the runner reported "Waiting failed: 600000ms exceeded" instead of the error, and the
+// gate could not say what was wrong with the film. The failure now names itself.
+// WHICH LOAD IS PENDING. On runner 51798422591 the page never became ready inside four minutes and
+// said nothing: no rejection, no page error, no failed request. A loader that never settles is silent
+// by construction, so each group now says when it lands, and a watchdog names whatever is still out
+// after a minute. The check on the runner then reports a name instead of a clock.
+CP('reached loads');
+const LOADS = { lantern: assetReady, ships: shipReady, buildings: buildingsReady, people: peopleReady, house: houseReady, fogboat: fogBoatReady, crew: crewReady };
+const LOADED = new Set();
+// peopleReady is built synchronously and resolves to a plain value, not a promise, so calling .then on
+// it threw and killed the module body at this line - which is what the missing 'module end' checkpoint
+// was: my own instrumentation, not the film.
+for (const k of Object.keys(LOADS)) Promise.resolve(LOADS[k]).then(
+  () => { LOADED.add(k); console.log('LOADED ' + k); },
+  (e) => { console.log('LOAD REJECTED ' + k + ': ' + ((e && e.stack) || e)); });
+setTimeout(() => {
+  const pend = Object.keys(LOADS).filter(k => !LOADED.has(k));
+  if (pend.length) console.log('STILL PENDING after 60s: ' + pend.join(','));
+}, 60000);
+Promise.all([assetReady, shipReady, buildingsReady, peopleReady, houseReady, fogBoatReady, crewReady]).then((r) => {
+  buildSternLamps();
+  window.SUNKEN = buildSunkenTown();
+  applyState();
+  window.ASSET_OK = r.every(Boolean); window.READY = true; renderAt(0);
+}).catch((e) => {
+  window.ERR = String((e && e.stack) || e);
+  console.error('READY FAILED: ' + window.ERR);
+});
+CP('module end');
+</script>
+</body></html>
