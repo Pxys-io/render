@@ -1093,7 +1093,11 @@ const RIGS = [
   // and not at z 10 either: that stands inside the town's buildings and the frame is brick. The quay
   // this harbour is shot from is z 0 to 8, and the verified mouth frame came from z 6.
   { name: 'boatIntoFog', subj: 'fog', p: [-2.00, 2.40,   2.60], look: [-2.00, 1.70, -26.00], fov: 42 },
-  { name: 'outOfFog',    subj: 'fog', p: [-1.40, 2.35,   2.80], look: [-2.20, 1.65, -25.00], fov: 42 },
+  // OUT OF THE FOG LOOKED INTO NOTHING. Its aim point was 28 m out over open water in a 0.03 density
+  // fog, so the whole frame was fog-coloured to within two levels and the render's blank check refused
+  // it - twice, on two different lines. It aims at the boat coming out of the wall now: the hull and
+  // the crew are 21 m out, in front of the wall, and the frame has a subject in it.
+  { name: 'outOfFog',    subj: 'fog', p: [-3.30, 2.35,   2.30], look: [-5.60, 3.30, -18.00], fov: 42 },
   { name: 'quayWatch',   subj: 'people', p: [-1.00, 1.20, 4.00], look: [-2.00, 1.50, -8.00], fov: 42 },
   // THE MAN IN THE BOAT. The spec's IMAGE line is a boat coming out of the fog with one man standing
   // in her, and a man at twenty-seven metres is a hundred and fifty pixels tall - a figure, not a
@@ -1406,6 +1410,7 @@ function poseFigures(t, sh) {
     if (ch.knees) { ch.knees[0].rotation.x = 1.45; ch.knees[1].rotation.x = 1.45; } } });
 }
 
+const _gp = new THREE.Vector3();
 function renderAt(t) {
   // the swell: a slow, low displacement, so the lamps move a little against the sky
   const pos = waterGeo.attributes.position;
@@ -1604,6 +1609,15 @@ function renderAt(t) {
   poseFigures(t, sh);
   cam.fov = fov; cam.position.set(...camP); cam.lookAt(new THREE.Vector3(...lookAt));
   charFill.position.copy(cam.position);
+  // A GLOW SPRITE A METRE AND A HALF FROM THE LENS IS A WHITE WASH, NOT A LAMP. The render died on two
+  // frames, at 5.67 s and at 93.96 s, both a flat 230 mean and a standard deviation under 2: the blank
+  // check called them and it was right. The cause was the moored hull's stern lantern glow, 1.15 m wide
+  // and 1.6 m from the camera on a rig that stands at the quay's edge - the sprite covered the frame.
+  // A glow is a light seen from a distance; inside 2.5 m it is a lens wipe, so it goes.
+  if (!window.__GLOWS) { window.__GLOWS = []; scene.traverse(o => { if (o.isSprite) window.__GLOWS.push(o); }); }
+  for (const g of window.__GLOWS) {
+    if (g.visible && cam.position.distanceTo(g.getWorldPosition(_gp)) < 2.5) g.visible = false;
+  }
   cam.updateProjectionMatrix();
   renderer.render(scene, cam);
   return rig.name;

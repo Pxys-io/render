@@ -312,3 +312,21 @@ between a take and a mix in this repo. No captions are burned; the user sets his
 
 `render.json` names the page, the timeline, the mix, the caption file and the output, the same shape as
 the four delivered films.
+
+## Two blank frames, and the fog card that filled the frame
+
+Run 52190530848 died on two frames: 136 at 5.67 s and 2255 at 93.96 s, both a flat 230 mean with a
+standard deviation under 2. Both were the same rig, `outOfFog`, and the frame was the fog card and
+nothing else: the card is 150 x 10 m at (-2, 4, -27), so from 30 m its top edge sits about 12 degrees
+above the camera, and a camera aimed 1 m below the horizon puts the card across the whole frame with no
+sky and no water in it. The card is opaque (alpha 0.98) and its colour is 230, so the frame is a flat
+cream field - the blank check was right to refuse it.
+
+The rig aims above the horizon now (look y 3.30 from a camera at 2.35), which puts the card's clean top
+edge a third of the way down the frame with dark sky above and the water below: measured 101.4 mean,
+70.1 sd, against 4.4 sd before. The camera also stood inside the quay lamp post at (-1.4, 2.5) - every
+ray in the frame hit that cylinder at 0.1 m - so it moved 2 m west of it.
+
+What is in that frame is the harbour's pinnace, standing 10 m out. The rule that hides the moored hull on
+fog rigs did not hide it here, and the frame is better for it: the line is a ship out of the fog. Whether
+it should be the pinnace or the boat the film puts in the fog is a question for the next pass.
