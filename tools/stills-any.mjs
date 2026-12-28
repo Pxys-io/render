@@ -84,7 +84,9 @@ for (const r of JSON.parse(fs.readFileSync('/tmp/rigs.json','utf8'))) {
     if (window.HOUSE && window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);
     // the room's light is a state and not a fixed rig: the same two men are lit by the window in the
     // morning and by the fire at night, and the difference has to be the light, not the camera
-    if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = rig.day ? 2.5 : (rig.fire ? 5.0 : 14.0);
+    if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.ROOM_LAMP_INTENSITY
+      ? window.ROOM_LAMP_INTENSITY(rig.state || (rig.day ? 'day' : (rig.fire ? 'fire' : '')))
+      : (rig.day ? 2.5 : (rig.fire ? 5.0 : 14.0));
     if (window.WINDOW_FILL) window.WINDOW_FILL.visible = !!rig.day;
     if (window.FIRE_LIGHT) window.FIRE_LIGHT.visible = !!rig.fire;
     if (window.FIRE_LIGHT) window.FIRE_LIGHT.intensity = rig.fire ? 26.0 : 0;

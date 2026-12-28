@@ -885,7 +885,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     T.position.set(tableAt.x, H.floorY - tb2.min.y, tableAt.z);
     T.rotation.y = 0.42;
     T.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    scene.add(T);
+    scene.add(T); window.TABLE = T;   // so the night state can take the gloss off it
   }
   const place = (obj, x, z, ry, height, yBase) => {
     const O = obj.clone(true);
@@ -927,6 +927,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   window.WINDOW_FILL = windowFill;
   const lampGlow = glowSprite(0.34);
   lampGlow.position.copy(lampLight.position); scene.add(lampGlow);
+  window.LAMP_GLOW = lampGlow;
   // a low warm bounce off the floor so the far wall is a room and not a void
   const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
   bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
@@ -1523,7 +1524,7 @@ function renderAt(t) {
   if (window.FOGWALL) window.FOGWALL.visible = fogShot;
   // the room's light is a state as well: daylight at the table in the mornings, the fire at night
   const rstate = (sh && sh.state) || '';
-  if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = rstate === 'day' ? 2.5 : (rstate === 'fire' ? 5.0 : 14.0);
+  if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.ROOM_LAMP_INTENSITY(rstate);
   if (window.WINDOW_FILL) window.WINDOW_FILL.visible = rstate === 'day';
   if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
     window.FIRE_LIGHT.intensity = rstate === 'fire' ? 26.0 : 0; }
@@ -1749,7 +1750,44 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // fine for a page flag set once at load and fatal for a state a shot carries, because renderAt runs it
 // once per frame and the lamps would climb until the harbour was white. Every value below is set, not
 // adjusted, so the same state applied twice is the same picture.
+// THE CURTAIN'S OWN DARK. The harbour's night state is right for the quay; the room needs its own:
+// the lamp low enough that the curtain is a shape and not a lit sheet, and one cold line of harbour
+// light at the hem and the edges, because the whole film is about what is on the other side of it.
+// ONE PLACE THAT DECIDES THE ROOM'S LAMP. It was written twice - in the shot pass and in the still
+// harness - and the second copy put 14 on any state it did not recognise, which is why the dark state
+// measured the same as the night state: my value was set and then overwritten. Both call this now.
+window.ROOM_LAMP_INTENSITY = (st) => st === 'day' ? 2.5 : (st === 'fire' ? 5.0 : (st === 'curtainDark' ? 2.8 : 14.0));
+
+function applyCurtainDark() {
+  applyState('night');
+  // 2.8 at 0.28 m above the top put a clipped white core in the middle of the table, and in the table
+  // shots that core is half the frame. The lamp lifts and the pool spreads instead of the film going dim.
+  if (window.LAMP_LIGHT) { window.LAMP_LIGHT.intensity = 3.4; window.LAMP_LIGHT.position.y += 0.26; }
+  if (window.LAMP_GLOW) window.LAMP_GLOW.position.copy(window.LAMP_LIGHT.position);
+  if (window.WINDOW_FILL) window.WINDOW_FILL.visible = false;
+  if (window.CURTAIN_FILL) { window.CURTAIN_FILL.intensity = 0.0; window.CURTAIN_FILL.visible = false; }
+  // the kit table ships glossy; a lamp 0.3 m above it was a white blob on the top and the top is half
+  // the frame in the table shots. The dark state takes the specular off it rather than moving the lamp.
+  if (window.TABLE) window.TABLE.traverse(o => {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+      if (!m || m.roughness === undefined) return;
+      m.roughness = Math.max(m.roughness, 0.93); m.metalness = Math.min(m.metalness ?? 0, 0.02);
+      if (m.color) m.color.multiplyScalar(0.86);   // a varnished top under a close lamp still clips without this
+    });
+  });
+  if (!window.RIM_COLD) {
+    const rim = new THREE.PointLight(0x9fc4e8, 9.0, 9.0, 1.6);
+    rim.position.set(2.35, 2.55, 7.95);   // just outside the pane, at the hem's height
+    scene.add(rim);
+    window.RIM_COLD = rim;
+  }
+  window.RIM_COLD.visible = true;
+  renderer.toneMappingExposure = 0.94;
+}
+
 function applyState(name = STATE) {
+  if (name === 'curtainDark') return applyCurtainDark();
   // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
   // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
   const night = name === 'night' || name === 'tin';

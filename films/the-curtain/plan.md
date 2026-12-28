@@ -41,3 +41,22 @@ runs on the shards and fails the job before compose.
 asks for 1.25-1.60 s shots, so the cut is shorter than the read and the shots must be spread across the
 lines rather than one per line: the views rule sets the floor at 12 / views per shot, and the film needs
 enough distinct views that no rig comes back inside twelve seconds.
+
+## The dark state, measured
+
+The room is where most of the film is, and `applyState('night')` never touched it: it moves the sky,
+the dusk, the town fill, the edge fill, the exposure and the water, and the room keeps its lamp at 14.
+Measured on the `kitchenPair` and `curtainOpen` rigs: 88.1 and 120.6 mean, and the frame reads as a
+warm lit room, not a night.
+
+The first two passes at it changed nothing (118 then 116 on `cd1`, 86 both times on `cd2`) because the
+lamp intensity was written in two places - the page's shot pass and `tools/stills-any.mjs` - and the
+harness copy put 14 on any state name it did not recognise, so the value was set and then overwritten.
+Both call `window.ROOM_LAMP_INTENSITY(state)` now, which is the only place that decides it.
+
+`curtainDark`: night state, lamp 3.4 lifted 0.26 m so the pool spreads instead of clipping, the warm
+curtain fill off, one cold point light outside the pane at the hem's height (0x9fc4e8, 9.0), exposure
+0.94, and the kit table's gloss taken down (roughness >= 0.93, metalness <= 0.02, colour x0.86) because
+a varnished top 0.3 m under the lamp was a white blob across half the frame. Result: 70.9 then 68.3 on
+`cd1`, 51.9 then 48.6 on `cd2`; the curtain reads as cloth with the harbour light at the hem, the table
+carries the lamp without a clipped core. Still a still-harness frame, not the film's timeline render.
