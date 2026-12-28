@@ -28,7 +28,7 @@ const { makeBlockActor } = BB;
   const gl = new GLTFLoader();
   const WIG_FITS = {
     katrina:   { targetW: 1.02, crownY: 0.56, zOff: 0.06, xOff:  0.00 },
-    dark_clip: { targetW: 0.86, crownY: 0.60, zOff: 0.05, xOff:  0.00 },
+    dark_clip: { targetW: 0.80, crownY: 0.64, zOff: 0.04, xOff:  0.00 },
     twilight:  { targetW: 1.02, crownY: 0.58, zOff: 0.10, xOff:  0.00 },
     straight:  { targetW: 1.02, crownY: 0.58, zOff: 0.08, xOff:  0.00 },
     sherbet:   { targetW: 1.02, crownY: 1.24, zOff: 0.10, xOff: -0.06 },
@@ -102,15 +102,50 @@ function createCharacter(T, cfg) {
       if ('colorSpace' in m.map) m.map.colorSpace = THREE.SRGBColorSpace;
     }
     m.needsUpdate = true; });
+  // THE HAIR IS HAIR, NOT A LACQUERED SHELL. The catalogue wig arrives with a hard specular that reads
+  // as a helmet under a close lamp: roughness up, metalness off, and the facets stop catching light.
+  man.head.traverse(o => { if (o.isMesh && o.material && o.material.map) {
+    o.material.roughness = 0.92; o.material.metalness = 0.0;
+    if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.25;
+    o.material.needsUpdate = true; } });
+
+  // THE SKIN IS NOT A FLAT SURFACE. A fine tonal variation and a roughness that is not uniform, so a
+  // 1.5 m lamp lights it like skin instead of like moulded plastic.
+  {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = mcfg.skin; ctx.fillRect(0, 0, 64, 64);
+    for (let i = 0; i < 5200; i++) {
+      const x = Math.random() * 64, y = Math.random() * 64;
+      const a = 0.02 + Math.random() * 0.045;
+      ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,238,226,' + a + ')' : 'rgba(150,95,70,' + a + ')';
+      ctx.fillRect(x, y, 0.8, 0.8);
+    }
+    const skinTex = new THREE.CanvasTexture(c);
+    skinTex.wrapS = skinTex.wrapT = THREE.RepeatWrapping; skinTex.repeat.set(5, 5);
+    if ('colorSpace' in skinTex) skinTex.colorSpace = THREE.SRGBColorSpace;
+    man.group.traverse(o => { if (!o.isMesh || !o.material) return;
+      const m = o.material;
+      if (m.map || !m.color) return;                     // the face carries its own map
+      const hex = m.color.getHexString();
+      if (hex !== mcfg.skin.replace('#', '')) return;     // only the skin, not the cloth
+      m.map = skinTex; m.color = new THREE.Color(0xffffff);
+      m.roughness = 0.86; m.metalness = 0.0;
+      if ('envMapIntensity' in m) m.envMapIntensity = 0.35;
+      m.needsUpdate = true; });
+  }
+
   // THE SLEEVES ARE THE COAT TOO. The arms carry a separate plain material that keeps the builder's
   // default light cloth, so the coat colour stopped at the shoulder. Arms take the coat, legs the
   // trousers, and the skin is left alone.
   // THE ARMS SHARE THE HEAD'S SKIN MATERIAL, so recolouring the sleeve in place turned the face grey.
   // The material is cloned first and only the clone is given the coat colour.
+  let torsoMat = null;
+  man.group.traverse(o => { if (!torsoMat && o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry') torsoMat = o.material; });
   for (const g of [man.armL, man.armR]) {
     if (!g) continue;
-    g.traverse(o => { if (o.isMesh && o.material) {
-      o.material = o.material.clone(); o.material.color = new THREE.Color(mcfg.topColor); o.material.needsUpdate = true; } });
+    g.traverse(o => { if (o.isMesh && o.material && o.geometry.type === 'ExtrudeGeometry' && torsoMat) {
+      o.material = torsoMat.clone(); o.material.color = new THREE.Color(mcfg.topColor); o.material.needsUpdate = true; } });
   }
   { let n = 0;
     man.group.traverse(o => { if (n > 4 || !o.isMesh || !o.material) return; const m = o.material;
