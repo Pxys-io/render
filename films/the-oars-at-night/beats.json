@@ -1,0 +1,107 @@
+[
+ {
+  "beat": "on_rule",
+  "dur": 8.0,
+  "subject": "street"
+ },
+ {
+  "beat": "on_brother",
+  "dur": 6.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "on_mother",
+  "dur": 6.0,
+  "subject": "mother"
+ },
+ {
+  "beat": "on_rope",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_nights",
+  "dur": 7.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "on_approach",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_thirdberth",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_past",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_abreast",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_door",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "on_motherbed",
+  "dur": 5.0,
+  "subject": "mother"
+ },
+ {
+  "beat": "on_down",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "on_boat",
+  "dur": 8.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_nooars",
+  "dur": 7.0,
+  "subject": "pt:0,0.8,0"
+ },
+ {
+  "beat": "on_sound",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_understand",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "on_stop",
+  "dur": 6.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_years",
+  "dur": 6.0,
+  "subject": "narrator"
+ },
+ {
+  "beat": "on_boots",
+  "dur": 7.0,
+  "subject": "pt:0,0.05,0"
+ },
+ {
+  "beat": "on_pass",
+  "dur": 7.0,
+  "subject": "pt:0,0.6,0"
+ },
+ {
+  "beat": "on_last",
+  "dur": 6.0,
+  "subject": "narrator"
+ }
+]

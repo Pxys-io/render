@@ -27,5 +27,11 @@ before it. The night state exists as a named state and is what THE FOG's lamp sh
 
 ## Where it stands
 
-Nothing built. The take is requested from main; the beat sheet is next, then the cast entries, then the
-cut.
+`beats.json`: the spec's 21 beats with their durations and subjects, 137.0 s of beat time, cut out of the
+spec verbatim. The take is requested from main. Then the cast entries, the cut map, the cut, the sound.
+
+The sound is the half of this film the picture cannot carry, and it is worth saying plainly now: the
+audience has to believe the mother for twelve lines. Three ordinary harbour sounds at one slow tempo -
+a halyard on a mast, a fender between hulls, water under a pontoon - and only then the same tapping
+moving berth by berth. If the mix gives the game away early the film is a ghost story; if it never does,
+the turn has nothing to turn.
