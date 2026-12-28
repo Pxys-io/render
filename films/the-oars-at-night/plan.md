@@ -212,3 +212,22 @@ it comes out headQuay, harbourLow, houseStepWide, houseStep, houseDoor, which is
 the four rigs the line names. STATE_RIGS is empty in this build, so the state branch is not the cause.
 Unresolved; the next run starts here. Until it is fixed the timeline on lines 18, 22 and 27 does not match
 the cut map, and line 27 carries two door shots it should not have.
+
+### The door beat, measured 28 Dec 09:55
+
+The first framings of the door were 1.5 m from a stoop and framed the side of a stone: houseStep and
+houseDoor both stood inside two metres of the step with the man's head out of frame. Measured after the
+move, at 145.2 s (line 32, houseStep): he is seated on the stoop with his hands on his knees and his boots on
+the cobbles, the doorway lit behind him, the wall lantern at the right of frame, mean 86.6.
+
+His arms were the fault the shared sit pose put there - both forearms level, holding a table that is not on a
+doorstep. Upper arm hanging, forearm down onto the knee: -0.24 rad and -0.55 rad.
+
+And his front was black because the lantern is on the wall beside and behind him. A short warm fill on the
+stones in front of the step (7.0, reach 4.2) is the lantern coming back off the cobbles, and it is what makes
+his face read.
+
+**The last beats are holds.** The door has three views and lines 30-32 are fourteen seconds: at 1.5 s a shot
+that is ten shots and a rig comes back inside the gate's twelve seconds. One shot a line is three long looks
+at the same man on the same step, and the film slows where the telling does. Lines 17, 18, 21, 22 and 27 are
+holds for the same reason.

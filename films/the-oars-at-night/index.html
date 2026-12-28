@@ -970,6 +970,13 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   oarsMan.group.rotation.y = Math.PI + 0.34;
   oarsMan.group.userData.baseY = SEAT_Y;
   oarsMan.group.userData.baseRotY = Math.PI + 0.34;
+  // HIS HANDS COME DOWN ONTO HIS KNEES. The shared sit pose lays the forearms out level, because the
+  // other film's man has a table in front of him; on a doorstep that is a man holding nothing at all,
+  // which is what the first still of this beat showed. The upper arm hangs almost straight down and
+  // the forearm lies forward along the thigh.
+  oarsMan.arms[0].rotation.set(-0.24, 0, 0.12);
+  oarsMan.arms[1].rotation.set(-0.24, 0, -0.12);
+  oarsMan.forearms[0].rotation.x = -0.55; oarsMan.forearms[1].rotation.x = -0.55;
   oarsMan.group.userData.seated = true;
   // his mother, asleep in the chair by the fire, which is the one chair in this room that is not at
   // the table. No bed: main's call on 28 Dec, the room is a room.
@@ -1221,9 +1228,9 @@ const RIGS = [
   // THE DOOR THE FILM ENDS ON. His own door, on the house's harbour face, with the room's light on the
   // step and the man sitting on it. The room rigs are the same house seen from inside; these are the
   // outside of it, and the last four lines of the film are a man who has not gone down since.
-  { name: 'houseStep',     subj: 'people', p: [ 5.30, 2.16,  5.60], look: [ 3.58, 1.80,  7.66], fov: 34 },
-  { name: 'houseStepWide', subj: 'people', p: [ 6.55, 2.72,  3.00], look: [ 3.60, 1.95,  7.62], fov: 42 },
-  { name: 'houseDoor',     subj: 'people', p: [ 4.55, 2.05,  6.55], look: [ 3.58, 1.86,  7.60], fov: 30 },
+  { name: 'houseStep',     subj: 'people', p: [ 6.10, 2.58,  4.60], look: [ 3.55, 2.02,  7.58], fov: 36 },
+  { name: 'houseStepWide', subj: 'people', p: [ 7.10, 3.00,  2.30], look: [ 3.60, 1.98,  7.70], fov: 40 },
+  { name: 'houseDoor',     subj: 'people', p: [ 6.05, 2.62,  4.95], look: [ 3.55, 2.16,  7.55], fov: 30 },
   // THE HEAD OF THE QUAY, where line 27 stops: the boy at the edge with the berth and the boat in
   // front of him and the town behind the lens.
   { name: 'headQuay',      subj: 'people', p: [ 1.45, 2.55,  6.20], look: [-1.75, 1.70,  2.10], fov: 38 },
@@ -1519,7 +1526,10 @@ scene.add(houseDoorLight); houseDoorKit.push(houseDoorLight);
 const houseDoorPool = new THREE.PointLight(0xffb066, 9.0, 3.2, 2.0);
 houseDoorPool.position.set(HDOOR.x, HOUSE.floorY - 0.55, HDOOR.z - 0.70);
 scene.add(houseDoorPool); houseDoorKit.push(houseDoorPool);
-window.HOUSE_DOOR = { HDOOR, STEP, kit: houseDoorKit, light: houseDoorLight, pool: houseDoorPool };
+const stepFill = new THREE.PointLight(0xffc08a, 7.0, 4.2, 2.0);
+stepFill.position.set(HDOOR.x - 0.30, HOUSE.floorY + 1.05, HDOOR.z - 1.45);
+scene.add(stepFill); houseDoorKit.push(stepFill);
+window.HOUSE_DOOR = { HDOOR, STEP, kit: houseDoorKit, light: houseDoorLight, pool: houseDoorPool, fill: stepFill };
 
 // ---------------------------------------------------------------- the lamp in her bows
 // LINE 21 IS THE BOAT AT HIS BERTH WITH A LAMP LIT IN HER BOWS, and it is the only light out on the

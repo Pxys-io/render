@@ -273,27 +273,23 @@
    "line": 17,
    "beat": "on_door",
    "rigs": [
-    "houseStep",
-    "houseDoor",
-    "houseStepWide",
-    "headQuay"
-   ],
-   "set": "built",
-   "move": "push",
-   "state": "night",
-   "ownRigs": true
-  },
-  {
-   "line": 18,
-   "beat": "on_motherbed",
-   "rigs": [
-    "houseDoor",
     "houseStep"
    ],
    "set": "built",
    "move": "push",
    "state": "night",
-   "ownRigs": true
+   "hold": true
+  },
+  {
+   "line": 18,
+   "beat": "on_motherbed",
+   "rigs": [
+    "kitchenDoor"
+   ],
+   "set": "built",
+   "move": "push",
+   "state": "night",
+   "hold": true
   },
   {
    "line": 19,
@@ -330,27 +326,23 @@
    "line": 21,
    "beat": "on_boat",
    "rigs": [
-    "boatLine",
-    "headQuay",
-    "boatStern"
+    "boatLine"
    ],
    "set": "built",
    "move": "push",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   },
   {
    "line": 22,
    "beat": "on_boat",
    "rigs": [
-    "headQuay",
-    "boatStern",
-    "boatLine"
+    "headQuay"
    ],
    "set": "built",
    "move": "pan",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   },
   {
    "line": 23,
@@ -404,15 +396,12 @@
    "line": 27,
    "beat": "on_understand",
    "rigs": [
-    "headQuay",
-    "quayMedium",
-    "harbourLow",
-    "boatLine"
+    "headQuay"
    ],
    "set": "built",
    "move": "push",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   },
   {
    "line": 28,
@@ -443,41 +432,34 @@
    "line": 30,
    "beat": "on_years",
    "rigs": [
-    "houseStep",
-    "houseDoor",
-    "houseStepWide",
-    "headQuay"
+    "houseStepWide"
    ],
    "set": "built",
    "move": "pan",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   },
   {
    "line": 31,
    "beat": "on_pass",
    "rigs": [
-    "houseDoor",
-    "houseStep",
-    "houseStepWide"
+    "houseDoor"
    ],
    "set": "built",
    "move": "push",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   },
   {
    "line": 32,
    "beat": "on_last",
    "rigs": [
-    "houseStepWide",
-    "houseDoor",
     "houseStep"
    ],
    "set": "built",
    "move": "pan",
    "state": "night",
-   "ownRigs": true
+   "hold": true
   }
  ]
 }

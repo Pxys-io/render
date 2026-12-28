@@ -166,7 +166,7 @@ for (const L of starts.lines) {
       rig = rigs[i % rigs.length];
     } else rig = rigNames[(base + globalShot) % rigNames.length];
     shots.push({ i: shots.length, line: L.line, start: +a.toFixed(3), end: +z.toFixed(3), dur: +(z - a).toFixed(3),
-                 rig: rigIndex(rig), rigName: rig, own: (m.rigs || []).slice(), subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot, move: m.move || 'push',
+                 rig: rigIndex(rig), rigName: rig, own: (m.rigs || []).slice(), subject: m.set === 'built' ? rig : 'missing', set: m.set, note: m.note, pinned: m.hold === true || stateShot || m.ownRigs === true, move: m.move || 'push',
                  push: stateShot ? (PUSH_BY_RIG[rig] !== undefined ? (globalShot % 2 ? 1 : -1) * PUSH_BY_RIG[rig] : (globalShot % 2 ? 0.6 : -0.6)) : undefined,
                  // the two-hull shots sit outside the harbour's lamps and measured 11.3 mean against 28.9
                  // for the rest of the cut: they carry the film's own key light, and only they do
@@ -199,6 +199,10 @@ for (const ln of map.lines) {
       const age = sh.start - (lastUse.has(name) ? lastUse.get(name) : -1e9);
       if (age > bestAge) { bestAge = age; best = name; }
     }
+    // A PINNED SHOT IS ALSO A LINE THAT NAMES ITS OWN RIGS. This pass is what moved them: line 27 names
+    // the head of the quay and came out on the door rigs, because every one of its own views was used
+    // inside the floor and the widening walks the rigs that share a line with them - and headQuay is
+    // named by the door lines too, so the door came in through the shared view.
     // a pinned shot keeps the rig its line names: the schedule exists to stop repeats, not to
     // overrule the one line whose picture is a place no other line can show
     if (sh.pinned) { lastUse.set(sh.rigName, sh.start); continue; }
