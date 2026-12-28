@@ -1,0 +1,8 @@
+{
+  "page": "films/the-oars-at-night/index.html",
+  "timeline": "films/the-oars-at-night/timeline.json",
+  "voice_lines": "films/the-oars-at-night/voice_synth.wav",
+  "voice_mix": "films/the-oars-at-night/voice_synth.wav",
+  "output": "the-oars-at-night.mp4",
+  "audio": "voice"
+}

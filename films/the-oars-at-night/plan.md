@@ -231,3 +231,21 @@ his face read.
 that is ten shots and a rig comes back inside the gate's twelve seconds. One shot a line is three long looks
 at the same man on the same step, and the film slows where the telling does. Lines 17, 18, 21, 22 and 27 are
 holds for the same reason.
+
+### Picture gate, 28 Dec 10:10
+
+The cut is gate-clean. Three slices covering all 53 shots at threshold 12: **0 pairs inside 12 s below the
+threshold** in every slice.
+
+Getting there took three measurements, not a guess:
+- **The door lines were not the fault the gate found first.** It found the same room rig twice twelve
+  seconds apart (dist 2.2) and a room shot 10.9 from the water outside the mouth five seconds earlier. The
+  first was line 4 ending on tableTop and line 5 opening on it; the second was the room's opening shot being
+  the pair at the table, which is a flat field like the water. Line 5 lost tableTop and line 4 opens on
+  kitchenWindow.
+- **Then the pace.** At VIEWS=34 the schedule allowed 1.5 s shots, which needs eight distinct views inside
+  twelve seconds; the harbour has ten and the room eight, and the schedule could not spread them. VIEWS=6
+  gives 2.0 s shots and 53 shots for the film, and every slice passes. VIEWS=5 passed too at 47 shots; 6 is
+  the faster cut that still holds.
+
+render.json is written. Next run: the blank-frame sweep over the 53 shots, then the tag and the render.
