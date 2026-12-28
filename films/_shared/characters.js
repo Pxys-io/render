@@ -356,7 +356,7 @@ export function createCharacter(THREE, cfg = {}) {
   }
   setPose(c.pose);
 
-  return {
+  const actor = {
     group, head, torso, arms, legs, knees, forearms,
     setFace: drawFace,
     setPose,
@@ -369,6 +369,13 @@ export function createCharacter(THREE, cfg = {}) {
     seatH: 0.45 * k,
     config: c
   };
+  // THE GATE'S REGISTER. Every character this module builds is published here, so a page does not have
+  // to remember to hand its cast to the collision and presence gate: the module that made the people
+  // is the module that lists them. A page that builds no people leaves the list empty, and the gate
+  // reads an empty list as a film with nobody in it rather than as a page that forgot to answer.
+  actor.name = (cfg && cfg.name) || ('cast' + (window.__CAST ? window.__CAST.length : 0));
+  (window.__CAST = window.__CAST || []).push({ name: actor.name, group, on: (cfg && cfg.on) || '' });
+  return actor;
 }
 
 

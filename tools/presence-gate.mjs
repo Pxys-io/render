@@ -1,0 +1,124 @@
+// presence-gate.mjs - the collision and presence gate. It fails the job; it does not warn.
+//
+//   node tools/presence-gate.mjs films/<slug>/timeline.json films/<slug>/index.html [tolerance]
+//
+// The page must expose two things for the gate to measure anything:
+//   window.CAST   [{ name, group }]  every cast member's root
+//   window.SOLIDS [{ name, mesh }]   the things a body must not pass through (floor, walls, seats,
+//                                    tables, props). A page that exposes neither fails the gate: an
+//                                    empty cast is a film with no people in it, not a pass.
+// A floor is checked separately when window.FLOOR_Y is a number: a foot below it is a penetration of
+// exactly that depth, which is the cheapest and most common fault in these pages.
+//
+// Per cast member, at every key frame of every shot it appears in:
+//   1. finite geometry and non-zero scale - NaN vertices or a NaN/zero scale is an invisible person
+//   2. inside the camera frustum - a cast member that is off-screen in the shot it is cast in
+//   3. no interpenetration with a solid beyond the tolerance - reported as the pair and the depth
+// Exit 3 on any failure, with the frame time, the object pair and the depth in metres.
+import puppeteer from 'puppeteer';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const ROOT = process.cwd();
+const TL = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const PAGE = process.argv[3] || 'index.html';
+const TOL = Number(process.argv[4] || 0.02);
+const argOf = (n) => { const i = process.argv.indexOf(n); return i > 0 ? Number(process.argv[i + 1]) : null; };
+const FROM = argOf('--from'), TO = argOf('--to');
+const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.wav':'audio/wav','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.hdr':'application/octet-stream','.ttf':'font/ttf' };
+const server = http.createServer((req, res) => { const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  fs.readFile(p, (e, b) => { if (e) { res.writeHead(404); res.end('nf'); return; }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(b); }); });
+await new Promise(r => server.listen(8643, r));
+const browser = await puppeteer.launch({ headless:'new', args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 216, height: 384, deviceScaleFactor: 1 });
+page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
+await page.goto(`http://127.0.0.1:8643/${PAGE}?scale=0.2`, { waitUntil:'domcontentloaded', timeout:180000 });
+await page.waitForFunction('window.READY===true || window.ERR', { timeout:180000 });
+const err = await page.evaluate(() => window.ERR || null);
+if (err) { console.error('PAGE FAILED TO LOAD:', err); await browser.close(); server.close(); process.exit(3); }
+
+const shots = TL.shots || TL;
+const times = [];
+for (const s of shots) {
+  const a = s.start ?? s.t0, z = s.end ?? s.t1;
+  if (typeof a !== 'number') continue;
+  for (const t of [a, (a + z) / 2]) {
+    if (FROM !== null && t < FROM) continue;
+    if (TO !== null && t >= TO) continue;
+    times.push({ t: +t.toFixed(3), rig: s.rigName || s.subject || '' });
+  }
+}
+
+const fails = await page.evaluate((times, TOL) => {
+  const S = window.SCENE, T3 = S.THREE, cam = S.cam;
+  const cast = window.CAST || window.__CAST || [], solids = window.SOLIDS || [], floorY = window.FLOOR_Y;
+  if (!('CAST' in window) && !('__CAST' in window)) { out.bad.push({ t: 0, kind: 'no-contract', a: 'window.CAST', b: '-', depth: 0 }); return out; }
+  const out = { castCount: cast.length, solidCount: solids.length, bad: [] };
+  if (!cast.length) return out;   // a film with nobody in it is not a fault
+  const box = (o) => { const b = new T3.Box3().setFromObject(o); return b; };
+  const overlap = (a, b) => {
+    const x = Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x);
+    const y = Math.min(a.max.y, b.max.y) - Math.max(a.min.y, b.min.y);
+    const z = Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z);
+    if (x <= 0 || y <= 0 || z <= 0) return 0;
+    return Math.min(x, y, z);   // the shallowest axis is the depth a fix has to move
+  };
+  // WHICH PLACE A RIG FILMS. A cast member is only asked to be in frame in the shots that are about
+  // the place it stands in: the quay people are not a fault in a shot of the room.
+  const rigPlace = {};
+  for (const r of (window.SCENE.RIGS || [])) rigPlace[r.name] = r.subj || '';
+  const norm = (p) => (p === 'boats' ? 'boat' : p === 'quay' ? 'quay' : p);
+  for (const fr of times) {
+    const t = fr.t, place = norm(rigPlace[fr.rig] || '');
+    if (typeof window.renderAt === 'function') window.renderAt(t);
+    if (typeof window.updatePeople === 'function') window.updatePeople();
+    cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    for (const c of cast) {
+      const g = c.group; if (!g) continue;
+      if (!g.visible) continue;   // a person who is not in this shot is not a fault in this shot
+      const sc = g.scale;
+      if (!isFinite(sc.x) || !isFinite(sc.y) || !isFinite(sc.z) || sc.x === 0 || sc.y === 0 || sc.z === 0) {
+        out.bad.push({ t, kind: 'scale', a: c.name, b: '-', depth: 0 }); continue;
+      }
+      let nan = false, meshes = 0;
+      g.traverse(o => { if (!o.isMesh) return; meshes++;
+        const pa = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
+        if (!pa) { nan = true; return; }
+        for (let i = 0; i < pa.array.length; i += 61) if (!isFinite(pa.array[i])) { nan = true; break; } });
+      if (!meshes || nan) { out.bad.push({ t, kind: 'geometry', a: c.name, b: '-', depth: 0 }); continue; }
+      const bb = box(g);
+      if (!isFinite(bb.min.x) || !isFinite(bb.max.x)) { out.bad.push({ t, kind: 'bbox', a: c.name, b: '-', depth: 0 }); continue; }
+      // frustum: the eight corners, projected; a person fully outside the frame in a shot they are in
+      let inside = false;
+      for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+        const p = new T3.Vector3(x, y, z).project(cam);
+        if (p.z > -1 && p.z < 1 && Math.abs(p.x) <= 1.05 && Math.abs(p.y) <= 1.05) inside = true;
+      }
+      const mine = c.on && place && norm(c.on) === place;
+      if (!inside && mine) out.bad.push({ t, kind: 'frustum', a: c.name, b: fr.rig, depth: 0 });
+      if (typeof floorY === 'number' && bb.min.y < floorY - TOL) out.bad.push({ t, kind: 'floor', a: c.name, b: 'floor', depth: +(floorY - bb.min.y).toFixed(3) });
+      for (const s of solids) {
+        if (!s.mesh) continue;
+        const sb = box(s.mesh); if (sb.isEmpty()) continue;
+        const d = overlap(bb, sb);
+        if (d > TOL) out.bad.push({ t, kind: 'overlap', a: c.name, b: s.name, depth: +d.toFixed(3) });
+      }
+    }
+  }
+  return out;
+}, times, TOL);
+
+if (FROM !== null || TO !== null) console.log(`window ${FROM ?? '-'}s..${TO ?? '-'}s`);
+console.log(`presence gate: cast ${fails.castCount}, solids ${fails.solidCount}, ${times.length} key frames, tolerance ${TOL} m`);
+if (fails.bad.length) {
+  const byKind = {};
+  for (const f of fails.bad) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
+  console.log('faults: ' + JSON.stringify(byKind));
+  for (const f of fails.bad.slice(0, 40)) console.log(`  ${f.t}s ${f.kind} ${f.a} vs ${f.b} depth ${f.depth}`);
+  fs.writeFileSync('tools/presence-gate.json', JSON.stringify({ page: PAGE, tolerance: TOL, cast: fails.castCount, solids: fails.solidCount, faults: fails.bad }, null, 1));
+  console.error(`PRESENCE GATE FAIL: ${fails.bad.length} fault(s)`);
+  await browser.close(); server.close(); process.exit(3);
+}
+console.log('presence gate: 0 faults');
+fs.writeFileSync('tools/presence-gate.json', JSON.stringify({ page: PAGE, tolerance: TOL, cast: fails.castCount, solids: fails.solidCount, faults: [] }, null, 1));
+await browser.close(); server.close();

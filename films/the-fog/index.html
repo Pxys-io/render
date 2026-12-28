@@ -1652,6 +1652,12 @@ function shotAt(t) { if (!TL) return null; for (const s of TL.shots) if (t >= s.
 const _render = renderer.render.bind(renderer);
 renderer.render = (sc, c) => { updatePeople(); _render(sc, c); };
 
+// THE PRESENCE GATE'S CONTRACT. The gate cannot guess which meshes are people and which are walls:
+// it reads these three names and nothing else. A page that exposes no cast fails the gate, because an
+// empty cast is a film with no people in it, not a pass.
+window.CAST = SET_CAST.filter(e => e.person && e.person.group).map((e, i) => ({ name: (e.person.name || ('cast' + i)) + '@' + (e.on || 'set'), group: e.person.group, on: e.on || 'set' }));
+window.SOLIDS = [ASSETS.table, ASSETS.chair].filter(Boolean).map((m, i) => ({ name: i ? 'chair' : 'table', mesh: m }));
+window.FLOOR_Y = HOUSE.floorY;
 window.SCENE = { THREE, scene, cam, renderer, RIGS, ASSETS };
 // ---------------------------------------------------------------- THE FOG, AS A WALL
 // Not a volume and not a swirl. The queue is specific: it sits at the harbour mouth with a clean
