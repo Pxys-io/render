@@ -1,0 +1,31 @@
+# THE OARS AT NIGHT
+
+Taken from `films/_queue/THE-OARS-AT-NIGHT.txt` on 28 Dec, straight after THE FOG's render. The spec is
+here as `spec.txt`, and `narration.txt` and `narration_style.txt` are cut out of it verbatim: 32 lines,
+357 words, longest 78 characters, which is what the spec asks for.
+
+## What it needs that exists
+
+The quay at night, the berths, the head of the quay, the boat at the berth with one lamp, the harbour
+water and the far side, the house interior at night with the door and the boots, and the room where the
+mother sleeps. All of them are built: they are the harbour and the house from THE FOG and the films
+before it. The night state exists as a named state and is what THE FOG's lamp shots are lit in.
+
+## What it needs that does not
+
+- **The cast.** A boy of sixteen, the same man at fifty-one, and the mother. The shared module has the
+  father at thirty and the son at nine and at fifty; this film needs its own entries so that the boy and
+  the man are the same man across thirty-five years, which is the same problem THE FOG solved for its
+  father.
+- **The sound has to be believable as a rope.** The film's turn is not that the sound gets louder, it is
+  that it comes nearer: a halyard on a mast, a fender between hulls, water under a pontoon, all at one
+  slow tempo, then the same tapping moving berth by berth. The mix is a real piece of work and it is the
+  half of this film the picture cannot carry.
+- **A boat with empty rowlocks and no oars in her.** The kit hull has thwarts; whether it has rowlocks is
+  not yet measured. If it does not, the close rowlock shots in beat 14 have nothing to be close on, and
+  that is a missing kit piece to be named, not a thing to build from primitives.
+
+## Where it stands
+
+Nothing built. The take is requested from main; the beat sheet is next, then the cast entries, then the
+cut.
