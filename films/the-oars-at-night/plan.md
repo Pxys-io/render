@@ -279,3 +279,21 @@ the geometry faces away from everything. Recorded so the next run does not repea
 
 **quayRun is still the dark one**: mean 9.9, sd 15.5, max 174. It has a lamp in it and it varies, so the blank
 check should hold it, but it is the shot to watch in the sweep.
+
+### What the first render showed, 28 Dec 11:30
+
+The mp4 is up (release render-the-oars-at-night, run 52256418789, 93,625,078 bytes) and it verifies on the
+file: 1080x1920, 24 fps, 147.25 s, AAC 24 kHz mono, -21.8 LUFS, true peak +0.2 dBTP, blackdetect clean. The
+24 kHz is the source wav's own rate, not the render's.
+
+Two beats in it are wrong, and both are framing rather than engine:
+- **Line 21, "a boat at our berth with a lamp lit in her bows"**: at 92 s the frame is her deck and rigging
+  with the moonlit water. The bow lamp is forward of that lens and out of frame. Fixed with berthBow - her bow
+  from the quay, lamp and its reflection in frame, measured 32.6 mean.
+- **Line 27, "I stood at the head of the quay"**: headQuay frames the quay and the ships and the boy is a
+  speck. Six framings were tried. From the quay a bollard stood between the lens and him; from the water the
+  moored hull's mast ran through him. The one that reads is headQuayNear from the water at 2.2 m: he stands at
+  the edge, pale against the dark, with the mast at the right of frame and a warm fill on his near side. Not
+  right yet - he is still a flat pale block - but he is a man at the head of the quay and not a speck.
+
+The first render is superseded by these two framings; the next tag renders the fixed cut.

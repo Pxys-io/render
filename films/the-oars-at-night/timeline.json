@@ -3261,12 +3261,12 @@
    "start": 91.185,
    "end": 95.25,
    "dur": 4.065,
-   "rig": 14,
-   "rigName": "boatLine",
+   "rig": 39,
+   "rigName": "berthBow",
    "own": [
-    "boatLine"
+    "berthBow"
    ],
-   "subject": "boatLine",
+   "subject": "berthBow",
    "set": "built",
    "pinned": true,
    "move": "push",
@@ -3315,26 +3315,6 @@
    "start": 99.693,
    "end": 101.927,
    "dur": 2.233,
-   "rig": 17,
-   "rigName": "figureTest",
-   "own": [
-    "boatStern",
-    "boatLine"
-   ],
-   "subject": "figureTest",
-   "set": "built",
-   "pinned": false,
-   "move": "push",
-   "push": -0.6,
-   "state": "night",
-   "fov": 42
-  },
-  {
-   "i": 39,
-   "line": 23,
-   "start": 101.927,
-   "end": 104.16,
-   "dur": 2.233,
    "rig": 14,
    "rigName": "boatLine",
    "own": [
@@ -3345,9 +3325,29 @@
    "set": "built",
    "pinned": false,
    "move": "push",
+   "push": -0.6,
+   "state": "night",
+   "fov": 28
+  },
+  {
+   "i": 39,
+   "line": 23,
+   "start": 101.927,
+   "end": 104.16,
+   "dur": 2.233,
+   "rig": 17,
+   "rigName": "figureTest",
+   "own": [
+    "boatStern",
+    "boatLine"
+   ],
+   "subject": "figureTest",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
    "push": 0.6,
    "state": "night",
-   "fov": 36
+   "fov": 50
   },
   {
    "i": 40,
@@ -3420,20 +3420,20 @@
    "start": 110.99,
    "end": 112.935,
    "dur": 1.945,
-   "rig": 21,
-   "rigName": "quayRun",
+   "rig": 14,
+   "rigName": "boatLine",
    "own": [
     "boatStern",
     "boatLine",
     "harbourLow"
    ],
-   "subject": "quayRun",
+   "subject": "boatLine",
    "set": "built",
    "pinned": false,
    "move": "push",
    "push": 0.6,
    "state": "night",
-   "fov": 44
+   "fov": 36
   },
   {
    "i": 44,
@@ -3441,20 +3441,20 @@
    "start": 112.935,
    "end": 115.715,
    "dur": 2.78,
-   "rig": 14,
-   "rigName": "boatLine",
+   "rig": 21,
+   "rigName": "quayRun",
    "own": [
     "boatStern",
     "boatLine",
     "quayMedium"
    ],
-   "subject": "boatLine",
+   "subject": "quayRun",
    "set": "built",
    "pinned": false,
    "move": "pan",
    "push": -0.6,
    "state": "night",
-   "fov": 28
+   "fov": 36
   },
   {
    "i": 45,
@@ -3462,12 +3462,12 @@
    "start": 115.715,
    "end": 122.495,
    "dur": 6.78,
-   "rig": 37,
-   "rigName": "headQuay",
+   "rig": 38,
+   "rigName": "headQuayNear",
    "own": [
-    "headQuay"
+    "headQuayNear"
    ],
-   "subject": "headQuay",
+   "subject": "headQuayNear",
    "set": "built",
    "pinned": true,
    "move": "push",

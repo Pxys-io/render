@@ -313,7 +313,7 @@
    "line": 21,
    "beat": "on_boat",
    "rigs": [
-    "boatLine"
+    "berthBow"
    ],
    "set": "built",
    "move": "push",
@@ -383,7 +383,7 @@
    "line": 27,
    "beat": "on_understand",
    "rigs": [
-    "headQuay"
+    "headQuayNear"
    ],
    "set": "built",
    "move": "push",

@@ -1236,6 +1236,14 @@ const RIGS = [
   // THE HEAD OF THE QUAY, where line 27 stops: the boy at the edge with the berth and the boat in
   // front of him and the town behind the lens.
   { name: 'headQuay',      subj: 'people', p: [ 1.45, 2.55,  6.20], look: [-1.75, 1.70,  2.10], fov: 38 },
+  // AND THE MAN AT THE HEAD OF THE QUAY HAS TO BE IN IT. headQuay frames the quay and the ships, and at
+  // 116 s the boy who stops there was a speck at the far bollard - the line is a man refusing to go down,
+  // and the frame had no man in it. This is the same place from four metres, on him.
+  { name: 'headQuayNear',  subj: 'people', p: [-0.30, 2.20, -2.60], look: [-1.55, 1.95,  2.30], fov: 30 },
+  // THE LAMP IN HER BOWS, WHICH IS LINE 21'S WHOLE IMAGE. boatLine shoots along her deck and the bow lamp
+  // is forward of the lens, so the line that says "a lamp lit in her bows" had no lamp in the frame. This
+  // is her bow from the quay, close enough that the lamp is a source and not a glow on the water.
+  { name: 'berthBow',      subj: 'people', p: [-0.55, 2.25,  1.55], look: [-3.25, 1.34, -2.45], fov: 34 },
 ];
 
 // the mirror shot is over the side of a boat, so its camera is the boat's, not a number in a list:
@@ -1528,6 +1536,10 @@ scene.add(houseDoorLight); houseDoorKit.push(houseDoorLight);
 const houseDoorPool = new THREE.PointLight(0xffb066, 9.0, 3.2, 2.0);
 houseDoorPool.position.set(HDOOR.x, HOUSE.floorY - 0.55, HDOOR.z - 0.70);
 scene.add(houseDoorPool); houseDoorKit.push(houseDoorPool);
+// the boy at the head of the quay: the harbour lamp is behind him and his near side had no light at all
+const headFill = new THREE.PointLight(0xffbe86, 9.0, 5.0, 2.0);
+headFill.position.set(-0.55, HOUSE.floorY + 1.20, -0.35);
+scene.add(headFill);
 const stepFill = new THREE.PointLight(0xffc08a, 7.0, 4.2, 2.0);
 stepFill.position.set(HDOOR.x - 0.30, HOUSE.floorY + 1.05, HDOOR.z - 1.45);
 scene.add(stepFill); houseDoorKit.push(stepFill);

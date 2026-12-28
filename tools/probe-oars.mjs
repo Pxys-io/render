@@ -9,14 +9,18 @@ await page.goto('http://127.0.0.1:8661/films/the-oars-at-night/index.html',{wait
 await page.waitForFunction('window.READY===true',{timeout:120000});
 await new Promise(r=>setTimeout(r,1200));
 const out=await page.evaluate(()=>{
-  const S=window.SCENE, T3=S.THREE, O=window.OARS, D=window.HOUSE_DOOR;
+  const S=window.SCENE, T3=S.THREE, O=window.OARS;
   if(!O) return {err:'no OARS'};
-  window.renderAt(145.2);
-  const bb=new T3.Box3().setFromObject(O.man.group);
-  return { seatTop: D.STEP.top, seatY: O.seatY, sitDrop: O.sitDrop,
-           minY:+bb.min.y.toFixed(3), maxY:+bb.max.y.toFixed(3),
-           posY:+O.man.group.position.y.toFixed(3), visible:O.man.group.visible,
-           era: window.__shotLine };
+  window.renderAt(116.5);
+  window.updatePeople();
+  const bb=new T3.Box3().setFromObject(O.boy.group);
+  const c=S.cam;
+  return { line: window.__shotLine, rig: window.__rigName,
+           boyVisible: O.boy.group.visible, boyPos: O.boy.group.position.toArray().map(v=>+v.toFixed(2)),
+           bbMin: bb.min.toArray().map(v=>+v.toFixed(2)), bbMax: bb.max.toArray().map(v=>+v.toFixed(2)),
+           cam: c.position.toArray().map(v=>+v.toFixed(2)),
+           distToFocus: +c.position.distanceTo(new T3.Vector3(-1.90,1.80,4.55)).toFixed(2),
+           cast: (window.SET_CAST||[]).length };
 });
 console.log(JSON.stringify(out));
 await browser.close(); server.close();
