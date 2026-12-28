@@ -16,149 +16,15 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createCharacter as realCharacter, CAST } from '/films/_shared/characters.js';
 // COMPARISON PAGE ONLY. The pack's figure is still built and still placed: it owns the transform, the
-// sit drop and the pose channels. Its meshes are hidden and the mannequin from the in-this-town films
-// is grafted into the same group with its feet on the same floor. Geometry and materials differ; the
-// placement path is the pack's, unchanged.
-import * as BB from '/src_shared/blockbody.js';
-const { makeBlockActor } = BB;
-// THE CATALOGUE HAIR, THE WAY THE VILLAGE LOADS IT. The builder builds its own wig from its cache,
-// so the wigs go into that cache with the village's own fit table; nothing is fitted after the build.
-{
-  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-  const gl = new GLTFLoader();
-  const WIG_FITS = {
-    katrina:   { targetW: 1.02, crownY: 0.56, zOff: 0.06, xOff:  0.00 },
-    dark_clip: { targetW: 0.80, crownY: 0.64, zOff: 0.04, xOff:  0.00 },
-    twilight:  { targetW: 1.02, crownY: 0.58, zOff: 0.10, xOff:  0.00 },
-    straight:  { targetW: 1.02, crownY: 0.58, zOff: 0.08, xOff:  0.00 },
-    sherbet:   { targetW: 1.02, crownY: 1.24, zOff: 0.10, xOff: -0.06 },
-    princess:  { targetW: 1.06, crownY: 0.70, zOff: 0.05, xOff:  0.00 }
-  };
-  let loaded = 0;
-  await Promise.all(Object.entries(WIG_FITS).map(async ([key, fit]) => {
-    try {
-      const g = await gl.loadAsync('/assets/hair_app/' + key + '.glb');
-      let mesh = null; g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
-      if (!mesh) return;
-      const tex = await new THREE.TextureLoader().loadAsync('/assets/hair_app/' + key + '.png');
-      tex.flipY = false; if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-      const geo = mesh.geometry.clone(); geo.computeBoundingBox();
-      const bb = geo.boundingBox;
-      const sx = Math.max(0.001, bb.max.x - bb.min.x);
-      const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
-      const sc = fit.targetW / sx;
-      geo.translate(-cx, -bb.max.y, -cz); geo.scale(sc, sc, sc);
-      geo.translate(fit.xOff || 0, fit.crownY, fit.zOff);
-      geo.computeVertexNormals();
-      BB.setRealHair(key, { geo, tex, scale: 1.0, yOff: 0.0, zOff: 0.0 });
-      loaded++;
-    } catch (e) { console.error('WIG ' + key + ' ' + e.message); }
-  }));
-  console.error('WIGS ' + loaded + ' ' + BB.realHairKeys().join(','));
-}
-
-function mannequinCfg(cfg) {
-  const hex = (n) => '#' + ((n >>> 0) & 0xffffff).toString(16).padStart(6, '0');
-  return {
-    top: 'coat', pattern: 'plain',
-    topColor: hex(cfg.clothes && cfg.clothes.color != null ? cfg.clothes.color : 0x3b4a55),
-    topAccent: hex(cfg.clothes && cfg.clothes.color2 != null ? cfg.clothes.color2 : 0x8d8272),
-    bottomColor: hex(cfg.clothes && cfg.clothes.legs != null ? cfg.clothes.legs : 0x2b2d33),
-    hair: 'dark_clip', hairColor: hex(cfg.hair && cfg.hair.color != null ? cfg.hair.color : 0x2b231d),
-    shoes: 'boots', shoeColor: '#1e1e22',
-    skin: hex(cfg.skin != null ? cfg.skin : 0xd7ae86),
-    bodyShape: 'classic', headShape: 'classicCyl',
-    torsoW: 0.85, limbT: 1.0, headS: 1.4, x: 0, z: 0, rotY: 0, height: cfg.height || 1.75,
-    name: 'fogman', bottom: 'pants', hairTip: hex(cfg.hair && cfg.hair.color != null ? cfg.hair.color : 0x2b231d),
-    mouthShape: 'serious', browShape: 'none', noseShape: 'none',
-    hat: 'none', hatColor: '#2f3b4a', hatAccent: '#e8e2d4'
-  };
-}
-
-function poseMannequin(a, pose) {
-  const rx = (g, x) => { if (g) g.rotation.x = x; };
-  if (pose === 'sit') {
-    rx(a.legL, -1.45); rx(a.legR, -1.45);
-    if (a.kneeL) a.kneeL.rotation.x = 1.4; if (a.kneeR) a.kneeR.rotation.x = 1.4;
-    rx(a.armL, -0.35); rx(a.armR, -0.35);
-  } else if (pose === 'oar') { rx(a.armL, -0.9); rx(a.armR, -0.7); }
-}
+// sit drop and the pose channels. Its meshes are hidden and the mannequin from /films/_shared/mannequin.js
+// is grafted into the same group with its feet on the same floor.
+import { loadMannequinLibrary, buildMannequin, poseMannequin } from '/films/_shared/mannequin.js';
+await loadMannequinLibrary(THREE);
 
 function createCharacter(T, cfg) {
   const block = realCharacter(T, cfg);
   let man = null;
-  const mcfg = mannequinCfg(cfg);
-  try { man = makeBlockActor(mcfg, { height: cfg.height || 1.75 }); } catch (e) { console.error('MAN BUILD ' + e.message); return block; }
-  // the torso's fabric map arrives as a canvas texture and renders white until it is marked for
-  // upload in this page; the village's renderer path does that for it, this one does not
-  // THE COAT COLOUR DID NOT TAKE: the torso's fabric map renders white in this page, and a white map
-  // multiplies the coat colour away. The map is the builder's own woven cloth, so the fix keeps the
-  // map for the grain and puts the coat's colour back into the material that carries it.
-  man.group.traverse(o => { if (!o.isMesh || !o.material) return;
-    const m = o.material;
-    if (m.map) {
-      m.color = new THREE.Color(mcfg.topColor);
-      m.map.needsUpdate = true;
-      if ('colorSpace' in m.map) m.map.colorSpace = THREE.SRGBColorSpace;
-    }
-    m.needsUpdate = true; });
-  // THE HAIR IS HAIR, NOT A LACQUERED SHELL. The catalogue wig arrives with a hard specular that reads
-  // as a helmet under a close lamp: roughness up, metalness off, and the facets stop catching light.
-  man.head.traverse(o => { if (o.isMesh && o.material && o.material.map) {
-    o.material.roughness = 0.92; o.material.metalness = 0.0;
-    if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.25;
-    o.material.needsUpdate = true; } });
-
-  // THE SKIN IS NOT A FLAT SURFACE. A fine tonal variation and a roughness that is not uniform, so a
-  // 1.5 m lamp lights it like skin instead of like moulded plastic.
-  {
-    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = mcfg.skin; ctx.fillRect(0, 0, 64, 64);
-    for (let i = 0; i < 5200; i++) {
-      const x = Math.random() * 64, y = Math.random() * 64;
-      const a = 0.02 + Math.random() * 0.045;
-      ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,238,226,' + a + ')' : 'rgba(150,95,70,' + a + ')';
-      ctx.fillRect(x, y, 0.8, 0.8);
-    }
-    const skinTex = new THREE.CanvasTexture(c);
-    skinTex.wrapS = skinTex.wrapT = THREE.RepeatWrapping; skinTex.repeat.set(5, 5);
-    if ('colorSpace' in skinTex) skinTex.colorSpace = THREE.SRGBColorSpace;
-    man.group.traverse(o => { if (!o.isMesh || !o.material) return;
-      const m = o.material;
-      if (m.map || !m.color) return;                     // the face carries its own map
-      const hex = m.color.getHexString();
-      if (hex !== mcfg.skin.replace('#', '')) return;     // only the skin, not the cloth
-      m.map = skinTex; m.color = new THREE.Color(0xffffff);
-      m.roughness = 0.86; m.metalness = 0.0;
-      if ('envMapIntensity' in m) m.envMapIntensity = 0.35;
-      m.needsUpdate = true; });
-  }
-
-  // THE SLEEVES ARE THE COAT TOO. The arms carry a separate plain material that keeps the builder's
-  // default light cloth, so the coat colour stopped at the shoulder. Arms take the coat, legs the
-  // trousers, and the skin is left alone.
-  // THE ARMS SHARE THE HEAD'S SKIN MATERIAL, so recolouring the sleeve in place turned the face grey.
-  // The material is cloned first and only the clone is given the coat colour.
-  let torsoMat = null;
-  man.group.traverse(o => { if (!torsoMat && o.isMesh && o.material && o.material.map && o.geometry.type === 'ExtrudeGeometry') torsoMat = o.material; });
-  for (const g of [man.armL, man.armR]) {
-    if (!g) continue;
-    g.traverse(o => { if (o.isMesh && o.material && o.geometry.type === 'ExtrudeGeometry' && torsoMat) {
-      o.material = torsoMat.clone(); o.material.color = new THREE.Color(mcfg.topColor); o.material.needsUpdate = true; } });
-  }
-  { let n = 0;
-    man.group.traverse(o => { if (n > 4 || !o.isMesh || !o.material) return; const m = o.material;
-      console.error('MAT ' + n + ' ' + o.geometry.type + ' ' + (m.color ? '#' + m.color.getHexString() : 'none') + (m.map ? ' map' : ''));
-      n++; });
-    console.error('CFG top=' + mcfg.topColor + ' accent=' + mcfg.topAccent + ' skin=' + mcfg.skin + ' hair=' + mcfg.hair + '/' + mcfg.hairColor); }
-  if (!isFinite(man.group.scale.x) || man.group.scale.x === 0) man.group.scale.setScalar(1);
-  { const bad = [];
-    man.group.traverse(o => { if (!o.isMesh) return; const pos = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
-      if (!pos) { bad.push('nopos'); return; }
-      let nan = false; for (let i = 0; i < pos.array.length; i += 97) if (!isFinite(pos.array[i])) { nan = true; break; }
-      if (nan) bad.push(o.name || o.geometry.type); });
-    console.error('MANMESH bad=' + bad.length + ' [' + bad.slice(0,6).join('|') + ']'); }
+  try { man = buildMannequin(T, cfg); } catch (e) { console.error('MAN BUILD ' + e.message); return block; }
   block.group.traverse(o => { if (o.isMesh) o.visible = false; });
   block.group.add(man.group);
   const bb = new T.Box3().setFromObject(man.group);
@@ -166,7 +32,6 @@ function createCharacter(T, cfg) {
   const wrap = block.setPose ? block.setPose.bind(block) : () => {};
   block.setPose = (p) => { wrap(p); poseMannequin(man, p); };
   if (cfg.pose) block.setPose(cfg.pose);
-
   return block;
 }
 
