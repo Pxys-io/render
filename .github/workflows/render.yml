@@ -184,6 +184,18 @@ jobs:
           END=$(( START + SHARD_FRAMES ))
           node tools/presence-gate.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}" 0.02 --from $((START/24)) --to $((END/24))
 
+      # THE PENETRATION GATE. Separate from the presence gate because it measures different geometry:
+      # the body's own vertices against the slabs the page declares, rather than boxes against boxes.
+      # A box around a seated man's legs is inside the tabletop; his knees are not, and the box tests
+      # could not tell them apart. Scoped to this shard's seconds like the gate above, and it fails the
+      # job rather than warning, so compose and release stay behind needs.
+      - name: Penetration gate
+        if: hashFiles('frames/f_*.png') != ''
+        run: |
+          START=$(( ${{ matrix.shard }} * $SHARD_FRAMES ))
+          END=$(( START + SHARD_FRAMES ))
+          node tools/penetration.mjs "${{ needs.setup.outputs.timeline }}" "${{ needs.setup.outputs.page }}" 0.01 --from $((START/24)) --to $((END/24))
+
       # a page that throws still screenshots: black, white and one-colour frames all
       # fail here, so a green shard cannot hide a film made of blank frames
       - name: Assert the shard drew something
