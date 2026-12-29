@@ -23,6 +23,8 @@ const PAGE = process.argv[3] || 'index.html';
 const TOL = Number(process.argv[4] || 0.02);
 // which parts of a body the interpenetration test runs on: hands, feet and head, not the torso
 const PARTS = (process.env.GATE_PARTS || 'head,arms,forearms,legs,knees').split(',');
+const MESH = process.env.GATE_MESH === '1';   // per-mesh probes, measured at 324 faults and not the default
+const BOXES = process.env.GATE_BOX === '1';   // box overlap, measured at 90 faults for a correct seated pose
 const argOf = (n) => { const i = process.argv.indexOf(n); return i > 0 ? Number(process.argv[i + 1]) : null; };
 const FROM = argOf('--from'), TO = argOf('--to');
 const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.wav':'audio/wav','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.hdr':'application/octet-stream','.ttf':'font/ttf' };
@@ -55,7 +57,7 @@ for (const s of shots) {
   }
 }
 
-const fails = await page.evaluate((times, TOL, PARTS) => {
+const fails = await page.evaluate((times, TOL, PARTS, MESH, BOXES) => {
   const S = window.SCENE, T3 = S.THREE, cam = S.cam;
   const cast = window.CAST || window.__CAST || [], solids = window.SOLIDS || [], floorY = window.FLOOR_Y;
   if (!('CAST' in window) && !('__CAST' in window)) { out.bad.push({ t: 0, kind: 'no-contract', a: 'window.CAST', b: '-', depth: 0 }); return out; }
@@ -192,8 +194,11 @@ const fails = await page.evaluate((times, TOL, PARTS) => {
       // per-mesh is behind a flag: measured on this film it reports 324 overlaps in the first 20 s at
       // depths 0.06-0.74, which is not a usable signal either. The part boxes stay the default until
       // the metric is one that can tell contact from penetration.
-      const useMesh = process.env.GATE_MESH === '1';
-      const probes = (useMesh && meshProbes.length) ? meshProbes : (parts.length ? parts : [{ label: c.name, b: bb }]);
+      const useMesh = MESH;
+      // BOX OVERLAP IS OFF BY DEFAULT NOW. tools/penetration.mjs measures the body's vertices against
+      // the same solids and can tell a seated pose from a body through a table; a box cannot, and a
+      // gate that reports a correct seated man as 90 faults is a gate that gets switched off.
+      const probes = useMesh ? meshProbes : (BOXES ? (parts.length ? parts : [{ label: c.name, b: bb }]) : []);
       for (const pr of probes) for (const s of solids) {
         // a solid is either a mesh or a box the page cut down to the slab a body would hit
         const sb = s.box ? s.box.clone() : (s.mesh ? box(s.mesh) : null);
@@ -204,7 +209,7 @@ const fails = await page.evaluate((times, TOL, PARTS) => {
     }
   }
   return out;
-}, times, TOL, PARTS);
+}, times, TOL, PARTS, MESH, BOXES);
 
 if (FROM !== null || TO !== null) console.log(`window ${FROM ?? '-'}s..${TO ?? '-'}s`);
 console.log(`presence gate: cast ${fails.castCount}, solids ${fails.solidCount}, ${times.length} key frames, tolerance ${TOL} m`);

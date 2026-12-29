@@ -16,7 +16,10 @@ for (const s of (TL.shots || [])) {
     s.state = MORNING.has(line) ? 'day' : (OPEN.has(line) ? 'curtainDarkOpen' : 'curtainDark');
     s.glass = PRINT.has(line) ? 'print' : 'off';
     // who this shot is about: the mother at the glass in the cloth shots, both in the room-wide ones
-    s.cast = (rig === 'houseIn') ? ['dad', 'mum'] : ['mum'];
+    // houseIn looks at the glass from the back of the room: measured at 55 degrees vertical on a
+    // 1080x1920 frame the horizontal half-width is 0.88 m at the glass, and dad seated at x 1.12 is
+    // outside it. The shot expects the figure at the glass, and the boy is not built yet.
+    s.cast = ['mum'];
   } else {
     s.state = 'night';
     s.glass = 'off';
