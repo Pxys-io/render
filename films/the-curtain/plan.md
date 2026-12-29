@@ -275,3 +275,21 @@ goes DOWN, 0.027-0.031, because lifting him moves his vertices out of the slab r
 fixture that proves the test has to push a hand down through the tabletop, not lift a body.
 
 Cost: about 100 s for 18 key frames, so a shard-sized window per invocation and not the whole film at once.
+
+### The count exposed the furniture, not the pose
+
+The tool now reports how many of a member's sampled vertices are inside each solid, because a 7 cm
+tabletop cannot report more than 3.5 cm of depth and the depth alone cannot separate resting from
+through. Measured over the first 8 s:
+
+- clean page: dad in table, depth 0.035, **583-675 vertices** inside per frame.
+- fixture with the tabletop raised 15 cm: dad in table, depth 0.019-0.034, **24-48 vertices**.
+
+The fixture put FEWER of him inside, which is the clue. The tabletop's footprint runs x 0.78-3.42,
+z 8.55-10.39 and the chair he sits on is at x 1.12, z 9.47 - the chair is inside the table's own
+footprint, so he is sitting under the table rather than pulled up to it, and the 7 cm board passes
+through his waist. Raising the board lifts it out of his lap, which is why the count falls.
+
+So the number the tool found is a furniture placement fault, not a penetration fault: the seat has to be
+outside the table's footprint and drawn up to its edge. That is the next fix, and until the chair is out
+of the table the vertex test cannot mean anything in this room.

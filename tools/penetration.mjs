@@ -66,7 +66,7 @@ const res = await page.evaluate((times, TOL) => {
     for (const want of (fr.cast || [])) {
       const c = cast.find(x => x.name === want); if (!c || !c.group || !c.group.visible) continue;
       c.group.updateMatrixWorld(true);
-      let worst = null;
+      let worst = null, count = 0;
       c.group.traverse(o => {
         if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
         const pos = o.geometry.attributes.position;
@@ -79,11 +79,15 @@ const res = await page.evaluate((times, TOL) => {
             if (v.x <= b.min.x || v.x >= b.max.x || v.y <= b.min.y || v.y >= b.max.y || v.z <= b.min.z || v.z >= b.max.z) continue;
             const d = boxDepth(b, v.x, v.y, v.z);
             if (d <= 0) continue;
-            if (!worst || d > worst.depth) worst = { t: fr.t, kind: 'inside', a: want, b: s.name, depth: +d.toFixed(3), part: o.name || 'mesh' };
+            count++;
+            if (!worst || d > worst.depth) worst = { t: fr.t, kind: 'inside', a: want, b: s.name, depth: +d.toFixed(3), n: 0, part: o.name || 'mesh' };
           }
         }
       });
-      if (worst && worst.depth > TOL) out.faults.push(worst);
+      // THE COUNT IS THE SIGNAL, NOT THE DEPTH. A 7 cm tabletop cannot report more than 3.5 cm of
+      // depth for a hand through it, so a resting hand and a hand driven through are the same number.
+      // How many of the body's vertices are inside the solid is what separates them.
+      if (worst && worst.depth > TOL) { worst.n = count; out.faults.push(worst); }
     }
   }
   return out;
