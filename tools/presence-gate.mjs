@@ -166,10 +166,15 @@ const fails = await page.evaluate((times, TOL, PARTS) => {
       // The parts that can actually pass through something are the ones tested.
       const PART_KEYS = PARTS;
       const parts = [];
+      // A LIMB IS TWO OBJECTS. arms, forearms, legs and knees are arrays of left and right, so the
+      // first version of this skipped every one of them and only the head and torso were ever tested -
+      // which is why a body lifted through the tabletop produced no overlap fault at all.
       if (c.rig) for (const k of PART_KEYS) {
         const pg = c.rig[k];
-        const pgGroup = (pg && pg.isObject3D) ? pg : (pg && pg.group);
-        if (pgGroup && pgGroup.isObject3D) {
+        const list = Array.isArray(pg) ? pg : [pg];
+        for (const el of list) {
+          const pgGroup = (el && el.isObject3D) ? el : (el && el.group);
+          if (!pgGroup || !pgGroup.isObject3D) continue;
           const pb = box(pgGroup);
           if (!pb.isEmpty() && isFinite(pb.min.x)) parts.push({ label: c.name + ':' + k, b: pb });
         }

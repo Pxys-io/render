@@ -226,3 +226,15 @@ The torso, when it was in the list, did report 0.21-0.39 m, so the boxes and the
 is the per-part boxes for arms, forearms, legs and knees. Next: probe those four groups' world boxes
 against the body's, and if they are empty, build the parts from the member's meshes by their height band
 instead of from the rig's named groups.
+
+### Limbs are arrays, and now that they are tested the boxes flag a seated pose
+
+`arms`, `forearms`, `legs` and `knees` are arrays of left and right, and the first version of the part
+test skipped every one of them, which is why a body lifted through the tabletop produced no fault. Fixed:
+the clean page now reports 84 overlap faults in the first 20 s - `dad:knees vs table` 30, `dad:legs vs
+chair1` 24, `dad:legs vs table` 30.
+
+Those are a seated man's knees under a tabletop and his legs on a seat. They are not interpenetration, and
+a box against a box cannot tell them apart from it. So the interpenetration test as built cannot gate a
+render: it needs the members' own meshes against the solids, or a per-part-per-solid allowance that is
+written down and justified, before a failing number means a fault rather than a pose.
