@@ -1,0 +1,146 @@
+{
+ "page": "films/the-curtain/_pentest.html",
+ "tolerance": 0.01,
+ "cast": 5,
+ "solids": [
+  "table",
+  "chair1",
+  "chair2",
+  "chair3",
+  "wallBack",
+  "wallFront",
+  "wallLeft",
+  "wallRight"
+ ],
+ "faults": [
+  {
+   "t": 2.607,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 3.348,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 4.088,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 4.829,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 5.57,
+   "kind": "inside",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.027,
+   "part": "mesh"
+  },
+  {
+   "t": 5.57,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 6.231,
+   "kind": "inside",
+   "a": "dad",
+   "b": "chair1",
+   "depth": 0.025,
+   "part": "mesh"
+  },
+  {
+   "t": 6.231,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 6.892,
+   "kind": "inside",
+   "a": "dad",
+   "b": "chair1",
+   "depth": 0.025,
+   "part": "mesh"
+  },
+  {
+   "t": 6.892,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 7.553,
+   "kind": "inside",
+   "a": "dad",
+   "b": "chair1",
+   "depth": 0.024,
+   "part": "mesh"
+  },
+  {
+   "t": 7.553,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 8.213,
+   "kind": "inside",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.025,
+   "part": "mesh"
+  },
+  {
+   "t": 8.213,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  },
+  {
+   "t": 8.874,
+   "kind": "inside",
+   "a": "dad",
+   "b": "table",
+   "depth": 0.031,
+   "part": "mesh"
+  },
+  {
+   "t": 8.874,
+   "kind": "inside",
+   "a": "mum",
+   "b": "wallBack",
+   "depth": 0.081,
+   "part": "mesh"
+  }
+ ],
+ "frames": 18
+}

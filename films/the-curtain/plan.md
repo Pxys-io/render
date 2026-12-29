@@ -251,3 +251,27 @@ It is behind `GATE_MESH=1` and not the default. What the interpenetration gate n
 or a triangle test against the solid's actual surface, not a hierarchy of boxes. That is the piece of work
 that stands between this film and a render, and it should be its own pass rather than something bolted onto
 the presence gate at the end of a session.
+
+## The interpenetration test that works: vertices against the declared solids
+
+`tools/penetration.mjs`. The solids are the slabs the page already declares - table top, three seats,
+four walls - and the test walks the body's own VERTICES, not a box around the body. That is the whole
+difference from the box tests that reported 84 and 324 faults for a correct seated pose.
+
+Point-in-mesh by ray parity was tried first and does not work on these assets: the table is one mesh of
+952 triangles and is not watertight - the two test directions disagreed at its own centre - so parity
+cannot say what is inside it. The vertex-in-slab test needs no watertightness.
+
+Measured, first 12 s, tolerance 0.01 m: **16 faults**, and both kinds are real.
+- `dad in table` at **0.035**, which is the slab's half-thickness: his hands and forearms are inside the
+  tabletop slab. Resting on the table and through it are the same 3.5 cm at this slab's thickness, so the
+  fault is the presence of the vertex, and the tolerance has to be small enough to say so.
+- `mum in wallBack` at **0.081**: she stands 8 cm into the back wall's box. Partly real - she is 0.17 m
+  from the wall face and her body is deeper than that - and partly a solid-definition artifact, because
+  the wall box spans the window opening as well as the wall.
+
+The raised-body fixture does not test what I wanted: with the seated man lifted 30 cm his table depth
+goes DOWN, 0.027-0.031, because lifting him moves his vertices out of the slab rather than into it. The
+fixture that proves the test has to push a hand down through the tabletop, not lift a body.
+
+Cost: about 100 s for 18 key frames, so a shard-sized window per invocation and not the whole film at once.
