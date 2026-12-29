@@ -3,5 +3,104 @@
  "tolerance": 0.02,
  "cast": 5,
  "solids": 8,
- "faults": []
+ "faults": [
+  {
+   "t": 37.655,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 38.382,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 39.108,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 39.835,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 40.562,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 41.289,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 42.016,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 42.742,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
+   "b": "quayMedium",
+   "depth": 0
+  },
+  {
+   "t": 43.469,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 44.178,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 44.888,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 45.598,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 46.308,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  },
+  {
+   "t": 47.017,
+   "kind": "no-pixels",
+   "a": "cast4@quay",
+   "b": "figureTest",
+   "depth": 0
+  }
+ ]
 }

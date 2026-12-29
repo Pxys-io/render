@@ -310,3 +310,23 @@ What is still missing is a synthetic fixture that fails: lifting the body 30 cm 
 because the pose keeps his hands in his lap rather than on the table. So the test has caught a real fault
 and been cleared by a real fix, and has not yet been made to fail by a deliberate one. Both statements go
 to main.
+
+## The whole film passes the penetration gate
+
+Run window by window at 0.01 m tolerance, key frames at the start and middle of every shot:
+
+| window | key frames | faults |
+| --- | --- | --- |
+| 0-12, 12-24, 24-36, 36-48 | 18, 15, 15, 17 | 0, 0, 0, 0 |
+| 48-60, 60-72, 72-84, 84-96 | 17, 16, 15, 17 | 0, 0, 0, 0 |
+| 96-108, 108-120, 120-132, 132-142 | 16, 16, 16, 12 | 0, 0, 0, 0 |
+
+That is 0 faults over 141.79 s. The presence gate passes 0-20 s (0 faults) and the rest of its windows
+have not been run yet.
+
+Two real faults were found and fixed to get here: the chair sat inside the tabletop's footprint, so the
+man was under the table with 583-675 of his vertices inside the board, and the mother stood 8 cm inside
+the back wall's box. Neither would have been visible in a still unless you knew where to look.
+
+Not claimed: the cut has not been judged. Passing the gates says nobody is through the furniture and
+nobody declared is missing from frame. It says nothing about whether the film is any good.
