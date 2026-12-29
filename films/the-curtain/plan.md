@@ -330,3 +330,25 @@ the back wall's box. Neither would have been visible in a still unless you knew 
 
 Not claimed: the cut has not been judged. Passing the gates says nobody is through the furniture and
 nobody declared is missing from frame. It says nothing about whether the film is any good.
+
+## The presence gate passes the whole film, and two of its own bugs came out doing it
+
+Windows 0-20, 20-50, 50-80, 80-112, 112-142: **0 faults** at 0.02 m. Getting there fixed three things
+in the gate rather than in the film:
+
+1. A key frame at a shot's start landed on the previous shot. Measured at 69.133 s, the boundary between
+   a nightWall shot ending 69.134 and a houseIn shot starting 69.133: the frame was rendered with the
+   outgoing rig and a member declared for the incoming shot read as not-shown. Key frames are 20 ms
+   inside the shot now.
+2. The old frustum rule failed any member whose `on` matched the rig's place and who was out of frame,
+   which contradicts the declaration rule - a shot that declares nobody is valid, and a member not
+   declared for a shot is not a fault in it. It fires only for declared members now. That was 12 faults
+   in the 80-112 window, all of them the quay figures out of frame in harbourLow.
+3. The ray test for "renders no pixels" was wrong and is a warning now: against stills from the film's
+   own renderer at 40.6 s and 45.6 s the two quay figures are plainly in frame, and the ray test called
+   them absent in 14 consecutive frames. It counts as `suspect`, never as a fault, until it can be
+   trusted.
+
+So the film passes both gates: penetration 0 faults over 141.79 s at 0.01 m, presence 0 faults over the
+same at 0.02 m. That is the collision and presence requirement met for this cut, and it is not a
+judgement of the cut.

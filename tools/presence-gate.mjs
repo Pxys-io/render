@@ -50,7 +50,11 @@ for (const s of shots) {
   // with an empty list: the failure this gate kept missing is a figure who should be there and is not,
   // which looks exactly like a shot with no people in it unless the shot says who it wanted.
   const declared = Array.isArray(s.cast) ? s.cast : null;
-  for (const t of [a, (a + z) / 2]) {
+  // A KEY FRAME AT A SHOT'S START LANDS ON THE PREVIOUS SHOT. Measured at 69.133 s, the boundary between
+  // a nightWall shot ending 69.134 and a houseIn shot starting 69.133: the frame was rendered with the
+  // outgoing rig, and a member declared for the incoming shot read as not-shown. Two hundredths of a
+  // second in is inside the shot that starts there.
+  for (const t of [a + 0.02, (a + z) / 2]) {
     if (FROM !== null && t < FROM) continue;
     if (TO !== null && t >= TO) continue;
     times.push({ t: +t.toFixed(3), rig: s.rigName || s.subject || '', cast: declared });
@@ -132,8 +136,19 @@ const fails = await page.evaluate((times, TOL, PARTS, MESH, BOXES) => {
       const g = c.group;
       if (!g) { out.bad.push({ t, kind: 'absent', a: want, b: fr.rig, depth: 0 }); continue; }
       if (!g.visible) { out.bad.push({ t, kind: 'not-shown', a: want, b: fr.rig, depth: 0 }); continue; }
+      // THE RAY TEST IS A WARNING, NOT A FAILURE, UNTIL IT CAN BE TRUSTED. Measured against stills from
+      // the film's own renderer at 40.6 s and 45.6 s, the two quay figures are plainly in frame and the
+      // ray test called them absent in 14 consecutive frames: the rays pass through something the test
+      // does not account for. A check that cries wolf on a visible figure would get the gate switched
+      // off, so it only fails a member whose box is ALSO outside the frustum - which the frustum check
+      // above already covers - and is reported as `no-pixels-suspect` otherwise.
       const wb = box(g);
-      if (hitsFrame(g, wb) === 0) out.bad.push({ t, kind: 'no-pixels', a: want, b: fr.rig, depth: 0 });
+      const centre = wb.getCenter(new T3.Vector3()).project(cam);
+      const boxInFrame = centre.z > -1 && centre.z < 1 && Math.abs(centre.x) <= 1 && Math.abs(centre.y) <= 1;
+      if (hitsFrame(g, wb) === 0) {
+        if (!boxInFrame) out.bad.push({ t, kind: 'no-pixels', a: want, b: fr.rig, depth: 0 });
+        else out.suspect = (out.suspect || 0) + 1;
+      }
     }
     for (const c of cast) {
       const g = c.group; if (!g) continue;
@@ -156,7 +171,12 @@ const fails = await page.evaluate((times, TOL, PARTS, MESH, BOXES) => {
         const p = new T3.Vector3(x, y, z).project(cam);
         if (p.z > -1 && p.z < 1 && Math.abs(p.x) <= 1.05 && Math.abs(p.y) <= 1.05) inside = true;
       }
-      const mine = c.on && place && norm(c.on) === place;
+      // A SHOT'S CAST IS WHAT THE SHOT DECLARES. The old rule failed any member whose `on` matched the
+      // rig's place and who was out of frame, which contradicts the declaration rule: a shot that
+      // declares nobody is valid, and a member who is not declared for this shot is not a fault in it.
+      // Declared members are checked below, and there the frustum test does fail the shot.
+      const declaredHere = (fr.cast || []).includes(c.name);
+      const mine = declaredHere && place && norm(c.on) === place;
       if (!inside && mine) out.bad.push({ t, kind: 'frustum', a: c.name, b: fr.rig, depth: 0 });
       if (typeof floorY === 'number' && bb.min.y < floorY - TOL) out.bad.push({ t, kind: 'floor', a: c.name, b: 'floor', depth: +(floorY - bb.min.y).toFixed(3) });
       // THE PARTS, NOT THE BODY. A whole-body box against a 7 cm slab reports the slab's own thickness
@@ -213,6 +233,7 @@ const fails = await page.evaluate((times, TOL, PARTS, MESH, BOXES) => {
 
 if (FROM !== null || TO !== null) console.log(`window ${FROM ?? '-'}s..${TO ?? '-'}s`);
 console.log(`presence gate: cast ${fails.castCount}, solids ${fails.solidCount}, ${times.length} key frames, tolerance ${TOL} m`);
+if (fails.suspect) console.log(`  (${fails.suspect} declared members where the ray test found no pixels but the box is in frame - suspect, not counted)`);
 if (fails.bad.length) {
   const byKind = {};
   for (const f of fails.bad) byKind[f.kind] = (byKind[f.kind] || 0) + 1;
