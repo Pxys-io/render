@@ -212,3 +212,17 @@ forearms, the feet - or on the member's own meshes one at a time, not on a group
 
 So: the depth metric is fixed and monotonic, and the part selection is still wrong. The raised-table test
 still has not been run against a metric that can pass it honestly, and it stays unproved.
+
+### The parts path does not fire, in either direction
+
+With the interpenetration test limited to hands, feet and head (`GATE_PARTS` default
+`head,arms,forearms,legs,knees`), the clean page reports **no overlap faults at all** in the first 20 s -
+only 22 frustum faults. And a copy of the page with the seated body lifted 30 cm through the tabletop,
+applied inside `seatAt` so the staging cannot undo it, also reports no overlap faults. So the parts path
+is not measuring what it claims: either those rig groups have empty or transform-only boxes, or the parts
+are not where the body is.
+
+The torso, when it was in the list, did report 0.21-0.39 m, so the boxes and the metric work; what fails
+is the per-part boxes for arms, forearms, legs and knees. Next: probe those four groups' world boxes
+against the body's, and if they are empty, build the parts from the member's meshes by their height band
+instead of from the rig's named groups.

@@ -1,85 +1,15 @@
 {
- "page": "films/the-curtain/index.html",
+ "page": "films/the-curtain/_gatefail.html",
  "tolerance": 0.06,
  "cast": 5,
  "solids": 8,
  "faults": [
   {
-   "t": 2.607,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.23
-  },
-  {
-   "t": 2.607,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.39
-  },
-  {
-   "t": 3.348,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.227
-  },
-  {
-   "t": 3.348,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.387
-  },
-  {
-   "t": 4.088,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.217
-  },
-  {
-   "t": 4.088,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.377
-  },
-  {
-   "t": 4.829,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.21
-  },
-  {
-   "t": 4.829,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.37
-  },
-  {
    "t": 5.57,
    "kind": "frustum",
    "a": "dad",
    "b": "houseIn",
    "depth": 0
-  },
-  {
-   "t": 5.57,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.215
-  },
-  {
-   "t": 5.57,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.375
   },
   {
    "t": 6.231,
@@ -89,39 +19,11 @@
    "depth": 0
   },
   {
-   "t": 6.231,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.225
-  },
-  {
-   "t": 6.231,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.385
-  },
-  {
    "t": 6.892,
    "kind": "frustum",
    "a": "dad",
    "b": "houseIn",
    "depth": 0
-  },
-  {
-   "t": 6.892,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.23
-  },
-  {
-   "t": 6.892,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.39
   },
   {
    "t": 7.553,
@@ -131,20 +33,6 @@
    "depth": 0
   },
   {
-   "t": 7.553,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.227
-  },
-  {
-   "t": 7.553,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.387
-  },
-  {
    "t": 8.213,
    "kind": "frustum",
    "a": "dad",
@@ -152,39 +40,11 @@
    "depth": 0
   },
   {
-   "t": 8.213,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.218
-  },
-  {
-   "t": 8.213,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.378
-  },
-  {
    "t": 8.874,
    "kind": "frustum",
    "a": "dad",
    "b": "houseIn",
    "depth": 0
-  },
-  {
-   "t": 8.874,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.211
-  },
-  {
-   "t": 8.874,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.371
   },
   {
    "t": 13.618,
@@ -278,39 +138,11 @@
    "depth": 0
   },
   {
-   "t": 16.271,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.223
-  },
-  {
-   "t": 16.271,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.383
-  },
-  {
    "t": 17.159,
    "kind": "frustum",
    "a": "dad",
    "b": "curtain",
    "depth": 0
-  },
-  {
-   "t": 17.159,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.211
-  },
-  {
-   "t": 17.159,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.371
   },
   {
    "t": 18.046,
@@ -320,53 +152,11 @@
    "depth": 0
   },
   {
-   "t": 18.046,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.214
-  },
-  {
-   "t": 18.046,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.374
-  },
-  {
    "t": 18.933,
    "kind": "frustum",
    "a": "dad",
    "b": "curtain",
    "depth": 0
-  },
-  {
-   "t": 18.933,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.226
-  },
-  {
-   "t": 18.933,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.386
-  },
-  {
-   "t": 19.821,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.23
-  },
-  {
-   "t": 19.821,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "chair1",
-   "depth": 0.39
   }
  ]
 }

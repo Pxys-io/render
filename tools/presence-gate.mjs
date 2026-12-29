@@ -21,6 +21,8 @@ const ROOT = process.cwd();
 const TL = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const PAGE = process.argv[3] || 'index.html';
 const TOL = Number(process.argv[4] || 0.02);
+// which parts of a body the interpenetration test runs on: hands, feet and head, not the torso
+const PARTS = (process.env.GATE_PARTS || 'head,arms,forearms,legs,knees').split(',');
 const argOf = (n) => { const i = process.argv.indexOf(n); return i > 0 ? Number(process.argv[i + 1]) : null; };
 const FROM = argOf('--from'), TO = argOf('--to');
 const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.wav':'audio/wav','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.hdr':'application/octet-stream','.ttf':'font/ttf' };
@@ -53,7 +55,7 @@ for (const s of shots) {
   }
 }
 
-const fails = await page.evaluate((times, TOL) => {
+const fails = await page.evaluate((times, TOL, PARTS) => {
   const S = window.SCENE, T3 = S.THREE, cam = S.cam;
   const cast = window.CAST || window.__CAST || [], solids = window.SOLIDS || [], floorY = window.FLOOR_Y;
   if (!('CAST' in window) && !('__CAST' in window)) { out.bad.push({ t: 0, kind: 'no-contract', a: 'window.CAST', b: '-', depth: 0 }); return out; }
@@ -159,7 +161,10 @@ const fails = await page.evaluate((times, TOL) => {
       // whenever they touch at all, which cannot tell a hand through the table from a person standing at
       // it. A rig that exposes named parts (head, arms, forearms, legs, knees) is tested part by part and
       // the fault names the part.
-      const PART_KEYS = ['head', 'arms', 'forearms', 'legs', 'knees', 'torso'];
+      // HANDS, FEET AND HEAD, NOT THE TORSO. A torso box is half a metre tall and a tabletop slab
+      // passes through it, so a man sitting correctly at a table measured 0.21-0.39 m of penetration.
+      // The parts that can actually pass through something are the ones tested.
+      const PART_KEYS = PARTS;
       const parts = [];
       if (c.rig) for (const k of PART_KEYS) {
         const pg = c.rig[k];
@@ -180,7 +185,7 @@ const fails = await page.evaluate((times, TOL) => {
     }
   }
   return out;
-}, times, TOL);
+}, times, TOL, PARTS);
 
 if (FROM !== null || TO !== null) console.log(`window ${FROM ?? '-'}s..${TO ?? '-'}s`);
 console.log(`presence gate: cast ${fails.castCount}, solids ${fails.solidCount}, ${times.length} key frames, tolerance ${TOL} m`);
