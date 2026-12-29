@@ -60,12 +60,21 @@ const fails = await page.evaluate((times, TOL) => {
   const out = { castCount: cast.length, solidCount: solids.length, bad: [] };
   if (!cast.length) return out;   // a film with nobody in it is not a fault
   const box = (o) => { const b = new T3.Box3().setFromObject(o); return b; };
+  // HOW FAR IN, NOT HOW MUCH THEY TOUCH. The smallest overlap of two boxes' axes is the slab's own
+  // thickness whenever the part is thicker than the slab, so a torso resting at a table and a torso
+  // driven through it both measured 0.07 and the raised-table test proved nothing. Penetration is
+  // measured on the solid's thinnest axis, as how far the part's centre has crossed the solid's centre
+  // plane plus its own half-extent minus the solid's: zero at contact, growing as it goes through.
   const overlap = (a, b) => {
-    const x = Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x);
-    const y = Math.min(a.max.y, b.max.y) - Math.max(a.min.y, b.min.y);
-    const z = Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z);
-    if (x <= 0 || y <= 0 || z <= 0) return 0;
-    return Math.min(x, y, z);   // the shallowest axis is the depth a fix has to move
+    const axes = ['x', 'y', 'z'];
+    let thin = 'y', thinSize = Infinity;
+    for (const k of axes) { const sz = b.max[k] - b.min[k]; if (sz < thinSize) { thinSize = sz; thin = k; } }
+    for (const k of axes) {
+      if (Math.min(a.max[k], b.max[k]) - Math.max(a.min[k], b.min[k]) <= 0) return 0;
+    }
+    // how far the part has come through the solid on that axis: 0 when it only touches the near face,
+    // the full crossing when it straddles the slab
+    return Math.min(a.max[thin] - b.min[thin], b.max[thin] - a.min[thin]);
   };
   // WHICH PLACE A RIG FILMS. A cast member is only asked to be in frame in the shots that are about
   // the place it stands in: the quay people are not a fault in a shot of the room.

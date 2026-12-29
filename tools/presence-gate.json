@@ -1,5 +1,5 @@
 {
- "page": "films/the-curtain/_gatefail.html",
+ "page": "films/the-curtain/index.html",
  "tolerance": 0.06,
  "cast": 5,
  "solids": 8,
@@ -9,42 +9,56 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.23
+  },
+  {
+   "t": 2.607,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.39
   },
   {
    "t": 3.348,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.227
+  },
+  {
+   "t": 3.348,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.387
   },
   {
    "t": 4.088,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.217
+  },
+  {
+   "t": 4.088,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.377
   },
   {
    "t": 4.829,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.21
   },
   {
-   "t": 5.57,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 5.57,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 4.829,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.37
   },
   {
    "t": 5.57,
@@ -58,21 +72,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.215
   },
   {
-   "t": 6.231,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 6.231,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 5.57,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.375
   },
   {
    "t": 6.231,
@@ -86,21 +93,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.225
   },
   {
-   "t": 6.892,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 6.892,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 6.231,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.385
   },
   {
    "t": 6.892,
@@ -114,21 +114,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.23
   },
   {
-   "t": 7.553,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 7.553,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 6.892,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.39
   },
   {
    "t": 7.553,
@@ -142,21 +135,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.227
   },
   {
-   "t": 8.213,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 8.213,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 7.553,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.387
   },
   {
    "t": 8.213,
@@ -170,21 +156,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.218
   },
   {
-   "t": 8.874,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 8.874,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
+   "t": 8.213,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.378
   },
   {
    "t": 8.874,
@@ -198,7 +177,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.211
+  },
+  {
+   "t": 8.874,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.371
   },
   {
    "t": 13.618,
@@ -296,7 +282,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.223
+  },
+  {
+   "t": 16.271,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.383
   },
   {
    "t": 17.159,
@@ -310,7 +303,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.211
+  },
+  {
+   "t": 17.159,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.371
   },
   {
    "t": 18.046,
@@ -324,7 +324,14 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.214
+  },
+  {
+   "t": 18.046,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.374
   },
   {
    "t": 18.933,
@@ -338,266 +345,28 @@
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.226
+  },
+  {
+   "t": 18.933,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "chair1",
+   "depth": 0.386
   },
   {
    "t": 19.821,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
-   "depth": 0.07
+   "depth": 0.23
   },
   {
-   "t": 20.664,
+   "t": 19.821,
    "kind": "overlap",
    "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 21.507,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 22.35,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 23.193,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 24.036,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 24.879,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 24.879,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 24.879,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 24.879,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 25.748,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 25.748,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 25.748,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 25.748,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 26.617,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 26.617,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 26.617,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 26.617,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 27.486,
-   "kind": "no-pixels",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 27.486,
-   "kind": "no-pixels",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 27.486,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 27.486,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 32.951,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 32.951,
-   "kind": "overlap",
-   "a": "mum:head",
-   "b": "wallBack",
-   "depth": 0.067
-  },
-  {
-   "t": 33.735,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "curtain",
-   "depth": 0
-  },
-  {
-   "t": 33.735,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 33.735,
-   "kind": "overlap",
-   "a": "mum:head",
-   "b": "wallBack",
-   "depth": 0.06
-  },
-  {
-   "t": 34.519,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 35.303,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "curtain",
-   "depth": 0
-  },
-  {
-   "t": 35.303,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 36.087,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 36.871,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "curtain",
-   "depth": 0
-  },
-  {
-   "t": 36.871,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 37.655,
-   "kind": "no-pixels",
-   "a": "cast0@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 38.382,
-   "kind": "no-pixels",
-   "a": "cast0@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 39.108,
-   "kind": "no-pixels",
-   "a": "cast0@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 39.835,
-   "kind": "no-pixels",
-   "a": "cast0@quay",
-   "b": "quayMedium",
-   "depth": 0
+   "b": "chair1",
+   "depth": 0.39
   }
  ]
 }

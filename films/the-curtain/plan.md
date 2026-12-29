@@ -197,3 +197,18 @@ The fix is a penetration metric that measures along the axis through the solid r
 overlap: for a part whose box straddles a slab, the depth is how far the part's centre has crossed the
 slab's centre plane, plus its own half-extent, minus the slab's half-extent. That is monotonic in
 penetration and reads 0 at contact, and it is the next thing to build before the gate is called proved.
+
+### The metric now reads through, and the torso box is the next false positive
+
+Penetration is measured on the solid's thinnest axis as `min(part.max - solid.min, solid.max - part.min)`:
+0 at contact, the full crossing when the part straddles the slab. Same window, 0-20 s, clean page: the
+overlaps are now `dad:torso vs table` at **0.21 to 0.39 m**, not 0.07.
+
+Which is the other half of the same problem. A seated man's torso box is half a metre tall and the tabletop
+slab passes through it, so the box test reports a 0.2-0.4 m penetration for a man sitting correctly at a
+table. A box cannot tell "his torso is above the top and his knees are under it" from "his torso is through
+it". The test has to run on the parts that can actually pass through something - the hand meshes, the
+forearms, the feet - or on the member's own meshes one at a time, not on a group's bounding box.
+
+So: the depth metric is fixed and monotonic, and the part selection is still wrong. The raised-table test
+still has not been run against a metric that can pass it honestly, and it stays unproved.
