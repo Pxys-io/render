@@ -1,0 +1,345 @@
+{
+ "note": "Which rig carries which narration line, and why. THE CURTAIN is one room and one window, so the cut alternates the room, the cloth and the harbour rather than travelling: thirteen distinct views, and no rig comes back inside twelve seconds except where the return is the argument (lines 6 and 20 are the same camera on purpose, mother then son).",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "the rule is about the harbour as a whole, so the first shot is the whole harbour at dusk with the last boat coming in",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "houseOut"
+   ],
+   "set": "built",
+   "reason": "the same harbour from the house side: the curtain is already across the glass, and this is the only view where the rule is a thing you can see from the water",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "inside the room the cloth is a wall of its own, and the line is about the house rather than the water",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "nightWall"
+   ],
+   "set": "built",
+   "reason": "what comes up the harbour has to be shown as an absence: the wall of lamps with nothing lit out on the water",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "quayRun"
+   ],
+   "set": "built",
+   "reason": "the houses that are still watching are the houses with a light on, so the camera goes along them",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "her hands, not her face: the line is about the doing of it, and she does it without hurrying",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "curtainOpen"
+   ],
+   "set": "built",
+   "reason": "closer on the same cloth as she says the rule, because the rule is what her hands are doing",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "the boy at eleven is a small figure in a room built for two adults, so the camera stays wide and lets the room be bigger than he is",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "waterline"
+   ],
+   "set": "built",
+   "reason": "the thing that comes in is heard before it is seen: the eye a hand above the water beside a hull, where a boat with no lamp would have to be",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "the hand's width is a measurement, so it is a close shot of a hand at the cloth and nothing else",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "the boat at the quay with nothing burning on it, seen at the distance the boy sees it from the window",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "the man on the stones facing the window: the one shot in the film where a person is where nobody should be",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "he lets it fall and the room comes back, so the camera pulls off the glass and gives him the room again",
+   "move": "pull",
+   "ownRigs": true
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "houseOut"
+   ],
+   "set": "built",
+   "reason": "morning, from the harbour side: the mark is on the outside of the glass and can only be seen from out here",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "the palm itself, fingers together, on the pane in the morning light",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "nightWall"
+   ],
+   "set": "built",
+   "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "she cleans the window and does not ask: the camera stays in the room and lets her work",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "townFront"
+   ],
+   "set": "built",
+   "reason": "the sister has gone up the coast, so the town is the shot, not a person",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "houseOut"
+   ],
+   "set": "built",
+   "reason": "years later and the house is his: the same window from the water, and the pull is the years",
+   "move": "pull",
+   "ownRigs": true
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "he draws it every evening now, and the camera is where it was for his mother",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "harbourLow"
+   ],
+   "set": "built",
+   "reason": "out with a lamp to check the mooring: low over the water with the lamp in frame",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "curtainOpen"
+   ],
+   "set": "built",
+   "reason": "two marks on the glass, and this is the first time the film shows both of them",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "houseOut"
+   ],
+   "set": "built",
+   "reason": "one at a child's height, one at his: the glass from outside is the only place both heights read",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "the sister he always blamed is in his hands at the cloth, not in a shot of her",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "quayMedium"
+   ],
+   "set": "built",
+   "reason": "she was taller than that when she left, so the quay and the boats that did leave carry the line",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "the mark was at the height he was: the room at eleven again, from the same place",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 27,
+   "rigs": [
+    "nightWall"
+   ],
+   "set": "built",
+   "reason": "it has been keeping a record: the harbour says nothing, and the absence is the answer",
+   "move": "pan",
+   "ownRigs": true
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "boatLine"
+   ],
+   "set": "built",
+   "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 29,
+   "rigs": [
+    "figureTest"
+   ],
+   "set": "built",
+   "reason": "it marks him every year at the height he is: the figure on the stones again, closer",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 30,
+   "rigs": [
+    "houseIn"
+   ],
+   "set": "built",
+   "reason": "the curtain was never to keep it out, so the cloth is the subject and the pull gives it the room",
+   "move": "pull",
+   "ownRigs": true
+  },
+  {
+   "line": 31,
+   "rigs": [
+    "curtainOpen"
+   ],
+   "set": "built",
+   "reason": "the house was not on the list: the open glass, which is the only time the film lets the harbour in",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 32,
+   "rigs": [
+    "curtain"
+   ],
+   "set": "built",
+   "reason": "he has not looked for thirty years, and his hand at the cloth is the whole of that",
+   "move": "push",
+   "ownRigs": true
+  },
+  {
+   "line": 33,
+   "rigs": [
+    "houseOut"
+   ],
+   "set": "built",
+   "reason": "a fresh mark every spring: the window from the water, pulling back to the harbour it faces",
+   "move": "pull",
+   "ownRigs": true
+  },
+  {
+   "line": 34,
+   "rigs": [
+    "harbourWide"
+   ],
+   "set": "built",
+   "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it",
+   "move": "pan",
+   "ownRigs": true
+  }
+ ]
+}

@@ -1,314 +1,601 @@
 {
- "page": "films/the-curtain/index.html",
+ "page": "films/the-curtain/_gatefail.html",
  "tolerance": 0.06,
  "cast": 5,
  "solids": 8,
  "faults": [
   {
-   "t": 0,
+   "t": 2.607,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 3.348,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 4.088,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 4.829,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 5.57,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 5.57,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 5.57,
    "kind": "frustum",
    "a": "dad",
    "b": "houseIn",
    "depth": 0
   },
   {
-   "t": 0,
+   "t": 5.57,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 0,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "houseIn",
-   "depth": 0
-  },
-  {
-   "t": 0,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 2,
-   "kind": "frustum",
+   "t": 6.231,
+   "kind": "no-pixels",
    "a": "dad",
    "b": "houseIn",
    "depth": 0
   },
   {
-   "t": 2,
-   "kind": "overlap",
-   "a": "dad:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 2,
-   "kind": "frustum",
+   "t": 6.231,
+   "kind": "no-pixels",
    "a": "mum",
    "b": "houseIn",
    "depth": 0
   },
   {
-   "t": 2,
+   "t": 6.231,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 6.231,
    "kind": "overlap",
-   "a": "mum:torso",
+   "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 4,
+   "t": 6.892,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 6.892,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 6.892,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 6.892,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 7.553,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 7.553,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 7.553,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 7.553,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 8.213,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.213,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.213,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.213,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 8.874,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.874,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.874,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 8.874,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 13.618,
+   "kind": "frustum",
+   "a": "cast0@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 13.618,
+   "kind": "frustum",
+   "a": "cast2@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 13.618,
+   "kind": "frustum",
+   "a": "cast4@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.281,
+   "kind": "frustum",
+   "a": "cast0@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.281,
+   "kind": "frustum",
+   "a": "cast2@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.281,
+   "kind": "frustum",
+   "a": "cast4@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.944,
+   "kind": "frustum",
+   "a": "cast0@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.944,
+   "kind": "frustum",
+   "a": "cast2@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 14.944,
+   "kind": "frustum",
+   "a": "cast4@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 15.608,
+   "kind": "frustum",
+   "a": "cast0@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 15.608,
+   "kind": "frustum",
+   "a": "cast2@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 15.608,
+   "kind": "frustum",
+   "a": "cast4@quay",
+   "b": "quayRun",
+   "depth": 0
+  },
+  {
+   "t": 16.271,
    "kind": "frustum",
    "a": "dad",
    "b": "curtain",
    "depth": 0
   },
   {
-   "t": 4,
+   "t": 16.271,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 4,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "curtain",
-   "depth": 0
-  },
-  {
-   "t": 4,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 6,
+   "t": 17.159,
    "kind": "frustum",
    "a": "dad",
    "b": "curtain",
    "depth": 0
   },
   {
-   "t": 6,
+   "t": 17.159,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 6,
+   "t": 18.046,
    "kind": "frustum",
-   "a": "mum",
+   "a": "dad",
    "b": "curtain",
    "depth": 0
   },
   {
-   "t": 6,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 8,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "curtainOpen",
-   "depth": 0
-  },
-  {
-   "t": 8,
+   "t": 18.046,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 8,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "curtainOpen",
-   "depth": 0
-  },
-  {
-   "t": 8,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 10,
+   "t": 18.933,
    "kind": "frustum",
    "a": "dad",
-   "b": "curtainOpen",
+   "b": "curtain",
    "depth": 0
   },
   {
-   "t": 10,
+   "t": 18.933,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 10,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "curtainOpen",
-   "depth": 0
-  },
-  {
-   "t": 10,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 12,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseOut",
-   "depth": 0
-  },
-  {
-   "t": 12,
+   "t": 19.821,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 12,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "houseOut",
-   "depth": 0
-  },
-  {
-   "t": 12,
-   "kind": "overlap",
-   "a": "mum:torso",
-   "b": "table",
-   "depth": 0.07
-  },
-  {
-   "t": 14,
-   "kind": "frustum",
-   "a": "dad",
-   "b": "houseOut",
-   "depth": 0
-  },
-  {
-   "t": 14,
+   "t": 20.664,
    "kind": "overlap",
    "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 14,
-   "kind": "frustum",
-   "a": "mum",
-   "b": "houseOut",
-   "depth": 0
-  },
-  {
-   "t": 14,
+   "t": 21.507,
    "kind": "overlap",
-   "a": "mum:torso",
+   "a": "dad:torso",
    "b": "table",
    "depth": 0.07
   },
   {
-   "t": 16,
-   "kind": "not-shown",
+   "t": 22.35,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 23.193,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 24.036,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 24.879,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 24.879,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 24.879,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 24.879,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 25.748,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 25.748,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 25.748,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 25.748,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 26.617,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 26.617,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 26.617,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 26.617,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 27.486,
+   "kind": "no-pixels",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 27.486,
+   "kind": "no-pixels",
+   "a": "mum",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 27.486,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "houseIn",
+   "depth": 0
+  },
+  {
+   "t": 27.486,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 32.951,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 32.951,
+   "kind": "overlap",
+   "a": "mum:head",
+   "b": "wallBack",
+   "depth": 0.067
+  },
+  {
+   "t": 33.735,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 33.735,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 33.735,
+   "kind": "overlap",
+   "a": "mum:head",
+   "b": "wallBack",
+   "depth": 0.06
+  },
+  {
+   "t": 34.519,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 35.303,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 35.303,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 36.087,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 36.871,
+   "kind": "frustum",
+   "a": "dad",
+   "b": "curtain",
+   "depth": 0
+  },
+  {
+   "t": 36.871,
+   "kind": "overlap",
+   "a": "dad:torso",
+   "b": "table",
+   "depth": 0.07
+  },
+  {
+   "t": 37.655,
+   "kind": "no-pixels",
    "a": "cast0@quay",
-   "b": "figureTest",
+   "b": "quayMedium",
    "depth": 0
   },
   {
-   "t": 16,
-   "kind": "not-shown",
-   "a": "cast2@quay",
-   "b": "figureTest",
-   "depth": 0
-  },
-  {
-   "t": 16,
-   "kind": "not-shown",
-   "a": "cast4@quay",
-   "b": "figureTest",
-   "depth": 0
-  },
-  {
-   "t": 18,
-   "kind": "not-shown",
-   "a": "cast0@quay",
-   "b": "figureTest",
-   "depth": 0
-  },
-  {
-   "t": 18,
-   "kind": "not-shown",
-   "a": "cast2@quay",
-   "b": "figureTest",
-   "depth": 0
-  },
-  {
-   "t": 18,
-   "kind": "not-shown",
-   "a": "cast4@quay",
-   "b": "figureTest",
-   "depth": 0
-  },
-  {
-   "t": 20,
-   "kind": "not-shown",
+   "t": 38.382,
+   "kind": "no-pixels",
    "a": "cast0@quay",
    "b": "quayMedium",
    "depth": 0
   },
   {
-   "t": 20,
-   "kind": "not-shown",
-   "a": "cast2@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 20,
-   "kind": "not-shown",
-   "a": "cast4@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 22,
-   "kind": "not-shown",
+   "t": 39.108,
+   "kind": "no-pixels",
    "a": "cast0@quay",
    "b": "quayMedium",
    "depth": 0
   },
   {
-   "t": 22,
-   "kind": "not-shown",
-   "a": "cast2@quay",
-   "b": "quayMedium",
-   "depth": 0
-  },
-  {
-   "t": 22,
-   "kind": "not-shown",
-   "a": "cast4@quay",
+   "t": 39.835,
+   "kind": "no-pixels",
+   "a": "cast0@quay",
    "b": "quayMedium",
    "depth": 0
   }

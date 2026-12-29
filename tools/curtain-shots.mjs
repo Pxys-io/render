@@ -1,0 +1,32 @@
+// THE CURTAIN's per-shot declarations: the state the room is in, whether the pane is on the glass,
+// and who the shot expects. buildcut writes the camera and the timing; these are the things that
+// belong to the shot and to no other file, and the presence gate fails a shot that does not say.
+import fs from 'fs';
+const p = process.argv[2] || 'films/the-curtain/timeline.json';
+const TL = JSON.parse(fs.readFileSync(p, 'utf8'));
+const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen']);
+const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
+// the lines that are the morning, and the lines where the print is on the glass
+const MORNING = new Set([14, 15]);
+const PRINT = new Set([14, 15, 22, 23, 33]);
+const OPEN = new Set([7, 10, 31]);
+for (const s of (TL.shots || [])) {
+  const rig = s.rigName, line = s.line;
+  if (ROOM.has(rig)) {
+    s.state = MORNING.has(line) ? 'day' : (OPEN.has(line) ? 'curtainDarkOpen' : 'curtainDark');
+    s.glass = PRINT.has(line) ? 'print' : 'off';
+    // who this shot is about: the mother at the glass in the cloth shots, both in the room-wide ones
+    s.cast = (rig === 'houseIn') ? ['dad', 'mum'] : ['mum'];
+  } else {
+    s.state = 'night';
+    s.glass = 'off';
+    s.cast = (rig === 'figureTest' || rig === 'quayMedium') ? QUAY_PEOPLE.slice() : [];
+  }
+}
+fs.writeFileSync(p, JSON.stringify(TL, null, 1));
+const byCast = {};
+for (const s of TL.shots) byCast[JSON.stringify(s.cast)] = (byCast[JSON.stringify(s.cast)] || 0) + 1;
+console.log('shots', TL.shots.length, 'declarations', JSON.stringify(byCast));
+console.log('room shots', TL.shots.filter(s => ROOM.has(s.rigName)).length,
+  'with the pane', TL.shots.filter(s => s.glass !== 'off').length,
+  'morning', TL.shots.filter(s => s.state === 'day').length);

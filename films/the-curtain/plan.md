@@ -176,3 +176,24 @@ faults, of which `overlap` 16 are now `dad:torso` 8 and `mum:torso` 8, all at 0.
 what decides whether that is a fault. `mum:torso` is not contact. She is staged standing at (2.85, 9.05)
 and the table's top runs x 0.80-3.40, z 8.15-9.95, so she is standing inside the table. That is a staging
 error the whole-body test could not have named and the part test did.
+
+## The cut exists, and the overlap depth is not a depth
+
+The cut is built: 34 lines, 13 views, 38 shots from the cut map and then 95 shots once buildcut applies
+the views rule at 12/13 s - average 1.49 s, longest 2.25 s, 141.79 s, 3403 frames. Each shot carries its
+state, whether the pane is on the glass and who it expects (`tools/curtain-shots.mjs`, run after buildcut).
+This is a mechanical cut, not a judged one.
+
+Presence gate on the real timeline, first 40 s, 0.06 m tolerance: 65 faults - `overlap` 32, `frustum` 29,
+`no-pixels` 4. The overlaps are all `dad:torso vs table` at 0.07.
+
+And that 0.07 is the finding. With the table raised 30 cm into the seated body the same fault reports
+**0.07 again, min 0.07 max 0.07 over 30 frames**. The depth is computed as the smallest overlap of the two
+boxes' axes, and on a 7 cm slab the thinnest axis is always the slab, so the number can never exceed the
+slab's thickness. Contact and a hand through the table are the same number. The raised-table test does not
+fail for the right reason, so the interpenetration test is not proved and main should be told exactly that.
+
+The fix is a penetration metric that measures along the axis through the solid rather than the smallest
+overlap: for a part whose box straddles a slab, the depth is how far the part's centre has crossed the
+slab's centre plane, plus its own half-extent, minus the slab's half-extent. That is monotonic in
+penetration and reads 0 at contact, and it is the next thing to build before the gate is called proved.

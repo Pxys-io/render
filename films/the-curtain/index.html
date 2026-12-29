@@ -947,7 +947,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // ---- the lamp: the existing kit lantern, lit, warm and low, close enough that the linen catches
   // it. Without it the room is a black box with a bright rectangle and the curtain is a silhouette
   // against nothing.
-  const tableAt = new THREE.Vector3(H.x - 0.30, H.floorY, z0 + 1.20);
+  const tableAt = new THREE.Vector3(H.x - 0.30, H.floorY, z0 + 1.62);   // back off the glass: a person has to stand between
   const tableTop = H.floorY + 0.76;
   if (ASSETS.table) {
     const T = ASSETS.table.clone(true);
@@ -1021,9 +1021,9 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
   const CHAIRS = [];
   if (ASSETS.chair) {
-    CHAIRS.push(place(ASSETS.chair, 1.12, 9.05,  Math.PI / 2, 0.92, H.floorY));
-    CHAIRS.push(place(ASSETS.chair, 2.20, 10.60,  Math.PI / 2, 0.92, H.floorY));
-    CHAIRS.push(place(ASSETS.chair, 3.10, 10.60, -Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 1.12, 9.47,  Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 2.20, 10.62,  Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 3.10, 10.62, -Math.PI / 2, 0.92, H.floorY));
   }
   // THE THINGS A BODY MUST NOT PASS THROUGH, AS SLABS. The gate was wired to the kit's asset roots,
   // which sit unplaced at the origin, so it had nothing to test against in this film and only the floor
@@ -1084,12 +1084,20 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   const stageRoom = (name) => {
     const n = String(name || '');
     if (/^fire/.test(n)) {
-      seatAt(dad, 2.20, 10.60,  Math.PI / 2);
-      seatAt(mum, 3.10, 10.60, -Math.PI / 2);
-    } else {
-      seatAt(dad, 1.35, 9.05,  Math.PI / 2);
-      standAt(mum, 2.85, 9.05, -Math.PI / 2);
+      seatAt(dad, 2.20, 10.62,  Math.PI / 2);
+      seatAt(mum, 3.10, 10.62, -Math.PI / 2);
+      return;
     }
+    // THE GLASS IS WHERE THE MOTHER STANDS. She was standing at x 2.85, z 9.05, which is inside the
+    // table's top (x 0.80-3.40, z 8.15-9.95), and the gate named it: mum:torso, 0.07. She is at the
+    // window now, in the 0.45 m between the pane and the table's front edge, facing the harbour.
+    if (/^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
+      standAt(mum, 2.40, 8.02, Math.PI);
+      seatAt(dad, 1.12, 9.47, Math.PI / 2);
+      return;
+    }
+    seatAt(dad, 1.12, 9.47, Math.PI / 2);
+    standAt(mum, 3.62, 9.47, -Math.PI / 2);
   };
   const stageCurtain = () => {};
   stageRoom('kitchen');
