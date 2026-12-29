@@ -179,7 +179,21 @@ const fails = await page.evaluate((times, TOL, PARTS) => {
           if (!pb.isEmpty() && isFinite(pb.min.x)) parts.push({ label: c.name + ':' + k, b: pb });
         }
       }
-      const probes = parts.length ? parts : [{ label: c.name, b: bb }];
+      // PER MESH, NOT PER GROUP. A group box for a limb is a box around a seated man's knees and the
+      // tabletop slab passes through it; his own knee meshes do not. The meshes are the geometry that
+      // can actually be inside something, so each one is measured, and a mesh is only a fault when its
+      // own box is through the solid.
+      const meshProbes = [];
+      g.traverse(o => {
+        if (!o.isMesh) return;
+        const mb = box(o);
+        if (!mb.isEmpty() && isFinite(mb.min.x)) meshProbes.push({ label: c.name + ':' + (o.name || 'mesh'), b: mb });
+      });
+      // per-mesh is behind a flag: measured on this film it reports 324 overlaps in the first 20 s at
+      // depths 0.06-0.74, which is not a usable signal either. The part boxes stay the default until
+      // the metric is one that can tell contact from penetration.
+      const useMesh = process.env.GATE_MESH === '1';
+      const probes = (useMesh && meshProbes.length) ? meshProbes : (parts.length ? parts : [{ label: c.name, b: bb }]);
       for (const pr of probes) for (const s of solids) {
         // a solid is either a mesh or a box the page cut down to the slab a body would hit
         const sb = s.box ? s.box.clone() : (s.mesh ? box(s.mesh) : null);

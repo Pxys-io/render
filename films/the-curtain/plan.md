@@ -238,3 +238,16 @@ Those are a seated man's knees under a tabletop and his legs on a seat. They are
 a box against a box cannot tell them apart from it. So the interpenetration test as built cannot gate a
 render: it needs the members' own meshes against the solids, or a per-part-per-solid allowance that is
 written down and justified, before a failing number means a fault rather than a pose.
+
+### Per-mesh, measured, and it is not the answer either
+
+Running the test on every mesh of every member instead of on the rig's part groups: **324 overlaps in the
+first 20 s**, depths 0.06 to 0.74 m. That is not a signal, it is a flood, and the deepest numbers are not
+limbs through a table either. Box-against-box on a subdivided body cannot answer the question, however
+small the box gets, because the solids themselves are boxes and a box is either inside another box or it
+is not.
+
+It is behind `GATE_MESH=1` and not the default. What the interpenetration gate needs is a signed distance
+or a triangle test against the solid's actual surface, not a hierarchy of boxes. That is the piece of work
+that stands between this film and a render, and it should be its own pass rather than something bolted onto
+the presence gate at the end of a session.
