@@ -1021,7 +1021,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // the fire, and the fire itself is light - see plan.md, there is no hearth in this repo.
   const CHAIRS = [];
   if (ASSETS.chair) {
-    CHAIRS.push(place(ASSETS.chair, 1.12, 9.47,  Math.PI / 2, 0.92, H.floorY));
+    CHAIRS.push(place(ASSETS.chair, 1.12, 8.22,  0, 0.92, H.floorY));   // outside the tabletop's footprint, drawn up to its edge
     CHAIRS.push(place(ASSETS.chair, 2.20, 10.62,  Math.PI / 2, 0.92, H.floorY));
     CHAIRS.push(place(ASSETS.chair, 3.10, 10.62, -Math.PI / 2, 0.92, H.floorY));
   }
@@ -1093,11 +1093,11 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // table's top (x 0.80-3.40, z 8.15-9.95), and the gate named it: mum:torso, 0.07. She is at the
     // window now, in the 0.45 m between the pane and the table's front edge, facing the harbour.
     if (/^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
-      standAt(mum, 2.40, 8.02, Math.PI);
-      seatAt(dad, 1.12, 9.47, Math.PI / 2);
+      standAt(mum, 2.40, 8.14, Math.PI);   // clear of the wall's box, which spans the window opening too
+      seatAt(dad, 1.12, 8.22, 0);
       return;
     }
-    seatAt(dad, 1.12, 9.47, Math.PI / 2);
+    seatAt(dad, 1.12, 8.22, 0);
     standAt(mum, 3.62, 9.47, -Math.PI / 2);
   };
   const stageCurtain = () => {};

@@ -52,28 +52,10 @@
   {
    "t": 5.57,
    "kind": "inside",
-   "a": "dad",
-   "b": "table",
-   "depth": 0.035,
-   "n": 675,
-   "part": "mesh"
-  },
-  {
-   "t": 5.57,
-   "kind": "inside",
    "a": "mum",
    "b": "wallBack",
    "depth": 0.081,
    "n": 249,
-   "part": "mesh"
-  },
-  {
-   "t": 6.231,
-   "kind": "inside",
-   "a": "dad",
-   "b": "table",
-   "depth": 0.035,
-   "n": 622,
    "part": "mesh"
   },
   {
@@ -88,28 +70,10 @@
   {
    "t": 6.892,
    "kind": "inside",
-   "a": "dad",
-   "b": "table",
-   "depth": 0.035,
-   "n": 583,
-   "part": "mesh"
-  },
-  {
-   "t": 6.892,
-   "kind": "inside",
    "a": "mum",
    "b": "wallBack",
    "depth": 0.081,
    "n": 257,
-   "part": "mesh"
-  },
-  {
-   "t": 7.553,
-   "kind": "inside",
-   "a": "dad",
-   "b": "table",
-   "depth": 0.035,
-   "n": 612,
    "part": "mesh"
   },
   {

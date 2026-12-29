@@ -293,3 +293,20 @@ through his waist. Raising the board lifts it out of his lap, which is why the c
 So the number the tool found is a furniture placement fault, not a penetration fault: the seat has to be
 outside the table's footprint and drawn up to its edge. That is the next fix, and until the chair is out
 of the table the vertex test cannot mean anything in this room.
+
+### Two real faults fixed, and the page passes the penetration test
+
+The vertex test found the chair sitting inside the table's footprint - dad 583-675 vertices inside the
+tabletop per frame - and moving the seat out to z 8.22, drawn up to the table's edge, takes it to **0**.
+It found the mother standing 8 cm inside the back wall's box; moving her to z 8.14 takes that to **0**.
+First 12 s of the cut, 0.01 m tolerance: **0 faults** on the clean page.
+
+That before-and-after is the test's proof by measurement: the same page, one placement changed, a fault
+with 600 inside vertices and then no fault at all, on a fault whose ground truth is known because the
+furniture positions say where the table is.
+
+What is still missing is a synthetic fixture that fails: lifting the body 30 cm moves it out of the slab
+(0.027-0.031, then 0), and raising the tabletop 12 cm into where the hands should be produces nothing
+because the pose keeps his hands in his lap rather than on the table. So the test has caught a real fault
+and been cleared by a real fix, and has not yet been made to fail by a deliberate one. Both statements go
+to main.
