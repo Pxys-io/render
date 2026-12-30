@@ -501,3 +501,27 @@ cache so the shots already rendered are not rendered again.
 The finding that made it necessary stands on its own measurement and does not depend on the gate: lines 3,
 8, 13, 26 and 30 are the same `houseIn` camera, the same `curtainDark` state, the glass off and nobody
 declared, and two of those stills came out at mean 50.7 / sd 38.6 to the decimal.
+
+## Four more room cameras, and the closed curtain four times instead of five
+
+`houseIn` carried lines 3, 8, 13, 26 and 30 with one camera, one state and nobody in the room. The room
+now has four more places to stand in it (x 0.40..4.40, z 7.85..11.35, floor 1.60, window on the back wall):
+
+- `roomCorner` (0.85, 2.55, 11.05 -> 2.70, 2.85, 7.90, fov 46) line 3
+- `boyEye` (1.30, 2.62, 10.45 -> 2.45, 2.88, 7.90, fov 50) line 8, a child's eye 1.02 m over the boards
+- `curtainFall` (4.00, 2.72, 10.95 -> 2.35, 2.58, 7.95, fov 46) line 13
+- `glassMark` (2.40, 2.70, 9.05 -> 2.40, 2.70, 7.88, fov 34) line 26, the glass at the height a hand reaches
+- line 30 keeps `houseIn`, so each of those five lines now has its own camera and `houseIn` is used once
+
+Line 26 also joins the print lines: "the mark was at the height I was that winter" is the mark on the glass.
+
+Three framings were measured and thrown out on the way: `boyEye` at x 2.10 put the oil lamp's glass chimney
+between the lens and the window; `curtainFall` at 3.05, 3.35, 9.15 was inside the cloth's own fold and came
+out one flat grey field (mean 56, sd 11.1); at 3.75, 2.95, 10.35 it was still flat (sd 8.4).
+
+Judged after the change: t6 (roomCorner) reads, t25 (boyEye, open cloth) reads, t48 (curtainFall) reads -
+the cloth, the sill and the table all in frame.
+
+One correction on the way: making line 8 an open-cloth line put her back at the glass, because the cast rule
+followed OPEN. Her lines are now named one by one (6, 10, 31 for her hands on the cloth; 14, 15, 17 for the
+daylight), and line 8 declares nobody.

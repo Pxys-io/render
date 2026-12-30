@@ -4,7 +4,7 @@
 import fs from 'fs';
 const p = process.argv[2] || 'films/the-curtain/timeline.json';
 const TL = JSON.parse(fs.readFileSync(p, 'utf8'));
-const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen']);
+const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen', 'roomCorner', 'boyEye', 'curtainFall', 'glassMark']);
 const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
 // the lines that are the morning, and the lines where the print is on the glass
 // line 17 is "My mother cleaned the window that afternoon" - an afternoon in the same room, and it was
@@ -13,12 +13,15 @@ const MORNING = new Set([14, 15]);
 // line 17 is the afternoon and she is cleaning the glass, so the cloth is open in daylight: a combination
 // the state set did not have, and the per-frame curtain mapping reads the state suffix, so dayOpen works
 const DAYOPEN = new Set([17]);
-const PRINT = new Set([14, 15, 22, 23, 33]);
+// line 26 is "the mark was at the height I was that winter": the mark is on the glass
+const PRINT = new Set([14, 15, 22, 23, 26, 33]);
 // THE LINE SAYS WHAT THE CLOTH IS DOING. Line 6 "the curtain goes across the harbour window" is the
 // doing of it, so the pane is still bare; line 7 "it stays across till morning" is the cloth across the
 // window, so the shot is the closed curtain and it expects nobody: she is behind the cloth she drew.
 // It read the other way round until 30 Dec, which put an open curtain on the line that says it stays shut.
-const OPEN = new Set([6, 10, 31]);
+// line 8 is "I was eleven the winter I looked": he looked, so the cloth is back for that line, and it is
+// also what stops lines 3, 8, 13, 26 and 30 being five versions of one closed curtain
+const OPEN = new Set([6, 8, 10, 31]);
 const NOBODY = new Set([7]);
 for (const s of (TL.shots || [])) {
   const rig = s.rigName, line = s.line;
@@ -33,7 +36,10 @@ for (const s of (TL.shots || [])) {
     // hands on the cloth (6, 10, 31) or the room is in daylight (14, 15, 17). Everywhere else the shot is
     // the room and the glass: measured at t106, a closed dark cloth with her staged in front of it is a
     // black head and a black coat on a grey field, which is not a person and not a picture.
-    const HER_LINE = OPEN.has(line) || MORNING.has(line) || DAYOPEN.has(line);
+    // her lines, named one by one: the three where her hands are on the cloth, and the daylight ones.
+    // It was OPEN.has(line) or day, and adding line 8 to OPEN put her back at the glass on the boy's line,
+    // where the low camera got the blob again (t25, mean 49.5).
+    const HER_LINE = new Set([6, 10, 31, 14, 15, 17]).has(line);
     s.cast = (NOBODY.has(line) || !HER_LINE) ? [] : ['mum'];
   } else {
     s.state = 'night';

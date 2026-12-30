@@ -24,10 +24,10 @@
   {
    "line": 3,
    "rigs": [
-    "houseIn"
+    "roomCorner"
    ],
    "set": "built",
-   "reason": "inside the room the cloth is a wall of its own, and the line is about the house rather than the water",
+   "reason": "the corner, looking along the window wall: the line is why the curtain is there at all",
    "move": "push",
    "ownRigs": true
   },
@@ -74,10 +74,10 @@
   {
    "line": 8,
    "rigs": [
-    "houseIn"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "the boy at eleven is a small figure in a room built for two adults, so the camera stays wide and lets the room be bigger than he is",
+   "reason": "a child's eye height at the glass: the line is the winter he was eleven and looked",
    "move": "push",
    "ownRigs": true
   },
@@ -124,10 +124,10 @@
   {
    "line": 13,
    "rigs": [
-    "houseIn"
+    "curtainFall"
    ],
    "set": "built",
-   "reason": "he lets it fall and the room comes back, so the camera pulls off the glass and gives him the room again",
+   "reason": "close and high on the cloth: the line is letting it fall",
    "move": "pull",
    "ownRigs": true
   },
@@ -254,10 +254,10 @@
   {
    "line": 26,
    "rigs": [
-    "houseIn"
+    "glassMark"
    ],
    "set": "built",
-   "reason": "the mark was at the height he was: the room at eleven again, from the same place",
+   "reason": "the glass at the height his hand reached: the line is the mark being at the height he was",
    "move": "push",
    "ownRigs": true
   },
@@ -297,7 +297,7 @@
     "houseIn"
    ],
    "set": "built",
-   "reason": "the curtain was never to keep it out, so the cloth is the subject and the pull gives it the room",
+   "reason": "the back of the room, the whole window: the line is what the curtain was never for",
    "move": "pull",
    "ownRigs": true
   },

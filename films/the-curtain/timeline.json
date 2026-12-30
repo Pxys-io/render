@@ -2526,12 +2526,12 @@
    "start": 5.57,
    "end": 6.892,
    "dur": 1.322,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 13,
+   "rigName": "roomCorner",
    "own": [
-    "houseIn"
+    "roomCorner"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": true,
    "move": "push",
@@ -2545,12 +2545,12 @@
    "start": 6.892,
    "end": 8.213,
    "dur": 1.322,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 13,
+   "rigName": "roomCorner",
    "own": [
-    "houseIn"
+    "roomCorner"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": true,
    "move": "push",
@@ -2564,12 +2564,12 @@
    "start": 8.213,
    "end": 9.535,
    "dur": 1.322,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 13,
+   "rigName": "roomCorner",
    "own": [
-    "houseIn"
+    "roomCorner"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": true,
    "move": "push",
@@ -2777,16 +2777,16 @@
    "start": 24.879,
    "end": 26.617,
    "dur": 1.738,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 14,
+   "rigName": "boyEye",
    "own": [
-    "houseIn"
+    "boyEye"
    ],
-   "subject": "houseIn",
+   "subject": "boyEye",
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
+   "state": "curtainDarkOpen",
    "glass": "off",
    "cast": []
   },
@@ -2796,16 +2796,16 @@
    "start": 26.617,
    "end": 28.354,
    "dur": 1.738,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 14,
+   "rigName": "boyEye",
    "own": [
-    "houseIn"
+    "boyEye"
    ],
-   "subject": "houseIn",
+   "subject": "boyEye",
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
+   "state": "curtainDarkOpen",
    "glass": "off",
    "cast": []
   },
@@ -3096,12 +3096,12 @@
    "start": 47.727,
    "end": 49.238,
    "dur": 1.511,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 15,
+   "rigName": "curtainFall",
    "own": [
-    "houseIn"
+    "curtainFall"
    ],
-   "subject": "houseIn",
+   "subject": "curtainFall",
    "set": "built",
    "pinned": true,
    "move": "pull",
@@ -3115,12 +3115,12 @@
    "start": 49.238,
    "end": 50.748,
    "dur": 1.511,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 15,
+   "rigName": "curtainFall",
    "own": [
-    "houseIn"
+    "curtainFall"
    ],
-   "subject": "houseIn",
+   "subject": "curtainFall",
    "set": "built",
    "pinned": true,
    "move": "pull",
@@ -3134,12 +3134,12 @@
    "start": 50.748,
    "end": 52.259,
    "dur": 1.511,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 15,
+   "rigName": "curtainFall",
    "own": [
-    "houseIn"
+    "curtainFall"
    ],
-   "subject": "houseIn",
+   "subject": "curtainFall",
    "set": "built",
    "pinned": true,
    "move": "pull",
@@ -3840,17 +3840,17 @@
    "start": 103.526,
    "end": 105.152,
    "dur": 1.626,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 16,
+   "rigName": "glassMark",
    "own": [
-    "houseIn"
+    "glassMark"
    ],
-   "subject": "houseIn",
+   "subject": "glassMark",
    "set": "built",
    "pinned": true,
    "move": "push",
    "state": "curtainDark",
-   "glass": "off",
+   "glass": "print",
    "cast": []
   },
   {
@@ -3859,17 +3859,17 @@
    "start": 105.152,
    "end": 106.779,
    "dur": 1.626,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 16,
+   "rigName": "glassMark",
    "own": [
-    "houseIn"
+    "glassMark"
    ],
-   "subject": "houseIn",
+   "subject": "glassMark",
    "set": "built",
    "pinned": true,
    "move": "push",
    "state": "curtainDark",
-   "glass": "off",
+   "glass": "print",
    "cast": []
   },
   {
@@ -3878,17 +3878,17 @@
    "start": 106.779,
    "end": 108.405,
    "dur": 1.626,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 16,
+   "rigName": "glassMark",
    "own": [
-    "houseIn"
+    "glassMark"
    ],
-   "subject": "houseIn",
+   "subject": "glassMark",
    "set": "built",
    "pinned": true,
    "move": "push",
    "state": "curtainDark",
-   "glass": "off",
+   "glass": "print",
    "cast": []
   },
   {

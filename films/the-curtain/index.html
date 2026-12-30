@@ -1089,7 +1089,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // put an undeclared figure in the frame - the exact thing the presence gate cannot see, because it
     // checks the members a shot declares. She stands beyond the table's far end, out of this camera.
     const declaresNobody = shot && Array.isArray(shot.cast) && shot.cast.length === 0;
-    if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
+    if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|window)/.test(n)) {
       standAt(mum, 4.30, 9.60, Math.PI);
       seatAt(dad, 1.12, 8.22, 0);
       return;
@@ -1102,7 +1102,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // THE GLASS IS WHERE THE MOTHER STANDS. She was standing at x 2.85, z 9.05, which is inside the
     // table's top (x 0.80-3.40, z 8.15-9.95), and the gate named it: mum:torso, 0.07. She is at the
     // window now, in the 0.45 m between the pane and the table's front edge, facing the harbour.
-    if (/^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
+    if (/^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|window)/.test(n)) {
       // THREE-QUARTER, NOT SQUARE ON. Measured at t24: square on, the camera sat 2.6 m behind her back,
       // her head is 0.42 m wide on a 1.77 m body, and the coat and the hair are both dark, so the whole
       // figure read as one black mass against the pane. Turned 40 degrees she has a lit cheek and a
@@ -1218,6 +1218,22 @@ const RIGS = [
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
   { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55, room: true },
   { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
+  // FOUR MORE ROOM CAMERAS, because five lines had one picture. `houseIn` carried lines 3, 8, 13, 26 and
+  // 30 with the same state, the same glass and nobody in the room, and two of those stills measured the
+  // same mean and sd to the decimal. The room is x 0.40..4.40, z 7.85..11.35, floor 1.60, and the window
+  // is the back wall; these are four different places to stand in it, each for the line it serves.
+  // the corner, looking along the window wall: line 3, why the curtain is there at all
+  { name: 'roomCorner',  subj: 'window', p: [ 0.85, 2.55, 11.05], look: [ 2.70, 2.85,  7.90], fov: 46, room: true },
+  // a child's eye height, 1.02 m over the boards: line 8, the winter he looked
+  // off the table's centre line: standing at x 2.10 put the oil lamp's glass chimney between the lens and
+  // the window, and it filled the bottom of the frame
+  { name: 'boyEye',      subj: 'window', p: [ 1.30, 2.62, 10.45], look: [ 2.45, 2.88,  7.90], fov: 50, room: true },
+  // close and high on the cloth: line 13, letting it fall
+  // pulled back and lowered: at 3.05, 3.35, 9.15 the lens was inside the cloth's own fold and the frame was
+  // one flat grey field (mean 56, sd 11.1). From here the hem, the sill and the room are all in it
+  { name: 'curtainFall', subj: 'window', p: [ 4.00, 2.72, 10.95], look: [ 2.35, 2.58,  7.95], fov: 46, room: true },
+  // the glass at the height a child's hand reaches: line 26, the mark at the height he was
+  { name: 'glassMark',   subj: 'window', p: [ 2.40, 2.70,  9.05], look: [ 2.40, 2.70,  7.88], fov: 34, room: true },
   // MOVED OUT OF THE ROOM. This rig stood at z 10.90, inside the four-by-three-and-a-half-metre room
   // built for line 7 (x 0.40..4.40, z 7.85..11.35), so all four of its shots were a cream plaster wall
   // filling the frame. It now stands on the quay in front of the room, looking across at the two
