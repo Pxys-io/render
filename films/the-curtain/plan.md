@@ -396,3 +396,30 @@ Open, for the next pass:
 - The wig length: a `cropped` cast entry draws 0.64 m of hair. Any close shot of either room figure will
   show it. Fixing it means either clamping the fit in `films/_shared/mannequin.js` (which every film on
   the mannequin shares) or picking a shorter key for this pair.
+
+## The cloth, 30 Dec: one owner, and the line that says it stays across
+
+Two faults behind the t24 picture, both found by measurement after the first fix changed nothing:
+
+1. The cut map had line 7 ("It stays across till morning") on `curtainDarkOpen`, i.e. an open curtain on
+   the line that says it stays shut. Corrected in `tools/curtain-shots.mjs`: the open lines are 6, 10 and
+   31 (line 6 is the doing of it, line 10 is "a hand's width", line 31 is what the curtain was for), and
+   line 7 declares nobody because the cloth is across the window and she has stepped aside.
+2. Two places set the curtains and the later one won. The per-frame block mapped only the state names
+   `curtainOpen` and `curtainClosed` and fell back to the room default for everything else, so
+   `curtainDark` left the panels gathered open. Measured after the cut map was corrected: panels scale.x
+   0.42 at x 1.897 and 2.902, mean unchanged at 58.6. The per-frame block now owns the mapping and reads
+   the state's own suffix; applyState does not touch the cloth.
+
+Also: a shot that declares nobody is now staged with nobody in it. `stageRoom` takes the shot and stands
+her beyond the table's far end at (4.30, 9.60) when the shot's cast is empty. Before that she stood at the
+glass in a shot that declared nobody, which is an undeclared figure in frame - the one failure the
+presence gate cannot see, because it checks what a shot declares.
+
+Measured after the fix, 16-26 s window: penetration 0 faults at 0.01 m over 12 key frames; presence 0
+faults at 0.02 m over 12 key frames. t24 still: the cloth across the window, the table lit, nobody in
+frame, mean 59.5.
+
+What reads and what does not, judged on stills at the film's own frames: the `curtain` rig (4.02, 2.98,
+9.02, fov 52) reads her as a person in profile at the glass (t18, t34). The `curtainOpen` rig reads her as
+a dark blob from behind (t24 before the change) - it is now a shot with nobody in it.

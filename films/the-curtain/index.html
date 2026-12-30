@@ -1082,8 +1082,18 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // TWO STAGINGS, ONE PAIR. The table and the fire are the same two men in the same room, so the same
   // two figures are moved between them rather than four figures existing and two of them being wrong
   // in every shot.
-  const stageRoom = (name) => {
+  const stageRoom = (name, shot) => {
     const n = String(name || '');
+    // A SHOT THAT DECLARES NOBODY IS STAGED WITH NOBODY IN IT. Line 7 is the cloth across the window
+    // and the shot says so; she had drawn it and stepped aside, and standing her at the glass anyway
+    // put an undeclared figure in the frame - the exact thing the presence gate cannot see, because it
+    // checks the members a shot declares. She stands beyond the table's far end, out of this camera.
+    const declaresNobody = shot && Array.isArray(shot.cast) && shot.cast.length === 0;
+    if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
+      standAt(mum, 4.30, 9.60, Math.PI);
+      seatAt(dad, 1.12, 8.22, 0);
+      return;
+    }
     if (/^fire/.test(n)) {
       seatAt(dad, 2.20, 10.62,  Math.PI / 2);
       seatAt(mum, 3.10, 10.62, -Math.PI / 2);
@@ -1626,10 +1636,15 @@ function renderAt(t) {
   // a shot can carry a state as well as a camera: lines 6 and 20 are the same room and the same glass
   // by design, and the only thing that should differ between them is whether the curtain is across it
   if (window.HOUSE) {
-    const st = sh && sh.state === 'curtainOpen' ? 'open'
-             : sh && sh.state === 'curtainClosed' ? 'closed' : HOUSE_STATE;
+    // ONE OWNER FOR THE CLOTH. This block and applyState both set the curtains, and this one runs
+    // after, so a mapping here that only knew the names 'curtainOpen' and 'curtainClosed' silently
+    // overrode every other state: the shot that says the curtain stays across the window showed it
+    // gathered open to both sides, and the picture did not change when the cut map was corrected.
+    // Measured on the t24 still: panels scale.x 0.42 at x 1.897 and 2.902 with the shot declaring
+    // curtainDark. Now the state's own suffix decides, and applyState does not touch the cloth.
+    const st = sh ? (/Open$/.test(String(sh.state)) ? 'open' : 'closed') : HOUSE_STATE;
     window.HOUSE.setCurtains(st);
-    if (window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name);
+    if (window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name, sh);
   }
   const mir = rig.name === 'waterMirror';
   if (mir && !window.MIRROR) window.MIRROR = buildMirror();
@@ -1936,7 +1951,11 @@ function applyCurtainDark() {
 }
 
 function applyState(name = STATE) {
-  if (name === 'curtainDark') return applyCurtainDark();
+  // THE CLOSED STATE HAS TO CLOSE THE CLOTH. curtainDark set the light and the exposure and returned,
+  // and the panels kept whatever the last state left them at, so the shot that says the curtain stays
+  // across the window showed it gathered open to both sides. Measured on the t24 still after the cut
+  // map was corrected and the picture did not change.
+  if (name === 'curtainDark') { applyCurtainDark(); return; }
   // any state that says Open has the curtain drawn back, whatever else the state is
   if (/Open$/.test(name) && name !== 'curtainDarkOpen' && window.HOUSE && window.HOUSE.setCurtains) {
     window.HOUSE.setCurtains('open');

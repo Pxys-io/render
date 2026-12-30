@@ -9,7 +9,12 @@ const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
 // the lines that are the morning, and the lines where the print is on the glass
 const MORNING = new Set([14, 15]);
 const PRINT = new Set([14, 15, 22, 23, 33]);
-const OPEN = new Set([7, 10, 31]);
+// THE LINE SAYS WHAT THE CLOTH IS DOING. Line 6 "the curtain goes across the harbour window" is the
+// doing of it, so the pane is still bare; line 7 "it stays across till morning" is the cloth across the
+// window, so the shot is the closed curtain and it expects nobody: she is behind the cloth she drew.
+// It read the other way round until 30 Dec, which put an open curtain on the line that says it stays shut.
+const OPEN = new Set([6, 10, 31]);
+const NOBODY = new Set([7]);
 for (const s of (TL.shots || [])) {
   const rig = s.rigName, line = s.line;
   if (ROOM.has(rig)) {
@@ -19,7 +24,7 @@ for (const s of (TL.shots || [])) {
     // houseIn looks at the glass from the back of the room: measured at 55 degrees vertical on a
     // 1080x1920 frame the horizontal half-width is 0.88 m at the glass, and dad seated at x 1.12 is
     // outside it. The shot expects the figure at the glass, and the boy is not built yet.
-    s.cast = ['mum'];
+    s.cast = NOBODY.has(line) ? [] : ['mum'];
   } else {
     s.state = 'night';
     s.glass = 'off';
