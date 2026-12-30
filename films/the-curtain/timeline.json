@@ -3426,7 +3426,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
+   "state": "day",
    "glass": "off",
    "cast": [
     "mum"

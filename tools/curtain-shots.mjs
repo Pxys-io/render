@@ -7,7 +7,9 @@ const TL = JSON.parse(fs.readFileSync(p, 'utf8'));
 const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen']);
 const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
 // the lines that are the morning, and the lines where the print is on the glass
-const MORNING = new Set([14, 15]);
+// line 17 is "My mother cleaned the window that afternoon" - an afternoon in the same room, and it was
+// rendered on the night state with the cloth closed, which is the one thing that shot is not.
+const MORNING = new Set([14, 15, 17]);
 const PRINT = new Set([14, 15, 22, 23, 33]);
 // THE LINE SAYS WHAT THE CLOTH IS DOING. Line 6 "the curtain goes across the harbour window" is the
 // doing of it, so the pane is still bare; line 7 "it stays across till morning" is the cloth across the

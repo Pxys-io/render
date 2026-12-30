@@ -423,3 +423,33 @@ frame, mean 59.5.
 What reads and what does not, judged on stills at the film's own frames: the `curtain` rig (4.02, 2.98,
 9.02, fov 52) reads her as a person in profile at the glass (t18, t34). The `curtainOpen` rig reads her as
 a dark blob from behind (t24 before the change) - it is now a shot with nobody in it.
+
+## Judging pass, batch 1 (t36-t82) and what the room state actually is
+
+Judged on stills at the film's own frames:
+
+- t36 (line 10, `curtain` rig): reads - she is a person in profile beside the gathered cloth.
+- t46 (quay, two figures, boats under sail): reads.
+- t58 (line 15, day, print on the glass): reads, room lit, she reads.
+- t70 (line 17): does NOT read. "My mother cleaned the window that afternoon" was on the night state with
+  the cloth closed and the `houseIn` camera behind her back: a dark head and coat against a grey cloth.
+  Corrected line 17 to the day state (mean 48.7 -> 72.0), which matches the line, but the shot still does
+  not read: for a window being cleaned the cloth has to be open, and the camera is behind her.
+- t82 (line 19-20, `curtain` rig): reads, same profile as t36.
+
+## The room state is not plumbed the way the code reads
+
+`applyState` is called once per frame as `applyState(sh.state === 'night' ? 'night' : STATE)`, and STATE is
+the page's URL default ('dusk'). The shot's own state never reaches it. The per-shot room state arrives
+instead through `rstate` (line 1673): `ROOM_LAMP_INTENSITY(rstate)`, `WINDOW_FILL.visible` for 'day', the
+pane via `sh.glass`, and the curtains via the per-frame block.
+
+That means `applyCurtainDark()` - which holds the exposure 0.94, the cold rim outside the pane, the glass
+fill and the CHAR_FILL lift added on 30 Dec - is reached only if something calls `applyState('curtainDark')`,
+and nothing in the frame path does. The stills did change when the fill was added, so something ran, but
+which path is not established. Check this before trusting any "dark state" number in this file: the lamp
+intensity and the window fill are per-shot and real; the exposure and the two fills may not be.
+
+Next: line 17 needs the cloth open (a day + open combination the state set does not have - `dayOpen`
+would work, since the per-frame curtain mapping reads the state's suffix and applyState treats any
+non-'night' state as day), and a camera that is not behind her. Then batch 2: t94, t106, t118, t130, t140.
