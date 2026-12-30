@@ -453,3 +453,38 @@ intensity and the window fill are per-shot and real; the exposure and the two fi
 Next: line 17 needs the cloth open (a day + open combination the state set does not have - `dayOpen`
 would work, since the per-frame curtain mapping reads the state's suffix and applyState treats any
 non-'night' state as day), and a camera that is not behind her. Then batch 2: t94, t106, t118, t130, t140.
+
+## Judging pass, batch 2 (t94-t140), line 17, and the same picture twice
+
+Line 17 fixed and measured: the line moved from `houseIn` (dead centre behind her back at head height) to
+the `curtain` rig, and its state is now `dayOpen` - the afternoon with the cloth drawn back, which is what
+"my mother cleaned the window that afternoon" is. `dayOpen` needed two small things: the window fill and
+the lamp keyed on `/^day/` rather than the exact string `day`. t70 now reads: a lit afternoon room, her in
+profile at the glass, the cloth gathered. Mean 98.6.
+
+Who is in a room shot now follows the line, in one place in `tools/curtain-shots.mjs`: she is in frame on
+the lines that are her hands on the cloth (6, 10, 31) and on the daylight lines (14, 15, 17); every other
+room shot declares nobody and `stageRoom` stands her beyond the table's end. Declarations now read 68
+nobody / 18 her / 9 the three on the quay. The reason: t106 measured a closed dark cloth with her staged in
+front of it as a black head and a black coat on a grey field, which is the t24 fault with the light moved.
+
+Batch 2, judged on stills at the film's own frames: t94 (a face behind the pane from outside) reads; t106
+and t118 (the room, the cloth across the window, nobody) read; t130 (day, her at the glass) reads; t140 (the
+boat under lanterns, two figures on the quay, the water) reads but is the darkest frame judged so far
+(mean 19.7); t3 (a house wall and a dark window, mean 45.3, sd 11.5) reads and is flat; t10 (the boat under
+sail on moonlit water from the quay) reads; t25 (line 8, the room, the cloth across) reads.
+
+## The same picture five times, and why the gate does not see it
+
+`houseIn` carries lines 3, 8, 13, 26 and 30, and on every one of them the state is `curtainDark`, the glass
+is off and nobody is declared. That is one camera, one state and one subject, five times, and the stills
+confirm it: t25 (line 8) and t118 (line 26) come out at mean 50.7 and sd 38.6, the same numbers to the
+decimal.
+
+`tools/cutgate.mjs` compares **consecutive** shots only. Identical pictures separated by other shots pass
+it, so the film can repeat a frame five times and the gate that exists to catch exactly that cannot see it.
+The gate needs to compare all pairs (or at least every pair inside a window), and then the cut needs four
+more room cameras, because the room currently has four and two of them are the same wall.
+
+Until that is done the film has at least five shots that are the same picture, which is a cut fault and not
+a rendering fault. Next run: extend cutgate to all pairs, run it, and revise those lines.

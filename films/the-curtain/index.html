@@ -1672,7 +1672,7 @@ function renderAt(t) {
   // the room's light is a state as well: daylight at the table in the mornings, the fire at night
   const rstate = (sh && sh.state) || '';
   if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.ROOM_LAMP_INTENSITY(rstate);
-  if (window.WINDOW_FILL) window.WINDOW_FILL.visible = rstate === 'day';
+  if (window.WINDOW_FILL) window.WINDOW_FILL.visible = /^day/.test(rstate);
   if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
     window.FIRE_LIGHT.intensity = rstate === 'fire' ? 26.0 : 0; }
   // and the boats are above the surface, so under it they are not in the shot at all
@@ -1905,7 +1905,7 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // ONE PLACE THAT DECIDES THE ROOM'S LAMP. It was written twice - in the shot pass and in the still
 // harness - and the second copy put 14 on any state it did not recognise, which is why the dark state
 // measured the same as the night state: my value was set and then overwritten. Both call this now.
-window.ROOM_LAMP_INTENSITY = (st) => st === 'day' ? 2.5 : (st === 'fire' ? 5.0
+window.ROOM_LAMP_INTENSITY = (st) => /^day/.test(st) ? 2.5 : (st === 'fire' ? 5.0
   : (/^curtainDark/.test(st) ? 3.4 : 14.0));
 
 function applyCurtainDark() {

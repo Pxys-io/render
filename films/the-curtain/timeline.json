@@ -2499,9 +2499,7 @@
    "move": "pan",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 3,
@@ -2520,9 +2518,7 @@
    "move": "pan",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 4,
@@ -2541,9 +2537,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 5,
@@ -2562,9 +2556,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 6,
@@ -2583,9 +2575,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 7,
@@ -2798,9 +2788,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 18,
@@ -2819,9 +2807,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 19,
@@ -3121,9 +3107,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 33,
@@ -3142,9 +3126,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 34,
@@ -3163,9 +3145,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 35,
@@ -3417,16 +3397,16 @@
    "start": 69.133,
    "end": 70.476,
    "dur": 1.343,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 5,
+   "rigName": "curtain",
    "own": [
-    "houseIn"
+    "curtain"
    ],
-   "subject": "houseIn",
+   "subject": "curtain",
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "day",
+   "state": "dayOpen",
    "glass": "off",
    "cast": [
     "mum"
@@ -3487,9 +3467,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 51,
@@ -3508,9 +3486,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 52,
@@ -3529,9 +3505,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 53,
@@ -3550,9 +3524,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 54,
@@ -3571,9 +3543,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 55,
@@ -3592,9 +3562,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 56,
@@ -3613,9 +3581,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 57,
@@ -3691,9 +3657,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 61,
@@ -3712,9 +3676,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 62,
@@ -3733,9 +3695,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 63,
@@ -3754,9 +3714,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 64,
@@ -3775,9 +3733,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 65,
@@ -3796,9 +3752,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 66,
@@ -3817,9 +3771,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 67,
@@ -3838,9 +3790,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 68,
@@ -3859,9 +3809,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 69,
@@ -3903,9 +3851,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 71,
@@ -3924,9 +3870,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 72,
@@ -3945,9 +3889,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 73,
@@ -4084,9 +4026,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 80,
@@ -4105,9 +4045,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 81,
@@ -4210,9 +4148,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 86,
@@ -4231,9 +4167,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 87,
@@ -4252,9 +4186,7 @@
    "move": "push",
    "state": "curtainDark",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 88,
@@ -4273,9 +4205,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 89,
@@ -4294,9 +4224,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 90,
@@ -4315,9 +4243,7 @@
    "move": "pull",
    "state": "curtainDark",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 91,

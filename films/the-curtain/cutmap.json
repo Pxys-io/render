@@ -164,10 +164,10 @@
   {
    "line": 17,
    "rigs": [
-    "houseIn"
+    "curtain"
    ],
    "set": "built",
-   "reason": "she cleans the window and does not ask: the camera stays in the room and lets her work",
+   "reason": "she cleans the window and does not ask: the camera that reads her is the side camera at the glass, and the back-of-the-room camera put her back to us in a closed dark room",
    "move": "pan",
    "ownRigs": true
   },
