@@ -525,3 +525,19 @@ the cloth, the sill and the table all in frame.
 One correction on the way: making line 8 an open-cloth line put her back at the glass, because the cast rule
 followed OPEN. Her lines are now named one by one (6, 10, 31 for her hands on the cloth; 14, 15, 17 for the
 daylight), and line 8 declares nobody.
+
+## The mark has to be visible: line 26 on the open glass
+
+Line 26 got `glassMark` and the print, but the cloth was still across it, and the camera stands 1.2 m from
+the pane: the frame was the cloth's folds (mean 53.1, sd 5.6) with the mark behind them. Line 26 is now an
+open-cloth line too, and the shot reads: the salt film and the handprint against the moonlit water, the
+mullion down the middle, the sill below (mean 69.4, sd 18.8).
+
+Gates on the changed stretch, 0-52 s: presence 0 faults at 0.02 m over 70 key frames, 14 suspects (the ray
+test warning class, not counted). Penetration has not been re-run over the new room cameras; the staged
+figures did not move except onto the validated out-of-frame spot at (4.30, 9.60), so the risk is low, but
+it is not measured and this file does not claim it.
+
+Still open: `houseOut` carries lines 2, 14, 19, 23 and 33, which is the same exterior wall five times. The
+glass differs on 14, 23 and 33 (print) and the state on 14 (day), so they are not identical, but they have
+not been judged against each other yet. And the whole-film cutgate pass is still unrun.

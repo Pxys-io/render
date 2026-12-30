@@ -3849,7 +3849,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
+   "state": "curtainDarkOpen",
    "glass": "print",
    "cast": []
   },
@@ -3868,7 +3868,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
+   "state": "curtainDarkOpen",
    "glass": "print",
    "cast": []
   },
@@ -3887,7 +3887,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
+   "state": "curtainDarkOpen",
    "glass": "print",
    "cast": []
   },

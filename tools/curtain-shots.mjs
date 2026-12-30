@@ -21,7 +21,10 @@ const PRINT = new Set([14, 15, 22, 23, 26, 33]);
 // It read the other way round until 30 Dec, which put an open curtain on the line that says it stays shut.
 // line 8 is "I was eleven the winter I looked": he looked, so the cloth is back for that line, and it is
 // also what stops lines 3, 8, 13, 26 and 30 being five versions of one closed curtain
-const OPEN = new Set([6, 8, 10, 31]);
+// line 26 is "the mark was at the height I was that winter": the mark is on the glass, so the cloth is back
+// for that line. Measured with the cloth closed: the glassMark camera at 1.2 m from the pane filled the
+// frame with the cloth's folds (mean 53.1, sd 5.6) and the mark was behind it.
+const OPEN = new Set([6, 8, 10, 26, 31]);
 const NOBODY = new Set([7]);
 for (const s of (TL.shots || [])) {
   const rig = s.rigName, line = s.line;
