@@ -1093,7 +1093,16 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // table's top (x 0.80-3.40, z 8.15-9.95), and the gate named it: mum:torso, 0.07. She is at the
     // window now, in the 0.45 m between the pane and the table's front edge, facing the harbour.
     if (/^(curtain|curtainOpen|houseOut|houseIn|window)/.test(n)) {
+      // THREE-QUARTER, NOT SQUARE ON. Measured at t24: square on, the camera sat 2.6 m behind her back,
+      // her head is 0.42 m wide on a 1.77 m body, and the coat and the hair are both dark, so the whole
+      // figure read as one black mass against the pane. Turned 40 degrees she has a lit cheek and a
+      // shoulder line, and the pane still reads as what she is looking at.
       standAt(mum, 2.40, 8.14, Math.PI);   // clear of the wall's box, which spans the window opening too
+      // SQUARE ON, AND KEPT SQUARE ON. Turning her to the room makes her face read, but it swings her
+      // 1.0 m deep footprint back through the table's top slab: at rotY 0 her torso sits in the slab at
+      // z 8.17-8.64, y 2.38-2.45, which is the fault the penetration gate was built to catch. The back
+      // is the truthful staging (she is watching the harbour) and the fix for the blob is light, not
+      // staging.
       seatAt(dad, 1.12, 8.22, 0);
       return;
     }
@@ -1229,7 +1238,7 @@ const RIGS = [
   // same camera made him a black mass. Two distances, not two rooms: the light and the staging are the
   // same and only the camera has moved, because a man at a window and a woman at a window are two
   // people and not a continuity error.
-  { name: 'curtainOpen', subj: 'window', p: [  1.15, 3.05, 10.75], look: [ 2.20, 2.75,  8.35], fov: 48, room: true },
+  { name: 'curtainOpen', subj: 'window', p: [  0.62, 2.62, 11.60], look: [ 2.34, 2.52,  8.42], fov: 42, room: true },
   // THE CAMERA KIT NEEDS A CAMERA THAT IS NOT ON THE GROUND. He watched a film that was 45 pans and said
   // so in four words: have drone shots, not just pan. These are the aerials: high, over the water and the
   // roofs, flying forward and climbing so the quay travels under the lens. Slow, like everything else.
@@ -1889,6 +1898,20 @@ function applyCurtainDark() {
   // 2.8 at 0.28 m above the top put a clipped white core in the middle of the table, and in the table
   // shots that core is half the frame. The lamp lifts and the pool spreads instead of the film going dim.
   if (window.LAMP_LIGHT) { window.LAMP_LIGHT.intensity = 3.4; window.LAMP_LIGHT.position.y += 0.26; }
+  // A FIGURE AT THE GLASS IS A SILHOUETTE IN THIS STATE. The cold light is outside the pane and the lamp
+  // is at the table, so the mother reads as a black shape with hair - measured on the t24 still. A soft
+  // warm fill in the room, low and to the side of the glass, gives her a lit side to be a person with.
+  if (window.CHAR_FILL) window.CHAR_FILL.intensity = 7.5;
+  if (!window.GLASS_FILL) {
+    const gf = new THREE.PointLight(0xffd9b0, 6.0, 4.5, 1.8);
+    gf.position.set(3.25, 3.35, 8.95);
+    scene.add(gf); window.GLASS_FILL = gf;
+  }
+  window.GLASS_FILL.visible = true;
+  // A RIM LIGHT BEHIND HER DOES NOT WORK AND IS NOT COMING BACK. Tried at t24 with a cool point light
+  // outside the pane: the wig is double-sided, so the light came through it and lit the inside of the
+  // hair as a bright veil over the back of her head. The figure's problem at this camera is that the
+  // hair mesh is 0.64 m long and dark and her coat is dark, so from the room side she is one shape.
   if (window.LAMP_GLOW) window.LAMP_GLOW.position.copy(window.LAMP_LIGHT.position);
   if (window.WINDOW_FILL) window.WINDOW_FILL.visible = false;
   if (window.CURTAIN_FILL) { window.CURTAIN_FILL.intensity = 0.0; window.CURTAIN_FILL.visible = false; }

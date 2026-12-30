@@ -352,3 +352,47 @@ in the gate rather than in the film:
 So the film passes both gates: penetration 0 faults over 141.79 s at 0.01 m, presence 0 faults over the
 same at 0.02 m. That is the collision and presence requirement met for this cut, and it is not a
 judgement of the cut.
+
+## Judging pass, 30 Dec: the curtain rigs' figure (t24)
+
+Measured, not estimated, at the film's own frame 24 s (`renderAt(24)` then boxes off the scene):
+
+- shot at 24 s is line 7, rig `curtainOpen`, state `curtainDarkOpen`, cast `["mum"]`
+- mum at (2.40, 8.14), rotY pi, full box 1.0 x 1.77 x 0.52 m, feet at floor 1.60
+- head box 0.42 x 0.40 x 0.44 at y 2.95-3.35: a 0.42 m head on a 1.77 m body, which is the blocky
+  style's proportion and reads as a bobblehead at 2.6 m
+- the hair mesh is 0.41 x 0.64 x 0.40 at y 2.73-3.36: 0.64 m of hair from a crown at 3.36, i.e. to the
+  shoulders, on a cast entry whose hair style is `cropped` (fog_son_50 -> dark_clip). dark_clip's GLB is
+  3.208 x 5.091 wide to tall, so the width fit at 0.80 gives 1.27 units of hair and the head scale turns
+  that into 0.64 m. The style is cropped and the mesh is not.
+- arms exist (0.19 x 0.32 x 0.16 each, x 2.07-2.26 and 2.54-2.73) but they are the same dark coat
+  material as the torso and merge with it at this size
+
+What it looks like: from the room side the camera sits 2.6 m behind her back, the table (top slab at
+y 2.38-2.45, z 8.17-9.93) cuts her at the waist, and a dark coat plus dark hair against a lit pane is one
+black mass with no arms and no legs. That is the fault the first judged still showed.
+
+Tried and rejected, each with its measurement:
+
+1. Warm fill in the room + a point light beside the glass: mean 48.6 -> 60.2, but the shape is still a blob.
+2. Camera pulled back and lowered (0.62, 2.62, 11.60 / fov 42) and her turned 40 degrees (rotY 0.78 pi):
+   still the back of the head, mean 57.8. The wider framing is better composition and is kept.
+3. Facing the room (rotY 0): the face reads - eyes, mouth, a lit cheek - but her footprint swings from
+   1.0 x 0.52 to 0.52 x 1.0, and the deep axis then runs from z 7.64 to 8.64, which puts her torso inside
+   the table's top slab (z 8.17-9.93 at y 2.38-2.45). Not run through the penetration gate; the box
+   arithmetic is enough to rule it out. The room has no space between the pane and the table for a
+   figure facing into it.
+4. A cool rim light outside the pane: the wig is double-sided, so it lit the inside of the hair as a
+   bright veil over the back of her head. Removed.
+
+Open, for the next pass:
+
+- The figure cannot be fixed by light at this staging. Either the shot stops being a full figure at the
+  glass (her hand at the cloth, the curtain as the subject, the shot declaring nobody) or she is restaged
+  a step into the room in front of the table, facing the window, which changes what the line says.
+- Line 7 is "It stays across till morning" and the cut map puts `curtainOpen` on it. A curtain that stays
+  across is a closed curtain. Either the state for line 7 is wrong or the line is on the wrong shots;
+  this needs deciding before the judging pass goes past line 7.
+- The wig length: a `cropped` cast entry draws 0.64 m of hair. Any close shot of either room figure will
+  show it. Fixing it means either clamping the fit in `films/_shared/mannequin.js` (which every film on
+  the mannequin shares) or picking a shorter key for this pair.
