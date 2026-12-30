@@ -80,6 +80,10 @@ await browser.close(); server.close();
 const rms = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s / a.length); };
 // Consecutive is not enough: the repeats the judge caught were two shots apart. Any two shots inside
 // WINDOW seconds are compared, because that is the distance at which the eye reads them as one shot.
+// WINDOW IS NOT THE WHOLE FILM, THOUGH. THE CURTAIN came out with the same room picture on lines 3, 8,
+// 13, 26 and 30 - one camera, one state, one subject, up to 81 s apart - and a 12 s window cannot see
+// it. So every pair in the film is also compared and the closest ones are printed, separately from the
+// fail: a repeat an act apart is a cut decision, and the number is what the decision needs.
 const WINDOW = Number(process.env.WINDOW || 12);
 const pairs = [];
 for (let i = 1; i < shots.length; i++) {
@@ -89,9 +93,21 @@ for (let i = 1; i < shots.length; i++) {
   }
 }
 pairs.sort((x, y) => x.dist - y.dist);
+// the whole film, no window: repeats that are far apart are still repeats
+const all = [];
+for (let i = 0; i < shots.length; i++) for (let j = i + 1; j < shots.length; j++) {
+  all.push({ a: shots[i].n, b: shots[j].n, ta: shots[i].t, tb: shots[j].t,
+    gap: +(shots[j].t - shots[i].t).toFixed(1), sa: shots[i].subject, sb: shots[j].subject,
+    dist: +rms(shots[i].hash, shots[j].hash).toFixed(1) });
+}
+all.sort((x, y) => x.dist - y.dist);
 const fails = pairs.filter(p => p.dist < THRESH);
 console.log(`cut gate: ${shots.length} shots, threshold ${THRESH}, window ${WINDOW}s`);
 for (const p of pairs.slice(0, 12)) console.log(`  ${p.dist.toFixed(1).padStart(5)}  shot ${p.a} (${p.sa}) -> ${p.b} (${p.sb})  ${p.gap}s apart`);
-fs.writeFileSync('tools/cutgate.json', JSON.stringify({ threshold: THRESH, shots, pairs: pairs.slice().sort((a,b)=>a.a-b.a) }, null, 1));
+fs.writeFileSync('tools/cutgate.json', JSON.stringify({ threshold: THRESH, shots, pairs: pairs.slice().sort((a,b)=>a.a-b.a), all }, null, 1));
+console.log('cut gate: closest pairs in the whole film (no window):');
+for (const p of all.slice(0, 10)) console.log(`  ${p.dist.toFixed(1).padStart(5)}  shot ${p.a} (${p.sa}) -> ${p.b} (${p.sb})  ${p.gap}s apart`);
+const repeats = all.filter(p => p.dist < THRESH);
+console.log('cut gate: ' + repeats.length + ' pair(s) in the whole film below the threshold');
 if (fails.length) { console.error('CUT GATE FAIL:', fails.length, 'pair(s) inside', WINDOW+'s are the same picture:', JSON.stringify(fails.slice(0, 8))); process.exitCode = 3; }
 else console.log('cut gate: 0 pairs inside '+WINDOW+'s below the threshold');

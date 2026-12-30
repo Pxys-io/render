@@ -488,3 +488,16 @@ more room cameras, because the room currently has four and two of them are the s
 
 Until that is done the film has at least five shots that are the same picture, which is a cut fault and not
 a rendering fault. Next run: extend cutgate to all pairs, run it, and revise those lines.
+
+## cutgate: the whole-film pass is written and has not run
+
+`tools/cutgate.mjs` now also compares every pair in the film with no window and prints the ten closest,
+keeping the 12 s window as the thing that fails the build. It parses and the page loads, but it has not
+completed a run: the gate renders one frame per shot, THE CURTAIN has 95 shots, and two attempts at
+118 s each were killed mid-render on this box. So the whole-film list is written and **untested** - not
+"passing", not "clean". It has to run either in CI, where there is no 118 s cap, or here with a thumb
+cache so the shots already rendered are not rendered again.
+
+The finding that made it necessary stands on its own measurement and does not depend on the gate: lines 3,
+8, 13, 26 and 30 are the same `houseIn` camera, the same `curtainDark` state, the glass off and nobody
+declared, and two of those stills came out at mean 50.7 / sd 38.6 to the decimal.
