@@ -43,7 +43,14 @@ for (const s of (TL.shots || [])) {
     // It was OPEN.has(line) or day, and adding line 8 to OPEN put her back at the glass on the boy's line,
     // where the low camera got the blob again (t25, mean 49.5).
     const HER_LINE = new Set([6, 10, 31, 14, 15, 17]).has(line);
-    s.cast = (NOBODY.has(line) || !HER_LINE) ? [] : ['mum'];
+    // AND NOT FROM OUTSIDE THE HOUSE. Lines 14 and 15 are shot from the harbour side of the wall, where a
+    // figure in the room is behind the glass: the presence gate measured her out of the frustum at 52-54 s
+    // (frustum 1 fault, window 52s..54s). A shot taken from outside declares nobody.
+    // A CAMERA THAT LOOKS AT THE GLASS FROM CLOSE DOES NOT HAVE A PERSON IN IT. glassMark stands 1.2 m
+    // from the pane: anyone at the glass is either blocking it or, as the gate measured at 54.9-55.5 s,
+    // outside the frustum. The same goes for the two cameras outside the house.
+    const NOBODY_CAMERA = new Set(['houseOut', 'printClose', 'glassMark']).has(rig);
+    s.cast = (NOBODY.has(line) || !HER_LINE || NOBODY_CAMERA) ? [] : ['mum'];
   } else {
     s.state = 'night';
     s.glass = 'off';

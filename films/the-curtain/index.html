@@ -1090,7 +1090,9 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // checks the members a shot declares. She stands beyond the table's far end, out of this camera.
     const declaresNobody = shot && Array.isArray(shot.cast) && shot.cast.length === 0;
     if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|window)/.test(n)) {
-      standAt(mum, 4.30, 9.60, Math.PI);
+      // clear of the right wall: at 4.30 her own box reached x 4.79 and the wall's slab starts at 4.40, and
+      // the penetration gate measured 0.096 m of her inside it at 69.13 s
+      standAt(mum, 3.68, 10.80, Math.PI);
       seatAt(dad, 1.12, 8.22, 0);
       return;
     }

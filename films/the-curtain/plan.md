@@ -659,3 +659,20 @@ Rebuild chain, now four steps:
   RIGS=... VIEWS=19 WORDS=films/the-curtain/words.json node tools/buildcut.mjs films/the-curtain
   node tools/assign-rigs.mjs films/the-curtain/cutmap.json films/the-curtain/timeline.json 12
   node tools/curtain-shots.mjs films/the-curtain/timeline.json
+
+## The rebuilt cut hit both gates, and both were right
+
+The first CI render of the rebuilt cut (run 52999941717, head 0755a7c) was cancelled: five shards failed.
+Two real faults, both introduced by the new rig assignment and both caught before compose:
+
+- presence, windows 52-54 s and 54.9-55.5 s: a figure declared on a shot taken from outside the house, or on
+  a camera 1.2 m from the glass, is behind the glass or outside the frustum. Lines 14 and 15 are shot from the
+  harbour side; `glassMark` looks at the pane from close. All three now declare nobody.
+- penetration, 69.133 s: `inside mum in wallRight depth 0.096`. The spot she stands on when a shot declares
+  nobody was at x 4.30, and her own box reaches 0.5 m either side of it, so she was 0.096 m into the right
+  wall's slab (x 4.40-4.60). Moved to 3.68, 10.80 - clear of the wall and of the table's footprint - and the
+  gate is clean: 0 faults at 0.01 m over 66-72 s.
+
+Re-checked locally after the fixes: presence 0 faults at 0.02 m over 50-60 s (14 key frames), penetration 0
+faults at 0.01 m over 66-72 s (8 key frames). Declarations are now 80 shots nobody, 13 with her, 2 with the
+three on the quay.

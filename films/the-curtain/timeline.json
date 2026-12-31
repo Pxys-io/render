@@ -3137,9 +3137,7 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 25,
@@ -3451,9 +3449,7 @@
    "move": "push",
    "state": "day",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 36,
@@ -3480,9 +3476,7 @@
    "move": "push",
    "state": "day",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 37,
@@ -3509,9 +3503,7 @@
    "move": "push",
    "state": "day",
    "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 38,
@@ -4716,9 +4708,7 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
    "i": 82,

@@ -14,77 +14,14 @@
  ],
  "faults": [
   {
-   "t": 2.607,
+   "t": 69.133,
    "kind": "inside",
    "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 284,
-   "part": "mesh"
-  },
-  {
-   "t": 3.348,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 293,
-   "part": "mesh"
-  },
-  {
-   "t": 4.088,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 270,
-   "part": "mesh"
-  },
-  {
-   "t": 4.829,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 261,
-   "part": "mesh"
-  },
-  {
-   "t": 5.57,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 249,
-   "part": "mesh"
-  },
-  {
-   "t": 6.231,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 248,
-   "part": "mesh"
-  },
-  {
-   "t": 6.892,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 257,
-   "part": "mesh"
-  },
-  {
-   "t": 7.553,
-   "kind": "inside",
-   "a": "mum",
-   "b": "wallBack",
-   "depth": 0.081,
-   "n": 279,
+   "b": "wallRight",
+   "depth": 0.045,
+   "n": 24,
    "part": "mesh"
   }
  ],
- "frames": 12
+ "frames": 8
 }
