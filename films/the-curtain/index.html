@@ -1231,7 +1231,11 @@ const RIGS = [
   // close and high on the cloth: line 13, letting it fall
   // pulled back and lowered: at 3.05, 3.35, 9.15 the lens was inside the cloth's own fold and the frame was
   // one flat grey field (mean 56, sd 11.1). From here the hem, the sill and the room are all in it
-  { name: 'curtainFall', subj: 'window', p: [ 4.00, 2.72, 10.95], look: [ 2.35, 2.58,  7.95], fov: 46, room: true },
+  // PULLED IN FROM THE CORNER. At 4.00, 2.72, 10.95 the shot's pull drove the camera into the room's
+  // back-right corner, where the room clamp caught it at (4.18, 2.73, 11.23) and the near plane sat inside
+  // the wall: t52 rendered a 100% white frame (mean 254.5, sd 0.3, whiteFrac 1.0) while t48 on the same
+  // shot, before the pull, read fine.
+  { name: 'curtainFall', subj: 'window', p: [ 3.55, 2.72, 10.35], look: [ 2.35, 2.58,  7.95], fov: 46, room: true },
   // the glass at the height a child's hand reaches: line 26, the mark at the height he was
   { name: 'glassMark',   subj: 'window', p: [ 2.40, 2.70,  9.05], look: [ 2.40, 2.70,  7.88], fov: 34, room: true },
   // MOVED OUT OF THE ROOM. This rig stood at z 10.90, inside the four-by-three-and-a-half-metre room
@@ -1984,6 +1988,9 @@ function applyState(name = STATE) {
   // the tin shot is a night shot: without this it took the dusk ambient and the coping under the tin
   // blew to white. That was the light I could not identify - not the quay lamp, the ambient.
   const night = name === 'night' || name === 'tin';
+  // tried 31 Dec: a dawn grey-blue instead of pure white here, on the theory that the white sky dome made
+  // the day houseOut frame white. It did not: t52 came back at mean 254.5, sd 0.3 again, and the day
+  // interior was unchanged at 110. Reverted; the white frame is a fault, not a tint.
   if (sky.material) sky.material.color.setHex(night ? 0x1a2436 : 0xffffff);
   scene.background.setHex(night ? 0x060a12 : 0x22304a);
   dusk.intensity = night ? 0.10 : 1.35;

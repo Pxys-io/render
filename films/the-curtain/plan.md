@@ -541,3 +541,31 @@ it is not measured and this file does not claim it.
 Still open: `houseOut` carries lines 2, 14, 19, 23 and 33, which is the same exterior wall five times. The
 glass differs on 14, 23 and 33 (print) and the state on 14 (day), so they are not identical, but they have
 not been judged against each other yet. And the whole-film cutgate pass is still unrun.
+
+## The white frame at 52 s: the pull drove the camera into the corner
+
+Line 13's three shots carry `move: pull`, and `curtainFall` stood at (4.00, 2.72, 10.95), already near the
+room's back-right corner (room x 0.40..4.40, z 7.85..11.35). The pull pushed the camera out of the room, the
+room clamp caught it at (4.18, 2.73, 11.23), and the near plane sat inside the wall: t52 rendered a 100%
+white frame - mean 254.5, sd 0.3, whiteFrac 1.0, measured on the page's own buffer, with renderAt returning
+no error and the clear colour still dark blue.
+
+Two things were tried before the cause was found, and neither moved the number:
+
+- a dawn grey-blue sky instead of pure white (the day state sets the sky material to white), on the theory
+  that a white dome made the frame white: t52 unchanged at 254.5, the day interior unchanged at 110. Reverted.
+- reading the shot back out of the page: it showed the camera at the clamped corner, which is what named
+  the cause.
+
+Fixed by pulling the rig in to (3.55, 2.72, 10.35): t52 now reads, mean 51.9, sd 33.1, the cloth and the lit
+table in frame.
+
+## Judged this run
+
+t38 (line 11, two figures on the cobbles at night) reads. t86 (line 21, the boat's hull and rigging with the
+town behind) reads. t92 (line 23, the wall and the window with the mark on the glass) reads, and t131 (line
+33) is nearly the same picture - the `houseOut` repetition is real and still open. t71 (line 18) reads but is
+the darkest room-exterior judged (mean 16.1).
+
+Gates: penetration 0-13 s, 0 faults at 0.01 m over 20 key frames. Presence 0-52 s, 0 faults at 0.02 m over
+70 key frames. Penetration has not been run over 13-52 s, 52-142 s or the new room cameras in full.
