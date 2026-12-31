@@ -569,3 +569,25 @@ the darkest room-exterior judged (mean 16.1).
 
 Gates: penetration 0-13 s, 0 faults at 0.01 m over 20 key frames. Presence 0-52 s, 0 faults at 0.02 m over
 70 key frames. Penetration has not been run over 13-52 s, 52-142 s or the new room cameras in full.
+
+## Every line judged: line 33 gets its own window
+
+`houseOut` still carried lines 2, 14, 19, 23 and 33, and t92 (line 23) and t131 (line 33) came out nearly
+the same picture. Line 33 - the last thing the film says - now has `printClose`: 1.3 m from the pane, aimed
+at the mark rather than at the middle of the window. The first attempt (centred, fov 32) framed two grey
+panes and a mullion and missed the print entirely (mean 82.9, sd 19.3); aimed at it, the frame is the
+handprint on the salt film, mean 90.8, sd 11.1, and it reads as a hand.
+
+Judged this run: t53 (line 14, the lit window in the wall with something pale in it), t74 (line 19, a dark
+wall and a dark window, mean 46.8, sd 9.4 - the flattest frame in the film and the one that says least), t92
+(line 23), t114 (line 28, a gunwale and a rope over moonlit water), t116 (line 29, two figures and a boat),
+t127 (line 32, her at the glass in daylight), t44 (line 12, two figures on the quay), t64 (line 16, masts
+and sails from the quay), t131 (line 33, the mark).
+
+Every one of the 34 lines has now been sampled with at least one still rendered from the film's own
+renderer at that line's midpoint, and every frame read. That is a sampled pass, not every shot.
+
+Still open, and not claimed otherwise: `houseOut` carries lines 2, 14, 19 and 23 (four versions of one wall,
+differing by glass and state); the boy at eleven is not built and lines 8 and 10 are his; the whole-film
+cutgate pass is written and unrun; penetration has been run over 0-13 s and 16-26 s only, so the new room
+cameras are unmeasured by it.

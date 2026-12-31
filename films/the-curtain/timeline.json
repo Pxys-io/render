@@ -4194,12 +4194,12 @@
    "start": 130.903,
    "end": 132.523,
    "dur": 1.62,
-   "rig": 1,
-   "rigName": "houseOut",
+   "rig": 17,
+   "rigName": "printClose",
    "own": [
-    "houseOut"
+    "printClose"
    ],
-   "subject": "houseOut",
+   "subject": "printClose",
    "set": "built",
    "pinned": true,
    "move": "pull",
@@ -4213,12 +4213,12 @@
    "start": 132.523,
    "end": 134.144,
    "dur": 1.62,
-   "rig": 1,
-   "rigName": "houseOut",
+   "rig": 17,
+   "rigName": "printClose",
    "own": [
-    "houseOut"
+    "printClose"
    ],
-   "subject": "houseOut",
+   "subject": "printClose",
    "set": "built",
    "pinned": true,
    "move": "pull",
@@ -4232,12 +4232,12 @@
    "start": 134.144,
    "end": 135.764,
    "dur": 1.62,
-   "rig": 1,
-   "rigName": "houseOut",
+   "rig": 17,
+   "rigName": "printClose",
    "own": [
-    "houseOut"
+    "printClose"
    ],
-   "subject": "houseOut",
+   "subject": "printClose",
    "set": "built",
    "pinned": true,
    "move": "pull",

@@ -1218,6 +1218,13 @@ const RIGS = [
   { name: 'quayMedium',  subj: 'people', p: [ 1.60, 3.05,  1.20], look: [-1.95, 2.40,  4.55], fov: 40 },
   { name: 'houseIn',     subj: 'window', p: [ 2.40, 3.10, 11.20], look: [ 2.40, 3.10,  7.85], fov: 55, room: true },
   { name: 'houseOut',    subj: 'window', p: [ 2.40, 3.05,  3.30], look: [ 2.40, 2.95,  7.85], fov: 52 },
+  // THE CLOSING LINE GETS ITS OWN WINDOW. `houseOut` carried lines 2, 14, 19, 23 and 33 and t92 (line 23)
+  // and t131 (line 33) came out nearly the same picture. Line 33 is the last thing the film says, so it
+  // stands close to the pane where the mark is: the print, the salt film and the room's dark behind it.
+  // aimed at the mark, not at the middle of the window: the print sits about 0.20 m left of centre and
+  // above the sill, and a camera centred on the window at fov 32 missed it entirely (t131 was two grey
+  // panes and a mullion, mean 82.9)
+  { name: 'printClose',  subj: 'window', p: [ 2.28, 2.86,  6.55], look: [ 2.20, 2.98,  7.85], fov: 34 },
   // FOUR MORE ROOM CAMERAS, because five lines had one picture. `houseIn` carried lines 3, 8, 13, 26 and
   // 30 with the same state, the same glass and nobody in the room, and two of those stills measured the
   // same mean and sd to the decimal. The room is x 0.40..4.40, z 7.85..11.35, floor 1.60, and the window

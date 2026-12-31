@@ -4,7 +4,7 @@
 import fs from 'fs';
 const p = process.argv[2] || 'films/the-curtain/timeline.json';
 const TL = JSON.parse(fs.readFileSync(p, 'utf8'));
-const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen', 'roomCorner', 'boyEye', 'curtainFall', 'glassMark']);
+const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen', 'roomCorner', 'boyEye', 'curtainFall', 'glassMark', 'printClose']);
 const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
 // the lines that are the morning, and the lines where the print is on the glass
 // line 17 is "My mother cleaned the window that afternoon" - an afternoon in the same room, and it was

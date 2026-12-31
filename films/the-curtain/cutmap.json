@@ -324,10 +324,10 @@
   {
    "line": 33,
    "rigs": [
-    "houseOut"
+    "printClose"
    ],
    "set": "built",
-   "reason": "a fresh mark every spring: the window from the water, pulling back to the harbour it faces",
+   "reason": "the last line, close to the pane where the mark is: the print, the salt film and the dark room behind it",
    "move": "pull",
    "ownRigs": true
   },
