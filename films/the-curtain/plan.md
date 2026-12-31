@@ -591,3 +591,18 @@ Still open, and not claimed otherwise: `houseOut` carries lines 2, 14, 19 and 23
 differing by glass and state); the boy at eleven is not built and lines 8 and 10 are his; the whole-film
 cutgate pass is written and unrun; penetration has been run over 0-13 s and 16-26 s only, so the new room
 cameras are unmeasured by it.
+
+## Penetration coverage after the camera changes
+
+Run in 13 s windows because a 26 s window does not finish inside a 112 s call:
+
+- 0-13 s: 0 faults at 0.01 m, 20 key frames
+- 16-26 s: 0 faults, 12 key frames (before the room cameras changed)
+- 26-39 s: 0 faults, 16 key frames
+- 39-52 s: 0 faults, 18 key frames
+- 52-65 s: 0 faults, 18 key frames
+- 65-71 s and 65-78 s: **did not finish** inside 110-112 s, twice. The stretch is slower per frame than the
+  earlier ones, so it needs either CI or a lighter measurement path.
+
+So penetration is measured clean over 0-65 s and unmeasured over 65-142 s. Presence is clean over 0-52 s and
+unmeasured over 52-142 s. Neither is a whole-film pass at this head and this file does not say otherwise.
