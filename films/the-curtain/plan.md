@@ -630,3 +630,32 @@ Two things came out of it:
 That is a cut question, not a rendering one, and it is the fork I am not taking on my own: either the lines
 are cut as fewer, longer shots (or given more than one camera), or the gate's duplicate rule has to account
 for the movement inside a shot instead of comparing two midpoints. Both change what the film is.
+
+## The cut rebuilt: a camera for every shot (31 Dec)
+
+Main's call, after the picture gate stopped the render: the gate stays, the cut gets rebuilt - not by
+lengthening shots but by giving each line more than one camera and a real change of framing between shots.
+
+What was done, in order, with the gate's number after each step (threshold 12, window 12 s):
+
+- as it was: 104 pairs inside 12 s at distance 0.0 (the gate was also measuring the rig without the page's
+  move, fixed at 94b749d)
+- each line given two or three rigs in rotation: 52 pairs, all same-rig pairs - a three-shot line on two
+  rigs is A,B,A, the same picture twice
+- `tools/assign-rigs.mjs` added: it walks the shots and gives each one the line's highest-preference rig not
+  used inside the 12 s window, falling back to the least recently used. With the lines' pools widened to
+  every rig of the same kind (nine room rigs, ten harbour rigs): **0 same-rig pairs inside 12 s**
+- CI cut gate at head 0755a7c: **PASS**, 95 shots, closest pair inside the window 13.8 (quayRun ->
+  waterline, 1.5 s apart), 0 pairs below the threshold
+
+The film is still 95 shots over 34 lines; what changed is that consecutive shots are now different cameras
+rather than one camera with a slow push.
+
+The whole-film pass (no window) still lists pairs at distance 0.0 - the same room picture returning 75 to 107 s
+later, and several pairs between different rigs, which means both frames are the same flat wall or cloth. That
+is a repetition the 12 s rule does not cover and the next cut pass should look at.
+
+Rebuild chain, now four steps:
+  RIGS=... VIEWS=19 WORDS=films/the-curtain/words.json node tools/buildcut.mjs films/the-curtain
+  node tools/assign-rigs.mjs films/the-curtain/cutmap.json films/the-curtain/timeline.json 12
+  node tools/curtain-shots.mjs films/the-curtain/timeline.json
