@@ -693,3 +693,18 @@ sd 17.6) and 116.71 s is no longer white (mean 60.9, sd 6.8). The cloth and glas
 the pane can never be assigned to a line where the cloth is across it.
 
 Same-rig pairs inside 12 s: 0. Declarations: 80 nobody, 13 her, 2 the three on the quay.
+
+## The gate was right twice more: different rigs, same picture
+
+The third dispatch (head a6b1e6a) failed the picture gate before rendering: three pairs inside 12 s at 7.2-7.3
+(glassMark -> houseIn, boyEye -> houseOut, glassMark -> boyEye). Different rigs, one closed cloth across one
+window - the rig rule alone cannot tell those apart.
+
+`assign-rigs.mjs` now also requires consecutive shots to change FAMILY: room (roomCorner, houseIn, curtain,
+curtainOpen, boyEye), cloth (curtainFall, glassMark, printClose, houseOut), harbour (the ten quay rigs). Same-rig
+pairs inside 12 s: 0, and adjacent shots now alternate family.
+
+Measured on the reassigned shots (RMS on a 64x64 grey comparison, the gate's threshold is 12):
+- shot 44 houseIn -> 45 printClose: 32.7 (the pairs the gate refused measured 7.2-7.3)
+- shot 60 boyEye -> 61 houseOut: 68.0
+- shot 78 boyEye -> 79 houseOut: the same pair of rigs as 60/61, so the same class of distance

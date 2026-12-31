@@ -17,20 +17,35 @@ const OPEN_LINES = new Set([...(CLOTH.open || []), ...(CLOTH.dayopen || []), ...
 // inside the cloth: CI caught frame 2801 at 116.71 s drawing a flat white frame (mean 240.7, sd 1.97) with
 // the lens 0.11 m from curtain1.
 const GLASS_CAMERAS = new Set(['glassMark', 'printClose']);
+// FAMILIES, because two different cameras on the same subject are still the same picture. The gate
+// measured 7.2 between glassMark and houseIn 1.5 s apart, and 7.3 between boyEye and houseOut: different
+// rigs, one closed cloth across one window. Consecutive shots now have to change family as well as rig.
+const FAMILY = {
+  roomCorner: 'room', houseIn: 'room', curtain: 'room', curtainOpen: 'room', boyEye: 'room',
+  curtainFall: 'cloth', glassMark: 'cloth', printClose: 'cloth', houseOut: 'cloth',
+  harbourWide: 'harbour', boatLine: 'harbour', quayLamp: 'harbour', quayMedium: 'harbour',
+  figureTest: 'harbour', nightWall: 'harbour', quayRun: 'harbour', waterline: 'harbour',
+  townFront: 'harbour', harbourLow: 'harbour',
+};
 const cut = JSON.parse(fs.readFileSync(cm, 'utf8'));
 const TL = JSON.parse(fs.readFileSync(tl, 'utf8'));
 const pool = {};
 for (const l of cut.lines) if (l.rigs && l.rigs.length) pool[l.line] = l.rigs.slice();
 const names = [...new Set(TL.shots.map(s => s.rigName))];
-const lastUse = {};                       // rig -> start time of its most recent shot
+const lastUse = {}; let prev = null;                       // rig -> start time of its most recent shot
 const used = [];                          // [ {rig, start, end} ]
 for (const s of TL.shots) {
   const p = pool[s.line] || [s.rigName];   // the glass cameras are safe on any line now: glassMark stands 2 m back
-  let pick = p.find(r => { const l = lastUse[r]; return l === undefined || s.start - l >= W; });
+  const prevFam = prev ? FAMILY[prev] : null;
+  let pick = p.find(r => {
+    const l = lastUse[r];
+    return (l === undefined || s.start - l >= W) && FAMILY[r] !== prevFam;
+  });
+  if (!pick) pick = p.find(r => { const l = lastUse[r]; return l === undefined || s.start - l >= W; });
   if (!pick) pick = p.slice().sort((a, b) => (lastUse[a] ?? -1e9) - (lastUse[b] ?? -1e9))[0];
   s.rigName = pick;
   s.rig = names.indexOf(pick);
-  lastUse[pick] = s.start;
+  lastUse[pick] = s.start; prev = pick;
   used.push({ rig: pick, start: s.start, end: s.end });
 }
 fs.writeFileSync(tl, JSON.stringify(TL, null, 1));
