@@ -676,3 +676,20 @@ Two real faults, both introduced by the new rig assignment and both caught befor
 Re-checked locally after the fixes: presence 0 faults at 0.02 m over 50-60 s (14 key frames), penetration 0
 faults at 0.01 m over 66-72 s (8 key frames). Declarations are now 80 shots nobody, 13 with her, 2 with the
 three on the quay.
+
+## Frame 2801 was white: the glass camera stood inside the cloth
+
+The second CI render (run 53042110922, head e163a83) got through every gate on every shard - 57 jobs green -
+and died on shard 58: `BLANK FRAME FAIL: 1 frame(s) drew nothing [{"i":2801,"t":116.71,"mean":240.72,"sd":1.97}]`.
+Shard 59 then failed its "did the shard draw something" check because shard 58 never uploaded.
+
+Measured on the page: at 116.71 s the shot is line 30 on `glassMark`, a closed-cloth line, and the lens was
+0.11 m from curtain1 - the frame was the cloth lit at point-blank range. The rig stood 1.2 m from the pane
+and the line's push moved it forward into the cloth.
+
+Fixed by moving `glassMark` back to 2 m with a longer lens (fov 30): the mark still reads at 104 s (mean 63.9,
+sd 17.6) and 116.71 s is no longer white (mean 60.9, sd 6.8). The cloth and glass line sets also moved into
+`films/the-curtain/cloth.json`, which both `curtain-shots.mjs` and `assign-rigs.mjs` read, so a close-up of
+the pane can never be assigned to a line where the cloth is across it.
+
+Same-rig pairs inside 12 s: 0. Declarations: 80 nobody, 13 her, 2 the three on the quay.

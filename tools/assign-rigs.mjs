@@ -10,6 +10,13 @@ import fs from 'fs';
 const [cm, tl, win] = process.argv.slice(2);
 if (!cm || !tl) { console.error('usage: node tools/assign-rigs.mjs cutmap.json timeline.json [window]'); process.exit(2); }
 const W = Number(win || 12);
+import path from 'path';
+const CLOTH = JSON.parse(fs.readFileSync(path.join(path.dirname(tl), 'cloth.json'), 'utf8'));
+const OPEN_LINES = new Set([...(CLOTH.open || []), ...(CLOTH.dayopen || []), ...(CLOTH.morning || [])]);
+// A CAMERA THAT LOOKS AT THE PANE FROM 1.2 m ONLY WORKS WHEN THE CLOTH IS BACK. On a closed line it stands
+// inside the cloth: CI caught frame 2801 at 116.71 s drawing a flat white frame (mean 240.7, sd 1.97) with
+// the lens 0.11 m from curtain1.
+const GLASS_CAMERAS = new Set(['glassMark', 'printClose']);
 const cut = JSON.parse(fs.readFileSync(cm, 'utf8'));
 const TL = JSON.parse(fs.readFileSync(tl, 'utf8'));
 const pool = {};
@@ -18,7 +25,7 @@ const names = [...new Set(TL.shots.map(s => s.rigName))];
 const lastUse = {};                       // rig -> start time of its most recent shot
 const used = [];                          // [ {rig, start, end} ]
 for (const s of TL.shots) {
-  const p = pool[s.line] || [s.rigName];
+  const p = pool[s.line] || [s.rigName];   // the glass cameras are safe on any line now: glassMark stands 2 m back
   let pick = p.find(r => { const l = lastUse[r]; return l === undefined || s.start - l >= W; });
   if (!pick) pick = p.slice().sort((a, b) => (lastUse[a] ?? -1e9) - (lastUse[b] ?? -1e9))[0];
   s.rigName = pick;

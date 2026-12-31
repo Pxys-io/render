@@ -2,6 +2,11 @@
 // and who the shot expects. buildcut writes the camera and the timing; these are the things that
 // belong to the shot and to no other file, and the presence gate fails a shot that does not say.
 import fs from 'fs';
+import path from 'path';
+// THE CLOTH AND THE GLASS, in one file, because two scripts need them: this one sets the states, and
+// assign-rigs.mjs has to know which lines have the cloth drawn back before it can pick a camera - a
+// close-up of the pane on a line where the cloth is across the window puts the lens inside the cloth.
+const CLOTH = JSON.parse(fs.readFileSync(path.join(path.dirname(process.argv[2] || 'films/x/timeline.json'), 'cloth.json'), 'utf8'));
 const p = process.argv[2] || 'films/the-curtain/timeline.json';
 const TL = JSON.parse(fs.readFileSync(p, 'utf8'));
 const ROOM = new Set(['houseIn', 'houseOut', 'curtain', 'curtainOpen', 'roomCorner', 'boyEye', 'curtainFall', 'glassMark', 'printClose']);
@@ -9,12 +14,12 @@ const QUAY_PEOPLE = ['cast0@quay', 'cast2@quay', 'cast4@quay'];
 // the lines that are the morning, and the lines where the print is on the glass
 // line 17 is "My mother cleaned the window that afternoon" - an afternoon in the same room, and it was
 // rendered on the night state with the cloth closed, which is the one thing that shot is not.
-const MORNING = new Set([14, 15]);
+const MORNING = new Set(CLOTH.morning);
 // line 17 is the afternoon and she is cleaning the glass, so the cloth is open in daylight: a combination
 // the state set did not have, and the per-frame curtain mapping reads the state suffix, so dayOpen works
-const DAYOPEN = new Set([17]);
+const DAYOPEN = new Set(CLOTH.dayopen);
 // line 26 is "the mark was at the height I was that winter": the mark is on the glass
-const PRINT = new Set([14, 15, 22, 23, 26, 33]);
+const PRINT = new Set(CLOTH.print);
 // THE LINE SAYS WHAT THE CLOTH IS DOING. Line 6 "the curtain goes across the harbour window" is the
 // doing of it, so the pane is still bare; line 7 "it stays across till morning" is the cloth across the
 // window, so the shot is the closed curtain and it expects nobody: she is behind the cloth she drew.
@@ -24,8 +29,8 @@ const PRINT = new Set([14, 15, 22, 23, 26, 33]);
 // line 26 is "the mark was at the height I was that winter": the mark is on the glass, so the cloth is back
 // for that line. Measured with the cloth closed: the glassMark camera at 1.2 m from the pane filled the
 // frame with the cloth's folds (mean 53.1, sd 5.6) and the mark was behind it.
-const OPEN = new Set([6, 8, 10, 26, 31]);
-const NOBODY = new Set([7]);
+const OPEN = new Set(CLOTH.open);
+const NOBODY = new Set(CLOTH.nobody);
 for (const s of (TL.shots || [])) {
   const rig = s.rigName, line = s.line;
   if (ROOM.has(rig)) {
