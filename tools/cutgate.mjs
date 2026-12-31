@@ -37,7 +37,12 @@ for (const sh of TL.shots) {
     // resolve by name, the same way the page does: an index means different cameras in the cut and in
     // the page, and a gate that measures a different film than the one being rendered is worse than no gate
     const T3 = window.SCENE.THREE, RL = (window.SCENE.RIGS || []);
-    const R = RL.find(r => r.name === rig) || RL[rig];
+    // THE PAGE HAS ALREADY SET THE CAMERA FROM THE SHOT, MOVE INCLUDED. This block used to override it with
+    // the rig's own position and the timeline's `push` field, which the timeline does not carry: every shot
+    // on one rig then rendered the same frame and the gate reported 104 pairs at distance 0.0. Measured on
+    // the film's own frames for shots 4 and 5 (same rig, 1.3 s apart): RMS 1.75, not 0. The override now
+    // runs only when the page has no timeline of its own, which is the case it was written for.
+    const R = (!window.TIMELINE) ? (RL.find(r => r.name === rig) || RL[rig]) : null;
     if (R && R.p && R.look) {
       // the gate measures the cut that will be built, so a shot's own lens and push have to be applied
       // here as well as in the page: without them the gate measures a film nobody is making
