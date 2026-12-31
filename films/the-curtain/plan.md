@@ -606,3 +606,27 @@ Run in 13 s windows because a 26 s window does not finish inside a 112 s call:
 
 So penetration is measured clean over 0-65 s and unmeasured over 65-142 s. Presence is clean over 0-52 s and
 unmeasured over 52-142 s. Neither is a whole-film pass at this head and this file does not say otherwise.
+
+## The render ran in CI and the picture gate stopped it
+
+Dispatched `render` for `the-curtain` on this branch at head 4688968 (run 52997348062). The setup job passed;
+the gate job failed with exit code 3 on "Measure the cut".
+
+    cut gate: 95 shots, threshold 12, window 12s
+    CUT GATE FAIL: 104 pair(s) inside 12s are the same picture
+    cut gate: 214 pair(s) in the whole film below the threshold
+    0.0  shot 4 (roomCorner) -> 5 (roomCorner)  1.3s apart      (and 5->6, 14->15, 15->16, 33->34, 60->61, 79->80, 81->82, 82->83)
+
+Two things came out of it:
+
+1. The gate was measuring a film nobody is making. It rendered the frame, then overrode the camera with the
+   rig's own position and the timeline's `push` field - which the timeline does not carry. Every shot on one
+   rig therefore rendered the identical frame, which is why the distances were 0.0 and not merely small.
+   Fixed at 94b749d: the override is now a fallback for a page with no timeline of its own.
+2. The film's own frames for shots 4 and 5 (same rig, 1.3 s apart) differ by RMS 1.75 on a 64x64 grey
+   comparison. Not zero, but not a cut either: each line is split into two or three shots on one camera with
+   a slow push, so consecutive shots inside a line are the same picture with a hair of movement.
+
+That is a cut question, not a rendering one, and it is the fork I am not taking on my own: either the lines
+are cut as fewer, longer shots (or given more than one camera), or the gate's duplicate rule has to account
+for the movement inside a shot instead of comparing two midpoints. Both change what the film is.
