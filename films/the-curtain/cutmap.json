@@ -6,7 +6,13 @@
    "rigs": [
     "curtain",
     "curtainOpen",
-    "curtainFall"
+    "curtainFall",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "the rule is about the harbour as a whole, so the first shot is the whole harbour at dusk with the last boat coming in",
@@ -17,7 +23,14 @@
    "line": 2,
    "rigs": [
     "houseIn",
-    "curtainFall"
+    "curtainFall",
+    "curtain",
+    "roomCorner",
+    "houseOut",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the same harbour from the house side: the curtain is already across the glass, and this is the only view where the rule is a thing you can see from the water",
@@ -28,7 +41,14 @@
    "line": 3,
    "rigs": [
     "roomCorner",
-    "houseIn"
+    "houseIn",
+    "curtainFall",
+    "curtain",
+    "houseOut",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the corner, looking along the window wall: the line is why the curtain is there at all",
@@ -40,7 +60,14 @@
    "rigs": [
     "harbourWide",
     "waterline",
-    "nightWall"
+    "nightWall",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "quayRun",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "what comes up the harbour has to be shown as an absence: the wall of lamps with nothing lit out on the water",
@@ -52,7 +79,16 @@
    "rigs": [
     "houseOut",
     "townFront",
-    "harbourLow"
+    "harbourLow",
+    "nightWall",
+    "houseIn",
+    "roomCorner",
+    "boyEye",
+    "curtainFall",
+    "glassMark",
+    "printClose",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the houses that are still watching are the houses with a light on, so the camera goes along them",
@@ -63,7 +99,14 @@
    "line": 6,
    "rigs": [
     "curtain",
-    "roomCorner"
+    "roomCorner",
+    "curtainOpen",
+    "houseIn",
+    "houseOut",
+    "boyEye",
+    "curtainFall",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "her hands, not her face: the line is about the doing of it, and she does it without hurrying",
@@ -74,7 +117,14 @@
    "line": 7,
    "rigs": [
     "curtainOpen",
-    "curtainFall"
+    "curtainFall",
+    "curtain",
+    "glassMark",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "printClose"
    ],
    "set": "built",
    "reason": "closer on the same cloth as she says the rule, because the rule is what her hands are doing",
@@ -85,7 +135,14 @@
    "line": 8,
    "rigs": [
     "boyEye",
-    "glassMark"
+    "glassMark",
+    "curtainOpen",
+    "printClose",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "curtainFall",
+    "curtain"
    ],
    "set": "built",
    "reason": "a child's eye height at the glass: the line is the winter he was eleven and looked",
@@ -97,7 +154,14 @@
    "rigs": [
     "quayRun",
     "waterline",
-    "boatLine"
+    "boatLine",
+    "nightWall",
+    "harbourWide",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "the thing that comes in is heard before it is seen: the eye a hand above the water beside a hull, where a boat with no lamp would have to be",
@@ -108,7 +172,14 @@
    "line": 10,
    "rigs": [
     "curtainOpen",
-    "glassMark"
+    "glassMark",
+    "boyEye",
+    "printClose",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "curtainFall",
+    "curtain"
    ],
    "set": "built",
    "reason": "the hand's width is a measurement, so it is a close shot of a hand at the cloth and nothing else",
@@ -120,7 +191,14 @@
    "rigs": [
     "quayMedium",
     "nightWall",
-    "boatLine"
+    "boatLine",
+    "quayLamp",
+    "harbourWide",
+    "figureTest",
+    "quayRun",
+    "waterline",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "the boat at the quay with nothing burning on it, seen at the distance the boy sees it from the window",
@@ -131,7 +209,15 @@
    "line": 12,
    "rigs": [
     "figureTest",
-    "quayMedium"
+    "quayMedium",
+    "quayLamp",
+    "nightWall",
+    "harbourWide",
+    "boatLine",
+    "quayRun",
+    "waterline",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "the man on the stones facing the window: the one shot in the film where a person is where nobody should be",
@@ -142,7 +228,14 @@
    "line": 13,
    "rigs": [
     "curtainFall",
-    "curtain"
+    "curtain",
+    "roomCorner",
+    "houseIn",
+    "houseOut",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "close and high on the cloth: the line is letting it fall",
@@ -153,7 +246,14 @@
    "line": 14,
    "rigs": [
     "houseOut",
-    "printClose"
+    "printClose",
+    "glassMark",
+    "curtain",
+    "houseIn",
+    "roomCorner",
+    "boyEye",
+    "curtainFall",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "morning, from the harbour side: the mark is on the outside of the glass and can only be seen from out here",
@@ -164,7 +264,14 @@
    "line": 15,
    "rigs": [
     "printClose",
-    "glassMark"
+    "glassMark",
+    "houseOut",
+    "boyEye",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the palm itself, fingers together, on the pane in the morning light",
@@ -175,7 +282,14 @@
    "line": 16,
    "rigs": [
     "glassMark",
-    "printClose"
+    "printClose",
+    "boyEye",
+    "houseOut",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not",
@@ -186,7 +300,14 @@
    "line": 17,
    "rigs": [
     "curtain",
-    "roomCorner"
+    "roomCorner",
+    "curtainOpen",
+    "curtainFall",
+    "houseIn",
+    "houseOut",
+    "boyEye",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "she cleans the window and does not ask: the camera that reads her is the side camera at the glass, and the back-of-the-room camera put her back to us in a closed dark room",
@@ -197,7 +318,15 @@
    "line": 18,
    "rigs": [
     "townFront",
-    "harbourLow"
+    "harbourLow",
+    "nightWall",
+    "quayRun",
+    "harbourWide",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "waterline"
    ],
    "set": "built",
    "reason": "the sister has gone up the coast, so the town is the shot, not a person",
@@ -208,7 +337,14 @@
    "line": 19,
    "rigs": [
     "houseIn",
-    "houseOut"
+    "houseOut",
+    "curtainFall",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "years later and the house is his: the same window from the water, and the pull is the years",
@@ -219,7 +355,14 @@
    "line": 20,
    "rigs": [
     "curtain",
-    "curtainOpen"
+    "curtainOpen",
+    "curtainFall",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "he draws it every evening now, and the camera is where it was for his mother",
@@ -231,7 +374,14 @@
    "rigs": [
     "quayLamp",
     "quayRun",
-    "boatLine"
+    "boatLine",
+    "waterline",
+    "harbourWide",
+    "quayMedium",
+    "figureTest",
+    "nightWall",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "out with a lamp to check the mooring: low over the water with the lamp in frame",
@@ -242,7 +392,14 @@
    "line": 22,
    "rigs": [
     "printClose",
-    "glassMark"
+    "glassMark",
+    "houseOut",
+    "boyEye",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "two marks on the glass, and this is the first time the film shows both of them",
@@ -253,7 +410,14 @@
    "line": 23,
    "rigs": [
     "glassMark",
-    "printClose"
+    "printClose",
+    "boyEye",
+    "houseOut",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "one at a child's height, one at his: the glass from outside is the only place both heights read",
@@ -264,7 +428,14 @@
    "line": 24,
    "rigs": [
     "glassMark",
-    "houseOut"
+    "houseOut",
+    "printClose",
+    "curtain",
+    "houseIn",
+    "roomCorner",
+    "boyEye",
+    "curtainFall",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the sister he always blamed is in his hands at the cloth, not in a shot of her",
@@ -275,7 +446,14 @@
    "line": 25,
    "rigs": [
     "boyEye",
-    "glassMark"
+    "glassMark",
+    "printClose",
+    "curtainOpen",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "curtainFall",
+    "curtain"
    ],
    "set": "built",
    "reason": "she was taller than that when she left, so the quay and the boats that did leave carry the line",
@@ -286,7 +464,14 @@
    "line": 26,
    "rigs": [
     "glassMark",
-    "boyEye"
+    "boyEye",
+    "printClose",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the glass at the height his hand reached: the line is the mark being at the height he was",
@@ -298,7 +483,13 @@
    "rigs": [
     "printClose",
     "glassMark",
-    "houseIn"
+    "houseIn",
+    "roomCorner",
+    "houseOut",
+    "boyEye",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "it has been keeping a record: the harbour says nothing, and the absence is the answer",
@@ -309,7 +500,14 @@
    "line": 28,
    "rigs": [
     "houseIn",
-    "houseOut"
+    "houseOut",
+    "curtainFall",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved",
@@ -320,7 +518,14 @@
    "line": 29,
    "rigs": [
     "glassMark",
-    "printClose"
+    "printClose",
+    "boyEye",
+    "houseOut",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "it marks him every year at the height he is: the figure on the stones again, closer",
@@ -331,7 +536,14 @@
    "line": 30,
    "rigs": [
     "houseIn",
-    "curtainFall"
+    "curtainFall",
+    "curtain",
+    "roomCorner",
+    "houseOut",
+    "boyEye",
+    "glassMark",
+    "printClose",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the back of the room, the whole window: the line is what the curtain was never for",
@@ -342,7 +554,14 @@
    "line": 31,
    "rigs": [
     "curtainOpen",
-    "curtain"
+    "curtain",
+    "curtainFall",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "the house was not on the list: the open glass, which is the only time the film lets the harbour in",
@@ -353,7 +572,14 @@
    "line": 32,
    "rigs": [
     "curtain",
-    "houseIn"
+    "houseIn",
+    "curtainOpen",
+    "curtainFall",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose"
    ],
    "set": "built",
    "reason": "he has not looked for thirty years, and his hand at the cloth is the whole of that",
@@ -364,7 +590,14 @@
    "line": 33,
    "rigs": [
     "printClose",
-    "glassMark"
+    "glassMark",
+    "houseOut",
+    "boyEye",
+    "houseIn",
+    "roomCorner",
+    "curtainFall",
+    "curtain",
+    "curtainOpen"
    ],
    "set": "built",
    "reason": "the last line, close to the pane where the mark is: the print, the salt film and the dark room behind it",
@@ -375,7 +608,17 @@
    "line": 34,
    "rigs": [
     "harbourWide",
-    "printClose"
+    "printClose",
+    "houseOut",
+    "nightWall",
+    "boatLine",
+    "quayLamp",
+    "quayMedium",
+    "figureTest",
+    "quayRun",
+    "waterline",
+    "townFront",
+    "harbourLow"
    ],
    "set": "built",
    "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it",
