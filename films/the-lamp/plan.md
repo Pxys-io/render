@@ -59,3 +59,11 @@ curtainDark state written for another film, where the curtain had to stay a lit 
 - NEXT RUN: author THE LAMP's own night look rather than inheriting THE CURTAIN's. Target, stated so it
   can be measured: in the same shot, ?lamp=out under 60 mean with the window as the only source, and
   ?lamp=lit between 95 and 115. Then the five states get a still each and are judged.
+- Tried making the window fill daylight-only (18% at night) on the theory that it was the last owner:
+  measured 99.0 before and 99.0 after, no change at all. The fill is not visible in a night state, so it
+  was never the owner and the change is reverted rather than kept. What is left carrying the room at 99
+  is the environment at its 35% floor and the door and quay lamps; the pale curtain fills half the frame
+  and it is lit by the environment, not by any point light.
+- That is the shape of the job for next run: the environment floor is the owner, so either the floor goes
+  lower at night (and the room is genuinely dark except the window) or the shot is built so the lamp is
+  the thing in frame rather than the curtain.

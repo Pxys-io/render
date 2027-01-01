@@ -1767,6 +1767,7 @@ function renderAt(t) {
   if (window.FOGWALL) window.FOGWALL.visible = fogShot;
   // the room's light is a state as well: daylight at the table in the mornings, the fire at night
   const rstate = (sh && sh.state) || '';
+  window.__ROOM_STATE = rstate;
   if (window.LAMP_LIGHT) window.LAMP_BASE(window.ROOM_LAMP_INTENSITY(rstate));
   if (window.WINDOW_FILL) window.WINDOW_FILL.visible = /^day/.test(rstate);
   if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
