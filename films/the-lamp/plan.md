@@ -78,3 +78,19 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   picture plan in script.md, and then the night look authored against a shot that is actually in the
   film. The lamp states, the single owner and the warm fills tied to it are all in place and measured;
   they are waiting for a shot that belongs to this film.
+
+## 01 Jan 07:00 the room goes out - the owner was the curtain fill
+- Probed every light on the frame instead of guessing again: at that shot the strongest lights were the
+  harbour's street spot (58) and the harbour lantern fill (45), both outside the room, and the room's own
+  curtainFill at 14 - the light that keeps the pale cloth from being a black sheet. That was the owner.
+- Tied it to the lamp state, and with the lamp out the frame measured 2.8 mean against 112.5 lit: black.
+  Every warm light in the room belonged to the lamp, so nothing was left. The room needed what it has
+  instead of a lamp - the harbour through the glass - so the cold window fill is now on at night at a low
+  value and off by day.
+- Measured on the same shot, same camera, only the state changed: lit 117.8 mean, out 19.8. Looked at the
+  out frame: the room is dark, the cloth is black, the wall and floor hold a faint cold light and the
+  figure is a silhouette with a lit face. It reads as the lamp being out, and the room is still legible.
+- Four owners found and tied in, in this order: the lamp light, the warm fills (bounce, character, glass),
+  the sky ambient and the environment intensity, and finally the curtain fill, which was the one that
+  mattered. Each was measured on its own still; three of them moved the picture by 1-4 levels and the
+  fourth moved it by 90.

@@ -1040,6 +1040,19 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // dark at all. At 0.35 the out state measured 99 mean against 112 lit - the pale curtain filling
     // half the frame is lit by the sky, not by any lamp. The floor is 0.12 now: dark, not black.
     if ('environmentIntensity' in scene) scene.environmentIntensity = 0.12 + 0.88 * f;
+    // AND THE CURTAIN FILL, which is the light that actually makes this frame: at 14 it puts the pale
+    // cloth across half the picture, and it stayed on with the lamp out because nothing tied it to the
+    // state. This is the fourth owner found and the first one big enough to change the picture.
+    if (window.CURTAIN_FILL) window.CURTAIN_FILL.intensity = 14.0 * f;
+    // WITH THE LAMP OUT THE ROOM WAS BLACK - mean 2.8 against 112.5 lit - because every warm light in
+    // it belonged to the lamp. What should be left is the harbour through the glass: the cold window
+    // fill, on at a low value at night, not the daylight fill it was built as. It is not tied to the
+    // lamp because it is not the lamp: it is what the room has instead of one.
+    if (window.WINDOW_FILL) {
+      const day = /^day/.test(window.__ROOM_STATE || '');
+      window.WINDOW_FILL.visible = !day;
+      window.WINDOW_FILL.intensity = day ? 13.0 : (2.2 + 4.0 * (1 - f));
+    }
     if (window.LAMP_GLOW) {
       const g = window.__LAMP_FACTOR * (LAMP_STATES[window.__LAMP_STATE] || LAMP_STATES.lit).glow / LAMP_STATES.lit.glow;
       window.LAMP_GLOW.visible = g > 0;
