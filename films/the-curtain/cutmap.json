@@ -1,5 +1,5 @@
 {
- "note": "Which rig carries which narration line, and why. THE CURTAIN is one room and one window, so the cut alternates the room, the cloth and the harbour rather than travelling: thirteen distinct views, and no rig comes back inside twelve seconds except where the return is the argument (lines 6 and 20 are the same camera on purpose, mother then son).",
+ "note": "Which rig carries which narration line, and why. THE CURTAIN is one room and one window, so the cut alternates the room, the cloth and the harbour rather than travelling: thirteen distinct views, and no rig comes back inside twelve seconds except where the return is the argument (lines 6 and 20 are the same camera on purpose, mother then son). 01 Jan: waterline and quayRun retired. They are the only two rigs preflight has ever caught drawing nothing, five times across two builds, on harbour lines as well as room ones.",
  "lines": [
   {
    "line": 1,
@@ -56,18 +56,16 @@
    "line": 4,
    "rigs": [
     "harbourWide",
-    "waterline",
     "nightWall",
     "boatLine",
     "quayLamp",
     "quayMedium",
     "figureTest",
-    "quayRun",
     "townFront",
     "harbourLow"
    ],
    "set": "built",
-   "reason": "what comes up the harbour has to be shown as an absence: the wall of lamps with nothing lit out on the water",
+   "reason": "what comes up the harbour has to be shown as an absence: the wall of lamps with nothing lit out on the water waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "pan",
    "ownRigs": true
   },
@@ -141,8 +139,6 @@
   {
    "line": 9,
    "rigs": [
-    "quayRun",
-    "waterline",
     "boatLine",
     "nightWall",
     "harbourWide",
@@ -153,7 +149,7 @@
     "harbourLow"
    ],
    "set": "built",
-   "reason": "the thing that comes in is heard before it is seen: the eye a hand above the water beside a hull, where a boat with no lamp would have to be",
+   "reason": "the thing that comes in is heard before it is seen: the eye a hand above the water beside a hull, where a boat with no lamp would have to be waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -182,13 +178,11 @@
     "quayLamp",
     "harbourWide",
     "figureTest",
-    "quayRun",
-    "waterline",
     "townFront",
     "harbourLow"
    ],
    "set": "built",
-   "reason": "the boat at the quay with nothing burning on it, seen at the distance the boy sees it from the window",
+   "reason": "the boat at the quay with nothing burning on it, seen at the distance the boy sees it from the window waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -201,13 +195,11 @@
     "nightWall",
     "harbourWide",
     "boatLine",
-    "quayRun",
-    "waterline",
     "townFront",
     "harbourLow"
    ],
    "set": "built",
-   "reason": "the man on the stones facing the window: the one shot in the film where a person is where nobody should be",
+   "reason": "the man on the stones facing the window: the one shot in the film where a person is where nobody should be waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -298,8 +290,6 @@
    "line": 18,
    "rigs": [
     "boatLine",
-    "quayRun",
-    "waterline",
     "harbourWide",
     "townFront",
     "harbourLow",
@@ -309,7 +299,7 @@
     "figureTest"
    ],
    "set": "built",
-   "reason": "the sister has gone up the coast, so the town is the shot, not a person",
+   "reason": "the sister has gone up the coast, so the town is the shot, not a person waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -350,9 +340,7 @@
    "line": 21,
    "rigs": [
     "quayLamp",
-    "quayRun",
     "boatLine",
-    "waterline",
     "harbourWide",
     "quayMedium",
     "figureTest",
@@ -361,7 +349,7 @@
     "harbourLow"
    ],
    "set": "built",
-   "reason": "out with a lamp to check the mooring: low over the water with the lamp in frame",
+   "reason": "out with a lamp to check the mooring: low over the water with the lamp in frame waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -472,7 +460,6 @@
    "rigs": [
     "harbourWide",
     "boatLine",
-    "waterline",
     "harbourLow",
     "houseIn",
     "houseOut",
@@ -483,7 +470,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
+   "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s). waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "push",
    "ownRigs": true
   },
@@ -579,13 +566,11 @@
     "quayLamp",
     "quayMedium",
     "figureTest",
-    "quayRun",
-    "waterline",
     "townFront",
     "harbourLow"
    ],
    "set": "built",
-   "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
+   "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s). waterline and quayRun taken out: preflight measures them at mean 7.7-10.1 out of 255 on the harbour lines they were on (run 53073676829, shots at 12.60, 29.50, 31.80, 72.88 and 88.28 s). A camera that draws nothing is not a camera.",
    "move": "pan",
    "ownRigs": true
   }
