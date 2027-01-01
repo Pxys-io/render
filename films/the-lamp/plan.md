@@ -359,3 +359,25 @@ thing to solve on this piece, and it is not solved by moving the camera.
 
 **Also mine to fix**: a second identical lamp stands on the shelf as dressing. Remove it unless main
 wants it.
+
+## The rim, the seam, the level - and the tin has no mouth (01 Jan, after main's 15:00)
+
+Built: a rolled rim (torus on the tin's own radius, read from the placed bbox) and a pressed seam ring
+below it, both bare metal, metalness 0.95 roughness 0.34, so they sit on the tin's radius rather than
+wider than it. The second oil lamp is off the shelf - one lamp in the room now, the story lamp.
+
+The level draws nothing. Measured: the oil disc's colour was changed from 0x3b2a13 to 0x5c451d and
+its roughness from 0.10 to 0.16, a change that would move a visible surface's pixels, and the frame
+mean and sd are identical to the decimal (92.8 / 53.9 both times). The disc contributes no pixels, so
+the kit's tin body has a closed top face and there is no mouth to look into. The lid mesh
+(`button-tin_1`) is hidden, but the body's own top face stays, which is why every earlier frame read
+as a closed drum. Main's item one assumed an open tin; it is not open, and the level cannot exist in
+the picture until the body's top face comes off the geometry or the tin is replaced.
+
+Framing: raising the camera to see over the rim puts the table's near edge and the floor in the bottom
+third (measured on three attempts at 2.56, 2.62 and 2.80 above a 2.36 table). The tin is 0.06 m tall
+with a 0.23 m mouth, so a sight line about 10 degrees above the rim is needed, and from outside the
+table that angle always brings the near edge into frame. The framing that keeps the tin a supporting
+object and shows the top is not found yet.
+
+Current rig: tinClose p 1.30/2.62/8.35 look 2.45/2.36/9.70 fov 40.

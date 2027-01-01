@@ -985,7 +985,10 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     scene.add(O); return O;
   };
   if (ASSETS.shelf) place(ASSETS.shelf, H.x + 1.55, z1 - 0.16, Math.PI, 1.75, H.floorY);
-  if (ASSETS.oillamp) place(ASSETS.oillamp, H.x + 1.35, z1 - 0.30, 0.2, 0.34, H.floorY + 0.86);
+  // TWO LAMPS IN A STORY ABOUT ONE LAMP is a fault (main, 01 Jan 15:00): the kit's oil lamp used to be
+  // dressed onto the shelf as well as standing on the table. It is off the shelf now. The one on the
+  // table, below, is the film's subject and the only lamp in the room.
+  // if (ASSETS.oillamp) place(ASSETS.oillamp, H.x + 1.35, z1 - 0.30, 0.2, 0.34, H.floorY + 0.86);
   const lampAt = new THREE.Vector3(tableAt.x, tableTop, tableAt.z);
   if (ASSETS.lantern) {
     const L = ASSETS.lantern.clone(true);
@@ -1316,7 +1319,7 @@ const RIGS = [
   // It stands at 2.62, 2.39, 9.92 on the table, 0.23 m across.
   // PULLED BACK. At 0.6 m and fov 30 the tin filled the frame with the inside of its own lid - a pale
   // disc at mean 193, blown. From 1.35 m the tin sits on the wood with the lamp behind it.
-  { name: 'tinClose',    subj: 'tin',   p: [ 1.10, 2.46,  8.05], look: [ 2.45, 2.50,  9.70], fov: 46, room: true },
+  { name: 'tinClose',    subj: 'tin',   p: [ 1.30, 2.62,  8.35], look: [ 2.45, 2.36,  9.70], fov: 40, room: true },
   // THE WOOD ITSELF, LOOKING DOWN. Line 9 is the mark the spilled oil left; there is no decal in the
   // kit, so this camera is the table surface and the spill has to be built into it.
   { name: 'markClose',   subj: 'table', p: [ 2.30, 3.05, 10.15], look: [ 2.25, 2.38,  9.55], fov: 40, room: true },
@@ -1650,6 +1653,31 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   const wb = new THREE.Box3().setFromObject(m);
   const cx = (wb.min.x + wb.max.x) / 2, cz = (wb.min.z + wb.max.z) / 2;
   TIN_PAPERS = new THREE.Group(); TIN_PAPERS.visible = false; scene.add(TIN_PAPERS);
+
+  // THE RIM, THE SEAM AND THE LEVEL (main, 01 Jan 14:55 and 15:00). The kit's tin is a bare cylinder:
+  // no rolled rim, no seam where the lid sits, and a closed dark top, so the oil level could not exist
+  // in the picture. Geometry on a kit piece, which main asked for by name and which overrides the
+  // no-hand-modelled rule for this piece. The failure mode to avoid is a ring wider than the tin - the
+  // first attempt drew as a saucer - so every ring here sits on the tin's own radius, read from the
+  // bbox of the placed tin rather than guessed.
+  {
+    const rad = (wb.max.x - wb.min.x) / 2;
+    const metal = new THREE.MeshStandardMaterial({ color: 0x9b948a, metalness: 0.95, roughness: 0.34,
+                                                   envMapIntensity: 1.0 });
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(rad - 0.0025, 0.0055, 10, 44), metal);
+    rim.rotation.x = Math.PI / 2; rim.position.set(cx, wb.max.y - 0.0015, cz);
+    rim.castShadow = true; scene.add(rim); TIN_MESHES.push(rim);
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(rad - 0.0035, 0.0022, 8, 44), metal);
+    seam.rotation.x = Math.PI / 2; seam.position.set(cx, wb.max.y - 0.016, cz);
+    scene.add(seam); TIN_MESHES.push(seam);
+    // the level: a surface with its own edge and its own highlight, which is the state the line needs
+    const oil = new THREE.Mesh(new THREE.CircleGeometry(rad - 0.010, 44),
+      new THREE.MeshStandardMaterial({ color: 0x5c451d, roughness: 0.16, metalness: 0.0,
+                                       envMapIntensity: 1.4 }));
+    oil.rotation.x = -Math.PI / 2; oil.position.set(cx, wb.max.y - 0.011, cz);
+    scene.add(oil); TIN_MESHES.push(oil);
+    window.OIL_LEVEL = oil; window.TIN_RIM = rim;
+  }
   // from a camera at the rim the inside of the tin is not the read, and a slip placed inside it was
   // landing on the deck instead. The shot is the tin in profile with one slip standing proud. So the
   // inside poses are gone and the proud slip is the only paper in the shot.
