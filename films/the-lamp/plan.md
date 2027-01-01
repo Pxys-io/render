@@ -296,3 +296,13 @@ the ivory button discs stay hidden. The tin is in the picture for the first time
 
 Its material reads very dark - an open tin with a dark well - and that judgement is finally being made
 on pixels rather than on a picture the tin was never in. Nothing about the material has been changed.
+
+### First judgement on the tin, now that it draws: line 3
+
+Rendered at line 3's midpoint (9.20 s), half size, the page's own rig. The tin fills the lower half of
+the frame and reads as a pale grey plastic tub: too close, too big for a table object, and the wrong
+surface for a painted oil tin. That is the first judgement about this object made on pixels, and it
+fails. Two separate faults, in this order: the framing (a table shot that puts a 16 cm tin across half
+the frame) and the surface (pale, flat, no paint).
+
+The material is untouched and the framing is untouched. Both are the next thing after the gates.

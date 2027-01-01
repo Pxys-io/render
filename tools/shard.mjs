@@ -94,6 +94,26 @@ if (cmd === 'slice') {
   run('penetration', 'node', ['tools/penetration.mjs', cfg.TIMELINE, cfg.PAGE, '0.01', '--from', s0, '--to', s1]);
 
   man.done = Object.values(man.gates).every((g) => g.ok) && Object.keys(man.frames).length === to - from;
+
+  // FRAMES DO NOT CROSS BOXES. A slice encodes its own segment to a finished mp4 with the film's
+  // encoder settings and that file is what travels; the manifest carries its size and hash so the
+  // collector can verify it without the frames. No audio here - the mix is muxed once at the end.
+  if (man.done) {
+    const seg = path.join(out, 'segment.mp4');
+    const n = to - from;
+    try {
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(cfg.FPS),
+        '-start_number', String(from), '-i', path.join(out, 'frames', 'f_%05d.png'),
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
+        '-frames:v', String(n), seg], { stdio: 'inherit' });
+      const bytes = fs.statSync(seg).size;
+      man.segment = { file: 'segment.mp4', frames: n, from, to, bytes, sha256: sha(seg) };
+      console.log(`  segment: ${(bytes / 1e6).toFixed(1)} MB for ${n} frames, ${(bytes / n / 1e3).toFixed(1)} kB a frame`);
+    } catch (e) {
+      man.segment = { error: String(e.message) };
+      man.done = false;
+    }
+  }
   writeJson(manFile, man);
   console.log(`slice ${idx}: ${man.done ? 'complete' : 'INCOMPLETE'} (${Object.keys(man.frames).length}/${to - from} frames)`);
   process.exit(man.done ? 0 : 1);
@@ -145,4 +165,43 @@ if (cmd === 'assemble') {
     console.error('verify_mp4 refused this file. The frames and the manifest are intact; the encode is what failed.');
     process.exit(1);
   }
+}
+
+
+// node tools/shard.mjs collect --film <slug> --out <mp4> <slice dir> [<slice dir> ...]
+// Takes the segments the slices uploaded, checks every one against its manifest, and joins them in
+// frame order with a stream copy, then muxes the film's own mix. No frames are needed here.
+if (cmd === 'collect') {
+  const slug = arg('film');
+  const cfg = filmCfg(slug);
+  const outMp4 = arg('out');
+  const dirs = argv.slice(argv.indexOf('--out') + 2).filter((a) => !a.startsWith('--'));
+  const segs = dirs.map((d) => {
+    const dir = path.resolve(ROOT, d);
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    if (!m.done || !m.segment || m.segment.error) throw new Error(`slice ${m.slice} has no usable segment`);
+    const f = path.join(dir, m.segment.file);
+    if (!fs.existsSync(f)) throw new Error(`slice ${m.slice}: ${m.segment.file} is missing`);
+    if (sha(f) !== m.segment.sha256) throw new Error(`slice ${m.slice}: the segment does not match its manifest hash`);
+    return { m, f };
+  }).sort((a, b) => a.m.from - b.m.from);
+  let expect = 0, bytes = 0;
+  for (const { m } of segs) {
+    if (m.from !== expect) throw new Error(`gap in the cut: expected a slice starting at ${expect}, got ${m.from}`);
+    expect = m.to; bytes += m.segment.bytes;
+  }
+  if (expect !== segs[0].m.total) throw new Error(`the segments cover ${expect} frames, the film is ${segs[0].m.total}`);
+  console.log(`${segs.length} segments verified, ${(bytes / 1e6).toFixed(1)} MB of picture`);
+  const list = path.join(path.dirname(segs[0].f), 'concat.txt');
+  fs.writeFileSync(list, segs.map(({ f }) => `file '${f}'`).join('\n') + '\n');
+  const dur = (segs[0].m.total / cfg.FPS).toFixed(6);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list,
+    '-i', cfg.VOICE_MIX, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+    '-movflags', '+faststart', '-t', dur, outMp4], { stdio: 'inherit' });
+  console.log(`joined ${outMp4}`);
+  const starts = `films/${slug}/line_starts.json`;
+  const vArgs = ['tools/verify_mp4.mjs', outMp4, '--timeline', cfg.TIMELINE];
+  if (fs.existsSync(starts)) vArgs.push('--starts', starts);
+  try { execFileSync('node', vArgs, { stdio: 'inherit' }); console.log('collected and verified'); }
+  catch (e) { console.error('verify_mp4 refused the joined file. The segments are intact; the join is what failed.'); process.exit(1); }
 }
