@@ -82,7 +82,7 @@ export function mannequinCfg(cfg) {
     torsoW: 0.85, limbT: 1.0, headS: 1.4,
     x: 0, z: 0, rotY: 0, height: cfg.height || 1.75,
     hat: 'none', hatColor: '#2f3b4a', hatAccent: '#e8e2d4',
-    mouthShape: 'serious', browShape: 'none', noseShape: 'none'
+    mouthShape: 'serious', browShape: 'arched', noseShape: 'button'   // a face with nothing on it is a mask: measured on THE CURTAIN at 62 s, browShape and noseShape were both 'none' and the head read as a pale patch
   };
 }
 
