@@ -432,3 +432,16 @@ opacity 1, transparent false, emissive 0xffb45a at 3.2, tone mapping off. Render
 flame at the chimney**. So the tin's fix does not transfer - the flame is not suppressed by the loader
 root the way the tin was. What has not been measured yet is where that mesh's world position actually
 is and how big it is; that is the next measurement, not another guess at material.
+
+## The flame measured (01 Jan 15:10)
+
+One measurement pass, as main timeboxed it. The flame mesh after the reparent: world position
+2.10/2.36/9.47, which is the lamp's **foot, inside the brass base** - the kit puts the flame at the
+base, not at the burner. Everything else was fine: world scale 0.424, 16 vertices, 24 indices, position
+and uv and normal present, a double-sided MeshPhysicalMaterial at opacity 1 with a map.
+
+So the fault was the position, and only the position. Lifted 0.21 m to the burner (the difference
+between the mesh's world y before the reparent, 2.57, and after, 2.36). Rendered again: still no flame
+visible, and the frame mean and sd are identical (160 / 43). The chimney draws as a solid polished tube
+in this render, so the flame at its base is inside an opaque tube. That is the next thing to look at -
+either the chimney is glass and the glass material is wrong, or the flame belongs in front of it.

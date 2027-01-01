@@ -1041,6 +1041,14 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
           flame.material.needsUpdate = true;
           window.FLAME_OPACITY = flame.material.opacity;
         }
+        // MEASURED (01 Jan 15:10): after the reparent the flame sat at world 2.10/2.36/9.47 - the lamp's
+        // foot, inside the brass base - where nothing can be seen of it. Its geometry is fine (16 verts,
+        // 24 indices, position/uv/normal), its scale is fine (0.424), its material is a double-sided
+        // MeshPhysicalMaterial at opacity 1 with a map. The only thing wrong was where it was: the kit
+        // puts the flame at the base, and a lamp of this kind burns at the burner under the chimney. The
+        // 0.21 m lift is the difference between the two, measured from the mesh's own position before
+        // the reparent (world y 2.57) and after (2.36).
+        flame.position.y += 0.21;
         flame.userData.wantVisible = true;
         window.FLAME_MESH = flame;
       }
