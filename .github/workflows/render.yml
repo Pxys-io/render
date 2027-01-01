@@ -119,7 +119,11 @@ jobs:
     # anyway. It now runs alone, before the shards exist, so nothing is competing with it for the
     # machine, and frames waits on it, so a shot that draws nothing stops the render instead of
     # costing four hours of shards first.
-    timeout-minutes: 5
+    # FIVE MINUTES WAS TOO SHORT AND IT COST A RENDER. Run 53064757635: preflight started 00:52:58,
+    # timed out at 00:58:14, the run went to "cancelled" with it, and compose never started even
+    # though all 37 frame shards succeeded. A job timeout that cancels the film is worse than a slow
+    # check, so the budget is now longer than the shards themselves.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
