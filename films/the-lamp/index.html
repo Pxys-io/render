@@ -986,6 +986,19 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     L.position.set(lampAt.x, lampAt.y - bb2.min.y, lampAt.z);
     scene.add(L);
   }
+  // THE FILM'S SUBJECT HAS TO BE IN THE FILM. The lamp on this table was a point light and a glow
+  // sprite with no object under them: a camera aimed at it rendered the wall and the wood and no lamp.
+  // The kit's oil lamp goes on the table, scaled to a table lamp, and the light sits above its chimney.
+  if (ASSETS.oillamp) {
+    const TL2 = ASSETS.oillamp.clone(true);
+    const b1 = new THREE.Box3().setFromObject(TL2), sz1 = b1.getSize(new THREE.Vector3());
+    TL2.scale.multiplyScalar(0.34 / Math.max(sz1.x, sz1.y, sz1.z));
+    const b2 = new THREE.Box3().setFromObject(TL2);
+    TL2.position.set(lampAt.x, lampAt.y - b2.min.y, lampAt.z);
+    TL2.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    scene.add(TL2);
+    window.TABLE_LAMP = TL2;
+  }
   const lampLight = new THREE.PointLight(0xffb066, 14.0, 9.0, 1.6);
   lampLight.position.set(lampAt.x, lampAt.y + 0.28, lampAt.z);
   scene.add(lampLight);
@@ -1039,7 +1052,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // THE ENVIRONMENT IS THE LAST OWNER, so its floor is the one that decides whether the room can go
     // dark at all. At 0.35 the out state measured 99 mean against 112 lit - the pale curtain filling
     // half the frame is lit by the sky, not by any lamp. The floor is 0.12 now: dark, not black.
-    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.12 + 0.88 * f;
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.12 + 0.48 * f;
     // AND THE CURTAIN FILL, which is the light that actually makes this frame: at 14 it puts the pale
     // cloth across half the picture, and it stayed on with the lamp out because nothing tied it to the
     // state. This is the fourth owner found and the first one big enough to change the picture.
@@ -1284,6 +1297,11 @@ window.buildSunkenTown = buildSunkenTown;
 
 // ---------------------------------------------------------------- the rigs
 const RIGS = [
+  // THE LAMP ITSELF. Every other camera in this page looks at the window or the table; the film's
+  // subject is the lamp standing on the table, so it gets its own: the lamp at 2.10, 2.64, 9.47 and the
+  // table top at about 2.45, shot from the door side with the window behind it.
+  { name: 'lampOnTable', subj: 'lamp',  p: [ 2.10, 2.92, 10.95], look: [ 2.10, 2.62,  9.47], fov: 34, room: true },
+  { name: 'lampClose',   subj: 'lamp',  p: [ 1.55, 2.80, 10.25], look: [ 2.10, 2.58,  9.47], fov: 30, room: true },
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
@@ -2031,7 +2049,7 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // harness - and the second copy put 14 on any state it did not recognise, which is why the dark state
 // measured the same as the night state: my value was set and then overwritten. Both call this now.
 window.ROOM_LAMP_INTENSITY = (st) => /^day/.test(st) ? 2.5 : (st === 'fire' ? 5.0
-  : (/^curtainDark/.test(st) ? 3.4 : 14.0));
+  : (/^curtainDark/.test(st) ? 3.4 : 2.5));
 
 function applyCurtainDark() {
   applyState('night');

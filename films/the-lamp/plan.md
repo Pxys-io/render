@@ -120,3 +120,15 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   Set the tabletop's envMapIntensity and the lamp's intensity together, one at a time, until the opening
   frame lands around 100-120 with no pixel at 255; then the lamp has to be IN the frame for lines 1-2,
   which means a camera that sees the lamp and the table edge together rather than the table alone.
+- THE FILM HAD NO LAMP. The camera aimed at the lamp rendered the wall, the glow and the wood and no
+  object: the lamp on that table was a point light and a glow sprite with nothing under them. The kit's
+  oil lamp now stands on the table at 0.34 scale with the light above its chimney, and the frame reads:
+  brass base, floral ceramic body, glass chimney, the curtain behind it. Two new rigs, lampOnTable and
+  lampClose, and lines 1, 2 and 26 draw them.
+- The blowout took four measurements to find: lamp base 14 -> 7 -> 2.5 and the environment ceiling 1.0 ->
+  0.6, which took the opening frame from 163.6 to 121.5 mean with the wood reading as wood. The remaining
+  clipped pixels are the near edge of the table under the lamp, not the whole surface.
+- Rebuilt after the rigs: 59 shots, 120.08 s, 0 same-rig pairs inside 12 s, lamp states declared
+  (lit 34, low 12, sooted 3, out 8, clean 2), shot 1 on lampOnTable.
+- NOT DONE YET, in order: judge all 28 lines with a still each (only the opening frame has been judged),
+  master voice_mix.wav from the take, write render.json, then the cut gate and the presence gate in CI.

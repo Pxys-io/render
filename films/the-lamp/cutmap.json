@@ -4,6 +4,8 @@
   {
    "line": 1,
    "rigs": [
+    "lampOnTable",
+    "lampClose",
     "roomLamp",
     "tableTop",
     "doorway",
@@ -19,6 +21,8 @@
   {
    "line": 2,
    "rigs": [
+    "lampClose",
+    "lampOnTable",
     "tableTop",
     "roomLamp",
     "kitchenClose",
@@ -379,6 +383,8 @@
   {
    "line": 26,
    "rigs": [
+    "lampOnTable",
+    "lampClose",
     "roomLamp",
     "tableTop",
     "kitchenClose",
