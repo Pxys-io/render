@@ -628,7 +628,8 @@ const peopleReady = (() => {
 })();
 
 // ---------------------------------------------------------------- light
-scene.add(new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30));
+window.SKY_AMBIENT = new THREE.HemisphereLight(0x4a6b93, 0x1b1512, 0.30);
+scene.add(window.SKY_AMBIENT);
 // the last of the day is behind the camera's left, so the town face keeps a little of it: without
 // this the brick row is a silhouette and reads as untextured boxes again
 const townFill = new THREE.DirectionalLight(0x9fb6d4, 1.15);
@@ -1022,6 +1023,20 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   window.__LAMP_STATE = 'lit';
   window.LAMP_APPLY = () => {
     if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.__LAMP_BASE * window.__LAMP_FACTOR;
+    // THE WARM FILLS BELONG TO THE LAMP. At night the lamp is the room's light, so the bounce, the
+    // character fill and the glass fill go down with it - otherwise "the lamp is out" is six levels
+    // dimmer and nothing else, which is what the still measured before this.
+    const f = window.__LAMP_FACTOR;
+    if (window.LAMP_BOUNCE) window.LAMP_BOUNCE.intensity = 2.6 * f;
+    if (window.CHAR_FILL) window.CHAR_FILL.intensity = 7.5 * f;
+    if (window.GLASS_FILL) window.GLASS_FILL.intensity = 6.0 * f;
+    // THE SKY IS NOT THE LAMP, BUT MOST OF THE ROOM'S AMBIENT AT NIGHT IS LAMP BOUNCE. It dims with the
+    // lamp to a floor of 35% - the harbour light through the window does not go out with the wick.
+    if (window.SKY_AMBIENT) window.SKY_AMBIENT.intensity = 0.30 * (0.35 + 0.65 * f);
+    // AND THE SKY ITSELF. The room is lit mostly by the prefiltered sky in scene.environment, which no
+    // point light can outvote: measured, dropping the hemisphere moved the out state from 96.4 to 96.2.
+    // The environment goes down with the lamp to the same 35% floor.
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.35 + 0.65 * f;
     if (window.LAMP_GLOW) {
       const g = window.__LAMP_FACTOR * (LAMP_STATES[window.__LAMP_STATE] || LAMP_STATES.lit).glow / LAMP_STATES.lit.glow;
       window.LAMP_GLOW.visible = g > 0;
@@ -1042,6 +1057,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   { const q = new URLSearchParams(location.search).get('lamp'); if (q) window.LAMP_STATE(q); }
   // a low warm bounce off the floor so the far wall is a room and not a void
   const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
+  window.LAMP_BOUNCE = bounce;   // a warm fill with the same owner as the lamp
   bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
 
   // THE FOG's room pair. The father is the shared module's one entry and he is seated at the table;
@@ -1889,6 +1905,10 @@ function renderAt(t) {
     if (g.visible && cam.position.distanceTo(g.getWorldPosition(_gp)) < 2.5) g.visible = false;
   }
   cam.updateProjectionMatrix();
+  // THE LAMP HAS THE LAST WORD. The state pass runs earlier in this function and several lights are
+  // set there; applying the lamp state here, immediately before the draw, is what stops it being
+  // overwritten by whoever ran last.
+  if (window.LAMP_APPLY) window.LAMP_APPLY();
   renderer.render(scene, cam);
   return rig.name;
 }

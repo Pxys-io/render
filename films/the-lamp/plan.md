@@ -44,3 +44,18 @@
   fills have to be driven by the lamp state too - each with one owner - and the cold harbour light left to
   carry the window. Then lit / low / out / sooted / clean get a still each in the same shot, and the still
   is what decides whether the state exists.
+
+## 01 Jan 06:54 tying the fills in, measured one at a time
+Same shot, ?lamp=out against ?lamp=lit, mean brightness of the frame:
+- lamp light only tied to the state: out 100.5 (lit 106.0) - the room does not go out
+- bounce, character fill and glass fill tied to the state, applied last before the draw: out 96.4
+- the hemisphere light dimmed with the lamp to a 35% floor: out 96.2 - the sky was not what lit the room
+- scene.environmentIntensity dimmed with the lamp to the same floor: out 92.8 (lit 112.5)
+So each owner I found is worth 2-4 levels and the room is still nowhere near dark. What is left carrying
+it is the window fill and the door and quay lamps, and behind them the fact that this shot is a
+curtainDark state written for another film, where the curtain had to stay a lit sheet.
+- The lesson, for the third time in this page: a state is only real when the picture says so, and tying
+  one light at a time is the only way to find out which light is actually making the picture.
+- NEXT RUN: author THE LAMP's own night look rather than inheriting THE CURTAIN's. Target, stated so it
+  can be measured: in the same shot, ?lamp=out under 60 mean with the window as the only source, and
+  ?lamp=lit between 95 and 115. Then the five states get a still each and are judged.
