@@ -255,3 +255,23 @@ takes `bedSide`.
 
 Still open: the hand at the tin, the lamp falloff curve (the tin test), line 13, the head, and the
 28-line re-judge.
+
+## 01 Jan, the tin: it is not the light
+
+Main's call was that the lever is the lamp's falloff curve. Measured, and it is not.
+
+- The lamp is at 2.10/2.64/9.47 and the tin at 2.62/2.39/9.92: 0.73 m apart, light decay 1.6, so the
+  tin takes about 2.8 units of the 1.7 intensity - more than a surface a metre away gets. Distance
+  falloff is not starving it, and turning the curve down would make it darker, not better.
+- Same framing, lamp out vs lamp lit: mean 39 vs 92. The lamp is putting 53 levels on that corner.
+- The tin is present, at the right place, and visible: mesh and both parents read visible, material
+  opaque, colourWrite true, depthTest true, no map, 160 triangles, world scale 0.08.
+- A plain red box placed at the tin's exact world position DRAWS. The tin's own geometry drawn in a
+  plain green basic material at the same spot DRAWS.
+- Switching the tin off (?notin=1) leaves the frame byte-identical (md5 e7a6fd... both times).
+
+So the mesh is in the right place, its geometry is sound, and it contributes no pixels. The fault is
+in how that mesh draws, not in the light, the distance, the material colour or the falloff curve.
+Diagnostic hooks in the page: ?notin, ?tinlift, ?tinraw, ?tinside, ?tinprobe, ?tinswap. Next: why a
+MeshStandardMaterial mesh with a sound geometry and a valid transform is skipped at draw time when
+the same geometry in a basic material at the same world position is not.

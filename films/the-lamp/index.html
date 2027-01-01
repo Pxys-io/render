@@ -1892,6 +1892,40 @@ function renderAt(t) {
   // THE TIN IS SET DRESSING IN THIS FILM, not a shot flag: it stands on the table through the whole
   // picture, because the oil comes out of it and goes back into it. Only its light is per-shot.
   if (TIN) TIN.visible = true;
+  // MEASUREMENT HOOK: ?notin=1 switches the tin off after the shot has switched it on, so the same
+  // frame can be rendered with and without it and the two images compared. If they are identical the
+  // tin is drawing nothing, whatever its visible flag says.
+  if (P.get('notin') && TIN) TIN.visible = false;
+  // and ?tinlift=1 lifts it a metre and triples it, so the same frame says whether the mesh draws at
+  // all or whether the placement is what hides it
+  if (P.get('tinlift') && TIN) { TIN.position.y += 1.0; TIN.scale.multiplyScalar(3); }
+  // ?tinraw=1 drops the geometry's material groups. A mesh with groups pointing at material indices
+  // the mesh does not have draws nothing, and raycasting still finds it, which is the exact shape of
+  // this fault: present to the measurement, absent from the picture.
+  // ?tinprobe=1 puts a plain red box where the tin says it is: if the box shows, the spot is visible
+  // and the tin's own mesh is what fails to draw; if the box does not show, the spot is occluded.
+  // ?tinside=1 draws the tin's faces from both sides. If it appears, the mesh's winding is inverted
+  // (a mirrored transform somewhere) and every face has been culled as a back face.
+  // ?tinswap=1 draws the tin's own geometry in a plain red basic material at the tin's own place: if
+  // that shows, the geometry is sound and the fault is in the tin's material or its visibility; if it
+  // does not, the geometry itself is what will not draw.
+  if (P.get('tinswap') && TIN && !window.__TINSWAP) {
+    const wp = new THREE.Vector3(); TIN.getWorldPosition(wp);
+    let src = null; TIN.traverse(o => { if (!src && o.isMesh) src = o; });
+    const sw = new THREE.Mesh(src.geometry, new THREE.MeshBasicMaterial({ color: 0x00ff00, side: THREE.DoubleSide }));
+    sw.position.copy(wp); sw.scale.copy(src.getWorldScale(new THREE.Vector3())); scene.add(sw); window.__TINSWAP = sw;
+    const pa = src.geometry.attributes.position; let nan = 0;
+    for (let i = 0; i < pa.count; i++) if (!isFinite(pa.getX(i)) || !isFinite(pa.getY(i)) || !isFinite(pa.getZ(i))) nan++;
+    console.log('TINSWAP verts ' + pa.count + ' nan ' + nan + ' at ' + wp.x.toFixed(2) + ',' + wp.y.toFixed(2) + ',' + wp.z.toFixed(2));
+  }
+  if (P.get('tinside') && TIN) TIN.traverse(o => { if (o.isMesh && o.material) { o.material.side = THREE.DoubleSide; o.material.needsUpdate = true; } });
+  if (P.get('tinprobe') && TIN && !window.__TINPROBE) {
+    const wp = new THREE.Vector3(); TIN.getWorldPosition(wp);
+    const bx = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.25, 0.25), new THREE.MeshBasicMaterial({ color: 0xff0000 }));
+    bx.position.copy(wp); scene.add(bx); window.__TINPROBE = bx;
+    console.log('TINPROBE at ' + wp.x.toFixed(2) + ',' + wp.y.toFixed(2) + ',' + wp.z.toFixed(2));
+  }
+  if (P.get('tinraw') && TIN) TIN.traverse(o => { if (o.isMesh && o.geometry) { o.geometry.clearGroups(); o.material.needsUpdate = true; } });
   if (TIN_PAPERS) TIN_PAPERS.visible = tinShot;
   if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
   // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
