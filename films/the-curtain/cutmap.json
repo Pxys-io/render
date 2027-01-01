@@ -10,12 +10,10 @@
     "houseIn",
     "houseOut",
     "roomCorner",
-    "boyEye",
-    "glassMark",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "the rule is about the harbour as a whole, so the first shot is the whole harbour at dusk with the last boat coming in",
+   "reason": "the rule is about the harbour as a whole, so the first shot is the whole harbour at dusk with the last boat coming in no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -28,12 +26,10 @@
     "roomCorner",
     "houseOut",
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the same harbour from the house side: the curtain is already across the glass, and this is the only view where the rule is a thing you can see from the water",
+   "reason": "the same harbour from the house side: the curtain is already across the glass, and this is the only view where the rule is a thing you can see from the water no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   },
@@ -49,12 +45,10 @@
     "curtainFall",
     "curtain",
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the corner, looking along the window wall: the line is why the curtain is there at all",
+   "reason": "the corner, looking along the window wall: the line is why the curtain is there at all no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -88,13 +82,11 @@
     "roomCorner",
     "boyEye",
     "curtainFall",
-    "glassMark",
-    "printClose",
     "curtain",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the houses that are still watching are the houses with a light on, so the camera goes along them",
+   "reason": "the houses that are still watching are the houses with a light on, so the camera goes along them no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   },
@@ -107,12 +99,10 @@
     "houseIn",
     "houseOut",
     "boyEye",
-    "curtainFall",
-    "glassMark",
-    "printClose"
+    "curtainFall"
    ],
    "set": "built",
-   "reason": "her hands, not her face: the line is about the doing of it, and she does it without hurrying",
+   "reason": "her hands, not her face: the line is about the doing of it, and she does it without hurrying no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -122,15 +112,13 @@
     "curtainOpen",
     "curtainFall",
     "curtain",
-    "glassMark",
     "houseIn",
     "houseOut",
     "roomCorner",
-    "boyEye",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "closer on the same cloth as she says the rule, because the rule is what her hands are doing",
+   "reason": "closer on the same cloth as she says the rule, because the rule is what her hands are doing no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -138,9 +126,7 @@
    "line": 8,
    "rigs": [
     "boyEye",
-    "glassMark",
     "curtainOpen",
-    "printClose",
     "houseIn",
     "houseOut",
     "roomCorner",
@@ -148,7 +134,7 @@
     "curtain"
    ],
    "set": "built",
-   "reason": "a child's eye height at the glass: the line is the winter he was eleven and looked",
+   "reason": "a child's eye height at the glass: the line is the winter he was eleven and looked no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -175,9 +161,7 @@
    "line": 10,
    "rigs": [
     "curtainOpen",
-    "glassMark",
     "boyEye",
-    "printClose",
     "houseIn",
     "houseOut",
     "roomCorner",
@@ -185,7 +169,7 @@
     "curtain"
    ],
    "set": "built",
-   "reason": "the hand's width is a measurement, so it is a close shot of a hand at the cloth and nothing else",
+   "reason": "the hand's width is a measurement, so it is a close shot of a hand at the cloth and nothing else no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -236,12 +220,10 @@
     "houseIn",
     "houseOut",
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "close and high on the cloth: the line is letting it fall",
+   "reason": "close and high on the cloth: the line is letting it fall no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pull",
    "ownRigs": true
   },
@@ -284,8 +266,6 @@
   {
    "line": 16,
    "rigs": [
-    "glassMark",
-    "printClose",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -294,7 +274,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not boyEye taken out: it measured 9.5 against printClose 10.2 s earlier (gate 4c73b29).",
+   "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not boyEye taken out: it measured 9.5 against printClose 10.2 s earlier (gate 4c73b29). the two pane cameras are off this line: line 15 already shoots the pane at 53.6 s, and one pane shot every twelve seconds is the rule the gate enforces.",
    "move": "pan",
    "ownRigs": true
   },
@@ -307,12 +287,10 @@
     "curtainFall",
     "houseIn",
     "houseOut",
-    "boyEye",
-    "glassMark",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "she cleans the window and does not ask: the camera that reads her is the side camera at the glass, and the back-of-the-room camera put her back to us in a closed dark room",
+   "reason": "she cleans the window and does not ask: the camera that reads her is the side camera at the glass, and the back-of-the-room camera put her back to us in a closed dark room no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   },
@@ -340,18 +318,16 @@
    "rigs": [
     "houseOut",
     "harbourWide",
-    "printClose",
     "nightWall",
     "houseIn",
     "curtainFall",
     "roomCorner",
     "boyEye",
-    "glassMark",
     "curtain",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "years later and the house is his: the same window from the water, and the pull is the years",
+   "reason": "years later and the house is his: the same window from the water, and the pull is the years no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pull",
    "ownRigs": true
   },
@@ -363,12 +339,10 @@
     "curtainFall",
     "houseOut",
     "roomCorner",
-    "boyEye",
-    "glassMark",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "he draws it every evening now, and the camera is where it was for his mother houseIn taken out: it measured 7.3 against roomCorner 3.2 s later (gate 4c73b29).",
+   "reason": "he draws it every evening now, and the camera is where it was for his mother houseIn taken out: it measured 7.3 against roomCorner 3.2 s later (gate 4c73b29). no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -430,9 +404,7 @@
   {
    "line": 24,
    "rigs": [
-    "glassMark",
     "houseOut",
-    "printClose",
     "curtain",
     "houseIn",
     "roomCorner",
@@ -441,7 +413,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the sister he always blamed is in his hands at the cloth, not in a shot of her",
+   "reason": "the sister he always blamed is in his hands at the cloth, not in a shot of her no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -449,8 +421,6 @@
    "line": 25,
    "rigs": [
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtainOpen",
     "houseIn",
     "houseOut",
@@ -459,7 +429,7 @@
     "curtain"
    ],
    "set": "built",
-   "reason": "she was taller than that when she left, so the quay and the boats that did leave carry the line",
+   "reason": "she was taller than that when she left, so the quay and the boats that did leave carry the line no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   },
@@ -484,8 +454,6 @@
   {
    "line": 27,
    "rigs": [
-    "printClose",
-    "glassMark",
     "houseIn",
     "roomCorner",
     "houseOut",
@@ -495,7 +463,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "it has been keeping a record: the harbour says nothing, and the absence is the answer",
+   "reason": "it has been keeping a record: the harbour says nothing, and the absence is the answer no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   },
@@ -511,21 +479,17 @@
     "curtainFall",
     "roomCorner",
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtain",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved",
+   "reason": "it has never tried to come in, and the moored hulls are the proof of what has and has not moved no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
   {
    "line": 29,
    "rigs": [
-    "glassMark",
-    "printClose",
     "boyEye",
     "houseOut",
     "houseIn",
@@ -535,7 +499,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "it marks him every year at the height he is: the figure on the stones again, closer",
+   "reason": "it marks him every year at the height he is: the figure on the stones again, closer no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -548,12 +512,10 @@
     "roomCorner",
     "houseOut",
     "boyEye",
-    "glassMark",
-    "printClose",
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the back of the room, the whole window: the line is what the curtain was never for",
+   "reason": "the back of the room, the whole window: the line is what the curtain was never for no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pull",
    "ownRigs": true
   },
@@ -566,12 +528,10 @@
     "houseIn",
     "houseOut",
     "roomCorner",
-    "boyEye",
-    "glassMark",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "the house was not on the list: the open glass, which is the only time the film lets the harbour in",
+   "reason": "the house was not on the list: the open glass, which is the only time the film lets the harbour in no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -584,12 +544,10 @@
     "curtainFall",
     "houseOut",
     "roomCorner",
-    "boyEye",
-    "glassMark",
-    "printClose"
+    "boyEye"
    ],
    "set": "built",
-   "reason": "he has not looked for thirty years, and his hand at the cloth is the whole of that",
+   "reason": "he has not looked for thirty years, and his hand at the cloth is the whole of that no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "push",
    "ownRigs": true
   },
@@ -615,7 +573,6 @@
    "line": 34,
    "rigs": [
     "harbourWide",
-    "printClose",
     "houseOut",
     "nightWall",
     "boatLine",
@@ -628,7 +585,7 @@
     "harbourLow"
    ],
    "set": "built",
-   "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it",
+   "reason": "he has stopped telling himself it is the window, so the film ends on the harbour that has been doing it no pane camera: the close-up of the pane belongs to the lines about the marks, and two pane shots inside twelve seconds are one picture (gate: 9.5 at 10.2 s, 7.3 at 3.2 s).",
    "move": "pan",
    "ownRigs": true
   }

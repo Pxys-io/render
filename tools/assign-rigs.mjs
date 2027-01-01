@@ -28,6 +28,11 @@ const FAMILY = {
   townFront: 'harbour', harbourLow: 'harbour',
   roomLamp: 'lamp', roomChair: 'chair', roomFloor: 'floor', doorway: 'door',
 };
+// ONE PANE, ONE PICTURE. glassMark and printClose are two cameras at the same window, and the gate
+// measured them against each other twice on the finished cut: 9.5 at 10.2 s and 7.3 at 3.2 s. They
+// count as the same camera for the twelve-second rule, so the second one cannot follow the first.
+const PICTURE = { glassMark: 'pane', printClose: 'pane' };
+const pic = r => PICTURE[r] || r;
 const cut = JSON.parse(fs.readFileSync(cm, 'utf8'));
 const TL = JSON.parse(fs.readFileSync(tl, 'utf8'));
 const pool = {};
@@ -39,21 +44,28 @@ for (const s of TL.shots) {
   const p = pool[s.line] || [s.rigName];   // the glass cameras are safe on any line now: glassMark stands 2 m back
   const prevFam = prev ? FAMILY[prev] : null;
   let pick = p.find(r => {
-    const l = lastUse[r];
+    const l = lastUse[pic(r)];
     return (l === undefined || s.start - l >= W) && FAMILY[r] !== prevFam;
   });
-  if (!pick) pick = p.find(r => { const l = lastUse[r]; return l === undefined || s.start - l >= W; });
-  if (!pick) pick = p.slice().sort((a, b) => (lastUse[a] ?? -1e9) - (lastUse[b] ?? -1e9))[0];
+  if (!pick) pick = p.find(r => { const l = lastUse[pic(r)]; return l === undefined || s.start - l >= W; });
+  // IF THE LINE'S OWN POOL CANNOT DO IT, THE FILM STILL CAN. Repeating a camera inside the window is
+  // the one thing the gate will not have, so the last resort is any rig in the film whose picture is
+  // the oldest, family change first - not the nearest repeat. Measured before this change: 19 pairs.
+  if (!pick) pick = names.filter(r => (lastUse[pic(r)] === undefined || s.start - lastUse[pic(r)] >= W) && FAMILY[r] !== prevFam)
+    .sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
+  if (!pick) pick = names.filter(r => lastUse[pic(r)] === undefined || s.start - lastUse[pic(r)] >= W)
+    .sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
+  if (!pick) pick = p.slice().sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
   s.rigName = pick;
   s.rig = names.indexOf(pick);
-  lastUse[pick] = s.start; prev = pick;
+  lastUse[pic(pick)] = s.start; prev = pick;
   used.push({ rig: pick, start: s.start, end: s.end });
 }
 fs.writeFileSync(tl, JSON.stringify(TL, null, 1));
 let bad = 0;
 for (let i = 0; i < used.length; i++) for (let j = i + 1; j < used.length; j++) {
   if (used[j].start - used[i].start > W) break;
-  if (used[i].rig === used[j].rig) bad++;
+  if (pic(used[i].rig) === pic(used[j].rig)) bad++;
 }
 console.log('assign-rigs: ' + used.length + ' shots, window ' + W + 's, same-rig pairs inside it: ' + bad);
 process.exitCode = bad ? 3 : 0;
