@@ -220,3 +220,10 @@ do not fake a hand from boxes.
   test that cannot lie - render the tin alone against a grey card with every light in the room off, and
   compare against the same frame with only the lamp on; (3) build the door opening, the bed frame and the
   hand pose, as named reusable pieces in the kit.
+
+## 01 Jan 09:58 line 5 moved, and it is half fixed
+Line 5 now draws houseOut - the house from the quay at night with the lit window - instead of the bare
+curtain. Judged: mean 54, and it reads as a dark harbour side with one window lit. It is not yet the
+harbour THROUGH the glass, which is what the line is about: that needs a camera inside the room looking
+out with the cloth drawn back, and the cloth state is THE CURTAIN's machinery, not this film's. Written
+down as the remaining half of line 5.
