@@ -26,6 +26,7 @@ const FAMILY = {
   harbourWide: 'harbour', boatLine: 'harbour', quayLamp: 'harbour', quayMedium: 'harbour',
   figureTest: 'harbour', nightWall: 'harbour', quayRun: 'harbour', waterline: 'harbour',
   townFront: 'harbour', harbourLow: 'harbour',
+  roomLamp: 'lamp', roomChair: 'chair', roomFloor: 'floor', doorway: 'door',
 };
 const cut = JSON.parse(fs.readFileSync(cm, 'utf8'));
 const TL = JSON.parse(fs.readFileSync(tl, 'utf8'));

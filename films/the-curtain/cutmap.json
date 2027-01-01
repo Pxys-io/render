@@ -40,11 +40,14 @@
   {
    "line": 3,
    "rigs": [
+    "townFront",
+    "harbourLow",
+    "nightWall",
+    "houseOut",
     "roomCorner",
     "houseIn",
     "curtainFall",
     "curtain",
-    "houseOut",
     "boyEye",
     "glassMark",
     "printClose",
@@ -317,16 +320,16 @@
   {
    "line": 18,
    "rigs": [
+    "boatLine",
+    "quayRun",
+    "waterline",
+    "harbourWide",
     "townFront",
     "harbourLow",
     "nightWall",
-    "quayRun",
-    "harbourWide",
-    "boatLine",
     "quayLamp",
     "quayMedium",
-    "figureTest",
-    "waterline"
+    "figureTest"
    ],
    "set": "built",
    "reason": "the sister has gone up the coast, so the town is the shot, not a person",
@@ -336,13 +339,15 @@
   {
    "line": 19,
    "rigs": [
-    "houseIn",
     "houseOut",
+    "harbourWide",
+    "printClose",
+    "nightWall",
+    "houseIn",
     "curtainFall",
     "roomCorner",
     "boyEye",
     "glassMark",
-    "printClose",
     "curtain",
     "curtainOpen"
    ],
@@ -499,6 +504,10 @@
   {
    "line": 28,
    "rigs": [
+    "harbourWide",
+    "boatLine",
+    "waterline",
+    "harbourLow",
     "houseIn",
     "houseOut",
     "curtainFall",

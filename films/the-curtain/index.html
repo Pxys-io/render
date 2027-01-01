@@ -1089,7 +1089,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // put an undeclared figure in the frame - the exact thing the presence gate cannot see, because it
     // checks the members a shot declares. She stands beyond the table's far end, out of this camera.
     const declaresNobody = shot && Array.isArray(shot.cast) && shot.cast.length === 0;
-    if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|window)/.test(n)) {
+    if (declaresNobody && /^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|roomLamp|roomChair|roomFloor|doorway|window)/.test(n)) {
       // clear of the right wall: at 4.30 her own box reached x 4.79 and the wall's slab starts at 4.40, and
       // the penetration gate measured 0.096 m of her inside it at 69.13 s
       standAt(mum, 3.68, 10.80, Math.PI);
@@ -1104,7 +1104,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // THE GLASS IS WHERE THE MOTHER STANDS. She was standing at x 2.85, z 9.05, which is inside the
     // table's top (x 0.80-3.40, z 8.15-9.95), and the gate named it: mum:torso, 0.07. She is at the
     // window now, in the 0.45 m between the pane and the table's front edge, facing the harbour.
-    if (/^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|window)/.test(n)) {
+    if (/^(curtain|curtainOpen|houseOut|houseIn|roomCorner|boyEye|curtainFall|glassMark|roomLamp|roomChair|roomFloor|doorway|window)/.test(n)) {
       // THREE-QUARTER, NOT SQUARE ON. Measured at t24: square on, the camera sat 2.6 m behind her back,
       // her head is 0.42 m wide on a 1.77 m body, and the coat and the hair are both dark, so the whole
       // figure read as one black mass against the pane. Turned 40 degrees she has a lit cheek and a
@@ -1227,6 +1227,16 @@ const RIGS = [
   // above the sill, and a camera centred on the window at fov 32 missed it entirely (t131 was two grey
   // panes and a mullion, mean 82.9)
   { name: 'printClose',  subj: 'window', p: [ 2.28, 2.86,  6.55], look: [ 2.20, 2.98,  7.85], fov: 34 },
+  // THE ROOM HAS ONE SUBJECT - a cloth across one window - and twenty-six lines to fill. Cameras alone
+  // cannot make those shots different: the picture gate measured 7.3 between houseIn and roomCorner 3.2 s
+  // apart, two views of the same wall. These four look at different things in the same room: the lamp, the
+  // empty chair, the boards, the doorway. All four are kit and set that already exist.
+  // the first framing was inside the tabletop: at y 2.42 with the boards at 2.38-2.45 the frame was the
+  // lit wood and nothing else (mean 161, max 255). Up and back, with the lamp between the lens and the wall
+  { name: 'roomLamp',    subj: 'lamp',   p: [ 1.25, 2.78, 10.55], look: [ 2.05, 2.45,  9.35], fov: 32, room: true },
+  { name: 'roomChair',   subj: 'chair',  p: [ 2.95, 2.52, 10.95], look: [ 1.55, 2.20,  9.05], fov: 40, room: true },
+  { name: 'roomFloor',   subj: 'floor',  p: [ 2.40, 1.78, 10.95], look: [ 2.40, 2.62,  7.95], fov: 46, room: true },
+  { name: 'doorway',     subj: 'door',   p: [ 3.95, 2.35, 11.20], look: [ 1.90, 2.40,  8.20], fov: 44, room: true },
   // FOUR MORE ROOM CAMERAS, because five lines had one picture. `houseIn` carried lines 3, 8, 13, 26 and
   // 30 with the same state, the same glass and nobody in the room, and two of those stills measured the
   // same mean and sd to the decimal. The room is x 0.40..4.40, z 7.85..11.35, floor 1.60, and the window
