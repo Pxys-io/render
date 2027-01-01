@@ -2174,10 +2174,9 @@
    "start": 7.069,
    "end": 9.212,
    "dur": 2.143,
-   "rig": 6,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
-    "tinInsert",
     "tableTop",
     "kitchenClose",
     "houseIn",
@@ -2186,7 +2185,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "tinInsert",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2202,10 +2201,9 @@
    "start": 9.212,
    "end": 11.354,
    "dur": 2.142,
-   "rig": 3,
-   "rigName": "tinInsert",
+   "rig": 2,
+   "rigName": "tableTop",
    "own": [
-    "tinInsert",
     "tableTop",
     "kitchenClose",
     "houseIn",
@@ -2214,13 +2212,13 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "kitchenClose",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0,
    "state": null,
-   "fov": 36,
+   "fov": 51,
    "lampState": "lit",
    "cast": []
   },
@@ -2230,11 +2228,10 @@
    "start": 11.354,
    "end": 12.916,
    "dur": 1.563,
-   "rig": 8,
+   "rig": 6,
    "rigName": "roomCorner",
    "own": [
     "kitchenClose",
-    "tinInsert",
     "roomLamp",
     "houseIn",
     "roomCorner",
@@ -2258,11 +2255,10 @@
    "start": 12.916,
    "end": 14.479,
    "dur": 1.563,
-   "rig": 4,
+   "rig": 3,
    "rigName": "kitchenClose",
    "own": [
     "kitchenClose",
-    "tinInsert",
     "roomLamp",
     "houseIn",
     "roomCorner",
@@ -2270,13 +2266,13 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0,
+   "push": -0.6,
    "state": null,
-   "fov": 51,
+   "fov": 36,
    "lampState": "lit",
    "cast": []
   },
@@ -2326,7 +2322,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "roomCorner",
+   "subject": "roomChair",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2454,7 +2450,7 @@
    "start": 27.285,
    "end": 29.144,
    "dur": 1.858,
-   "rig": 4,
+   "rig": 3,
    "rigName": "kitchenClose",
    "own": [
     "roomFloor",
@@ -2466,7 +2462,7 @@
     "roomChair",
     "doorway"
    ],
-   "subject": "roomChair",
+   "subject": "doorway",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2482,7 +2478,7 @@
    "start": 29.144,
    "end": 31.002,
    "dur": 1.858,
-   "rig": 6,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
     "roomFloor",
@@ -2494,7 +2490,7 @@
     "roomChair",
     "doorway"
    ],
-   "subject": "doorway",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2510,7 +2506,7 @@
    "start": 31.002,
    "end": 32.695,
    "dur": 1.693,
-   "rig": 12,
+   "rig": 8,
    "rigName": "roomChair",
    "own": [
     "roomFloor",
@@ -2522,13 +2518,13 @@
     "kitchenClose",
     "doorway"
    ],
-   "subject": "kitchenClose",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0.6,
+   "push": 0,
    "state": null,
-   "fov": 44,
+   "fov": 59,
    "lampState": "lit",
    "cast": []
   },
@@ -2538,7 +2534,7 @@
    "start": 32.695,
    "end": 34.388,
    "dur": 1.693,
-   "rig": 8,
+   "rig": 6,
    "rigName": "roomCorner",
    "own": [
     "roomFloor",
@@ -2594,7 +2590,7 @@
    "start": 35.916,
    "end": 37.445,
    "dur": 1.529,
-   "rig": 14,
+   "rig": 13,
    "rigName": "curtain",
    "own": [
     "houseIn",
@@ -2606,13 +2602,13 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0,
+   "push": -0.6,
    "state": null,
-   "fov": 51,
+   "fov": 36,
    "lampState": "lit",
    "cast": []
   },
@@ -2634,7 +2630,7 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "roomCorner",
+   "subject": "roomChair",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2678,7 +2674,7 @@
    "start": 41.15,
    "end": 43.454,
    "dur": 2.304,
-   "rig": 13,
+   "rig": 12,
    "rigName": "doorway",
    "own": [
     "doorway",
@@ -2706,7 +2702,7 @@
    "start": 43.454,
    "end": 45.758,
    "dur": 2.304,
-   "rig": 15,
+   "rig": 14,
    "rigName": "quayMedium",
    "own": [
     "doorway",
@@ -2734,7 +2730,7 @@
    "start": 45.758,
    "end": 48.257,
    "dur": 2.499,
-   "rig": 6,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
     "boatLine",
@@ -2762,7 +2758,7 @@
    "start": 48.257,
    "end": 50.756,
    "dur": 2.499,
-   "rig": 17,
+   "rig": 16,
    "rigName": "boatLine",
    "own": [
     "boatLine",
@@ -2802,7 +2798,7 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "roomChair",
+   "subject": "doorway",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2818,7 +2814,7 @@
    "start": 52.825,
    "end": 54.894,
    "dur": 2.07,
-   "rig": 16,
+   "rig": 15,
    "rigName": "quayLamp",
    "own": [
     "doorway",
@@ -2830,7 +2826,7 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "doorway",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2847,9 +2843,8 @@
    "end": 57.841,
    "dur": 2.947,
    "rig": 3,
-   "rigName": "tinInsert",
+   "rigName": "kitchenClose",
    "own": [
-    "tinInsert",
     "kitchenClose",
     "tableTop",
     "houseIn",
@@ -2858,7 +2853,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "tinInsert",
+   "subject": "roomFloor",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2877,7 +2872,6 @@
    "rig": 11,
    "rigName": "roomFloor",
    "own": [
-    "tinInsert",
     "roomFloor",
     "tableTop",
     "houseIn",
@@ -2886,13 +2880,13 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "roomFloor",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0,
    "state": null,
-   "fov": 36,
+   "fov": 51,
    "lampState": "lit",
    "cast": []
   },
@@ -2905,7 +2899,6 @@
    "rig": 2,
    "rigName": "tableTop",
    "own": [
-    "tinInsert",
     "roomFloor",
     "tableTop",
     "houseIn",
@@ -2914,7 +2907,7 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "kitchenClose",
+   "subject": "roomLamp",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2930,7 +2923,7 @@
    "start": 62.641,
    "end": 64.281,
    "dur": 1.64,
-   "rig": 6,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
     "houseIn",
@@ -2942,7 +2935,7 @@
     "roomChair",
     "doorway"
    ],
-   "subject": "roomLamp",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -2970,13 +2963,13 @@
     "roomChair",
     "doorway"
    ],
-   "subject": "houseIn",
+   "subject": "roomChair",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0,
+   "push": 0.6,
    "state": null,
-   "fov": 59,
+   "fov": 44,
    "lampState": "lit",
    "cast": []
   },
@@ -2986,7 +2979,7 @@
    "start": 65.922,
    "end": 68.338,
    "dur": 2.416,
-   "rig": 8,
+   "rig": 6,
    "rigName": "roomCorner",
    "own": [
     "houseIn",
@@ -3014,7 +3007,7 @@
    "start": 68.338,
    "end": 70.755,
    "dur": 2.416,
-   "rig": 4,
+   "rig": 3,
    "rigName": "kitchenClose",
    "own": [
     "houseIn",
@@ -3026,7 +3019,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "roomCorner",
+   "subject": "tableTop",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3042,7 +3035,7 @@
    "start": 70.756,
    "end": 72.859,
    "dur": 2.103,
-   "rig": 12,
+   "rig": 8,
    "rigName": "roomChair",
    "own": [
     "roomChair",
@@ -3054,7 +3047,7 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "tableTop",
+   "subject": "doorway",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3082,7 +3075,7 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "roomChair",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3154,7 +3147,7 @@
    "start": 79.701,
    "end": 81.481,
    "dur": 1.78,
-   "rig": 8,
+   "rig": 6,
    "rigName": "roomCorner",
    "own": [
     "roomChair",
@@ -3166,13 +3159,13 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "doorway",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0,
    "state": null,
-   "fov": 36,
+   "fov": 51,
    "lampState": "low",
    "cast": []
   },
@@ -3182,7 +3175,7 @@
    "start": 81.481,
    "end": 83.26,
    "dur": 1.78,
-   "rig": 4,
+   "rig": 3,
    "rigName": "kitchenClose",
    "own": [
     "roomChair",
@@ -3194,7 +3187,7 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "kitchenClose",
+   "subject": "roomLamp",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3210,7 +3203,7 @@
    "start": 83.26,
    "end": 85.04,
    "dur": 1.78,
-   "rig": 12,
+   "rig": 8,
    "rigName": "roomChair",
    "own": [
     "roomChair",
@@ -3222,7 +3215,7 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "roomLamp",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3238,10 +3231,9 @@
    "start": 85.04,
    "end": 86.8,
    "dur": 1.76,
-   "rig": 3,
-   "rigName": "tinInsert",
+   "rig": 2,
+   "rigName": "tableTop",
    "own": [
-    "tinInsert",
     "tableTop",
     "roomFloor",
     "houseIn",
@@ -3250,7 +3242,7 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "tinInsert",
+   "subject": "roomChair",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3269,7 +3261,6 @@
    "rig": 11,
    "rigName": "roomFloor",
    "own": [
-    "tinInsert",
     "tableTop",
     "roomFloor",
     "houseIn",
@@ -3278,13 +3269,13 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "houseIn",
+   "subject": "tableTop",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0,
+   "push": -0.6,
    "state": null,
-   "fov": 51,
+   "fov": 36,
    "lampState": "low",
    "cast": []
   },
@@ -3294,10 +3285,9 @@
    "start": 88.559,
    "end": 90.319,
    "dur": 1.76,
-   "rig": 2,
-   "rigName": "tableTop",
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "tinInsert",
     "tableTop",
     "roomFloor",
     "houseIn",
@@ -3306,7 +3296,7 @@
     "kitchenClose",
     "roomChair"
    ],
-   "subject": "roomCorner",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3322,7 +3312,7 @@
    "start": 90.319,
    "end": 92.376,
    "dur": 2.057,
-   "rig": 19,
+   "rig": 18,
    "rigName": "glassMark",
    "own": [
     "kitchenClose",
@@ -3351,7 +3341,7 @@
    "end": 94.433,
    "dur": 2.057,
    "rig": 6,
-   "rigName": "houseIn",
+   "rigName": "roomCorner",
    "own": [
     "kitchenClose",
     "tableTop",
@@ -3362,7 +3352,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "tableTop",
+   "subject": "roomFloor",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3378,7 +3368,7 @@
    "start": 94.433,
    "end": 96.144,
    "dur": 1.711,
-   "rig": 4,
+   "rig": 3,
    "rigName": "kitchenClose",
    "own": [
     "kitchenClose",
@@ -3390,13 +3380,13 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "roomChair",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0,
    "state": null,
-   "fov": 36,
+   "fov": 51,
    "lampState": "sooted",
    "cast": []
   },
@@ -3406,8 +3396,8 @@
    "start": 96.144,
    "end": 97.856,
    "dur": 1.711,
-   "rig": 8,
-   "rigName": "roomCorner",
+   "rig": 5,
+   "rigName": "roomLamp",
    "own": [
     "kitchenClose",
     "glassMark",
@@ -3418,7 +3408,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "roomFloor",
+   "subject": "roomLamp",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3434,8 +3424,8 @@
    "start": 97.856,
    "end": 99.567,
    "dur": 1.711,
-   "rig": 5,
-   "rigName": "roomLamp",
+   "rig": 2,
+   "rigName": "tableTop",
    "own": [
     "kitchenClose",
     "glassMark",
@@ -3446,7 +3436,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "kitchenClose",
+   "subject": "roomCorner",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3462,7 +3452,7 @@
    "start": 99.567,
    "end": 102.057,
    "dur": 2.49,
-   "rig": 13,
+   "rig": 12,
    "rigName": "doorway",
    "own": [
     "houseIn",
@@ -3490,8 +3480,8 @@
    "start": 102.057,
    "end": 104.548,
    "dur": 2.49,
-   "rig": 2,
-   "rigName": "tableTop",
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
     "houseIn",
     "roomCorner",
@@ -3502,7 +3492,7 @@
     "roomChair",
     "roomFloor"
    ],
-   "subject": "roomLamp",
+   "subject": "roomChair",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3518,8 +3508,8 @@
    "start": 104.548,
    "end": 106.794,
    "dur": 2.246,
-   "rig": 6,
-   "rigName": "houseIn",
+   "rig": 8,
+   "rigName": "roomChair",
    "own": [
     "houseIn",
     "roomCorner",
@@ -3530,13 +3520,13 @@
     "roomFloor",
     "doorway"
    ],
-   "subject": "houseIn",
+   "subject": "tableTop",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": 0,
+   "push": 0.6,
    "state": null,
-   "fov": 59,
+   "fov": 44,
    "lampState": "out",
    "cast": []
   },
@@ -3576,8 +3566,8 @@
    "start": 108.469,
    "end": 110.144,
    "dur": 1.675,
-   "rig": 8,
-   "rigName": "roomCorner",
+   "rig": 5,
+   "rigName": "roomLamp",
    "own": [
     "lampOnTable",
     "lampClose",
@@ -3606,7 +3596,7 @@
    "start": 110.144,
    "end": 111.836,
    "dur": 1.692,
-   "rig": 18,
+   "rig": 17,
    "rigName": "harbourLow",
    "own": [
     "harbourLow",
@@ -3634,8 +3624,8 @@
    "start": 111.836,
    "end": 113.527,
    "dur": 1.692,
-   "rig": 5,
-   "rigName": "roomLamp",
+   "rig": 6,
+   "rigName": "roomCorner",
    "own": [
     "harbourLow",
     "nightWall",
@@ -3662,7 +3652,7 @@
    "start": 113.527,
    "end": 115.219,
    "dur": 1.692,
-   "rig": 20,
+   "rig": 19,
    "rigName": "nightWall",
    "own": [
     "harbourLow",
@@ -3690,7 +3680,7 @@
    "start": 115.219,
    "end": 117.65,
    "dur": 2.431,
-   "rig": 13,
+   "rig": 12,
    "rigName": "doorway",
    "own": [
     "harbourLow",
@@ -3702,7 +3692,7 @@
     "tableTop",
     "kitchenClose"
    ],
-   "subject": "roomCorner",
+   "subject": "kitchenClose",
    "set": "built",
    "pinned": false,
    "move": "push",
@@ -3718,7 +3708,7 @@
    "start": 117.65,
    "end": 120.081,
    "dur": 2.431,
-   "rig": 6,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
     "harbourLow",
@@ -3730,13 +3720,13 @@
     "tableTop",
     "kitchenClose"
    ],
-   "subject": "tableTop",
+   "subject": "houseIn",
    "set": "built",
    "pinned": false,
    "move": "push",
-   "push": -0.6,
+   "push": 0,
    "state": null,
-   "fov": 36,
+   "fov": 51,
    "lampState": "out",
    "cast": []
   }

@@ -1512,6 +1512,15 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   m.name = 'tin_asset';
   scene.add(m);
   TIN = m; window.TIN = m;
+  // THIS FILM'S TIN IS ON THE TABLE. The kit piece was built for THE SEVENTH BOAT and sits invisible on
+  // a quay threshold; THE LAMP's third line is "the oil came from the mainland in a tin", so the tin
+  // stands on the table beside the lamp where the filling happens.
+  { const T3 = THREE;
+    m.position.set(0, 0, 0); m.updateMatrixWorld(true);
+    const bb3 = new T3.Box3().setFromObject(m);
+    m.position.set(2.62, 2.36 - bb3.min.y, 9.92);
+    m.rotation.y = 0.7; }
+
   // the kit's inner is three white discs, which read as buttons because that is what they are. The
   // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
   // glowing. The discs come out, the slips go in.
@@ -1823,7 +1832,9 @@ function renderAt(t) {
   doorLight.visible = doorway; doorGlow.visible = doorway;
   doorLamp.visible = doorway; doorPool.visible = doorway;
   for (const pn of doorPanes) pn.visible = doorway;
-  if (TIN) TIN.visible = tinShot;
+  // THE TIN IS SET DRESSING IN THIS FILM, not a shot flag: it stands on the table through the whole
+  // picture, because the oil comes out of it and goes back into it. Only its light is per-shot.
+  if (TIN) TIN.visible = true;
   if (TIN_PAPERS) TIN_PAPERS.visible = tinShot;
   if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
   // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin

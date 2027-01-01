@@ -138,3 +138,22 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   was built from a picture plan rather than from cameras alone.
 - Cancelled that run before it rendered. The film has not been judged line by line yet and the loop is
   design-then-judge: 28 lines, one still each, is the next work. Only the opening frame has been judged.
+
+## 01 Jan 08:27 the 28 lines judged, from one still each
+Rendered every line's midpoint from the film's own renderer (28 stills at scale 0.4) and read them as a
+sheet. What passes: 1, 2, 4, 8, 10, 11, 15, 18, 19, 20, 21, 23, 24, 26, 27, 28 - the lamp is in frame
+where the line is about the lamp, the wood reads, and the dark states (24, 27, 28) are dark on purpose.
+What fails, and why:
+- 14 was a white frame: the rig tinInsert was authored to look into THE SEVENTH BOAT's tin, and this film
+  had no tin, so the lens stood inside geometry. tinInsert is out of every pool.
+- 3, 6, 12, 16, 17, 22 are the bare curtain - a flat cloth with nothing in it (line 3 measured mean 50,
+  sd 8). These are the lines main called "nothing to show", and they need pictures, not cameras: the
+  filling, the spill, the door onto the quay, the room in the dark.
+- 13 is the harbour street lamp, not the lamp in the doorway: wrong subject for "he held the lamp up".
+- 9 is the figure by the curtain where the line is about the mark on the wood.
+- 25 is too dark to read as a candle: there is no candle in any kit, so it is a named missing piece.
+- Heads are in frame on 4, 7, 9, 15, 18, 20 and they still read as dark blobs - the mannequin head build
+  item is open and those lines cannot be finished until it is.
+Fixed this run: the tin now stands on the table at 2.62, 2.39, 9.92 (0.23 m, kit piece from THE SEVENTH
+BOAT), visible through the film because the oil comes out of it and goes back in; and the blown rig is
+out of the cut. The cut is rebuilt after both: 59 shots, 120.08 s, 0 same-rig pairs inside 12 s.

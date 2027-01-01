@@ -38,7 +38,6 @@
   {
    "line": 3,
    "rigs": [
-    "tinInsert",
     "tableTop",
     "kitchenClose",
     "houseIn",
@@ -48,13 +47,12 @@
     "roomFloor"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
   },
   {
    "line": 4,
    "rigs": [
     "kitchenClose",
-    "tinInsert",
     "roomLamp",
     "houseIn",
     "roomCorner",
@@ -63,7 +61,7 @@
     "roomFloor"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
   },
   {
    "line": 5,
@@ -203,7 +201,6 @@
   {
    "line": 14,
    "rigs": [
-    "tinInsert",
     "kitchenClose",
     "tableTop",
     "houseIn",
@@ -213,12 +210,11 @@
     "roomFloor"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
   },
   {
    "line": 15,
    "rigs": [
-    "tinInsert",
     "roomFloor",
     "tableTop",
     "houseIn",
@@ -228,7 +224,7 @@
     "roomChair"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
   },
   {
    "line": 16,
@@ -308,7 +304,6 @@
   {
    "line": 21,
    "rigs": [
-    "tinInsert",
     "tableTop",
     "roomFloor",
     "houseIn",
@@ -318,7 +313,7 @@
     "roomChair"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
   },
   {
    "line": 22,
