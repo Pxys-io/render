@@ -1,0 +1,10 @@
+{
+  "page": "films/the-lamp/index.html",
+  "timeline": "films/the-lamp/timeline.json",
+  "voice_lines": "films/the-lamp/voice_mix.wav",
+  "voice_mix": "films/the-lamp/voice_mix.wav",
+  "captions": "films/the-lamp/the-lamp.ass",
+  "output": "the-lamp.mp4",
+  "caption_at": 6.0,
+  "audio": "voice"
+}
