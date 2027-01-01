@@ -1319,7 +1319,7 @@ const RIGS = [
   // It stands at 2.62, 2.39, 9.92 on the table, 0.23 m across.
   // PULLED BACK. At 0.6 m and fov 30 the tin filled the frame with the inside of its own lid - a pale
   // disc at mean 193, blown. From 1.35 m the tin sits on the wood with the lamp behind it.
-  { name: 'tinClose',    subj: 'tin',   p: [ 1.30, 2.62,  8.35], look: [ 2.45, 2.36,  9.70], fov: 40, room: true },
+  { name: 'tinClose',    subj: 'tin',   p: [ 1.95, 2.50,  9.05], look: [ 2.45, 2.40,  9.70], fov: 40, room: true },
   // THE WOOD ITSELF, LOOKING DOWN. Line 9 is the mark the spilled oil left; there is no decal in the
   // kit, so this camera is the table surface and the spill has to be built into it.
   { name: 'markClose',   subj: 'table', p: [ 2.30, 3.05, 10.15], look: [ 2.25, 2.38,  9.55], fov: 40, room: true },
@@ -1624,6 +1624,41 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
       o.material.envMapIntensity = 0.55;
       o.material.needsUpdate = true; } }); }
 
+  // TIN_OPEN, A SECOND KIT PIECE (main, 01 Jan 15:03). The closed tin stays exactly as it is for every
+  // other shot; the open one is a named variant like the door and the bed, built here from the same
+  // painted geometry with the body's top face removed and the lid left loose so it can be set down
+  // beside the tin or left on. Main's instruction: open it as a piece, not by editing the kit's own
+  // mesh. The top face is the set of triangles whose three vertices all sit at the body's local max y.
+  let TIN_OPEN = null;
+  {
+    const g = m.clone(true);
+    g.traverse(o => {
+      if (!o.isMesh || !/button-tin_0/.test(o.name || '')) return;
+      const geo = o.geometry.clone();
+      geo.computeBoundingBox();
+      const bb = geo.boundingBox, pos = geo.attributes.position, idx = geo.index;
+      const tri = idx ? idx.count / 3 : pos.count / 3;
+      const at = (t, k) => idx ? idx.getX(t * 3 + k) : t * 3 + k;
+      const keep = [];
+      for (let t = 0; t < tri; t++) {
+        const a = at(t, 0), b = at(t, 1), c = at(t, 2);
+        const allTop = [a, b, c].every(i => Math.abs(pos.getY(i) - bb.max.y) < 1e-3);
+        if (!allTop) keep.push(a, b, c);
+      }
+      const ng = new THREE.BufferGeometry();
+      const p3 = new Float32Array(keep.length * 3);
+      const u2 = geo.attributes.uv ? new Float32Array(keep.length * 2) : null;
+      keep.forEach((i, n) => { p3[n*3] = pos.getX(i); p3[n*3+1] = pos.getY(i); p3[n*3+2] = pos.getZ(i);
+        if (u2) { u2[n*2] = geo.attributes.uv.getX(i); u2[n*2+1] = geo.attributes.uv.getY(i); } });
+      ng.setAttribute('position', new THREE.BufferAttribute(p3, 3));
+      if (u2) ng.setAttribute('uv', new THREE.BufferAttribute(u2, 2));
+      ng.computeVertexNormals();
+      o.geometry = ng;
+      window.TIN_OPEN_REMOVED = tri - keep.length / 3;
+    });
+    TIN_OPEN = g; TIN_OPEN.visible = false; scene.add(TIN_OPEN); window.TIN_OPEN = TIN_OPEN;
+  }
+
   // THE BARE METAL RIM is not built yet: the first attempt (a ring on the body's box) drew as a
   // saucer wider than the tin, and an object that is wrong is worse than one that is plain.
 
@@ -1640,6 +1675,12 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     m.updateMatrixWorld(true);
     for (const o of ms) { o.userData.wantVisible = o.visible; scene.attach(o); TIN_MESHES.push(o); }
     window.TIN_MESHES = TIN_MESHES; }
+  // ?tinopen=1 shows the open piece instead of the closed one, for judging only
+  if (/[?&]tinopen=1/.test(location.search)) {
+    for (const o of TIN_MESHES) o.userData.wantVisible = false;
+    TIN_OPEN.visible = true;
+    TIN_OPEN.traverse(o => { if (o.isMesh) o.userData.wantVisible = true; });
+  }
 
   const slipMat = new THREE.MeshStandardMaterial({ color: 0xf7eed8, roughness: 0.96, side: THREE.DoubleSide });
   const slip = (w, h) => {

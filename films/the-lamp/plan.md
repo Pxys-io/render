@@ -381,3 +381,23 @@ table that angle always brings the near edge into frame. The framing that keeps 
 object and shows the top is not found yet.
 
 Current rig: tinClose p 1.30/2.62/8.35 look 2.45/2.36/9.70 fov 40.
+
+## tin_open, the second kit piece (01 Jan, after main's 15:03)
+
+Built: `TIN_OPEN`, a named variant of the closed tin - the same painted geometry with the body's top
+face removed (every triangle whose three vertices sit at the body's local max y) and the lid left as a
+separate mesh, so it can be set down beside the tin or left on. The closed tin is untouched and stays
+for every other shot. `?tinopen=1` shows the open piece instead of the closed one, for judging only.
+
+Measured on the first frame with it (`/downloads/tinH/tinClose.png`, half size): the tin is open - the
+top face is gone and the interior is in the picture. Two faults on the same frame:
+
+1. **The body is faceted now.** `computeVertexNormals` on the rebuilt, non-indexed geometry gives flat
+   shading per triangle, so the silhouette is polygonal where it used to be round. The rebuild has to
+   carry the original normals through, or the body has to be rebuilt indexed.
+2. **The level does not read.** The interior is a pale surface, not an oil surface with an edge; the
+   pale is the inner wall, and the oil disc at 0.011 below the rim is either under it or lit flat.
+
+Framing is now main's: camera over the table at 1.95/2.50/9.05 looking at 2.45/2.40/9.70, fov 40 -
+table fills the foreground, no floor in frame, the tin at the left with the lamp raking light across
+it from the right. That part works.
