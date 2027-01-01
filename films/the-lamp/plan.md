@@ -470,3 +470,19 @@ The flame is still not visible at the burner, and the sliver is an unidentified 
 probe of its own before anyone calls it a flame. Measured on `/downloads/tinP/tinClose.png`, half size.
 Per main: the lamp is finished for this film; the glow at the burner carries it and the work moves to
 line 13, line 5, the six heads, the candle and the re-judge.
+
+## The curtains were closed in every undeclared shot (01 Jan 19:03)
+
+Measured: the staging read `const st = sh ? (/Open$/.test(String(sh.state)) ? 'open' : 'closed') : HOUSE_STATE`,
+so any shot with a state that did not end in "Open" - and every shot with no state at all, because a
+shot object is truthy - closed the curtains. That is why lines 5, 7, 10, 16 and 23 drew a cloth wall
+where the picture plan says the harbour through the glass.
+
+Fixed: only an explicit closed declaration closes; a shot that declares nothing inherits the room's
+state. Re-rendered the five affected lines at half size (`/downloads/cur/`): line 7 now shows the
+harbour buildings and night sky through the glass, line 10 shows the water and the moon through it,
+line 16 shows the window past the door frame. Line 5's pane is gathered open but blown out - the
+harbour is not readable through it - and line 23 is still too dark to read.
+
+Line 13 was also reordered in the cut map: the harbour street lamp now leads, and the frame at 51.8 s
+shows the lit street lamp, the boats and the night sky, which is the subject that line needs.

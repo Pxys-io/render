@@ -69,18 +69,15 @@
   {
    "line": 5,
    "rigs": [
-    "houseOut",
-    "printClose",
+    "lampAtWindow",
+    "curtainOpen",
+    "glassMark",
     "houseIn",
-    "roomCorner",
-    "roomLamp",
-    "tableTop",
-    "kitchenClose",
-    "roomChair",
-    "roomFloor"
+    "printClose",
+    "roomCorner"
    ],
    "set": "built",
-   "reason": "line 5 is the harbour through the glass, not the curtain (main, 09:57)"
+   "reason": "line 5 is the harbour through the glass, not the curtain (main, 09:57): the window rigs lead"
   },
   {
    "line": 6,
@@ -197,20 +194,15 @@
   {
    "line": 13,
    "rigs": [
-    "lampOnTable",
+    "quayLamp",
+    "quayMedium",
+    "harbourWide",
     "lampAtWindow",
     "houseOut",
-    "doorway",
-    "quayLamp",
-    "roomLamp",
-    "houseIn",
-    "roomCorner",
-    "tableTop",
-    "kitchenClose",
-    "roomChair"
+    "lampOnTable"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 13 is the harbour street lamp (main, 01 Jan): the street lamp leads, not the window"
   },
   {
    "line": 14,

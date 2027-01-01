@@ -2063,7 +2063,13 @@ function renderAt(t) {
     // gathered open to both sides, and the picture did not change when the cut map was corrected.
     // Measured on the t24 still: panels scale.x 0.42 at x 1.897 and 2.902 with the shot declaring
     // curtainDark. Now the state's own suffix decides, and applyState does not touch the cloth.
-    const st = sh ? (/Open$/.test(String(sh.state)) ? 'open' : 'closed') : HOUSE_STATE;
+    // A SHOT THAT DECLARES NO CURTAIN STATE INHERITS THE ROOM'S (measured 01 Jan 19:03). The test above
+    // was `sh ? (/Open$/.test(sh.state) ? 'open' : 'closed') : HOUSE_STATE`, so any shot carrying a state
+    // that did not end in "Open" - and every shot carrying no state at all, because a shot object is
+    // truthy - closed the curtains. That is why lines 5, 7, 10, 16 and 23 all showed a cloth wall where
+    // the picture plan says the harbour through the glass. Only an explicit closed declaration closes.
+    const decl = sh && sh.state != null ? String(sh.state) : null;
+    const st = decl ? (/Open$/.test(decl) ? 'open' : 'closed') : HOUSE_STATE;
     window.HOUSE.setCurtains(st);
     if (window.HOUSE.stageRoom) window.HOUSE.stageRoom(rig.name, sh);
   }
