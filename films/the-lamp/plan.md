@@ -227,3 +227,31 @@ curtain. Judged: mean 54, and it reads as a dark harbour side with one window li
 harbour THROUGH the glass, which is what the line is about: that needs a camera inside the room looking
 out with the cloth drawn back, and the cloth state is THE CURTAIN's machinery, not this film's. Written
 down as the remaining half of line 5.
+
+## 01 Jan, pieces built and judged (door, bed, candle)
+
+Built in `films/_shared/roompieces.js` as `buildDoor`, `buildBed`, `buildCandle`, wired in the page.
+
+**The door was wrong twice, and the panel material was never the fault.**
+1. It was built at 3.55 on the back wall, straight through the wall shelf: `Shelf_01` sits at
+   3.95, 11.08, 0.84 wide. Every "door" frame that showed a pale strip and a flower knob was the
+   shelf standing in front of the door, not the panel.
+2. Even moved to the right wall it read as a slab leaning on a wall, because the room's walls are
+   flat planes with no holes in them. The frame stood proud of a solid wall and the camera saw wall
+   between the jambs. Fix: the right wall is now built as three pieces around a 0.90 x 2.05 opening
+   at z 9.00, the same shape the window wall already used, so there is a real hole. Through it is
+   the quay and the water.
+   The door itself: right wall, x 4.40, z 9.00, rotated -90 deg, panel swung OUT (open -1.0) so the
+   room sees a doorway with the night in it, and the beyond panel pushed to local z -1.2 so the open
+   panel does not stand in its face.
+
+Framings that read (measured stills, lamp lit):
+- door: p 1.70/2.40/8.10 look 4.40/2.15/9.05 fov 40 - the doorway with the panel and the night
+- bed:  p 2.55/2.35/11.15 look 0.95/1.70/10.60 fov 50 - frame, mattress, blanket, mean 80.5
+- candle: on the table at 2.78/2.47/9.55, judged earlier and reads as a candle
+
+Rigs added: `doorOpen`, `doorFromBed`, `bedSide`. Lines 12 and 16 now take `doorOpen`, line 17
+takes `bedSide`.
+
+Still open: the hand at the tin, the lamp falloff curve (the tin test), line 13, the head, and the
+28-line re-judge.
