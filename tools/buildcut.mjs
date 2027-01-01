@@ -74,7 +74,12 @@ const stateUse = new Map();   // band rig -> the start of the last shot that use
 const VIEWS = Number(process.env.VIEWS ?? rigNames.length);
 // with V views the schedule can only hold a 12 s gap if the shots are long enough to spread them:
 // V - 1 views have to cover the window, so the floor is 12 / (V - 1) as well as 12 / V
-const SHOT = Math.max(1.5, 12 / Math.max(1, VIEWS), VIEWS > 1 ? 12 / (VIEWS - 1) : 0);
+// THE FLOOR IS NOT DECORATION. At 1.5 s a 142 s film is 95 shots, and the room cannot supply 95
+// distinct pictures inside a twelve-second window: assign-rigs ran out of rigs, drew harbour cameras
+// on room lines, and those render black (preflight measured 7 shots at mean 7-10 on run 53070155444).
+// A floor of two seconds gives about 71 shots, which the pools can cover without leaving the set.
+const SHOT_MIN = Number(process.env.SHOT_MIN ?? 1.5);
+const SHOT = Math.max(SHOT_MIN, 12 / Math.max(1, VIEWS), VIEWS > 1 ? 12 / (VIEWS - 1) : 0);
 console.log(`views ${VIEWS} -> shortest sustainable shot ${SHOT.toFixed(2)}s (12 / views, floored at 1.5)`);
 for (const L of starts.lines) {
   const text = script[L.line - 1];

@@ -2448,8 +2448,8 @@
    "i": 0,
    "line": 1,
    "start": 0.2,
-   "end": 1.403,
-   "dur": 1.204,
+   "end": 2.607,
+   "dur": 2.407,
    "rig": 0,
    "rigName": "curtain",
    "own": [
@@ -2471,37 +2471,12 @@
   },
   {
    "i": 1,
-   "line": 1,
-   "start": 1.403,
-   "end": 2.607,
-   "dur": 1.204,
-   "rig": 3,
-   "rigName": "curtainFall",
-   "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtainOpen",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 2,
    "line": 2,
    "start": 2.607,
-   "end": 4.088,
-   "dur": 1.481,
-   "rig": 2,
-   "rigName": "houseIn",
+   "end": 5.57,
+   "dur": 2.963,
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "houseIn",
     "curtainFall",
@@ -2520,37 +2495,12 @@
    "cast": []
   },
   {
-   "i": 3,
-   "line": 2,
-   "start": 4.088,
-   "end": 5.57,
-   "dur": 1.482,
-   "rig": 9,
-   "rigName": "houseOut",
-   "own": [
-    "houseIn",
-    "curtainFall",
-    "curtain",
-    "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
-   ],
-   "subject": "curtainFall",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 4,
+   "i": 2,
    "line": 3,
    "start": 5.57,
-   "end": 6.892,
-   "dur": 1.322,
-   "rig": 4,
+   "end": 7.553,
+   "dur": 1.982,
+   "rig": 2,
    "rigName": "townFront",
    "own": [
     "townFront",
@@ -2573,13 +2523,13 @@
    "cast": []
   },
   {
-   "i": 5,
+   "i": 3,
    "line": 3,
-   "start": 6.892,
-   "end": 8.213,
-   "dur": 1.322,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "start": 7.553,
+   "end": 9.535,
+   "dur": 1.982,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "townFront",
     "harbourLow",
@@ -2601,40 +2551,12 @@
    "cast": []
   },
   {
-   "i": 6,
-   "line": 3,
-   "start": 8.213,
-   "end": 9.535,
-   "dur": 1.322,
-   "rig": 5,
-   "rigName": "harbourLow",
-   "own": [
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "houseOut",
-    "roomCorner",
-    "houseIn",
-    "curtainFall",
-    "curtain",
-    "boyEye",
-    "curtainOpen"
-   ],
-   "subject": "nightWall",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 7,
+   "i": 4,
    "line": 4,
    "start": 9.535,
-   "end": 10.896,
-   "dur": 1.361,
-   "rig": 7,
+   "end": 11.576,
+   "dur": 2.041,
+   "rig": 4,
    "rigName": "harbourWide",
    "own": [
     "harbourWide",
@@ -2657,12 +2579,12 @@
    "cast": []
   },
   {
-   "i": 8,
+   "i": 5,
    "line": 4,
-   "start": 10.896,
-   "end": 12.257,
-   "dur": 1.361,
-   "rig": 8,
+   "start": 11.576,
+   "end": 13.618,
+   "dur": 2.042,
+   "rig": 5,
    "rigName": "waterline",
    "own": [
     "harbourWide",
@@ -2685,41 +2607,13 @@
    "cast": []
   },
   {
-   "i": 9,
-   "line": 4,
-   "start": 12.257,
-   "end": 13.618,
-   "dur": 1.361,
-   "rig": 6,
-   "rigName": "nightWall",
-   "own": [
-    "harbourWide",
-    "waterline",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "quayRun",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "nightWall",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 10,
+   "i": 6,
    "line": 5,
    "start": 13.618,
-   "end": 14.944,
-   "dur": 1.326,
-   "rig": 11,
-   "rigName": "boyEye",
+   "end": 16.271,
+   "dur": 2.653,
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "houseOut",
     "townFront",
@@ -2741,41 +2635,13 @@
    "cast": []
   },
   {
-   "i": 11,
-   "line": 5,
-   "start": 14.944,
-   "end": 16.271,
-   "dur": 1.327,
-   "rig": 3,
-   "rigName": "curtainFall",
-   "own": [
-    "houseOut",
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "houseIn",
-    "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "townFront",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 12,
+   "i": 7,
    "line": 6,
    "start": 16.271,
    "end": 18.046,
    "dur": 1.774,
-   "rig": 0,
-   "rigName": "curtain",
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "curtain",
     "roomCorner",
@@ -2796,13 +2662,13 @@
    ]
   },
   {
-   "i": 13,
+   "i": 8,
    "line": 6,
    "start": 18.046,
    "end": 19.82,
    "dur": 1.774,
-   "rig": 9,
-   "rigName": "houseOut",
+   "rig": 0,
+   "rigName": "curtain",
    "own": [
     "curtain",
     "roomCorner",
@@ -2818,16 +2684,18 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": []
+   "cast": [
+    "mum"
+   ]
   },
   {
-   "i": 14,
+   "i": 9,
    "line": 7,
    "start": 19.821,
    "end": 21.507,
    "dur": 1.686,
-   "rig": 1,
-   "rigName": "curtainOpen",
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "curtainOpen",
     "curtainFall",
@@ -2846,13 +2714,13 @@
    "cast": []
   },
   {
-   "i": 15,
+   "i": 10,
    "line": 7,
    "start": 21.507,
    "end": 23.193,
    "dur": 1.686,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 8,
+   "rigName": "curtainOpen",
    "own": [
     "curtainOpen",
     "curtainFall",
@@ -2871,12 +2739,12 @@
    "cast": []
   },
   {
-   "i": 16,
+   "i": 11,
    "line": 7,
    "start": 23.193,
    "end": 24.879,
    "dur": 1.686,
-   "rig": 10,
+   "rig": 7,
    "rigName": "roomCorner",
    "own": [
     "curtainOpen",
@@ -2896,13 +2764,13 @@
    "cast": []
   },
   {
-   "i": 17,
+   "i": 12,
    "line": 8,
    "start": 24.879,
    "end": 26.617,
    "dur": 1.738,
-   "rig": 12,
-   "rigName": "quayRun",
+   "rig": 10,
+   "rigName": "boyEye",
    "own": [
     "boyEye",
     "curtainOpen",
@@ -2916,18 +2784,18 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
+   "state": "curtainDarkOpen",
    "glass": "off",
    "cast": []
   },
   {
-   "i": 18,
+   "i": 13,
    "line": 8,
    "start": 26.617,
    "end": 28.354,
    "dur": 1.738,
-   "rig": 11,
-   "rigName": "boyEye",
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "boyEye",
     "curtainOpen",
@@ -2946,13 +2814,13 @@
    "cast": []
   },
   {
-   "i": 19,
+   "i": 14,
    "line": 9,
    "start": 28.354,
-   "end": 29.886,
-   "dur": 1.532,
-   "rig": 8,
-   "rigName": "waterline",
+   "end": 30.652,
+   "dur": 2.299,
+   "rig": 11,
+   "rigName": "quayRun",
    "own": [
     "quayRun",
     "waterline",
@@ -2974,13 +2842,13 @@
    "cast": []
   },
   {
-   "i": 20,
+   "i": 15,
    "line": 9,
-   "start": 29.886,
-   "end": 31.419,
-   "dur": 1.532,
-   "rig": 13,
-   "rigName": "boatLine",
+   "start": 30.652,
+   "end": 32.951,
+   "dur": 2.299,
+   "rig": 5,
+   "rigName": "waterline",
    "own": [
     "quayRun",
     "waterline",
@@ -3002,41 +2870,13 @@
    "cast": []
   },
   {
-   "i": 21,
-   "line": 9,
-   "start": 31.419,
-   "end": 32.951,
-   "dur": 1.532,
-   "rig": 6,
-   "rigName": "nightWall",
-   "own": [
-    "quayRun",
-    "waterline",
-    "boatLine",
-    "nightWall",
-    "harbourWide",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "boatLine",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 22,
+   "i": 16,
    "line": 10,
    "start": 32.951,
-   "end": 34.519,
-   "dur": 1.568,
-   "rig": 1,
-   "rigName": "curtainOpen",
+   "end": 35.303,
+   "dur": 2.352,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "curtainOpen",
     "boyEye",
@@ -3052,18 +2892,16 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
-   "i": 23,
+   "i": 17,
    "line": 10,
-   "start": 34.519,
-   "end": 36.087,
-   "dur": 1.568,
-   "rig": 9,
-   "rigName": "houseOut",
+   "start": 35.303,
+   "end": 37.655,
+   "dur": 2.352,
+   "rig": 8,
+   "rigName": "curtainOpen",
    "own": [
     "curtainOpen",
     "boyEye",
@@ -3079,42 +2917,17 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 24,
-   "line": 10,
-   "start": 36.087,
-   "end": 37.655,
-   "dur": 1.568,
-   "rig": 2,
-   "rigName": "houseIn",
-   "own": [
-    "curtainOpen",
-    "boyEye",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "curtainFall",
-    "curtain"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
    "cast": [
     "mum"
    ]
   },
   {
-   "i": 25,
+   "i": 18,
    "line": 11,
    "start": 37.655,
-   "end": 39.108,
-   "dur": 1.453,
-   "rig": 14,
+   "end": 39.593,
+   "dur": 1.938,
+   "rig": 12,
    "rigName": "quayMedium",
    "own": [
     "quayMedium",
@@ -3141,13 +2954,13 @@
    ]
   },
   {
-   "i": 26,
+   "i": 19,
    "line": 11,
-   "start": 39.108,
-   "end": 40.562,
-   "dur": 1.453,
-   "rig": 15,
-   "rigName": "quayLamp",
+   "start": 39.593,
+   "end": 41.531,
+   "dur": 1.938,
+   "rig": 13,
+   "rigName": "nightWall",
    "own": [
     "quayMedium",
     "nightWall",
@@ -3169,13 +2982,13 @@
    "cast": []
   },
   {
-   "i": 27,
+   "i": 20,
    "line": 11,
-   "start": 40.562,
-   "end": 42.016,
-   "dur": 1.454,
-   "rig": 7,
-   "rigName": "harbourWide",
+   "start": 41.531,
+   "end": 43.469,
+   "dur": 1.938,
+   "rig": 14,
+   "rigName": "boatLine",
    "own": [
     "quayMedium",
     "nightWall",
@@ -3197,40 +3010,12 @@
    "cast": []
   },
   {
-   "i": 28,
-   "line": 11,
-   "start": 42.016,
-   "end": 43.469,
-   "dur": 1.453,
-   "rig": 13,
-   "rigName": "boatLine",
-   "own": [
-    "quayMedium",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "harbourWide",
-    "figureTest",
-    "quayRun",
-    "waterline",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "quayLamp",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 29,
+   "i": 21,
    "line": 12,
    "start": 43.469,
-   "end": 44.888,
-   "dur": 1.419,
-   "rig": 16,
+   "end": 45.598,
+   "dur": 2.129,
+   "rig": 15,
    "rigName": "figureTest",
    "own": [
     "figureTest",
@@ -3257,13 +3042,13 @@
    ]
   },
   {
-   "i": 30,
+   "i": 22,
    "line": 12,
-   "start": 44.888,
-   "end": 46.308,
-   "dur": 1.419,
-   "rig": 6,
-   "rigName": "nightWall",
+   "start": 45.598,
+   "end": 47.727,
+   "dur": 2.129,
+   "rig": 18,
+   "rigName": "quayLamp",
    "own": [
     "figureTest",
     "quayMedium",
@@ -3285,40 +3070,12 @@
    "cast": []
   },
   {
-   "i": 31,
-   "line": 12,
-   "start": 46.308,
-   "end": 47.727,
-   "dur": 1.419,
-   "rig": 12,
-   "rigName": "quayRun",
-   "own": [
-    "figureTest",
-    "quayMedium",
-    "quayLamp",
-    "nightWall",
-    "harbourWide",
-    "boatLine",
-    "quayRun",
-    "waterline",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "quayLamp",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 32,
+   "i": 23,
    "line": 13,
    "start": 47.727,
-   "end": 49.238,
-   "dur": 1.511,
-   "rig": 3,
+   "end": 49.993,
+   "dur": 2.266,
+   "rig": 9,
    "rigName": "curtainFall",
    "own": [
     "curtainFall",
@@ -3338,11 +3095,11 @@
    "cast": []
   },
   {
-   "i": 33,
+   "i": 24,
    "line": 13,
-   "start": 49.238,
-   "end": 50.748,
-   "dur": 1.511,
+   "start": 49.993,
+   "end": 52.259,
+   "dur": 2.266,
    "rig": 0,
    "rigName": "curtain",
    "own": [
@@ -3363,37 +3120,39 @@
    "cast": []
   },
   {
-   "i": 34,
-   "line": 13,
-   "start": 50.748,
-   "end": 52.259,
-   "dur": 1.511,
-   "rig": 9,
+   "i": 25,
+   "line": 14,
+   "start": 52.259,
+   "end": 54.227,
+   "dur": 1.968,
+   "rig": 6,
    "rigName": "houseOut",
    "own": [
-    "curtainFall",
-    "curtain",
-    "roomCorner",
-    "houseIn",
     "houseOut",
+    "printClose",
+    "glassMark",
+    "curtain",
+    "houseIn",
+    "roomCorner",
     "boyEye",
+    "curtainFall",
     "curtainOpen"
    ],
-   "subject": "roomCorner",
+   "subject": "houseOut",
    "set": "built",
    "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
+   "move": "push",
+   "state": "day",
+   "glass": "print",
    "cast": []
   },
   {
-   "i": 35,
+   "i": 26,
    "line": 14,
-   "start": 52.259,
-   "end": 53.571,
-   "dur": 1.312,
-   "rig": 2,
+   "start": 54.227,
+   "end": 56.196,
+   "dur": 1.968,
+   "rig": 1,
    "rigName": "houseIn",
    "own": [
     "houseOut",
@@ -3406,7 +3165,7 @@
     "curtainFall",
     "curtainOpen"
    ],
-   "subject": "houseOut",
+   "subject": "printClose",
    "set": "built",
    "pinned": true,
    "move": "push",
@@ -3417,22 +3176,22 @@
    ]
   },
   {
-   "i": 36,
-   "line": 14,
-   "start": 53.571,
-   "end": 54.884,
-   "dur": 1.312,
-   "rig": 17,
+   "i": 27,
+   "line": 15,
+   "start": 56.196,
+   "end": 58.08,
+   "dur": 1.884,
+   "rig": 16,
    "rigName": "printClose",
    "own": [
-    "houseOut",
     "printClose",
     "glassMark",
-    "curtain",
+    "houseOut",
+    "boyEye",
     "houseIn",
     "roomCorner",
-    "boyEye",
     "curtainFall",
+    "curtain",
     "curtainOpen"
    ],
    "subject": "printClose",
@@ -3444,41 +3203,12 @@
    "cast": []
   },
   {
-   "i": 37,
-   "line": 14,
-   "start": 54.884,
-   "end": 56.196,
-   "dur": 1.312,
-   "rig": 10,
-   "rigName": "roomCorner",
-   "own": [
-    "houseOut",
-    "printClose",
-    "glassMark",
-    "curtain",
-    "houseIn",
-    "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
-   ],
-   "subject": "glassMark",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 38,
+   "i": 28,
    "line": 15,
-   "start": 56.196,
-   "end": 57.703,
-   "dur": 1.507,
-   "rig": 11,
+   "start": 58.08,
+   "end": 59.963,
+   "dur": 1.884,
+   "rig": 10,
    "rigName": "boyEye",
    "own": [
     "printClose",
@@ -3491,35 +3221,6 @@
     "curtain",
     "curtainOpen"
    ],
-   "subject": "printClose",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 39,
-   "line": 15,
-   "start": 57.703,
-   "end": 59.21,
-   "dur": 1.507,
-   "rig": 1,
-   "rigName": "curtainOpen",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
    "subject": "glassMark",
    "set": "built",
    "pinned": true,
@@ -3531,13 +3232,13 @@
    ]
   },
   {
-   "i": 40,
+   "i": 29,
    "line": 15,
-   "start": 59.21,
-   "end": 60.717,
-   "dur": 1.507,
-   "rig": 4,
-   "rigName": "townFront",
+   "start": 59.963,
+   "end": 61.847,
+   "dur": 1.884,
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "printClose",
     "glassMark",
@@ -3553,18 +3254,20 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": "day",
+   "glass": "print",
+   "cast": [
+    "mum"
+   ]
   },
   {
-   "i": 41,
+   "i": 30,
    "line": 15,
-   "start": 60.717,
-   "end": 62.224,
-   "dur": 1.507,
-   "rig": 3,
-   "rigName": "curtainFall",
+   "start": 61.847,
+   "end": 63.731,
+   "dur": 1.884,
+   "rig": 7,
+   "rigName": "roomCorner",
    "own": [
     "printClose",
     "glassMark",
@@ -3587,42 +3290,13 @@
    ]
   },
   {
-   "i": 42,
-   "line": 15,
-   "start": 62.224,
-   "end": 63.731,
-   "dur": 1.507,
-   "rig": 0,
-   "rigName": "curtain",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 43,
+   "i": 31,
    "line": 16,
    "start": 63.731,
-   "end": 65.082,
-   "dur": 1.351,
-   "rig": 9,
-   "rigName": "houseOut",
+   "end": 65.532,
+   "dur": 1.801,
+   "rig": 0,
+   "rigName": "curtain",
    "own": [
     "houseOut",
     "houseIn",
@@ -3640,13 +3314,13 @@
    "cast": []
   },
   {
-   "i": 44,
+   "i": 32,
    "line": 16,
-   "start": 65.082,
-   "end": 66.433,
-   "dur": 1.351,
-   "rig": 2,
-   "rigName": "houseIn",
+   "start": 65.532,
+   "end": 67.333,
+   "dur": 1.801,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "houseOut",
     "houseIn",
@@ -3664,13 +3338,13 @@
    "cast": []
   },
   {
-   "i": 45,
+   "i": 33,
    "line": 16,
-   "start": 66.433,
-   "end": 67.783,
-   "dur": 1.351,
-   "rig": 5,
-   "rigName": "harbourLow",
+   "start": 67.333,
+   "end": 69.134,
+   "dur": 1.801,
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "houseOut",
     "houseIn",
@@ -3683,42 +3357,18 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 46,
-   "line": 16,
-   "start": 67.783,
-   "end": 69.134,
-   "dur": 1.351,
-   "rig": 10,
-   "rigName": "roomCorner",
-   "own": [
-    "houseOut",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "curtainFall",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
    "state": "curtainDark",
    "glass": "off",
    "cast": []
   },
   {
-   "i": 47,
+   "i": 34,
    "line": 17,
    "start": 69.133,
    "end": 70.476,
    "dur": 1.343,
-   "rig": 11,
-   "rigName": "boyEye",
+   "rig": 8,
+   "rigName": "curtainOpen",
    "own": [
     "curtain",
     "roomCorner",
@@ -3739,12 +3389,12 @@
    ]
   },
   {
-   "i": 48,
+   "i": 35,
    "line": 18,
    "start": 70.476,
    "end": 72.076,
    "dur": 1.6,
-   "rig": 13,
+   "rig": 14,
    "rigName": "boatLine",
    "own": [
     "boatLine",
@@ -3767,12 +3417,12 @@
    "cast": []
   },
   {
-   "i": 49,
+   "i": 36,
    "line": 18,
    "start": 72.076,
    "end": 73.676,
    "dur": 1.6,
-   "rig": 12,
+   "rig": 11,
    "rigName": "quayRun",
    "own": [
     "boatLine",
@@ -3795,12 +3445,12 @@
    "cast": []
   },
   {
-   "i": 50,
+   "i": 37,
    "line": 19,
    "start": 73.676,
    "end": 75.924,
    "dur": 2.248,
-   "rig": 3,
+   "rig": 9,
    "rigName": "curtainFall",
    "own": [
     "houseOut",
@@ -3822,11 +3472,11 @@
    "cast": []
   },
   {
-   "i": 51,
+   "i": 38,
    "line": 20,
    "start": 75.924,
-   "end": 77.51,
-   "dur": 1.586,
+   "end": 77.827,
+   "dur": 1.903,
    "rig": 0,
    "rigName": "curtain",
    "own": [
@@ -3846,12 +3496,12 @@
    "cast": []
   },
   {
-   "i": 52,
+   "i": 39,
    "line": 20,
-   "start": 77.51,
-   "end": 79.095,
-   "dur": 1.586,
-   "rig": 9,
+   "start": 77.827,
+   "end": 79.73,
+   "dur": 1.903,
+   "rig": 6,
    "rigName": "houseOut",
    "own": [
     "curtain",
@@ -3870,13 +3520,13 @@
    "cast": []
   },
   {
-   "i": 53,
+   "i": 40,
    "line": 20,
-   "start": 79.095,
-   "end": 80.681,
-   "dur": 1.586,
-   "rig": 1,
-   "rigName": "curtainOpen",
+   "start": 79.73,
+   "end": 81.632,
+   "dur": 1.903,
+   "rig": 7,
+   "rigName": "roomCorner",
    "own": [
     "curtain",
     "curtainOpen",
@@ -3894,13 +3544,13 @@
    "cast": []
   },
   {
-   "i": 54,
+   "i": 41,
    "line": 20,
-   "start": 80.681,
-   "end": 82.267,
-   "dur": 1.586,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "start": 81.632,
+   "end": 83.535,
+   "dur": 1.903,
+   "rig": 8,
+   "rigName": "curtainOpen",
    "own": [
     "curtain",
     "curtainOpen",
@@ -3918,12 +3568,12 @@
    "cast": []
   },
   {
-   "i": 55,
+   "i": 42,
    "line": 20,
-   "start": 82.267,
-   "end": 83.852,
-   "dur": 1.586,
-   "rig": 11,
+   "start": 83.535,
+   "end": 85.438,
+   "dur": 1.903,
+   "rig": 10,
    "rigName": "boyEye",
    "own": [
     "curtain",
@@ -3942,36 +3592,12 @@
    "cast": []
   },
   {
-   "i": 56,
-   "line": 20,
-   "start": 83.852,
-   "end": 85.438,
-   "dur": 1.586,
-   "rig": 8,
-   "rigName": "waterline",
-   "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "boyEye",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 57,
+   "i": 43,
    "line": 21,
    "start": 85.438,
-   "end": 86.701,
-   "dur": 1.263,
-   "rig": 15,
+   "end": 87.332,
+   "dur": 1.894,
+   "rig": 18,
    "rigName": "quayLamp",
    "own": [
     "quayLamp",
@@ -3994,12 +3620,12 @@
    "cast": []
   },
   {
-   "i": 58,
+   "i": 44,
    "line": 21,
-   "start": 86.701,
-   "end": 87.964,
-   "dur": 1.263,
-   "rig": 12,
+   "start": 87.332,
+   "end": 89.227,
+   "dur": 1.895,
+   "rig": 11,
    "rigName": "quayRun",
    "own": [
     "quayLamp",
@@ -4022,40 +3648,12 @@
    "cast": []
   },
   {
-   "i": 59,
-   "line": 21,
-   "start": 87.964,
-   "end": 89.227,
-   "dur": 1.263,
-   "rig": 13,
-   "rigName": "boatLine",
-   "own": [
-    "quayLamp",
-    "quayRun",
-    "boatLine",
-    "waterline",
-    "harbourWide",
-    "quayMedium",
-    "figureTest",
-    "nightWall",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "boatLine",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 60,
+   "i": 45,
    "line": 22,
    "start": 89.227,
-   "end": 90.385,
-   "dur": 1.157,
-   "rig": 17,
+   "end": 91.542,
+   "dur": 2.315,
+   "rig": 16,
    "rigName": "printClose",
    "own": [
     "printClose",
@@ -4077,40 +3675,13 @@
    "cast": []
   },
   {
-   "i": 61,
-   "line": 22,
-   "start": 90.385,
-   "end": 91.542,
-   "dur": 1.157,
-   "rig": 2,
-   "rigName": "houseIn",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "glassMark",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 62,
+   "i": 46,
    "line": 23,
    "start": 91.542,
-   "end": 93.089,
-   "dur": 1.547,
-   "rig": 9,
-   "rigName": "houseOut",
+   "end": 93.863,
+   "dur": 2.321,
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "glassMark",
     "printClose",
@@ -4131,13 +3702,13 @@
    "cast": []
   },
   {
-   "i": 63,
+   "i": 47,
    "line": 23,
-   "start": 93.089,
-   "end": 94.637,
-   "dur": 1.547,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "start": 93.863,
+   "end": 96.184,
+   "dur": 2.321,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "glassMark",
     "printClose",
@@ -4158,38 +3729,11 @@
    "cast": []
   },
   {
-   "i": 64,
-   "line": 23,
-   "start": 94.637,
-   "end": 96.184,
-   "dur": 1.547,
-   "rig": 3,
-   "rigName": "curtainFall",
-   "own": [
-    "glassMark",
-    "printClose",
-    "boyEye",
-    "houseOut",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "boyEye",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 65,
+   "i": 48,
    "line": 24,
    "start": 96.184,
-   "end": 97.606,
-   "dur": 1.422,
+   "end": 98.08,
+   "dur": 1.896,
    "rig": 0,
    "rigName": "curtain",
    "own": [
@@ -4210,13 +3754,13 @@
    "cast": []
   },
   {
-   "i": 66,
+   "i": 49,
    "line": 24,
-   "start": 97.606,
-   "end": 99.028,
-   "dur": 1.422,
-   "rig": 11,
-   "rigName": "boyEye",
+   "start": 98.08,
+   "end": 99.977,
+   "dur": 1.896,
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "houseOut",
     "curtain",
@@ -4235,13 +3779,13 @@
    "cast": []
   },
   {
-   "i": 67,
+   "i": 50,
    "line": 24,
-   "start": 99.028,
-   "end": 100.451,
-   "dur": 1.422,
-   "rig": 1,
-   "rigName": "curtainOpen",
+   "start": 99.977,
+   "end": 101.873,
+   "dur": 1.896,
+   "rig": 7,
+   "rigName": "roomCorner",
    "own": [
     "houseOut",
     "curtain",
@@ -4260,42 +3804,13 @@
    "cast": []
   },
   {
-   "i": 68,
-   "line": 24,
-   "start": 100.451,
-   "end": 101.873,
-   "dur": 1.422,
-   "rig": 14,
-   "rigName": "quayMedium",
-   "own": [
-    "houseOut",
-    "curtain",
-    "houseIn",
-    "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
-   ],
-   "subject": "roomCorner",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
-  },
-  {
-   "i": 69,
+   "i": 51,
    "line": 25,
    "start": 101.873,
    "end": 103.527,
    "dur": 1.654,
-   "rig": 17,
-   "rigName": "printClose",
+   "rig": 10,
+   "rigName": "boyEye",
    "own": [
     "boyEye",
     "curtainOpen",
@@ -4314,13 +3829,13 @@
    "cast": []
   },
   {
-   "i": 70,
+   "i": 52,
    "line": 26,
    "start": 103.526,
-   "end": 105.152,
-   "dur": 1.626,
-   "rig": 2,
-   "rigName": "houseIn",
+   "end": 105.965,
+   "dur": 2.439,
+   "rig": 17,
+   "rigName": "glassMark",
    "own": [
     "glassMark",
     "boyEye",
@@ -4341,13 +3856,13 @@
    "cast": []
   },
   {
-   "i": 71,
+   "i": 53,
    "line": 26,
-   "start": 105.152,
-   "end": 106.779,
-   "dur": 1.626,
-   "rig": 9,
-   "rigName": "houseOut",
+   "start": 105.965,
+   "end": 108.405,
+   "dur": 2.44,
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "glassMark",
     "boyEye",
@@ -4368,40 +3883,13 @@
    "cast": []
   },
   {
-   "i": 72,
-   "line": 26,
-   "start": 106.779,
-   "end": 108.405,
-   "dur": 1.626,
-   "rig": 10,
-   "rigName": "roomCorner",
-   "own": [
-    "glassMark",
-    "boyEye",
-    "printClose",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "printClose",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 73,
+   "i": 54,
    "line": 27,
    "start": 108.405,
-   "end": 109.743,
-   "dur": 1.338,
-   "rig": 3,
-   "rigName": "curtainFall",
+   "end": 110.19,
+   "dur": 1.785,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "houseIn",
     "roomCorner",
@@ -4420,13 +3908,13 @@
    "cast": []
   },
   {
-   "i": 74,
+   "i": 55,
    "line": 27,
-   "start": 109.743,
-   "end": 111.082,
-   "dur": 1.339,
-   "rig": 11,
-   "rigName": "boyEye",
+   "start": 110.19,
+   "end": 111.974,
+   "dur": 1.785,
+   "rig": 0,
+   "rigName": "curtain",
    "own": [
     "houseIn",
     "roomCorner",
@@ -4445,13 +3933,13 @@
    "cast": []
   },
   {
-   "i": 75,
+   "i": 56,
    "line": 27,
-   "start": 111.082,
-   "end": 112.421,
-   "dur": 1.338,
-   "rig": 0,
-   "rigName": "curtain",
+   "start": 111.974,
+   "end": 113.759,
+   "dur": 1.785,
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "houseIn",
     "roomCorner",
@@ -4470,37 +3958,12 @@
    "cast": []
   },
   {
-   "i": 76,
-   "line": 27,
-   "start": 112.421,
-   "end": 113.759,
-   "dur": 1.338,
-   "rig": 1,
-   "rigName": "curtainOpen",
-   "own": [
-    "houseIn",
-    "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "boyEye",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 77,
+   "i": 57,
    "line": 28,
    "start": 113.759,
    "end": 115.509,
    "dur": 1.75,
-   "rig": 7,
+   "rig": 4,
    "rigName": "harbourWide",
    "own": [
     "harbourWide",
@@ -4524,13 +3987,13 @@
    "cast": []
   },
   {
-   "i": 78,
+   "i": 58,
    "line": 29,
    "start": 115.509,
    "end": 116.606,
    "dur": 1.097,
-   "rig": 17,
-   "rigName": "printClose",
+   "rig": 10,
+   "rigName": "boyEye",
    "own": [
     "boyEye",
     "houseOut",
@@ -4549,13 +4012,13 @@
    "cast": []
   },
   {
-   "i": 79,
+   "i": 59,
    "line": 30,
    "start": 116.606,
    "end": 118.41,
    "dur": 1.804,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 7,
+   "rigName": "roomCorner",
    "own": [
     "houseIn",
     "curtainFall",
@@ -4574,13 +4037,13 @@
    "cast": []
   },
   {
-   "i": 80,
+   "i": 60,
    "line": 30,
    "start": 118.41,
    "end": 120.214,
    "dur": 1.804,
-   "rig": 9,
-   "rigName": "houseOut",
+   "rig": 1,
+   "rigName": "houseIn",
    "own": [
     "houseIn",
     "curtainFall",
@@ -4599,13 +4062,13 @@
    "cast": []
   },
   {
-   "i": 81,
+   "i": 61,
    "line": 31,
    "start": 120.214,
-   "end": 121.854,
-   "dur": 1.64,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "end": 122.4,
+   "dur": 2.186,
+   "rig": 8,
+   "rigName": "curtainOpen",
    "own": [
     "curtainOpen",
     "curtain",
@@ -4626,13 +4089,13 @@
    ]
   },
   {
-   "i": 82,
+   "i": 62,
    "line": 31,
-   "start": 121.854,
-   "end": 123.493,
-   "dur": 1.64,
-   "rig": 3,
-   "rigName": "curtainFall",
+   "start": 122.4,
+   "end": 124.587,
+   "dur": 2.186,
+   "rig": 6,
+   "rigName": "houseOut",
    "own": [
     "curtainOpen",
     "curtain",
@@ -4648,16 +4111,14 @@
    "move": "push",
    "state": "curtainDarkOpen",
    "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "cast": []
   },
   {
-   "i": 83,
+   "i": 63,
    "line": 31,
-   "start": 123.493,
-   "end": 125.133,
-   "dur": 1.64,
+   "start": 124.587,
+   "end": 126.773,
+   "dur": 2.186,
    "rig": 0,
    "rigName": "curtain",
    "own": [
@@ -4680,40 +4141,13 @@
    ]
   },
   {
-   "i": 84,
-   "line": 31,
-   "start": 125.133,
-   "end": 126.773,
-   "dur": 1.64,
-   "rig": 1,
-   "rigName": "curtainOpen",
-   "own": [
-    "curtainOpen",
-    "curtain",
-    "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 85,
+   "i": 64,
    "line": 32,
    "start": 126.773,
-   "end": 128.15,
-   "dur": 1.377,
-   "rig": 11,
-   "rigName": "boyEye",
+   "end": 128.838,
+   "dur": 2.065,
+   "rig": 9,
+   "rigName": "curtainFall",
    "own": [
     "curtain",
     "houseIn",
@@ -4732,13 +4166,13 @@
    "cast": []
   },
   {
-   "i": 86,
+   "i": 65,
    "line": 32,
-   "start": 128.15,
-   "end": 129.526,
-   "dur": 1.377,
-   "rig": 16,
-   "rigName": "figureTest",
+   "start": 128.838,
+   "end": 130.903,
+   "dur": 2.065,
+   "rig": 7,
+   "rigName": "roomCorner",
    "own": [
     "curtain",
     "houseIn",
@@ -4752,46 +4186,17 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
-  },
-  {
-   "i": 87,
-   "line": 32,
-   "start": 129.526,
-   "end": 130.903,
-   "dur": 1.377,
-   "rig": 2,
-   "rigName": "houseIn",
-   "own": [
-    "curtain",
-    "houseIn",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtainOpen",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
    "state": "curtainDark",
    "glass": "off",
    "cast": []
   },
   {
-   "i": 88,
+   "i": 66,
    "line": 33,
    "start": 130.903,
-   "end": 132.523,
-   "dur": 1.62,
-   "rig": 17,
+   "end": 133.333,
+   "dur": 2.43,
+   "rig": 16,
    "rigName": "printClose",
    "own": [
     "printClose",
@@ -4813,13 +4218,13 @@
    "cast": []
   },
   {
-   "i": 89,
+   "i": 67,
    "line": 33,
-   "start": 132.523,
-   "end": 134.144,
-   "dur": 1.62,
+   "start": 133.333,
+   "end": 135.764,
+   "dur": 2.43,
    "rig": 10,
-   "rigName": "roomCorner",
+   "rigName": "boyEye",
    "own": [
     "printClose",
     "glassMark",
@@ -4840,39 +4245,12 @@
    "cast": []
   },
   {
-   "i": 90,
-   "line": 33,
-   "start": 134.144,
-   "end": 135.764,
-   "dur": 1.62,
-   "rig": 9,
-   "rigName": "houseOut",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "houseOut",
-   "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 91,
+   "i": 68,
    "line": 34,
    "start": 135.764,
-   "end": 137.271,
-   "dur": 1.507,
-   "rig": 7,
+   "end": 137.773,
+   "dur": 2.009,
+   "rig": 4,
    "rigName": "harbourWide",
    "own": [
     "harbourWide",
@@ -4896,13 +4274,13 @@
    "cast": []
   },
   {
-   "i": 92,
+   "i": 69,
    "line": 34,
-   "start": 137.271,
-   "end": 138.778,
-   "dur": 1.507,
+   "start": 137.773,
+   "end": 139.782,
+   "dur": 2.009,
    "rig": 6,
-   "rigName": "nightWall",
+   "rigName": "houseOut",
    "own": [
     "harbourWide",
     "houseOut",
@@ -4920,18 +4298,18 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
+   "state": "curtainDark",
    "glass": "off",
    "cast": []
   },
   {
-   "i": 93,
+   "i": 70,
    "line": 34,
-   "start": 138.778,
-   "end": 140.284,
-   "dur": 1.507,
+   "start": 139.782,
+   "end": 141.791,
+   "dur": 2.009,
    "rig": 13,
-   "rigName": "boatLine",
+   "rigName": "nightWall",
    "own": [
     "harbourWide",
     "houseOut",
@@ -4946,35 +4324,6 @@
     "harbourLow"
    ],
    "subject": "nightWall",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 94,
-   "line": 34,
-   "start": 140.284,
-   "end": 141.791,
-   "dur": 1.507,
-   "rig": 15,
-   "rigName": "quayLamp",
-   "own": [
-    "harbourWide",
-    "houseOut",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "quayRun",
-    "waterline",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "boatLine",
    "set": "built",
    "pinned": true,
    "move": "pan",

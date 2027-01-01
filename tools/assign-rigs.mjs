@@ -48,13 +48,6 @@ for (const s of TL.shots) {
     return (l === undefined || s.start - l >= W) && FAMILY[r] !== prevFam;
   });
   if (!pick) pick = p.find(r => { const l = lastUse[pic(r)]; return l === undefined || s.start - l >= W; });
-  // IF THE LINE'S OWN POOL CANNOT DO IT, THE FILM STILL CAN. Repeating a camera inside the window is
-  // the one thing the gate will not have, so the last resort is any rig in the film whose picture is
-  // the oldest, family change first - not the nearest repeat. Measured before this change: 19 pairs.
-  if (!pick) pick = names.filter(r => (lastUse[pic(r)] === undefined || s.start - lastUse[pic(r)] >= W) && FAMILY[r] !== prevFam)
-    .sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
-  if (!pick) pick = names.filter(r => lastUse[pic(r)] === undefined || s.start - lastUse[pic(r)] >= W)
-    .sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
   if (!pick) pick = p.slice().sort((a, b) => (lastUse[pic(a)] ?? -1e9) - (lastUse[pic(b)] ?? -1e9))[0];
   s.rigName = pick;
   s.rig = names.indexOf(pick);
