@@ -119,6 +119,24 @@ export function buildMannequin(T, cfg) {
   const a = BB.makeBlockActor(b, { height: b.height });
   if (!isFinite(a.group.scale.x) || a.group.scale.x === 0) a.group.scale.setScalar(1);
 
+  // THE HAIR IS NOT LACQUER. Measured on THE CURTAIN at 62 s: the head reads as a glossy black cap with
+  // a hard specular lobe. The built cast carries 42 meshes with material colour 18181b and roughness
+  // 0.32 and no map - that is the hair - and the wig pass below never touched them because it only
+  // looks at meshes that carry a map. They hang under unnamed groups, so the whole actor is traversed,
+  // not a.head: measured on a.head the same filter found nothing at all.
+  a.group.traverse(o => {
+    if (!o.isMesh || !o.material || !o.material.color) return;
+    const m = o.material, c = m.color;
+    if (m.map) return;
+    if (m.roughness > 0.5) return;
+    const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    if (lum > 0.16) return;
+    m.roughness = 0.62;
+    m.color = new T.Color(c).lerp(new T.Color(0x2a231d), 0.35);
+    if ('envMapIntensity' in m) m.envMapIntensity = 0.15;
+    m.needsUpdate = true;
+  });
+
   // the wig: matte, no lacquer
   a.head.traverse(o => { if (o.isMesh && o.material && o.material.map) {
     o.material.roughness = 0.92; o.material.metalness = 0.0;
