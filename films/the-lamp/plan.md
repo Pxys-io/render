@@ -415,3 +415,12 @@ in frame at this angle. Measured on `/downloads/tinJ/tinClose.png`, half size.
 
 Per main: that is the last tin pass for this film. If it is still not right, shoot it smaller and
 darker and let the line carry it, and come back after the film exists.
+
+## The flame test (main's cheap test, 01 Jan 15:07)
+
+Ran the frame with the china font hidden (`?nofont=1`). The lamp becomes the chimney tube and a brass
+burner at its base, and **no flame appears anywhere**. So the flame is not hidden inside the china: the
+kit's `vintage_oil_lamp_flame` mesh draws nothing at all, whatever its emissive value, and the fault is
+its scale or its material rather than its position inside the globe. The burner is visible at the base
+of the chimney, which is where the flame belongs, and where the room's light should come from.
+Measured on `/downloads/tinK/tinClose.png`, half size.

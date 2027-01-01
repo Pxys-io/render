@@ -1020,6 +1020,9 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
       o.material.toneMapped = false;
       o.material.needsUpdate = true;
       window.FLAME_MESH = o; } });
+    // main's cheap test (01 Jan 15:07): hide the china font and see whether a flame is inside it
+    if (/[?&]nofont=1/.test(location.search))
+      TL2.traverse(o => { if (o.isMesh && /^vintage_oil_lamp$/.test(o.name || '')) o.visible = false; });
     scene.add(TL2);
     window.TABLE_LAMP = TL2;
   }
