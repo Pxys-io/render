@@ -445,3 +445,17 @@ between the mesh's world y before the reparent, 2.57, and after, 2.36). Rendered
 visible, and the frame mean and sd are identical (160 / 43). The chimney draws as a solid polished tube
 in this render, so the flame at its base is inside an opaque tube. That is the next thing to look at -
 either the chimney is glass and the glass material is wrong, or the flame belongs in front of it.
+
+## The chimney as glass (01 Jan, last pass on the lamp)
+
+The chimney is now glass: metalness 0, roughness 0.06, transparent at opacity 0.16, depthWrite off,
+double-sided, transmission 0.9 where the renderer has it. It reads as glass in the frame - the tube is
+a faint outline instead of a chrome rod, and the light shows through it.
+
+The flame, moved to 0.175 m above the foot: an orange sliver appears, but at the TOP of the frame,
+nowhere near the burner. So the flame's world position is still wrong after the reparent - the lift is
+being applied in a space that is not the world - and it needs one more measurement, not another guess.
+Measured on `/downloads/tinN/tinClose.png`, half size.
+
+Per main this is the last lamp pass: the lamp is lit by the burner's glow with no visible flame at this
+size if the flame will not sit at the burner, and the work moves to line 13, line 5 and the heads.

@@ -1012,6 +1012,16 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // THE LAMP HAS TO BE BURNING (main, 01 Jan 15:06). The kit's flame mesh was never touched by this
     // film, so the globe read as dead glass in a shot whose line is about a burning lamp. The flame is
     // made emissive and its own material is left alone otherwise.
+    // A CHIMNEY IS GLASS (main, 01 Jan 15:11). It was being drawn as polished chrome, so nothing behind
+    // it could ever show, flame or not. Transmission where the renderer has it, and a low-opacity
+    // transparent material either way, which reads better than metal even when it is not physical.
+    TL2.traverse(o => { if (o.isMesh && /glass/i.test(o.name || '')) {
+      const m2 = o.material.clone();
+      m2.metalness = 0.0; m2.roughness = 0.06; m2.transparent = true;
+      m2.opacity = 0.16; m2.depthWrite = false; m2.side = THREE.DoubleSide;
+      if ('transmission' in m2) { m2.transmission = 0.9; m2.thickness = 0.01; m2.ior = 1.5; }
+      if ('envMapIntensity' in m2) m2.envMapIntensity = 1.0;
+      m2.needsUpdate = true; o.material = m2; } });
     TL2.traverse(o => { if (o.isMesh && /flame/i.test(o.name || '')) {
       o.visible = true;
       o.material = o.material.clone();
@@ -1048,7 +1058,7 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
         // puts the flame at the base, and a lamp of this kind burns at the burner under the chimney. The
         // 0.21 m lift is the difference between the two, measured from the mesh's own position before
         // the reparent (world y 2.57) and after (2.36).
-        flame.position.y += 0.21;
+        flame.position.y += 0.175;   // just below the chimney's lower edge, in open air (main, 15:11)
         flame.userData.wantVisible = true;
         window.FLAME_MESH = flame;
       }
