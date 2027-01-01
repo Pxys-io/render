@@ -19,6 +19,7 @@ import { createCharacter as realCharacter, CAST } from '/films/_shared/character
 // placement, the sit drop and the pose channels; its meshes are hidden and the mannequin is grafted
 // into the same group with its feet on the same floor.
 import { loadMannequinLibrary, buildMannequin, poseMannequin } from '/films/_shared/mannequin.js';
+import { buildDoor, buildBed, buildCandle } from '/films/_shared/roompieces.js';
 await loadMannequinLibrary(THREE);
 
 function createCharacter(T, cfg) {
@@ -784,7 +785,16 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // back and side walls
   surface(H.w, H.h, matFor(plasterD, plasterN, plasterA, H.w, H.h, 0xd2c7b2, 0.96), H.x, y0 + H.h / 2, z1, Math.PI);
   surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xcabfab, 0.96), x0, y0 + H.h / 2, H.z, Math.PI / 2);
-  surface(H.d, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96), x1, y0 + H.h / 2, H.z, -Math.PI / 2);
+  // THE RIGHT WALL HAS A DOORWAY IN IT. Built 01 Jan: with the door frame merely standing proud of a
+  // solid wall, the camera sees wall between the jambs and the door reads as a slab leaning on a wall.
+  // Same shape as the window wall: pieces around a real hole, 0.90 wide and 2.05 high at z 9.00.
+  const dz = 9.00, dw = 0.90, dh = 2.05;
+  surface(dz - dw / 2 - z0, H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96),
+          x1, y0 + H.h / 2, (z0 + dz - dw / 2) / 2, -Math.PI / 2);
+  surface(z1 - (dz + dw / 2), H.h, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96),
+          x1, y0 + H.h / 2, (dz + dw / 2 + z1) / 2, -Math.PI / 2);
+  surface(dw, H.h - dh, matFor(plasterD, plasterN, plasterA, H.d, H.h, 0xc6bba7, 0.96),
+          x1, y0 + dh + (H.h - dh) / 2, dz, -Math.PI / 2);
   // the window wall, four pieces around a real hole: the hole is what the harbour comes through
   const sillY = y0 + H.winSill, headY = sillY + H.winH, side = (H.w - H.winW) / 2;
   surface(H.w, H.winSill, matFor(plasterD, plasterN, plasterA, H.w, H.winSill, 0xcfc4af, 0.96),
@@ -1313,6 +1323,10 @@ const RIGS = [
   // THE LAMP AGAINST THE GLASS, for the line where he holds it up to a boat that cannot see him.
   // AIMED AT THE LAMP, NOT THE GLASS. Looking at the window at 2.72 m put the lamp, which stands at
   // 2.36 on the table, under the bottom of the frame: the shot was the curtain again.
+  // THE DOOR AND THE BED, built 01 Jan: the door in the front wall at 3.55, the bed at 1.00, 10.55.
+  { name: 'doorOpen',   subj: 'door',  p: [ 1.70, 2.40,  8.10], look: [ 4.40, 2.15, 9.05], fov: 40, room: true },
+  { name: 'doorFromBed',subj: 'door',  p: [ 2.30, 2.40,  8.45], look: [ 4.40, 2.15, 9.05], fov: 42, room: true },
+  { name: 'bedSide',    subj: 'bed',   p: [ 1.90, 2.50,  9.85], look: [ 0.95, 1.75, 10.85], fov: 50, room: true },
   { name: 'lampAtWindow',subj: 'lamp',  p: [ 3.05, 2.72, 10.55], look: [ 2.15, 2.45,  9.30], fov: 46, room: true },
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
@@ -1535,6 +1549,30 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     // AN OIL TIN IS PAINTED METAL, NOT POLISHED STEEL. At metalness 0.65 with no reflection to take it
     // renders as a grey plastic tub - measured at line 3, mean 101 with the interior a pale disc. Painted
     // tin: mostly diffuse, dark, and rough.
+
+// THE ROOM'S OWN PIECES. A door, a bed and a candle, built from the room's wood and cloth so they belong
+// to it. Main, 01 Jan 09:45 and 09:57: build them, put them in the kit, do not source a kit for them.
+{
+  const woodMesh = (() => { let w = null; if (window.TABLE) window.TABLE.traverse(o => { if (!w && o.isMesh && o.material && o.material.map) w = o; }); return w; })();
+  const wood = woodMesh ? woodMesh.material.clone() : new THREE.MeshStandardMaterial({ color: 0x6b4a2f, roughness: 0.85 });
+  const cloth = new THREE.MeshStandardMaterial({ color: 0x8d8272, roughness: 0.96 });
+  const beyond = new THREE.MeshStandardMaterial({ color: 0x1b2634, roughness: 0.9 });
+  const doorPaint = new THREE.MeshStandardMaterial({ color: 0x2c3a34, roughness: 0.82 });
+  // THE DOOR IS ON THE RIGHT WALL, NOT THE BACK ONE. Measured: the back wall's right end carries the
+  // wall shelf (Shelf_01 at 3.95, 11.08, 0.84 wide), so a door at 3.55 was built straight through it -
+  // the pale strip and the flower knob in every door frame were the shelf, not the panel. The right wall
+  // (x 4.40) is clear from z 7.85 to 10.9. Rotated -90 deg so the panel swings into the room.
+  const door = buildDoor(THREE, { at: { x: 4.40, y: 1.60, z: 9.00 }, mat: wood, panel: doorPaint, beyond, open: -1.0 });  // negative: the panel swings OUT, onto the night, so the room sees a doorway with darkness in it
+  door.rotation.y = -Math.PI / 2;
+  scene.add(door); window.DOOR_PIECE = door;
+  // the night beyond sits out past the open panel, not in its face
+  door.traverse(o => { if (o.isMesh && o.material === beyond) o.position.z = -1.2; });
+  const bed = buildBed(THREE, { at: { x: 1.00, y: 1.60, z: 10.55 }, mat: wood, cloth });
+  scene.add(bed); window.BED_PIECE = bed;
+  const candle = buildCandle(THREE, { at: { x: 2.78, y: 2.36, z: 9.55 }, wax: new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.9 }), wick: new THREE.MeshStandardMaterial({ color: 0x1a1a1a }), dish: wood });
+  candle.userData.light.intensity = 0;
+  scene.add(candle); window.CANDLE_PIECE = candle;
+}
     m.traverse(o => { if (o.isMesh && o.material && /metal/i.test(o.material.name || '')) {
       o.material.metalness = 0.22; o.material.roughness = 0.92;
       o.material.color = new THREE.Color(0x14110f); o.material.envMapIntensity = 0.15;
@@ -1969,6 +2007,7 @@ function renderAt(t) {
   // check called them and it was right. The cause was the moored hull's stern lantern glow, 1.15 m wide
   // and 1.6 m from the camera on a rig that stands at the quay's edge - the sprite covered the frame.
   // A glow is a light seen from a distance; inside 2.5 m it is a lens wipe, so it goes.
+  window.__SCENE = scene; window.__THREE = THREE;  // debug hook: probe-geo reads the scene from here
   if (!window.__GLOWS) { window.__GLOWS = []; scene.traverse(o => { if (o.isSprite) window.__GLOWS.push(o); }); }
   for (const g of window.__GLOWS) {
     if (g.visible && cam.position.distanceTo(g.getWorldPosition(_gp)) < 2.5) g.visible = false;

@@ -179,6 +179,7 @@
   {
    "line": 12,
    "rigs": [
+    "doorOpen",
     "lampAtWindow",
     "houseIn",
     "houseOut",
@@ -242,6 +243,7 @@
   {
    "line": 16,
    "rigs": [
+    "doorOpen",
     "houseIn",
     "roomCorner",
     "doorway",
@@ -258,6 +260,7 @@
   {
    "line": 17,
    "rigs": [
+    "bedSide",
     "roomCorner",
     "roomChair",
     "houseIn",
