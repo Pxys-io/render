@@ -531,3 +531,14 @@ the head fits.
 
 Measured on the re-render (`/downloads/fig4/`): L04 has the father at the table, head fully in frame,
 face lit, hands over the lamp; L23 is the same figure darker with the lamp out, which is its line.
+
+## The 28 lines after the light and framing passes (01 Jan 19:17)
+
+Sheet `/downloads/lines5_sheet.png`, frames `/downloads/lines5/`. The father now reads as a person with
+a face and his head in frame in L02, L04, L06, L08, L14 and L23. The glass and the harbour carry L01,
+L05, L07, L10, L11, L12, L15, L16, L19, L20, L21, L24, L25, L26 and L28. L13 is the street lamp over
+the quay, L27 the boat's deck.
+
+Still failing: L03 puts the tin half out of the frame's right edge; L17 is a door frame with a carved
+panel and no clear subject; L24, L25 and L28 are dark enough to read as near-black on a phone. Those
+four, then the gates.
