@@ -1704,6 +1704,10 @@ function poseFigures(t, sh) {
 
 const _gp = new THREE.Vector3();
 function renderAt(t) {
+  // THE SHOT SAYS WHICH LAMP STATE IT IS IN. The state lives on the shot, not in a page flag, so two
+  // shots of the same camera can be the lamp lit and the lamp out.
+  { const sh0 = (window.TIMELINE && window.TIMELINE.shots || []).find(q => t >= q.start && t < q.start + q.dur);
+    if (sh0 && sh0.lampState && window.LAMP_STATE) window.LAMP_STATE(sh0.lampState); }
   // the swell: a slow, low displacement, so the lamps move a little against the sky
   const pos = waterGeo.attributes.position;
   for (let i = 0; i < pos.count; i++) {

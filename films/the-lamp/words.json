@@ -1,0 +1,2225 @@
+{
+ "audio": "films/the-lamp/voice_synth.wav",
+ "duration": 120.28,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The lamp on our table was older than the house.",
+   "start": 0.353,
+   "end": 2.438,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.353,
+     "end": 0.508,
+     "dur": 0.154
+    },
+    {
+     "text": "lamp",
+     "start": 0.508,
+     "end": 0.568,
+     "dur": 0.06
+    },
+    {
+     "text": "on",
+     "start": 0.568,
+     "end": 0.908,
+     "dur": 0.34
+    },
+    {
+     "text": "our",
+     "start": 0.908,
+     "end": 1.048,
+     "dur": 0.14
+    },
+    {
+     "text": "table",
+     "start": 1.048,
+     "end": 1.108,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 1.108,
+     "end": 1.28,
+     "dur": 0.172
+    },
+    {
+     "text": "older",
+     "start": 1.28,
+     "end": 1.5,
+     "dur": 0.22
+    },
+    {
+     "text": "than",
+     "start": 1.5,
+     "end": 1.66,
+     "dur": 0.16
+    },
+    {
+     "text": "the",
+     "start": 1.66,
+     "end": 1.76,
+     "dur": 0.1
+    },
+    {
+     "text": "house.",
+     "start": 1.76,
+     "end": 2.438,
+     "dur": 0.678
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "It burned oil, and the oil came from the mainland in a tin.",
+   "start": 2.666,
+   "end": 7.036,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 2.666,
+     "end": 2.89,
+     "dur": 0.224
+    },
+    {
+     "text": "burned",
+     "start": 2.89,
+     "end": 3.088,
+     "dur": 0.198
+    },
+    {
+     "text": "oil,",
+     "start": 3.088,
+     "end": 4.011,
+     "dur": 0.922
+    },
+    {
+     "text": "and",
+     "start": 4.011,
+     "end": 4.235,
+     "dur": 0.224
+    },
+    {
+     "text": "the",
+     "start": 4.235,
+     "end": 4.459,
+     "dur": 0.224
+    },
+    {
+     "text": "oil",
+     "start": 4.459,
+     "end": 4.683,
+     "dur": 0.224
+    },
+    {
+     "text": "came",
+     "start": 4.683,
+     "end": 5.063,
+     "dur": 0.38
+    },
+    {
+     "text": "from",
+     "start": 5.063,
+     "end": 5.123,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 5.123,
+     "end": 5.523,
+     "dur": 0.4
+    },
+    {
+     "text": "mainland",
+     "start": 5.523,
+     "end": 5.583,
+     "dur": 0.06
+    },
+    {
+     "text": "in",
+     "start": 5.583,
+     "end": 6.028,
+     "dur": 0.445
+    },
+    {
+     "text": "a",
+     "start": 6.028,
+     "end": 6.252,
+     "dur": 0.224
+    },
+    {
+     "text": "tin.",
+     "start": 6.252,
+     "end": 7.036,
+     "dur": 0.784
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "My father filled it every evening before dark.",
+   "start": 7.101,
+   "end": 11.291,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "My",
+     "start": 7.101,
+     "end": 7.161,
+     "dur": 0.06
+    },
+    {
+     "text": "father",
+     "start": 7.161,
+     "end": 8.069,
+     "dur": 0.908
+    },
+    {
+     "text": "filled",
+     "start": 8.069,
+     "end": 8.129,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 8.129,
+     "end": 8.287,
+     "dur": 0.158
+    },
+    {
+     "text": "every",
+     "start": 8.287,
+     "end": 9.256,
+     "dur": 0.968
+    },
+    {
+     "text": "evening",
+     "start": 9.256,
+     "end": 9.974,
+     "dur": 0.718
+    },
+    {
+     "text": "before",
+     "start": 9.974,
+     "end": 10.703,
+     "dur": 0.729
+    },
+    {
+     "text": "dark.",
+     "start": 10.703,
+     "end": 11.291,
+     "dur": 0.588
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "He filled it whether anyone was coming or not.",
+   "start": 11.416,
+   "end": 14.431,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 11.416,
+     "end": 11.476,
+     "dur": 0.06
+    },
+    {
+     "text": "filled",
+     "start": 11.476,
+     "end": 11.75,
+     "dur": 0.274
+    },
+    {
+     "text": "it",
+     "start": 11.75,
+     "end": 12.424,
+     "dur": 0.675
+    },
+    {
+     "text": "whether",
+     "start": 12.424,
+     "end": 12.804,
+     "dur": 0.38
+    },
+    {
+     "text": "anyone",
+     "start": 12.804,
+     "end": 12.864,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 12.864,
+     "end": 12.924,
+     "dur": 0.06
+    },
+    {
+     "text": "coming",
+     "start": 12.924,
+     "end": 13.556,
+     "dur": 0.632
+    },
+    {
+     "text": "or",
+     "start": 13.556,
+     "end": 13.75,
+     "dur": 0.195
+    },
+    {
+     "text": "not.",
+     "start": 13.75,
+     "end": 14.431,
+     "dur": 0.681
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "The harbour does not stop being dark because the boats stopped.",
+   "start": 14.526,
+   "end": 18.736,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 14.526,
+     "end": 14.586,
+     "dur": 0.06
+    },
+    {
+     "text": "harbour",
+     "start": 14.586,
+     "end": 15.481,
+     "dur": 0.895
+    },
+    {
+     "text": "does",
+     "start": 15.481,
+     "end": 15.546,
+     "dur": 0.065
+    },
+    {
+     "text": "not",
+     "start": 15.546,
+     "end": 15.801,
+     "dur": 0.255
+    },
+    {
+     "text": "stop",
+     "start": 15.801,
+     "end": 15.861,
+     "dur": 0.06
+    },
+    {
+     "text": "being",
+     "start": 15.861,
+     "end": 16.062,
+     "dur": 0.2
+    },
+    {
+     "text": "dark",
+     "start": 16.062,
+     "end": 16.567,
+     "dur": 0.505
+    },
+    {
+     "text": "because",
+     "start": 16.567,
+     "end": 17.077,
+     "dur": 0.51
+    },
+    {
+     "text": "the",
+     "start": 17.077,
+     "end": 17.517,
+     "dur": 0.44
+    },
+    {
+     "text": "boats",
+     "start": 17.517,
+     "end": 17.717,
+     "dur": 0.2
+    },
+    {
+     "text": "stopped.",
+     "start": 17.717,
+     "end": 18.736,
+     "dur": 1.018
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "The first winter I was allowed to fill it myself, I spilled it.",
+   "start": 18.921,
+   "end": 24.901,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 19.15,
+     "end": 19.278,
+     "dur": 0.127
+    },
+    {
+     "text": "first",
+     "start": 19.278,
+     "end": 19.338,
+     "dur": 0.06
+    },
+    {
+     "text": "winter",
+     "start": 19.338,
+     "end": 19.778,
+     "dur": 0.44
+    },
+    {
+     "text": "I",
+     "start": 19.778,
+     "end": 19.938,
+     "dur": 0.16
+    },
+    {
+     "text": "was",
+     "start": 19.938,
+     "end": 20.298,
+     "dur": 0.36
+    },
+    {
+     "text": "allowed",
+     "start": 20.298,
+     "end": 20.378,
+     "dur": 0.08
+    },
+    {
+     "text": "to",
+     "start": 20.378,
+     "end": 20.634,
+     "dur": 0.256
+    },
+    {
+     "text": "fill",
+     "start": 20.634,
+     "end": 20.694,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 20.694,
+     "end": 21.234,
+     "dur": 0.54
+    },
+    {
+     "text": "myself,",
+     "start": 21.234,
+     "end": 23.463,
+     "dur": 2.229
+    },
+    {
+     "text": "I",
+     "start": 23.463,
+     "end": 24.296,
+     "dur": 0.833
+    },
+    {
+     "text": "spilled",
+     "start": 24.296,
+     "end": 24.356,
+     "dur": 0.06
+    },
+    {
+     "text": "it.",
+     "start": 24.356,
+     "end": 24.901,
+     "dur": 0.545
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "He did not tell me off. He said the wick drinks what it needs.",
+   "start": 25.952,
+   "end": 30.522,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 25.952,
+     "end": 26.352,
+     "dur": 0.4
+    },
+    {
+     "text": "did",
+     "start": 26.352,
+     "end": 26.412,
+     "dur": 0.06
+    },
+    {
+     "text": "not",
+     "start": 26.412,
+     "end": 26.532,
+     "dur": 0.12
+    },
+    {
+     "text": "tell",
+     "start": 26.532,
+     "end": 26.914,
+     "dur": 0.382
+    },
+    {
+     "text": "me",
+     "start": 26.914,
+     "end": 27.154,
+     "dur": 0.241
+    },
+    {
+     "text": "off.",
+     "start": 27.154,
+     "end": 28.166,
+     "dur": 1.012
+    },
+    {
+     "text": "He",
+     "start": 28.166,
+     "end": 28.226,
+     "dur": 0.06
+    },
+    {
+     "text": "said",
+     "start": 28.226,
+     "end": 28.466,
+     "dur": 0.24
+    },
+    {
+     "text": "the",
+     "start": 28.466,
+     "end": 28.846,
+     "dur": 0.38
+    },
+    {
+     "text": "wick",
+     "start": 28.846,
+     "end": 28.906,
+     "dur": 0.06
+    },
+    {
+     "text": "drinks",
+     "start": 28.906,
+     "end": 28.966,
+     "dur": 0.06
+    },
+    {
+     "text": "what",
+     "start": 28.966,
+     "end": 29.439,
+     "dur": 0.473
+    },
+    {
+     "text": "it",
+     "start": 29.439,
+     "end": 29.68,
+     "dur": 0.241
+    },
+    {
+     "text": "needs.",
+     "start": 29.68,
+     "end": 30.522,
+     "dur": 0.842
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "The rest goes on the wood and stays there.",
+   "start": 31.481,
+   "end": 34.351,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 31.481,
+     "end": 31.541,
+     "dur": 0.06
+    },
+    {
+     "text": "rest",
+     "start": 31.541,
+     "end": 31.87,
+     "dur": 0.329
+    },
+    {
+     "text": "goes",
+     "start": 31.87,
+     "end": 32.3,
+     "dur": 0.43
+    },
+    {
+     "text": "on",
+     "start": 32.3,
+     "end": 32.66,
+     "dur": 0.36
+    },
+    {
+     "text": "the",
+     "start": 32.66,
+     "end": 32.9,
+     "dur": 0.24
+    },
+    {
+     "text": "wood",
+     "start": 32.9,
+     "end": 32.96,
+     "dur": 0.06
+    },
+    {
+     "text": "and",
+     "start": 32.96,
+     "end": 33.228,
+     "dur": 0.268
+    },
+    {
+     "text": "stays",
+     "start": 33.228,
+     "end": 33.478,
+     "dur": 0.25
+    },
+    {
+     "text": "there.",
+     "start": 33.478,
+     "end": 34.351,
+     "dur": 0.873
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "You can still see the mark on the table.",
+   "start": 34.423,
+   "end": 37.408,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "You",
+     "start": 34.423,
+     "end": 34.683,
+     "dur": 0.26
+    },
+    {
+     "text": "can",
+     "start": 34.683,
+     "end": 34.743,
+     "dur": 0.06
+    },
+    {
+     "text": "still",
+     "start": 34.743,
+     "end": 34.952,
+     "dur": 0.209
+    },
+    {
+     "text": "see",
+     "start": 34.952,
+     "end": 35.651,
+     "dur": 0.7
+    },
+    {
+     "text": "the",
+     "start": 35.651,
+     "end": 35.831,
+     "dur": 0.18
+    },
+    {
+     "text": "mark",
+     "start": 35.831,
+     "end": 35.891,
+     "dur": 0.06
+    },
+    {
+     "text": "on",
+     "start": 35.891,
+     "end": 35.99,
+     "dur": 0.099
+    },
+    {
+     "text": "the",
+     "start": 35.99,
+     "end": 36.73,
+     "dur": 0.74
+    },
+    {
+     "text": "table.",
+     "start": 36.73,
+     "end": 37.408,
+     "dur": 0.678
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "The light in that room was never bright.",
+   "start": 37.481,
+   "end": 41.111,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 37.481,
+     "end": 37.607,
+     "dur": 0.126
+    },
+    {
+     "text": "light",
+     "start": 37.607,
+     "end": 37.923,
+     "dur": 0.316
+    },
+    {
+     "text": "in",
+     "start": 37.923,
+     "end": 38.178,
+     "dur": 0.256
+    },
+    {
+     "text": "that",
+     "start": 38.178,
+     "end": 38.794,
+     "dur": 0.616
+    },
+    {
+     "text": "room",
+     "start": 38.794,
+     "end": 38.854,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 38.854,
+     "end": 39.375,
+     "dur": 0.521
+    },
+    {
+     "text": "never",
+     "start": 39.375,
+     "end": 40.007,
+     "dur": 0.631
+    },
+    {
+     "text": "bright.",
+     "start": 40.007,
+     "end": 41.111,
+     "dur": 1.105
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "It was enough to see the plates by, and the faces across them.",
+   "start": 41.19,
+   "end": 45.43,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 41.19,
+     "end": 41.51,
+     "dur": 0.32
+    },
+    {
+     "text": "was",
+     "start": 41.51,
+     "end": 41.584,
+     "dur": 0.074
+    },
+    {
+     "text": "enough",
+     "start": 41.584,
+     "end": 42.089,
+     "dur": 0.504
+    },
+    {
+     "text": "to",
+     "start": 42.089,
+     "end": 42.149,
+     "dur": 0.06
+    },
+    {
+     "text": "see",
+     "start": 42.149,
+     "end": 42.309,
+     "dur": 0.16
+    },
+    {
+     "text": "the",
+     "start": 42.309,
+     "end": 42.449,
+     "dur": 0.14
+    },
+    {
+     "text": "plates",
+     "start": 42.449,
+     "end": 42.715,
+     "dur": 0.266
+    },
+    {
+     "text": "by,",
+     "start": 42.715,
+     "end": 43.556,
+     "dur": 0.842
+    },
+    {
+     "text": "and",
+     "start": 43.556,
+     "end": 43.876,
+     "dur": 0.32
+    },
+    {
+     "text": "the",
+     "start": 43.876,
+     "end": 44.036,
+     "dur": 0.16
+    },
+    {
+     "text": "faces",
+     "start": 44.036,
+     "end": 44.576,
+     "dur": 0.54
+    },
+    {
+     "text": "across",
+     "start": 44.576,
+     "end": 44.656,
+     "dur": 0.08
+    },
+    {
+     "text": "them.",
+     "start": 44.656,
+     "end": 45.43,
+     "dur": 0.773
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "When the last boat went out, my father watched it from the door.",
+   "start": 46.086,
+   "end": 50.411,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "When",
+     "start": 46.086,
+     "end": 46.146,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 46.146,
+     "end": 46.299,
+     "dur": 0.154
+    },
+    {
+     "text": "last",
+     "start": 46.299,
+     "end": 46.821,
+     "dur": 0.522
+    },
+    {
+     "text": "boat",
+     "start": 46.821,
+     "end": 47.121,
+     "dur": 0.3
+    },
+    {
+     "text": "went",
+     "start": 47.121,
+     "end": 47.181,
+     "dur": 0.06
+    },
+    {
+     "text": "out,",
+     "start": 47.181,
+     "end": 47.86,
+     "dur": 0.679
+    },
+    {
+     "text": "my",
+     "start": 47.86,
+     "end": 48.082,
+     "dur": 0.222
+    },
+    {
+     "text": "father",
+     "start": 48.082,
+     "end": 48.525,
+     "dur": 0.444
+    },
+    {
+     "text": "watched",
+     "start": 48.525,
+     "end": 48.969,
+     "dur": 0.444
+    },
+    {
+     "text": "it",
+     "start": 48.969,
+     "end": 49.349,
+     "dur": 0.38
+    },
+    {
+     "text": "from",
+     "start": 49.349,
+     "end": 49.413,
+     "dur": 0.064
+    },
+    {
+     "text": "the",
+     "start": 49.413,
+     "end": 49.873,
+     "dur": 0.46
+    },
+    {
+     "text": "door.",
+     "start": 49.873,
+     "end": 50.411,
+     "dur": 0.538
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "He held the lamp up, though the boat could not see him.",
+   "start": 51.1,
+   "end": 54.83,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 51.1,
+     "end": 51.16,
+     "dur": 0.06
+    },
+    {
+     "text": "held",
+     "start": 51.16,
+     "end": 51.302,
+     "dur": 0.142
+    },
+    {
+     "text": "the",
+     "start": 51.302,
+     "end": 51.528,
+     "dur": 0.226
+    },
+    {
+     "text": "lamp",
+     "start": 51.528,
+     "end": 52.054,
+     "dur": 0.526
+    },
+    {
+     "text": "up,",
+     "start": 52.054,
+     "end": 52.432,
+     "dur": 0.378
+    },
+    {
+     "text": "though",
+     "start": 52.432,
+     "end": 52.908,
+     "dur": 0.476
+    },
+    {
+     "text": "the",
+     "start": 52.908,
+     "end": 53.134,
+     "dur": 0.226
+    },
+    {
+     "text": "boat",
+     "start": 53.134,
+     "end": 53.36,
+     "dur": 0.226
+    },
+    {
+     "text": "could",
+     "start": 53.36,
+     "end": 53.586,
+     "dur": 0.226
+    },
+    {
+     "text": "not",
+     "start": 53.586,
+     "end": 53.966,
+     "dur": 0.38
+    },
+    {
+     "text": "see",
+     "start": 53.966,
+     "end": 54.266,
+     "dur": 0.3
+    },
+    {
+     "text": "him.",
+     "start": 54.266,
+     "end": 54.83,
+     "dur": 0.563
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Then he came in and filled it again.",
+   "start": 54.958,
+   "end": 57.138,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "Then",
+     "start": 54.958,
+     "end": 55.132,
+     "dur": 0.174
+    },
+    {
+     "text": "he",
+     "start": 55.132,
+     "end": 55.306,
+     "dur": 0.174
+    },
+    {
+     "text": "came",
+     "start": 55.306,
+     "end": 55.481,
+     "dur": 0.174
+    },
+    {
+     "text": "in",
+     "start": 55.481,
+     "end": 55.655,
+     "dur": 0.174
+    },
+    {
+     "text": "and",
+     "start": 55.655,
+     "end": 56.075,
+     "dur": 0.42
+    },
+    {
+     "text": "filled",
+     "start": 56.075,
+     "end": 56.255,
+     "dur": 0.18
+    },
+    {
+     "text": "it",
+     "start": 56.255,
+     "end": 56.355,
+     "dur": 0.1
+    },
+    {
+     "text": "again.",
+     "start": 56.355,
+     "end": 57.138,
+     "dur": 0.782
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "I asked him why, if nobody was out there.",
+   "start": 58.544,
+   "end": 62.309,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 58.544,
+     "end": 58.604,
+     "dur": 0.06
+    },
+    {
+     "text": "asked",
+     "start": 58.604,
+     "end": 58.979,
+     "dur": 0.375
+    },
+    {
+     "text": "him",
+     "start": 58.979,
+     "end": 59.447,
+     "dur": 0.468
+    },
+    {
+     "text": "why,",
+     "start": 59.447,
+     "end": 59.891,
+     "dur": 0.445
+    },
+    {
+     "text": "if",
+     "start": 59.891,
+     "end": 60.37,
+     "dur": 0.478
+    },
+    {
+     "text": "nobody",
+     "start": 60.37,
+     "end": 61.054,
+     "dur": 0.685
+    },
+    {
+     "text": "was",
+     "start": 61.054,
+     "end": 61.282,
+     "dur": 0.228
+    },
+    {
+     "text": "out",
+     "start": 61.282,
+     "end": 61.742,
+     "dur": 0.46
+    },
+    {
+     "text": "there.",
+     "start": 61.742,
+     "end": 62.309,
+     "dur": 0.567
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "He said the lamp is not for the boats. It is for the room.",
+   "start": 62.974,
+   "end": 65.434,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 62.974,
+     "end": 63.054,
+     "dur": 0.08
+    },
+    {
+     "text": "said",
+     "start": 63.054,
+     "end": 63.254,
+     "dur": 0.2
+    },
+    {
+     "text": "the",
+     "start": 63.254,
+     "end": 63.414,
+     "dur": 0.16
+    },
+    {
+     "text": "lamp",
+     "start": 63.414,
+     "end": 63.492,
+     "dur": 0.078
+    },
+    {
+     "text": "is",
+     "start": 63.492,
+     "end": 63.672,
+     "dur": 0.18
+    },
+    {
+     "text": "not",
+     "start": 63.672,
+     "end": 63.732,
+     "dur": 0.06
+    },
+    {
+     "text": "for",
+     "start": 63.732,
+     "end": 63.792,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 63.792,
+     "end": 63.892,
+     "dur": 0.1
+    },
+    {
+     "text": "boats.",
+     "start": 63.892,
+     "end": 64.463,
+     "dur": 0.571
+    },
+    {
+     "text": "It",
+     "start": 64.463,
+     "end": 64.593,
+     "dur": 0.129
+    },
+    {
+     "text": "is",
+     "start": 64.593,
+     "end": 64.722,
+     "dur": 0.129
+    },
+    {
+     "text": "for",
+     "start": 64.722,
+     "end": 64.851,
+     "dur": 0.129
+    },
+    {
+     "text": "the",
+     "start": 64.851,
+     "end": 65.211,
+     "dur": 0.36
+    },
+    {
+     "text": "room.",
+     "start": 65.211,
+     "end": 65.434,
+     "dur": 0.223
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "The winter he was ill, I filled it every night.",
+   "start": 66.411,
+   "end": 69.796,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "The",
+     "start": 66.411,
+     "end": 66.471,
+     "dur": 0.06
+    },
+    {
+     "text": "winter",
+     "start": 66.471,
+     "end": 66.85,
+     "dur": 0.379
+    },
+    {
+     "text": "he",
+     "start": 66.85,
+     "end": 67.19,
+     "dur": 0.34
+    },
+    {
+     "text": "was",
+     "start": 67.19,
+     "end": 67.29,
+     "dur": 0.1
+    },
+    {
+     "text": "ill,",
+     "start": 67.29,
+     "end": 67.765,
+     "dur": 0.475
+    },
+    {
+     "text": "I",
+     "start": 67.765,
+     "end": 67.825,
+     "dur": 0.06
+    },
+    {
+     "text": "filled",
+     "start": 67.825,
+     "end": 68.424,
+     "dur": 0.599
+    },
+    {
+     "text": "it",
+     "start": 68.424,
+     "end": 68.607,
+     "dur": 0.183
+    },
+    {
+     "text": "every",
+     "start": 68.607,
+     "end": 69.406,
+     "dur": 0.799
+    },
+    {
+     "text": "night.",
+     "start": 69.406,
+     "end": 69.796,
+     "dur": 0.39
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "I got the wick right by the third week.",
+   "start": 71.715,
+   "end": 74.305,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 71.715,
+     "end": 72.015,
+     "dur": 0.3
+    },
+    {
+     "text": "got",
+     "start": 72.015,
+     "end": 72.315,
+     "dur": 0.3
+    },
+    {
+     "text": "the",
+     "start": 72.315,
+     "end": 72.375,
+     "dur": 0.06
+    },
+    {
+     "text": "wick",
+     "start": 72.375,
+     "end": 72.435,
+     "dur": 0.06
+    },
+    {
+     "text": "right",
+     "start": 72.435,
+     "end": 72.591,
+     "dur": 0.156
+    },
+    {
+     "text": "by",
+     "start": 72.591,
+     "end": 73.066,
+     "dur": 0.475
+    },
+    {
+     "text": "the",
+     "start": 73.066,
+     "end": 73.446,
+     "dur": 0.38
+    },
+    {
+     "text": "third",
+     "start": 73.446,
+     "end": 73.626,
+     "dur": 0.18
+    },
+    {
+     "text": "week.",
+     "start": 73.626,
+     "end": 74.305,
+     "dur": 0.679
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "He could see it from the bed, and he said it was better than his.",
+   "start": 75.619,
+   "end": 79.669,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "He",
+     "start": 75.619,
+     "end": 75.719,
+     "dur": 0.1
+    },
+    {
+     "text": "could",
+     "start": 75.719,
+     "end": 75.939,
+     "dur": 0.22
+    },
+    {
+     "text": "see",
+     "start": 75.939,
+     "end": 76.179,
+     "dur": 0.24
+    },
+    {
+     "text": "it",
+     "start": 76.179,
+     "end": 76.319,
+     "dur": 0.14
+    },
+    {
+     "text": "from",
+     "start": 76.319,
+     "end": 76.719,
+     "dur": 0.4
+    },
+    {
+     "text": "the",
+     "start": 76.719,
+     "end": 76.919,
+     "dur": 0.2
+    },
+    {
+     "text": "bed,",
+     "start": 76.919,
+     "end": 77.147,
+     "dur": 0.228
+    },
+    {
+     "text": "and",
+     "start": 77.147,
+     "end": 77.345,
+     "dur": 0.198
+    },
+    {
+     "text": "he",
+     "start": 77.345,
+     "end": 77.792,
+     "dur": 0.448
+    },
+    {
+     "text": "said",
+     "start": 77.792,
+     "end": 77.99,
+     "dur": 0.198
+    },
+    {
+     "text": "it",
+     "start": 77.99,
+     "end": 78.187,
+     "dur": 0.198
+    },
+    {
+     "text": "was",
+     "start": 78.187,
+     "end": 78.385,
+     "dur": 0.198
+    },
+    {
+     "text": "better",
+     "start": 78.385,
+     "end": 78.91,
+     "dur": 0.525
+    },
+    {
+     "text": "than",
+     "start": 78.91,
+     "end": 78.97,
+     "dur": 0.06
+    },
+    {
+     "text": "his.",
+     "start": 78.97,
+     "end": 79.669,
+     "dur": 0.699
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "I do not think it was better. I think he was being kind.",
+   "start": 79.732,
+   "end": 84.567,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 79.732,
+     "end": 79.986,
+     "dur": 0.254
+    },
+    {
+     "text": "do",
+     "start": 79.986,
+     "end": 80.241,
+     "dur": 0.254
+    },
+    {
+     "text": "not",
+     "start": 80.241,
+     "end": 80.495,
+     "dur": 0.254
+    },
+    {
+     "text": "think",
+     "start": 80.495,
+     "end": 80.935,
+     "dur": 0.44
+    },
+    {
+     "text": "it",
+     "start": 80.935,
+     "end": 80.995,
+     "dur": 0.06
+    },
+    {
+     "text": "was",
+     "start": 80.995,
+     "end": 81.055,
+     "dur": 0.06
+    },
+    {
+     "text": "better.",
+     "start": 81.055,
+     "end": 82.404,
+     "dur": 1.349
+    },
+    {
+     "text": "I",
+     "start": 82.404,
+     "end": 82.658,
+     "dur": 0.254
+    },
+    {
+     "text": "think",
+     "start": 82.658,
+     "end": 82.913,
+     "dur": 0.254
+    },
+    {
+     "text": "he",
+     "start": 82.913,
+     "end": 83.167,
+     "dur": 0.254
+    },
+    {
+     "text": "was",
+     "start": 83.167,
+     "end": 83.607,
+     "dur": 0.44
+    },
+    {
+     "text": "being",
+     "start": 83.607,
+     "end": 83.767,
+     "dur": 0.16
+    },
+    {
+     "text": "kind.",
+     "start": 83.767,
+     "end": 84.567,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "In March the tin was empty and the shop had stopped ordering them.",
+   "start": 85.513,
+   "end": 89.903,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "In",
+     "start": 85.513,
+     "end": 85.793,
+     "dur": 0.28
+    },
+    {
+     "text": "March",
+     "start": 85.793,
+     "end": 85.953,
+     "dur": 0.16
+    },
+    {
+     "text": "the",
+     "start": 85.953,
+     "end": 86.188,
+     "dur": 0.235
+    },
+    {
+     "text": "tin",
+     "start": 86.188,
+     "end": 86.288,
+     "dur": 0.1
+    },
+    {
+     "text": "was",
+     "start": 86.288,
+     "end": 86.388,
+     "dur": 0.1
+    },
+    {
+     "text": "empty",
+     "start": 86.388,
+     "end": 87.089,
+     "dur": 0.7
+    },
+    {
+     "text": "and",
+     "start": 87.089,
+     "end": 87.314,
+     "dur": 0.225
+    },
+    {
+     "text": "the",
+     "start": 87.314,
+     "end": 87.539,
+     "dur": 0.225
+    },
+    {
+     "text": "shop",
+     "start": 87.539,
+     "end": 87.764,
+     "dur": 0.225
+    },
+    {
+     "text": "had",
+     "start": 87.764,
+     "end": 87.989,
+     "dur": 0.225
+    },
+    {
+     "text": "stopped",
+     "start": 87.989,
+     "end": 88.529,
+     "dur": 0.54
+    },
+    {
+     "text": "ordering",
+     "start": 88.529,
+     "end": 88.885,
+     "dur": 0.355
+    },
+    {
+     "text": "them.",
+     "start": 88.885,
+     "end": 89.903,
+     "dur": 1.018
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "I burned the last of it slowly, a little each night.",
+   "start": 90.735,
+   "end": 94.365,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 90.735,
+     "end": 90.795,
+     "dur": 0.06
+    },
+    {
+     "text": "burned",
+     "start": 90.795,
+     "end": 91.387,
+     "dur": 0.592
+    },
+    {
+     "text": "the",
+     "start": 91.387,
+     "end": 91.487,
+     "dur": 0.1
+    },
+    {
+     "text": "last",
+     "start": 91.487,
+     "end": 91.567,
+     "dur": 0.08
+    },
+    {
+     "text": "of",
+     "start": 91.567,
+     "end": 92.109,
+     "dur": 0.542
+    },
+    {
+     "text": "it",
+     "start": 92.109,
+     "end": 92.169,
+     "dur": 0.06
+    },
+    {
+     "text": "slowly,",
+     "start": 92.169,
+     "end": 93.016,
+     "dur": 0.847
+    },
+    {
+     "text": "a",
+     "start": 93.016,
+     "end": 93.224,
+     "dur": 0.207
+    },
+    {
+     "text": "little",
+     "start": 93.224,
+     "end": 93.564,
+     "dur": 0.34
+    },
+    {
+     "text": "each",
+     "start": 93.564,
+     "end": 93.804,
+     "dur": 0.24
+    },
+    {
+     "text": "night.",
+     "start": 93.804,
+     "end": 94.365,
+     "dur": 0.561
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "When it went out, the room went dark in a way it had not before.",
+   "start": 94.5,
+   "end": 99.51,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "When",
+     "start": 94.5,
+     "end": 94.56,
+     "dur": 0.06
+    },
+    {
+     "text": "it",
+     "start": 94.56,
+     "end": 94.739,
+     "dur": 0.179
+    },
+    {
+     "text": "went",
+     "start": 94.739,
+     "end": 95.233,
+     "dur": 0.494
+    },
+    {
+     "text": "out,",
+     "start": 95.233,
+     "end": 96.116,
+     "dur": 0.883
+    },
+    {
+     "text": "the",
+     "start": 96.116,
+     "end": 96.376,
+     "dur": 0.26
+    },
+    {
+     "text": "room",
+     "start": 96.376,
+     "end": 96.436,
+     "dur": 0.06
+    },
+    {
+     "text": "went",
+     "start": 96.436,
+     "end": 96.496,
+     "dur": 0.06
+    },
+    {
+     "text": "dark",
+     "start": 96.496,
+     "end": 96.944,
+     "dur": 0.448
+    },
+    {
+     "text": "in",
+     "start": 96.944,
+     "end": 97.188,
+     "dur": 0.244
+    },
+    {
+     "text": "a",
+     "start": 97.188,
+     "end": 97.608,
+     "dur": 0.42
+    },
+    {
+     "text": "way",
+     "start": 97.608,
+     "end": 97.768,
+     "dur": 0.16
+    },
+    {
+     "text": "it",
+     "start": 97.768,
+     "end": 97.968,
+     "dur": 0.2
+    },
+    {
+     "text": "had",
+     "start": 97.968,
+     "end": 98.028,
+     "dur": 0.06
+    },
+    {
+     "text": "not",
+     "start": 98.028,
+     "end": 98.46,
+     "dur": 0.432
+    },
+    {
+     "text": "before.",
+     "start": 98.46,
+     "end": 99.51,
+     "dur": 1.05
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "My mother lit a candle and said it was the same light.",
+   "start": 99.623,
+   "end": 104.103,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "My",
+     "start": 99.623,
+     "end": 100.023,
+     "dur": 0.4
+    },
+    {
+     "text": "mother",
+     "start": 100.023,
+     "end": 100.58,
+     "dur": 0.557
+    },
+    {
+     "text": "lit",
+     "start": 100.58,
+     "end": 100.76,
+     "dur": 0.18
+    },
+    {
+     "text": "a",
+     "start": 100.76,
+     "end": 100.82,
+     "dur": 0.06
+    },
+    {
+     "text": "candle",
+     "start": 100.82,
+     "end": 101.507,
+     "dur": 0.687
+    },
+    {
+     "text": "and",
+     "start": 101.507,
+     "end": 101.567,
+     "dur": 0.06
+    },
+    {
+     "text": "said",
+     "start": 101.567,
+     "end": 101.935,
+     "dur": 0.368
+    },
+    {
+     "text": "it",
+     "start": 101.935,
+     "end": 102.224,
+     "dur": 0.289
+    },
+    {
+     "text": "was",
+     "start": 102.224,
+     "end": 102.513,
+     "dur": 0.289
+    },
+    {
+     "text": "the",
+     "start": 102.513,
+     "end": 102.802,
+     "dur": 0.289
+    },
+    {
+     "text": "same",
+     "start": 102.802,
+     "end": 103.322,
+     "dur": 0.52
+    },
+    {
+     "text": "light.",
+     "start": 103.322,
+     "end": 104.103,
+     "dur": 0.781
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "It was not the same light.",
+   "start": 104.993,
+   "end": 106.088,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "It",
+     "start": 104.993,
+     "end": 105.122,
+     "dur": 0.129
+    },
+    {
+     "text": "was",
+     "start": 105.122,
+     "end": 105.251,
+     "dur": 0.129
+    },
+    {
+     "text": "not",
+     "start": 105.251,
+     "end": 105.311,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 105.311,
+     "end": 105.371,
+     "dur": 0.06
+    },
+    {
+     "text": "same",
+     "start": 105.371,
+     "end": 105.431,
+     "dur": 0.06
+    },
+    {
+     "text": "light.",
+     "start": 105.431,
+     "end": 106.088,
+     "dur": 0.657
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "I kept the lamp on the table, clean, with the wick trimmed.",
+   "start": 107.501,
+   "end": 110.116,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 107.501,
+     "end": 107.561,
+     "dur": 0.06
+    },
+    {
+     "text": "kept",
+     "start": 107.561,
+     "end": 107.621,
+     "dur": 0.06
+    },
+    {
+     "text": "the",
+     "start": 107.621,
+     "end": 107.741,
+     "dur": 0.12
+    },
+    {
+     "text": "lamp",
+     "start": 107.741,
+     "end": 108.021,
+     "dur": 0.28
+    },
+    {
+     "text": "on",
+     "start": 108.021,
+     "end": 108.241,
+     "dur": 0.22
+    },
+    {
+     "text": "the",
+     "start": 108.241,
+     "end": 108.301,
+     "dur": 0.06
+    },
+    {
+     "text": "table,",
+     "start": 108.301,
+     "end": 108.458,
+     "dur": 0.157
+    },
+    {
+     "text": "clean,",
+     "start": 108.458,
+     "end": 109.11,
+     "dur": 0.652
+    },
+    {
+     "text": "with",
+     "start": 109.11,
+     "end": 109.244,
+     "dur": 0.134
+    },
+    {
+     "text": "the",
+     "start": 109.244,
+     "end": 109.378,
+     "dur": 0.134
+    },
+    {
+     "text": "wick",
+     "start": 109.378,
+     "end": 109.512,
+     "dur": 0.134
+    },
+    {
+     "text": "trimmed.",
+     "start": 109.512,
+     "end": 110.116,
+     "dur": 0.603
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "People ask why I keep a lamp I cannot fill.",
+   "start": 110.172,
+   "end": 115.192,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "People",
+     "start": 110.172,
+     "end": 110.694,
+     "dur": 0.522
+    },
+    {
+     "text": "ask",
+     "start": 110.694,
+     "end": 110.874,
+     "dur": 0.18
+    },
+    {
+     "text": "why",
+     "start": 110.874,
+     "end": 111.037,
+     "dur": 0.164
+    },
+    {
+     "text": "I",
+     "start": 111.037,
+     "end": 111.659,
+     "dur": 0.622
+    },
+    {
+     "text": "keep",
+     "start": 111.659,
+     "end": 112.281,
+     "dur": 0.622
+    },
+    {
+     "text": "a",
+     "start": 112.281,
+     "end": 112.341,
+     "dur": 0.06
+    },
+    {
+     "text": "lamp",
+     "start": 112.341,
+     "end": 113.025,
+     "dur": 0.684
+    },
+    {
+     "text": "I",
+     "start": 113.025,
+     "end": 113.385,
+     "dur": 0.36
+    },
+    {
+     "text": "cannot",
+     "start": 113.385,
+     "end": 113.64,
+     "dur": 0.256
+    },
+    {
+     "text": "fill.",
+     "start": 113.64,
+     "end": 115.192,
+     "dur": 1.551
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "I tell them it is not for the boats.",
+   "start": 115.247,
+   "end": 119.732,
+   "mode": "measured",
+   "words": [
+    {
+     "text": "I",
+     "start": 115.247,
+     "end": 115.627,
+     "dur": 0.38
+    },
+    {
+     "text": "tell",
+     "start": 115.627,
+     "end": 116.027,
+     "dur": 0.4
+    },
+    {
+     "text": "them",
+     "start": 116.027,
+     "end": 116.267,
+     "dur": 0.24
+    },
+    {
+     "text": "it",
+     "start": 116.267,
+     "end": 117.057,
+     "dur": 0.79
+    },
+    {
+     "text": "is",
+     "start": 117.057,
+     "end": 117.117,
+     "dur": 0.06
+    },
+    {
+     "text": "not",
+     "start": 117.117,
+     "end": 117.587,
+     "dur": 0.47
+    },
+    {
+     "text": "for",
+     "start": 117.587,
+     "end": 117.977,
+     "dur": 0.39
+    },
+    {
+     "text": "the",
+     "start": 117.977,
+     "end": 118.617,
+     "dur": 0.64
+    },
+    {
+     "text": "boats.",
+     "start": 118.617,
+     "end": 119.732,
+     "dur": 1.115
+    }
+   ]
+  }
+ ],
+ "max_drift_vs_proportional": 1.151,
+ "problems": [
+  "no audio under word 'oil,' at 3.55s",
+  "no audio under word 'and' at 4.12s",
+  "no audio under word 'the' at 4.35s",
+  "no audio under word 'oil' at 4.57s",
+  "no audio under word 'came' at 4.87s",
+  "no audio under word 'in' at 5.81s",
+  "no audio under word 'a' at 6.14s",
+  "no audio under word 'evening' at 9.62s",
+  "no audio under word 'before' at 10.34s",
+  "no audio under word 'coming' at 13.24s",
+  "no audio under word 'or' at 13.65s",
+  "no audio under word 'dark' at 16.31s",
+  "no audio under word 'because' at 16.82s",
+  "no audio under word 'the' at 17.30s",
+  "no audio under word 'was' at 20.12s",
+  "no audio under word 'myself,' at 22.35s",
+  "no audio under word 'not' at 26.47s",
+  "no audio under word 'tell' at 26.72s",
+  "no audio under word 'me' at 27.03s",
+  "no audio under word 'off.' at 27.66s",
+  "no audio under word 'what' at 29.20s",
+  "no audio under word 'it' at 29.56s",
+  "no audio under word 'needs.' at 30.10s",
+  "no audio under word 'and' at 33.09s",
+  "no audio under word 'stays' at 33.35s",
+  "no audio under word 'there.' at 33.91s",
+  "no audio under word 'see' at 35.30s",
+  "no audio under word 'the' at 36.36s",
+  "no audio under word 'table.' at 37.07s",
+  "no audio under word 'was' at 39.11s",
+  "no audio under word 'never' at 39.69s",
+  "no audio under word 'bright.' at 40.56s",
+  "no audio under word 'by,' at 43.14s",
+  "no audio under word 'and' at 43.72s",
+  "no audio under word 'faces' at 44.31s",
+  "no audio under word 'out,' at 47.52s",
+  "no audio under word 'my' at 47.97s",
+  "no audio under word 'father' at 48.30s",
+  "no audio under word 'watched' at 48.75s",
+  "no audio under word 'held' at 51.23s",
+  "no audio under word 'though' at 52.67s",
+  "no audio under word 'the' at 53.02s",
+  "no audio under word 'boat' at 53.25s",
+  "no audio under word 'could' at 53.47s",
+  "no audio under word 'not' at 53.78s",
+  "no audio under word 'Then' at 55.05s",
+  "no audio under word 'he' at 55.22s",
+  "no audio under word 'came' at 55.39s",
+  "no audio under word 'in' at 55.57s",
+  "no audio under word 'and' at 55.87s",
+  "no audio under word 'again.' at 56.75s",
+  "no audio under word 'if' at 60.13s",
+  "no audio under word 'nobody' at 60.71s",
+  "no audio under word 'was' at 61.17s",
+  "no audio under word 'out' at 61.51s",
+  "no audio under word 'the' at 63.84s",
+  "no audio under word 'boats.' at 64.18s",
+  "no audio under word 'It' at 64.53s",
+  "no audio under word 'is' at 64.66s",
+  "no audio under word 'for' at 64.79s",
+  "no audio under word 'the' at 65.03s",
+  "no audio under word 'was' at 67.24s",
+  "no audio under word 'filled' at 68.12s",
+  "no audio under word 'it' at 68.52s",
+  "no audio under word 'every' at 69.01s",
+  "no audio under word 'by' at 72.83s",
+  "no audio under word 'the' at 73.26s",
+  "no audio under word 'the' at 76.82s",
+  "no audio under word 'and' at 77.25s",
+  "no audio under word 'he' at 77.57s",
+  "no audio under word 'said' at 77.89s",
+  "no audio under word 'it' at 78.09s",
+  "no audio under word 'was' at 78.29s",
+  "no audio under word 'better' at 78.65s",
+  "no audio under word 'I' at 79.86s",
+  "no audio under word 'do' at 80.11s",
+  "no audio under word 'not' at 80.37s",
+  "no audio under word 'think' at 80.72s",
+  "no audio under word 'I' at 82.53s",
+  "no audio under word 'think' at 82.79s",
+  "no audio under word 'he' at 83.04s",
+  "no audio under word 'was' at 83.39s",
+  "no audio under word 'empty' at 86.74s",
+  "no audio under word 'and' at 87.20s",
+  "no audio under word 'the' at 87.43s",
+  "no audio under word 'shop' at 87.65s",
+  "no audio under word 'had' at 87.88s",
+  "no audio under word 'slowly,' at 92.59s",
+  "no audio under word 'a' at 93.12s",
+  "no audio under word 'little' at 93.39s",
+  "no audio under word 'went' at 94.99s",
+  "no audio under word 'went' at 96.47s",
+  "no audio under word 'dark' at 96.72s",
+  "no audio under word 'in' at 97.07s",
+  "no audio under word 'a' at 97.40s",
+  "no audio under word 'not' at 98.24s",
+  "no audio under word 'before.' at 98.98s",
+  "no audio under word 'candle' at 101.16s",
+  "no audio under word 'said' at 101.75s",
+  "no audio under word 'it' at 102.08s",
+  "no audio under word 'was' at 102.37s",
+  "no audio under word 'the' at 102.66s",
+  "no audio under word 'same' at 103.06s",
+  "no audio under word 'clean,' at 108.78s",
+  "no audio under word 'with' at 109.18s",
+  "no audio under word 'the' at 109.31s",
+  "no audio under word 'wick' at 109.44s",
+  "no audio under word 'trimmed.' at 109.81s",
+  "no audio under word 'ask' at 110.78s",
+  "no audio under word 'keep' at 111.97s",
+  "no audio under word 'lamp' at 112.68s",
+  "no audio under word 'fill.' at 114.42s",
+  "no audio under word 'not' at 117.35s",
+  "no audio under word 'for' at 117.78s",
+  "no audio under word 'the' at 118.30s"
+ ],
+ "tolerance": 0.2
+}

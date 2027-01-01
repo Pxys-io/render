@@ -1,2443 +1,2077 @@
 {
- "film": "the-curtain",
+ "film": "the-lamp",
  "fps": 24,
- "duration": 141.791,
- "total": 141.791,
+ "duration": 120.082,
+ "total": 120.082,
  "lines": [
   {
    "line": 1,
-   "start": 0.2,
-   "dur": 2.407,
+   "start": 0.353,
+   "dur": 2.199,
    "stress": false,
    "words": [
     {
-     "text": "In",
-     "start": 0.2,
-     "end": 0.301,
+     "text": "The",
+     "start": 0.353,
+     "end": 0.508,
+     "stress": false
+    },
+    {
+     "text": "lamp",
+     "start": 0.508,
+     "end": 0.568,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 0.568,
+     "end": 0.908,
      "stress": false
     },
     {
      "text": "our",
-     "start": 0.301,
-     "end": 0.402,
+     "start": 0.908,
+     "end": 1.048,
      "stress": false
     },
     {
-     "text": "house,",
-     "start": 0.402,
-     "end": 0.462,
+     "text": "table",
+     "start": 1.048,
+     "end": 1.108,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 0.462,
-     "end": 0.555,
+     "text": "was",
+     "start": 1.108,
+     "end": 1.28,
      "stress": false
     },
     {
-     "text": "curtain",
-     "start": 0.555,
-     "end": 0.777,
+     "text": "older",
+     "start": 1.28,
+     "end": 1.5,
      "stress": false
     },
     {
-     "text": "goes",
-     "start": 0.777,
-     "end": 0.858,
-     "stress": false
-    },
-    {
-     "text": "across",
-     "start": 0.858,
-     "end": 1.31,
+     "text": "than",
+     "start": 1.5,
+     "end": 1.66,
      "stress": false
     },
     {
      "text": "the",
-     "start": 1.31,
-     "end": 1.55,
+     "start": 1.66,
+     "end": 1.76,
      "stress": false
     },
     {
-     "text": "harbour",
-     "start": 1.55,
-     "end": 1.63,
-     "stress": false
-    },
-    {
-     "text": "window",
-     "start": 1.63,
-     "end": 1.814,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 1.814,
-     "end": 1.954,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 1.954,
-     "end": 2.054,
-     "stress": false
-    },
-    {
-     "text": "last",
-     "start": 2.054,
-     "end": 2.114,
-     "stress": false
-    },
-    {
-     "text": "boat.",
-     "start": 2.114,
-     "end": 2.47,
+     "text": "house.",
+     "start": 1.76,
+     "end": 2.438,
      "stress": false
     }
    ]
   },
   {
    "line": 2,
-   "start": 2.607,
-   "dur": 2.963,
+   "start": 2.552,
+   "dur": 4.517,
    "stress": false,
    "words": [
     {
      "text": "It",
-     "start": 2.745,
-     "end": 3.353,
+     "start": 2.666,
+     "end": 2.89,
      "stress": false
     },
     {
-     "text": "stays",
-     "start": 3.353,
-     "end": 3.787,
+     "text": "burned",
+     "start": 2.89,
+     "end": 3.088,
      "stress": false
     },
     {
-     "text": "across",
-     "start": 3.787,
-     "end": 4.334,
+     "text": "oil,",
+     "start": 3.088,
+     "end": 4.011,
      "stress": false
     },
     {
-     "text": "till",
-     "start": 4.334,
-     "end": 4.394,
+     "text": "and",
+     "start": 4.011,
+     "end": 4.235,
      "stress": false
     },
     {
-     "text": "morning.",
-     "start": 4.394,
-     "end": 4.696,
+     "text": "the",
+     "start": 4.235,
+     "end": 4.459,
+     "stress": false
+    },
+    {
+     "text": "oil",
+     "start": 4.459,
+     "end": 4.683,
+     "stress": false
+    },
+    {
+     "text": "came",
+     "start": 4.683,
+     "end": 5.063,
+     "stress": false
+    },
+    {
+     "text": "from",
+     "start": 5.063,
+     "end": 5.123,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 5.123,
+     "end": 5.523,
+     "stress": false
+    },
+    {
+     "text": "mainland",
+     "start": 5.523,
+     "end": 5.583,
+     "stress": false
+    },
+    {
+     "text": "in",
+     "start": 5.583,
+     "end": 6.028,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 6.028,
+     "end": 6.252,
+     "stress": false
+    },
+    {
+     "text": "tin.",
+     "start": 6.252,
+     "end": 7.036,
      "stress": false
     }
    ]
   },
   {
    "line": 3,
-   "start": 5.57,
-   "dur": 3.965,
+   "start": 7.069,
+   "dur": 4.285,
    "stress": false,
    "words": [
     {
-     "text": "Not",
-     "start": 6.444,
-     "end": 6.624,
+     "text": "My",
+     "start": 7.101,
+     "end": 7.161,
      "stress": false
     },
     {
-     "text": "for",
-     "start": 6.624,
-     "end": 6.824,
+     "text": "father",
+     "start": 7.161,
+     "end": 8.069,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 6.824,
-     "end": 7.304,
+     "text": "filled",
+     "start": 8.069,
+     "end": 8.129,
      "stress": false
     },
     {
-     "text": "cold,",
-     "start": 7.304,
-     "end": 7.552,
+     "text": "it",
+     "start": 8.129,
+     "end": 8.287,
      "stress": false
     },
     {
-     "text": "and",
-     "start": 7.552,
-     "end": 7.778,
+     "text": "every",
+     "start": 8.287,
+     "end": 9.256,
      "stress": false
     },
     {
-     "text": "not",
-     "start": 7.778,
-     "end": 8.255,
+     "text": "evening",
+     "start": 9.256,
+     "end": 9.974,
      "stress": false
     },
     {
-     "text": "for",
-     "start": 8.255,
-     "end": 8.481,
+     "text": "before",
+     "start": 9.974,
+     "end": 10.703,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 8.481,
-     "end": 8.707,
-     "stress": false
-    },
-    {
-     "text": "light.",
-     "start": 8.707,
-     "end": 9.499,
+     "text": "dark.",
+     "start": 10.703,
+     "end": 11.291,
      "stress": false
     }
    ]
   },
   {
    "line": 4,
-   "start": 9.535,
-   "dur": 4.083,
+   "start": 11.354,
+   "dur": 3.125,
    "stress": false,
    "words": [
     {
-     "text": "Whatever",
-     "start": 9.57,
-     "end": 9.904,
+     "text": "He",
+     "start": 11.416,
+     "end": 11.476,
      "stress": false
     },
     {
-     "text": "comes",
-     "start": 9.904,
-     "end": 10.673,
+     "text": "filled",
+     "start": 11.476,
+     "end": 11.75,
      "stress": false
     },
     {
-     "text": "up",
-     "start": 10.673,
-     "end": 10.773,
+     "text": "it",
+     "start": 11.75,
+     "end": 12.424,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 10.773,
-     "end": 10.913,
+     "text": "whether",
+     "start": 12.424,
+     "end": 12.804,
      "stress": false
     },
     {
-     "text": "harbour",
-     "start": 10.913,
-     "end": 11.071,
+     "text": "anyone",
+     "start": 12.804,
+     "end": 12.864,
      "stress": false
     },
     {
-     "text": "after",
-     "start": 11.071,
-     "end": 11.711,
+     "text": "was",
+     "start": 12.864,
+     "end": 12.924,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 11.711,
-     "end": 11.905,
+     "text": "coming",
+     "start": 12.924,
+     "end": 13.556,
      "stress": false
     },
     {
-     "text": "last",
-     "start": 11.905,
-     "end": 12.1,
+     "text": "or",
+     "start": 13.556,
+     "end": 13.75,
      "stress": false
     },
     {
-     "text": "boat",
-     "start": 12.1,
-     "end": 12.295,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 12.295,
-     "end": 12.489,
-     "stress": false
-    },
-    {
-     "text": "not",
-     "start": 12.489,
-     "end": 12.684,
-     "stress": false
-    },
-    {
-     "text": "a",
-     "start": 12.684,
-     "end": 12.879,
-     "stress": false
-    },
-    {
-     "text": "boat.",
-     "start": 12.879,
-     "end": 13.56,
+     "text": "not.",
+     "start": 13.75,
+     "end": 14.431,
      "stress": false
     }
    ]
   },
   {
    "line": 5,
-   "start": 13.618,
-   "dur": 2.653,
+   "start": 14.479,
+   "dur": 4.464,
    "stress": false,
    "words": [
     {
-     "text": "It",
-     "start": 13.676,
-     "end": 13.824,
+     "text": "The",
+     "start": 14.526,
+     "end": 14.586,
      "stress": false
     },
     {
-     "text": "looks",
-     "start": 13.824,
-     "end": 13.884,
+     "text": "harbour",
+     "start": 14.586,
+     "end": 15.481,
      "stress": false
     },
     {
-     "text": "for",
-     "start": 13.884,
-     "end": 13.944,
+     "text": "does",
+     "start": 15.481,
+     "end": 15.546,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 15.546,
+     "end": 15.801,
+     "stress": false
+    },
+    {
+     "text": "stop",
+     "start": 15.801,
+     "end": 15.861,
+     "stress": false
+    },
+    {
+     "text": "being",
+     "start": 15.861,
+     "end": 16.062,
+     "stress": false
+    },
+    {
+     "text": "dark",
+     "start": 16.062,
+     "end": 16.567,
+     "stress": false
+    },
+    {
+     "text": "because",
+     "start": 16.567,
+     "end": 17.077,
      "stress": false
     },
     {
      "text": "the",
-     "start": 13.944,
-     "end": 14.501,
+     "start": 17.077,
+     "end": 17.517,
      "stress": false
     },
     {
-     "text": "houses",
-     "start": 14.501,
-     "end": 14.561,
+     "text": "boats",
+     "start": 17.517,
+     "end": 17.717,
      "stress": false
     },
     {
-     "text": "that",
-     "start": 14.561,
-     "end": 14.761,
-     "stress": false
-    },
-    {
-     "text": "are",
-     "start": 14.761,
-     "end": 14.921,
-     "stress": false
-    },
-    {
-     "text": "still",
-     "start": 14.921,
-     "end": 15.141,
-     "stress": false
-    },
-    {
-     "text": "watching.",
-     "start": 15.141,
-     "end": 15.686,
+     "text": "stopped.",
+     "start": 17.717,
+     "end": 18.736,
      "stress": false
     }
    ]
   },
   {
    "line": 6,
-   "start": 16.271,
-   "dur": 3.549,
+   "start": 18.943,
+   "dur": 6.484,
    "stress": false,
    "words": [
     {
-     "text": "My",
-     "start": 16.857,
-     "end": 16.977,
+     "text": "The",
+     "start": 19.15,
+     "end": 19.278,
      "stress": false
     },
     {
-     "text": "mother",
-     "start": 16.977,
-     "end": 17.054,
+     "text": "first",
+     "start": 19.278,
+     "end": 19.338,
      "stress": false
     },
     {
-     "text": "drew",
-     "start": 17.054,
-     "end": 17.203,
+     "text": "winter",
+     "start": 19.338,
+     "end": 19.778,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 19.778,
+     "end": 19.938,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 19.938,
+     "end": 20.298,
+     "stress": false
+    },
+    {
+     "text": "allowed",
+     "start": 20.298,
+     "end": 20.378,
+     "stress": false
+    },
+    {
+     "text": "to",
+     "start": 20.378,
+     "end": 20.634,
+     "stress": false
+    },
+    {
+     "text": "fill",
+     "start": 20.634,
+     "end": 20.694,
      "stress": false
     },
     {
      "text": "it",
-     "start": 17.203,
-     "end": 17.352,
+     "start": 20.694,
+     "end": 21.234,
      "stress": false
     },
     {
-     "text": "every",
-     "start": 17.352,
-     "end": 18.049,
+     "text": "myself,",
+     "start": 21.234,
+     "end": 23.463,
      "stress": false
     },
     {
-     "text": "evening,",
-     "start": 18.049,
-     "end": 18.794,
+     "text": "I",
+     "start": 23.463,
+     "end": 24.296,
      "stress": false
     },
     {
-     "text": "without",
-     "start": 18.794,
-     "end": 19.092,
+     "text": "spilled",
+     "start": 24.296,
+     "end": 24.356,
      "stress": false
     },
     {
-     "text": "hurrying.",
-     "start": 19.092,
-     "end": 19.762,
+     "text": "it.",
+     "start": 24.356,
+     "end": 24.901,
      "stress": false
     }
    ]
   },
   {
    "line": 7,
-   "start": 19.821,
-   "dur": 5.058,
+   "start": 25.427,
+   "dur": 5.575,
    "stress": false,
    "words": [
     {
-     "text": "She",
-     "start": 19.88,
-     "end": 20.12,
+     "text": "He",
+     "start": 25.952,
+     "end": 26.352,
      "stress": false
     },
     {
-     "text": "said,",
-     "start": 20.12,
-     "end": 20.901,
-     "stress": false
-    },
-    {
-     "text": "we",
-     "start": 20.901,
-     "end": 21.321,
-     "stress": false
-    },
-    {
-     "text": "do",
-     "start": 21.321,
-     "end": 21.381,
+     "text": "did",
+     "start": 26.352,
+     "end": 26.412,
      "stress": false
     },
     {
      "text": "not",
-     "start": 21.381,
-     "end": 21.441,
+     "start": 26.412,
+     "end": 26.532,
      "stress": false
     },
     {
-     "text": "watch",
-     "start": 21.441,
-     "end": 21.943,
+     "text": "tell",
+     "start": 26.532,
+     "end": 26.914,
+     "stress": false
+    },
+    {
+     "text": "me",
+     "start": 26.914,
+     "end": 27.154,
+     "stress": false
+    },
+    {
+     "text": "off.",
+     "start": 27.154,
+     "end": 28.166,
+     "stress": false
+    },
+    {
+     "text": "He",
+     "start": 28.166,
+     "end": 28.226,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 28.226,
+     "end": 28.466,
      "stress": false
     },
     {
      "text": "the",
-     "start": 21.943,
-     "end": 22.2,
+     "start": 28.466,
+     "end": 28.846,
      "stress": false
     },
     {
-     "text": "water",
-     "start": 22.2,
-     "end": 22.716,
+     "text": "wick",
+     "start": 28.846,
+     "end": 28.906,
      "stress": false
     },
     {
-     "text": "after",
-     "start": 22.716,
-     "end": 23.232,
+     "text": "drinks",
+     "start": 28.906,
+     "end": 28.966,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 23.232,
-     "end": 23.672,
+     "text": "what",
+     "start": 28.966,
+     "end": 29.439,
      "stress": false
     },
     {
-     "text": "last",
-     "start": 23.672,
-     "end": 23.747,
+     "text": "it",
+     "start": 29.439,
+     "end": 29.68,
      "stress": false
     },
     {
-     "text": "boat.",
-     "start": 23.747,
-     "end": 24.65,
+     "text": "needs.",
+     "start": 29.68,
+     "end": 30.522,
      "stress": false
     }
    ]
   },
   {
    "line": 8,
-   "start": 24.879,
-   "dur": 3.475,
+   "start": 31.002,
+   "dur": 3.386,
    "stress": false,
    "words": [
     {
-     "text": "I",
-     "start": 25.108,
-     "end": 25.345,
+     "text": "The",
+     "start": 31.481,
+     "end": 31.541,
      "stress": false
     },
     {
-     "text": "was",
-     "start": 25.345,
-     "end": 25.405,
+     "text": "rest",
+     "start": 31.541,
+     "end": 31.87,
      "stress": false
     },
     {
-     "text": "eleven",
-     "start": 25.405,
-     "end": 26.293,
+     "text": "goes",
+     "start": 31.87,
+     "end": 32.3,
+     "stress": false
+    },
+    {
+     "text": "on",
+     "start": 32.3,
+     "end": 32.66,
      "stress": false
     },
     {
      "text": "the",
-     "start": 26.293,
-     "end": 26.53,
+     "start": 32.66,
+     "end": 32.9,
      "stress": false
     },
     {
-     "text": "winter",
-     "start": 26.53,
-     "end": 27.174,
+     "text": "wood",
+     "start": 32.9,
+     "end": 32.96,
      "stress": false
     },
     {
-     "text": "I",
-     "start": 27.174,
-     "end": 27.234,
+     "text": "and",
+     "start": 32.96,
+     "end": 33.228,
      "stress": false
     },
     {
-     "text": "looked.",
-     "start": 27.234,
-     "end": 28.308,
+     "text": "stays",
+     "start": 33.228,
+     "end": 33.478,
+     "stress": false
+    },
+    {
+     "text": "there.",
+     "start": 33.478,
+     "end": 34.351,
      "stress": false
     }
    ]
   },
   {
    "line": 9,
-   "start": 28.354,
-   "dur": 4.597,
+   "start": 34.387,
+   "dur": 3.058,
    "stress": false,
    "words": [
     {
-     "text": "I",
-     "start": 28.4,
-     "end": 28.64,
+     "text": "You",
+     "start": 34.423,
+     "end": 34.683,
      "stress": false
     },
     {
-     "text": "heard",
-     "start": 28.64,
-     "end": 29.035,
+     "text": "can",
+     "start": 34.683,
+     "end": 34.743,
      "stress": false
     },
     {
-     "text": "something",
-     "start": 29.035,
-     "end": 29.563,
+     "text": "still",
+     "start": 34.743,
+     "end": 34.952,
      "stress": false
     },
     {
-     "text": "come",
-     "start": 29.563,
-     "end": 29.846,
+     "text": "see",
+     "start": 34.952,
+     "end": 35.651,
      "stress": false
     },
     {
-     "text": "in",
-     "start": 29.846,
-     "end": 30.378,
+     "text": "the",
+     "start": 35.651,
+     "end": 35.831,
      "stress": false
     },
     {
-     "text": "with",
-     "start": 30.378,
-     "end": 30.661,
+     "text": "mark",
+     "start": 35.831,
+     "end": 35.891,
      "stress": false
     },
     {
-     "text": "no",
-     "start": 30.661,
-     "end": 30.944,
+     "text": "on",
+     "start": 35.891,
+     "end": 35.99,
      "stress": false
     },
     {
-     "text": "lamp",
-     "start": 30.944,
-     "end": 31.226,
+     "text": "the",
+     "start": 35.99,
+     "end": 36.73,
      "stress": false
     },
     {
-     "text": "and",
-     "start": 31.226,
-     "end": 31.509,
-     "stress": false
-    },
-    {
-     "text": "no",
-     "start": 31.509,
-     "end": 31.791,
-     "stress": false
-    },
-    {
-     "text": "oars.",
-     "start": 31.791,
-     "end": 32.78,
+     "text": "table.",
+     "start": 36.73,
+     "end": 37.408,
      "stress": false
     }
    ]
   },
   {
    "line": 10,
-   "start": 32.951,
-   "dur": 4.704,
+   "start": 37.445,
+   "dur": 3.706,
    "stress": false,
    "words": [
     {
-     "text": "I",
-     "start": 33.121,
-     "end": 33.181,
+     "text": "The",
+     "start": 37.481,
+     "end": 37.607,
      "stress": false
     },
     {
-     "text": "opened",
-     "start": 33.181,
-     "end": 33.844,
+     "text": "light",
+     "start": 37.607,
+     "end": 37.923,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 33.844,
-     "end": 34.312,
+     "text": "in",
+     "start": 37.923,
+     "end": 38.178,
      "stress": false
     },
     {
-     "text": "curtain",
-     "start": 34.312,
-     "end": 34.788,
+     "text": "that",
+     "start": 38.178,
+     "end": 38.794,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 34.788,
-     "end": 35.026,
+     "text": "room",
+     "start": 38.794,
+     "end": 38.854,
      "stress": false
     },
     {
-     "text": "hand's",
-     "start": 35.026,
-     "end": 35.264,
+     "text": "was",
+     "start": 38.854,
+     "end": 39.375,
      "stress": false
     },
     {
-     "text": "width",
-     "start": 35.264,
-     "end": 35.502,
+     "text": "never",
+     "start": 39.375,
+     "end": 40.007,
      "stress": false
     },
     {
-     "text": "and",
-     "start": 35.502,
-     "end": 35.741,
-     "stress": false
-    },
-    {
-     "text": "put",
-     "start": 35.741,
-     "end": 36.141,
-     "stress": false
-    },
-    {
-     "text": "my",
-     "start": 36.141,
-     "end": 36.381,
-     "stress": false
-    },
-    {
-     "text": "eye",
-     "start": 36.381,
-     "end": 36.561,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 36.561,
-     "end": 36.881,
-     "stress": false
-    },
-    {
-     "text": "it.",
-     "start": 36.881,
-     "end": 37.526,
+     "text": "bright.",
+     "start": 40.007,
+     "end": 41.111,
      "stress": false
     }
    ]
   },
   {
    "line": 11,
-   "start": 37.655,
-   "dur": 5.814,
+   "start": 41.15,
+   "dur": 4.608,
    "stress": false,
    "words": [
     {
-     "text": "There",
-     "start": 37.784,
-     "end": 38.074,
+     "text": "It",
+     "start": 41.19,
+     "end": 41.51,
      "stress": false
     },
     {
      "text": "was",
-     "start": 38.074,
-     "end": 38.134,
+     "start": 41.51,
+     "end": 41.584,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 38.134,
-     "end": 38.653,
+     "text": "enough",
+     "start": 41.584,
+     "end": 42.089,
      "stress": false
     },
     {
-     "text": "boat",
-     "start": 38.653,
-     "end": 38.942,
+     "text": "to",
+     "start": 42.089,
+     "end": 42.149,
      "stress": false
     },
     {
-     "text": "at",
-     "start": 38.942,
-     "end": 39.231,
+     "text": "see",
+     "start": 42.149,
+     "end": 42.309,
      "stress": false
     },
     {
      "text": "the",
-     "start": 39.231,
-     "end": 39.521,
+     "start": 42.309,
+     "end": 42.449,
      "stress": false
     },
     {
-     "text": "quay",
-     "start": 39.521,
-     "end": 40.021,
+     "text": "plates",
+     "start": 42.449,
+     "end": 42.715,
      "stress": false
     },
     {
-     "text": "with",
-     "start": 40.021,
-     "end": 40.121,
+     "text": "by,",
+     "start": 42.715,
+     "end": 43.556,
      "stress": false
     },
     {
-     "text": "nothing",
-     "start": 40.121,
-     "end": 40.908,
+     "text": "and",
+     "start": 43.556,
+     "end": 43.876,
      "stress": false
     },
     {
-     "text": "burning",
-     "start": 40.908,
-     "end": 41.007,
+     "text": "the",
+     "start": 43.876,
+     "end": 44.036,
      "stress": false
     },
     {
-     "text": "on",
-     "start": 41.007,
-     "end": 41.517,
+     "text": "faces",
+     "start": 44.036,
+     "end": 44.576,
      "stress": false
     },
     {
-     "text": "it.",
-     "start": 41.517,
-     "end": 42.559,
+     "text": "across",
+     "start": 44.576,
+     "end": 44.656,
+     "stress": false
+    },
+    {
+     "text": "them.",
+     "start": 44.656,
+     "end": 45.43,
      "stress": false
     }
    ]
   },
   {
    "line": 12,
-   "start": 43.469,
-   "dur": 4.258,
+   "start": 45.758,
+   "dur": 4.998,
    "stress": false,
    "words": [
     {
-     "text": "And",
-     "start": 44.38,
-     "end": 44.44,
-     "stress": false
-    },
-    {
-     "text": "a",
-     "start": 44.44,
-     "end": 44.657,
-     "stress": false
-    },
-    {
-     "text": "man",
-     "start": 44.657,
-     "end": 44.977,
-     "stress": false
-    },
-    {
-     "text": "standing",
-     "start": 44.977,
-     "end": 45.137,
-     "stress": false
-    },
-    {
-     "text": "on",
-     "start": 45.137,
-     "end": 45.277,
+     "text": "When",
+     "start": 46.086,
+     "end": 46.146,
      "stress": false
     },
     {
      "text": "the",
-     "start": 45.277,
-     "end": 45.337,
+     "start": 46.146,
+     "end": 46.299,
      "stress": false
     },
     {
-     "text": "stones,",
-     "start": 45.337,
-     "end": 45.892,
+     "text": "last",
+     "start": 46.299,
+     "end": 46.821,
      "stress": false
     },
     {
-     "text": "facing",
-     "start": 45.892,
-     "end": 46.252,
+     "text": "boat",
+     "start": 46.821,
+     "end": 47.121,
      "stress": false
     },
     {
-     "text": "our",
-     "start": 46.252,
-     "end": 46.312,
+     "text": "went",
+     "start": 47.121,
+     "end": 47.181,
      "stress": false
     },
     {
-     "text": "window.",
-     "start": 46.312,
-     "end": 46.94,
+     "text": "out,",
+     "start": 47.181,
+     "end": 47.86,
+     "stress": false
+    },
+    {
+     "text": "my",
+     "start": 47.86,
+     "end": 48.082,
+     "stress": false
+    },
+    {
+     "text": "father",
+     "start": 48.082,
+     "end": 48.525,
+     "stress": false
+    },
+    {
+     "text": "watched",
+     "start": 48.525,
+     "end": 48.969,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 48.969,
+     "end": 49.349,
+     "stress": false
+    },
+    {
+     "text": "from",
+     "start": 49.349,
+     "end": 49.413,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 49.413,
+     "end": 49.873,
+     "stress": false
+    },
+    {
+     "text": "door.",
+     "start": 49.873,
+     "end": 50.411,
      "stress": false
     }
    ]
   },
   {
    "line": 13,
-   "start": 47.727,
-   "dur": 4.532,
+   "start": 50.755,
+   "dur": 4.139,
    "stress": false,
    "words": [
     {
-     "text": "I",
-     "start": 48.514,
-     "end": 49.09,
+     "text": "He",
+     "start": 51.1,
+     "end": 51.16,
      "stress": false
     },
     {
-     "text": "let",
-     "start": 49.09,
-     "end": 49.15,
+     "text": "held",
+     "start": 51.16,
+     "end": 51.302,
      "stress": false
     },
     {
      "text": "the",
-     "start": 49.15,
-     "end": 49.481,
+     "start": 51.302,
+     "end": 51.528,
      "stress": false
     },
     {
-     "text": "curtain",
-     "start": 49.481,
-     "end": 50.453,
+     "text": "lamp",
+     "start": 51.528,
+     "end": 52.054,
      "stress": false
     },
     {
-     "text": "fall.",
-     "start": 50.453,
-     "end": 51.454,
+     "text": "up,",
+     "start": 52.054,
+     "end": 52.432,
+     "stress": false
+    },
+    {
+     "text": "though",
+     "start": 52.432,
+     "end": 52.908,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 52.908,
+     "end": 53.134,
+     "stress": false
+    },
+    {
+     "text": "boat",
+     "start": 53.134,
+     "end": 53.36,
+     "stress": false
+    },
+    {
+     "text": "could",
+     "start": 53.36,
+     "end": 53.586,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 53.586,
+     "end": 53.966,
+     "stress": false
+    },
+    {
+     "text": "see",
+     "start": 53.966,
+     "end": 54.266,
+     "stress": false
+    },
+    {
+     "text": "him.",
+     "start": 54.266,
+     "end": 54.83,
      "stress": false
     }
    ]
   },
   {
    "line": 14,
-   "start": 52.259,
-   "dur": 3.937,
+   "start": 54.894,
+   "dur": 2.947,
    "stress": false,
    "words": [
     {
-     "text": "In",
-     "start": 53.064,
-     "end": 53.124,
+     "text": "Then",
+     "start": 54.958,
+     "end": 55.132,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 53.124,
-     "end": 53.384,
+     "text": "he",
+     "start": 55.132,
+     "end": 55.306,
      "stress": false
     },
     {
-     "text": "morning",
-     "start": 53.384,
-     "end": 53.524,
+     "text": "came",
+     "start": 55.306,
+     "end": 55.481,
      "stress": false
     },
     {
-     "text": "there",
-     "start": 53.524,
-     "end": 53.584,
+     "text": "in",
+     "start": 55.481,
+     "end": 55.655,
      "stress": false
     },
     {
-     "text": "was",
-     "start": 53.584,
-     "end": 53.724,
+     "text": "and",
+     "start": 55.655,
+     "end": 56.075,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 53.724,
-     "end": 53.824,
+     "text": "filled",
+     "start": 56.075,
+     "end": 56.255,
      "stress": false
     },
     {
-     "text": "mark",
-     "start": 53.824,
-     "end": 53.884,
+     "text": "it",
+     "start": 56.255,
+     "end": 56.355,
      "stress": false
     },
     {
-     "text": "on",
-     "start": 53.884,
-     "end": 54.128,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 54.128,
-     "end": 54.247,
-     "stress": false
-    },
-    {
-     "text": "outside",
-     "start": 54.247,
-     "end": 54.483,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 54.483,
-     "end": 54.601,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 54.601,
-     "end": 54.719,
-     "stress": false
-    },
-    {
-     "text": "glass,",
-     "start": 54.719,
-     "end": 55.074,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 55.074,
-     "end": 55.192,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 55.192,
-     "end": 55.311,
-     "stress": false
-    },
-    {
-     "text": "height",
-     "start": 55.311,
-     "end": 55.429,
-     "stress": false
-    },
-    {
-     "text": "of",
-     "start": 55.429,
-     "end": 55.589,
-     "stress": false
-    },
-    {
-     "text": "my",
-     "start": 55.589,
-     "end": 55.665,
-     "stress": false
-    },
-    {
-     "text": "face.",
-     "start": 55.665,
-     "end": 56.079,
+     "text": "again.",
+     "start": 56.355,
+     "end": 57.138,
      "stress": false
     }
    ]
   },
   {
    "line": 15,
-   "start": 56.196,
-   "dur": 7.535,
+   "start": 57.841,
+   "dur": 4.8,
    "stress": false,
    "words": [
     {
-     "text": "A",
-     "start": 56.313,
-     "end": 56.883,
+     "text": "I",
+     "start": 58.544,
+     "end": 58.604,
      "stress": false
     },
     {
-     "text": "palm,",
-     "start": 56.883,
-     "end": 57.421,
+     "text": "asked",
+     "start": 58.604,
+     "end": 58.979,
      "stress": false
     },
     {
-     "text": "fingers",
-     "start": 57.421,
-     "end": 58.58,
+     "text": "him",
+     "start": 58.979,
+     "end": 59.447,
      "stress": false
     },
     {
-     "text": "together,",
-     "start": 58.58,
-     "end": 60.048,
+     "text": "why,",
+     "start": 59.447,
+     "end": 59.891,
      "stress": false
     },
     {
-     "text": "pressed",
-     "start": 60.048,
-     "end": 60.727,
+     "text": "if",
+     "start": 59.891,
+     "end": 60.37,
      "stress": false
     },
     {
-     "text": "flat",
-     "start": 60.727,
-     "end": 61.296,
+     "text": "nobody",
+     "start": 60.37,
+     "end": 61.054,
      "stress": false
     },
     {
-     "text": "and",
-     "start": 61.296,
-     "end": 61.356,
+     "text": "was",
+     "start": 61.054,
+     "end": 61.282,
      "stress": false
     },
     {
-     "text": "lifted",
-     "start": 61.356,
-     "end": 61.835,
+     "text": "out",
+     "start": 61.282,
+     "end": 61.742,
      "stress": false
     },
     {
-     "text": "clean.",
-     "start": 61.835,
-     "end": 63.273,
+     "text": "there.",
+     "start": 61.742,
+     "end": 62.309,
      "stress": false
     }
    ]
   },
   {
    "line": 16,
-   "start": 63.731,
-   "dur": 5.403,
+   "start": 62.641,
+   "dur": 3.281,
    "stress": false,
    "words": [
     {
-     "text": "Not",
-     "start": 64.189,
-     "end": 64.549,
+     "text": "He",
+     "start": 62.974,
+     "end": 63.054,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 64.549,
-     "end": 64.609,
+     "text": "said",
+     "start": 63.054,
+     "end": 63.254,
      "stress": false
     },
     {
-     "text": "hand",
-     "start": 64.609,
-     "end": 64.796,
+     "text": "the",
+     "start": 63.254,
+     "end": 63.414,
      "stress": false
     },
     {
-     "text": "trying",
-     "start": 64.796,
-     "end": 64.921,
+     "text": "lamp",
+     "start": 63.414,
+     "end": 63.492,
      "stress": false
     },
     {
-     "text": "to",
-     "start": 64.921,
-     "end": 65.587,
+     "text": "is",
+     "start": 63.492,
+     "end": 63.672,
      "stress": false
     },
     {
-     "text": "get",
-     "start": 65.587,
-     "end": 65.647,
+     "text": "not",
+     "start": 63.672,
+     "end": 63.732,
      "stress": false
     },
     {
-     "text": "in.",
-     "start": 65.647,
-     "end": 66.522,
+     "text": "for",
+     "start": 63.732,
+     "end": 63.792,
      "stress": false
     },
     {
-     "text": "A",
-     "start": 66.522,
-     "end": 66.767,
+     "text": "the",
+     "start": 63.792,
+     "end": 63.892,
      "stress": false
     },
     {
-     "text": "hand",
-     "start": 66.767,
-     "end": 67.013,
+     "text": "boats.",
+     "start": 63.892,
+     "end": 64.463,
      "stress": false
     },
     {
-     "text": "leaving",
-     "start": 67.013,
-     "end": 67.674,
+     "text": "It",
+     "start": 64.463,
+     "end": 64.593,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 67.674,
-     "end": 67.934,
+     "text": "is",
+     "start": 64.593,
+     "end": 64.722,
      "stress": false
     },
     {
-     "text": "print.",
-     "start": 67.934,
-     "end": 68.609,
+     "text": "for",
+     "start": 64.722,
+     "end": 64.851,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 64.851,
+     "end": 65.211,
+     "stress": false
+    },
+    {
+     "text": "room.",
+     "start": 65.211,
+     "end": 65.434,
      "stress": false
     }
    ]
   },
   {
    "line": 17,
-   "start": 69.133,
-   "dur": 1.343,
+   "start": 65.922,
+   "dur": 4.833,
    "stress": false,
    "words": [
     {
-     "text": "My",
-     "start": 69.658,
-     "end": 69.694,
+     "text": "The",
+     "start": 66.411,
+     "end": 66.471,
      "stress": false
     },
     {
-     "text": "mother",
-     "start": 69.694,
-     "end": 69.766,
+     "text": "winter",
+     "start": 66.471,
+     "end": 66.85,
      "stress": false
     },
     {
-     "text": "cleaned",
-     "start": 69.766,
-     "end": 69.838,
+     "text": "he",
+     "start": 66.85,
+     "end": 67.19,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 69.838,
-     "end": 69.874,
+     "text": "was",
+     "start": 67.19,
+     "end": 67.29,
      "stress": false
     },
     {
-     "text": "window",
-     "start": 69.874,
-     "end": 69.946,
+     "text": "ill,",
+     "start": 67.29,
+     "end": 67.765,
      "stress": false
     },
     {
-     "text": "that",
-     "start": 69.946,
-     "end": 69.982,
+     "text": "I",
+     "start": 67.765,
+     "end": 67.825,
      "stress": false
     },
     {
-     "text": "afternoon,",
-     "start": 69.982,
-     "end": 70.163,
+     "text": "filled",
+     "start": 67.825,
+     "end": 68.424,
      "stress": false
     },
     {
-     "text": "and",
-     "start": 70.163,
-     "end": 70.199,
+     "text": "it",
+     "start": 68.424,
+     "end": 68.607,
      "stress": false
     },
     {
-     "text": "did",
-     "start": 70.199,
-     "end": 70.235,
+     "text": "every",
+     "start": 68.607,
+     "end": 69.406,
      "stress": false
     },
     {
-     "text": "not",
-     "start": 70.235,
-     "end": 70.271,
-     "stress": false
-    },
-    {
-     "text": "ask.",
-     "start": 70.271,
-     "end": 70.398,
+     "text": "night.",
+     "start": 69.406,
+     "end": 69.796,
      "stress": false
     }
    ]
   },
   {
    "line": 18,
-   "start": 70.476,
-   "dur": 3.2,
+   "start": 70.756,
+   "dur": 4.206,
    "stress": false,
    "words": [
     {
-     "text": "My",
-     "start": 70.554,
-     "end": 70.614,
+     "text": "I",
+     "start": 71.715,
+     "end": 72.015,
      "stress": false
     },
     {
-     "text": "sister",
-     "start": 70.614,
-     "end": 71.289,
-     "stress": false
-    },
-    {
-     "text": "had",
-     "start": 71.289,
-     "end": 71.535,
-     "stress": false
-    },
-    {
-     "text": "gone",
-     "start": 71.535,
-     "end": 71.78,
-     "stress": false
-    },
-    {
-     "text": "up",
-     "start": 71.78,
-     "end": 72.025,
+     "text": "got",
+     "start": 72.015,
+     "end": 72.315,
      "stress": false
     },
     {
      "text": "the",
-     "start": 72.025,
-     "end": 72.445,
+     "start": 72.315,
+     "end": 72.375,
      "stress": false
     },
     {
-     "text": "coast",
-     "start": 72.445,
-     "end": 72.505,
+     "text": "wick",
+     "start": 72.375,
+     "end": 72.435,
+     "stress": false
+    },
+    {
+     "text": "right",
+     "start": 72.435,
+     "end": 72.591,
      "stress": false
     },
     {
      "text": "by",
-     "start": 72.505,
-     "end": 72.761,
+     "start": 72.591,
+     "end": 73.066,
      "stress": false
     },
     {
-     "text": "then.",
-     "start": 72.761,
-     "end": 73.619,
+     "text": "the",
+     "start": 73.066,
+     "end": 73.446,
+     "stress": false
+    },
+    {
+     "text": "third",
+     "start": 73.446,
+     "end": 73.626,
+     "stress": false
+    },
+    {
+     "text": "week.",
+     "start": 73.626,
+     "end": 74.305,
      "stress": false
     }
    ]
   },
   {
    "line": 19,
-   "start": 73.676,
-   "dur": 2.248,
+   "start": 74.962,
+   "dur": 4.739,
    "stress": false,
    "words": [
     {
-     "text": "Years",
-     "start": 73.733,
-     "end": 73.933,
+     "text": "He",
+     "start": 75.619,
+     "end": 75.719,
      "stress": false
     },
     {
-     "text": "later",
-     "start": 73.933,
-     "end": 73.994,
+     "text": "could",
+     "start": 75.719,
+     "end": 75.939,
      "stress": false
     },
     {
-     "text": "my",
-     "start": 73.994,
-     "end": 74.081,
+     "text": "see",
+     "start": 75.939,
+     "end": 76.179,
      "stress": false
     },
     {
-     "text": "mother",
-     "start": 74.081,
-     "end": 74.255,
+     "text": "it",
+     "start": 76.179,
+     "end": 76.319,
      "stress": false
     },
     {
-     "text": "died,",
-     "start": 74.255,
-     "end": 74.516,
-     "stress": false
-    },
-    {
-     "text": "and",
-     "start": 74.516,
-     "end": 74.616,
+     "text": "from",
+     "start": 76.319,
+     "end": 76.719,
      "stress": false
     },
     {
      "text": "the",
-     "start": 74.616,
-     "end": 74.716,
+     "start": 76.719,
+     "end": 76.919,
      "stress": false
     },
     {
-     "text": "house",
-     "start": 74.716,
-     "end": 74.776,
+     "text": "bed,",
+     "start": 76.919,
+     "end": 77.147,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 77.147,
+     "end": 77.345,
+     "stress": false
+    },
+    {
+     "text": "he",
+     "start": 77.345,
+     "end": 77.792,
+     "stress": false
+    },
+    {
+     "text": "said",
+     "start": 77.792,
+     "end": 77.99,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 77.99,
+     "end": 78.187,
      "stress": false
     },
     {
      "text": "was",
-     "start": 74.776,
-     "end": 74.876,
+     "start": 78.187,
+     "end": 78.385,
      "stress": false
     },
     {
-     "text": "mine.",
-     "start": 74.876,
-     "end": 75.168,
+     "text": "better",
+     "start": 78.385,
+     "end": 78.91,
+     "stress": false
+    },
+    {
+     "text": "than",
+     "start": 78.91,
+     "end": 78.97,
+     "stress": false
+    },
+    {
+     "text": "his.",
+     "start": 78.97,
+     "end": 79.669,
      "stress": false
     }
    ]
   },
   {
    "line": 20,
-   "start": 75.924,
-   "dur": 9.514,
+   "start": 79.701,
+   "dur": 5.339,
    "stress": false,
    "words": [
     {
      "text": "I",
-     "start": 76.68,
-     "end": 77.278,
-     "stress": false
-    },
-    {
-     "text": "draw",
-     "start": 77.278,
-     "end": 77.358,
-     "stress": false
-    },
-    {
-     "text": "it",
-     "start": 77.358,
-     "end": 77.633,
-     "stress": false
-    },
-    {
-     "text": "every",
-     "start": 77.633,
-     "end": 79.097,
-     "stress": false
-    },
-    {
-     "text": "evening",
-     "start": 79.097,
-     "end": 80.42,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 80.42,
-     "end": 80.48,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 80.48,
-     "end": 80.755,
-     "stress": false
-    },
-    {
-     "text": "last",
-     "start": 80.755,
-     "end": 81.243,
-     "stress": false
-    },
-    {
-     "text": "boat,",
-     "start": 81.243,
-     "end": 82.247,
-     "stress": false
-    },
-    {
-     "text": "and",
-     "start": 82.247,
-     "end": 82.884,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 82.884,
-     "end": 83.272,
+     "start": 79.732,
+     "end": 79.986,
      "stress": false
     },
     {
      "text": "do",
-     "start": 83.272,
-     "end": 83.66,
+     "start": 79.986,
+     "end": 80.241,
      "stress": false
     },
     {
      "text": "not",
-     "start": 83.66,
-     "end": 84.048,
+     "start": 80.241,
+     "end": 80.495,
      "stress": false
     },
     {
-     "text": "look.",
-     "start": 84.048,
-     "end": 85.405,
+     "text": "think",
+     "start": 80.495,
+     "end": 80.935,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 80.935,
+     "end": 80.995,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 80.995,
+     "end": 81.055,
+     "stress": false
+    },
+    {
+     "text": "better.",
+     "start": 81.055,
+     "end": 82.404,
+     "stress": false
+    },
+    {
+     "text": "I",
+     "start": 82.404,
+     "end": 82.658,
+     "stress": false
+    },
+    {
+     "text": "think",
+     "start": 82.658,
+     "end": 82.913,
+     "stress": false
+    },
+    {
+     "text": "he",
+     "start": 82.913,
+     "end": 83.167,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 83.167,
+     "end": 83.607,
+     "stress": false
+    },
+    {
+     "text": "being",
+     "start": 83.607,
+     "end": 83.767,
+     "stress": false
+    },
+    {
+     "text": "kind.",
+     "start": 83.767,
+     "end": 84.567,
      "stress": false
     }
    ]
   },
   {
    "line": 21,
-   "start": 85.438,
-   "dur": 3.789,
+   "start": 85.04,
+   "dur": 5.279,
    "stress": false,
    "words": [
     {
-     "text": "Last",
-     "start": 85.471,
-     "end": 85.831,
+     "text": "In",
+     "start": 85.513,
+     "end": 85.793,
      "stress": false
     },
     {
-     "text": "spring",
-     "start": 85.831,
-     "end": 85.891,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 85.891,
-     "end": 85.951,
-     "stress": false
-    },
-    {
-     "text": "went",
-     "start": 85.951,
-     "end": 86.419,
-     "stress": false
-    },
-    {
-     "text": "out",
-     "start": 86.419,
-     "end": 86.839,
-     "stress": false
-    },
-    {
-     "text": "with",
-     "start": 86.839,
-     "end": 86.959,
-     "stress": false
-    },
-    {
-     "text": "a",
-     "start": 86.959,
-     "end": 87.019,
-     "stress": false
-    },
-    {
-     "text": "lamp",
-     "start": 87.019,
-     "end": 87.136,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 87.136,
-     "end": 87.375,
-     "stress": false
-    },
-    {
-     "text": "check",
-     "start": 87.375,
-     "end": 87.865,
+     "text": "March",
+     "start": 85.793,
+     "end": 85.953,
      "stress": false
     },
     {
      "text": "the",
-     "start": 87.865,
-     "end": 88.104,
+     "start": 85.953,
+     "end": 86.188,
      "stress": false
     },
     {
-     "text": "mooring.",
-     "start": 88.104,
-     "end": 89.181,
+     "text": "tin",
+     "start": 86.188,
+     "end": 86.288,
+     "stress": false
+    },
+    {
+     "text": "was",
+     "start": 86.288,
+     "end": 86.388,
+     "stress": false
+    },
+    {
+     "text": "empty",
+     "start": 86.388,
+     "end": 87.089,
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 87.089,
+     "end": 87.314,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 87.314,
+     "end": 87.539,
+     "stress": false
+    },
+    {
+     "text": "shop",
+     "start": 87.539,
+     "end": 87.764,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 87.764,
+     "end": 87.989,
+     "stress": false
+    },
+    {
+     "text": "stopped",
+     "start": 87.989,
+     "end": 88.529,
+     "stress": false
+    },
+    {
+     "text": "ordering",
+     "start": 88.529,
+     "end": 88.885,
+     "stress": false
+    },
+    {
+     "text": "them.",
+     "start": 88.885,
+     "end": 89.903,
      "stress": false
     }
    ]
   },
   {
    "line": 22,
-   "start": 89.227,
-   "dur": 2.315,
+   "start": 90.319,
+   "dur": 4.114,
    "stress": false,
    "words": [
     {
-     "text": "There",
-     "start": 89.274,
-     "end": 89.462,
+     "text": "I",
+     "start": 90.735,
+     "end": 90.795,
      "stress": false
     },
     {
-     "text": "were",
-     "start": 89.462,
-     "end": 89.522,
-     "stress": false
-    },
-    {
-     "text": "two",
-     "start": 89.522,
-     "end": 89.706,
-     "stress": false
-    },
-    {
-     "text": "marks",
-     "start": 89.706,
-     "end": 89.814,
-     "stress": false
-    },
-    {
-     "text": "on",
-     "start": 89.814,
-     "end": 89.961,
+     "text": "burned",
+     "start": 90.795,
+     "end": 91.387,
      "stress": false
     },
     {
      "text": "the",
-     "start": 89.961,
-     "end": 90.349,
+     "start": 91.387,
+     "end": 91.487,
      "stress": false
     },
     {
-     "text": "glass.",
-     "start": 90.349,
-     "end": 91.054,
+     "text": "last",
+     "start": 91.487,
+     "end": 91.567,
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 91.567,
+     "end": 92.109,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 92.109,
+     "end": 92.169,
+     "stress": false
+    },
+    {
+     "text": "slowly,",
+     "start": 92.169,
+     "end": 93.016,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 93.016,
+     "end": 93.224,
+     "stress": false
+    },
+    {
+     "text": "little",
+     "start": 93.224,
+     "end": 93.564,
+     "stress": false
+    },
+    {
+     "text": "each",
+     "start": 93.564,
+     "end": 93.804,
+     "stress": false
+    },
+    {
+     "text": "night.",
+     "start": 93.804,
+     "end": 94.365,
      "stress": false
     }
    ]
   },
   {
    "line": 23,
-   "start": 91.542,
-   "dur": 4.642,
+   "start": 94.433,
+   "dur": 5.134,
    "stress": false,
    "words": [
     {
-     "text": "One",
-     "start": 92.03,
-     "end": 92.21,
+     "text": "When",
+     "start": 94.5,
+     "end": 94.56,
      "stress": false
     },
     {
-     "text": "at",
-     "start": 92.21,
-     "end": 92.59,
+     "text": "it",
+     "start": 94.56,
+     "end": 94.739,
      "stress": false
     },
     {
-     "text": "a",
-     "start": 92.59,
-     "end": 92.73,
+     "text": "went",
+     "start": 94.739,
+     "end": 95.233,
      "stress": false
     },
     {
-     "text": "child's",
-     "start": 92.73,
-     "end": 92.883,
-     "stress": false
-    },
-    {
-     "text": "height.",
-     "start": 92.883,
-     "end": 93.379,
-     "stress": false
-    },
-    {
-     "text": "One",
-     "start": 93.379,
-     "end": 93.843,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 93.843,
-     "end": 94.056,
+     "text": "out,",
+     "start": 95.233,
+     "end": 96.116,
      "stress": false
     },
     {
      "text": "the",
-     "start": 94.056,
-     "end": 94.269,
+     "start": 96.116,
+     "end": 96.376,
      "stress": false
     },
     {
-     "text": "height",
-     "start": 94.269,
-     "end": 94.482,
+     "text": "room",
+     "start": 96.376,
+     "end": 96.436,
      "stress": false
     },
     {
-     "text": "of",
-     "start": 94.482,
-     "end": 94.842,
+     "text": "went",
+     "start": 96.436,
+     "end": 96.496,
      "stress": false
     },
     {
-     "text": "my",
-     "start": 94.842,
-     "end": 94.982,
+     "text": "dark",
+     "start": 96.496,
+     "end": 96.944,
      "stress": false
     },
     {
-     "text": "face.",
-     "start": 94.982,
-     "end": 95.655,
+     "text": "in",
+     "start": 96.944,
+     "end": 97.188,
+     "stress": false
+    },
+    {
+     "text": "a",
+     "start": 97.188,
+     "end": 97.608,
+     "stress": false
+    },
+    {
+     "text": "way",
+     "start": 97.608,
+     "end": 97.768,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 97.768,
+     "end": 97.968,
+     "stress": false
+    },
+    {
+     "text": "had",
+     "start": 97.968,
+     "end": 98.028,
+     "stress": false
+    },
+    {
+     "text": "not",
+     "start": 98.028,
+     "end": 98.46,
+     "stress": false
+    },
+    {
+     "text": "before.",
+     "start": 98.46,
+     "end": 99.51,
      "stress": false
     }
    ]
   },
   {
    "line": 24,
-   "start": 96.184,
-   "dur": 5.689,
+   "start": 99.567,
+   "dur": 4.981,
    "stress": false,
    "words": [
     {
-     "text": "I",
-     "start": 96.712,
-     "end": 96.912,
+     "text": "My",
+     "start": 99.623,
+     "end": 100.023,
      "stress": false
     },
     {
-     "text": "had",
-     "start": 96.912,
-     "end": 97.055,
+     "text": "mother",
+     "start": 100.023,
+     "end": 100.58,
      "stress": false
     },
     {
-     "text": "always",
-     "start": 97.055,
-     "end": 97.648,
+     "text": "lit",
+     "start": 100.58,
+     "end": 100.76,
      "stress": false
     },
     {
-     "text": "thought",
-     "start": 97.648,
-     "end": 98.195,
+     "text": "a",
+     "start": 100.76,
+     "end": 100.82,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 98.195,
-     "end": 98.491,
+     "text": "candle",
+     "start": 100.82,
+     "end": 101.507,
      "stress": false
     },
     {
-     "text": "first",
-     "start": 98.491,
-     "end": 98.788,
+     "text": "and",
+     "start": 101.507,
+     "end": 101.567,
      "stress": false
     },
     {
-     "text": "one",
-     "start": 98.788,
-     "end": 99.308,
+     "text": "said",
+     "start": 101.567,
+     "end": 101.935,
+     "stress": false
+    },
+    {
+     "text": "it",
+     "start": 101.935,
+     "end": 102.224,
      "stress": false
     },
     {
      "text": "was",
-     "start": 99.308,
-     "end": 99.368,
+     "start": 102.224,
+     "end": 102.513,
      "stress": false
     },
     {
-     "text": "my",
-     "start": 99.368,
-     "end": 99.808,
+     "text": "the",
+     "start": 102.513,
+     "end": 102.802,
      "stress": false
     },
     {
-     "text": "sister's.",
-     "start": 99.808,
-     "end": 101.012,
+     "text": "same",
+     "start": 102.802,
+     "end": 103.322,
+     "stress": false
+    },
+    {
+     "text": "light.",
+     "start": 103.322,
+     "end": 104.103,
      "stress": false
     }
    ]
   },
   {
    "line": 25,
-   "start": 101.873,
-   "dur": 1.654,
+   "start": 104.548,
+   "dur": 2.246,
    "stress": false,
    "words": [
     {
-     "text": "She",
-     "start": 102.733,
-     "end": 102.797,
+     "text": "It",
+     "start": 104.993,
+     "end": 105.122,
      "stress": false
     },
     {
      "text": "was",
-     "start": 102.797,
-     "end": 102.857,
+     "start": 105.122,
+     "end": 105.251,
      "stress": false
     },
     {
-     "text": "taller",
-     "start": 102.857,
-     "end": 102.937,
+     "text": "not",
+     "start": 105.251,
+     "end": 105.311,
      "stress": false
     },
     {
-     "text": "than",
-     "start": 102.937,
-     "end": 103.057,
+     "text": "the",
+     "start": 105.311,
+     "end": 105.371,
      "stress": false
     },
     {
-     "text": "that",
-     "start": 103.057,
-     "end": 103.119,
+     "text": "same",
+     "start": 105.371,
+     "end": 105.431,
      "stress": false
     },
     {
-     "text": "when",
-     "start": 103.119,
-     "end": 103.179,
-     "stress": false
-    },
-    {
-     "text": "she",
-     "start": 103.179,
-     "end": 103.399,
-     "stress": false
-    },
-    {
-     "text": "left.",
-     "start": 103.399,
-     "end": 103.473,
+     "text": "light.",
+     "start": 105.431,
+     "end": 106.088,
      "stress": false
     }
    ]
   },
   {
    "line": 26,
-   "start": 103.526,
-   "dur": 4.879,
+   "start": 106.794,
+   "dur": 3.35,
    "stress": false,
    "words": [
     {
-     "text": "The",
-     "start": 103.58,
-     "end": 103.64,
+     "text": "I",
+     "start": 107.501,
+     "end": 107.561,
      "stress": false
     },
     {
-     "text": "mark",
-     "start": 103.64,
-     "end": 103.93,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 103.93,
-     "end": 104.479,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 104.479,
-     "end": 104.779,
+     "text": "kept",
+     "start": 107.561,
+     "end": 107.621,
      "stress": false
     },
     {
      "text": "the",
-     "start": 104.779,
-     "end": 105.079,
+     "start": 107.621,
+     "end": 107.741,
      "stress": false
     },
     {
-     "text": "height",
-     "start": 105.079,
-     "end": 105.378,
+     "text": "lamp",
+     "start": 107.741,
+     "end": 108.021,
      "stress": false
     },
     {
-     "text": "I",
-     "start": 105.378,
-     "end": 105.898,
+     "text": "on",
+     "start": 108.021,
+     "end": 108.241,
      "stress": false
     },
     {
-     "text": "was",
-     "start": 105.898,
-     "end": 106.098,
+     "text": "the",
+     "start": 108.241,
+     "end": 108.301,
      "stress": false
     },
     {
-     "text": "that",
-     "start": 106.098,
-     "end": 106.277,
+     "text": "table,",
+     "start": 108.301,
+     "end": 108.458,
      "stress": false
     },
     {
-     "text": "winter.",
-     "start": 106.277,
-     "end": 107.625,
+     "text": "clean,",
+     "start": 108.458,
+     "end": 109.11,
+     "stress": false
+    },
+    {
+     "text": "with",
+     "start": 109.11,
+     "end": 109.244,
+     "stress": false
+    },
+    {
+     "text": "the",
+     "start": 109.244,
+     "end": 109.378,
+     "stress": false
+    },
+    {
+     "text": "wick",
+     "start": 109.378,
+     "end": 109.512,
+     "stress": false
+    },
+    {
+     "text": "trimmed.",
+     "start": 109.512,
+     "end": 110.116,
      "stress": false
     }
    ]
   },
   {
    "line": 27,
-   "start": 108.405,
-   "dur": 5.354,
+   "start": 110.144,
+   "dur": 5.075,
    "stress": false,
    "words": [
     {
-     "text": "So",
-     "start": 109.185,
-     "end": 109.245,
+     "text": "People",
+     "start": 110.172,
+     "end": 110.694,
      "stress": false
     },
     {
-     "text": "it",
-     "start": 109.245,
-     "end": 109.305,
+     "text": "ask",
+     "start": 110.694,
+     "end": 110.874,
      "stress": false
     },
     {
-     "text": "has",
-     "start": 109.305,
-     "end": 109.619,
+     "text": "why",
+     "start": 110.874,
+     "end": 111.037,
      "stress": false
     },
     {
-     "text": "been",
-     "start": 109.619,
-     "end": 109.859,
+     "text": "I",
+     "start": 111.037,
+     "end": 111.659,
      "stress": false
     },
     {
-     "text": "keeping",
-     "start": 109.859,
-     "end": 109.919,
+     "text": "keep",
+     "start": 111.659,
+     "end": 112.281,
      "stress": false
     },
     {
      "text": "a",
-     "start": 109.919,
-     "end": 110.064,
+     "start": 112.281,
+     "end": 112.341,
      "stress": false
     },
     {
-     "text": "record.",
-     "start": 110.064,
-     "end": 111.04,
+     "text": "lamp",
+     "start": 112.341,
+     "end": 113.025,
      "stress": false
     },
     {
-     "text": "Not",
-     "start": 111.04,
-     "end": 111.201,
+     "text": "I",
+     "start": 113.025,
+     "end": 113.385,
      "stress": false
     },
     {
-     "text": "of",
-     "start": 111.201,
-     "end": 111.362,
+     "text": "cannot",
+     "start": 113.385,
+     "end": 113.64,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 111.362,
-     "end": 111.524,
-     "stress": false
-    },
-    {
-     "text": "window.",
-     "start": 111.524,
-     "end": 112.249,
-     "stress": false
-    },
-    {
-     "text": "Of",
-     "start": 112.249,
-     "end": 112.649,
-     "stress": false
-    },
-    {
-     "text": "me.",
-     "start": 112.649,
-     "end": 112.975,
+     "text": "fill.",
+     "start": 113.64,
+     "end": 115.192,
      "stress": false
     }
    ]
   },
   {
    "line": 28,
-   "start": 113.759,
-   "dur": 1.75,
+   "start": 115.219,
+   "dur": 4.862,
    "stress": false,
    "words": [
-    {
-     "text": "It",
-     "start": 114.543,
-     "end": 114.566,
-     "stress": false
-    },
-    {
-     "text": "has",
-     "start": 114.566,
-     "end": 114.589,
-     "stress": false
-    },
-    {
-     "text": "never",
-     "start": 114.589,
-     "end": 114.635,
-     "stress": false
-    },
-    {
-     "text": "tried",
-     "start": 114.635,
-     "end": 114.658,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 114.658,
-     "end": 114.68,
-     "stress": false
-    },
-    {
-     "text": "come",
-     "start": 114.68,
-     "end": 114.703,
-     "stress": false
-    },
-    {
-     "text": "in.",
-     "start": 114.703,
-     "end": 114.783,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 29,
-   "start": 115.509,
-   "dur": 1.097,
-   "stress": false,
-   "words": [
-    {
-     "text": "It",
-     "start": 116.235,
-     "end": 116.256,
-     "stress": false
-    },
-    {
-     "text": "marks",
-     "start": 116.256,
-     "end": 116.277,
-     "stress": false
-    },
-    {
-     "text": "me",
-     "start": 116.277,
-     "end": 116.298,
-     "stress": false
-    },
-    {
-     "text": "every",
-     "start": 116.298,
-     "end": 116.361,
-     "stress": false
-    },
-    {
-     "text": "year,",
-     "start": 116.361,
-     "end": 116.424,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 116.424,
-     "end": 116.444,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 116.444,
-     "end": 116.465,
-     "stress": false
-    },
-    {
-     "text": "height",
-     "start": 116.465,
-     "end": 116.486,
-     "stress": false
-    },
     {
      "text": "I",
-     "start": 116.486,
-     "end": 116.507,
+     "start": 115.247,
+     "end": 115.627,
      "stress": false
     },
     {
-     "text": "am.",
-     "start": 116.507,
-     "end": 116.58,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 30,
-   "start": 116.606,
-   "dur": 3.608,
-   "stress": false,
-   "words": [
-    {
-     "text": "So",
-     "start": 116.632,
-     "end": 117.012,
+     "text": "tell",
+     "start": 115.627,
+     "end": 116.027,
      "stress": false
     },
     {
-     "text": "the",
-     "start": 117.012,
-     "end": 117.072,
-     "stress": false
-    },
-    {
-     "text": "curtain",
-     "start": 117.072,
-     "end": 117.631,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 117.631,
-     "end": 117.88,
-     "stress": false
-    },
-    {
-     "text": "never",
-     "start": 117.88,
-     "end": 118.379,
-     "stress": false
-    },
-    {
-     "text": "to",
-     "start": 118.379,
-     "end": 118.629,
-     "stress": false
-    },
-    {
-     "text": "keep",
-     "start": 118.629,
-     "end": 119.049,
+     "text": "them",
+     "start": 116.027,
+     "end": 116.267,
      "stress": false
     },
     {
      "text": "it",
-     "start": 119.049,
-     "end": 119.109,
+     "start": 116.267,
+     "end": 117.057,
      "stress": false
     },
     {
-     "text": "out.",
-     "start": 119.109,
-     "end": 120.002,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 31,
-   "start": 120.214,
-   "dur": 6.559,
-   "stress": false,
-   "words": [
-    {
-     "text": "The",
-     "start": 120.426,
-     "end": 120.583,
-     "stress": false
-    },
-    {
-     "text": "curtain",
-     "start": 120.583,
-     "end": 121.646,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 121.646,
-     "end": 122.053,
-     "stress": false
-    },
-    {
-     "text": "so",
-     "start": 122.053,
-     "end": 122.67,
-     "stress": false
-    },
-    {
-     "text": "that",
-     "start": 122.67,
-     "end": 122.89,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 122.89,
-     "end": 123.204,
-     "stress": false
-    },
-    {
-     "text": "house",
-     "start": 123.204,
-     "end": 123.57,
-     "stress": false
-    },
-    {
-     "text": "was",
-     "start": 123.57,
-     "end": 123.837,
+     "text": "is",
+     "start": 117.057,
+     "end": 117.117,
      "stress": false
     },
     {
      "text": "not",
-     "start": 123.837,
-     "end": 124.494,
-     "stress": false
-    },
-    {
-     "text": "on",
-     "start": 124.494,
-     "end": 124.901,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 124.901,
-     "end": 125.557,
-     "stress": false
-    },
-    {
-     "text": "list.",
-     "start": 125.557,
-     "end": 126.731,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 32,
-   "start": 126.773,
-   "dur": 4.13,
-   "stress": false,
-   "words": [
-    {
-     "text": "I",
-     "start": 126.815,
-     "end": 126.875,
-     "stress": false
-    },
-    {
-     "text": "draw",
-     "start": 126.875,
-     "end": 126.935,
-     "stress": false
-    },
-    {
-     "text": "it",
-     "start": 126.935,
-     "end": 127.176,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 127.176,
-     "end": 127.556,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 127.556,
-     "end": 127.616,
-     "stress": false
-    },
-    {
-     "text": "last",
-     "start": 127.616,
-     "end": 127.676,
-     "stress": false
-    },
-    {
-     "text": "boat,",
-     "start": 127.676,
-     "end": 128.288,
-     "stress": false
-    },
-    {
-     "text": "and",
-     "start": 128.288,
-     "end": 128.452,
-     "stress": false
-    },
-    {
-     "text": "I",
-     "start": 128.452,
-     "end": 128.616,
-     "stress": false
-    },
-    {
-     "text": "have",
-     "start": 128.616,
-     "end": 128.779,
-     "stress": false
-    },
-    {
-     "text": "not",
-     "start": 128.779,
-     "end": 128.943,
-     "stress": false
-    },
-    {
-     "text": "looked",
-     "start": 128.943,
-     "end": 129.271,
+     "start": 117.117,
+     "end": 117.587,
      "stress": false
     },
     {
      "text": "for",
-     "start": 129.271,
-     "end": 129.671,
-     "stress": false
-    },
-    {
-     "text": "thirty",
-     "start": 129.671,
-     "end": 129.751,
-     "stress": false
-    },
-    {
-     "text": "years.",
-     "start": 129.751,
-     "end": 130.335,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 33,
-   "start": 130.903,
-   "dur": 4.861,
-   "stress": false,
-   "words": [
-    {
-     "text": "And",
-     "start": 131.471,
-     "end": 131.531,
-     "stress": false
-    },
-    {
-     "text": "every",
-     "start": 131.531,
-     "end": 132.39,
-     "stress": false
-    },
-    {
-     "text": "spring",
-     "start": 132.39,
-     "end": 132.67,
-     "stress": false
-    },
-    {
-     "text": "there",
-     "start": 132.67,
-     "end": 132.73,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 132.73,
-     "end": 132.829,
-     "stress": false
-    },
-    {
-     "text": "a",
-     "start": 132.829,
-     "end": 133.309,
-     "stress": false
-    },
-    {
-     "text": "fresh",
-     "start": 133.309,
-     "end": 133.539,
-     "stress": false
-    },
-    {
-     "text": "mark",
-     "start": 133.539,
-     "end": 133.769,
-     "stress": false
-    },
-    {
-     "text": "on",
-     "start": 133.769,
-     "end": 134.149,
+     "start": 117.587,
+     "end": 117.977,
      "stress": false
     },
     {
      "text": "the",
-     "start": 134.149,
-     "end": 134.209,
+     "start": 117.977,
+     "end": 118.617,
      "stress": false
     },
     {
-     "text": "glass",
-     "start": 134.209,
-     "end": 134.269,
-     "stress": false
-    },
-    {
-     "text": "at",
-     "start": 134.269,
-     "end": 134.498,
-     "stress": false
-    },
-    {
-     "text": "my",
-     "start": 134.498,
-     "end": 134.787,
-     "stress": false
-    },
-    {
-     "text": "height.",
-     "start": 134.787,
-     "end": 135.721,
-     "stress": false
-    }
-   ]
-  },
-  {
-   "line": 34,
-   "start": 135.764,
-   "dur": 6.027,
-   "stress": false,
-   "words": [
-    {
-     "text": "I",
-     "start": 135.806,
-     "end": 136.046,
-     "stress": false
-    },
-    {
-     "text": "have",
-     "start": 136.046,
-     "end": 136.265,
-     "stress": false
-    },
-    {
-     "text": "stopped",
-     "start": 136.265,
-     "end": 136.774,
-     "stress": false
-    },
-    {
-     "text": "telling",
-     "start": 136.774,
-     "end": 137.633,
-     "stress": false
-    },
-    {
-     "text": "myself",
-     "start": 137.633,
-     "end": 138.242,
-     "stress": false
-    },
-    {
-     "text": "it",
-     "start": 138.242,
-     "end": 138.547,
-     "stress": false
-    },
-    {
-     "text": "is",
-     "start": 138.547,
-     "end": 139.087,
-     "stress": false
-    },
-    {
-     "text": "measuring",
-     "start": 139.087,
-     "end": 139.615,
-     "stress": false
-    },
-    {
-     "text": "the",
-     "start": 139.615,
-     "end": 140.18,
-     "stress": false
-    },
-    {
-     "text": "window.",
-     "start": 140.18,
-     "end": 141.441,
+     "text": "boats.",
+     "start": 118.617,
+     "end": 119.732,
      "stress": false
     }
    ]
@@ -2447,1855 +2081,1653 @@
   {
    "i": 0,
    "line": 1,
-   "start": 0.2,
-   "end": 2.607,
-   "dur": 2.407,
+   "start": 0.353,
+   "end": 2.552,
+   "dur": 2.199,
    "rig": 0,
-   "rigName": "curtain",
+   "rigName": "roomLamp",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
+    "roomLamp",
+    "tableTop",
+    "doorway",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "boyEye"
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "curtain",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 1,
    "line": 2,
-   "start": 2.607,
-   "end": 5.57,
-   "dur": 2.963,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "start": 2.552,
+   "end": 4.811,
+   "dur": 2.259,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
+    "tableTop",
+    "roomLamp",
+    "kitchenClose",
     "houseIn",
-    "curtainFall",
-    "curtain",
     "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
+    "roomChair",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "houseIn",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 2,
-   "line": 3,
-   "start": 5.57,
-   "end": 7.553,
-   "dur": 1.982,
-   "rig": 2,
-   "rigName": "townFront",
+   "line": 2,
+   "start": 4.811,
+   "end": 7.069,
+   "dur": 2.259,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "houseOut",
-    "roomCorner",
+    "tableTop",
+    "roomLamp",
+    "kitchenClose",
     "houseIn",
-    "curtainFall",
-    "curtain",
-    "boyEye",
-    "curtainOpen"
+    "roomCorner",
+    "roomChair",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "townFront",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 3,
    "line": 3,
-   "start": 7.553,
-   "end": 9.535,
-   "dur": 1.982,
-   "rig": 6,
-   "rigName": "houseOut",
+   "start": 7.069,
+   "end": 9.212,
+   "dur": 2.143,
+   "rig": 3,
+   "rigName": "tinInsert",
    "own": [
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "houseOut",
-    "roomCorner",
+    "tinInsert",
+    "tableTop",
+    "kitchenClose",
     "houseIn",
-    "curtainFall",
-    "curtain",
-    "boyEye",
-    "curtainOpen"
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "harbourLow",
+   "subject": "tinInsert",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 4,
-   "line": 4,
-   "start": 9.535,
-   "end": 11.576,
-   "dur": 2.041,
-   "rig": 4,
-   "rigName": "harbourWide",
+   "line": 3,
+   "start": 9.212,
+   "end": 11.354,
+   "dur": 2.142,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "harbourWide",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "tinInsert",
+    "tableTop",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "harbourWide",
+   "subject": "houseIn",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0,
+   "state": null,
+   "fov": 51,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 5,
    "line": 4,
-   "start": 11.576,
-   "end": 13.618,
-   "dur": 2.042,
-   "rig": 5,
-   "rigName": "nightWall",
+   "start": 11.354,
+   "end": 12.916,
+   "dur": 1.563,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "harbourWide",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "kitchenClose",
+    "tinInsert",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "tableTop",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "nightWall",
+   "subject": "roomCorner",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 6,
-   "line": 5,
-   "start": 13.618,
-   "end": 16.271,
-   "dur": 2.653,
-   "rig": 1,
-   "rigName": "houseIn",
+   "line": 4,
+   "start": 12.916,
+   "end": 14.479,
+   "dur": 1.563,
+   "rig": 0,
+   "rigName": "roomLamp",
    "own": [
-    "houseOut",
-    "townFront",
-    "harbourLow",
-    "nightWall",
+    "kitchenClose",
+    "tinInsert",
+    "roomLamp",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "tableTop",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "houseOut",
+   "subject": "roomChair",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 7,
-   "line": 6,
-   "start": 16.271,
-   "end": 18.046,
-   "dur": 1.774,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "line": 5,
+   "start": 14.479,
+   "end": 16.711,
+   "dur": 2.232,
+   "rig": 7,
+   "rigName": "houseOut",
    "own": [
-    "curtain",
-    "roomCorner",
-    "curtainOpen",
     "houseIn",
     "houseOut",
-    "boyEye",
-    "curtainFall"
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "curtain",
+   "subject": "houseOut",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "push": 0,
+   "state": null,
+   "fov": 56,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 8,
-   "line": 6,
-   "start": 18.046,
-   "end": 19.82,
-   "dur": 1.774,
-   "rig": 0,
-   "rigName": "curtain",
+   "line": 5,
+   "start": 16.711,
+   "end": 18.943,
+   "dur": 2.232,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "curtain",
-    "roomCorner",
-    "curtainOpen",
     "houseIn",
     "houseOut",
-    "boyEye",
-    "curtainFall"
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "roomCorner",
+   "subject": "roomFloor",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 9,
-   "line": 7,
-   "start": 19.821,
-   "end": 21.507,
-   "dur": 1.686,
-   "rig": 6,
-   "rigName": "houseOut",
+   "line": 6,
+   "start": 18.943,
+   "end": 21.104,
+   "dur": 2.161,
+   "rig": 9,
+   "rigName": "printClose",
    "own": [
-    "curtainOpen",
-    "curtainFall",
-    "curtain",
-    "houseIn",
     "houseOut",
+    "printClose",
+    "boyEye",
+    "houseIn",
     "roomCorner",
-    "boyEye"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "curtainOpen",
+   "subject": "printClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 10,
-   "line": 7,
-   "start": 21.507,
-   "end": 23.193,
-   "dur": 1.686,
-   "rig": 8,
-   "rigName": "curtainOpen",
+   "line": 6,
+   "start": 21.104,
+   "end": 23.266,
+   "dur": 2.161,
+   "rig": 10,
+   "rigName": "boyEye",
    "own": [
-    "curtainOpen",
-    "curtainFall",
-    "curtain",
-    "houseIn",
     "houseOut",
+    "printClose",
+    "boyEye",
+    "houseIn",
     "roomCorner",
-    "boyEye"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "curtainFall",
+   "subject": "boyEye",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 11,
-   "line": 7,
-   "start": 23.193,
-   "end": 24.879,
-   "dur": 1.686,
-   "rig": 7,
-   "rigName": "roomCorner",
+   "line": 6,
+   "start": 23.266,
+   "end": 25.427,
+   "dur": 2.161,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "curtainOpen",
-    "curtainFall",
-    "curtain",
-    "houseIn",
     "houseOut",
+    "printClose",
+    "boyEye",
+    "houseIn",
     "roomCorner",
-    "boyEye"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "curtain",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 12,
-   "line": 8,
-   "start": 24.879,
-   "end": 26.617,
-   "dur": 1.738,
-   "rig": 10,
-   "rigName": "boyEye",
+   "line": 7,
+   "start": 25.427,
+   "end": 27.285,
+   "dur": 1.858,
+   "rig": 8,
+   "rigName": "roomFloor",
    "own": [
-    "boyEye",
-    "curtainOpen",
+    "roomFloor",
+    "tableTop",
+    "kitchenClose",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain"
+    "roomLamp",
+    "roomChair",
+    "doorway"
    ],
-   "subject": "boyEye",
+   "subject": "doorway",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 13,
-   "line": 8,
-   "start": 26.617,
-   "end": 28.354,
-   "dur": 1.738,
-   "rig": 1,
-   "rigName": "houseIn",
+   "line": 7,
+   "start": 27.285,
+   "end": 29.144,
+   "dur": 1.858,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "boyEye",
-    "curtainOpen",
+    "roomFloor",
+    "tableTop",
+    "kitchenClose",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain"
+    "roomLamp",
+    "roomChair",
+    "doorway"
    ],
-   "subject": "curtainOpen",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 14,
-   "line": 9,
-   "start": 28.354,
-   "end": 30.652,
-   "dur": 2.299,
-   "rig": 11,
-   "rigName": "boatLine",
+   "line": 7,
+   "start": 29.144,
+   "end": 31.002,
+   "dur": 1.858,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "boatLine",
-    "nightWall",
-    "harbourWide",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "roomFloor",
+    "tableTop",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "doorway"
    ],
-   "subject": "boatLine",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 15,
-   "line": 9,
-   "start": 30.652,
-   "end": 32.951,
-   "dur": 2.299,
-   "rig": 5,
-   "rigName": "nightWall",
+   "line": 8,
+   "start": 31.002,
+   "end": 32.695,
+   "dur": 1.693,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "boatLine",
-    "nightWall",
-    "harbourWide",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "roomFloor",
+    "tableTop",
+    "roomChair",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "kitchenClose",
+    "doorway"
    ],
-   "subject": "nightWall",
+   "subject": "houseIn",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0,
+   "state": null,
+   "fov": 59,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 16,
-   "line": 10,
-   "start": 32.951,
-   "end": 35.303,
-   "dur": 2.352,
+   "line": 8,
+   "start": 32.695,
+   "end": 34.388,
+   "dur": 1.693,
    "rig": 6,
-   "rigName": "houseOut",
+   "rigName": "roomChair",
    "own": [
-    "curtainOpen",
-    "boyEye",
+    "roomFloor",
+    "tableTop",
+    "roomChair",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain"
+    "roomLamp",
+    "kitchenClose",
+    "doorway"
    ],
-   "subject": "curtainOpen",
+   "subject": "roomCorner",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 17,
-   "line": 10,
-   "start": 35.303,
-   "end": 37.655,
-   "dur": 2.352,
-   "rig": 8,
-   "rigName": "curtainOpen",
+   "line": 9,
+   "start": 34.387,
+   "end": 35.916,
+   "dur": 1.529,
+   "rig": 12,
+   "rigName": "curtain",
    "own": [
-    "curtainOpen",
-    "boyEye",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain"
+    "curtain",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "boyEye",
+   "subject": "curtain",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 18,
-   "line": 11,
-   "start": 37.655,
-   "end": 39.593,
-   "dur": 1.938,
-   "rig": 12,
-   "rigName": "quayMedium",
+   "line": 9,
+   "start": 35.916,
+   "end": 37.445,
+   "dur": 1.529,
+   "rig": 0,
+   "rigName": "roomLamp",
    "own": [
-    "quayMedium",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "harbourWide",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "houseIn",
+    "roomCorner",
+    "curtain",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "quayMedium",
+   "subject": "roomChair",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 19,
-   "line": 11,
-   "start": 39.593,
-   "end": 41.531,
-   "dur": 1.938,
-   "rig": 16,
-   "rigName": "quayLamp",
+   "line": 10,
+   "start": 37.445,
+   "end": 39.298,
+   "dur": 1.853,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "quayMedium",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "harbourWide",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "roomChair",
+    "tableTop",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "nightWall",
+   "subject": "roomFloor",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 20,
-   "line": 11,
-   "start": 41.531,
-   "end": 43.469,
-   "dur": 1.938,
-   "rig": 11,
-   "rigName": "boatLine",
+   "line": 10,
+   "start": 39.298,
+   "end": 41.151,
+   "dur": 1.853,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "quayMedium",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "harbourWide",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "roomChair",
+    "tableTop",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "boatLine",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 21,
-   "line": 12,
-   "start": 43.469,
-   "end": 45.598,
-   "dur": 2.129,
-   "rig": 13,
-   "rigName": "figureTest",
+   "line": 11,
+   "start": 41.15,
+   "end": 43.454,
+   "dur": 2.304,
+   "rig": 11,
+   "rigName": "doorway",
    "own": [
-    "figureTest",
+    "doorway",
     "quayMedium",
     "quayLamp",
-    "nightWall",
-    "harbourWide",
-    "boatLine",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "figureTest",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
-  },
-  {
-   "i": 22,
-   "line": 12,
-   "start": 45.598,
-   "end": 47.727,
-   "dur": 2.129,
-   "rig": 5,
-   "rigName": "nightWall",
-   "own": [
-    "figureTest",
-    "quayMedium",
-    "quayLamp",
-    "nightWall",
-    "harbourWide",
-    "boatLine",
-    "townFront",
-    "harbourLow"
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
    "subject": "quayMedium",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
+   "cast": []
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "start": 43.454,
+   "end": 45.758,
+   "dur": 2.304,
+   "rig": 13,
+   "rigName": "quayMedium",
+   "own": [
+    "doorway",
+    "quayMedium",
+    "quayLamp",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "subject": "quayLamp",
+   "set": "built",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 32,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 23,
-   "line": 13,
-   "start": 47.727,
-   "end": 49.993,
-   "dur": 2.266,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "line": 12,
+   "start": 45.758,
+   "end": 48.257,
+   "dur": 2.499,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "curtainFall",
-    "curtain",
-    "roomCorner",
+    "boatLine",
+    "harbourLow",
+    "harbourWide",
     "houseIn",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "curtainFall",
+   "subject": "boatLine",
    "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 24,
-   "line": 13,
-   "start": 49.993,
-   "end": 52.259,
-   "dur": 2.266,
-   "rig": 0,
-   "rigName": "curtain",
+   "line": 12,
+   "start": 48.257,
+   "end": 50.756,
+   "dur": 2.499,
+   "rig": 15,
+   "rigName": "boatLine",
    "own": [
-    "curtainFall",
-    "curtain",
-    "roomCorner",
+    "boatLine",
+    "harbourLow",
+    "harbourWide",
     "houseIn",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "curtain",
+   "subject": "harbourLow",
    "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 40,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 25,
-   "line": 14,
-   "start": 52.259,
-   "end": 54.227,
-   "dur": 1.968,
-   "rig": 6,
-   "rigName": "houseOut",
+   "line": 13,
+   "start": 50.755,
+   "end": 52.825,
+   "dur": 2.069,
+   "rig": 0,
+   "rigName": "roomLamp",
    "own": [
-    "houseOut",
-    "printClose",
-    "glassMark",
-    "curtain",
+    "doorway",
+    "quayLamp",
+    "roomLamp",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
+    "tableTop",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "houseOut",
+   "subject": "doorway",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 26,
-   "line": 14,
-   "start": 54.227,
-   "end": 56.196,
-   "dur": 1.968,
-   "rig": 1,
-   "rigName": "houseIn",
+   "line": 13,
+   "start": 52.825,
+   "end": 54.894,
+   "dur": 2.07,
+   "rig": 14,
+   "rigName": "quayLamp",
    "own": [
-    "houseOut",
-    "printClose",
-    "glassMark",
-    "curtain",
+    "doorway",
+    "quayLamp",
+    "roomLamp",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
+    "tableTop",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "printClose",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 27,
-   "line": 15,
-   "start": 56.196,
-   "end": 58.08,
-   "dur": 1.884,
-   "rig": 14,
-   "rigName": "printClose",
+   "line": 14,
+   "start": 54.894,
+   "end": 57.841,
+   "dur": 2.947,
+   "rig": 3,
+   "rigName": "tinInsert",
    "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
+    "tinInsert",
+    "kitchenClose",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "printClose",
+   "subject": "tinInsert",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 28,
    "line": 15,
-   "start": 58.08,
-   "end": 59.963,
-   "dur": 1.884,
-   "rig": 10,
-   "rigName": "boyEye",
+   "start": 57.841,
+   "end": 60.241,
+   "dur": 2.4,
+   "rig": 8,
+   "rigName": "roomFloor",
    "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
+    "tinInsert",
+    "roomFloor",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "glassMark",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 29,
    "line": 15,
-   "start": 59.963,
-   "end": 61.847,
-   "dur": 1.884,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "start": 60.241,
+   "end": 62.641,
+   "dur": 2.4,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
+    "tinInsert",
+    "roomFloor",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "houseOut",
+   "subject": "houseIn",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "push": 0,
+   "state": null,
+   "fov": 59,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 30,
-   "line": 15,
-   "start": 61.847,
-   "end": 63.731,
-   "dur": 1.884,
-   "rig": 7,
-   "rigName": "roomCorner",
+   "line": 16,
+   "start": 62.641,
+   "end": 64.281,
+   "dur": 1.64,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomFloor",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "doorway"
    ],
-   "subject": "boyEye",
+   "subject": "roomCorner",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
+   "cast": []
   },
   {
    "i": 31,
    "line": 16,
-   "start": 63.731,
-   "end": 65.532,
-   "dur": 1.801,
+   "start": 64.281,
+   "end": 65.922,
+   "dur": 1.641,
    "rig": 0,
-   "rigName": "curtain",
+   "rigName": "roomLamp",
    "own": [
-    "houseOut",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomFloor",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "doorway"
    ],
-   "subject": "houseOut",
+   "subject": "roomChair",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 32,
-   "line": 16,
-   "start": 65.532,
-   "end": 67.333,
-   "dur": 1.801,
-   "rig": 6,
-   "rigName": "houseOut",
+   "line": 17,
+   "start": 65.922,
+   "end": 68.338,
+   "dur": 2.416,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "houseOut",
     "houseIn",
     "roomCorner",
-    "curtainFall",
     "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "houseIn",
+   "subject": "curtain",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 33,
-   "line": 16,
-   "start": 67.333,
-   "end": 69.134,
-   "dur": 1.801,
-   "rig": 1,
-   "rigName": "houseIn",
+   "line": 17,
+   "start": 68.338,
+   "end": 70.755,
+   "dur": 2.416,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "houseOut",
     "houseIn",
     "roomCorner",
-    "curtainFall",
     "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "roomCorner",
+   "subject": "roomFloor",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "lit",
    "cast": []
   },
   {
    "i": 34,
-   "line": 17,
-   "start": 69.133,
-   "end": 70.476,
-   "dur": 1.343,
-   "rig": 8,
-   "rigName": "curtainOpen",
+   "line": 18,
+   "start": 70.756,
+   "end": 72.859,
+   "dur": 2.103,
+   "rig": 6,
+   "rigName": "roomChair",
    "own": [
-    "curtain",
+    "roomChair",
     "roomCorner",
-    "curtainOpen",
-    "curtainFall",
     "houseIn",
-    "houseOut",
-    "boyEye"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "curtain",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "dayOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
+   "cast": []
   },
   {
    "i": 35,
    "line": 18,
-   "start": 70.476,
-   "end": 72.076,
-   "dur": 1.6,
-   "rig": 11,
-   "rigName": "boatLine",
+   "start": 72.859,
+   "end": 74.962,
+   "dur": 2.103,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "boatLine",
-    "harbourWide",
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "quayLamp",
-    "quayMedium",
-    "figureTest"
+    "roomChair",
+    "roomCorner",
+    "houseIn",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "boatLine",
+   "subject": "doorway",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 36,
-   "line": 18,
-   "start": 72.076,
-   "end": 73.676,
-   "dur": 1.6,
-   "rig": 4,
-   "rigName": "harbourWide",
+   "line": 19,
+   "start": 74.962,
+   "end": 77.332,
+   "dur": 2.37,
+   "rig": 10,
+   "rigName": "boyEye",
    "own": [
-    "boatLine",
-    "harbourWide",
-    "townFront",
-    "harbourLow",
-    "nightWall",
-    "quayLamp",
-    "quayMedium",
-    "figureTest"
+    "roomChair",
+    "roomCorner",
+    "boyEye",
+    "houseIn",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor"
    ],
-   "subject": "harbourWide",
+   "subject": "boyEye",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 37,
    "line": 19,
-   "start": 73.676,
-   "end": 75.924,
-   "dur": 2.248,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "start": 77.332,
+   "end": 79.701,
+   "dur": 2.37,
+   "rig": 0,
+   "rigName": "roomLamp",
    "own": [
-    "houseOut",
-    "harbourWide",
-    "nightWall",
-    "houseIn",
-    "curtainFall",
+    "roomChair",
     "roomCorner",
     "boyEye",
-    "curtain",
-    "curtainOpen"
+    "houseIn",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor"
    ],
-   "subject": "houseOut",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 38,
    "line": 20,
-   "start": 75.924,
-   "end": 77.827,
-   "dur": 1.903,
-   "rig": 0,
-   "rigName": "curtain",
+   "start": 79.701,
+   "end": 81.481,
+   "dur": 1.78,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
+    "roomChair",
+    "tableTop",
     "roomCorner",
-    "boyEye"
+    "houseIn",
+    "roomLamp",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "curtain",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 39,
    "line": 20,
-   "start": 77.827,
-   "end": 79.73,
-   "dur": 1.903,
-   "rig": 6,
-   "rigName": "houseOut",
+   "start": 81.481,
+   "end": 83.26,
+   "dur": 1.78,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
+    "roomChair",
+    "tableTop",
     "roomCorner",
-    "boyEye"
+    "houseIn",
+    "roomLamp",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "curtainOpen",
+   "subject": "houseIn",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0,
+   "state": null,
+   "fov": 59,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 40,
    "line": 20,
-   "start": 79.73,
-   "end": 81.632,
-   "dur": 1.903,
-   "rig": 7,
-   "rigName": "roomCorner",
+   "start": 83.26,
+   "end": 85.04,
+   "dur": 1.78,
+   "rig": 6,
+   "rigName": "roomChair",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
+    "roomChair",
+    "tableTop",
     "roomCorner",
-    "boyEye"
+    "houseIn",
+    "roomLamp",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "curtainFall",
+   "subject": "roomCorner",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 41,
-   "line": 20,
-   "start": 81.632,
-   "end": 83.535,
-   "dur": 1.903,
-   "rig": 8,
-   "rigName": "curtainOpen",
+   "line": 21,
+   "start": 85.04,
+   "end": 86.8,
+   "dur": 1.76,
+   "rig": 3,
+   "rigName": "tinInsert",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
+    "tinInsert",
+    "tableTop",
+    "roomFloor",
+    "houseIn",
     "roomCorner",
-    "boyEye"
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "houseOut",
+   "subject": "tinInsert",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 42,
-   "line": 20,
-   "start": 83.535,
-   "end": 85.438,
-   "dur": 1.903,
-   "rig": 10,
-   "rigName": "boyEye",
+   "line": 21,
+   "start": 86.8,
+   "end": 88.559,
+   "dur": 1.76,
+   "rig": 8,
+   "rigName": "roomFloor",
    "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
+    "tinInsert",
+    "tableTop",
+    "roomFloor",
+    "houseIn",
     "roomCorner",
-    "boyEye"
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "roomCorner",
+   "subject": "roomChair",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 43,
    "line": 21,
-   "start": 85.438,
-   "end": 87.332,
-   "dur": 1.894,
-   "rig": 16,
-   "rigName": "quayLamp",
+   "start": 88.559,
+   "end": 90.319,
+   "dur": 1.76,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "quayLamp",
-    "boatLine",
-    "harbourWide",
-    "quayMedium",
-    "figureTest",
-    "nightWall",
-    "townFront",
-    "harbourLow"
+    "tinInsert",
+    "tableTop",
+    "roomFloor",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
    ],
-   "subject": "quayLamp",
+   "subject": "roomFloor",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 44,
-   "line": 21,
-   "start": 87.332,
-   "end": 89.227,
-   "dur": 1.895,
-   "rig": 11,
-   "rigName": "boatLine",
+   "line": 22,
+   "start": 90.319,
+   "end": 92.376,
+   "dur": 2.057,
+   "rig": 17,
+   "rigName": "glassMark",
    "own": [
-    "quayLamp",
-    "boatLine",
-    "harbourWide",
-    "quayMedium",
-    "figureTest",
-    "nightWall",
-    "townFront",
-    "harbourLow"
+    "kitchenClose",
+    "tableTop",
+    "glassMark",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "boatLine",
+   "subject": "glassMark",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 45,
    "line": 22,
-   "start": 89.227,
-   "end": 91.542,
-   "dur": 2.315,
-   "rig": 14,
-   "rigName": "printClose",
+   "start": 92.376,
+   "end": 94.433,
+   "dur": 2.057,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "printClose",
+    "kitchenClose",
+    "tableTop",
     "glassMark",
-    "houseOut",
-    "boyEye",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "printClose",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "low",
    "cast": []
   },
   {
    "i": 46,
    "line": 23,
-   "start": 91.542,
-   "end": 93.863,
-   "dur": 2.321,
-   "rig": 1,
-   "rigName": "houseIn",
+   "start": 94.433,
+   "end": 96.144,
+   "dur": 1.711,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
+    "kitchenClose",
     "glassMark",
-    "printClose",
-    "boyEye",
-    "houseOut",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "glassMark",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "sooted",
    "cast": []
   },
   {
    "i": 47,
    "line": 23,
-   "start": 93.863,
-   "end": 96.184,
-   "dur": 2.321,
-   "rig": 6,
-   "rigName": "houseOut",
+   "start": 96.144,
+   "end": 97.856,
+   "dur": 1.711,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
+    "kitchenClose",
     "glassMark",
-    "printClose",
-    "boyEye",
-    "houseOut",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "printClose",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "sooted",
    "cast": []
   },
   {
    "i": 48,
-   "line": 24,
-   "start": 96.184,
-   "end": 98.08,
-   "dur": 1.896,
+   "line": 23,
+   "start": 97.856,
+   "end": 99.567,
+   "dur": 1.711,
    "rig": 0,
-   "rigName": "curtain",
+   "rigName": "roomLamp",
    "own": [
-    "houseOut",
-    "curtain",
+    "kitchenClose",
+    "glassMark",
+    "tableTop",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "houseOut",
+   "subject": "houseIn",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0,
+   "state": null,
+   "fov": 51,
+   "lampState": "sooted",
    "cast": []
   },
   {
    "i": 49,
    "line": 24,
-   "start": 98.08,
-   "end": 99.977,
-   "dur": 1.896,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "start": 99.567,
+   "end": 102.057,
+   "dur": 2.49,
+   "rig": 11,
+   "rigName": "doorway",
    "own": [
-    "houseOut",
-    "curtain",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
+    "doorway",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "curtain",
+   "subject": "doorway",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 50,
    "line": 24,
-   "start": 99.977,
-   "end": 101.873,
-   "dur": 1.896,
-   "rig": 7,
-   "rigName": "roomCorner",
+   "start": 102.057,
+   "end": 104.548,
+   "dur": 2.49,
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
-    "houseOut",
-    "curtain",
     "houseIn",
     "roomCorner",
-    "boyEye",
-    "curtainFall",
-    "curtainOpen"
+    "doorway",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
    ],
-   "subject": "houseIn",
+   "subject": "roomCorner",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 51,
    "line": 25,
-   "start": 101.873,
-   "end": 103.527,
-   "dur": 1.654,
-   "rig": 10,
-   "rigName": "boyEye",
+   "start": 104.548,
+   "end": 106.794,
+   "dur": 2.246,
+   "rig": 4,
+   "rigName": "houseIn",
    "own": [
-    "boyEye",
-    "curtainOpen",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "boyEye",
+   "subject": "roomChair",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 52,
    "line": 26,
-   "start": 103.526,
-   "end": 105.965,
-   "dur": 2.439,
-   "rig": 15,
-   "rigName": "glassMark",
+   "start": 106.794,
+   "end": 108.469,
+   "dur": 1.675,
+   "rig": 2,
+   "rigName": "kitchenClose",
    "own": [
-    "glassMark",
-    "boyEye",
-    "printClose",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomChair",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "glassMark",
+   "subject": "roomFloor",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "clean",
    "cast": []
   },
   {
    "i": 53,
    "line": 26,
-   "start": 105.965,
-   "end": 108.405,
-   "dur": 2.44,
-   "rig": 1,
-   "rigName": "houseIn",
+   "start": 108.469,
+   "end": 110.144,
+   "dur": 1.675,
+   "rig": 5,
+   "rigName": "roomCorner",
    "own": [
-    "glassMark",
-    "boyEye",
-    "printClose",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
     "houseIn",
-    "houseOut",
     "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomChair",
+    "roomFloor",
+    "doorway"
    ],
-   "subject": "boyEye",
+   "subject": "roomLamp",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "clean",
    "cast": []
   },
   {
    "i": 54,
    "line": 27,
-   "start": 108.405,
-   "end": 110.19,
-   "dur": 1.785,
-   "rig": 6,
-   "rigName": "houseOut",
+   "start": 110.144,
+   "end": 111.836,
+   "dur": 1.692,
+   "rig": 16,
+   "rigName": "harbourLow",
    "own": [
+    "harbourLow",
+    "nightWall",
+    "boatLine",
     "houseIn",
     "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "houseIn",
+   "subject": "nightWall",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 55,
    "line": 27,
-   "start": 110.19,
-   "end": 111.974,
-   "dur": 1.785,
+   "start": 111.836,
+   "end": 113.527,
+   "dur": 1.692,
    "rig": 0,
-   "rigName": "curtain",
+   "rigName": "roomLamp",
    "own": [
+    "harbourLow",
+    "nightWall",
+    "boatLine",
     "houseIn",
     "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "roomCorner",
+   "subject": "boatLine",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": 0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 56,
    "line": 27,
-   "start": 111.974,
-   "end": 113.759,
-   "dur": 1.785,
-   "rig": 9,
-   "rigName": "curtainFall",
+   "start": 113.527,
+   "end": 115.219,
+   "dur": 1.692,
+   "rig": 18,
+   "rigName": "nightWall",
    "own": [
+    "harbourLow",
+    "nightWall",
+    "boatLine",
     "houseIn",
     "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "houseOut",
+   "subject": "harbourLow",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 40,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 57,
    "line": 28,
-   "start": 113.759,
-   "end": 115.509,
-   "dur": 1.75,
-   "rig": 4,
-   "rigName": "harbourWide",
+   "start": 115.219,
+   "end": 117.65,
+   "dur": 2.431,
+   "rig": 11,
+   "rigName": "doorway",
    "own": [
-    "harbourWide",
-    "boatLine",
     "harbourLow",
+    "nightWall",
+    "doorway",
     "houseIn",
-    "houseOut",
-    "curtainFall",
     "roomCorner",
-    "boyEye",
-    "curtain",
-    "curtainOpen"
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "harbourWide",
+   "subject": "tableTop",
    "set": "built",
-   "pinned": true,
+   "pinned": false,
    "move": "push",
-   "state": "night",
-   "glass": "off",
+   "push": 0.6,
+   "state": null,
+   "fov": 44,
+   "lampState": "out",
    "cast": []
   },
   {
    "i": 58,
-   "line": 29,
-   "start": 115.509,
-   "end": 116.606,
-   "dur": 1.097,
-   "rig": 10,
-   "rigName": "boyEye",
-   "own": [
-    "boyEye",
-    "houseOut",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "boyEye",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 59,
-   "line": 30,
-   "start": 116.606,
-   "end": 118.41,
-   "dur": 1.804,
-   "rig": 7,
-   "rigName": "roomCorner",
-   "own": [
-    "houseIn",
-    "curtainFall",
-    "curtain",
-    "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 60,
-   "line": 30,
-   "start": 118.41,
-   "end": 120.214,
-   "dur": 1.804,
-   "rig": 1,
+   "line": 28,
+   "start": 117.65,
+   "end": 120.081,
+   "dur": 2.431,
+   "rig": 4,
    "rigName": "houseIn",
    "own": [
-    "houseIn",
-    "curtainFall",
-    "curtain",
-    "roomCorner",
-    "houseOut",
-    "boyEye",
-    "curtainOpen"
-   ],
-   "subject": "curtainFall",
-   "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 61,
-   "line": 31,
-   "start": 120.214,
-   "end": 122.4,
-   "dur": 2.186,
-   "rig": 8,
-   "rigName": "curtainOpen",
-   "own": [
-    "curtainOpen",
-    "curtain",
-    "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtainOpen",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 62,
-   "line": 31,
-   "start": 122.4,
-   "end": 124.587,
-   "dur": 2.186,
-   "rig": 6,
-   "rigName": "houseOut",
-   "own": [
-    "curtainOpen",
-    "curtain",
-    "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtain",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 63,
-   "line": 31,
-   "start": 124.587,
-   "end": 126.773,
-   "dur": 2.186,
-   "rig": 0,
-   "rigName": "curtain",
-   "own": [
-    "curtainOpen",
-    "curtain",
-    "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtainFall",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
-  },
-  {
-   "i": 64,
-   "line": 32,
-   "start": 126.773,
-   "end": 128.838,
-   "dur": 2.065,
-   "rig": 9,
-   "rigName": "curtainFall",
-   "own": [
-    "curtain",
-    "houseIn",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "curtain",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 65,
-   "line": 32,
-   "start": 128.838,
-   "end": 130.903,
-   "dur": 2.065,
-   "rig": 7,
-   "rigName": "roomCorner",
-   "own": [
-    "curtain",
-    "houseIn",
-    "curtainOpen",
-    "curtainFall",
-    "houseOut",
-    "roomCorner",
-    "boyEye"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 66,
-   "line": 33,
-   "start": 130.903,
-   "end": 133.333,
-   "dur": 2.43,
-   "rig": 14,
-   "rigName": "printClose",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "printClose",
-   "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 67,
-   "line": 33,
-   "start": 133.333,
-   "end": 135.764,
-   "dur": 2.43,
-   "rig": 10,
-   "rigName": "boyEye",
-   "own": [
-    "printClose",
-    "glassMark",
-    "houseOut",
-    "boyEye",
-    "houseIn",
-    "roomCorner",
-    "curtainFall",
-    "curtain",
-    "curtainOpen"
-   ],
-   "subject": "glassMark",
-   "set": "built",
-   "pinned": true,
-   "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
-  },
-  {
-   "i": 68,
-   "line": 34,
-   "start": 135.764,
-   "end": 137.773,
-   "dur": 2.009,
-   "rig": 4,
-   "rigName": "harbourWide",
-   "own": [
-    "harbourWide",
-    "houseOut",
+    "harbourLow",
     "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
+    "doorway",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
    ],
-   "subject": "harbourWide",
+   "subject": "kitchenClose",
    "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 69,
-   "line": 34,
-   "start": 137.773,
-   "end": 139.782,
-   "dur": 2.009,
-   "rig": 6,
-   "rigName": "houseOut",
-   "own": [
-    "harbourWide",
-    "houseOut",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "houseOut",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 70,
-   "line": 34,
-   "start": 139.782,
-   "end": 141.791,
-   "dur": 2.009,
-   "rig": 5,
-   "rigName": "nightWall",
-   "own": [
-    "harbourWide",
-    "houseOut",
-    "nightWall",
-    "boatLine",
-    "quayLamp",
-    "quayMedium",
-    "figureTest",
-    "townFront",
-    "harbourLow"
-   ],
-   "subject": "nightWall",
-   "set": "built",
-   "pinned": true,
-   "move": "pan",
-   "state": "night",
-   "glass": "off",
+   "pinned": false,
+   "move": "push",
+   "push": -0.6,
+   "state": null,
+   "fov": 36,
+   "lampState": "out",
    "cast": []
   }
  ]

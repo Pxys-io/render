@@ -1,0 +1,425 @@
+{
+ "note": "THE LAMP: which rigs carry which line, from the picture plan in script.md. One picture per line, none used twice inside twelve seconds, and no head close-ups until the mannequin head build item is done.",
+ "lines": [
+  {
+   "line": 1,
+   "rigs": [
+    "roomLamp",
+    "tableTop",
+    "doorway",
+    "houseIn",
+    "roomCorner",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 2,
+   "rigs": [
+    "tableTop",
+    "roomLamp",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomChair",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 3,
+   "rigs": [
+    "tinInsert",
+    "tableTop",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 4,
+   "rigs": [
+    "kitchenClose",
+    "tinInsert",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "tableTop",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 5,
+   "rigs": [
+    "houseIn",
+    "houseOut",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 6,
+   "rigs": [
+    "houseOut",
+    "printClose",
+    "boyEye",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 7,
+   "rigs": [
+    "roomFloor",
+    "tableTop",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 8,
+   "rigs": [
+    "roomFloor",
+    "tableTop",
+    "roomChair",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "kitchenClose",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 9,
+   "rigs": [
+    "houseIn",
+    "roomCorner",
+    "curtain",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 10,
+   "rigs": [
+    "roomChair",
+    "tableTop",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 11,
+   "rigs": [
+    "doorway",
+    "quayMedium",
+    "quayLamp",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 12,
+   "rigs": [
+    "boatLine",
+    "harbourLow",
+    "harbourWide",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 13,
+   "rigs": [
+    "doorway",
+    "quayLamp",
+    "roomLamp",
+    "houseIn",
+    "roomCorner",
+    "tableTop",
+    "kitchenClose",
+    "roomChair"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 14,
+   "rigs": [
+    "tinInsert",
+    "kitchenClose",
+    "tableTop",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 15,
+   "rigs": [
+    "tinInsert",
+    "roomFloor",
+    "tableTop",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 16,
+   "rigs": [
+    "houseIn",
+    "roomCorner",
+    "roomFloor",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 17,
+   "rigs": [
+    "houseIn",
+    "roomCorner",
+    "curtain",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 18,
+   "rigs": [
+    "roomChair",
+    "roomCorner",
+    "houseIn",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 19,
+   "rigs": [
+    "roomChair",
+    "roomCorner",
+    "boyEye",
+    "houseIn",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 20,
+   "rigs": [
+    "roomChair",
+    "tableTop",
+    "roomCorner",
+    "houseIn",
+    "roomLamp",
+    "kitchenClose",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 21,
+   "rigs": [
+    "tinInsert",
+    "tableTop",
+    "roomFloor",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "kitchenClose",
+    "roomChair"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 22,
+   "rigs": [
+    "kitchenClose",
+    "tableTop",
+    "glassMark",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 23,
+   "rigs": [
+    "kitchenClose",
+    "glassMark",
+    "tableTop",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 24,
+   "rigs": [
+    "houseIn",
+    "roomCorner",
+    "doorway",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 25,
+   "rigs": [
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "roomChair",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 26,
+   "rigs": [
+    "roomLamp",
+    "tableTop",
+    "kitchenClose",
+    "houseIn",
+    "roomCorner",
+    "roomChair",
+    "roomFloor",
+    "doorway"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 27,
+   "rigs": [
+    "harbourLow",
+    "nightWall",
+    "boatLine",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  },
+  {
+   "line": 28,
+   "rigs": [
+    "harbourLow",
+    "nightWall",
+    "doorway",
+    "houseIn",
+    "roomCorner",
+    "roomLamp",
+    "tableTop",
+    "kitchenClose"
+   ],
+   "set": "built",
+   "reason": "picture plan, script.md"
+  }
+ ]
+}

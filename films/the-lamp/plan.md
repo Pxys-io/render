@@ -100,3 +100,23 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   that did not exist. Removed rather than left in: a state that claims to dirty the glass and does not is
   worse than a state that only changes the light. If the soot is wanted in the picture it is a material
   on the lantern's glass, built once and swapped, and it gets its own still.
+
+## 01 Jan 07:40 the cut exists: 59 shots over 120.08 s
+- Voice landed from main: 120.28 s, 24 kHz mono, voice Achird. Committed as films/the-lamp/voice_synth.wav.
+- Aligned with tools/align_words.py against narration.txt: 28 lines, first at 0.35 s, last ends 119.73 s,
+  max drift 1.151 s against proportional placement, 115 word-level warnings where a word lands on a
+  quiet patch. The line boundaries are what the cut uses and they look right line by line; the word
+  boundaries are not used for anything yet.
+- line_starts.json from the alignment, cutmap.json with a pool of eight rigs per line taken from the
+  picture plan, then buildcut (SHOT_MIN 2.0, VIEWS 20) and assign-rigs: 59 shots, 120.08 s, 2882 frames,
+  19 cameras used, 0 same-rig pairs inside 12 s.
+- tools/lamp-shots.mjs declares every shot: lamp state per line (lit 34 shots, low 12, sooted 3, out 8,
+  clean 2) and nobody in frame, because the hands are not modelled and the head is a build item. The page
+  applies the shot's own lampState in renderAt, so the same camera can be the lamp lit and the lamp out.
+- Judged the opening frame: line 1 at 1.15 s measures 163.6 mean with the tabletop blown to 255 - a white
+  slab with a warm edge, and the lamp itself is not in the picture. Tried raising the lamp light from
+  0.28 m to 0.46 m above the table top: 163.6 to 163.0, no real change, reverted.
+- NEXT: the blowout is the table's gloss under the environment at full strength, not the lamp's height.
+  Set the tabletop's envMapIntensity and the lamp's intensity together, one at a time, until the opening
+  frame lands around 100-120 with no pixel at 255; then the lamp has to be IN the frame for lines 1-2,
+  which means a camera that sees the lamp and the table edge together rather than the table alone.
