@@ -36,3 +36,17 @@ window in the back wall at z 7.85. The table stands at about 2.40, 2.36, 9.60 an
 2. Door, then bed, each with a still from the film's own renderer before the next one starts.
 3. The hand, with the cut-it option open.
 4. Re-judge all 28 lines, rebuild through buildcut, assign-rigs and lamp-shots, then the gates.
+
+## 4. candle - main, 01 Jan 09:57
+- Wax cylinder 0.03 m across, 0.20 m tall, a wick, a small tin dish under it, and its own warm point light
+  at about 0.15 m above the flame so line 25 is lit by something that is not the lamp.
+- Reusable as `buildCandle(THREE, { at, h })` returning a Group with `userData.lit`.
+- Serves line 25.
+
+## The tin is not the tin - main, 01 Jan 09:57
+- Main's correction, and it overrules my note of 09:52: the same tin read correctly in THE TOW at 43 s,
+  dark on the coping with the slip in it. The mesh and the material are fine. What is different here is
+  distance - 0.36 m from the lens with the wick about half a metre away - so the near field is blowing it
+  out, and the tabletop improving only proves the global exposure came down.
+- So: leave the tin alone, and fix the LAMP'S FALLOFF CURVE. The lights-off and lamp-only test is how to
+  confirm the curve before changing it.

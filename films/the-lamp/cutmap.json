@@ -69,8 +69,9 @@
   {
    "line": 5,
    "rigs": [
-    "houseIn",
     "houseOut",
+    "printClose",
+    "houseIn",
     "roomCorner",
     "roomLamp",
     "tableTop",
@@ -79,7 +80,7 @@
     "roomFloor"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 5 is the harbour through the glass, not the curtain (main, 09:57)"
   },
   {
    "line": 6,
