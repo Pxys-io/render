@@ -510,3 +510,13 @@ L14, and the coat has a lit edge instead of being a silhouette.
 
 Still failing on those lines: the head is cropped by the top of the frame in L02, L06, L08 and L14. That
 is framing, not light, and it is the next fault on the list.
+
+## The cropped heads (01 Jan 19:10)
+
+`tableTop` and `kitchenClose` aimed at the lamp, so a person standing over it lost their head to the top
+of the frame. Raised both look targets (tableTop 2.30 -> 2.58, kitchenClose 2.38 -> 2.66) and widened
+kitchenClose 36 -> 40, rebuilt and re-rendered the six affected lines (`/downloads/fig2/`).
+
+Now: L02, L06, L08 and L14 have the head in frame with a visible face and the person reads as a person.
+L04 and L23 still crop the head at the top edge, because the figure stands closer to that camera than
+the look target can cover without losing the lamp - those two need a different rig, not a higher look.
