@@ -132,3 +132,9 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   (lit 34, low 12, sooted 3, out 8, clean 2), shot 1 on lampOnTable.
 - NOT DONE YET, in order: judge all 28 lines with a still each (only the opening frame has been judged),
   master voice_mix.wav from the take, write render.json, then the cut gate and the presence gate in CI.
+- CUT GATE ON THE FIRST BUILD: PASS. CI run 53096646421, head c7092b3: "cut gate: 59 shots, threshold 12,
+  window 12s", nearest pair inside the window 23.0 at 12.0 s apart (glassMark to roomLamp) - nearly double
+  the threshold, where THE CURTAIN's best build passed at 12.7. The pictures are distinct because the cut
+  was built from a picture plan rather than from cameras alone.
+- Cancelled that run before it rendered. The film has not been judged line by line yet and the loop is
+  design-then-judge: 28 lines, one still each, is the next work. Only the opening frame has been judged.
