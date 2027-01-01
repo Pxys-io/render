@@ -1058,7 +1058,20 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
         // puts the flame at the base, and a lamp of this kind burns at the burner under the chimney. The
         // 0.21 m lift is the difference between the two, measured from the mesh's own position before
         // the reparent (world y 2.57) and after (2.36).
-        flame.position.y += 0.175;   // just below the chimney's lower edge, in open air (main, 15:11)
+        // MAIN'S FIX (01 Jan 15:12): once the flame is a scene child, set its WORLD position from the
+        // chimney's own world box - box.min.y is the burner height, the box centre is x and z. No delta,
+        // no second transform. The previous two attempts lifted the flame by a number measured in a
+        // different space, which is why it ended up at the top of the frame.
+        {
+          let chim = null;
+          TL2.traverse(o => { if (!chim && o.isMesh && /glass/i.test(o.name || '')) chim = o; });
+          if (chim) {
+            const cbox = new THREE.Box3().setFromObject(chim);
+            flame.position.set((cbox.min.x + cbox.max.x) / 2, cbox.min.y,
+                               (cbox.min.z + cbox.max.z) / 2);
+            window.FLAME_AT = flame.position.toArray().map(n => +n.toFixed(3));
+          }
+        }
         flame.userData.wantVisible = true;
         window.FLAME_MESH = flame;
       }

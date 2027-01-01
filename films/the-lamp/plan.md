@@ -459,3 +459,14 @@ Measured on `/downloads/tinN/tinClose.png`, half size.
 
 Per main this is the last lamp pass: the lamp is lit by the burner's glow with no visible flame at this
 size if the flame will not sit at the burner, and the work moves to line 13, line 5 and the heads.
+
+## The flame placed from the chimney's box (main's fix, 01 Jan 15:13)
+
+The flame is now a scene child and its world position is set from the chimney's world bounding box:
+box.min.y for the burner height, the box centre for x and z. No delta, no second transform.
+
+Rendered: the orange sliver at the top of the frame **did not move**, so that sliver is not this mesh.
+The flame is still not visible at the burner, and the sliver is an unidentified object that needs a
+probe of its own before anyone calls it a flame. Measured on `/downloads/tinP/tinClose.png`, half size.
+Per main: the lamp is finished for this film; the glow at the burner carries it and the work moves to
+line 13, line 5, the six heads, the candle and the re-judge.
