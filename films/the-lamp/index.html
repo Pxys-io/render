@@ -53,7 +53,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 0.88;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x22304a);
@@ -1537,7 +1537,7 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     // tin: mostly diffuse, dark, and rough.
     m.traverse(o => { if (o.isMesh && o.material && /metal/i.test(o.material.name || '')) {
       o.material.metalness = 0.22; o.material.roughness = 0.92;
-      o.material.color = new THREE.Color(0x2f2a25); o.material.envMapIntensity = 0.25;
+      o.material.color = new THREE.Color(0x14110f); o.material.envMapIntensity = 0.15;
       o.material.needsUpdate = true; } }); }
 
   // the kit's inner is three white discs, which read as buttons because that is what they are. The
@@ -2079,7 +2079,7 @@ const STATE = new URLSearchParams(location.search).get('state') || 'dusk';
 // harness - and the second copy put 14 on any state it did not recognise, which is why the dark state
 // measured the same as the night state: my value was set and then overwritten. Both call this now.
 window.ROOM_LAMP_INTENSITY = (st) => /^day/.test(st) ? 2.5 : (st === 'fire' ? 5.0
-  : (/^curtainDark/.test(st) ? 3.4 : 2.5));
+  : (/^curtainDark/.test(st) ? 2.4 : 1.7));
 
 function applyCurtainDark() {
   applyState('night');

@@ -199,3 +199,24 @@ out of the cut. The cut is rebuilt after both: 59 shots, 120.08 s, 0 same-rig pa
   mastered, tin on the table, families fixed in assign-rigs. Six lines still have nothing to show, one
   line has the wrong subject, and the exposure problem above affects every shot with something close to
   the lamp.
+
+## 01 Jan 09:52 the corrected light, and the tin I could not explain
+Main's instruction at 09:45: the exposure fault comes first, before the pieces and before the film ships;
+then build the door, the bed and the hands from the room's own materials and the mannequin's own meshes;
+do not fake a hand from boxes.
+- Corrected light, measured: renderer exposure 1.06 -> 0.88 and the lamp base 2.5 -> 1.7. Clipped pixels
+  per frame at the new light: line 1 0.61%, line 3 0.46%, line 9 2.72%, line 12 0.68% of the frame at or
+  above 250. Before, the tabletop clipped across the whole surface.
+- THE TIN, UNEXPLAINED, AND I AM NOT PRETENDING OTHERWISE. It renders as a pale grey tub. Measured in this
+  order: the object under the line-3 pixel raycasts to button-tin_0; its material is MeshStandardMaterial
+  named 'metal', colour 14110f (near black), emissive 000000, metalness 0.22, roughness 0.92, envMap 0.15,
+  no vertex colours; the lights within a metre of it are the lamp at 0.74 m and the bounce at 0.49 m.
+  Painting every mesh of the tin red did change the frame (99.5 -> 114.8), so the object is right.
+  Darkening the colour to near black, clearing its map, and hiding the ivory inner by colour each changed
+  the frame by nothing at all (90.7 every time). A near-black albedo cannot render mid-grey, so something
+  in that mesh's shading is not what the probe reports, and I have not found it. All three experiments are
+  reverted; the tin stays placed on the table because that part works.
+- Next run, in this order: (1) judge all 28 lines under the corrected light; (2) settle the tin with a
+  test that cannot lie - render the tin alone against a grey card with every light in the room off, and
+  compare against the same frame with only the lamp on; (3) build the door opening, the bed frame and the
+  hand pose, as named reusable pieces in the kit.
