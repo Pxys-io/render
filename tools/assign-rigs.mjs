@@ -32,6 +32,9 @@ const FAMILY = {
   // order was ignored. That is why line 3 drew houseIn when tinClose stood first in its pool.
   lampOnTable: 'lamp', lampClose: 'lamp', lampAtWindow: 'lampwin',
   tinClose: 'tin', markClose: 'mark', tableTop: 'table', tinInsert: 'tin',
+  // candleClose was added without a family, and an undefined family compares equal to every other
+  // undefined one, so the pool order was ignored for it exactly as it was for the lamp's cameras.
+  candleClose: 'candle', candleWide: 'candle',
 };
 // ONE PANE, ONE PICTURE. glassMark and printClose are two cameras at the same window, and the gate
 // measured them against each other twice on the finished cut: 9.5 at 10.2 s and 7.3 at 3.2 s. They

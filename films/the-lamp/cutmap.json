@@ -251,19 +251,17 @@
   {
    "line": 17,
    "rigs": [
-    "bedSide",
-    "roomCorner",
-    "roomChair",
-    "houseIn",
-    "lampOnTable",
-    "curtain",
-    "roomLamp",
-    "tableTop",
     "kitchenClose",
-    "roomFloor"
+    "tinClose",
+    "tableTop",
+    "lampOnTable",
+    "roomCorner",
+    "bedSide",
+    "markClose",
+    "roomChair"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 17 is the father filling the lamp in winter, so the table and the lamp lead, not the door"
   },
   {
    "line": 18,
@@ -357,32 +355,29 @@
   {
    "line": 24,
    "rigs": [
-    "houseIn",
-    "roomCorner",
-    "doorway",
-    "roomLamp",
+    "candleClose",
+    "tinClose",
+    "markClose",
     "tableTop",
-    "kitchenClose",
-    "roomChair",
-    "roomFloor"
+    "houseIn",
+    "roomCorner"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 24 is the mother lighting the candle, so the candle leads"
   },
   {
    "line": 25,
    "rigs": [
-    "houseIn",
-    "roomCorner",
-    "roomLamp",
+    "candleWide",
+    "candleClose",
     "tableTop",
-    "kitchenClose",
-    "roomChair",
-    "roomFloor",
+    "roomCorner",
+    "tinClose",
+    "houseIn",
     "doorway"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 25 is \"it was not the same light\", so the candle and the dark lamp share the frame"
   },
   {
    "line": 26,
@@ -419,17 +414,16 @@
   {
    "line": 28,
    "rigs": [
-    "harbourLow",
-    "nightWall",
-    "doorway",
-    "houseIn",
-    "roomCorner",
-    "roomLamp",
+    "lampOnTable",
     "tableTop",
-    "kitchenClose"
+    "roomLamp",
+    "lampClose",
+    "glassMark",
+    "harbourLow",
+    "doorway"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 28 is the lamp at the table, not the boats: the lamp leads and the harbour is behind it"
   }
  ],
  "push_by_rig": {

@@ -1397,6 +1397,8 @@ const RIGS = [
   // It stands at 2.62, 2.39, 9.92 on the table, 0.23 m across.
   // PULLED BACK. At 0.6 m and fov 30 the tin filled the frame with the inside of its own lid - a pale
   // disc at mean 193, blown. From 1.35 m the tin sits on the wood with the lamp behind it.
+  { name: 'candleClose', subj: 'candle',   p: [ 2.30, 2.60,  9.05], look: [ 2.78, 2.50,  9.55], fov: 40, room: true },
+  { name: 'candleWide', subj: 'candle',   p: [ 2.22, 2.72,  9.98], look: [ 2.78, 2.46,  9.55], fov: 44, room: true },
   { name: 'tinClose',    subj: 'tin',   p: [ 1.95, 2.50,  9.05], look: [ 2.45, 2.40,  9.70], fov: 40, room: true },
   // THE WOOD ITSELF, LOOKING DOWN. Line 9 is the mark the spilled oil left; there is no decal in the
   // kit, so this camera is the table surface and the spill has to be built into it.
@@ -1655,7 +1657,23 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   const bed = buildBed(THREE, { at: { x: 1.00, y: 1.60, z: 10.55 }, mat: wood, cloth });
   scene.add(bed); window.BED_PIECE = bed;
   const candle = buildCandle(THREE, { at: { x: 2.78, y: 2.36, z: 9.55 }, wax: new THREE.MeshStandardMaterial({ color: 0xe8e0cc, roughness: 0.9 }), wick: new THREE.MeshStandardMaterial({ color: 0x1a1a1a }), dish: wood });
-  candle.userData.light.intensity = 0;
+  // THE CANDLE IS LIT AND IT IS IN THE FILM (lines 24 and 25: "my mother lit a candle and said it was
+  // the same light" / "it was not the same light"). It was built and then left with its light at zero,
+  // so it read as a plain white block on a coaster and the two lines that are about it had nothing in
+  // them. A flame is added on the wick and the candle's own light is on.
+  {
+    const h = candle.userData.h || 0.20;
+    const flame = new THREE.Mesh(
+      new THREE.ConeGeometry(0.0055, 0.020, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffb04a,
+                                       emissiveIntensity: 2.4, toneMapped: false }));
+    flame.position.y = h + 0.024; flame.name = 'candle_flame';
+    candle.add(flame);
+    candle.userData.light.intensity = 3.2;
+    candle.userData.light.distance = 2.4;
+    candle.userData.flame = flame;
+    window.CANDLE_FLAME = flame;
+  }
   scene.add(candle); window.CANDLE_PIECE = candle;
 }
     // AN OIL TIN IS PAINTED METAL, AND A FLAT FILL IS WHAT MADE IT A PLASTIC TUB. Main, 01 Jan 14:37:
