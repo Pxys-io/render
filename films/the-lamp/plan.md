@@ -486,3 +486,17 @@ harbour is not readable through it - and line 23 is still too dark to read.
 
 Line 13 was also reordered in the cut map: the harbour street lamp now leads, and the frame at 51.8 s
 shows the lit street lamp, the boats and the night sky, which is the subject that line needs.
+
+## The 28 lines re-judged at half size (01 Jan 19:07)
+
+Rendered one frame per line at each line's first shot, half size, with the curtain fix and the line 5
+and 13 rigs (`/downloads/lines4/`, sheet `/downloads/lines4_sheet.png`).
+
+What the fix bought: the window and the harbour now carry the film instead of a cloth wall. L01, L05,
+L07, L10, L11, L12, L15, L16, L19, L20, L21, L24, L25, L26 and L28 all show the glass with the sea or
+the night sky behind it. L13 is the street lamp over the quay, which is its subject. L27 is the boat's
+deck and rigging.
+
+What still fails: the figures. In L02, L04, L06, L08, L14 and L23 a person reads as a black mass,
+cropped by the top of the frame, with no face and no lit edge. That is the next fault to fix - it is a
+lighting and framing problem, not a staging one, and it is the biggest one left in the film.
