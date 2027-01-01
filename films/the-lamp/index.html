@@ -659,7 +659,10 @@ scene.add(dusk); scene.add(dusk.target);
 // light is. A point light close to the figure falls off across it, so the near shoulder and the far
 // shoulder are different values and the body has a gradient to read. That is the difference between a
 // carton and a person and it cannot be done with a colour.
-const charFill = new THREE.PointLight(0xc9b49a, 2.4, 9, 2);
+// MEASURED 01 Jan 19:07: at 2.4 the figures read as one black mass in L02, L04, L06, L08, L14 and L23 -
+// a cropped silhouette with no lit edge and no face. The fill is the only light that reaches them, so it
+// is raised; the value is judged on the six frames, not chosen.
+const charFill = new THREE.PointLight(0xc9b49a, 9.0, 9, 2);
 scene.add(charFill);
 window.CHAR_FILL = charFill;   // so a still harness puts the camera's light where the camera is
 

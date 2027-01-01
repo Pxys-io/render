@@ -500,3 +500,13 @@ deck and rigging.
 What still fails: the figures. In L02, L04, L06, L08, L14 and L23 a person reads as a black mass,
 cropped by the top of the frame, with no face and no lit edge. That is the next fault to fix - it is a
 lighting and framing problem, not a staging one, and it is the biggest one left in the film.
+
+## The figures were lit at 2.4 (01 Jan 19:09)
+
+The only light that reaches the actors is `charFill`, a point light at the camera, and it was set to 2.4.
+At that value L02, L04, L06, L08, L14 and L23 drew a person as one black mass with no face and no lit
+edge. Raised to 9.0 and re-rendered the six (`/downloads/fig/`): the face reads in L02, L06, L08 and
+L14, and the coat has a lit edge instead of being a silhouette.
+
+Still failing on those lines: the head is cropped by the top of the frame in L02, L06, L08 and L14. That
+is framing, not light, and it is the next fault on the list.
