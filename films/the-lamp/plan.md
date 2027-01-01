@@ -94,3 +94,9 @@ curtainDark state written for another film, where the curtain had to stay a lit 
   the sky ambient and the environment intensity, and finally the curtain fill, which was the one that
   mattered. Each was measured on its own still; three of them moved the picture by 1-4 levels and the
   fourth moved it by 90.
+- Judged the remaining states on the same shot: low 73.4 mean, sooted 82.4, against lit 117.8 and out
+  19.8. Five states, five measurements, all distinct.
+- The table had a `glass` value per state (sooted 0.28, out 0.72) that nothing applied - a fifth owner
+  that did not exist. Removed rather than left in: a state that claims to dirty the glass and does not is
+  worse than a state that only changes the light. If the soot is wanted in the picture it is a material
+  on the lantern's glass, built once and swapped, and it gets its own still.

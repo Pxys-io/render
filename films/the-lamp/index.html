@@ -1007,11 +1007,11 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
   // light, the glow and the glass are set here and nowhere else, so a shot says which state it is in
   // and the picture follows. Built once, swapped by reference - this runs every frame and cannot build.
   const LAMP_STATES = {
-    lit:    { i: 14.0, glow: 1.00, glass: 1.00 },
-    low:    { i:  5.5, glow: 0.62, glass: 0.82 },
-    out:    { i:  0.0, glow: 0.00, glass: 0.72 },
-    sooted: { i:  7.0, glow: 0.55, glass: 0.28 },
-    clean:  { i: 14.0, glow: 1.00, glass: 1.00 },
+    lit:    { i: 14.0, glow: 1.00 },
+    low:    { i:  5.5, glow: 0.62 },
+    out:    { i:  0.0, glow: 0.00 },
+    sooted: { i:  7.0, glow: 0.55 },
+    clean:  { i: 14.0, glow: 1.00 },
   };
   window.LAMP_STATES = LAMP_STATES;
   // THE LAMP HAS ONE OWNER. The base intensity belongs to the room (daylight is dimmer, the curtain's
