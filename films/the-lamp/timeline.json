@@ -2242,8 +2242,7 @@
     "houseIn",
     "roomCorner",
     "tableTop",
-    "roomChair",
-    "roomFloor"
+    "roomChair"
    ],
    "subject": "boatLine",
    "set": "built",
@@ -2269,8 +2268,7 @@
     "houseIn",
     "roomCorner",
     "tableTop",
-    "roomChair",
-    "roomFloor"
+    "roomChair"
    ],
    "subject": "quayLamp",
    "set": "built",
@@ -3398,13 +3396,11 @@
    "rigName": "kitchenClose",
    "own": [
     "kitchenClose",
-    "glassMark",
     "tableTop",
+    "glassMark",
     "houseIn",
     "roomCorner",
-    "roomLamp",
-    "roomChair",
-    "roomFloor"
+    "roomLamp"
    ],
    "subject": "quayMedium",
    "set": "built",
@@ -3423,16 +3419,14 @@
    "end": 97.856,
    "dur": 1.711,
    "rig": -1,
-   "rigName": "glassMark",
+   "rigName": "tableTop",
    "own": [
     "kitchenClose",
-    "glassMark",
     "tableTop",
+    "glassMark",
     "houseIn",
     "roomCorner",
-    "roomLamp",
-    "roomChair",
-    "roomFloor"
+    "roomLamp"
    ],
    "subject": "boatLine",
    "set": "built",
@@ -3451,16 +3445,14 @@
    "end": 99.567,
    "dur": 1.711,
    "rig": -1,
-   "rigName": "tableTop",
+   "rigName": "glassMark",
    "own": [
     "kitchenClose",
-    "glassMark",
     "tableTop",
+    "glassMark",
     "houseIn",
     "roomCorner",
-    "roomLamp",
-    "roomChair",
-    "roomFloor"
+    "roomLamp"
    ],
    "subject": "harbourWide",
    "set": "built",
@@ -3593,7 +3585,7 @@
    "end": 110.144,
    "dur": 1.675,
    "rig": -1,
-   "rigName": "kitchenClose",
+   "rigName": "tableTop",
    "own": [
     "lampOnTable",
     "lampClose",

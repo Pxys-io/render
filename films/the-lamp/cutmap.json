@@ -60,11 +60,10 @@
     "houseIn",
     "roomCorner",
     "tableTop",
-    "roomChair",
-    "roomFloor"
+    "roomChair"
    ],
    "set": "built",
-   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
+   "reason": "line 4 is the father filling the lamp, so the kitchen rig leads; the head was cropped, and the rig is pulled back rather than the subject changed"
   },
   {
    "line": 5,
@@ -346,16 +345,14 @@
    "line": 23,
    "rigs": [
     "kitchenClose",
-    "glassMark",
     "tableTop",
+    "glassMark",
     "houseIn",
     "roomCorner",
-    "roomLamp",
-    "roomChair",
-    "roomFloor"
+    "roomLamp"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "line 23 is the room going dark, so the kitchen rig leads; the rig is pulled back rather than the subject changed"
   },
   {
    "line": 24,

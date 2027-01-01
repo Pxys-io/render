@@ -520,3 +520,14 @@ kitchenClose 36 -> 40, rebuilt and re-rendered the six affected lines (`/downloa
 Now: L02, L06, L08 and L14 have the head in frame with a visible face and the person reads as a person.
 L04 and L23 still crop the head at the top edge, because the figure stands closer to that camera than
 the look target can cover without losing the lamp - those two need a different rig, not a higher look.
+
+## Lines 4 and 23, pulled back rather than re-subjected (01 Jan 19:12)
+
+Line 4 is "He filled it whether anyone was coming or not" and line 23 is "When it went out, the room
+went dark in a way it had not before" - both are the father at the lamp, so the room rigs that framed
+the window were the wrong subject even though they looked clean. `kitchenClose` leads both again, and
+the rig itself is pulled back (2.45/3.10/10.10 -> 2.72/3.16/10.62, look 2.66 -> 2.62, fov 40 -> 42) so
+the head fits.
+
+Measured on the re-render (`/downloads/fig4/`): L04 has the father at the table, head fully in frame,
+face lit, hands over the lamp; L23 is the same figure darker with the lamp out, which is its line.
