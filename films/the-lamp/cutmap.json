@@ -69,15 +69,15 @@
   {
    "line": 5,
    "rigs": [
+    "glassMark",
+    "printClose",
     "lampAtWindow",
     "curtainOpen",
-    "glassMark",
     "houseIn",
-    "printClose",
     "roomCorner"
    ],
    "set": "built",
-   "reason": "line 5 is the harbour through the glass, not the curtain (main, 09:57): the window rigs lead"
+   "reason": "line 5 is the harbour through the glass, not the curtain (main, 09:57); the glass rig leads so the harbour is the subject"
   },
   {
    "line": 6,

@@ -2289,13 +2289,13 @@
    "end": 16.711,
    "dur": 2.232,
    "rig": -1,
-   "rigName": "lampAtWindow",
+   "rigName": "glassMark",
    "own": [
+    "glassMark",
+    "printClose",
     "lampAtWindow",
     "curtainOpen",
-    "glassMark",
     "houseIn",
-    "printClose",
     "roomCorner"
    ],
    "subject": "quayMedium",
@@ -2315,13 +2315,13 @@
    "end": 18.943,
    "dur": 2.232,
    "rig": -1,
-   "rigName": "curtainOpen",
+   "rigName": "lampAtWindow",
    "own": [
+    "glassMark",
+    "printClose",
     "lampAtWindow",
     "curtainOpen",
-    "glassMark",
     "houseIn",
-    "printClose",
     "roomCorner"
    ],
    "subject": "harbourWide",
