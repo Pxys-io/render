@@ -41,7 +41,10 @@ await page.setCacheEnabled(false);
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 await page.setCacheEnabled(false);
-await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=1&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}&cb=${Date.now()}`, { waitUntil: 'domcontentloaded' });
+// THE PAGE'S OWN SCALE, NOT A HARDCODED 1. A 1080x1920 canvas behind a half-size viewport still
+// shades 2 Mpixel per frame, so a preview pass measured 12 s a frame at SCALE=1 and 12 s at SCALE=0.5:
+// the viewport was smaller and the canvas was not. SCALE now reaches the page.
+await page.goto(`http://127.0.0.1:${Number(process.env.PORT ?? 8099)}/${PAGE}?scale=${SCALE}&post=${POST}&aa=${AA}&strict=${process.env.STRICT ?? '1'}&cb=${Date.now()}`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout: 120000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('SCENE LOAD ERROR:', err); process.exit(1); }
