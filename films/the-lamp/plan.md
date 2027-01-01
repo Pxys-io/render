@@ -542,3 +542,11 @@ the quay, L27 the boat's deck.
 Still failing: L03 puts the tin half out of the frame's right edge; L17 is a door frame with a carved
 panel and no clear subject; L24, L25 and L28 are dark enough to read as near-black on a phone. Those
 four, then the gates.
+
+## Line 3 at the framing main accepted (01 Jan 19:18)
+
+`push_by_rig.tinClose` set to 0.0 so the film uses the camera main approved rather than a pushed-in
+version of it. The push is applied at render time, not written into timeline.json (the shot still
+records 0.6), so the check is the frame, not the file: re-rendered line 3 at 7.97 s and the tin sits
+fully in frame at the left, open, dark painted body with its rim, the lamp cropped at the right edge -
+which is the supporting framing main accepted at 15:07.
