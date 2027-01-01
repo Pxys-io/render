@@ -1020,6 +1020,31 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
       o.material.toneMapped = false;
       o.material.needsUpdate = true;
       window.FLAME_MESH = o; } });
+    // THE SAME FAULT AS THE TIN, SAME SOURCE (main, 01 Jan 15:08): a mesh present, placed, opaque and
+    // drawing nothing, under the loader's root. The flame comes out of that hierarchy with scene.attach,
+    // world transform kept, exactly as the tin meshes did, and its opacity is checked on the way out
+    // because a flame is usually an alpha card and a conversion can leave it at zero.
+    {
+      let flame = null;
+      TL2.traverse(o => { if (!flame && o.isMesh && /flame/i.test(o.name || '')) flame = o; });
+      if (flame) {
+        TL2.updateMatrixWorld(true);
+        scene.attach(flame);
+        flame.visible = true;
+        if (flame.material) {
+          flame.material.opacity = 1;
+          flame.material.transparent = false;
+          flame.material.depthWrite = true;
+          flame.material.emissive = new THREE.Color(0xffb45a);
+          flame.material.emissiveIntensity = 3.2;
+          flame.material.toneMapped = false;
+          flame.material.needsUpdate = true;
+          window.FLAME_OPACITY = flame.material.opacity;
+        }
+        flame.userData.wantVisible = true;
+        window.FLAME_MESH = flame;
+      }
+    }
     // main's cheap test (01 Jan 15:07): hide the china font and see whether a flame is inside it
     if (/[?&]nofont=1/.test(location.search))
       TL2.traverse(o => { if (o.isMesh && /^vintage_oil_lamp$/.test(o.name || '')) o.visible = false; });

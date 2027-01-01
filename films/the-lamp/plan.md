@@ -424,3 +424,11 @@ kit's `vintage_oil_lamp_flame` mesh draws nothing at all, whatever its emissive 
 its scale or its material rather than its position inside the globe. The burner is visible at the base
 of the chimney, which is where the flame belongs, and where the room's light should come from.
 Measured on `/downloads/tinK/tinClose.png`, half size.
+
+## The flame, second test (01 Jan 15:09)
+
+Took the flame mesh out of the loader's hierarchy with `scene.attach`, world transform kept, forced
+opacity 1, transparent false, emissive 0xffb45a at 3.2, tone mapping off. Rendered the same frame: **no
+flame at the chimney**. So the tin's fix does not transfer - the flame is not suppressed by the loader
+root the way the tin was. What has not been measured yet is where that mesh's world position actually
+is and how big it is; that is the next measurement, not another guess at material.
