@@ -1072,6 +1072,11 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
             window.FLAME_AT = flame.position.toArray().map(n => +n.toFixed(3));
           }
         }
+        // MAIN'S CONDITION (01 Jan 15:14): whatever the mark is, it must not appear in any frame. Measured
+        // here: the mark at the top of the frame is the kit's flame card - cropped at 4x it is a flame
+        // texture, yellow core, red edge, dark border - and hiding it is the only way to be sure it is
+        // absent. The lamp is closed at the burner's glow, so the mesh is off.
+        flame.visible = false;
         flame.userData.wantVisible = true;
         window.FLAME_MESH = flame;
       }
@@ -1753,6 +1758,11 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     m.updateMatrixWorld(true);
     for (const o of ms) { o.userData.wantVisible = o.visible; scene.attach(o); TIN_MESHES.push(o); }
     window.TIN_MESHES = TIN_MESHES; }
+  // ?nosprites=1 hides every glow sprite, to find an unexplained mark without guessing at it
+  // ?noflame=1 hides the kit's flame mesh alone, to prove whether an unexplained mark is it
+  if (/[?&]noflame=1/.test(location.search) && window.FLAME_MESH) window.FLAME_MESH.visible = false;
+  if (/[?&]nosprites=1/.test(location.search))
+    scene.traverse(o => { if (o.isSprite) o.visible = false; });
   // ?tinopen=1 shows the open piece instead of the closed one, for judging only
   if (/[?&]tinopen=1/.test(location.search)) {
     for (const o of TIN_MESHES) o.userData.wantVisible = false;
