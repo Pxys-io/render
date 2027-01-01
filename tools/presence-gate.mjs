@@ -28,15 +28,16 @@ const BOXES = process.env.GATE_BOX === '1';   // box overlap, measured at 90 fau
 const argOf = (n) => { const i = process.argv.indexOf(n); return i > 0 ? Number(process.argv[i + 1]) : null; };
 const FROM = argOf('--from'), TO = argOf('--to');
 const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.wav':'audio/wav','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.hdr':'application/octet-stream','.ttf':'font/ttf' };
+const PORT = Number(process.env.PORT || 8643);
 const server = http.createServer((req, res) => { const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   fs.readFile(p, (e, b) => { if (e) { res.writeHead(404); res.end('nf'); return; }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); res.end(b); }); });
-await new Promise(r => server.listen(8643, r));
+await new Promise(r => server.listen(PORT, r));
 const browser = await puppeteer.launch({ headless:'new', args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 216, height: 384, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
-await page.goto(`http://127.0.0.1:8643/${PAGE}?scale=0.2`, { waitUntil:'domcontentloaded', timeout:180000 });
+await page.goto(`http://127.0.0.1:${PORT}/${PAGE}?scale=0.2`, { waitUntil:'domcontentloaded', timeout:180000 });
 await page.waitForFunction('window.READY===true || window.ERR', { timeout:180000 });
 const err = await page.evaluate(() => window.ERR || null);
 if (err) { console.error('PAGE FAILED TO LOAD:', err); await browser.close(); server.close(); process.exit(3); }

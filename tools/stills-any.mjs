@@ -7,19 +7,20 @@ const PAGE = process.argv[2];
 const OUT = process.argv[3] || '/tmp/stills';
 if (!PAGE) { console.error('usage: node tools/stills-any.mjs <page path> [out dir]'); process.exit(2); }
 const MIME = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.png':'image/png','.gltf':'model/gltf+json','.bin':'application/octet-stream','.jpg':'image/jpeg','.glb':'model/gltf-binary'};
+const PORT = Number(process.env.PORT || 8660);
 const server = http.createServer((q, r) => {
   const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end('nf'); return; }
     r.writeHead(200, {'Content-Type': MIME[path.extname(p)] || 'application/octet-stream'}); r.end(b); });
 });
-await new Promise(r => server.listen(8660, r));
+await new Promise(r => server.listen(PORT, r));
 const browser = await puppeteer.launch({headless:'new', args:['--no-sandbox','--disable-setuid-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--hide-scrollbars']});
 const page = await browser.newPage();
 await page.setCacheEnabled(false);   // a stale page renders the last edit's picture and looks like a no-op
 await page.setViewport({width:1080, height:1920, deviceScaleFactor:1});
 page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
 page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE:', m.text()); });
-await page.goto('http://127.0.0.1:8660' + PAGE, {waitUntil:'domcontentloaded', timeout:120000});
+await page.goto('http://127.0.0.1:' + PORT + PAGE, {waitUntil:'domcontentloaded', timeout:120000});
 await page.waitForFunction('window.READY===true', {timeout:120000});
 await page.waitForFunction('window.TIMELINE || window.READY===true', {timeout:120000}).catch(() => {});
 await new Promise(r => setTimeout(r, 1500));   // the timeline fetch lands after READY, and a still taken
