@@ -1036,7 +1036,10 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     // AND THE SKY ITSELF. The room is lit mostly by the prefiltered sky in scene.environment, which no
     // point light can outvote: measured, dropping the hemisphere moved the out state from 96.4 to 96.2.
     // The environment goes down with the lamp to the same 35% floor.
-    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.35 + 0.65 * f;
+    // THE ENVIRONMENT IS THE LAST OWNER, so its floor is the one that decides whether the room can go
+    // dark at all. At 0.35 the out state measured 99 mean against 112 lit - the pale curtain filling
+    // half the frame is lit by the sky, not by any lamp. The floor is 0.12 now: dark, not black.
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.12 + 0.88 * f;
     if (window.LAMP_GLOW) {
       const g = window.__LAMP_FACTOR * (LAMP_STATES[window.__LAMP_STATE] || LAMP_STATES.lit).glow / LAMP_STATES.lit.glow;
       window.LAMP_GLOW.visible = g > 0;

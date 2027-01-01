@@ -67,3 +67,14 @@ curtainDark state written for another film, where the curtain had to stay a lit 
 - That is the shape of the job for next run: the environment floor is the owner, so either the floor goes
   lower at night (and the room is genuinely dark except the window) or the shot is built so the lamp is
   the thing in frame rather than the curtain.
+- Lowered the environment floor from 0.35 to 0.12 and measured again: out 97.8 against 99.0 before, lit
+  unchanged at 112.5. One level. Kept, because it is the right direction and it costs nothing, but it is
+  not the owner either.
+- STOPPED ITERATING HERE, and why: the shot I have been measuring is shot 1 of THE CURTAIN's timeline,
+  copied in as a stand-in. Its state is not this film's state, its lighting was authored for a different
+  film, and I have now spent four stills finding owners in a picture that will not be in THE LAMP. Every
+  light I tie down is measured against the wrong frame.
+- The next step is not another light: it is THE LAMP's own timeline with its own states, cut to the
+  picture plan in script.md, and then the night look authored against a shot that is actually in the
+  film. The lamp states, the single owner and the warm fills tied to it are all in place and measured;
+  they are waiting for a shot that belongs to this film.
