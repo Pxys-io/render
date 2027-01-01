@@ -1515,6 +1515,7 @@ window.CURTAIN_FILL = curtainFill;   // so a still harness can light the cloth t
 // behind it, because that is the room where the names are read out.
 const TIN_AT = { x: -1.95, y: 1.845, z: 2.40 };
 let TIN = null, TIN_PAPERS = null;
+const TIN_MESHES = [];
 const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => {
   const m = g.scene;
   m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
@@ -1582,6 +1583,14 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
   // glowing. The discs come out, the slips go in.
   m.traverse(o => { if (o.isMesh && /ivory/i.test((o.material && o.material.name) || '')) o.visible = false; });
+
+  // the meshes come out of the loader's hierarchy and onto the scene, world transform kept, and each
+  // one remembers whether it was meant to be seen - the ivory discs are hidden above and must stay
+  // hidden, so a blanket visible = true per shot would put three buttons back in the tin
+  { const ms = []; m.traverse(o => { if (o.isMesh) ms.push(o); });
+    m.updateMatrixWorld(true);
+    for (const o of ms) { o.userData.wantVisible = o.visible; scene.attach(o); TIN_MESHES.push(o); } }
+
   const slipMat = new THREE.MeshStandardMaterial({ color: 0xf7eed8, roughness: 0.96, side: THREE.DoubleSide });
   const slip = (w, h) => {
     const g = new THREE.PlaneGeometry(w, h, 2, 1);
@@ -1891,7 +1900,13 @@ function renderAt(t) {
   for (const pn of doorPanes) pn.visible = doorway;
   // THE TIN IS SET DRESSING IN THIS FILM, not a shot flag: it stands on the table through the whole
   // picture, because the oil comes out of it and goes back into it. Only its light is per-shot.
+  // THE TIN'S MESHES DO NOT DRAW INSIDE THE GLTF ROOT. Measured 01 Jan: the mesh is visible, opaque,
+  // colour-writing, correctly placed and contributes no pixels; its own geometry on a fresh mesh at the
+  // same world position draws; frustum culling off, the camera's layers, and a plain basic material on
+  // the mesh in place all leave the frame byte-identical; moving the meshes onto the scene with their
+  // world transform preserved makes them draw. So they live on the scene, not in that hierarchy.
   if (TIN) TIN.visible = true;
+  for (const o of TIN_MESHES) o.visible = o.userData.wantVisible !== false;
   // MEASUREMENT HOOK: ?notin=1 switches the tin off after the shot has switched it on, so the same
   // frame can be rendered with and without it and the two images compared. If they are identical the
   // tin is drawing nothing, whatever its visible flag says.
@@ -1909,6 +1924,25 @@ function renderAt(t) {
   // ?tinswap=1 draws the tin's own geometry in a plain red basic material at the tin's own place: if
   // that shows, the geometry is sound and the fault is in the tin's material or its visibility; if it
   // does not, the geometry itself is what will not draw.
+  // ?tinnocull=1 switches frustum culling off on the tin's meshes. A bounding sphere computed before
+  // the transform, or a NaN in the world matrix, makes three.js cull an object that is on screen and
+  // every other check still reads healthy.
+  // ?tinlayer=1 puts the tin's meshes on every layer the camera renders. A mesh on a layer the camera
+  // does not draw is invisible while every other check reads healthy.
+  window.__CAM = cam;
+  // ?tinbasic=1 puts a plain green basic material on the tin's OWN meshes, in place. If the original
+  // mesh now draws, the fault is the material; if it still does not, the fault is the mesh itself,
+  // because the same geometry on a fresh mesh at the same place already draws.
+  // ?tinrep=1 moves the tin's meshes out of their own hierarchy and straight onto the scene, keeping
+  // their world transform. If they draw now, the hierarchy they sit in is what stops them.
+  if (P.get('tinrep') && TIN && !window.__TINREP) {
+    const move = []; TIN.traverse(o => { if (o.isMesh) move.push(o); });
+    for (const o of move) { scene.attach(o); o.material = new THREE.MeshBasicMaterial({ color: 0x00ff00 }); }
+    window.__TINREP = move.length;
+  }
+  if (P.get('tinbasic') && TIN) TIN.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: 0x00ff00 }); });
+  if (P.get('tinlayer') && TIN) TIN.traverse(o => { if (o.isMesh) o.layers.mask = cam.layers.mask; });
+  if (P.get('tinnocull') && TIN) TIN.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
   if (P.get('tinswap') && TIN && !window.__TINSWAP) {
     const wp = new THREE.Vector3(); TIN.getWorldPosition(wp);
     let src = null; TIN.traverse(o => { if (!src && o.isMesh) src = o; });

@@ -275,3 +275,24 @@ in how that mesh draws, not in the light, the distance, the material colour or t
 Diagnostic hooks in the page: ?notin, ?tinlift, ?tinraw, ?tinside, ?tinprobe, ?tinswap. Next: why a
 MeshStandardMaterial mesh with a sound geometry and a valid transform is skipped at draw time when
 the same geometry in a basic material at the same world position is not.
+
+### The tin draws now, and the cause was the loader's hierarchy
+
+The mesh was visible, opaque, colour-writing, correctly placed, and contributed no pixels. Ruled out
+one at a time, each by a render that came back byte-identical to the plain frame:
+
+- frustum culling (?tinnocull) - identical
+- the camera's layers (?tinlayer) - identical
+- a plain green basic material on the mesh in place (?tinbasic) - identical
+- double-sided faces (?tinside) - identical
+
+and ruled in: a plain red box at the tin's world position draws; the tin's own geometry on a fresh
+mesh at that world position draws; and moving the tin's meshes onto the scene with their world
+transform preserved (?tinrep) makes them draw.
+
+So the GLTF root the loader returns is what stops them. The meshes are now reparented onto the scene
+with `scene.attach`, world transform kept, and each one remembers whether it was meant to be seen so
+the ivory button discs stay hidden. The tin is in the picture for the first time.
+
+Its material reads very dark - an open tin with a dark well - and that judgement is finally being made
+on pixels rather than on a picture the tin was never in. Nothing about the material has been changed.
