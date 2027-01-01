@@ -335,3 +335,27 @@ is a supporting object, not the subject.
 What does not read: the oil level. The tin's opening is a dark interior and no level line is visible
 in this frame, so the state the story needs - oil in the tin - is not on screen yet. That is the next
 thing to solve on this piece, and it is not solved by moving the camera.
+
+## Main's four, 01 Jan 14:55 (state for the next pass)
+
+1. **The mouth.** Shot from 2.46 the tin is a closed drum, so the oil level cannot exist in the picture.
+   Next pass: raise the camera and tilt down until the open top is in frame, so the level is a surface
+   with an edge and a highlight that can change shot to shot.
+2. **The rim.** The tin is a bare cylinder. Give it a rolled rim at the top and a pressed seam where the
+   lid sits, as geometry. The kit has no rim geometry and no UVs, so this is geometry on a kit piece;
+   main's instruction overrides the no-hand-modelled rule for this piece. The first attempt drew as a
+   saucer wider than the tin - avoid that, do not abandon the rim.
+3. **The shelf's "candlestick"** is a second copy of the kit oil lamp at 3.75/2.46/11.05. The tall
+   upright is its glass chimney; the slim brass rods beside it are WoodenChair_01's back spindles at
+   2.20/10.62 and 3.10/10.62. The kit props in this room are exactly four: oil lamp, WoodenTable_01,
+   WoodenChair_01, Shelf_01, plus tin.glb. No candle kit piece exists; the only candle is the one built
+   for this film at 2.78/2.36/9.55, unlit, which main called out on 28 December and may yet cut.
+4. **The lamp is the kit's own asset**, films/the-seventh-boat/assets/house/props/vintage_oil_lamp/
+   vintage_oil_lamp_1k.gltf, three meshes (glass globe, base, flame). The roses are painted into the
+   asset's own base-colour texture vintage_oil_lamp_diff_1k.jpg (checked by eye: pink roses on cream
+   china, brass and dark brown elsewhere). Nothing was substituted. It is the only lamp asset in the
+   repo. Main decides whether a floral parlor lamp stays in a story about an oil lamp; do not touch it
+   until he answers.
+
+**Also mine to fix**: a second identical lamp stands on the shelf as dressing. Remove it unless main
+wants it.
