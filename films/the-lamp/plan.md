@@ -157,3 +157,31 @@ What fails, and why:
 Fixed this run: the tin now stands on the table at 2.62, 2.39, 9.92 (0.23 m, kit piece from THE SEVENTH
 BOAT), visible through the film because the oil comes out of it and goes back in; and the blown rig is
 out of the cut. The cut is rebuilt after both: 59 shots, 120.08 s, 0 same-rig pairs inside 12 s.
+
+## 01 Jan 09:41 second judging pass - cameras moved, three still broken
+- Found and fixed a real bug in assign-rigs: a rig missing from the FAMILY table has family undefined, and
+  two undefined families compare equal, so every new camera collided with every other new camera and the
+  pool order was ignored. THE LAMP's six new rigs are in the table now. That is why line 3 drew houseIn
+  when tinClose stood first in its pool.
+- tinClose was 0.6 m from a 0.23 m tin at fov 30: the frame was the inside of the tin's own lid, mean 193.
+  Pulled back to 1.35 m at fov 34. It now reads as a tin on the table with the lamp behind - but the tin
+  itself is a featureless grey tub, not an oil tin, and its lid is off.
+- lampAtWindow was aimed at the window at 2.72 m, which put the lamp at 2.36 under the bottom of frame:
+  the shot was the curtain. Re-aimed at the lamp; it now has the lamp at the left edge, half out of frame.
+- Still failing after both moves: 12 (lamp cut off at the edge), 13 (the harbour street lamp, wrong
+  subject), 16 and 17 (curtain), 9 (the lamp, not the mark).
+- THE PATTERN IS THE POINT: this room holds a table, chairs, a shelf, a lamp, a tin and a window, and the
+  film has 28 lines. Nudging cameras cannot make twenty-eight pictures out of six objects. What each
+  failing line needs, as a build, not a camera:
+  * 3 and 6, the filling and the spill: a hand on the lamp - the mannequin's hand meshes posed at the
+    tin and the wick - and a spill mark on the table. Neither exists.
+  * 12 and 13, watching from the door and holding the lamp up: the room has no door. A doorway in the
+    wall is a set build.
+  * 16, the lamp is for the room: needs a room-wide that puts the lamp as the brightest thing in frame
+    with the chairs and table in it - the current wide always lands on the curtain.
+  * 17, the bed: there is no bed in any kit. Named missing piece.
+  * 22, the empty tin: the tin renders as a grey tub. Its metal material is not being matched (the code
+    looks for /metal/i in the material name and this asset's body is not named that), and the lid is off
+    with nothing beside it.
+- Nothing here is a number to tune. The film is short of objects, which is the same thing main said about
+  THE CURTAIN, one film later.

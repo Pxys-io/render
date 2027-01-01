@@ -27,6 +27,11 @@ const FAMILY = {
   figureTest: 'harbour', nightWall: 'harbour', quayRun: 'harbour', waterline: 'harbour',
   townFront: 'harbour', harbourLow: 'harbour',
   roomLamp: 'lamp', roomChair: 'chair', roomFloor: 'floor', doorway: 'door',
+  // THE LAMP's own cameras. A rig that is not in this table has family undefined, and two undefined
+  // families compare equal - so every new camera collided with every other new camera and the pool
+  // order was ignored. That is why line 3 drew houseIn when tinClose stood first in its pool.
+  lampOnTable: 'lamp', lampClose: 'lamp', lampAtWindow: 'lampwin',
+  tinClose: 'tin', markClose: 'mark', tableTop: 'table', tinInsert: 'tin',
 };
 // ONE PANE, ONE PICTURE. glassMark and printClose are two cameras at the same window, and the gate
 // measured them against each other twice on the finished cut: 9.5 at 10.2 s and 7.3 at 3.2 s. They

@@ -38,6 +38,9 @@
   {
    "line": 3,
    "rigs": [
+    "tinClose",
+    "lampClose",
+    "markClose",
     "tableTop",
     "kitchenClose",
     "houseIn",
@@ -81,13 +84,15 @@
   {
    "line": 6,
    "rigs": [
+    "markClose",
+    "tableTop",
+    "tinClose",
     "houseOut",
     "printClose",
     "boyEye",
     "houseIn",
     "roomCorner",
     "roomLamp",
-    "tableTop",
     "kitchenClose"
    ],
    "set": "built",
@@ -126,14 +131,16 @@
   {
    "line": 9,
    "rigs": [
+    "tableTop",
+    "markClose",
+    "roomFloor",
+    "tinClose",
     "houseIn",
     "roomCorner",
     "curtain",
     "roomLamp",
-    "tableTop",
     "kitchenClose",
-    "roomChair",
-    "roomFloor"
+    "roomChair"
    ],
    "set": "built",
    "reason": "picture plan, script.md"
@@ -171,11 +178,13 @@
   {
    "line": 12,
    "rigs": [
+    "lampAtWindow",
+    "houseIn",
+    "houseOut",
+    "roomCorner",
     "boatLine",
     "harbourLow",
     "harbourWide",
-    "houseIn",
-    "roomCorner",
     "roomLamp",
     "tableTop",
     "kitchenClose"
@@ -186,6 +195,9 @@
   {
    "line": 13,
    "rigs": [
+    "lampOnTable",
+    "lampAtWindow",
+    "houseOut",
     "doorway",
     "quayLamp",
     "roomLamp",
@@ -231,12 +243,13 @@
    "rigs": [
     "houseIn",
     "roomCorner",
+    "doorway",
+    "lampOnTable",
     "roomFloor",
     "roomLamp",
     "tableTop",
     "kitchenClose",
-    "roomChair",
-    "doorway"
+    "roomChair"
    ],
    "set": "built",
    "reason": "picture plan, script.md"
@@ -244,13 +257,14 @@
   {
    "line": 17,
    "rigs": [
-    "houseIn",
     "roomCorner",
+    "roomChair",
+    "houseIn",
+    "lampOnTable",
     "curtain",
     "roomLamp",
     "tableTop",
     "kitchenClose",
-    "roomChair",
     "roomFloor"
    ],
    "set": "built",
@@ -318,8 +332,10 @@
   {
    "line": 22,
    "rigs": [
-    "kitchenClose",
+    "tinClose",
+    "markClose",
     "tableTop",
+    "kitchenClose",
     "glassMark",
     "houseIn",
     "roomCorner",

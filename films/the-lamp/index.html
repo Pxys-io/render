@@ -1302,6 +1302,18 @@ const RIGS = [
   // table top at about 2.45, shot from the door side with the window behind it.
   { name: 'lampOnTable', subj: 'lamp',  p: [ 2.10, 2.92, 10.95], look: [ 2.10, 2.62,  9.47], fov: 34, room: true },
   { name: 'lampClose',   subj: 'lamp',  p: [ 1.55, 2.80, 10.25], look: [ 2.10, 2.58,  9.47], fov: 30, room: true },
+  // THE TIN, CLOSE. The oil comes out of it and goes back in, so it is the second subject in the room.
+  // It stands at 2.62, 2.39, 9.92 on the table, 0.23 m across.
+  // PULLED BACK. At 0.6 m and fov 30 the tin filled the frame with the inside of its own lid - a pale
+  // disc at mean 193, blown. From 1.35 m the tin sits on the wood with the lamp behind it.
+  { name: 'tinClose',    subj: 'tin',   p: [ 3.55, 2.78, 10.95], look: [ 2.62, 2.42,  9.92], fov: 34, room: true },
+  // THE WOOD ITSELF, LOOKING DOWN. Line 9 is the mark the spilled oil left; there is no decal in the
+  // kit, so this camera is the table surface and the spill has to be built into it.
+  { name: 'markClose',   subj: 'table', p: [ 2.30, 3.05, 10.15], look: [ 2.25, 2.38,  9.55], fov: 40, room: true },
+  // THE LAMP AGAINST THE GLASS, for the line where he holds it up to a boat that cannot see him.
+  // AIMED AT THE LAMP, NOT THE GLASS. Looking at the window at 2.72 m put the lamp, which stands at
+  // 2.36 on the table, under the bottom of the frame: the shot was the curtain again.
+  { name: 'lampAtWindow',subj: 'lamp',  p: [ 3.05, 2.72, 10.55], look: [ 2.15, 2.45,  9.30], fov: 46, room: true },
   { name: 'harbourWide', subj: 'boats',  p: [-9.50, 4.60, -22.0], look: [-1.00, 1.10, 3.0], fov: 38 },
   { name: 'boatLine',    subj: 'line',   p: [-4.80, 1.55,  1.2], look: [ 1.60, 0.62, -13.0], fov: 32 },
   { name: 'quayLamp',    subj: 'lamp',   p: [-3.60, 2.05, -5.60], look: [-1.30, 4.60,  2.40], fov: 36 },
