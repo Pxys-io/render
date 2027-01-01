@@ -708,3 +708,4 @@ Measured on the reassigned shots (RMS on a 64x64 grey comparison, the gate's thr
 - shot 44 houseIn -> 45 printClose: 32.7 (the pairs the gate refused measured 7.2-7.3)
 - shot 60 boyEye -> 61 houseOut: 68.0
 - shot 78 boyEye -> 79 houseOut: the same pair of rigs as 60/61, so the same class of distance
+- 01 Jan 02:29 the render failed at the presence gate in every shard: 29 of 37 frame jobs, all "undeclared <rig> depth 0". Cause is mine, not the film: buildcut writes a fresh timeline with no per-shot `cast`, and `node tools/curtain-shots.mjs` is what adds the declarations. I ran buildcut and assign-rigs for the last two builds and skipped curtain-shots, so 0 of 95 shots declared. The gate did its job. The rebuild chain is four steps and step 3 is not optional.
