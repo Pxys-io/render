@@ -185,3 +185,17 @@ out of the cut. The cut is rebuilt after both: 59 shots, 120.08 s, 0 same-rig pa
     with nothing beside it.
 - Nothing here is a number to tune. The film is short of objects, which is the same thing main said about
   THE CURTAIN, one film later.
+- Chased the grey tub and it is not a material fault at all. A raycast from the line-3 camera reports the
+  object under the pixel: button-tin_0, material 'metal', colour 2f2a25, at 0.36 m from the lens. The
+  object and the material are the ones I patched; changing metalness 0.65 -> 0.22 and the colour measured
+  101 -> 103.5, no change worth the name. What makes it pale is the lamp 0.36 m away: intensity 2.5 with
+  decay 1.6 at that distance is about 12x, and any surface inside half a metre of the wick blows out.
+  That is the same exposure problem as the table, and the same reason the tabletop clipped at 255.
+- NOT CHANGING THE EXPOSURE AT THE END OF A RUN. The fix is a global one (renderer exposure, or the lamp's
+  intensity and decay together) and it would need all 28 lines judged again, not one frame. Written down
+  as the next job: set exposure and the lamp's falloff so that a surface 0.36 m from the wick reads as
+  painted metal and the tabletop does not clip, then re-judge every line.
+- State of the film at the end of this run: cut built (59 shots, 120.08 s), gate passed at 23.0, mix
+  mastered, tin on the table, families fixed in assign-rigs. Six lines still have nothing to show, one
+  line has the wrong subject, and the exposure problem above affects every shot with something close to
+  the lamp.

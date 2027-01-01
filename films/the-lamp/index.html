@@ -1531,7 +1531,14 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     m.position.set(0, 0, 0); m.updateMatrixWorld(true);
     const bb3 = new T3.Box3().setFromObject(m);
     m.position.set(2.62, 2.36 - bb3.min.y, 9.92);
-    m.rotation.y = 0.7; }
+    m.rotation.y = 0.7;
+    // AN OIL TIN IS PAINTED METAL, NOT POLISHED STEEL. At metalness 0.65 with no reflection to take it
+    // renders as a grey plastic tub - measured at line 3, mean 101 with the interior a pale disc. Painted
+    // tin: mostly diffuse, dark, and rough.
+    m.traverse(o => { if (o.isMesh && o.material && /metal/i.test(o.material.name || '')) {
+      o.material.metalness = 0.22; o.material.roughness = 0.92;
+      o.material.color = new THREE.Color(0x2f2a25); o.material.envMapIntensity = 0.25;
+      o.material.needsUpdate = true; } }); }
 
   // the kit's inner is three white discs, which read as buttons because that is what they are. The
   // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
