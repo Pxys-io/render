@@ -286,7 +286,6 @@
    "rigs": [
     "glassMark",
     "printClose",
-    "boyEye",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -295,7 +294,7 @@
     "curtainOpen"
    ],
    "set": "built",
-   "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not",
+   "reason": "the line turns the print around, and the wall of lamps with nothing on the water says what it is not boyEye taken out: it measured 9.5 against printClose 10.2 s earlier (gate 4c73b29).",
    "move": "pan",
    "ownRigs": true
   },
@@ -362,7 +361,6 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
@@ -370,7 +368,7 @@
     "printClose"
    ],
    "set": "built",
-   "reason": "he draws it every evening now, and the camera is where it was for his mother",
+   "reason": "he draws it every evening now, and the camera is where it was for his mother houseIn taken out: it measured 7.3 against roomCorner 3.2 s later (gate 4c73b29).",
    "move": "push",
    "ownRigs": true
   },

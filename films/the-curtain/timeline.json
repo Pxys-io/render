@@ -2467,9 +2467,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 1,
@@ -2494,9 +2492,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 2,
@@ -2521,9 +2517,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 3,
@@ -2548,9 +2542,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 4,
@@ -2578,9 +2570,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 5,
@@ -2608,9 +2598,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 6,
@@ -2638,9 +2626,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 7,
@@ -2666,9 +2652,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 8,
@@ -2694,9 +2678,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 9,
@@ -2722,9 +2704,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 10,
@@ -2752,9 +2732,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 11,
@@ -2782,9 +2760,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 12,
@@ -2809,11 +2785,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 13,
@@ -2838,9 +2810,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 14,
@@ -2865,9 +2835,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 15,
@@ -2892,9 +2860,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 16,
@@ -2919,9 +2885,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 17,
@@ -2946,9 +2910,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 18,
@@ -2973,9 +2935,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 19,
@@ -3001,9 +2961,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 20,
@@ -3029,9 +2987,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 21,
@@ -3057,9 +3013,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 22,
@@ -3084,11 +3038,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 23,
@@ -3113,9 +3063,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 24,
@@ -3140,11 +3088,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 25,
@@ -3170,13 +3114,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
+   "state": null
   },
   {
    "i": 26,
@@ -3202,9 +3140,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 27,
@@ -3230,9 +3166,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 28,
@@ -3258,9 +3192,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 29,
@@ -3286,13 +3218,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": [
-    "cast0@quay",
-    "cast2@quay",
-    "cast4@quay"
-   ]
+   "state": null
   },
   {
    "i": 30,
@@ -3318,9 +3244,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 31,
@@ -3346,9 +3270,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 32,
@@ -3373,9 +3295,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 33,
@@ -3400,9 +3320,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 34,
@@ -3427,9 +3345,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 35,
@@ -3454,11 +3370,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 36,
@@ -3483,9 +3395,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 37,
@@ -3510,11 +3420,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 38,
@@ -3539,9 +3445,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 39,
@@ -3566,11 +3470,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 40,
@@ -3595,11 +3495,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 41,
@@ -3624,11 +3520,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 42,
@@ -3653,11 +3545,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "day",
-   "glass": "print",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 43,
@@ -3670,7 +3558,6 @@
    "own": [
     "glassMark",
     "printClose",
-    "boyEye",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -3682,9 +3569,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 44,
@@ -3697,7 +3582,6 @@
    "own": [
     "glassMark",
     "printClose",
-    "boyEye",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -3709,9 +3593,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 45,
@@ -3724,7 +3606,6 @@
    "own": [
     "glassMark",
     "printClose",
-    "boyEye",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -3732,13 +3613,11 @@
     "curtain",
     "curtainOpen"
    ],
-   "subject": "boyEye",
+   "subject": "houseOut",
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 46,
@@ -3751,7 +3630,6 @@
    "own": [
     "glassMark",
     "printClose",
-    "boyEye",
     "houseOut",
     "houseIn",
     "roomCorner",
@@ -3759,13 +3637,11 @@
     "curtain",
     "curtainOpen"
    ],
-   "subject": "houseOut",
+   "subject": "houseIn",
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 47,
@@ -3790,9 +3666,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "dayOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 48,
@@ -3818,9 +3692,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 49,
@@ -3846,9 +3718,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 50,
@@ -3875,9 +3745,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 51,
@@ -3891,7 +3759,6 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
@@ -3902,9 +3769,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 52,
@@ -3918,7 +3783,6 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
@@ -3929,9 +3793,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 53,
@@ -3945,7 +3807,6 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
@@ -3956,9 +3817,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 54,
@@ -3972,34 +3831,6 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boyEye",
-    "glassMark",
-    "printClose"
-   ],
-   "subject": "houseIn",
-   "set": "built",
-   "pinned": true,
-   "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
-  },
-  {
-   "i": 55,
-   "line": 20,
-   "start": 82.267,
-   "end": 83.852,
-   "dur": 1.586,
-   "rig": 2,
-   "rigName": "houseIn",
-   "own": [
-    "curtain",
-    "curtainOpen",
-    "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
@@ -4010,9 +3841,31 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
+  },
+  {
+   "i": 55,
+   "line": 20,
+   "start": 82.267,
+   "end": 83.852,
+   "dur": 1.586,
+   "rig": 10,
+   "rigName": "roomCorner",
+   "own": [
+    "curtain",
+    "curtainOpen",
+    "curtainFall",
+    "houseOut",
+    "roomCorner",
+    "boyEye",
+    "glassMark",
+    "printClose"
+   ],
+   "subject": "roomCorner",
+   "set": "built",
+   "pinned": true,
+   "move": "push",
+   "state": null
   },
   {
    "i": 56,
@@ -4026,20 +3879,17 @@
     "curtain",
     "curtainOpen",
     "curtainFall",
-    "houseIn",
     "houseOut",
     "roomCorner",
     "boyEye",
     "glassMark",
     "printClose"
    ],
-   "subject": "roomCorner",
+   "subject": "boyEye",
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 57,
@@ -4065,9 +3915,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 58,
@@ -4093,9 +3941,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 59,
@@ -4121,9 +3967,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 60,
@@ -4148,9 +3992,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 61,
@@ -4175,9 +4017,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 62,
@@ -4185,8 +4025,8 @@
    "start": 91.542,
    "end": 93.089,
    "dur": 1.547,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "rig": 2,
+   "rigName": "houseIn",
    "own": [
     "glassMark",
     "printClose",
@@ -4202,9 +4042,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 63,
@@ -4229,9 +4067,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 64,
@@ -4239,8 +4075,8 @@
    "start": 94.637,
    "end": 96.184,
    "dur": 1.547,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 10,
+   "rigName": "roomCorner",
    "own": [
     "glassMark",
     "printClose",
@@ -4256,9 +4092,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 65,
@@ -4283,9 +4117,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 66,
@@ -4310,9 +4142,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 67,
@@ -4337,9 +4167,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 68,
@@ -4364,9 +4192,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 69,
@@ -4391,9 +4217,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 70,
@@ -4418,9 +4242,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 71,
@@ -4428,8 +4250,8 @@
    "start": 105.152,
    "end": 106.779,
    "dur": 1.626,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "rig": 2,
+   "rigName": "houseIn",
    "own": [
     "glassMark",
     "boyEye",
@@ -4445,9 +4267,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 72,
@@ -4472,9 +4292,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 73,
@@ -4482,8 +4300,8 @@
    "start": 108.405,
    "end": 109.743,
    "dur": 1.338,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 10,
+   "rigName": "roomCorner",
    "own": [
     "printClose",
     "glassMark",
@@ -4499,9 +4317,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 74,
@@ -4526,9 +4342,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 75,
@@ -4553,9 +4367,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 76,
@@ -4580,9 +4392,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 77,
@@ -4611,9 +4421,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 78,
@@ -4638,9 +4446,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 79,
@@ -4665,9 +4471,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 80,
@@ -4675,8 +4479,8 @@
    "start": 118.41,
    "end": 120.214,
    "dur": 1.804,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "rig": 2,
+   "rigName": "houseIn",
    "own": [
     "houseIn",
     "curtainFall",
@@ -4692,9 +4496,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 81,
@@ -4719,9 +4521,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 82,
@@ -4746,11 +4546,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 83,
@@ -4775,9 +4571,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 84,
@@ -4802,11 +4596,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDarkOpen",
-   "glass": "off",
-   "cast": [
-    "mum"
-   ]
+   "state": null
   },
   {
    "i": 85,
@@ -4831,9 +4621,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 86,
@@ -4841,8 +4629,8 @@
    "start": 128.15,
    "end": 129.526,
    "dur": 1.377,
-   "rig": 2,
-   "rigName": "houseIn",
+   "rig": 10,
+   "rigName": "roomCorner",
    "own": [
     "curtain",
     "houseIn",
@@ -4858,9 +4646,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 87,
@@ -4885,9 +4671,7 @@
    "set": "built",
    "pinned": true,
    "move": "push",
-   "state": "curtainDark",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 88,
@@ -4912,9 +4696,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 89,
@@ -4939,9 +4721,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 90,
@@ -4949,8 +4729,8 @@
    "start": 134.144,
    "end": 135.764,
    "dur": 1.62,
-   "rig": 10,
-   "rigName": "roomCorner",
+   "rig": 2,
+   "rigName": "houseIn",
    "own": [
     "printClose",
     "glassMark",
@@ -4966,9 +4746,7 @@
    "set": "built",
    "pinned": true,
    "move": "pull",
-   "state": "curtainDark",
-   "glass": "print",
-   "cast": []
+   "state": null
   },
   {
    "i": 91,
@@ -4996,9 +4774,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 92,
@@ -5026,9 +4802,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 93,
@@ -5056,9 +4830,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   },
   {
    "i": 94,
@@ -5086,9 +4858,7 @@
    "set": "built",
    "pinned": true,
    "move": "pan",
-   "state": "night",
-   "glass": "off",
-   "cast": []
+   "state": null
   }
  ]
 }
