@@ -241,7 +241,9 @@ for (const ln of map.lines) {
     // a push moves the camera along its own view direction, and half a metre backwards from the
     // window shots puts the eye inside the exterior wall: the frame is black and the blank check
     // catches it four hours later. The room's framings differ by lens and by rig, not by a dolly.
-    sh.push = /^house/.test(best) ? 0 : (sh.i % 2 ? 0.6 : -0.6);
+    // PUSH_BY_RIG wins for any rig the cut map lists: a close subject rig needs a shorter push than a
+    // room framing, and 0.6 m on a 1.6 m shot is a different picture, not a different move.
+    sh.push = /^house/.test(best) ? 0 : (PUSH_BY_RIG[best] !== undefined ? (sh.i % 2 ? 1 : -1) * PUSH_BY_RIG[best] : (sh.i % 2 ? 0.6 : -0.6));
     lastUse.set(best, sh.start);
   }
 }
@@ -256,7 +258,7 @@ for (let i = 1; i < shots.length; i++) {
   shots[i].rig = want; shots[i].rigName = ALL[want];
   shots[i].subject = shots[i].set === 'built' ? ALL[want] : 'missing';
   shots[i].fov = +((RIG_FOV[ALL[want]] ?? 40) + (i % 2 ? 5 : -5)).toFixed(1);
-  shots[i].push = /^house/.test(ALL[want]) ? 0 : (i % 2 ? 0.7 : -0.7);
+  shots[i].push = /^house/.test(ALL[want]) ? 0 : (PUSH_BY_RIG[ALL[want]] !== undefined ? (i % 2 ? 1 : -1) * PUSH_BY_RIG[ALL[want]] : (i % 2 ? 0.7 : -0.7));
 }
 // THE CAMERA KIT, NOT ONE MOVE REPEATED. A film was 45 pans out of 68 shots and he said so: have drone
 // shots, not just pan. Every fourth shot that is not pinned becomes an aerial, spread through the

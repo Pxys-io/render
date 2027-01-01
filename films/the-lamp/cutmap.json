@@ -442,5 +442,8 @@
    "set": "built",
    "reason": "picture plan, script.md"
   }
- ]
+ ],
+ "push_by_rig": {
+  "tinClose": 0.1
+ }
 }

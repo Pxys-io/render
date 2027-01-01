@@ -1316,7 +1316,7 @@ const RIGS = [
   // It stands at 2.62, 2.39, 9.92 on the table, 0.23 m across.
   // PULLED BACK. At 0.6 m and fov 30 the tin filled the frame with the inside of its own lid - a pale
   // disc at mean 193, blown. From 1.35 m the tin sits on the wood with the lamp behind it.
-  { name: 'tinClose',    subj: 'tin',   p: [ 3.55, 2.78, 10.95], look: [ 2.62, 2.42,  9.92], fov: 34, room: true },
+  { name: 'tinClose',    subj: 'tin',   p: [ 1.10, 2.46,  8.05], look: [ 2.45, 2.50,  9.70], fov: 46, room: true },
   // THE WOOD ITSELF, LOOKING DOWN. Line 9 is the mark the spilled oil left; there is no decal in the
   // kit, so this camera is the table surface and the spill has to be built into it.
   { name: 'markClose',   subj: 'table', p: [ 2.30, 3.05, 10.15], look: [ 2.25, 2.38,  9.55], fov: 40, room: true },
@@ -1545,7 +1545,10 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   { const T3 = THREE;
     m.position.set(0, 0, 0); m.updateMatrixWorld(true);
     const bb3 = new T3.Box3().setFromObject(m);
-    m.position.set(2.62, 2.36 - bb3.min.y, 9.92);
+    // MEASURED: there is no table under 2.62/9.92 - a ray straight down there hits the quay, not the
+    // table, which is why the tin floated. The top is at 2.372 at 2.80/9.60, beside the lamp.
+    // clear of the lamp at 2.10/9.47 and the candle at 2.78/9.55, on the top at 2.36
+    m.position.set(2.45, 2.36 - bb3.min.y, 9.70);
     m.rotation.y = 0.7;
     // AN OIL TIN IS PAINTED METAL, NOT POLISHED STEEL. At metalness 0.65 with no reflection to take it
     // renders as a grey plastic tub - measured at line 3, mean 101 with the interior a pale disc. Painted
@@ -1574,10 +1577,53 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   candle.userData.light.intensity = 0;
   scene.add(candle); window.CANDLE_PIECE = candle;
 }
-    m.traverse(o => { if (o.isMesh && o.material && /metal/i.test(o.material.name || '')) {
-      o.material.metalness = 0.22; o.material.roughness = 0.92;
-      o.material.color = new THREE.Color(0x14110f); o.material.envMapIntensity = 0.15;
+    // AN OIL TIN IS PAINTED METAL, AND A FLAT FILL IS WHAT MADE IT A PLASTIC TUB. Main, 01 Jan 14:37:
+    // a deep painted body, a bare metal rim, roughness so the lamp catches a highlight rather than an
+    // even matte, and enough tonal range that the dark side is dark. The kit has no texture, so the
+    // paint carries one: a deep green-blue with wear where hands have been and a scuff along the seam.
+    const paint = tex(256, 256, (g, w, h) => {
+      g.fillStyle = '#0a1614'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 2600; i++) {                     // brush grain in the paint
+        const x = Math.random() * w, y = Math.random() * h;
+        g.fillStyle = Math.random() < 0.5 ? 'rgba(32,66,60,0.30)' : 'rgba(11,23,21,0.28)';
+        g.fillRect(x, y, 1 + Math.random() * 10, 1);
+      }
+      for (let i = 0; i < 6; i++) {                        // wear where hands go: a lighter, bare patch
+        const x = Math.random() * w, y = h * (0.55 + Math.random() * 0.42), r = 3 + Math.random() * 7;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, 'rgba(126,120,110,0.30)'); gr.addColorStop(1, 'rgba(126,120,110,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      }
+      g.fillStyle = 'rgba(104,100,94,0.28)';               // the seam, a bright line round the top
+      g.fillRect(0, 0, w, 2);
+    }, 1, 1);
+    // THE BODY IS NOT THE MESH NAMED METAL. Measured: painting only the /metal/ material left the tin
+    // exactly as pale as before, because that material is the hidden lid and the body carries the other
+    // one. The paint goes on every mesh that is not the ivory inner.
+    // THE KIT'S TIN HAS NO UVS. Measured: hasUV false, uvCount 0 on button-tin_0, so a map is sampled at
+    // uv 0,0 for every fragment - one texel of the paint, which is why the body read as a flat pale tub
+    // however dark the canvas was. The UVs are built here from the mesh's own bounding box: u round the
+    // body, v up it, which is what the paint needs to show grain and wear.
+    const planarUV = (geo) => {
+      if (geo.attributes.uv) return;
+      geo.computeBoundingBox(); const bb = geo.boundingBox;
+      const sx = (bb.max.x - bb.min.x) || 1, sy = (bb.max.y - bb.min.y) || 1;
+      const pos = geo.attributes.position;
+      const uv = new THREE.BufferAttribute(new Float32Array(pos.count * 2), 2);
+      for (let i = 0; i < pos.count; i++)
+        uv.setXY(i, (pos.getX(i) - bb.min.x) / sx, (pos.getY(i) - bb.min.y) / sy);
+      geo.setAttribute('uv', uv);
+    };
+    m.traverse(o => { if (o.isMesh && o.material && !/ivory/i.test(o.material.name || '')) {
+      planarUV(o.geometry);
+      o.material.map = paint; o.material.color = new THREE.Color(0xffffff);
+      o.material.metalness = 0.35; o.material.roughness = 0.42;
+      o.material.envMapIntensity = 0.55;
       o.material.needsUpdate = true; } }); }
+
+  // THE BARE METAL RIM is not built yet: the first attempt (a ring on the body's box) drew as a
+  // saucer wider than the tin, and an object that is wrong is worse than one that is plain.
+
 
   // the kit's inner is three white discs, which read as buttons because that is what they are. The
   // names are folded slips: thin, creased down the middle, at slight angles, and lit rather than
@@ -1589,7 +1635,8 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
   // hidden, so a blanket visible = true per shot would put three buttons back in the tin
   { const ms = []; m.traverse(o => { if (o.isMesh) ms.push(o); });
     m.updateMatrixWorld(true);
-    for (const o of ms) { o.userData.wantVisible = o.visible; scene.attach(o); TIN_MESHES.push(o); } }
+    for (const o of ms) { o.userData.wantVisible = o.visible; scene.attach(o); TIN_MESHES.push(o); }
+    window.TIN_MESHES = TIN_MESHES; }
 
   const slipMat = new THREE.MeshStandardMaterial({ color: 0xf7eed8, roughness: 0.96, side: THREE.DoubleSide });
   const slip = (w, h) => {
@@ -1960,7 +2007,8 @@ function renderAt(t) {
     console.log('TINPROBE at ' + wp.x.toFixed(2) + ',' + wp.y.toFixed(2) + ',' + wp.z.toFixed(2));
   }
   if (P.get('tinraw') && TIN) TIN.traverse(o => { if (o.isMesh && o.geometry) { o.geometry.clearGroups(); o.material.needsUpdate = true; } });
-  if (TIN_PAPERS) TIN_PAPERS.visible = tinShot;
+  // THE LAMP's tin holds oil, not names: the slips stay out of this film whatever the shot state
+  if (TIN_PAPERS) TIN_PAPERS.visible = false;
   if (window.TIN_LIGHT) window.TIN_LIGHT.visible = tinShot;
   // the coping under the quay lamp blew out to white and the tin sat on a glowing shelf. On the tin
   // shot the lamp comes down and the tin's own light carries it.

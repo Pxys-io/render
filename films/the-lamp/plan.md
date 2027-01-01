@@ -306,3 +306,32 @@ fails. Two separate faults, in this order: the framing (a table shot that puts a
 the frame) and the surface (pale, flat, no paint).
 
 The material is untouched and the framing is untouched. Both are the next thing after the gates.
+
+## The tin's surface, measured (01 Jan, later)
+
+Main reopened the material at 14:37. Three measurements, each changing the picture:
+
+1. **The paint was on the mesh and did nothing.** Setting a dark canvas map, roughness 0.62,
+   metalness 0.12 on `button-tin_0` left the body exactly as pale as before (mean 173.5 vs 173.4).
+2. **The kit's tin has no UVs.** Probed `geometry.attributes.uv` on both tin meshes: `hasUV false,
+   uvCount 0`. A map on a geometry with no UVs is sampled at 0,0 for every fragment - one texel of
+   the canvas - so the body took a single flat colour from the paint's top-left corner, which is the
+   seam line. That is why it read as a pale flat tub no matter how dark the canvas was.
+3. **`?notin=1` no longer removes the tin.** It still renders with the hook set (mean 172.9 vs 173.5),
+   because the reparenting that fixed the GLTF root remembers `wantVisible` and `applyState` restores
+   visibility every frame. The hook is now a no-op; it is not evidence about the tin.
+
+Fix: planar UVs built at load from each mesh's own bounding box (u across x, v up y), then the paint
+map and metalness 0.35 / roughness 0.42 / envMapIntensity 0.55 so the lamp lands a highlight on the
+rim rather than an even matte. Wear is six small patches at 0.30 alpha, the seam a 2 px line at the
+top of the canvas.
+
+Judged on `/downloads/tinpaintC/L03.png` (harness still, half size, `tinClose` rig p 1.10/2.46/8.05
+look 2.45/2.50/9.70 fov 46). What reads now: a deep olive-green painted body, a bright pressed seam
+round the top, a highlight down the left side, wear where hands would go, on a lit table with the
+shelf behind and the lamp at the right edge. The framing is the smaller one main asked for: the tin
+is a supporting object, not the subject.
+
+What does not read: the oil level. The tin's opening is a dark interior and no level line is visible
+in this frame, so the state the story needs - oil in the tin - is not on screen yet. That is the next
+thing to solve on this piece, and it is not solved by moving the camera.
