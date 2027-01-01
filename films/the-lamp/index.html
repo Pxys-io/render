@@ -1013,13 +1013,33 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     clean:  { i: 14.0, glow: 1.00, glass: 1.00 },
   };
   window.LAMP_STATES = LAMP_STATES;
+  // THE LAMP HAS ONE OWNER. The base intensity belongs to the room (daylight is dimmer, the curtain's
+  // dark state is dimmer still) and the state belongs to the shot: the state is a factor on the base,
+  // applied in one place. Before this, three places set LAMP_LIGHT.intensity directly and the last one
+  // to run won, which is how a "the lamp is out" shot would have rendered lit.
+  window.__LAMP_BASE = 14.0;
+  window.__LAMP_FACTOR = 1.0;
+  window.__LAMP_STATE = 'lit';
+  window.LAMP_APPLY = () => {
+    if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.__LAMP_BASE * window.__LAMP_FACTOR;
+    if (window.LAMP_GLOW) {
+      const g = window.__LAMP_FACTOR * (LAMP_STATES[window.__LAMP_STATE] || LAMP_STATES.lit).glow / LAMP_STATES.lit.glow;
+      window.LAMP_GLOW.visible = g > 0;
+      window.LAMP_GLOW.scale.setScalar(Math.max(0.001, g));
+    }
+  };
+  // the room says how bright the lamp can be; the shot says how much of that it gets
+  window.LAMP_BASE = (i) => { window.__LAMP_BASE = i; window.LAMP_APPLY(); return window.LAMP_LIGHT ? window.LAMP_LIGHT.intensity : 0; };
   window.LAMP_STATE = (st) => {
     const S = LAMP_STATES[st] || LAMP_STATES.lit;
-    if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = S.i;
-    if (window.LAMP_GLOW) { window.LAMP_GLOW.visible = S.glow > 0; window.LAMP_GLOW.scale.setScalar(Math.max(0.001, S.glow)); }
     window.__LAMP_STATE = st;
+    window.__LAMP_FACTOR = S.i / LAMP_STATES.lit.i;
+    window.LAMP_APPLY();
     return S;
   };
+  // A STILL NEEDS TO NAME A STATE. The harness renders a timeline frame; this lets a URL name the lamp
+  // state so two stills of the same shot differ in the lamp and nothing else.
+  { const q = new URLSearchParams(location.search).get('lamp'); if (q) window.LAMP_STATE(q); }
   // a low warm bounce off the floor so the far wall is a room and not a void
   const bounce = new THREE.PointLight(0xffc98f, 2.6, 7, 1.6);
   bounce.position.set(H.x + 0.55, y0 + 0.40, H.z + 0.35); scene.add(bounce);
@@ -1731,7 +1751,7 @@ function renderAt(t) {
   if (window.FOGWALL) window.FOGWALL.visible = fogShot;
   // the room's light is a state as well: daylight at the table in the mornings, the fire at night
   const rstate = (sh && sh.state) || '';
-  if (window.LAMP_LIGHT) window.LAMP_LIGHT.intensity = window.ROOM_LAMP_INTENSITY(rstate);
+  if (window.LAMP_LIGHT) window.LAMP_BASE(window.ROOM_LAMP_INTENSITY(rstate));
   if (window.WINDOW_FILL) window.WINDOW_FILL.visible = /^day/.test(rstate);
   if (window.FIRE_LIGHT) { window.FIRE_LIGHT.visible = rstate === 'fire';
     window.FIRE_LIGHT.intensity = rstate === 'fire' ? 26.0 : 0; }
@@ -1976,7 +1996,7 @@ function applyCurtainDark() {
   applyState('night');
   // 2.8 at 0.28 m above the top put a clipped white core in the middle of the table, and in the table
   // shots that core is half the frame. The lamp lifts and the pool spreads instead of the film going dim.
-  if (window.LAMP_LIGHT) { window.LAMP_LIGHT.intensity = 3.4; window.LAMP_LIGHT.position.y += 0.26; }
+  if (window.LAMP_LIGHT) { window.LAMP_BASE(3.4); window.LAMP_LIGHT.position.y += 0.26; }
   // A FIGURE AT THE GLASS IS A SILHOUETTE IN THIS STATE. The cold light is outside the pane and the lamp
   // is at the table, so the mother reads as a black shape with hair - measured on the t24 still. A soft
   // warm fill in the room, low and to the side of the glass, gives her a lit side to be a person with.
