@@ -1009,6 +1009,17 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
     const b2 = new THREE.Box3().setFromObject(TL2);
     TL2.position.set(lampAt.x, lampAt.y - b2.min.y, lampAt.z);
     TL2.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // THE LAMP HAS TO BE BURNING (main, 01 Jan 15:06). The kit's flame mesh was never touched by this
+    // film, so the globe read as dead glass in a shot whose line is about a burning lamp. The flame is
+    // made emissive and its own material is left alone otherwise.
+    TL2.traverse(o => { if (o.isMesh && /flame/i.test(o.name || '')) {
+      o.visible = true;
+      o.material = o.material.clone();
+      o.material.emissive = new THREE.Color(0xffb45a);
+      o.material.emissiveIntensity = 3.2;
+      o.material.toneMapped = false;
+      o.material.needsUpdate = true;
+      window.FLAME_MESH = o; } });
     scene.add(TL2);
     window.TABLE_LAMP = TL2;
   }
@@ -1652,7 +1663,15 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
         if (u2) { u2[n*2] = geo.attributes.uv.getX(i); u2[n*2+1] = geo.attributes.uv.getY(i); } });
       ng.setAttribute('position', new THREE.BufferAttribute(p3, 3));
       if (u2) ng.setAttribute('uv', new THREE.BufferAttribute(u2, 2));
-      ng.computeVertexNormals();
+      // THE SILHOUETTE HAS TO STAY ROUND (main, 01 Jan 15:06): computeVertexNormals on a rebuilt,
+      // non-indexed geometry shades every triangle flat and the tin turns into a polygon. The original
+      // normals are carried across per kept vertex instead, and computeVertexNormals is only the
+      // fallback for a geometry that never had them.
+      const nrm = geo.attributes.normal;
+      if (nrm) { const n3 = new Float32Array(keep.length * 3);
+        keep.forEach((i, n) => { n3[n*3] = nrm.getX(i); n3[n*3+1] = nrm.getY(i); n3[n*3+2] = nrm.getZ(i); });
+        ng.setAttribute('normal', new THREE.BufferAttribute(n3, 3)); }
+      else ng.computeVertexNormals();
       o.geometry = ng;
       window.TIN_OPEN_REMOVED = tri - keep.length / 3;
     });
@@ -1712,10 +1731,18 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     seam.rotation.x = Math.PI / 2; seam.position.set(cx, wb.max.y - 0.016, cz);
     scene.add(seam); TIN_MESHES.push(seam);
     // the level: a surface with its own edge and its own highlight, which is the state the line needs
-    const oil = new THREE.Mesh(new THREE.CircleGeometry(rad - 0.010, 44),
-      new THREE.MeshStandardMaterial({ color: 0x5c451d, roughness: 0.16, metalness: 0.0,
-                                       envMapIntensity: 1.4 }));
-    oil.rotation.x = -Math.PI / 2; oil.position.set(cx, wb.max.y - 0.011, cz);
+    // OIL IS DARK AMBER, almost black in shadow, glossy enough to hold one hard highlight, with a thin
+    // darker edge where it meets the wall (main, 01 Jan 15:06). It sits lower than before so a band of
+    // inner wall shows above it, and the edge ring is a separate darker ring so the surface has a line
+    // rather than fading into the wall.
+    const oil = new THREE.Mesh(new THREE.CircleGeometry(rad - 0.014, 44),
+      new THREE.MeshStandardMaterial({ color: 0x2a1a06, roughness: 0.045, metalness: 0.0,
+                                       envMapIntensity: 1.8 }));
+    oil.rotation.x = -Math.PI / 2; oil.position.set(cx, wb.max.y - 0.028, cz);
+    const oilEdge = new THREE.Mesh(new THREE.TorusGeometry(rad - 0.0155, 0.0016, 8, 44),
+      new THREE.MeshStandardMaterial({ color: 0x120c04, roughness: 0.30, metalness: 0.0 }));
+    oilEdge.rotation.x = Math.PI / 2; oilEdge.position.set(cx, wb.max.y - 0.028, cz);
+    scene.add(oilEdge); TIN_MESHES.push(oilEdge);
     scene.add(oil); TIN_MESHES.push(oil);
     window.OIL_LEVEL = oil; window.TIN_RIM = rim;
   }

@@ -401,3 +401,17 @@ top face is gone and the interior is in the picture. Two faults on the same fram
 Framing is now main's: camera over the table at 1.95/2.50/9.05 looking at 2.45/2.40/9.70, fov 40 -
 table fills the foreground, no floor in frame, the tin at the left with the lamp raking light across
 it from the right. That part works.
+
+## The tin's last pass this film (01 Jan, after main's 15:06)
+
+Carried the original normals through the tin_open rebuild instead of recomputing them: the silhouette
+is rounder but the top edge still shows segments, so the rebuild is closer and not clean.
+The oil is now dark amber (0x2a1a06, roughness 0.045) sitting 0.028 below the rim with a separate
+darker edge ring, so a band of wall shows above it. On the frame the interior reads as a dark ring with
+a lit far wall; the oil surface's hard highlight is still not there.
+The kit's flame mesh is made emissive (0xffb45a, intensity 3.2, toneMapped off) on the table lamp, and
+no flame appears at the chimney in the frame - either the flame mesh sits inside the globe or it is not
+in frame at this angle. Measured on `/downloads/tinJ/tinClose.png`, half size.
+
+Per main: that is the last tin pass for this film. If it is still not right, shoot it smaller and
+darker and let the line carry it, and come back after the film exists.
