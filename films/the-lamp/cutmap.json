@@ -368,16 +368,11 @@
   {
    "line": 26,
    "rigs": [
+    "markClose",
     "lampOnTable",
-    "lampClose",
     "roomLamp",
-    "tableTop",
-    "kitchenClose",
-    "houseIn",
-    "roomCorner",
-    "roomChair",
-    "roomFloor",
-    "doorway"
+    "tinClose",
+    "tableTop"
    ],
    "set": "built",
    "reason": "picture plan, script.md"
@@ -402,14 +397,10 @@
    "rigs": [
     "lampOnTable",
     "tableTop",
-    "roomLamp",
-    "lampClose",
-    "glassMark",
-    "harbourLow",
-    "doorway"
+    "roomLamp"
    ],
    "set": "built",
-   "reason": "line 28 is the lamp at the table, not the boats: the lamp leads and the harbour is behind it"
+   "reason": "main, 02 Jan 10:00: the final shot takes the lamp-led camera. A dark window mullion and a floor is not an ending, and the harbour is already behind the lamp in the earlier shot."
   }
  ],
  "push_by_rig": {

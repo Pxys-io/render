@@ -1223,6 +1223,13 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
       window.WINDOW_FILL.visible = !day;
       window.WINDOW_FILL.intensity = day ? 13.0 : (2.2 + 4.0 * (1 - f));
     }
+    // THE FLAME IS THE LAMP'S, NOT THE SCENE'S (measured 02 Jan 10:13): a new flame mesh drawn in a shot
+    // whose state is 'out' is a lamp burning with the wick out. It goes with the state like the glow does.
+    if (window.LAMP_FLAME) {
+      const f2 = window.__LAMP_FACTOR;
+      window.LAMP_FLAME.visible = f2 > 0.05;
+      window.LAMP_FLAME.scale.setScalar(0.8 + 0.4 * f2);
+    }
     if (window.LAMP_GLOW) {
       const g = window.__LAMP_FACTOR * (LAMP_STATES[window.__LAMP_STATE] || LAMP_STATES.lit).glow / LAMP_STATES.lit.glow;
       window.LAMP_GLOW.visible = g > 0;

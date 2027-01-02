@@ -3505,8 +3505,8 @@
    "start": 106.794,
    "end": 108.469,
    "dur": 1.675,
-   "rig": 0,
-   "rigName": "lampOnTable",
+   "rig": 4,
+   "rigName": "markClose",
    "own": [
     "lampOnTable",
     "lampClose",
@@ -3535,8 +3535,8 @@
    "start": 108.469,
    "end": 110.144,
    "dur": 1.675,
-   "rig": 1,
-   "rigName": "tableTop",
+   "rig": 0,
+   "rigName": "lampOnTable",
    "own": [
     "lampOnTable",
     "lampClose",
@@ -3649,8 +3649,8 @@
    "start": 115.219,
    "end": 117.65,
    "dur": 2.431,
-   "rig": 6,
-   "rigName": "roomLamp",
+   "rig": 1,
+   "rigName": "tableTop",
    "own": [
     "lampOnTable",
     "tableTop",
@@ -3676,8 +3676,8 @@
    "start": 117.65,
    "end": 120.081,
    "dur": 2.431,
-   "rig": 7,
-   "rigName": "glassMark",
+   "rig": 6,
+   "rigName": "roomLamp",
    "own": [
     "lampOnTable",
     "tableTop",
