@@ -155,19 +155,30 @@ anything.
 
 ## What it costs
 
-Measured on one core, 1080x1920, THE LAMP (2882 frames):
+Measured on one core at 1080x1920, THE LAMP (2882 frames). The cost is not flat across a film: it
+follows how much of the frame the glass chimney covers.
 
 | | |
 | --- | --- |
-| one 4-frame chunk including its gates | 76 s |
-| one invocation that renders nothing (page load, skip, gates) | 53 s |
-| per-frame work | about 16 s |
-| whole film, one core | about 13-14 h |
-| whole film, eight boxes | about 1.7 h |
+| page load per invocation (before the first frame) | about 20 s |
+| cheap stretches (harbour, wide room) | about 22 s a frame |
+| the room shots | about 48 s a frame |
+| the lamp-close stretch | about 98 s a frame |
+| whole film on one core, at about 70 s a frame | about 56 h |
+| whole film on eight boxes, one slice each | about 7 h |
 
-A faster box measured 11 s a frame, so the per-frame number is a property of the box, not of the
-film. Load the page once per chunk, not once per frame: `--chunk 24` and above is where the 53 s of
-page load stops mattering.
+The chimney is the reason for the spread. It is a transmission material, so its cost scales with how
+much of the frame it covers: a wide shot pays little, a close-up of the lamp pays four times the
+cheap-stretch rate. That is the material that makes the glass read as glass, so it stays.
+
+Two consequences for anyone sizing a run. A slice that is mostly lamp-close costs about twice what a
+slice of the same length in the room costs, so split slices by frame count rather than by expected
+time and let the slow ones run long. And load the page once per chunk rather than once per frame:
+`--chunk 24` is where the 20 s of page load stops mattering, and on a slow box a chunk has to fit
+inside the call that runs it or the whole call is lost.
+
+A faster box measured 11 s a frame on the cheap stretches, so the per-frame number is a property of
+the box as well as the shot.
 
 ## Gates for the whole film, not just a slice
 
