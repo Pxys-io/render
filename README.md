@@ -1,66 +1,158 @@
-# The Quiet Hour - render pipeline
+# Render pipeline
 
-A story film rendered from a three.js scene: 1080x1920, 24 fps, burned captions, first-person
-narration. Everything needed to render it is in this repo. Clone it, run one command.
+Story films rendered from three.js pages: 1080x1920, 24 fps, vertical, narration over a still-ish
+camera. One repo, one entry point, any number of boxes.
 
-## From clone to mp4
+Every film is a folder, `films/<slug>/`, described by its own `render.json`. Nothing about a
+particular film lives in the renderer or in this file, so a new film is a config change, not a code
+change.
 
-```bash
-git clone https://github.com/Pxys-io/render
-cd render
-git checkout film-the-quiet-hour
-./render.sh
+```json
+{
+  "page":       "films/the-lamp/index.html",
+  "timeline":   "films/the-lamp/timeline.json",
+  "voice_lines":"films/the-lamp/voice_mix.wav",
+  "voice_mix":  "films/the-lamp/voice_mix.wav",
+  "captions":   "films/the-lamp/the-lamp.ass",
+  "output":     "the-lamp.mp4",
+  "caption_at": 6.0,
+  "audio":      "voice"
+}
 ```
 
-That renders 3,161 frames and writes `out/the-quiet-hour.mp4`. Requirements: node 20 or newer,
-npm, and ffmpeg on the path. `render.sh` runs `npm install` and `build_qh.sh` itself if they have
-not been run.
+## Requirements
 
-Render a slice instead of the whole film:
+node 20 or newer, npm (for puppeteer), and ffmpeg on the path. No GPU: the renderer runs headless
+Chrome on SwiftShader, so a box is CPU-bound and the number of cores is the only thing that makes it
+faster.
 
 ```bash
-./render.sh 0 240        # frames 0..239, about the first ten seconds
+git clone https://github.com/Pxys-io/render && cd render
+npm install
 ```
 
-Frames land in `frames/` as `f_00000.png` upward. The encode step runs only when the slice starts
-at frame 0, so a slice is for checking, not for producing the film.
+## Render a film on one box
 
-## On CI
+One slice is the whole film:
 
-The film is rendered on GitHub Actions by `.github/workflows/render.yml`: a matrix of 66 shards of
-48 frames, then a compose job that collects the frames, builds the caption track, encodes, checks
-that a caption is actually burned in, and attaches the mp4 to a release. Push a tag matching
-`render*` to run it. `compose-qh.yml` re-encodes an existing frame run without re-rendering, and
-`audit-qh.yml` runs the staging gates over the whole shot list.
+```bash
+node tools/shard.mjs slice --film the-lamp --slices 1 --slice 0 --out out/the-lamp-s0
+node tools/shard.mjs assemble --film the-lamp --out out/the-lamp.mp4 out/the-lamp-s0
+```
 
-## What is where
+`assemble` encodes the film with its own mix and then runs `tools/verify_mp4.mjs` on the result. If
+the verifier refuses the file, the assembler says so and exits non-zero. The frames and the manifest
+are still there; it is the encode that failed.
 
-| path | what it is |
+## Render a film across boxes
+
+The picture is deterministic: the same frame range rendered twice comes back byte-identical. That is
+what lets slices rendered on different boxes reassemble by frame number.
+
+Pick a slice count that divides the wall time you want by the boxes you have. Each box runs one
+command, with its own slice index and its own output folder:
+
+```bash
+node tools/shard.mjs slice --film the-lamp --slices 8 --slice 3 --out out/the-lamp-s3
+```
+
+Eight slices of THE LAMP (2882 frames) is 361 frames a box. A slice that finishes writes
+`segment.mp4` next to its frames and records the segment's size and sha256 in its manifest, so the
+frames do not have to travel: only the segment does.
+
+Collect the segments on one box:
+
+```bash
+node tools/shard.mjs collect --film the-lamp --out out/the-lamp.mp4 out/the-lamp-s0 ... out/the-lamp-s7
+```
+
+`collect` checks every segment against its manifest hash, refuses a gap in the frame ranges, refuses
+segments that do not cover the film, joins them with a stream copy (no re-encode), muxes the film's
+own mix, and verifies the result. `assemble` is the same ending for a box that already has all the
+frames.
+
+## Resuming
+
+A slice renders in chunks and records each chunk in `manifest.json` the moment it lands. Rerun the
+same command after a crash, a pause or a kill and it skips every chunk already recorded:
+
+```bash
+node tools/shard.mjs slice --film the-lamp --slices 8 --slice 3 --out out/the-lamp-s3
+```
+
+`--chunk N` sets the chunk size (default 24). A box that gets killed often wants a smaller chunk: a
+chunk is the unit that either lands or does not.
+
+## What a slice checks before it calls itself done
+
+Each slice runs three gates on its own frames and its own seconds, and writes the result into its
+manifest:
+
+- `notflat` - the slice's first and last frame are not a blank or a flat wash.
+- `presence` - the cast is inside the frame and not passing through the set, at 0.02 m tolerance.
+- `penetration` - bodies against the set's solids, at 0.01 m.
+
+A slice with a failed gate sets `done: false`, the assembler refuses it, and `collect` refuses a
+segment from it. A manifest is a claim; `assemble` and `collect` re-hash the bytes before they encode
+anything.
+
+## What it costs
+
+Measured on one core, 1080x1920, THE LAMP (2882 frames):
+
+| | |
 | --- | --- |
-| `timeline.json` | the cut: shot list with times, and the word timings the captions are built from |
-| `src_qh/` | the scene, split by concern: world, sets, cast, shot beats, post, boot |
-| `scene.js` | generated by `build_qh.sh` from `src_qh/` - do not edit by hand |
-| `index.html` | the page the renderer drives; importmap and caption styling |
-| `assets/` | cast (10 glb), hair, hdri |
-| `fonts/Anton-Regular.ttf` | the caption face |
-| `films/the-quiet-hour/` | script, narration text, the narration wav |
-| `render.mjs` | headless chrome, one frame per call, writes PNGs |
-| `tools/` | gates and probes: `preflight.mjs`, `face_audit.mjs`, `idpass.mjs`, `make_ass.mjs` |
+| one 4-frame chunk including its gates | 76 s |
+| one invocation that renders nothing (page load, skip, gates) | 53 s |
+| per-frame work | about 16 s |
+| whole film, one core | about 13-14 h |
+| whole film, eight boxes | about 1.7 h |
 
-## Gates
+A faster box measured 11 s a frame, so the per-frame number is a property of the box, not of the
+film. Load the page once per chunk, not once per frame: `--chunk 24` and above is where the 53 s of
+page load stops mattering.
 
-Nothing renders unjudged. `tools/preflight.mjs` fails a shot whose declared subject takes less
-than its floor share of the frame, or that puts another body within 1.6 units of the lens or over
-62 per cent of frame height. `tools/face_audit.mjs` fails a shot whose subject is not facing the
-camera. The compose job refuses to release a film whose caption band is empty at 19.5 s.
+## Gates for the whole film, not just a slice
+
+Two gates need the whole cut and neither finishes in one process on a slow box. Shard them:
+
+- `node tools/cutgate.mjs <timeline> <page> 8` compares consecutive shots by picture hash and fails a
+  near-duplicate pair. Shard it by writing a timeline slice per chunk of shots with one shot of
+  overlap, so the boundary pair is still measured.
+- `node tools/presence-gate.mjs <timeline> <page> 0.02 --from <s> --to <s>` takes a time range.
+
+Use a different `PORT` for each run: a killed run leaves its port held.
+
+## CI
+
+GitHub Actions is off on this repo. All seven workflows are `disabled_manually` and stay that way.
+Rendering happens on your own boxes with the commands above.
+
+## What you get at the end
+
+One mp4, checked: 1080x1920, 24 fps, the frame count and duration the timeline declares, the film's
+own audio track at the same duration, and the line starts matching the cut. That file is the master.
+Do not call a half-size render a master; `--scale` exists for checking a shot, not for shipping.
 
 ## Options
 
-`render.mjs` reads its settings from the environment: `START`, `END`, `FPS`, `OUT`, `POST` (1 to
-enable post-processing), `AA` (1 for antialiasing), `STRICT` (1 to throw on a failed subject
-check), `BUDGET` (seconds of rendering before it stops cleanly), `PORT`.
+`tools/shard.mjs`:
+
+| flag | what it does |
+| --- | --- |
+| `--film <slug>` | the folder under `films/` |
+| `--slices N --slice i` | split the film into N ranges, render range i |
+| `--scale S` | render scale, default 1. Below 1 is for checking, never for a master |
+| `--chunk N` | frames per recorded chunk, default 24 |
+| `--from a --to b` | override the slice's frame range |
+| `--out DIR` | where the frames, manifest and segment go |
+| `--port N` | page server port, default 8200 + slice index |
+
+`render.mjs` reads `START`, `END`, `FPS`, `SCALE`, `OUT`, `POST`, `AA`, `STRICT`, `BUDGET`, `PAGE`,
+`PORT` from the environment. `tools/shard.mjs` sets all of them for you.
 
 ## Adding a film
 
-Write `films/<slug>/script.md` and `narration.txt`, build the beats in `src_qh/`, generate
-`timeline.json` with the shot list and word timings, then render. The gates apply to any film.
+Write `films/<slug>/script.md` and the narration, build the scene as its own page, generate the
+timeline with the shot list, write the mix, add `films/<slug>/render.json`, then slice. The gates
+apply to any film and the shard runner does not care which film it is rendering.
