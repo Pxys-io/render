@@ -83,6 +83,63 @@ node tools/shard.mjs slice --film the-lamp --slices 8 --slice 3 --out out/the-la
 `--chunk N` sets the chunk size (default 24). A box that gets killed often wants a smaller chunk: a
 chunk is the unit that either lands or does not.
 
+## Eight machines, one film: THE LAMP, exactly
+
+This is the whole run, from a clean clone. Nothing is fetched: every asset the page loads is tracked in
+the repo (the kit under `films/the-seventh-boat/assets/`, the cast under `assets/cast/`, the font under
+`fonts/`), and the narration mix is `films/the-lamp/voice_mix.wav`. A clone plus `npm install` plus
+ffmpeg is everything.
+
+On each machine, first time only:
+
+```bash
+git clone https://github.com/Pxys-io/render && cd render
+git checkout film-the-tide-mark
+npm install
+ffmpeg -version          # must be on PATH; the encoder and the assembler both call it
+```
+
+Then one slice per machine. The slice index is the machine's number, 0 to 7. `--slices 8 --slice i`
+computes the frame range itself, so the range below is what each machine covers, not something to pass
+in:
+
+| machine | command | frames | output folder |
+| --- | --- | --- | --- |
+| 0 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 0 --chunk 24 --out out/s0` | 0..359 | `out/s0` |
+| 1 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 1 --chunk 24 --out out/s1` | 360..719 | `out/s1` |
+| 2 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 2 --chunk 24 --out out/s2` | 720..1079 | `out/s2` |
+| 3 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 3 --chunk 24 --out out/s3` | 1080..1440 | `out/s3` |
+| 4 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 4 --chunk 24 --out out/s4` | 1441..1800 | `out/s4` |
+| 5 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 5 --chunk 24 --out out/s5` | 1801..2160 | `out/s5` |
+| 6 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 6 --chunk 24 --out out/s6` | 2161..2520 | `out/s6` |
+| 7 | `node tools/shard.mjs slice --film the-lamp --slices 8 --slice 7 --chunk 24 --out out/s7` | 2521..2881 | `out/s7` |
+
+Each machine ends with `done: true` in `out/si/manifest.json`, three gates recorded in that manifest,
+and a `segment.mp4` beside it. A machine that dies is restarted with the same command and skips every
+chunk already in its manifest.
+
+Bring the eight output folders to one machine, anywhere under the repo, and collect:
+
+```bash
+node tools/shard.mjs collect --film the-lamp --out out/the-lamp.mp4 \
+  out/s0 out/s1 out/s2 out/s3 out/s4 out/s5 out/s6 out/s7
+```
+
+`collect` checks every segment against the sha256 in its manifest, refuses a gap in the frame ranges,
+refuses segments that do not cover all 2882 frames, joins them with a stream copy, muxes
+`films/the-lamp/voice_mix.wav`, and runs `tools/verify_mp4.mjs` on the result. It prints
+`assembled and verified` or it exits non-zero; there is no third outcome.
+
+The whole-film gates, on the machine that has the repo:
+
+```bash
+node tools/cutgate.mjs films/the-lamp/timeline.json films/the-lamp/index.html 8
+node tools/presence-gate.mjs films/the-lamp/timeline.json films/the-lamp/index.html 0.02
+```
+
+Both are slower than a shell timeout on a small box; the sharded forms are under "Gates for the whole
+film" above.
+
 ## What a slice checks before it calls itself done
 
 Each slice runs three gates on its own frames and its own seconds, and writes the result into its
