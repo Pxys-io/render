@@ -1407,7 +1407,7 @@ const RIGS = [
   // AIMED AT THE LAMP, NOT THE GLASS. Looking at the window at 2.72 m put the lamp, which stands at
   // 2.36 on the table, under the bottom of the frame: the shot was the curtain again.
   // THE DOOR AND THE BED, built 01 Jan: the door in the front wall at 3.55, the bed at 1.00, 10.55.
-  { name: 'doorOpen',   subj: 'door',  p: [ 1.70, 2.40,  8.10], look: [ 4.40, 2.15, 9.05], fov: 40, room: true },
+  { name: 'doorOpen', subj: 'door',  p: [ 1.70, 2.40, 8.10], look: [ 4.40, 2.15, 9.05], fov: 40, room: true },
   { name: 'doorFromBed',subj: 'door',  p: [ 2.30, 2.40,  8.45], look: [ 4.40, 2.15, 9.05], fov: 42, room: true },
   { name: 'bedSide',    subj: 'bed',   p: [ 2.55, 2.35, 11.15], look: [ 0.95, 1.70, 10.60], fov: 50, room: true },
   { name: 'lampAtWindow',subj: 'lamp',  p: [ 3.05, 2.72, 10.55], look: [ 2.15, 2.45,  9.30], fov: 46, room: true },
@@ -1432,8 +1432,8 @@ const RIGS = [
   // lit wood and nothing else (mean 161, max 255). Up and back, with the lamp between the lens and the wall
   { name: 'roomLamp',    subj: 'lamp',   p: [ 1.25, 2.78, 10.55], look: [ 2.05, 2.45,  9.35], fov: 32, room: true },
   { name: 'roomChair',   subj: 'chair',  p: [ 2.95, 2.52, 10.95], look: [ 1.55, 2.20,  9.05], fov: 40, room: true },
-  { name: 'roomFloor',   subj: 'floor',  p: [ 2.40, 1.78, 10.95], look: [ 2.40, 2.62,  7.95], fov: 46, room: true },
-  { name: 'doorway',     subj: 'door',   p: [ 3.95, 2.35, 11.20], look: [ 1.90, 2.40,  8.20], fov: 44, room: true },
+  { name: 'roomFloor', subj: 'door',  p: [ 2.40, 1.78, 10.95], look: [ 2.40, 2.62, 7.95], fov: 46, room: true },
+  { name: 'doorway', subj: 'door',  p: [ 3.95, 2.35, 11.20], look: [ 1.90, 2.40, 8.20], fov: 44, room: true },
   // FOUR MORE ROOM CAMERAS, because five lines had one picture. `houseIn` carried lines 3, 8, 13, 26 and
   // 30 with the same state, the same glass and nobody in the room, and two of those stills measured the
   // same mean and sd to the decimal. The room is x 0.40..4.40, z 7.85..11.35, floor 1.60, and the window

@@ -98,29 +98,26 @@
   {
    "line": 7,
    "rigs": [
-    "roomFloor",
     "tableTop",
-    "kitchenClose",
-    "houseIn",
-    "roomCorner",
     "roomLamp",
-    "roomChair",
-    "doorway"
+    "tinClose",
+    "lampOnTable",
+    "houseIn",
+    "glassMark",
+    "roomCorner"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "no empty-room camera in this room reads: the table covers its whole middle, so every in-room camera drew the same table edge with the window behind and no subject. These lines take a camera with the lamp or the tin in it."
   },
   {
    "line": 8,
    "rigs": [
-    "roomFloor",
     "tableTop",
-    "roomChair",
-    "houseIn",
-    "roomCorner",
+    "lampOnTable",
     "roomLamp",
-    "kitchenClose",
-    "doorway"
+    "tinClose",
+    "houseIn",
+    "glassMark"
    ],
    "set": "built",
    "reason": "picture plan, script.md"
@@ -175,20 +172,15 @@
   {
    "line": 12,
    "rigs": [
+    "lampOnTable",
     "doorOpen",
-    "lampAtWindow",
-    "houseIn",
-    "houseOut",
-    "roomCorner",
-    "boatLine",
-    "harbourLow",
-    "harbourWide",
-    "roomLamp",
     "tableTop",
-    "kitchenClose"
+    "roomLamp",
+    "tinClose",
+    "glassMark"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "no empty-room camera in this room reads: the table covers its whole middle, so every in-room camera drew the same table edge with the window behind and no subject. These lines take a camera with the lamp or the tin in it."
   },
   {
    "line": 13,
@@ -220,45 +212,40 @@
   {
    "line": 15,
    "rigs": [
-    "roomFloor",
     "tableTop",
-    "houseIn",
-    "roomCorner",
     "roomLamp",
-    "kitchenClose",
-    "roomChair"
+    "tinClose",
+    "lampOnTable",
+    "roomChair",
+    "houseIn"
    ],
    "set": "built",
-   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
+   "reason": "no empty-room camera in this room reads: the table covers its whole middle, so every in-room camera drew the same table edge with the window behind and no subject. These lines take a camera with the lamp or the tin in it."
   },
   {
    "line": 16,
    "rigs": [
-    "doorOpen",
-    "houseIn",
-    "roomCorner",
-    "doorway",
-    "lampOnTable",
-    "roomFloor",
-    "roomLamp",
+    "tinClose",
     "tableTop",
-    "kitchenClose",
-    "roomChair"
+    "lampOnTable",
+    "roomLamp",
+    "houseIn",
+    "doorway"
    ],
    "set": "built",
-   "reason": "picture plan, script.md"
+   "reason": "no empty-room camera in this room reads: the table covers its whole middle, so every in-room camera drew the same table edge with the window behind and no subject. These lines take a camera with the lamp or the tin in it."
   },
   {
    "line": 17,
    "rigs": [
     "kitchenClose",
-    "tinClose",
     "tableTop",
     "lampOnTable",
-    "roomCorner",
-    "bedSide",
+    "tinClose",
     "markClose",
-    "roomChair"
+    "roomLamp",
+    "roomChair",
+    "houseIn"
    ],
    "set": "built",
    "reason": "line 17 is the father filling the lamp in winter, so the table and the lamp lead, not the door"
@@ -311,16 +298,15 @@
   {
    "line": 21,
    "rigs": [
-    "tableTop",
-    "roomFloor",
-    "houseIn",
-    "roomCorner",
+    "lampOnTable",
     "roomLamp",
-    "kitchenClose",
-    "roomChair"
+    "tableTop",
+    "tinClose",
+    "glassMark",
+    "roomCorner"
    ],
    "set": "built",
-   "reason": "picture plan, script.md tinInsert taken out: it is a rig authored to look into THE SEVENTH BOAT's tin, and this film has no tin, so the lens stood inside the geometry and rendered a white frame (judged at line 14, 56.05 s)."
+   "reason": "no empty-room camera in this room reads: the table covers its whole middle, so every in-room camera drew the same table edge with the window behind and no subject. These lines take a camera with the lamp or the tin in it."
   },
   {
    "line": 22,
