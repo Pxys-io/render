@@ -1120,6 +1120,23 @@ const houseReady = Promise.all([assetReady, buildingsReady, tableReady]).then(()
         window.FLAME_MESH = flame;
       }
     }
+    // THE ROSE IS PAINT UNDER GLASS (main, 02 Jan 10:08). The globe's pattern is a map on the outside of
+    // the china, so at close range it reads as a decal pasted flat on a ball: no depth, no highlight of
+    // its own. A clear coat over the china is the cheap version of glaze - the paint stays where it is
+    // and a glossy skin sits above it, which is what a glazed font is. If that still reads flat at the
+    // closest camera, the answer is a smaller globe in frame, not a painted flower.
+    TL2.traverse(o => {
+      if (!o.isMesh || !/^vintage_oil_lamp$/.test(o.name || '')) return;
+      const m = o.material.clone();
+      if ('clearcoat' in m) {
+        m.clearcoat = 1.0;
+        m.clearcoatRoughness = 0.06;
+        if ('ior' in m) m.ior = 1.5;
+      }
+      if ('roughness' in m) m.roughness = Math.min(m.roughness ?? 0.5, 0.45);
+      m.needsUpdate = true;
+      o.material = m;
+    });
     // main's cheap test (01 Jan 15:07): hide the china font and see whether a flame is inside it
     if (/[?&]nofont=1/.test(location.search))
       TL2.traverse(o => { if (o.isMesh && /^vintage_oil_lamp$/.test(o.name || '')) o.visible = false; });
