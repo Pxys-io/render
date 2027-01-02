@@ -1631,7 +1631,7 @@ const RIGS = [
   { name: 'kitchenDoor',  subj: 'room', p: [ 4.15, 3.25, 10.20], look: [ 1.60, 2.45,  9.20], fov: 58, room: true },
   // an insert, not a table: aimed at the father's hands on the cloth, which is where the line's decision
   // happens. Aimed between the two men it was a photograph of a table top and nothing else.
-  { name: 'tableTop',     subj: 'room', p: [ 3.10, 3.34, 10.92], look: [ 1.52, 2.86,  9.00], fov: 42, room: true },
+  { name: 'tableTop', subj: 'room', p: [ 3.05, 3.20, 10.95], look: [ 1.62, 2.66,  9.10], fov: 45, room: true },
   { name: 'fireWide',     subj: 'room', p: [ 1.05, 3.35,  8.55], look: [ 2.75, 2.35, 10.55], fov: 60, room: true },
 ];
 
@@ -1901,10 +1901,14 @@ const tinReady = loadGLTF('/films/the-seventh-boat/assets/tin.glb').then((g) => 
     const oil = new THREE.Mesh(new THREE.CircleGeometry(rad - 0.014, 44),
       new THREE.MeshStandardMaterial({ color: 0x2a1a06, roughness: 0.045, metalness: 0.0,
                                        envMapIntensity: 1.8 }));
-    oil.rotation.x = -Math.PI / 2; oil.position.set(cx, wb.max.y - 0.028, cz);
+    // THE PALE DISC (main, 02 Jan 10:10). The level was 28 mm down, under the kit's closed top face, so
+    // what the camera saw was the lid: a pale disc in a black ring, reading as neither oil nor a can.
+    // The surface sits at the rim now, inside it, so the dark amber is the top of the tin and the rim
+    // frames it.
+    oil.rotation.x = -Math.PI / 2; oil.position.set(cx, wb.max.y + 0.0012, cz);
     const oilEdge = new THREE.Mesh(new THREE.TorusGeometry(rad - 0.0155, 0.0016, 8, 44),
       new THREE.MeshStandardMaterial({ color: 0x120c04, roughness: 0.30, metalness: 0.0 }));
-    oilEdge.rotation.x = Math.PI / 2; oilEdge.position.set(cx, wb.max.y - 0.028, cz);
+    oilEdge.rotation.x = Math.PI / 2; oilEdge.position.set(cx, wb.max.y + 0.0012, cz);
     scene.add(oilEdge); TIN_MESHES.push(oilEdge);
     scene.add(oil); TIN_MESHES.push(oil);
     window.OIL_LEVEL = oil; window.TIN_RIM = rim;
